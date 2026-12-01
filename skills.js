@@ -40,7 +40,9 @@
     { t: 'Move', s: 'Animal moves', ic: '1f438', go: 'activities/move.html', a: '#22c55e', b: '#14b8a6', r: [0, 4], grp: 'make' },
   ];
   function rank(l) { l = parseInt(l, 10); if (isNaN(l)) l = 1; return l === 0 ? 0 : l === -1 ? 1 : Math.min(6, l + 1); }
-  function forLevel(lv) { var r = rank(lv); return ALL.filter(function (k) { return r >= k.r[0] && r <= k.r[1]; }); }
+  // Android TV: a skill can be left out with KQTV.hidden (none now: tracing and colouring get the remote pointer)
+  function tvOff(k) { return !!(window.KQTV && KQTV.hidden(k.go)); }
+  function forLevel(lv) { var r = rank(lv); return ALL.filter(function (k) { return r >= k.r[0] && r <= k.r[1] && !tvOff(k); }); }
   // the address of a skill for this class (from the app root)
   function href(k, lv) {
     lv = parseInt(lv, 10); if (isNaN(lv)) lv = 1;

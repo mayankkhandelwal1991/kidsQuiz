@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>TV banner</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
+<!-- Android TV banner: tvbanner.html?w=320 (app, res/drawable-xhdpi/tv_banner.png, 320x180)
+     or ?w=1280 (Play Console TV banner, 1280x720). Rendered by ../make-listing.py tv -->
+<style>
+  html, body { margin: 0; width: 320px; height: 180px; overflow: hidden; font-family: "Baloo 2", system-ui, sans-serif; }
+  body { background: linear-gradient(120deg, #7c3aed 0%, #db2777 60%, #f97316 100%); color: #fff; display: flex; align-items: center; gap: 16px; padding: 0 22px; box-sizing: border-box; position: relative; }
+  body::before { content: ''; position: absolute; right: -40px; top: -50px; width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,.16); }
+  img { width: 92px; height: 92px; border-radius: 22px; box-shadow: 0 6px 14px rgba(0,0,0,.25); position: relative; }
+  b { display: block; font-size: 42px; line-height: .95; text-shadow: 0 3px 0 rgba(0,0,0,.15); position: relative; }
+  small { display: block; font-size: 16px; font-weight: 800; opacity: .95; margin-top: 6px; position: relative; }
+</style></head>
+<body><img src="../../../images/app-logo.png" alt=""><div><b>Kids<br>Quiz</b><small>LKG – Class 5</small></div>
+<script>
+  var w = +(new URLSearchParams(location.search).get('w') || 320);
+  if (w !== 320) { document.documentElement.style.zoom = w / 320; }
+</script>
+</body></html>

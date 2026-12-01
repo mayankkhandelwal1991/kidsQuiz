@@ -30,6 +30,9 @@ KQData.loadGames('../data/games.json').then(function (res) {
   var m = res.data || {};
   var cats = (m.categories || []).slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
   var games = (m.games || []).slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+  // Android TV: games that need a touch screen are left out (kq-leaderboard.js KQTV)
+  var tvOff = function (f) { return !!(window.KQTV && KQTV.hidden(f)); };   // none at the moment: touch games get the remote pointer on TV
+  games = games.filter(function (g) { return !tvOff(g.file); });
   KQHub.render({
     mode: 'single', base: '../', boardCat: 'single',
     title: 'Game Zone', subtitle: 'Pick a game and have fun!',
@@ -43,7 +46,7 @@ KQData.loadGames('../data/games.json').then(function (res) {
   document.body.innerHTML = '<p style="text-align:center;font-family:sans-serif;padding:40px">Could not load games. Please check your connection.</p>';
 });
 </script>
-<script src="kq-leaderboard.js?v=20261202c"></script>
+<script src="kq-leaderboard.js?v=20261202e"></script>
 <script src="../web-ads.js?v=20261123a"></script>
 </body>
 </html>

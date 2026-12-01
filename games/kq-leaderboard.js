@@ -1308,3 +1308,254 @@
     }
   } catch (e) {}
 })();
+
+/* ============================================================
+   ANDROID TV — remote / game controller / mouse
+   On a TV (app 1.0.16+: Android.getAppInfo().tv; or ?kqtv=1 to try it in a
+   browser, ?kqtv=0 to switch off) the page gets:
+   · a big yellow highlight that the arrow keys move between buttons, cards
+     and links; OK / Enter / controller A presses it
+   · in games that already use the keyboard, the arrows and OK go to the game
+     while it is being played (OK = Space); menus and result screens get the
+     highlight again
+   · html.kq-tv for TV-only styles, a small safe margin at the screen edges
+   · KQTV.on / KQTV.hidden(file): games that need a touch screen are hidden
+     from the lists on TV (games/index.html, skills.js)
+   Back is the remote's Back button (kqBack above).
+   ============================================================ */
+(function () {
+  'use strict';
+  var on = false;
+  try {
+    var A = (typeof Android !== 'undefined' && Android) ? Android : null;
+    if (A && typeof A.getAppInfo === 'function') { on = !!JSON.parse(A.getAppInfo() || '{}').tv; localStorage.setItem('kq_tv', on ? '1' : '0'); }
+    var m = /[?&]kqtv=([01])/.exec(location.search); if (m) localStorage.setItem('kq_tv', m[1]);
+    on = localStorage.getItem('kq_tv') === '1';
+  } catch (e) {}
+  // made for a touch screen (tap moving things, drag, draw): on TV they get the REMOTE POINTER
+  // (a hand the arrows move; OK taps). DRAG ones: OK grabs, arrows move, OK lets go.
+  var POINTER_TAP = ['action/balloon_pop.html', 'action/piano_tiles.html', 'action/whack_mole.html', 'puzzle/hidden_objects.html', 'puzzle/slide_puzzle.html', 'strategy/ant_attack.html'];
+  var POINTER_DRAG = ['action/slingshot.html', 'funny/feed_monster.html', 'word/category_sort.html', 'word/word_search.html', 'word/tracing.html'];
+  var TOUCH_ONLY = [];   // nothing is hidden on TV any more (Phase 2: the remote pointer)
+  // games played with buttons on the page (no keyboard of their own): the highlight works in them
+  var BUTTON_GAMES = ['ai/train_the_robot.html', 'brain/color_tap.html', 'brain/math_games.html', 'brain/number_order.html', 'brain/odd_one_out.html', 'brain/pattern_detective.html',
+    'brain/quick_math.html', 'brain/reaction_test.html', 'brain/times_tables.html', 'puzzle/memory_match.html', 'puzzle/water_sort.html', 'strategy/simon_says.html',
+    'strategy/tic_tac_toe.html', 'word/spelling_bee.html', 'word/word_builder.html', 'word/word_ladder.html'];
+  var gameOf = function (p) { var x = /games\/([^/]+\/[^/]+\.html)/.exec(p || ''); return x ? x[1] : ''; };
+  window.KQTV = {
+    on: on,
+    hidden: function (file) { return on && TOUCH_ONLY.indexOf(String(file).replace(/^.*games\//, '').replace(/^\.\.\//, '')) >= 0; },
+    touchOnly: TOUCH_ONLY.slice()
+  };
+  if (!on || window.top !== window) return;
+
+  var here = location.pathname, game = gameOf(here);
+  var APPROOT = ((document.currentScript && document.currentScript.src) || '').replace(/games\/kq-leaderboard\.js.*$/, '');
+  var DRAGPAGE = POINTER_DRAG.indexOf(game) >= 0 || /\/activities\/create\.html$/.test(here);
+  var POINTER = DRAGPAGE || POINTER_TAP.indexOf(game) >= 0;
+  var KEYGAME = !POINTER && ((!!game && BUTTON_GAMES.indexOf(game) < 0) || /\/multiplayer\/[^/]+\/./.test(here));
+  document.documentElement.classList.add('kq-tv');
+  var st = document.createElement('style');
+  st.textContent =
+    'html.kq-tv body{padding-left:max(2.5vw,env(safe-area-inset-left));padding-right:max(2.5vw,env(safe-area-inset-right))}' +
+    'html.kq-tv .kq-tvf{outline:5px solid #facc15!important;outline-offset:3px!important;box-shadow:0 0 0 10px rgba(250,204,21,.35),0 10px 24px rgba(0,0,0,.25)!important;border-radius:14px}' +
+    'html.kq-tv *:focus{outline:none}';
+  (document.head || document.documentElement).appendChild(st);
+
+  var SEL = 'a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"]),[onclick],[role=button],[role=tab],[role=link],[role=option],label[for]';
+  var cur = null;
+  function visible(el) {
+    if (!el || el.disabled || el.getAttribute('aria-hidden') === 'true') return false;
+    var r = el.getBoundingClientRect();
+    if (r.width < 6 || r.height < 6) return false;
+    var cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0 || cs.pointerEvents === 'none') return false;
+    // on screen (or in the page above/below): not covered by something else
+    if (r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth) {
+      var x = Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), y = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2));
+      var hit = document.elementFromPoint(x, y);
+      if (hit && hit !== el && !el.contains(hit) && !hit.contains(el)) return false;
+    }
+    return true;
+  }
+  // the open popup (a fixed layer over most of the screen with buttons), else the page
+  function scope() {
+    var best = null, bz = -1;
+    var all = document.body ? document.body.querySelectorAll('*') : [];
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i], cs;
+      if (el.offsetParent === null && getComputedStyle(el).position !== 'fixed') continue;
+      cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') continue;
+      var r = el.getBoundingClientRect();
+      if (r.width * r.height < innerWidth * innerHeight * 0.3) continue;
+      var z = parseInt(cs.zIndex, 10) || 0;
+      if (z >= bz && el.querySelector(SEL)) { best = el; bz = z; }
+    }
+    return best;
+  }
+  function candidates(root) {
+    var list = Array.prototype.slice.call((root || document).querySelectorAll(SEL));
+    // cards that are clickable divs (cursor: pointer)
+    var extra = (root || document.body).querySelectorAll('div,li,span,img,section,article,td,figure');
+    for (var i = 0; i < extra.length; i++) {
+      var e = extra[i];
+      if (getComputedStyle(e).cursor === 'pointer' && !(e.parentElement && getComputedStyle(e.parentElement).cursor === 'pointer')) list.push(e);
+    }
+    return list.filter(function (el, i) { return list.indexOf(el) === i && visible(el) && !list.some(function (o) { return o !== el && o.contains(el) && o.tagName !== 'DIV' && o.tagName !== 'LI'; }); });
+  }
+  function mark(el) {
+    if (cur && cur !== el) cur.classList.remove('kq-tvf');
+    cur = el; if (!el) return;
+    el.classList.add('kq-tvf');
+    if (!el.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(el.tagName)) el.setAttribute('tabindex', '-1');
+    try { el.focus({ preventScroll: true }); } catch (e) {}
+    try { el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(false); }
+  }
+  function move(dir) {
+    var sc = scope(), list = candidates(sc);
+    if (!list.length) return false;
+    if (!cur || list.indexOf(cur) < 0) {
+      list.sort(function (a, b) { var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return (Math.max(0, ra.top) - Math.max(0, rb.top)) || (ra.left - rb.left); });
+      var first = list.filter(function (el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; })[0] || list[0];
+      mark(first); return true;
+    }
+    var a = cur.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2, best = null, bs = Infinity;
+    list.forEach(function (el) {
+      if (el === cur || el.contains(cur) || cur.contains(el)) return;
+      var b = el.getBoundingClientRect(), bx = b.left + b.width / 2, by = b.top + b.height / 2, main, side;
+      if (dir === 'down') { main = b.top - a.bottom; side = Math.abs(bx - ax); if (by <= ay + a.height * 0.3) return; }
+      else if (dir === 'up') { main = a.top - b.bottom; side = Math.abs(bx - ax); if (by >= ay - a.height * 0.3) return; }
+      else if (dir === 'right') { main = b.left - a.right; side = Math.abs(by - ay); if (bx <= ax + a.width * 0.3) return; }
+      else { main = a.left - b.right; side = Math.abs(by - ay); if (bx >= ax - a.width * 0.3) return; }
+      var s = Math.max(0, main) + side * 2.2 + (main < -8 ? 40 : 0);
+      if (s < bs) { bs = s; best = el; }
+    });
+    if (best) { mark(best); return true; }
+    // nothing further that way: scroll the page a bit
+    if (dir === 'down' || dir === 'up') { var y = (dir === 'down' ? 1 : -1) * innerHeight * 0.45; window.scrollBy({ top: y, behavior: 'smooth' }); return true; }
+    return false;
+  }
+  // a real menu / result popup: a fixed layer with at least one big button (not just a 🏠 🔊 ⏸ toolbar)
+  function menuOpen() {
+    var sc = scope(); if (!sc) return false;
+    return candidates(sc).some(function (el) { var r = el.getBoundingClientRect(); return r.width * r.height >= 4000; });
+  }
+  function playing() {
+    if (!KEYGAME) return false;
+    var g = null; try { g = window.KQ3D && KQ3D.game; } catch (e) {}
+    var p = g && g.state ? g.state === 'play' : !menuOpen();
+    if (p && cur) { cur.classList.remove('kq-tvf'); cur = null; }   // the game has the keys now
+    return p;
+  }
+  var KEYS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Up: 'up', Down: 'down', Left: 'left', Right: 'right' };
+  if (POINTER) { remotePointer(DRAGPAGE); return; }
+  window.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.__kqtv) return;
+    var t = e.target, typing = t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable);
+    var dir = KEYS[e.key];
+    if (playing()) {
+      // OK / A in a keyboard game = Space (jump, shoot, flap…)
+      if (e.key === 'Enter') {
+        e.preventDefault(); e.stopImmediatePropagation();
+        ['keydown', 'keyup'].forEach(function (type, i) {
+          setTimeout(function () { var k = new KeyboardEvent(type, { key: ' ', code: 'Space', keyCode: 32, which: 32, bubbles: true, cancelable: true }); k.__kqtv = true; (document.activeElement || document.body).dispatchEvent(k); }, i * 80);
+        });
+      }
+      return;
+    }
+    if (dir) {
+      if (typing && (dir === 'left' || dir === 'right')) return;   // move the text cursor
+      if (move(dir)) { e.preventDefault(); e.stopImmediatePropagation(); }
+      return;
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && !typing) {
+      if (!cur || !document.contains(cur) || !visible(cur)) { if (move('down')) { e.preventDefault(); } return; }
+      e.preventDefault(); e.stopImmediatePropagation();
+      cur.click();
+      setTimeout(function () { if (cur && (!document.contains(cur) || !visible(cur))) { cur.classList.remove('kq-tvf'); cur = null; } }, 400);
+    }
+  }, true);
+  // the mouse / touch takes over: hide the highlight until the next arrow press
+  window.addEventListener('pointerdown', function () { if (cur) { cur.classList.remove('kq-tvf'); cur = null; } }, true);
+
+  /* REMOTE POINTER — a hand on the screen for games made for a finger.
+     Arrows move it (faster the longer they are held), OK taps where it points.
+     drag = true: OK presses down (grab / start drawing), the arrows move with the
+     finger down, OK again lifts it (no movement in between = a plain tap). */
+  function remotePointer(drag) {
+    var x = innerWidth / 2, y = innerHeight / 2, held = {}, t0 = 0, down = null, moved = false, raf = 0, last = 0;
+    var hand = document.createElement('div');
+    hand.setAttribute('aria-hidden', 'true');
+    hand.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;width:64px;height:64px;margin:-6px 0 0 -18px;transition:none';
+    hand.innerHTML = '<div style="position:absolute;left:12px;top:0;width:14px;height:14px;border-radius:50%;background:rgba(250,204,21,.9);box-shadow:0 0 0 4px rgba(250,204,21,.35)"></div>' +
+      '<img src="' + APPROOT + 'images/emoji/1f446.svg" style="position:absolute;left:0;top:4px;width:44px;height:44px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))" alt="">';
+    var mount = function () { if (document.body && !hand.parentNode) document.body.appendChild(hand); };
+    function place() { hand.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; hand.firstChild.style.background = down ? 'rgba(34,197,94,.95)' : 'rgba(250,204,21,.9)'; }
+    // the fake finger: pointer + mouse events at (x, y); while pressed, moves go to the pressed element
+    var orig = Element.prototype.setPointerCapture;
+    Element.prototype.setPointerCapture = function (id) { if (id === 77) return; return orig.apply(this, arguments); };
+    function fire(type, target) {
+      target = target || document.elementFromPoint(x, y) || document.body;
+      var o = { bubbles: true, cancelable: true, composed: true, clientX: x, clientY: y, screenX: x, screenY: y, button: 0, buttons: /down|move/.test(type) && down ? 1 : 0, view: window };
+      var p = Object.assign({ pointerId: 77, pointerType: 'touch', isPrimary: true, width: 20, height: 20, pressure: down ? 0.5 : 0 }, o);
+      var pt = { down: 'pointerdown', move: 'pointermove', up: 'pointerup' }[type], mt = { down: 'mousedown', move: 'mousemove', up: 'mouseup' }[type];
+      var ev = new PointerEvent(pt, p); ev.__kqtv = true; target.dispatchEvent(ev);
+      if (!ev.defaultPrevented) target.dispatchEvent(new MouseEvent(mt, o));
+      return target;
+    }
+    function tap() { down = document.elementFromPoint(x, y); fire('down', down); var t = down; fire('up', t); down = null; t.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: x, clientY: y, view: window })); place(); }
+    // scroll the box under the hand (a popup that scrolls on its own), else the page
+    function scrollAt(by) {
+      var el = document.elementFromPoint(x, Math.max(1, Math.min(innerHeight - 2, y)));
+      for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+        var cs = getComputedStyle(el);
+        if (/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 2) { el.scrollTop += by; return; }
+      }
+      window.scrollBy(0, by);
+    }
+    function step(now) {
+      raf = 0;
+      var dx = (held.right ? 1 : 0) - (held.left ? 1 : 0), dy = (held.down ? 1 : 0) - (held.up ? 1 : 0);
+      if (!dx && !dy) return;
+      var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+      if (now - t0 < 200) { raf = requestAnimationFrame(step); return; }   // a short press is only the 20 px nudge
+      var speed = Math.min(1100, 300 + (now - t0 - 200) * 0.9);   // px per second, faster the longer it is held
+      x = Math.max(0, Math.min(innerWidth - 1, x + dx * speed * dt)); y = Math.max(0, Math.min(innerHeight - 1, y + dy * speed * dt));
+      // at the top / bottom edge: scroll the page
+      if ((y <= 2 && dy < 0) || (y >= innerHeight - 3 && dy > 0)) scrollAt(dy * speed * dt);
+      place();
+      if (down) { moved = true; fire('move', down); } else fire('move');
+      raf = requestAnimationFrame(step);
+    }
+    window.addEventListener('keydown', function (e) {
+      var d = KEYS[e.key];
+      if (d) {
+        e.preventDefault(); e.stopImmediatePropagation(); mount();
+        if (!held[d]) {
+          held[d] = true;
+          if (Object.keys(held).filter(function (k) { return held[k]; }).length === 1) { t0 = performance.now(); last = 0; }
+          // one press = a small exact step (aim at small things)
+          var n = { left: [-20, 0], right: [20, 0], up: [0, -20], down: [0, 20] }[d];
+          x = Math.max(0, Math.min(innerWidth - 1, x + n[0])); y = Math.max(0, Math.min(innerHeight - 1, y + n[1]));
+          if ((y <= 2 && n[1] < 0) || (y >= innerHeight - 3 && n[1] > 0)) scrollAt(n[1] * 3);
+          place(); if (down) { moved = true; fire('move', down); } else fire('move');
+        }
+        if (!raf) raf = requestAnimationFrame(step);
+        return;
+      }
+      if (e.key === 'Enter' || e.key === ' ') {
+        var t = e.target; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+        e.preventDefault(); e.stopImmediatePropagation(); mount();
+        if (e.repeat) return;
+        if (!drag) { tap(); return; }
+        if (!down) { down = fire('down'); moved = false; place(); }
+        else { var tg = down; fire('up', tg); down = null; if (!moved) tg.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: x, clientY: y, view: window })); place(); }
+      }
+    }, true);
+    window.addEventListener('keyup', function (e) { var d = KEYS[e.key]; if (d) { held[d] = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+    // a real finger or mouse: the hand hides until the next arrow press
+    window.addEventListener('pointerdown', function (e) { if (!e.__kqtv && hand.parentNode) hand.remove(); }, true);
+    if (document.body) { mount(); place(); } else document.addEventListener('DOMContentLoaded', function () { mount(); place(); });
+  }
+})();

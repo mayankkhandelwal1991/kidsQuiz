@@ -5,6 +5,9 @@ import android.annotation.SuppressLint
 import android.content.ClipData
 import android.content.pm.PackageManager
 import android.os.Build
+import android.view.InputDevice
+import android.view.MotionEvent
+import android.view.KeyEvent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
@@ -195,6 +198,60 @@ class MainActivity : ComponentActivity() {
     ) { result ->
         // Mandatory: closing Google's update screen doesn't let them in.
         if (result.resultCode != RESULT_OK) checkMandatoryUpdate(AppConfig.load(this))
+    }
+
+    // Android TV / Google TV: remote + controller, no ads (AdMob does not serve TV apps)
+    private val isTv: Boolean by lazy {
+        val ui = getSystemService(Context.UI_MODE_SERVICE) as? android.app.UiModeManager
+        ui?.currentModeType == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION ||
+            packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
+    }
+
+    // ==================================================
+    // TV REMOTE / GAME CONTROLLER -> keys the web pages understand
+    // ==================================================
+    // Remote: the D-pad arrives as arrow keys, OK as Enter (WebView does that).
+    // Controller: A / Start = Enter, X = Space, B = Back, the D-pad, the hat
+    // and the left stick = arrow keys (games/kq-leaderboard.js moves the
+    // highlight or passes them to the game).
+    private fun mapPadKey(code: Int): Int = when (code) {
+        KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_BUTTON_START, KeyEvent.KEYCODE_DPAD_CENTER -> KeyEvent.KEYCODE_ENTER
+        KeyEvent.KEYCODE_BUTTON_X -> KeyEvent.KEYCODE_SPACE
+        KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BUTTON_SELECT -> KeyEvent.KEYCODE_BACK
+        else -> code
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        val to = mapPadKey(event.keyCode)
+        if (to != event.keyCode) {
+            return super.dispatchKeyEvent(KeyEvent(event.downTime, event.eventTime, event.action, to, event.repeatCount, event.metaState,
+                event.deviceId, event.scanCode, event.flags, event.source))
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
+    private var stickDir = 0   // KeyEvent code of the arrow the stick / hat is held at, 0 = centre
+    override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
+        val joy = (event.source and InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK ||
+            (event.source and InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD
+        if (joy && event.action == MotionEvent.ACTION_MOVE && ::webView.isInitialized) {
+            var x = event.getAxisValue(MotionEvent.AXIS_HAT_X); var y = event.getAxisValue(MotionEvent.AXIS_HAT_Y)
+            if (kotlin.math.abs(x) < 0.5f && kotlin.math.abs(y) < 0.5f) { x = event.getAxisValue(MotionEvent.AXIS_X); y = event.getAxisValue(MotionEvent.AXIS_Y) }
+            val dir = when {
+                x <= -0.5f && kotlin.math.abs(x) >= kotlin.math.abs(y) -> KeyEvent.KEYCODE_DPAD_LEFT
+                x >= 0.5f && kotlin.math.abs(x) >= kotlin.math.abs(y) -> KeyEvent.KEYCODE_DPAD_RIGHT
+                y <= -0.5f -> KeyEvent.KEYCODE_DPAD_UP
+                y >= 0.5f -> KeyEvent.KEYCODE_DPAD_DOWN
+                else -> 0
+            }
+            if (dir != stickDir) {
+                if (stickDir != 0) webView.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, stickDir))
+                if (dir != 0) webView.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, dir))
+                stickDir = dir
+            }
+            return true
+        }
+        return super.dispatchGenericMotionEvent(event)
     }
 
     private fun installedVersionCode(): Long = try {
@@ -453,7 +510,7 @@ class MainActivity : ComponentActivity() {
         // Start AdMob + every mediation adapter (Chartboost, Unity, Liftoff,
         // DT Exchange). Their status is kept for the admin console
         // (Android.getAdNetworks) and written to Logcat (tag KidsQuizAds).
-        MobileAds.initialize(this) { st ->
+        if (!isTv) MobileAds.initialize(this) { st ->
             val o = JSONObject()
             st.adapterStatusMap.forEach { (name, s) ->
                 Log.d("KidsQuizAds", "adapter $name: ${s.initializationState} ${s.latency}ms ${s.description}")
@@ -471,7 +528,7 @@ class MainActivity : ComponentActivity() {
             if (ttsReady) tts?.language = Locale.US
         }
 
-        loadInterstitialAd()
+        if (!isTv) loadInterstitialAd()
         // Rewarded ads are no longer preloaded: Google Play Families policy does not
         // allow rewarded / opt-in ads that block play for children, and the web
         // pages no longer ask for them (they load on demand only if ever called).
@@ -579,7 +636,7 @@ class MainActivity : ComponentActivity() {
 
                         // FIXED BOTTOM BANNER (not on the login screen)
                         // (switch on/off in Admin console -> App settings)
-                        if (authMode.isNotEmpty() && bannerOn) BannerAd()
+                        if (authMode.isNotEmpty() && bannerOn && !isTv) BannerAd()
                     }
                 }
             }
@@ -1383,6 +1440,7 @@ class MainActivity : ComponentActivity() {
         // counts an ad break that happened (no ad ready = try again next time).
         @JavascriptInterface
         fun showAd(type: String): Boolean {
+            if (isTv) return false   // no ads on TV
 
             val t = type.lowercase().trim()
             val ready = when (t) {
@@ -1720,7 +1778,7 @@ class MainActivity : ComponentActivity() {
     // ==================================================
     private fun loadInterstitialAd() {
 
-        if (interstitialLoading) return
+        if (isTv || interstitialLoading) return
         interstitialLoading = true
         InterstitialAd.load(
             this,

@@ -147,6 +147,7 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
     if (cfg.pick && cfg.pick.options[pickIdx]) choice = cfg.pick.options[pickIdx]; else if (cfg.pick) { pickIdx = 0; choice = cfg.pick.options[0]; }
 
     var G = { state: 'menu', root: root, scene: $('k3scene'), best: best, choice: choice, _score: 0 };
+    try { window.KQ3D.game = G; } catch (e) {}   // current game (TV remote: kq-leaderboard.js)
     // Background music: each game gets its own generated tune (see SongMaker);
     // a game can still name an mp3 file instead (cfg.music = 'file.mp3').
     var music = null;

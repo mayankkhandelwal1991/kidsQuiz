@@ -231,13 +231,20 @@ def post_instagram(db, sec, video, caption):
     tok, user = ig_refresh(db, sec), str(sec.get('igUser') or '')
     if not tok or not user:
         raise RuntimeError('Instagram is not connected: add the Instagram user ID and token in admin → Auto-post.')
-    c = ig(tok, 'POST', user + '/media', media_type='REELS', upload_type='resumable', caption=caption[:2200], share_to_feed='true', thumb_offset='1500')   # cover = branded first scene
-    size = os.path.getsize(video)
-    with open(video, 'rb') as f:
-        r = requests.post('https://rupload.facebook.com/ig-api-upload/%s/%s' % (GV, c['id']), data=f, timeout=600,
-                          headers={'Authorization': 'OAuth ' + tok, 'offset': '0', 'file_size': str(size), 'Content-Type': 'application/octet-stream'})
-    if r.status_code >= 300 or not (r.json() if r.content else {}).get('success'):
-        raise RuntimeError('Instagram video upload failed (HTTP %d): %s' % (r.status_code, r.text[:200]))
+    size, err = os.path.getsize(video), ''
+    for attempt in range(3):   # Instagram's upload server sometimes fails for a moment ("ProcessingFailedError"): new container, try again
+        if attempt:
+            log('   Instagram upload failed, trying again in 20 s…'); time.sleep(20)
+        c = ig(tok, 'POST', user + '/media', media_type='REELS', upload_type='resumable', caption=caption[:2200], share_to_feed='true', thumb_offset='1500')   # cover = branded first scene
+        url = c.get('uri') or 'https://rupload.facebook.com/ig-api-upload/%s/%s' % (GV, c['id'])   # Instagram says where to upload
+        with open(video, 'rb') as f:
+            r = requests.post(url, data=f, timeout=600,
+                              headers={'Authorization': 'OAuth ' + tok, 'offset': '0', 'file_size': str(size), 'Content-Type': 'application/octet-stream'})
+        if r.status_code < 300 and (r.json() if r.content else {}).get('success'):
+            break
+        err = 'Instagram video upload failed (HTTP %d): %s' % (r.status_code, r.text[:200])
+    else:
+        raise RuntimeError(err)
     for _ in range(60):   # Instagram processes the video (usually 30–90 s)
         time.sleep(10)
         st = ig(tok, 'GET', c['id'], fields='status_code,status')

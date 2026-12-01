@@ -405,7 +405,8 @@ const KQ_LINKS = {
   play: 'https://play.google.com/store/apps/details?id=com.mk.kidsquiz',
   rate: 'https://play.google.com/store/apps/details?id=com.mk.kidsquiz&showAllReviews=true',
   dev: 'https://play.google.com/store/apps/developer?id=Mayank+Logic',
-  insta: 'https://www.instagram.com/kidsgames_quiz?igsh=dHVkdWVtNnFleXV1'
+  insta: 'https://www.instagram.com/kidsgames_quiz?igsh=dHVkdWVtNnFleXV1',
+  youtube: 'https://www.youtube.com/@KidsGameQuiz?sub_confirmation=1'
 };
 /* Open an external link: Android app bridge first, then a new browser tab,
    and if the browser blocks the tab, the same tab. */
@@ -508,6 +509,8 @@ function rateApp() {
 function moreGames() { kqOpenExternal(KQ_LINKS.dev); }
 
 function openInstagram() { kqOpenExternal(KQ_LINKS.insta); }
+/* YouTube channel (call behind kqParentGate). follow-us.js also remembers it was opened. */
+function openYouTube() { if (window.KQFollow) KQFollow.go(); else kqOpenExternal(KQ_LINKS.youtube); }
 
 function onRewardEarned(type, amount) { console.log(type, amount); }
 function onAdClosed(type) { console.log(type + " closed"); }
@@ -651,6 +654,7 @@ function kqOpenParents() {
       btn('teacher', '🏫', 'Teacher mode', 'Give quizzes and stories to a class, see who finished', '#e0f2fe') +
       btn('share', '📤', 'Share Kids Quiz', 'Tell other parents — opens your phone’s share menu', '#ede9fe') +
       btn('rate', '⭐', 'Rate us on Google Play', 'Your review helps other families find us', '#fef3c7') +
+      btn('youtube', '▶️', 'Kids Quiz on YouTube', 'Quiz videos and stories to watch with your child · subscribe', '#fee2e2') +
       (window.KQReport || (window.KQPlay && KQPlay.openReport) ? btn('report', '📊', 'Weekly progress report', 'Last 7 days: subjects, stories, play time · share on WhatsApp', '#dcfce7') : '') +
       btn('sound', muted ? '🔇' : '🔊', 'Sounds: ' + (muted ? 'off' : 'on'), 'Tap to turn ' + (muted ? 'on' : 'off'), '#e0f2fe') +
       (window.KQPush && KQPush.inApp() ? btn('push', KQPush.off() ? '🔕' : '🔔', 'Notifications: ' + (KQPush.off() ? 'off' : 'on'), 'News, reminders and the weekly report. Tap to turn ' + (KQPush.off() ? 'on' : 'off'), '#fef9c3') : '') +
@@ -671,6 +675,7 @@ function kqOpenParents() {
       else if (a === 'push') { KQPush.setOff(!KQPush.off()); w.remove(); kqOpenParents(); }
       else if (a === 'invite') { w.remove(); KQRef.open(); }
       else if (a === 'rate') rateApp();
+      else if (a === 'youtube') openYouTube();
       else if (a === 'report') { w.remove(); if (window.KQReport) KQReport.open(); else KQPlay.openReport(); }
       else if (a === 'kids') { w.remove(); KQProfiles.open(); }
       else if (a === 'teacher') { if (window.KQRole) KQRole.set('teacher'); location.href = (location.pathname.indexOf('/quiz/') >= 0 || location.pathname.indexOf('/stories/') >= 0 ? '../' : '') + 'teacher.html'; }

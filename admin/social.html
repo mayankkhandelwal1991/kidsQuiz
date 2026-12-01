@@ -147,7 +147,8 @@
 
       '<div class="card"><h2>🔌 Accounts</h2><p class="muted small" style="margin:0">Tokens are saved where only the daily job can read them — not even this page can show them again.</p><div class="grid2" style="margin-top:10px">' +
         '<div class="conn"><h3>📸 Instagram</h3><div class="small">' + (igOk ? '<span class="good">Connected</span> · @' + esc(META.igName || META.igUser) + ' · saved ' + dateOnly(META.igAt) + (igExp != null ? ' · token valid ' + (igExp > 0 ? igExp + ' more days (renewed automatically)' : '<span class="bad">expired</span>') : '') : '<span class="bad">Not connected</span>') + '</div>' +
-          '<label>Instagram access token (starts with IG…)</label><input type="password" id="igTok" autocomplete="new-password" placeholder="' + (igOk ? 'paste a new token to replace it' : 'IGAA…') + '">' +
+          '<label>Instagram access token (IGAA… or EAA…)</label><input type="password" id="igTok" autocomplete="new-password" placeholder="' + (igOk ? 'paste a new token to replace it' : 'IGAA… or EAA…') + '">' +
+          '<label>Instagram user ID <span style="font-weight:400">(needed for EAA… tokens; IGAA… tokens find it themselves)</span></label><input type="text" id="igId" inputmode="numeric" placeholder="1784…" value="' + esc(META.igUser || '') + '">' +
           '<div class="row"><button class="b p" id="igSave">Check & save</button></div><div class="status" id="igMsg"></div></div>' +
         '<div class="conn"><h3>▶️ YouTube</h3><div class="small">' + (ytOk ? '<span class="good">Connected</span> · ' + esc(META.ytChannel) + ' · ' + dateOnly(META.ytAt) : '<span class="bad">Not connected</span>') + '</div>' +
           '<label>OAuth client ID</label><input type="text" id="ytId" placeholder="xxxx.apps.googleusercontent.com" value="' + esc(META.ytClientId || '') + '">' +
@@ -211,13 +212,16 @@
     if (!tok) { m.innerHTML = '<span class="bad">Paste the token first.</span>'; return; }
     btn.disabled = true; m.textContent = 'Checking with Instagram…';
     try {
-      const base = /^IG/.test(tok) ? 'https://graph.instagram.com' : 'https://graph.facebook.com';
-      const r = await (await fetch(base + '/v21.0/me?fields=user_id,username&access_token=' + encodeURIComponent(tok))).json();
+      const isIG = /^IG/.test(tok), base = isIG ? 'https://graph.instagram.com' : 'https://graph.facebook.com', typed = $('igId').value.trim();
+      if (!isIG && !/^\d{6,}$/.test(typed)) throw new Error('For an EAA… token, also fill in the Instagram user ID (Instagram Studio → Connection settings, or admin/config.php → ig_user_id).');
+      // Instagram-login tokens: ask "me". Facebook-login tokens: check the token can read that Instagram account.
+      const r = await (await fetch(base + '/v21.0/' + (isIG ? 'me?fields=user_id,username' : encodeURIComponent(typed) + '?fields=id,username') + '&access_token=' + encodeURIComponent(tok))).json();
       if (r.error) throw new Error(r.error.message);
-      const user = String(r.user_id || r.id), now = Date.now();
+      if (!r.username) throw new Error('This token cannot read that Instagram account. Check the user ID.');
+      const user = String(isIG ? (r.user_id || r.id) : r.id), now = Date.now();
       await db.ref('socialSecret').update({ igToken: tok, igUser: user, igTokenAt: now });
-      await db.ref('social/meta').update({ igUser: user, igName: r.username || '', igAt: now, igTokenExp: /^IG/.test(tok) ? now + 60 * 86400000 : null });
-      META.igUser = user; META.igName = r.username; META.igAt = now; META.igTokenExp = /^IG/.test(tok) ? now + 60 * 86400000 : null;
+      await db.ref('social/meta').update({ igUser: user, igName: r.username || '', igAt: now, igTokenExp: isIG ? now + 60 * 86400000 : null });
+      META.igUser = user; META.igName = r.username; META.igAt = now; META.igTokenExp = isIG ? now + 60 * 86400000 : null;
       render(); $('igMsg').innerHTML = '<span class="good">Saved ✅ @' + esc(r.username || user) + '</span>';
     } catch (e) { m.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; btn.disabled = false; }
   }

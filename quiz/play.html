@@ -232,6 +232,22 @@
   @keyframes cheerIn { from { transform: scale(.6); opacity: 0; } }
   .qmeta { display: flex; justify-content: space-between; align-items: center; padding: 0 14px; margin: -2px 0 4px; font-weight: 800; font-size: 14px; color: var(--muted); }
   .qmeta .qscore { background: #fef3c7; color: #92400e; border-radius: 999px; padding: 1px 12px; }
+  .qmeta .qtimer { background: #e0e7ff; color: #3730a3; border-radius: 999px; padding: 1px 12px; font-variant-numeric: tabular-nums; }
+  .qmeta .qtimer.hot { background: #fee2e2; color: #b91c1c; animation: qtHot 1s ease-in-out infinite; }
+  @keyframes qtHot { 50% { transform: scale(1.12); } }
+  .tintro { background: #fff; border-radius: 26px; padding: 20px 16px; margin: 18px 14px; text-align: center; box-shadow: 0 10px 30px rgba(30,27,75,.12); }
+  .tintro h2 { margin: 6px 0 2px; font-size: 24px; line-height: 1.2; } .tintro .from { color: var(--muted); font-weight: 800; }
+  .tintro .facts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0; }
+  .tintro .facts span { background: #f5f3ff; color: #4c1d95; border-radius: 999px; padding: 5px 12px; font-weight: 800; }
+  .tintro .facts span.late { background: #fee2e2; color: #b91c1c; }
+  .rv { position: fixed; inset: 0; z-index: 60; background: rgba(30,16,70,.7); display: flex; align-items: flex-end; justify-content: center; }
+  .rv .sh { background: #fff; border-radius: 26px 26px 0 0; width: 100%; max-width: 560px; max-height: 90vh; overflow: auto; padding: 16px 14px max(18px, env(safe-area-inset-bottom)); }
+  .rv .hd { display: flex; align-items: center; gap: 8px; } .rv .hd b { flex: 1; font-size: 20px; }
+  .rv .x { border: none; background: #f3f4f6; border-radius: 12px; width: 40px; height: 40px; font-size: 17px; cursor: pointer; }
+  .rv .it { border: 2px solid #ede9fe; border-radius: 16px; padding: 10px 12px; margin-top: 8px; text-align: left; }
+  .rv .it.ok { border-color: #bbf7d0; background: #f0fdf4; } .rv .it.no { border-color: #fecaca; background: #fef2f2; }
+  .rv .it .q { font-weight: 800; font-size: 16px; line-height: 1.3; } .rv .it .a { font-weight: 700; font-size: 15px; margin-top: 4px; }
+  .rv .it .a .y { color: #b91c1c; } .rv .it .a .r { color: #15803d; }
   .btns { display: grid; gap: 10px; margin-top: 16px; }
   .btn { border: none; border-radius: 20px; padding: 14px 16px; font-size: 18px; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 5px 0 rgba(0,0,0,.18); }
   .btn.alt { background: #f1f0fb; color: var(--ink); box-shadow: 0 5px 0 #ddd6fe; }
@@ -286,8 +302,8 @@
 </div>
 
 <script src="../parent-gate.js?v=20261124a"></script>
-<script src="../quiz-shared.js?v=20261201a"></script>
-<script src="../role.js?v=20261128a"></script>
+<script src="../quiz-shared.js?v=20261201b"></script>
+<script src="../role.js?v=20261201a"></script>
 <script src="../emoji-images.js?v=20261120i"></script>
 <script src="kids-engine.js?v=20261127a"></script>
 <script src="kids-sound.js?v=20261120i"></script>
@@ -314,7 +330,7 @@ function registerQuiz(subject, level, questions) {
 window.KQ_NO_WIDGET = true;
 window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, isMuted: isSoundMuted };
 </script>
-<script src="../games/kq-leaderboard.js?v=20261201a"></script>
+<script src="../games/kq-leaderboard.js?v=20261201b"></script>
 <script src="../web-ads.js?v=20261123a"></script>
 <script>
 (function () {
@@ -495,11 +511,23 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
   // #/play/<level>/<cat>/<paper>
   function go(h) { if (location.hash === h) route(); else location.hash = h; }
   window.addEventListener('hashchange', route);
+  // Back button while a paper is being played: a guard step in the history catches it
+  function guardBack() { try { history.pushState({ kqp: 1 }, '', location.hash); } catch (e) {} }
+  window.addEventListener('popstate', () => {
+    if (playing && !playing.over && location.hash === playing.hash) { guardBack(); document.getElementById('quitModal').classList.add('on'); }
+  });
   let playing = null;
 
   function route() {
+    // Back button in the middle of a paper: stay, and ask first (answers would be lost)
+    if (playing && !playing.over && playing.hash && location.hash !== playing.hash) {
+      history.pushState(null, '', playing.hash);
+      document.getElementById('quitModal').classList.add('on');
+      return;
+    }
     const parts = (location.hash || '#/').replace(/^#\/?/, '').split('/').filter(Boolean);
-    if (playing && parts[0] !== 'play') { playing = null; }
+    if (playing && parts[0] !== 'play' && parts[0] !== 'task') { playing = null; }
+    if (parts[0] === 'task') return showTask();
     window.scrollTo(0, 0);
     if (parts[0] === 'c' && parts.length === 2) return showCats(parts[1]);
     if (parts[0] === 'c' && parts.length === 3) return showPapers(parts[1], decodeURIComponent(parts[2]));
@@ -609,7 +637,8 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     ready.then(() => {
       const qs = buildPaper(cat, level, paper);
       if (!qs.length) { $app.innerHTML = '<div class="loading">No questions here yet.</div>'; return; }
-      playing = { level, cat, paper, qs, i: 0, results: [], busy: false };
+      playing = { level, cat, paper, qs, i: 0, results: [], picked: [], busy: false, hash: location.hash };
+      guardBack();
       renderQ();
     });
   }
@@ -702,7 +731,7 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
       : '<div class="bubble"><span class="txt">' + promptHtml + '</span>' + sayBtn + '</div>';
     const sc = P.results.filter((x) => x === true).length;
     let h = '<div class="screen on"><div class="pbar"><button class="round-btn" id="quitBtn" aria-label="Quit">✕</button>' + dotsHtml() + muteBtn() + '</div>' +
-      '<div class="qmeta"><span>Question ' + (P.i + 1) + ' of ' + P.qs.length + '</span><span class="qscore">⭐ Score ' + sc + '</span></div>' +
+      '<div class="qmeta"><span>Question ' + (P.i + 1) + ' of ' + P.qs.length + '</span>' + (P.end ? '<span class="qtimer" id="qTimer">⏰ ' + mmss(P.end - Date.now()) + '</span>' : '') + '<span class="qscore">⭐ Score ' + sc + '</span></div>' +
       '<div class="qwrap">' + owl() + bubble + '</div>';
     if (q.type === 'count') {
       h += '<div class="mat" id="mat">' + q.items.map((it, i) => '<button class="ci" data-i="' + i + '">' + img(it.pic, q.items.length > 7 ? 56 : 68) + '</button>').join('') + '</div>' +
@@ -774,6 +803,7 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     if (P.busy) return;
     KidSound.unlock();
     const ok = String(id) === String(q.answer);
+    P.picked[P.i] = String(id);
     $app.querySelectorAll('.opt').forEach((b) => {
       if (b.dataset.id === String(q.answer)) { b.classList.add('ok'); b.insertAdjacentHTML('beforeend', '<span class="mark">✓</span>'); }
       else if (b === btn) { b.classList.add('no'); b.insertAdjacentHTML('beforeend', '<span class="mark">✗</span>'); }
@@ -802,10 +832,101 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
       if (isPre(P.level)) setTimeout(() => speak((msg || 'Nice try!').replace('’', "'"), { raw: false, pitch: 1.25 }), 250);
     }
     setTimeout(() => {
-      if (playing !== P) return;
+      if (playing !== P || P.over) return;
       P.i++;
       if (P.i >= P.qs.length) showResult(); else renderQ();
     }, isPre(P.level) ? 1900 : 1200);
+  }
+
+  /* ---------------- a test from the teacher (class.js -> kq_task_active) ----------------
+     Same questions for every child (seeded paper, or the teacher's own questions),
+     an optional time limit (tl minutes) and due date. The answers (1 = right, 0 = wrong,
+     - = no time left) and the time taken go to the teacher with the score. */
+  const mmss = (ms) => { const t = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+  function dueText(due) {
+    if (!due) return '';
+    const d = new Date(due), now = new Date(), day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+    const n = Math.round((day(d) - day(now)) / 864e5);
+    if (Date.now() > due) return 'late';
+    return n <= 0 ? 'Due today' : n === 1 ? 'Due tomorrow' : 'Due ' + d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+  function taskQuestions(t) {
+    if (t.type === 'custom') {
+      return (t.cq || []).filter((c) => c && c.q && c.o && c.o.length >= 2).map((c) => ({
+        type: 'pick', prompt: String(c.q), say: String(c.q),
+        options: c.o.map((o, i) => ({ id: String(i), text: String(o), say: String(o) })),
+        answer: String(c.a || 0), cols: c.o.length === 3 ? 1 : 2,
+      }));
+    }
+    return buildPaper(t.ref, +t.lv, Math.max(1, +t.p || 1));
+  }
+  function showTask() {
+    let t = null; try { t = JSON.parse(localStorage.getItem('kq_task_active') || 'null'); } catch (e) {}
+    if (!t || (t.type !== 'quiz' && t.type !== 'custom')) { go('#/'); return; }
+    const lv = +t.lv || 0; setLevelTheme(lv);
+    $app.innerHTML = '<div class="loading">' + owl('happy') + '<br>Getting your test…</div>';
+    const ready = t.type === 'quiz' && catKind(t.ref) === 'pool' ? loadPool(t.ref, lv) : Promise.resolve();
+    ready.then(() => {
+      const qs = taskQuestions(t);
+      if (!qs.length) { $app.innerHTML = '<div class="loading">This test has no questions.</div>'; return; }
+      const due = dueText(t.due);
+      $app.innerHTML = '<div class="screen on"><div class="pbar"><button class="round-btn" id="tBack" aria-label="Back">‹</button><span style="flex:1"></span>' + muteBtn() + '</div>' +
+        '<div class="tintro">' + owl('happy') + '<h2>' + esc(t.title || 'Class test') + '</h2>' + (t.tn ? '<div class="from">From ' + esc(t.tn) + '</div>' : '') +
+        '<div class="facts"><span>📝 ' + qs.length + ' questions</span>' + (t.tl ? '<span>⏰ ' + (+t.tl) + (+t.tl === 1 ? ' minute' : ' minutes') + '</span>' : '<span>⏰ No time limit</span>') +
+        (due ? '<span class="' + (due === 'late' ? 'late' : '') + '">📅 ' + (due === 'late' ? 'Late! Finish it now' : due) + '</span>' : '') + '</div>' +
+        (t.tl ? '<p class="note" style="font-weight:700;color:#6b6185;margin:0 0 12px">The clock starts when you tap Start. When the time is up, the test ends.</p>' : '') +
+        '<button class="btn" id="tStart" style="width:100%;font-size:20px">Start ▶</button></div></div>';
+      bindCommon();
+      document.getElementById('tBack').onclick = () => { location.href = t.preview ? '../teacher.html' : '../quiz-home.html'; };
+      document.getElementById('tStart').onclick = () => {
+        KidSound.unlock();
+        if (window.KQ && KQ.markStart) KQ.markStart();
+        const P = playing = { level: lv, cat: t.type === 'custom' ? 'custom' : t.ref, paper: Math.max(1, +t.p || 1), qs, i: 0, results: [], picked: [], busy: false, task: t, t0: Date.now(), end: t.tl ? Date.now() + t.tl * 60000 : 0, hash: location.hash };
+        guardBack();
+        if (P.end) P.timer = setInterval(() => {
+          if (playing !== P || P.over) { clearInterval(P.timer); return; }
+          const left = P.end - Date.now(), el = document.getElementById('qTimer');
+          if (el) { el.textContent = '⏰ ' + mmss(left); el.classList.toggle('hot', left <= 60000); }
+          if (left <= 0) { P.timeUp = true; showResult(); }
+        }, 500);
+        renderQ();
+      };
+    });
+  }
+  function showTaskResult(P) {
+    const t = P.task, total = P.qs.length, correct = P.results.filter((x) => x === true).length, secs = Math.round((Date.now() - P.t0) / 1000);
+    const a = P.qs.map((_, i) => P.results[i] === true ? '1' : P.results[i] === false ? '0' : '-').join('');
+    try { kqTaskDone(t.type, t.ref, t.lv, correct + '/' + total, { a: a.slice(0, 40), t: secs }); } catch (e) {}
+    if (t.type === 'quiz') {
+      try { setBest(P.level, P.cat, P.paper, correct); saveScoreToHistory(P.cat, P.level, correct, correct, total - correct); } catch (e) {}
+      try { if (window.KQ && KQ.submit) KQ.submit('quiz', P.cat + '__' + P.level + '__p' + P.paper, correct, { meta: { correct, wrong: total - correct, paper: P.paper, total } }); } catch (e) {}
+    }
+    const stars = starsFor(correct, total);
+    $app.innerHTML = '<div class="screen on"><div class="result">' + owl('happy') +
+      '<h2>' + (P.timeUp ? '⏰ Time’s up!' : stars >= 2 ? 'Great job!' : 'Test finished!') + '</h2><div class="stars3" id="st"><span>⭐</span><span>⭐</span><span>⭐</span></div>' +
+      '<div class="score">' + correct + ' / ' + total + ' correct</div>' +
+      '<div class="cheer">' + (t.preview ? '👀 Teacher preview: nothing was saved.' : '✅ Sent to ' + esc(t.tn || 'your teacher') + '! Time: ' + mmss(secs * 1000)) + '</div>' +
+      '<div class="btns"><button class="btn" id="seeAns">📖 See the answers</button>' +
+      '<div class="row2"><button class="btn alt" id="home">' + (t.preview ? '🏫 Teacher home' : '🏠 Home') + '</button></div></div></div></div>';
+    const st = document.querySelectorAll('#st span');
+    for (let i = 0; i < stars; i++) setTimeout(() => { st[i].classList.add('on'); KidSound.star(i); }, 500 + i * 450);
+    setTimeout(() => { KidSound.finish(); if (stars >= 2) confetti(70); }, 500 + stars * 450);
+    document.getElementById('seeAns').onclick = () => review(P);
+    document.getElementById('home').onclick = () => { location.href = t.preview ? '../teacher.html' : '../quiz-home.html'; };
+    try { if (window.KQ && KQ.adBreak) KQ.adBreak('complete'); } catch (e) {}
+  }
+  // every question with the child's answer and the right one
+  function review(P) {
+    const optText = (q, id) => { const o = (q.options || []).find((x) => String(x.id) === String(id)); return o ? (o.text != null ? img(o.text, 20) : o.pic ? img(o.pic, 26) : esc(o.say || '')) : ''; };
+    const w = document.createElement('div'); w.className = 'rv';
+    w.innerHTML = '<div class="sh"><div class="hd"><b>📖 The answers</b><button class="x" aria-label="Close">✕</button></div>' + P.qs.map((q, i) => {
+      const r = P.results[i], mine = P.picked[i], right = optText(q, q.answer);
+      return '<div class="it ' + (r === true ? 'ok' : 'no') + '"><div class="q">' + (i + 1) + '. ' + img(q.prompt, 20) + '</div><div class="a">' +
+        (r === true ? '<span class="r">✓ ' + (right || 'Right!') + '</span>' : (mine != null && optText(q, mine) ? '<span class="y">✗ ' + optText(q, mine) + '</span> · ' : r == null ? '<span class="y">Not answered</span> · ' : '<span class="y">✗</span> ') + (right ? '<span class="r">✓ ' + right + '</span>' : '')) + '</div></div>';
+    }).join('') + '</div>';
+    document.body.appendChild(w);
+    const close = () => w.remove();
+    w.querySelector('.x').onclick = close; w.onclick = (e) => { if (e.target === w) close(); };
   }
 
   // "Great Job! You got 8 out of 10 correct!" — a cheerful line for every score
@@ -816,6 +937,11 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
   }
   function showResult() {
     const P = playing;
+    P.over = true;
+    if (P.timer) clearInterval(P.timer);
+    if (history.state && history.state.kqp) history.back();   // drop the guard step (same address, nothing reloads)
+    document.getElementById('quitModal').classList.remove('on');
+    if (P.task) return showTaskResult(P);
     const total = P.qs.length;
     const correct = P.results.filter((x) => x === true).length;
     const wrong = total - correct;
@@ -836,7 +962,8 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
       '<div class="score">' + correct + ' / ' + total + ' correct</div>' +
       '<div class="cheer">' + esc(cheerLine(correct, total)) + '</div>' +
       '<div class="btns">' + (correct / total >= 0.8 && window.KQPlay && KQPlay.certificate ? '<button class="btn" id="cert" style="background:linear-gradient(135deg,#f59e0b,#ec4899)">🎓 Get your certificate</button>' : '') + (P.paper < n ? '<button class="btn" id="nextP">Next quiz ▶</button>' : nextCat ? '<button class="btn" id="nextC">Next quiz: ' + esc(nextCat.title) + ' ▶</button>' : '') +
-      '<div class="row2"><button class="btn alt" id="again">↻ Play again</button><button class="btn alt" id="papers">📄 Papers</button></div>' +
+      '<div class="row2"><button class="btn alt" id="again">↻ Play again</button><button class="btn alt" id="seeAns">📖 See answers</button></div>' +
+      '<div class="row2"><button class="btn alt" id="papers">📄 Papers</button></div>' +
       '<div class="row2"><button class="btn alt" id="topics">📚 Topics</button><button class="btn alt" id="board">🏆 Leaderboard</button></div></div></div>' +
       '<div class="ad-slot" id="adSlot"></div></div>';
     $app.innerHTML = h;
@@ -852,6 +979,7 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     };
     const nc = document.getElementById('nextC'); if (nc) nc.onclick = () => go('#/c/' + P.level + '/' + encodeURIComponent(nextCat.id));
     document.getElementById('again').onclick = () => { playing = null; route(); };
+    document.getElementById('seeAns').onclick = () => review(P);
     document.getElementById('papers').onclick = () => go(base);
     document.getElementById('topics').onclick = () => go('#/c/' + P.level);
     document.getElementById('board').onclick = () => { location.href = '../leaderboard.html?cat=quiz'; };
@@ -863,7 +991,9 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
   document.getElementById('leaveBtn').onclick = () => {
     document.getElementById('quitModal').classList.remove('on');
     const P = playing; playing = null;
+    if (P && P.timer) clearInterval(P.timer);
     try { speechSynthesis.cancel(); } catch (e) {}
+    if (P && P.task) { location.href = P.task.preview ? '../teacher.html' : '../quiz-home.html'; return; }
     go(P ? '#/c/' + P.level + '/' + encodeURIComponent(P.cat) : '#/');
   };
 

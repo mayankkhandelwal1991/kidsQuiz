@@ -12,7 +12,8 @@
      kq_class_reqs   [{code, tn, cn, at}]  requests waiting for the teacher
      kq_class_seen   {code: newest task id seen}
    Firebase: classes/<code>/{owner,name,tn,members/<player>,requests/<player>},
-             tasks/<code>/<id>/{type,lv,ref,title,tn,pub,done/<player>{n,s,at}},
+             tasks/<code>/<id>/{type: quiz|story|custom, lv, ref, title, tn, pub, p (paper), tl (minutes),
+                            due (ms), cq (custom questions [{q,o:[..],a}]), done/<player>{n,s,at,a,t}},
              tdir/<code>{k,tn,cn}  (classes a teacher lets students find by name)
    ============================================================ */
 (function () {
@@ -174,9 +175,26 @@
   }
 
   /* ---------- home: class tests ---------- */
+  // quizzes and the teacher's own questions open as a test (same paper for everyone, timer, due date)
   function go(code, id, t) {
-    if (typeof kqTaskStart === 'function') kqTaskStart({ code: code, id: id, type: t.type, ref: t.ref, lv: t.lv });
-    location.href = BASE + (t.type === 'story' ? 'stories/index.html#/s/' + encodeURIComponent(t.ref) : 'quiz/play.html#/c/' + t.lv + '/' + encodeURIComponent(t.ref));
+    if (typeof kqTaskStart === 'function') kqTaskStart({ code: code, id: id, type: t.type, ref: t.ref, lv: t.lv, p: t.p || 0, tl: t.tl || 0, due: t.due || 0, title: t.title || '', tn: t.tn || '', cq: t.type === 'custom' ? (t.cq || []) : null });
+    location.href = BASE + (t.type === 'story' ? 'stories/index.html#/s/' + encodeURIComponent(t.ref) : 'quiz/play.html#/task');
+  }
+  /* a notification tap: quiz-home.html#task/<code>/<id> opens that test (or its ranking when done) */
+  function openTask(code, id) {
+    if (!CODE.test(code) || !/^[A-Za-z0-9_\-]{1,40}$/.test(id)) return Promise.resolve(false);
+    return ready().then(function () { return db().ref('tasks/' + code + '/' + id).once('value'); }).then(function (s) {
+      var t = s.val(); if (!t) { toast('This test was removed by the teacher.'); return false; }
+      var k = me().key;
+      if (t.done && t.done[k]) { if (t.pub) rankSheet(t); else toast('✅ You already finished “' + t.title + '”: ' + (t.done[k].s || '✓')); return true; }
+      go(code, id, t); return true;
+    }).catch(function () { return false; });
+  }
+  function dueTag(t, done) {
+    if (!t.due) return '';
+    if (!done && Date.now() > t.due) return ' · <b style="color:#fde047">⚠️ Late</b>';
+    var d = new Date(t.due), n = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())) / 864e5);
+    return ' · 📅 ' + (n <= 0 ? 'today' : n === 1 ? 'tomorrow' : d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric' }));
   }
   function lvLabel(l) { try { return typeof classLabel === 'function' ? classLabel(l) : ''; } catch (e) { return ''; } }
   function renderHome(el) {
@@ -206,13 +224,13 @@
           cs.forEach(function (c) { if (!seen[c] || (newest[c] && newest[c] > seen[c])) seen[c] = newest[c] || '0'; });
           setJ('kq_class_seen', seen);
           try { if (window.Android && Android.watchClasses) Android.watchClasses(JSON.stringify(cs.map(function (c) { return { code: c, tn: (names[c] && names[c].tn) || '', last: seen[c] || '' }; }))); } catch (e) {}
-          var multi = cs.length > 1, allTodo = items.filter(function (x) { return !x.done; }), allDone = items.filter(function (x) { return x.done; });
+          var multi = cs.length > 1, allTodo = items.filter(function (x) { return !x.done; }).sort(function (a, b) { return ((a.t.due || 9e15) - (b.t.due || 9e15)) || (a.id < b.id ? 1 : -1); }), allDone = items.filter(function (x) { return x.done; });
           var todo = allTodo.slice(0, 4), done = allDone.slice(0, 3);
           var tn = (names[cs[0]] && names[cs[0]].tn) || (items[0] && items[0].t.tn) || '';
           var row = function (x, i) {
-            var t = x.t, ic = t.type === 'story' ? '📖' : '📝';
+            var t = x.t, ic = t.type === 'story' ? '📖' : t.type === 'custom' ? '✍️' : '📝';
             return '<div class="kqc-test' + (x.done ? ' d' : '') + '">' +
-              '<button type="button" class="kqc-tb" data-go="' + i + '"><span>' + (x.done ? '✅' : ic) + '</span><b>' + esc(t.title) + '<small>' + (t.type === 'story' ? 'Story' : 'Test') + (multi ? ' · ' + esc(t.tn || (names[x.code] && names[x.code].tn) || 'Class ' + x.code) : (lvLabel(t.lv) && t.type !== 'story' ? ' · ' + esc(lvLabel(t.lv)) : '')) + (x.done ? ' · You got ' + esc(x.my.s || '✓') : '') + '</small></b>' + (x.done ? '' : '<i>' + (fresh.indexOf(x) >= 0 ? 'NEW' : 'Go ›') + '</i>') + '</button>' +
+              '<button type="button" class="kqc-tb" data-go="' + i + '"><span>' + (x.done ? '✅' : ic) + '</span><b>' + esc(t.title) + '<small>' + (t.type === 'story' ? 'Story' : 'Test') + (multi ? ' · ' + esc(t.tn || (names[x.code] && names[x.code].tn) || 'Class ' + x.code) : (lvLabel(t.lv) && t.type !== 'story' ? ' · ' + esc(lvLabel(t.lv)) : '')) + (x.done ? ' · You got ' + esc(x.my.s || '✓') : (t.tl ? ' · ⏰ ' + (+t.tl) + ' min' : '') + dueTag(t, false)) + '</small></b>' + (x.done ? '' : '<i>' + (fresh.indexOf(x) >= 0 ? 'NEW' : 'Go ›') + '</i>') + '</button>' +
               (t.pub ? '<button type="button" class="kqc-rb" data-rk="' + i + '" aria-label="Ranking">🏆</button>' : '') + '</div>';
           };
           var shown = todo.concat(done);
@@ -248,5 +266,5 @@
     '.kqc-all{width:100%;margin-top:10px}.kqc-rb{border:none;border-radius:16px;background:#fef3c7;font-size:22px;width:50px;cursor:pointer}';
   function css() { if (document.getElementById('kqcCss')) return; var s = document.createElement('style'); s.id = 'kqcCss'; s.textContent = CSS; document.head.appendChild(s); }
 
-  window.KQClass = { codes: codes, list: list, remember: remember, joinByCode: joinByCode, openJoin: openJoin, renderHome: renderHome, rankSheet: rankSheet, ranking: ranking, search: search, request: request };
+  window.KQClass = { openTask: openTask, codes: codes, list: list, remember: remember, joinByCode: joinByCode, openJoin: openJoin, renderHome: renderHome, rankSheet: rankSheet, ranking: ranking, search: search, request: request };
 })();

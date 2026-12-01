@@ -15,8 +15,8 @@ import java.net.URLEncoder
  * "New test from Mrs Sharma" without a server: the page (class.js -> Android.watchClasses)
  * saves the class codes this child is in and the newest test it has already seen.
  * Every ~3 hours the phone reads tasks/<code> (public in the Firebase rules, newest only)
- * and shows a notification for a newer test. Tapping it opens the home page, where the
- * test is waiting under "My class". Nothing is sent when notifications are off.
+ * and shows a notification for a newer test. Tapping it opens that test straight away
+ * (quiz-home.html#task/<code>/<id>). Nothing is sent when notifications are off.
  */
 object ClassWatch {
     const val ACTION = "com.mk.kidsquiz.CLASS_CHECK"
@@ -85,7 +85,7 @@ object ClassWatch {
                     val t = tasks.getJSONObject(key)
                     val who = t.optString("tn").ifBlank { o.optString("tn") }.ifBlank { "your teacher" }.take(20)
                     val what = if (t.optString("type") == "story") "story" else "test"
-                    MyFirebaseMessagingService.showLocal(ctx, "homework", "📝 New $what from $who", t.optString("title").take(60) + " — tap to start", "quiz-home.html", code.hashCode())
+                    MyFirebaseMessagingService.showLocal(ctx, "homework", "📝 New $what from $who", t.optString("title").take(60) + " — tap to start", "quiz-home.html#task/$code/$key", code.hashCode())
                 }
                 if (last.isEmpty() || key > last) { o.put("last", key); changed = true }
             } catch (e: Exception) { }

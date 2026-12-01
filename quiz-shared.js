@@ -660,6 +660,7 @@ function kqOpenParents() {
       (window.KQPush && KQPush.inApp() ? btn('push', KQPush.off() ? '🔕' : '🔔', 'Notifications: ' + (KQPush.off() ? 'off' : 'on'), 'News, reminders and the weekly report. Tap to turn ' + (KQPush.off() ? 'on' : 'off'), '#fef9c3') : '') +
       btn('friends', kqFriendsOff() ? '🚫' : '👫', 'Play with friends: ' + (kqFriendsOff() ? 'off' : 'on'), 'Online games with friends (no chat). Tap to turn ' + (kqFriendsOff() ? 'on' : 'off') + ' for this child', '#e0f2fe') +
       (window.KQRef ? btn('invite', '🎁', 'Invite a family', 'Both families get bonus coins · or enter a code', '#fef3c7') : '') +
+      (window.KQTour ? btn('tour', '🧭', 'App tour', 'Switch child, Teacher mode, classes and more', '#ede9fe') : '') +
       (window.KQOnboard && KQOnboard.promise ? btn('promise', '🤝', 'Our promise to parents', 'No chat, no real money, child-safe ads', '#f0fdf4') : '') +
       btn('privacy', '🔒', 'Privacy policy', 'What we collect and why', '#f3f4f6') +
       '<div style="margin-top:14px;background:#f0fdf4;border-radius:18px;padding:12px 14px;font-size:14px;font-weight:600;color:#166534;line-height:1.4">' +
@@ -671,6 +672,7 @@ function kqOpenParents() {
       if (a === 'close') w.remove();
       else if (a === 'share') shareApp();
       else if (a === 'friends') { try { localStorage.setItem('kq_friends_off', kqFriendsOff() ? '0' : '1'); } catch (er) {} w.remove(); kqOpenParents(); }
+      else if (a === 'tour') { w.remove(); KQTour.open(); }
       else if (a === 'promise') { w.remove(); KQOnboard.promise(true); }
       else if (a === 'push') { KQPush.setOff(!KQPush.off()); w.remove(); kqOpenParents(); }
       else if (a === 'invite') { w.remove(); KQRef.open(); }
@@ -691,15 +693,18 @@ function kqOpenParents() {
    when they finish that quiz/story, report it (first name + score).
    ============================================ */
 function kqTaskStart(t) { try { localStorage.setItem('kq_task_active', JSON.stringify(t)); } catch (e) {} }
-function kqTaskDone(type, ref, lv, score) {
+function kqTaskDone(type, ref, lv, score, extra) {   // extra (teacher tests): { a: '1101…' answers, t: seconds }
   let t = null; try { t = JSON.parse(localStorage.getItem('kq_task_active') || 'null'); } catch (e) {}
   if (!t || t.type !== type || t.ref !== ref || (type === 'quiz' && +t.lv !== +lv)) return;
-  if (window.KQRole && KQRole.isTeacher()) return;   // teacher preview
+  if (t.preview || (window.KQRole && KQRole.isTeacher())) return;   // teacher preview
   try { if (window.KQEvents) KQEvents.log('homework_finished', 'homework-' + type); } catch (e) {}
   const go = function () {
     try {
       const u = KQ.user(), nm = String(u.name || 'Player').split(' ')[0].slice(0, 14);
-      firebase.database().ref('tasks/' + t.code + '/' + t.id + '/done/' + u.key).set({ n: nm, at: Date.now(), s: String(score == null ? '' : score).slice(0, 12) })
+      const rec = { n: nm, at: Date.now(), s: String(score == null ? '' : score).slice(0, 12) };
+      if (extra && extra.a) rec.a = String(extra.a).slice(0, 40);
+      if (extra && extra.t > 0) rec.t = Math.round(extra.t);
+      firebase.database().ref('tasks/' + t.code + '/' + t.id + '/done/' + u.key).set(rec)
         .then(function () { try { localStorage.removeItem('kq_task_active'); } catch (e) {} }).catch(function () {});
     } catch (e) {}
   };

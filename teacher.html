@@ -13,7 +13,13 @@
   · Classes: make a class code, share it, accept join requests, give a test
     (quiz or story) with an optional ranking for students, see who finished.
   · Quizzes / Stories: preview anything (nothing is scored) or give it to a class.
-  · Results: every test of every class.
+  · Results: every test of every class; per test the score, time taken and every
+    answer (✓/✗ per question), the hardest questions, and a WhatsApp reminder.
+  · A test can have a time limit (tl, minutes), a due date (due), a fixed paper (p:
+    every child gets the same questions) or the teacher's own questions (type custom,
+    cq [{q, o:[…], a}]; saved for reuse in teachers/<uid>/tests).
+  · Pages are #classes, #class/<code>, #quizzes, #stories, #results, #write[/<id>]:
+    the phone's back button goes back one page, and closes an open sheet first.
   The teacher's classes are kept with their Google account, so they show on any
   phone and after switching child profiles:  teachers/<uid>/{name, classes/<code>{n,at}}
   Firebase: classes/<code>/{owner,name,tn,members,requests}, tasks/<code>/<id>/{…,pub,done},
@@ -75,6 +81,21 @@
   .dock button { border: none; background: none; border-radius: 16px; padding: 6px 0; display: flex; flex-direction: column; align-items: center; gap: 1px; color: #6b7280; font-weight: 800; font-size: 12px; cursor: pointer; }
   .dock button i { font-style: normal; font-size: 22px; } .dock button.on { background: #ede9fe; color: #5b21b6; }
   .kqfx-mute.solo { display: none !important; }
+  .opts3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 8px; } .opts3 label { font-size: 12px; font-weight: 800; color: #6b7280; } .opts3 select { width: 100%; }
+  .chipx { display: inline-block; background: #ede9fe; color: #4c1d95; border-radius: 999px; padding: 0 8px; font-size: 12px; font-weight: 800; margin-left: 4px; }
+  .chipx.late { background: #fee2e2; color: #b91c1c; }
+  .ans { display: inline-flex; gap: 2px; flex-wrap: wrap; } .ans i { font-style: normal; width: 16px; height: 16px; border-radius: 4px; font-size: 10px; line-height: 16px; text-align: center; color: #fff; font-weight: 800; }
+  .ans i.y { background: #16a34a; } .ans i.n { background: #dc2626; } .ans i.s { background: #d1d5db; }
+  .qa { margin-top: 6px; } .qa .r { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-weight: 700; font-size: 14px; }
+  .qa .r b { width: 34px; } .qa .r .bar { flex: 1; height: 12px; background: #f3f4f6; border-radius: 6px; overflow: hidden; } .qa .r .bar i { display: block; height: 100%; background: #16a34a; }
+  .qa .r.hard .bar i { background: #ef4444; } .qa .r span { min-width: 56px; text-align: right; } .qa .qt { font-size: 13px; color: #374151; font-weight: 700; margin: 2px 0 0 42px; }
+  .wq { border: 2px solid #ede9fe; border-radius: 16px; padding: 10px; margin-top: 10px; }
+  .wq .h { display: flex; align-items: center; gap: 8px; font-weight: 800; color: #5b21b6; } .wq .h span { flex: 1; }
+  .wq textarea { width: 100%; border: 2px solid #ddd6fe; border-radius: 12px; padding: 8px 10px; font: 700 15px 'Baloo 2', system-ui, sans-serif; color: #1e1b4b; min-height: 54px; resize: vertical; margin-top: 6px; }
+  .wq .o { display: flex; align-items: center; gap: 8px; margin-top: 6px; } .wq .o input[type=text] { flex: 1; min-width: 0; }
+  .wq .o input[type=radio] { width: 22px; height: 22px; accent-color: #16a34a; flex: 0 0 auto; }
+  .stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; } .stat div { background: #f5f3ff; border-radius: 14px; padding: 8px; text-align: center; }
+  .stat b { display: block; font-size: 22px; color: #4338ca; } .stat small { font-weight: 800; color: #6b7280; font-size: 12px; }
 </style>
 </head>
 <body>
@@ -86,17 +107,17 @@
   <button type="button" data-v="results"><i>📊</i>Results</button>
 </nav>
 <script src="parent-gate.js?v=20261124a"></script>
-<script src="quiz-shared.js?v=20261201a"></script>
+<script src="quiz-shared.js?v=20261201b"></script>
 <script src="quiz/kids-engine.js?v=20261127a"></script>
 <script>
 window.isGuestUser = false;
 (function () { const a = getCachedAuth(); if (a && a.name) currentUser = a.name; else if (getCachedGuest()) { window.isGuestUser = true; currentUser = 'Guest'; } else location.href = 'quiz2.html'; })();
 window.KQ_NO_WIDGET = true;
 </script>
-<script src="role.js?v=20261128a"></script>
+<script src="role.js?v=20261201a"></script>
 <script>try { if (!KQRole.isTeacher()) KQRole.set('teacher'); } catch (e) {}</script>
 <script src="push.js?v=20261201a"></script>
-<script src="games/kq-leaderboard.js?v=20261201a"></script>
+<script src="games/kq-leaderboard.js?v=20261201b"></script>
 <script>
 (function () {
   'use strict';
@@ -104,7 +125,7 @@ window.KQ_NO_WIDGET = true;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const LEVELS = [0, -1, 1, 2, 3, 4, 5];
   const CODE = /^[A-Z0-9]{6}$/;
-  let STORIES = [], me = null, CLASSES = [], TNAME = '';
+  let STORIES = [], me = null, CLASSES = [], TNAME = '', TESTS = {};
   const db = () => firebase.database();
   const APP_LINK = 'https://play.google.com/store/apps/details?id=com.mk.kidsquiz';
   const joinMsg = (code) => 'Join my class on Kids Quiz. Open the app, tap ＋ on "My class" (or More > Join my teacher’s class) and enter code ' + code + '.\n' + APP_LINK;
@@ -129,6 +150,7 @@ window.KQ_NO_WIDGET = true;
     return db().ref('teachers/' + uid).once('value').then((s) => {
       const v = s.val() || {}, cl = v.classes || {}, loc = localCodes();
       TNAME = v.name || (localStorage.getItem('kq_teacher_name') || '').trim();
+      TESTS = v.tests || {};
       const missing = Object.keys(loc).filter((c) => !cl[c]);
       return Promise.all(missing.map((code) => db().ref('classes/' + code).once('value').then((cs) => {
         const x = cs.val();
@@ -151,8 +173,9 @@ window.KQ_NO_WIDGET = true;
     g.innerHTML = '<div class="gc"><h2 style="margin:0">Your first test in 2 minutes</h2><p class="note">Four quick steps:</p>' +
       st(1, '1f511', 'Make a class code', 'Give your class a name and tap “Make a class code”.') +
       st(2, '1f4ac', 'Share it on WhatsApp', 'Children join with the code, or find you by name and send a request.') +
-      st(3, '1f4dd', 'Give a quiz or a story', 'Children see it on their home screen and get a notification.') +
-      st(4, '2705', 'See who finished', 'First names and scores. Switch on the ranking if you like.') +
+      st(3, '1f4dd', 'Give a quiz, a story or your own questions', 'Add a time limit and a due date. Children get a notification.') +
+      st(4, '2705', 'See every answer', 'Scores, time taken and the hardest questions. Remind late children on WhatsApp.') +
+      '<p class="note" style="margin-top:10px">🧒 Switch back to Student mode any time with the switch at the top.</p>' +
       '<input id="gName" maxlength="20" placeholder="Your name for students, e.g. Mrs Sharma" style="width:100%;margin-top:12px" value="' + esc(TNAME) + '">' +
       '<button class="btn g" id="gGo" style="width:100%;margin-top:10px;font-size:18px">Let’s start ›</button></div>';
     document.body.appendChild(g);
@@ -168,11 +191,51 @@ window.KQ_NO_WIDGET = true;
   }
 
   /* ---------------- views ---------------- */
-  let VIEW = 'classes';
+  let VIEW = 'classes', MOVED = false;
   function setDock(v) { VIEW = v; document.querySelectorAll('#dock [data-v]').forEach((b) => b.classList.toggle('on', b.dataset.v === v)); window.scrollTo(0, 0); }
-  document.querySelectorAll('#dock [data-v]').forEach((b) => b.onclick = () => { const v = b.dataset.v; if (!me) return; ({ classes: home, quizzes: quizzes, stories: stories, results: results })[v](); });
+  // every page has its own #address, so the phone's back button goes back one page
+  function nav(h) { MOVED = true; if (location.hash === h) render(); else location.hash = h; }
+  function render() {
+    const h = location.hash || '', m = h.match(/^#class\/([A-Z0-9]{6})$/), w = h.match(/^#write(?:\/([A-Za-z0-9_\-]+))?$/);
+    if (m) return openClass(m[1]);
+    if (w) return writer(w[1] || '');
+    if (h === '#quizzes') return quizzes();
+    if (h === '#stories') return stories();
+    if (h === '#results') return results();
+    return home();
+  }
+  window.addEventListener('hashchange', () => { if (me && !/^#give\//.test(location.hash)) render(); });
+  const goBack = () => { if (MOVED && history.length > 1) history.back(); else nav('#classes'); };
+  // sheets: the back button closes an open sheet first
+  function sheetOpen(w) { w.classList.add('ov'); document.body.appendChild(w); history.pushState({ ov: 1 }, ''); }
+  function sheetClose(w, then) {
+    if (!w.isConnected) { if (then) then(); return; }
+    w.remove();
+    if (history.state && history.state.ov) { if (then) window.addEventListener('popstate', () => setTimeout(then, 0), { once: true }); history.back(); }
+    else if (then) then();
+  }
+  window.addEventListener('popstate', () => { const o = document.querySelectorAll('.guide.ov'); if (o.length) o[o.length - 1].remove(); });
+  document.querySelectorAll('#dock [data-v]').forEach((b) => b.onclick = () => { if (me) nav('#' + b.dataset.v); });
   const head = (t, back) => '<div class="bar">' + (back ? '<button class="rb" id="back" aria-label="Back">‹</button>' : '') + '<h1>' + t + '</h1></div>' + (back ? '' : (window.KQRole ? KQRole.toggleHtml() : ''));
-  const bind = () => { if (window.KQRole) KQRole.bindToggle($app); };
+  const bind = () => { if (window.KQRole) KQRole.bindToggle($app); const b = document.getElementById('back'); if (b) b.onclick = goBack; };
+
+  /* time limit, due date and paper: the same three choices wherever a test is given */
+  const TL = [0, 5, 10, 15, 20, 30], DUE = [['', 'No due date'], ['0', 'Today'], ['1', 'Tomorrow'], ['3', 'In 3 days'], ['7', 'In a week']];
+  function extrasHtml(pre, quiz) {
+    return '<div class="opts3">' +
+      '<label>⏰ Time limit<select id="' + pre + 'tl">' + TL.map((m) => '<option value="' + m + '"' + (m === 10 ? ' selected' : '') + '>' + (m ? m + ' minutes' : 'No limit') + '</option>').join('') + '</select></label>' +
+      '<label>📅 Finish by<select id="' + pre + 'due">' + DUE.map((d) => '<option value="' + d[0] + '"' + (d[0] === '1' ? ' selected' : '') + '>' + d[1] + '</option>').join('') + '</select></label>' +
+      (quiz ? '<label>📄 Paper<select id="' + pre + 'p">' + Array.from({ length: 10 }, (_, i) => '<option value="' + (i + 1) + '">Paper ' + (i + 1) + '</option>').join('') + '</select></label>' : '<span></span>') + '</div>';
+  }
+  function extrasOf(root, pre) {
+    const v = (id) => { const e = root.querySelector('#' + pre + id); return e ? e.value : ''; };
+    const out = { tl: +v('tl') || 0, p: +v('p') || 0, due: 0 };
+    if (v('due') !== '') { const d = new Date(); d.setDate(d.getDate() + (+v('due'))); d.setHours(23, 59, 0, 0); out.due = d.getTime(); }
+    return out;
+  }
+  function dueTxt(due) { if (!due) return ''; const late = Date.now() > due; return '<span class="chipx' + (late ? ' late' : '') + '">📅 ' + (late ? 'ended ' : 'by ') + new Date(due).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) + '</span>'; }
+  const fmtT = (sec) => sec ? Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0') : '';
+  const pct = (s) => { const m = String(s || '').match(/^(\d+)\s*\/\s*(\d+)/); return m && +m[2] ? +m[1] / +m[2] : null; };
 
   function needSignIn() {
     $app.innerHTML = head('🏫 Teacher mode') + '<div class="card"><h2>Sign in with Google first</h2><p class="note">Teacher mode keeps your classes safe with your Google account, so they are on every phone you use. Go to student mode, open the ☰ menu → Sign in (a grown-up question comes first), then switch to Teacher mode.</p>' +
@@ -188,9 +251,9 @@ window.KQ_NO_WIDGET = true;
       '<div class="card"><h2>How students get your test</h2><p class="note">1. Share the class code (WhatsApp button inside the class).<br>2. In the app the child taps <b>＋ Join my teacher’s class</b> (More menu) and types the code, or finds you by name and sends a request you accept.<br>3. When you give a test it appears on their home screen under <b>My class</b>, with a notification on the phone.<br>4. You see who finished and their score; switch on the ranking to show it to the class.</p></div>' +
       '<div class="card"><h2>Your name for students</h2><p class="note">Shown with every test: “From ' + esc(TNAME || 'your teacher') + '”.</p><div class="row"><input id="tname" maxlength="20" value="' + esc(TNAME) + '" placeholder="e.g. Mrs Sharma"><button class="btn l" id="tsave">Save</button><button class="btn l" id="tguide">How it works</button></div></div>';
     bind();
-    $app.querySelectorAll('[data-c]').forEach((b) => b.onclick = () => openClass(b.dataset.c));
+    $app.querySelectorAll('[data-c]').forEach((b) => b.onclick = () => nav('#class/' + b.dataset.c));
     document.getElementById('tsave').onclick = () => { const n = document.getElementById('tname').value.replace(/\s+/g, ' ').trim().slice(0, 20); saveName(n).then(() => { toast('Saved'); home(); }); };
-    document.getElementById('tguide').onclick = () => { try { localStorage.removeItem('kq_teacher_guide'); } catch (e) {} guide(home); };
+    document.getElementById('tguide').onclick = () => { try { localStorage.removeItem('kq_teacher_guide'); } catch (e) {} guide(render); };
     document.getElementById('make').onclick = () => {
       const name = document.getElementById('cname').value.trim().slice(0, 40), msg = document.getElementById('msg');
       let code = ''; const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; for (let i = 0; i < 6; i++) code += A[Math.floor(Math.random() * A.length)];
@@ -201,7 +264,7 @@ window.KQ_NO_WIDGET = true;
         .then(() => TNAME ? db().ref('classes/' + code + '/tn').set(TNAME) : null)
         .then(() => db().ref('teachers/' + me.uid + '/classes/' + code).set({ n: name || '', at: Date.now() }))
         .then(() => {
-          CLASSES.unshift({ code, name, at: Date.now() }); saveLocal(); ev('teacher_class_created'); try { if (window.KQPush) KQPush.sync(); } catch (e) {} openClass(code);
+          CLASSES.unshift({ code, name, at: Date.now() }); saveLocal(); ev('teacher_class_created'); try { if (window.KQPush) KQPush.sync(); } catch (e) {} nav('#class/' + code);
         }).catch((e) => { msg.textContent = /permission/i.test(e.message || '') ? 'Teacher mode is not switched on yet: the app owner needs to publish the new Firebase rules.' : 'Could not make the code. Check the internet and try again.'; });
     };
   }
@@ -214,13 +277,13 @@ window.KQ_NO_WIDGET = true;
       '<div class="card"><div class="code">' + esc(code) + '</div><p class="note">' + esc(info.name || '') + '</p><div class="row"><button class="btn wa" id="shareWA">Share on WhatsApp</button><button class="btn l" id="share">📤 Other apps</button></div>' +
       '<label class="sw"><input type="checkbox" id="find"><span>Students can find this class by my name<small>For children who don’t have the code: they send a request and you accept it here.</small></span></label></div>' +
       '<div class="card" id="reqCard" style="display:none"><h2>Join requests <i class="bd" id="reqN"></i></h2><div id="reqs"></div></div>' +
-      '<div class="card"><h2>Give a test</h2><div class="row"><select id="type"><option value="quiz">🎯 Quiz</option><option value="story">📖 Story</option></select>' +
-      '<select id="lv">' + levelOptions(1) + '</select><select id="what"></select></div>' +
+      '<div class="card"><h2>Give a test</h2><div class="row"><select id="type"><option value="quiz">🎯 Quiz</option><option value="custom">✍️ My own questions</option><option value="story">📖 Story</option></select>' +
+      '<select id="lv">' + levelOptions(1) + '</select><select id="what"></select></div><div id="xtra"></div>' +
       '<label class="sw"><input type="checkbox" id="pub"><span>🏆 Show the ranking to students<small>Who came first and who got how many. You can change it later.</small></span></label>' +
       '<div class="row"><button class="btn l" id="prev">👀 Preview</button><button class="btn g" id="give">Give to the class</button></div><p class="note" id="gmsg"></p></div>' +
       '<div class="card"><h2>Tests</h2><div id="tasks"><p class="empty">Loading…</p></div></div>' +
       '<div class="card"><h2>Students <i class="bd" id="memN" style="background:#7c3aed"></i></h2><div class="kids" id="mems"><span class="m">Loading…</span></div></div>';
-    document.getElementById('back').onclick = home;
+    bind();
     document.getElementById('shareWA').onclick = () => shareWA(joinMsg(code));
     document.getElementById('share').onclick = () => shareAny(joinMsg(code));
     const find = document.getElementById('find');
@@ -233,35 +296,49 @@ window.KQ_NO_WIDGET = true;
     };
     const typeEl = document.getElementById('type'), lvEl = document.getElementById('lv'), whatEl = document.getElementById('what');
     function fill() {
-      const lv = +lvEl.value;
-      if (typeEl.value === 'quiz') whatEl.innerHTML = quizCategoriesFor(lv).map((c) => '<option value="' + esc(c.id) + '">' + esc(c.icon + ' ' + c.title) + '</option>').join('');
+      const lv = +lvEl.value, ty = typeEl.value;
+      lvEl.style.display = ty === 'custom' ? 'none' : '';
+      document.getElementById('xtra').innerHTML = ty === 'story' ? '' : extrasHtml('c', ty === 'quiz');
+      if (ty === 'custom') { const ids = myTests(); whatEl.innerHTML = ids.map((id) => '<option value="' + esc(id) + '">✍️ ' + esc(TESTS[id].t) + ' (' + TESTS[id].q.length + ')</option>').join('') + '<option value="+new">＋ Write new questions…</option>'; }
+      else if (ty === 'quiz') whatEl.innerHTML = quizCategoriesFor(lv).map((c) => '<option value="' + esc(c.id) + '">' + esc(c.icon + ' ' + c.title) + '</option>').join('');
       else whatEl.innerHTML = STORIES.filter((s) => s.level === lv).map((s) => '<option value="' + esc(s.id) + '">' + esc(s.title.replace(/\{name\}/g, '…')) + '</option>').join('') || '<option value="">(none)</option>';
     }
     typeEl.onchange = lvEl.onchange = fill; fill();
-    document.getElementById('prev').onclick = () => { if (whatEl.value) preview({ type: typeEl.value, lv: +lvEl.value, ref: whatEl.value }); };
+    whatEl.onchange = () => { if (whatEl.value === '+new') nav('#write'); };
+    const item = () => typeEl.value === 'custom' ? customItem(whatEl.value) : { type: typeEl.value, lv: +lvEl.value, ref: whatEl.value, title: whatEl.options[whatEl.selectedIndex].text };
+    document.getElementById('prev').onclick = () => { if (whatEl.value === '+new') return nav('#write'); if (whatEl.value) preview(Object.assign(item(), extrasOf($app, 'c'))); };
     document.getElementById('give').onclick = () => {
       if (!whatEl.value) return;
-      giveTo(code, { type: typeEl.value, lv: +lvEl.value, ref: whatEl.value, title: whatEl.options[whatEl.selectedIndex].text }, document.getElementById('pub').checked)
+      if (whatEl.value === '+new') return nav('#write');
+      giveTo(code, item(), document.getElementById('pub').checked, extrasOf($app, 'c'))
         .then((t) => { document.getElementById('gmsg').textContent = '✅ Given: ' + t + '. Students see it on their home screen.'; loadClass(code); })
         .catch(() => { document.getElementById('gmsg').textContent = 'Could not save. Is this your class code?'; });
     };
     loadClass(code);
   }
-  function giveTo(code, it, pub) {
+  function giveTo(code, it, pub, x) {
     const title = String(it.title).slice(0, 60);
     const task = { type: it.type, lv: it.lv, ref: it.ref, title, at: firebase.database.ServerValue.TIMESTAMP, pub: !!pub };
     if (TNAME) task.tn = TNAME;
+    x = x || {};
+    if (x.tl) task.tl = x.tl;
+    if (x.due) task.due = x.due;
+    if (it.type === 'quiz') task.p = x.p || 1;   // every child gets the same paper
+    if (it.type === 'custom') task.cq = it.cq;
     return db().ref('tasks/' + code).push(task).then(() => { ev('homework_assigned'); return title; });
   }
-  function preview(it) { location.href = it.type === 'story' ? 'stories/index.html#/s/' + encodeURIComponent(it.ref) : 'quiz/play.html#/c/' + it.lv + '/' + encodeURIComponent(it.ref); }
+  function preview(it) {
+    if (it.type === 'custom') { kqTaskStart({ preview: true, code: '', id: '', type: 'custom', ref: 'custom', lv: it.lv, title: it.title, tn: TNAME, tl: it.tl || 0, cq: it.cq }); location.href = 'quiz/play.html#/task'; return; }
+    location.href = it.type === 'story' ? 'stories/index.html#/s/' + encodeURIComponent(it.ref) : 'quiz/play.html#/' + (it.p ? 'play/' + it.lv + '/' + encodeURIComponent(it.ref) + '/' + it.p : 'c/' + it.lv + '/' + encodeURIComponent(it.ref));
+  }
 
   // children who joined (first names), for "finished: yes / no"
   let MEMBERS = {};
   function resultsRows(t) {
     const done = t.done || {}, rows = {};
     Object.keys(MEMBERS).forEach((k) => { rows[k] = { n: (MEMBERS[k] && MEMBERS[k].n) || '?', yes: false, s: '' }; });
-    Object.keys(done).forEach((k) => { rows[k] = { n: done[k].n || (rows[k] && rows[k].n) || '?', yes: true, s: done[k].s != null ? String(done[k].s) : '' }; });
-    return Object.keys(rows).map((k) => rows[k]).sort((a, b) => (b.yes - a.yes) || a.n.localeCompare(b.n));
+    Object.keys(done).forEach((k) => { rows[k] = { n: done[k].n || (rows[k] && rows[k].n) || '?', yes: true, s: done[k].s != null ? String(done[k].s) : '', a: String(done[k].a || ''), t: +done[k].t || 0, late: !!(t.due && done[k].at > t.due) }; });
+    return Object.keys(rows).map((k) => rows[k]).sort((a, b) => (b.yes - a.yes) || ((pct(b.s) || 0) - (pct(a.s) || 0)) || a.n.localeCompare(b.n));
   }
   function loadClass(code) {
     const box = document.getElementById('tasks'); if (!box) return;
@@ -283,27 +360,43 @@ window.KQ_NO_WIDGET = true;
       if (!ids.length) { box.innerHTML = '<p class="empty">No tests yet. Give one above.</p>'; return; }
       box.innerHTML = ids.map((id) => {
         const t = v[id], kids = Object.keys(t.done || {}).map((k) => t.done[k]), all = resultsRows(t);
-        return '<div class="task"><div class="t"><span>' + (t.type === 'story' ? '📖' : '🎯') + '</span><b>' + esc(t.title) + (t.type === 'quiz' ? ' · ' + esc(classLabel(t.lv)) : '') + '</b></div>' +
-          '<div class="note">' + kids.length + ' of ' + all.length + ' finished' + (t.at ? ' · given ' + new Date(t.at).toLocaleDateString() : '') + '</div><div class="kids">' + kids.map((k) => '<span>' + esc(k.n) + (k.s != null ? ' · ' + esc(k.s) : '') + '</span>').join('') + '</div>' +
+        const ps = kids.map((k) => pct(k.s)).filter((x) => x != null), avg = ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length * 100) : null;
+        return '<div class="task"><div class="t"><span>' + (t.type === 'story' ? '📖' : t.type === 'custom' ? '✍️' : '🎯') + '</span><b>' + esc(t.title) + (t.type === 'quiz' ? ' · ' + esc(classLabel(t.lv)) + (t.p ? ' · P' + t.p : '') : '') + (t.tl ? '<span class="chipx">⏰ ' + t.tl + ' min</span>' : '') + dueTxt(t.due) + '</b></div>' +
+          '<div class="note">' + kids.length + ' of ' + all.length + ' finished' + (avg != null ? ' · average ' + avg + '%' : '') + (t.at ? ' · given ' + new Date(t.at).toLocaleDateString() : '') + '</div><div class="kids">' + kids.map((k) => '<span>' + esc(k.n) + (k.s != null ? ' · ' + esc(k.s) : '') + '</span>').join('') + '</div>' +
           '<div class="row"><button class="btn l s" data-res="' + esc(id) + '">📋 Results</button><button class="btn s ' + (t.pub ? 'y' : 'l') + '" data-pub="' + esc(id) + '">🏆 Ranking: ' + (t.pub ? 'shown' : 'hidden') + '</button><button class="btn r s" data-del="' + esc(id) + '">Remove</button></div></div>';
       }).join('');
-      box.querySelectorAll('[data-res]').forEach((b) => b.onclick = () => sheet(code, v[b.dataset.res]));
+      box.querySelectorAll('[data-res]').forEach((b) => b.onclick = () => sheet(code, v[b.dataset.res], b.dataset.res));
       box.querySelectorAll('[data-pub]').forEach((b) => b.onclick = () => { const id = b.dataset.pub; db().ref('tasks/' + code + '/' + id + '/pub').set(!v[id].pub).then(() => { toast(!v[id].pub ? '🏆 Students can see the ranking' : 'Ranking hidden'); loadClass(code); }).catch(() => toast('Could not change it. Are the new rules published?')); });
       box.querySelectorAll('[data-del]').forEach((b) => b.onclick = () => { if (confirm('Remove this test? Its results are removed too.')) db().ref('tasks/' + code + '/' + b.dataset.del).remove().then(() => loadClass(code)); });
     }).catch(() => { box.innerHTML = '<p class="empty">Could not load. Check the internet.</p>'; });
   }
 
-  function sheet(code, t) {
+  function sheet(code, t, id) {
     const rows = resultsRows(t), w = document.createElement('div'); w.className = 'guide';
-    w.innerHTML = '<div class="gc" style="text-align:left;max-height:92vh;overflow:auto"><h2 style="margin:0 0 2px">' + esc(t.title) + '</h2><p class="note">' + esc(classLabel(t.lv)) + ' · Class ' + esc(code) + ' · ' + rows.filter((r) => r.yes).length + ' of ' + rows.length + ' finished</p>' +
-      '<table class="res"><tr><th>Name</th><th>Finished</th><th>Score</th></tr>' + (rows.length ? rows.map((r) => '<tr><td>' + esc(r.n) + '</td><td class="' + (r.yes ? 'y">✓ Yes' : 'n">✗ Not yet') + '</td><td>' + esc(r.s) + '</td></tr>').join('') : '<tr><td colspan="3" class="empty">Nobody yet.</td></tr>') + '</table>' +
+    const fin = rows.filter((r) => r.yes), notYet = rows.filter((r) => !r.yes);
+    const ps = fin.map((r) => pct(r.s)).filter((x) => x != null), avg = ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length * 100) : null;
+    const ts = fin.map((r) => r.t).filter(Boolean), avgT = ts.length ? Math.round(ts.reduce((a, b) => a + b, 0) / ts.length) : 0;
+    // question by question: how many children got each one right
+    const withA = fin.filter((r) => r.a), nq = withA.reduce((m, r) => Math.max(m, r.a.length), 0), qs = [];
+    for (let i = 0; i < nq; i++) { let ok = 0, n = 0; withA.forEach((r) => { const c = r.a[i]; if (c === '1' || c === '0' || c === '-') { n++; if (c === '1') ok++; } }); qs.push({ i, ok, n }); }
+    const qText = (i) => t.type === 'custom' && t.cq && t.cq[i] ? t.cq[i].q + ' → ' + ((t.cq[i].o || [])[t.cq[i].a] || '') : '';
+    const dots = (a) => '<span class="ans">' + a.split('').map((c) => '<i class="' + (c === '1' ? 'y">✓' : c === '0' ? 'n">✗' : 's">–') + '</i>').join('') + '</span>';
+    const hard = qs.filter((q) => q.n && q.ok / q.n < 0.5).sort((a, b) => a.ok / a.n - b.ok / b.n);
+    w.innerHTML = '<div class="gc" style="text-align:left;max-height:92vh;overflow:auto"><h2 style="margin:0 0 2px">' + esc(t.title) + '</h2><p class="note">' + (t.type === 'quiz' ? esc(classLabel(t.lv)) + (t.p ? ' · Paper ' + t.p : '') + ' · ' : '') + 'Class ' + esc(code) + (t.tl ? ' · ⏰ ' + t.tl + ' min' : '') + (t.due ? ' · 📅 by ' + new Date(t.due).toLocaleDateString() : '') + '</p>' +
+      '<div class="stat"><div><b>' + fin.length + '/' + rows.length + '</b><small>finished</small></div><div><b>' + (avg != null ? avg + '%' : '–') + '</b><small>average</small></div><div><b>' + (avgT ? fmtT(avgT) : '–') + '</b><small>average time</small></div></div>' +
+      (hard.length ? '<p class="note" style="color:#b91c1c">⚠️ Hard for the class: ' + hard.slice(0, 4).map((q) => 'Q' + (q.i + 1) + ' (' + q.ok + '/' + q.n + ')').join(', ') + '. Worth going over in class.</p>' : '') +
+      '<table class="res"><tr><th>Name</th><th>Score</th><th>Time</th>' + (nq ? '<th>Answers</th>' : '') + '</tr>' + (rows.length ? rows.map((r) => '<tr><td>' + esc(r.n) + (r.late ? ' <span class="chipx late">late</span>' : '') + '</td><td class="' + (r.yes ? 'y">' + esc(r.s || '✓') : 'n">Not yet') + '</td><td>' + esc(fmtT(r.t)) + '</td>' + (nq ? '<td>' + (r.a ? dots(r.a) : '') + '</td>' : '') + '</tr>').join('') : '<tr><td colspan="4" class="empty">Nobody yet.</td></tr>') + '</table>' +
+      (qs.length ? '<h3 style="margin:14px 0 0">Question by question</h3><div class="qa">' + qs.map((q) => '<div class="r' + (q.n && q.ok / q.n < 0.5 ? ' hard' : '') + '"><b>Q' + (q.i + 1) + '</b><div class="bar"><i style="width:' + (q.n ? Math.round(q.ok / q.n * 100) : 0) + '%"></i></div><span>' + q.ok + ' of ' + q.n + ' ✓</span></div>' + (qText(q.i) ? '<div class="qt">' + esc(qText(q.i)) + '</div>' : '')).join('') + '</div>' +
+        (t.type === 'quiz' && t.p ? '<button class="btn l s" data-x="qs" style="margin-top:8px">👀 See these questions (Paper ' + t.p + ')</button>' : '') : '') +
       '<p class="note">First names only. “Not yet” lists children in class ' + esc(code) + '.</p>' +
-      '<div class="row"><button class="btn g" data-x="csv">⬇ Download CSV</button><button class="btn" data-x="img">📸 Share as picture</button><button class="btn l" data-x="close">Close</button></div></div>';
-    document.body.appendChild(w);
-    w.querySelector('[data-x=close]').onclick = () => w.remove();
+      '<div class="row">' + (notYet.length ? '<button class="btn wa" data-x="remind">🔔 Remind ' + notYet.length + ' on WhatsApp</button>' : '') + '<button class="btn g" data-x="csv">⬇ CSV</button><button class="btn" data-x="img">📸 Picture</button><button class="btn l" data-x="close">Close</button></div></div>';
+    sheetOpen(w);
+    w.querySelector('[data-x=close]').onclick = () => sheetClose(w);
+    const qb = w.querySelector('[data-x=qs]'); if (qb) qb.onclick = () => preview({ type: 'quiz', lv: t.lv, ref: t.ref, p: t.p });
+    const rb = w.querySelector('[data-x=remind]'); if (rb) rb.onclick = () => shareWA('🔔 Reminder' + (TNAME ? ' from ' + TNAME : '') + ': please finish “' + t.title + '” in Kids Quiz' + (t.due ? ' by ' + new Date(t.due).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' }) : '') + '.\nNot finished yet: ' + notYet.map((r) => r.n).join(', ') + '\nOpen the app → My class.');
     w.querySelector('[data-x=csv]').onclick = () => {
       const q = (x) => '"' + String(x).replace(/"/g, '""') + '"';
-      const csv = [['Name', 'Finished', 'Score']].concat(rows.map((r) => [r.n, r.yes ? 'Yes' : 'No', r.s])).map((r) => r.map(q).join(',')).join('\n');
+      const csv = [['Name', 'Finished', 'Score', 'Time (min:sec)', 'Late', 'Answers (1 right, 0 wrong)']].concat(rows.map((r) => [r.n, r.yes ? 'Yes' : 'No', r.s, fmtT(r.t), r.late ? 'Yes' : '', r.a || ''])).map((r) => r.map(q).join(',')).join('\n');
       if (typeof Android !== 'undefined' && Android.shareText) { Android.shareText(t.title + ' (' + code + ')\n' + csv); return; }
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'kids-quiz-' + code + '-' + String(t.title).replace(/[^A-Za-z0-9]+/g, '-').slice(0, 30) + '.csv'; a.click();
     };
@@ -324,17 +417,18 @@ window.KQ_NO_WIDGET = true;
 
   /* "Give to class": pick the class (and the ranking) */
   function giveSheet(it) {
-    if (!CLASSES.length) { toast('Make a class first'); home(); return; }
+    if (!CLASSES.length) { toast('Make a class first'); nav('#classes'); return; }
     const w = document.createElement('div'); w.className = 'guide';
     w.innerHTML = '<div class="gc" style="text-align:left"><h2 style="margin:0">Give to my class</h2><p class="note">' + (it.type === 'story' ? '📖 ' : '🎯 ') + esc(it.title) + (it.type === 'quiz' ? ' · ' + esc(classLabel(it.lv)) : '') + '</p>' +
       CLASSES.map((c, i) => '<label class="sw"><input type="radio" name="gc" value="' + esc(c.code) + '"' + (i ? '' : ' checked') + '><span>' + esc(c.code) + '<small>' + esc(c.name || '') + '</small></span></label>').join('') +
+      (it.type === 'story' ? '' : extrasHtml('g', it.type === 'quiz')) +
       '<label class="sw"><input type="checkbox" id="gpub"><span>🏆 Show the ranking to students</span></label>' +
       '<div class="row"><button class="btn g" id="gok">Give</button><button class="btn l" id="gx">Cancel</button></div></div>';
-    document.body.appendChild(w);
-    w.querySelector('#gx').onclick = () => w.remove();
+    sheetOpen(w);
+    w.querySelector('#gx').onclick = () => sheetClose(w);
     w.querySelector('#gok').onclick = () => {
       const code = w.querySelector('input[name=gc]:checked').value;
-      giveTo(code, it, w.querySelector('#gpub').checked).then(() => { w.remove(); toast('✅ Given to ' + code); }).catch(() => toast('Could not save. Check the internet.'));
+      giveTo(code, it, w.querySelector('#gpub').checked, extrasOf(w, 'g')).then(() => { sheetClose(w); toast('✅ Given to ' + code + '. Students get a notification.'); }).catch(() => toast('Could not save. Check the internet.'));
     };
   }
   let PICK = 1;
@@ -343,15 +437,85 @@ window.KQ_NO_WIDGET = true;
     setDock(kind);
     const items = kind === 'quizzes' ? quizCategoriesFor(PICK).map((c) => ({ type: 'quiz', lv: PICK, ref: c.id, title: c.icon + ' ' + c.title, ic: c.icon, t: c.title }))
       : STORIES.filter((s) => s.level === PICK).map((s) => ({ type: 'story', lv: PICK, ref: s.id, title: s.title.replace(/\{name\}/g, '…'), ic: s.emoji || '📖', t: s.title.replace(/\{name\}/g, '…') }));
-    $app.innerHTML = head(kind === 'quizzes' ? '🎯 Quizzes' : '📖 Stories') + '<div class="card">' + chips() +
+    const own = kind === 'quizzes' ? myTests() : null;
+    $app.innerHTML = head(kind === 'quizzes' ? '🎯 Quizzes' : '📖 Stories') +
+      (own ? '<div class="card"><h2>✍️ My own questions</h2>' + (own.length ? own.map((id) => '<div class="item"><span>✍️</span><b>' + esc(TESTS[id].t) + '<small>' + TESTS[id].q.length + ' questions · ' + esc(classLabel(TESTS[id].lv || 0)) + '</small></b><button class="btn l s" data-e="' + esc(id) + '">✏️</button><button class="btn l s" data-tp="' + esc(id) + '">👀</button><button class="btn g s" data-tg="' + esc(id) + '">➕ Give</button></div>').join('') : '<p class="note">Write your own test: your questions, your answers. Children answer it like any quiz, and you see every answer.</p>') +
+        '<button class="btn" id="wNew" style="margin-top:10px">✍️ Write a new test</button></div>' : '') +
+      '<div class="card">' + chips() +
       '<p class="note">👀 Preview plays it without saving a score. ➕ gives it to a class.</p>' +
       (items.length ? items.map((x, i) => '<div class="item"><span>' + esc(x.ic) + '</span><b>' + esc(x.t) + '</b><button class="btn l s" data-p="' + i + '">👀</button><button class="btn g s" data-g="' + i + '">➕ Give</button></div>').join('') : '<p class="empty">' + (kind === 'stories' && !STORIES.length ? 'Loading…' : 'Nothing for this class.') + '</p>') + '</div>';
     bind();
     $app.querySelectorAll('[data-l]').forEach((b) => b.onclick = () => { PICK = +b.dataset.l; browse(kind); });
     $app.querySelectorAll('[data-p]').forEach((b) => b.onclick = () => preview(items[+b.dataset.p]));
     $app.querySelectorAll('[data-g]').forEach((b) => b.onclick = () => giveSheet(items[+b.dataset.g]));
+    $app.querySelectorAll('[data-e]').forEach((b) => b.onclick = () => nav('#write/' + b.dataset.e));
+    $app.querySelectorAll('[data-tp]').forEach((b) => b.onclick = () => preview(customItem(b.dataset.tp)));
+    $app.querySelectorAll('[data-tg]').forEach((b) => b.onclick = () => giveSheet(customItem(b.dataset.tg)));
+    const wn = document.getElementById('wNew'); if (wn) wn.onclick = () => nav('#write');
   }
   const quizzes = () => browse('quizzes'), stories = () => browse('stories');
+
+  /* ---------------- ✍️ the teacher's own questions ----------------
+     Saved with the Google account (teachers/<uid>/tests/<id> = {t, lv, q:[{q, o:[2-4], a}], at})
+     so they can be given again to any class. */
+  function myTests() { return Object.keys(TESTS).filter((id) => TESTS[id] && TESTS[id].q && TESTS[id].q.length).sort((a, b) => (TESTS[b].at || 0) - (TESTS[a].at || 0)); }
+  function customItem(id) { const x = TESTS[id]; return { type: 'custom', ref: 'custom', lv: +x.lv || 0, title: '✍️ ' + x.t, cq: x.q }; }
+  function writer(id) {
+    setDock('quizzes');
+    const src = id && TESTS[id] ? TESTS[id] : null;
+    const W = { t: src ? src.t : '', lv: src ? +src.lv || 0 : 1, q: src ? JSON.parse(JSON.stringify(src.q)) : [{ q: '', o: ['', '', '', ''], a: 0 }] };
+    W.q.forEach((x) => { while (x.o.length < 4) x.o.push(''); });
+    function collect() {
+      W.t = ($app.querySelector('#wT') || {}).value || W.t; W.lv = +(($app.querySelector('#wLv') || {}).value || W.lv);
+      $app.querySelectorAll('.wq').forEach((el, i) => {
+        W.q[i].q = el.querySelector('textarea').value;
+        el.querySelectorAll('input[type=text]').forEach((inp, k) => { W.q[i].o[k] = inp.value; });
+        const r = el.querySelector('input[type=radio]:checked'); W.q[i].a = r ? +r.value : 0;
+      });
+    }
+    function draw() {
+      $app.innerHTML = head(src ? '✏️ Edit my test' : '✍️ Write a test', true) +
+        '<div class="card"><div class="row"><input id="wT" maxlength="50" placeholder="Test name, e.g. Plants – Chapter 4" style="flex:1" value="' + esc(W.t) + '"><select id="wLv">' + levelOptions(W.lv) + '</select></div>' +
+        '<p class="note">Type each question and 2 to 4 answers. Tap the circle next to the right answer.</p>' +
+        W.q.map((x, i) => '<div class="wq"><div class="h"><span>Question ' + (i + 1) + '</span>' + (W.q.length > 1 ? '<button class="btn r s" data-del="' + i + '">🗑</button>' : '') + '</div>' +
+          '<textarea maxlength="200" placeholder="e.g. Which part of the plant makes food?">' + esc(x.q) + '</textarea>' +
+          x.o.map((o, k) => '<div class="o"><input type="radio" name="wa' + i + '" value="' + k + '"' + (x.a === k ? ' checked' : '') + ' aria-label="Right answer"><input type="text" maxlength="60" placeholder="Answer ' + 'ABCD'[k] + (k >= 2 ? ' (optional)' : '') + '" value="' + esc(o) + '"></div>').join('') + '</div>').join('') +
+        (W.q.length < 25 ? '<button class="btn l" id="wAdd" style="width:100%;margin-top:10px">＋ Add a question</button>' : '') +
+        '<p class="note" id="wMsg"></p><div class="row"><button class="btn" id="wSave">💾 Save</button><button class="btn l" id="wTry">👀 Try it</button><button class="btn g" id="wGive">➕ Save & give</button>' + (src ? '<button class="btn r" id="wDel">Delete</button>' : '') + '</div></div>';
+      bind();
+      $app.querySelectorAll('[data-del]').forEach((b) => b.onclick = () => { collect(); W.q.splice(+b.dataset.del, 1); draw(); });
+      const add = document.getElementById('wAdd'); if (add) add.onclick = () => { collect(); W.q.push({ q: '', o: ['', '', '', ''], a: 0 }); draw(); const l = $app.querySelectorAll('.wq'); l[l.length - 1].scrollIntoView({ behavior: 'smooth', block: 'center' }); l[l.length - 1].querySelector('textarea').focus(); };
+      document.getElementById('wSave').onclick = () => save().then((x) => { if (x) { toast('💾 Saved'); nav('#quizzes'); } });
+      document.getElementById('wTry').onclick = () => { const x = clean(); if (x) preview({ type: 'custom', ref: 'custom', lv: x.lv, title: '✍️ ' + x.t, cq: x.q }); };
+      document.getElementById('wGive').onclick = () => save().then((x) => { if (x) giveSheet(customItem(x)); });
+      const del = document.getElementById('wDel'); if (del) del.onclick = () => { if (confirm('Delete this test? Tests already given to a class stay there.')) db().ref('teachers/' + me.uid + '/tests/' + id).remove().then(() => { delete TESTS[id]; nav('#quizzes'); }); };
+    }
+    // checks every question; returns the test to save, or null (and says what is missing)
+    function clean() {
+      collect();
+      const msg = document.getElementById('wMsg'), t = W.t.replace(/\s+/g, ' ').trim().slice(0, 50), out = [];
+      if (!t) { msg.textContent = '⚠️ Give the test a name.'; return null; }
+      for (let i = 0; i < W.q.length; i++) {
+        const x = W.q[i], q = x.q.replace(/\s+/g, ' ').trim().slice(0, 200), opts = x.o.map((o) => o.replace(/\s+/g, ' ').trim().slice(0, 60));
+        if (!q && !opts.some(Boolean)) continue;   // an empty question is skipped
+        const keep = opts.map((o, k) => ({ o, k })).filter((y) => y.o);
+        if (!q) { msg.textContent = '⚠️ Question ' + (i + 1) + ' has no question text.'; return null; }
+        if (keep.length < 2) { msg.textContent = '⚠️ Question ' + (i + 1) + ' needs at least 2 answers.'; return null; }
+        if (!opts[x.a]) { msg.textContent = '⚠️ Question ' + (i + 1) + ': tap the circle next to the right answer.'; return null; }
+        out.push({ q, o: keep.map((y) => y.o), a: keep.findIndex((y) => y.k === x.a) });
+      }
+      if (!out.length) { msg.textContent = '⚠️ Write at least one question.'; return null; }
+      msg.textContent = '';
+      return { t, lv: W.lv, q: out, at: Date.now() };
+    }
+    function save() {
+      const x = clean(); if (!x) return Promise.resolve(null);
+      const key = id || db().ref('teachers/' + me.uid + '/tests').push().key;
+      return db().ref('teachers/' + me.uid + '/tests/' + key).set(x).then(() => { TESTS[key] = x; id = key; ev('teacher_test_written'); return key; })
+        .catch(() => { document.getElementById('wMsg').textContent = 'Could not save. Check the internet.'; return null; });
+    }
+    draw();
+  }
   function results() {
     setDock('results');
     $app.innerHTML = head('📊 Results') + '<div class="card"><div id="all"><p class="empty">Loading…</p></div></div>'; bind();
@@ -361,25 +525,25 @@ window.KQ_NO_WIDGET = true;
       .then((x) => { const v = x[0].val() || {}, m = x[1].numChildren(); return Object.keys(v).map((id) => ({ c, id, t: v[id], m })); }).catch(() => []))).then((all) => {
       const list = [].concat.apply([], all).sort((a, b) => (a.id < b.id ? 1 : -1));
       box.innerHTML = list.length ? list.map((x, i) => { const n = Object.keys(x.t.done || {}).length; return '<div class="item"><span>' + (x.t.type === 'story' ? '📖' : '🎯') + '</span><b>' + esc(x.t.title) + '<small>Class ' + esc(x.c.code) + (x.c.name ? ' · ' + esc(x.c.name) : '') + ' · ' + n + ' of ' + Math.max(n, x.m) + ' finished' + (x.t.pub ? ' · 🏆' : '') + '</small></b><button class="btn l s" data-i="' + i + '">📋</button></div>'; }).join('') : '<p class="empty">No tests yet.</p>';
-      box.querySelectorAll('[data-i]').forEach((b) => b.onclick = () => { const x = list[+b.dataset.i]; db().ref('classes/' + x.c.code + '/members').once('value').then((s) => { MEMBERS = s.val() || {}; sheet(x.c.code, x.t); }); });
+      box.querySelectorAll('[data-i]').forEach((b) => b.onclick = () => { const x = list[+b.dataset.i]; db().ref('classes/' + x.c.code + '/members').once('value').then((s) => { MEMBERS = s.val() || {}; sheet(x.c.code, x.t, x.id); }); });
     });
   }
 
   function fromHash() {   // #give/<type>/<lv>/<ref> from a preview
     const m = (location.hash || '').match(/^#give\/(quiz|story)\/(-?\d*)\/([A-Za-z0-9_\-]+)/); if (!m) return;
-    history.replaceState(null, '', location.pathname);
+    history.replaceState(null, '', location.pathname + '#' + (m[1] === 'quiz' ? 'quizzes' : 'stories'));
     const type = m[1], ref = m[3];
     if (type === 'quiz') { const lv = +m[2]; const c = quizCategoriesFor(lv).find((x) => x.id === ref); PICK = lv; quizzes(); giveSheet({ type, lv, ref, title: c ? c.icon + ' ' + c.title : ref }); }
     else { const s = STORIES.find((x) => x.id === ref); PICK = s ? s.level : PICK; stories(); giveSheet({ type, lv: s ? s.level : 0, ref, title: s ? s.title.replace(/\{name\}/g, '…') : ref }); }
   }
 
-  const storiesP = fetch('data/stories.json?v=20261126c', { cache: 'no-cache' }).then((r) => r.json()).then((j) => { STORIES = j.stories || []; if (VIEW === 'stories' && me) stories(); }).catch(() => {});
+  const storiesP = fetch('data/stories.json?v=20261126c', { cache: 'no-cache' }).then((r) => r.json()).then((j) => { STORIES = j.stories || []; if (VIEW === 'stories' && me && location.hash === '#stories') stories(); }).catch(() => {});
   (function wait(n) {
     if (!window.KQ || !KQ.ready) { if (n < 80) setTimeout(() => wait(n + 1), 100); return; }
     KQ.ready.then(() => {
       me = KQ.user();
       if (!me || me.isGuest || !me.uid) return needSignIn();
-      return loadClasses().catch(() => { CLASSES = Object.entries(localCodes()).map(([code, name]) => ({ code, name })); }).then(() => guide(() => { home(); storiesP.then(fromHash); }));
+      return loadClasses().catch(() => { CLASSES = Object.entries(localCodes()).map(([code, name]) => ({ code, name })); }).then(() => guide(() => { if (/^#give\//.test(location.hash)) storiesP.then(fromHash); else render(); }));
     });
   })(0);
 })();

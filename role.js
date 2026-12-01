@@ -67,7 +67,7 @@
   /* teacher previewing a quiz or a story */
   function previewItem() {
     var h = location.hash || '', p = location.pathname, m;
-    if (/\/quiz\/play\.html$/.test(p) && (m = h.match(/^#\/c\/(-?\d+)\/([A-Za-z0-9_\-]+)/))) return { type: 'quiz', lv: m[1], ref: m[2] };
+    if (/\/quiz\/play\.html$/.test(p) && (m = h.match(/^#\/(?:c|play)\/(-?\d+)\/([A-Za-z0-9_\-]+)/))) return { type: 'quiz', lv: m[1], ref: m[2] };
     if (/\/stories\/(index\.html)?$/.test(p) && (m = h.match(/^#\/s\/([A-Za-z0-9_\-]+)/))) return { type: 'story', lv: '', ref: m[1] };
     return null;
   }

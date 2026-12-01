@@ -255,6 +255,9 @@
       var v = String(b.querySelector('#kqpfName').value || '').replace(/\s+/g, ' ').trim(), err = b.querySelector('#kqpfErr');
       if (v.length < 2) { err.textContent = 'Please type at least 2 letters'; return; }
       if (/[0-9@\s]/.test(v) || /[^\p{L}\p{M}'-]/u.test(v)) { err.textContent = 'Only a first name or nickname, letters only'; return; }
+      // one account (Google or this phone's guests): every child needs their own name
+      var key = v.slice(0, 12).toLowerCase(), twin = list().filter(function (q) { return (!p || q.id !== p.id) && String(q.name || '').trim().toLowerCase() === key; })[0];
+      if (twin) { err.textContent = '“' + v.slice(0, 12) + '” is already a child on this ' + (isGoogle() ? 'Google account' : 'phone') + '. Please use another name or a nickname.'; return; }
       if (p) {
         var sv = b.querySelector('#kqpfSave'); sv.disabled = true; sv.textContent = 'Saving…';
         var next = function () { if (next.done) return; next.done = true; if (opts.reload || p.id === activeId()) { close(); location.reload(); } else open(opts); };

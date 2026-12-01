@@ -288,7 +288,9 @@
   function autoGift() {
     if (!coinsOn() || !W()) return;
     var k = 'kqp_gift_shown_' + today(); try { if (localStorage.getItem(k)) return; localStorage.setItem(k, '1'); } catch (e) {}
-    if (!giftState().claimed) setTimeout(openGift, 1200);
+    // not on top of the first-day questions or the app tour: wait until they are closed
+    var tries = 0, tryOpen = function () { if (document.querySelector('.kqtr, .kqob, .kqpf, .kqr-ask') && tries++ < 120) return setTimeout(tryOpen, 1500); openGift(); };
+    if (!giftState().claimed) setTimeout(tryOpen, 1200);
   }
 
   /* ======================================================= QUESTION OF THE DAY */

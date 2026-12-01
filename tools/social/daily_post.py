@@ -21,7 +21,7 @@ Studio's "Make video" button — then ffmpeg turns it into H.264 + AAC MP4.
 
 Environment: FIREBASE_SA_JSON (service-account JSON, already used by play-stats).
 """
-import base64, datetime as dt, functools, hashlib, http.server, json, os, re, shutil, socketserver
+import base64, datetime as dt, functools, hashlib, http.server, json, os, random, re, shutil, socketserver
 import subprocess, sys, tempfile, threading, time, urllib.request
 
 import requests
@@ -314,16 +314,34 @@ def yt_err(r):
 
 
 def yt_meta(info):
+    """Title, description and tags for the Short. The title changes from post to post
+    (same-looking titles every day get fewer views) and, when it is short enough, it is the
+    question itself: people search for questions. The answer is never in the title."""
     cat, lvl, code = CAT_NAME.get(info['cat'], info['cat'].title()), info['levelName'], info['code']
-    title = 'Can your kid answer this? 🤔 %s Quiz for %s #Shorts' % (cat, lvl)
-    opts = '\n'.join('%s) %s' % ('ABCD'[i], o) for i, o in enumerate(info.get('options') or []))
+    q = re.sub(r'\s+', ' ', info.get('question') or '').strip()
+    k = sum(map(ord, code))   # stable per post, different every day
+    hooks = ['Can your kid answer this? 🤔', 'Only smart kids get this! 🤓', 'Beat the 5-second timer! ⏰', 'Quiz time! Are you ready? 🧠', 'Wait for the answer… 👀']
+    if q and len(q) <= 64 and k % 2 == 0:
+        title = '%s 🤔 %s %s Quiz #shorts' % (q, lvl, cat)
+    else:
+        title = '%s %s Quiz for %s #shorts' % (hooks[k % len(hooks)], cat, lvl)
+    if len(title) > 100:
+        title = '%s %s Quiz for %s #shorts' % (hooks[k % len(hooks)], cat, lvl)
+    ol = list(info.get('options') or []); random.Random(code).shuffle(ol)   # the right answer is not always A
+    opts = '\n'.join('%s) %s' % ('ABCD'[i], o) for i, o in enumerate(ol))
     link = APP_LINK + '?s=yt&m=short&p=' + code
-    desc = ('🧠 Quiz of the Day for %s: %s\n\n%s\n\n%s\n\n⏰ Wait for the answer at the end!\n\n'
-            '📲 Kids Quiz – free learning app for LKG to Class 5 (stories, rhymes, quizzes, Olympiad).\n'
-            'Search "Kids Quiz LKG to Class 5" on Google Play or open: %s\n\n'
-            '🔒 No chat, no real money, child-safe ads.\n\n#Shorts #KidsQuiz #KidsLearning #%sQuiz #QuizForKids') % (
-        lvl, cat, info['question'], opts, link, re.sub(r'\W', '', cat))
-    tags = ['kids quiz', 'quiz for kids', cat.lower() + ' quiz', lvl.lower() + ' quiz', 'kids learning', 'learning app', 'LKG UKG', 'class 1 to 5', 'shorts']
+    tagcat = re.sub(r'\W', '', cat)
+    desc = ('❓ %s\n\n%s\n\n⏰ Think fast! The answer is at the end of the video.\n'
+            '🧠 %s quiz for %s kids. New quiz every day: follow for tomorrow’s question!\n\n'
+            '📲 Kids Game Quiz – free learning app for LKG to Class 5: 1000s of quizzes, stories, rhymes, Olympiad papers and 50+ games.\n'
+            'Search "Kids Quiz" on Google Play or open: %s\n\n'
+            '🔒 No chat, no real money, child-safe ads.\n\n'
+            '#shorts #kidsquiz #%sQuiz #GKQuiz #QuizForKids #KidsLearning #%s') % (
+        q, opts, cat, lvl, link, tagcat, re.sub(r'\W', '', lvl))
+    tags = ['kids quiz', 'quiz for kids', 'gk quiz for kids', 'general knowledge for kids', cat.lower() + ' quiz', cat.lower() + ' quiz for kids',
+            lvl.lower() + ' quiz', lvl.lower() + ' gk', 'cbse ' + lvl.lower(), 'quiz with answers', 'kids game quiz', 'kids learning',
+            'educational videos for kids', 'learning app for kids', 'brain teasers for kids', 'lkg ukg', 'class 1 to 5', 'quiz shorts', 'shorts']
+    while len(','.join(tags)) > 480: tags.pop()   # YouTube allows 500 characters of tags
     return {'title': title[:100], 'description': desc[:4900], 'tags': tags, 'cover': info.get('cover')}
 
 

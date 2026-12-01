@@ -56,6 +56,7 @@
   .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
   .tools input[type=search] { flex: 1; min-width: 180px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; }
   .tools select { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; }
+  .tools .drange { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; } .tools input[type=date] { padding: 7px 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; }
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
   .seg button { border: 0; border-radius: 0; padding: 8px 12px; }
   .seg button.on { background: var(--brand); color: var(--brand-ink); }
@@ -229,7 +230,7 @@
   // common admin header (admin-nav.js) switches it without reloading.
   const TAB_IDS = ['dash', 'players', 'coins', 'app', 'tools', 'push'];
   const tabFromHash = () => { const h = (location.hash || '').slice(1); return TAB_IDS.indexOf(h) !== -1 ? h : 'dash'; };
-  const S = { q: '', type: 'all', sort: 'last', sel: new Set(), tab: tabFromHash(), range: 30, cc: 'all', fam: true };
+  const S = { q: '', type: 'all', sort: 'last', sel: new Set(), tab: tabFromHash(), range: 30, cc: 'all', fam: true, dBy: 'last', dFrom: '', dTo: '' };
   // Children added on one Google account play as "<uid>_c<code>" (profiles.js); the
   // child who first used the account keeps the plain uid. famOf() gives the account uid.
   const KID_RE = /^(.+)_(c[a-z0-9]{3,8})$/;
@@ -303,9 +304,17 @@
   const famLabel = (f) => { const m = FAMS.get(f) || []; const main = m.find((p) => !p.kid); return (main ? main.name + '’s family' : 'Family') + ' · ' + m.length + ' children'; };
 
   /* ---------- list ---------- */
+  // date range (Players): last active or first seen between From and To (whole days, this computer's time)
+  const dayMs = (v, end) => { if (!v) return null; const d = new Date(v + 'T00:00:00'); if (end) d.setHours(23, 59, 59, 999); return d.getTime(); };
+  const isoDay = (t) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  function inRange(p) {
+    const a = dayMs(S.dFrom), b = dayMs(S.dTo, true), v = p[S.dBy] || 0;
+    if (a == null && b == null) return true;
+    return !!v && (a == null || v >= a) && (b == null || v <= b);
+  }
   function filtered() {
     const q = S.q.trim().toLowerCase();
-    let list = PLAYERS.filter((p) => (S.type === 'all' || (S.type === 'guest') === p.guest) && (S.cc === 'all' || (p.cc || '') === S.cc) &&
+    let list = PLAYERS.filter((p) => (S.type === 'all' || (S.type === 'guest') === p.guest) && (S.cc === 'all' || (p.cc || '') === S.cc) && inRange(p) &&
       (!q || p.name.toLowerCase().includes(q) || p.key.toLowerCase().includes(q)));
     const by = { last: (a, b) => b.last - a.last, points: (a, b) => b.points - a.points, plays: (a, b) => b.attempts.length - a.attempts.length,
       time: (a, b) => b.time - a.time, name: (a, b) => a.name.localeCompare(b.name), first: (a, b) => b.first - a.first,
@@ -879,11 +888,16 @@
       (() => { const cnt = {}; PLAYERS.forEach((p) => { cnt[p.cc || ''] = (cnt[p.cc || ''] || 0) + 1; });
         return '<select id="ccSel" aria-label="Country"><option value="all">🌍 All countries</option>' + Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).map((c) =>
           '<option value="' + esc(c) + '"' + (S.cc === c ? ' selected' : '') + '>' + esc(ccName(c)) + ' (' + cnt[c] + ')</option>').join('') + '</select>'; })() +
+      '<span class="drange" title="Date range"><select id="dBy" aria-label="Date of">' + [['last', '📅 Active'], ['first', '🆕 Joined']].map(([v, l]) => '<option value="' + v + '"' + (S.dBy === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>' +
+        '<input type="date" id="dFrom" aria-label="From" value="' + esc(S.dFrom) + '"' + (S.dTo ? ' max="' + esc(S.dTo) + '"' : '') + '><span class="muted">to</span><input type="date" id="dTo" aria-label="To" value="' + esc(S.dTo) + '"' + (S.dFrom ? ' min="' + esc(S.dFrom) + '"' : '') + '>' +
+        '<select id="dPre" aria-label="Quick range"><option value="">Quick…</option><option value="0">Today</option><option value="1">Yesterday</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="m">This month</option><option value="all">All dates</option></select>' +
+        ((S.dFrom || S.dTo) ? '<button id="dClr" title="Clear dates">✕</button>' : '') + '</span>' +
       '<select id="sort">' + [['last', 'Last active'], ['first', 'Newest'], ['points', 'Points'], ['plays', 'Plays'], ['time', 'Time played'], ['coins', 'Coins'], ['name', 'Name'], ['country', 'Country']].map(([v, l]) => '<option value="' + v + '"' + (S.sort === v ? ' selected' : '') + '>Sort: ' + l + '</option>').join('') + '</select>' +
       '<button id="famT" class="' + (S.fam ? 'on' : '') + '" title="Show children of one Google account together">👨‍👩‍👧 ' + (S.fam ? 'Families: grouped' : 'Families: off') + '</button>' +
       '<button id="csv">⬇ CSV</button><button id="reload">↻ Refresh</button>' +
       '<button id="notifysel"' + (S.sel.size ? '' : ' disabled') + '>🔔 Notify selected (' + S.sel.size + ')</button>' +
       '<button class="danger" id="delsel"' + (S.sel.size ? '' : ' disabled') + '>🗑 Delete selected (' + S.sel.size + ')</button></div>';
+    if (S.dFrom || S.dTo || S.q || S.type !== 'all' || S.cc !== 'all') h += '<p class="muted" style="margin:6px 0">' + list.length + ' of ' + PLAYERS.length + ' players match' + ((S.dFrom || S.dTo) ? ' · ' + (S.dBy === 'first' ? 'joined' : 'active') + ' ' + (S.dFrom ? 'from ' + esc(S.dFrom) : '') + (S.dTo ? ' to ' + esc(S.dTo) : ' to today') : '') + '</p>';
     if (!list.length) h += '<div class="card empty">No players match.</div>';
     else {
       const allSel = list.every((p) => S.sel.has(p.key));
@@ -911,6 +925,18 @@
     $app.querySelectorAll('[data-type]').forEach((b) => b.onclick = () => { S.type = b.dataset.type; render(); });
     document.getElementById('sort').onchange = (e) => { S.sort = e.target.value; render(); };
     document.getElementById('ccSel').onchange = (e) => { S.cc = e.target.value; render(); };
+    document.getElementById('dBy').onchange = (e) => { S.dBy = e.target.value; render(); };
+    document.getElementById('dFrom').onchange = (e) => { S.dFrom = e.target.value; render(); };
+    document.getElementById('dTo').onchange = (e) => { S.dTo = e.target.value; render(); };
+    document.getElementById('dPre').onchange = (e) => {
+      const v = e.target.value, now = new Date(), t = isoDay(now);
+      if (v === 'all') { S.dFrom = S.dTo = ''; }
+      else if (v === 'm') { S.dFrom = isoDay(new Date(now.getFullYear(), now.getMonth(), 1)); S.dTo = t; }
+      else if (v === '1') { S.dFrom = S.dTo = isoDay(Date.now() - 864e5); }
+      else if (v !== '') { S.dFrom = isoDay(Date.now() - Math.max(0, +v - 1) * 864e5); S.dTo = t; }
+      render();
+    };
+    const dc = document.getElementById('dClr'); if (dc) dc.onclick = () => { S.dFrom = S.dTo = ''; render(); };
     document.getElementById('reload').onclick = load;
     document.getElementById('famT').onclick = () => { S.fam = !S.fam; render(); };
     document.getElementById('csv').onclick = () => csv(list);

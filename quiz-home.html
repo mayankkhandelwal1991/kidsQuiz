@@ -215,7 +215,7 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
   @media (max-width: 380px) { .pl-step { gap: 7px; padding: 8px; } .pl-step .ic { width: 32px; height: 32px; } .pl-step .go { padding: 2px 9px; font-size: 13px; } }
   @media (min-width: 760px) { .hm-skills { flex-wrap: wrap; overflow: visible; margin: 0; padding: 2px 0 10px; } }
 </style>
-<script src="role.js?v=20261128a" charset="utf-8"></script>
+<script src="role.js?v=20261201a" charset="utf-8"></script>
 <script>try { if (KQRole.isTeacher()) location.replace('teacher.html'); } catch (e) {}</script>
 </head>
 <body class="pg-home">
@@ -430,14 +430,15 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
 </div>
 
 <script src="parent-gate.js?v=20261124a" charset="utf-8"></script>
-<script src="profiles.js?v=20261128a" charset="utf-8"></script>
+<script src="profiles.js?v=20261201a" charset="utf-8"></script>
 <script src="guide-owl.js?v=20261127c" charset="utf-8"></script>
 <script src="onboard.js?v=20261127b" charset="utf-8"></script>
+<script src="app-tour.js?v=20261201a" charset="utf-8"></script>
 <script src="parent-report.js?v=20261127a" charset="utf-8"></script>
 <script src="referral.js?v=20261127a" charset="utf-8"></script>
 <script src="push.js?v=20261201a" charset="utf-8"></script>
-<script src="class.js?v=20261128a" charset="utf-8"></script>
-<script src="quiz-shared.js?v=20261201a" charset="utf-8"></script>
+<script src="class.js?v=20261201a" charset="utf-8"></script>
+<script src="quiz-shared.js?v=20261201b" charset="utf-8"></script>
 <script src="follow-us.js?v=20261201a" charset="utf-8"></script>
 <script src="emoji-images.js?v=20261120i" charset="utf-8"></script>
 <script src="quiz/kids-engine.js?v=20261127a" charset="utf-8"></script>
@@ -1128,6 +1129,13 @@ function hmEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) =>
 function renderTeacherTasks() {
   const el = document.getElementById('hmTasks'); if (el && window.KQClass) KQClass.renderHome(el);
 }
+// "📝 New test from Mrs Sharma" notification -> quiz-home.html#task/<code>/<id>: open that test
+function hmTaskFromHash() {
+  const m = (location.hash || '').match(/^#task\/([A-Z0-9]{6})\/([A-Za-z0-9_\-]{1,40})$/); if (!m || !window.KQClass) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  KQClass.openTask(m[1], m[2]);
+}
+window.addEventListener('hashchange', hmTaskFromHash);
 function renderRoleToggle() {
   const el = document.getElementById('hmRole'); if (!el || !window.KQRole) return;
   el.innerHTML = KQRole.toggleHtml(); KQRole.bindToggle(el);
@@ -1391,6 +1399,7 @@ owlTalk();
 // 🦉 Guide owl: home page only (never inside quizzes or games)
 try { KQGuide.start({ name: firstName }); } catch (e) {}
 renderTeacherTasks();
+hmTaskFromHash();
 renderRoleToggle();
 // Guests who never gave a name (older sessions) are asked once.
 // The app's Sunday notification ("📊 Aarav's week") opens the weekly report, behind the grown-up question.
@@ -1409,7 +1418,7 @@ function askPrefs() {
     calm = busy ? 0 : calm + 1;
     if (calm < 2 && n++ < 60) return setTimeout(wait, 500);
     if (document.querySelector('.kqpf')) return;
-    KQOnboard.ask().then(function () { renderPlan(); renderSkills(); renderHomeProfile(); });
+    KQOnboard.ask().then(function () { renderPlan(); renderSkills(); renderHomeProfile(); try { KQTour.maybe(); } catch (e) {} });   // new family: then the app tour (app-tour.js)
   })();
 }
 function hmStartFlow() {
@@ -1423,7 +1432,7 @@ function hmStartFlow() {
 if (window.KQRole && KQRole.needAsk()) setTimeout(function () { KQRole.ask().then(function (r) { if (r === 'student') hmStartFlow(); }); }, 300);
 else hmStartFlow();
 </script>
-<script src="games/kq-leaderboard.js?v=20261201a"></script>
+<script src="games/kq-leaderboard.js?v=20261201b"></script>
 <script>try { KQFollow.maybe(); } catch (e) {}</script>
 <script src="web-ads.js?v=20261123a"></script>
 <script>try { KQWebAds.rails(); } catch (e) {}</script>

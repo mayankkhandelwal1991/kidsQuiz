@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Daily auto-post: one quiz Reel / Short on Instagram and YouTube at 4 PM IST.
+"""Daily auto-post: one quiz Reel / Short on Instagram and YouTube (Mon–Fri 5:30 PM, Sat–Sun 10:30 AM IST).
 
 Runs in GitHub Actions (.github/workflows/social-daily.yml). Settings and tokens
 come from Firebase `social/` (admin -> 📅 Auto-post, admin/social.html):

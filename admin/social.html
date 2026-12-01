@@ -8,7 +8,8 @@
 <title>Daily auto-post</title>
 <script src="admin-nav.js" defer></script>
 <!--
-  Daily auto-post (admin only): every day at 4:00 PM India time a GitHub Actions job
+  Daily auto-post (admin only): Mon–Fri 5:30 PM and Sat–Sun 10:30 AM India time (kids' peak: after school /
+  weekend mornings) a GitHub Actions job
   (.github/workflows/social-daily.yml -> tools/social/daily_post.py) makes a quiz Reel
   with Instagram Studio and posts it on Instagram (Reel) and YouTube (Short).
   Firebase:
@@ -114,11 +115,13 @@
   }
 
   /* ---------- times (India) ---------- */
+  /* Schedule (.github/workflows/social-daily.yml): Mon–Fri 5:30 PM, Sat–Sun 10:30 AM India time. */
+  const SLOT = (dow) => (dow === 0 || dow === 6 ? [10, 30, '10:30 AM'] : [17, 30, '5:30 PM']);
   function nextRun() {
     const now = new Date(), ist = new Date(now.getTime() + (330 + now.getTimezoneOffset()) * 60000);
-    const todayDone = (LOG[istDay(0)] || {}).at;
-    const today = ist.getHours() < 16 || (ist.getHours() === 16 && ist.getMinutes() < 30 && !todayDone);
-    return today ? 'today at 4:00 PM' : 'tomorrow at 4:00 PM';
+    const t = SLOT(ist.getDay()), todayDone = (LOG[istDay(0)] || {}).at, mins = ist.getHours() * 60 + ist.getMinutes();
+    if (!todayDone && mins < t[0] * 60 + t[1] + 30) return 'today at ' + t[2];
+    return 'tomorrow at ' + SLOT((ist.getDay() + 1) % 7)[2];
   }
   function istDay(off) { const d = new Date(Date.now() + 330 * 60000 + off * 86400000); return d.toISOString().slice(0, 10); }
   const when = (ms) => ms ? new Date(ms).toLocaleString([], { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '—';
@@ -131,9 +134,9 @@
     const igExp = META.igTokenExp ? Math.round((META.igTokenExp - Date.now()) / 86400000) : null;
     $app.innerHTML =
       '<div class="card"><div class="hero"><button type="button" class="sw' + (S.enabled ? ' on' : '') + '" id="onoff" aria-label="Auto-post on or off"></button>' +
-        '<div class="txt"><div class="big">' + (S.enabled ? 'On — posts every day at 4:00 PM' : 'Off') + '</div>' +
-        '<div class="muted">' + (S.enabled ? 'Next post: ' + nextRun() + ' (India time) · ' + [S.instagram && '📸 Instagram Reel', S.youtube && '▶️ YouTube Short'].filter(Boolean).join(' + ') : 'Switch on to post one quiz video every day at 4:00 PM India time.') + '</div>' +
-        '<div class="small muted" style="margin-top:4px">GitHub starts the job at 4:00 PM; on busy days it can start up to ~20 minutes later.</div></div></div></div>' +
+        '<div class="txt"><div class="big">' + (S.enabled ? 'On — posts every day (weekdays 5:30 PM · weekends 10:30 AM)' : 'Off') + '</div>' +
+        '<div class="muted">' + (S.enabled ? 'Next post: ' + nextRun() + ' (India time) · ' + [S.instagram && '📸 Instagram Reel', S.youtube && '▶️ YouTube Short'].filter(Boolean).join(' + ') : 'Switch on to post one quiz video every day (weekdays 5:30 PM, weekends 10:30 AM India time).') + '</div>' +
+        '<div class="small muted" style="margin-top:4px">Times picked for kids and parents: weekdays just before the after-school peak (6–8 PM), weekends before the morning peak (10:30 AM–1 PM). GitHub can start the job up to ~20 minutes late.</div></div></div></div>' +
 
       '<div class="card"><h2>🎬 What to post</h2><p class="muted small" style="margin:0">Each day: one quiz Reel made by Instagram Studio (question → countdown → answer → games → “Download free”). Subjects and classes take turns, and a question is never posted twice.</p>' +
         '<span class="lbl">Post on</span>' + chips('plat', [['instagram', '📸 Instagram (Reel)'], ['youtube', '▶️ YouTube (Short)']], (v) => S[v]) +

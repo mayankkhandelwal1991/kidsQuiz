@@ -259,9 +259,10 @@ Children's app (Play Families): keep messages friendly and useful — no ads or 
 - **New test notification**: the app (1.0.15+) checks the child's classes every ~3 hours (`ClassWatch.kt`, public `tasks/<code>` read) and shows "📝 New test from Mrs Sharma". No server needed. On home a "🔔 New test" banner shows too.
 - **Rules**: publish `admin/firebase-rules.proposed.json` (adds `teachers`, `tdir`, `classes/<code>/tn`, `classes/<code>/requests`, `tasks/.../pub`).
 
-## 📅 Daily auto-post — Instagram Reel + YouTube Short at 4 PM (`admin/social.html`)
+## 📅 Daily auto-post — Instagram Reel + YouTube Short (`admin/social.html`)
 
-Every day at **4:00 PM India time** (10:30 UTC) the GitHub Actions job
+Every day — **Mon–Fri 5:30 PM** (12:00 UTC) and **Sat–Sun 10:30 AM** (05:00 UTC) India time, just before
+the kids' peak (after school 6–8 PM, weekend mornings) — the GitHub Actions job
 `.github/workflows/social-daily.yml` runs `tools/social/daily_post.py`:
 
 1. serves this repo on localhost and opens Instagram Studio (`admin/index.html`) in headless

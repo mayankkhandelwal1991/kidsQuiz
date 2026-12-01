@@ -1613,6 +1613,29 @@ class MainActivity : ComponentActivity() {
         @JavascriptInterface
         fun getTestDeviceId(): String = testDeviceId
 
+        // App version + device for the admin console (saved with each session).
+        // Usage in JS:  JSON.parse(Android.getAppInfo())
+        //   -> { vn: "1.0.16", vc: 18, maker, model, os: "13", sdk: 33, tv: false, store: "com.android.vending" }
+        @JavascriptInterface
+        fun getAppInfo(): String = try {
+            val pi = packageManager.getPackageInfo(packageName, 0)
+            val store = try {
+                if (Build.VERSION.SDK_INT >= 30) packageManager.getInstallSourceInfo(packageName).installingPackageName
+                else @Suppress("DEPRECATION") packageManager.getInstallerPackageName(packageName)
+            } catch (e: Exception) { null }
+            val ui = getSystemService(android.content.Context.UI_MODE_SERVICE) as? android.app.UiModeManager
+            JSONObject()
+                .put("vn", pi.versionName ?: "")
+                .put("vc", installedVersionCode())
+                .put("maker", Build.MANUFACTURER.replaceFirstChar { it.uppercase() })
+                .put("model", Build.MODEL ?: "")
+                .put("os", Build.VERSION.RELEASE ?: "")
+                .put("sdk", Build.VERSION.SDK_INT)
+                .put("tv", ui?.currentModeType == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION)
+                .put("store", store ?: "")
+                .toString()
+        } catch (e: Exception) { "{}" }
+
         // Weekly report for parents (Sunday 18:00 notification).
         // Usage in JS:  Android.setWeeklyReport(title, text, "<end of week, ms>")
         @JavascriptInterface

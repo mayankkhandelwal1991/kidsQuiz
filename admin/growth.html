@@ -30,6 +30,11 @@
   button.p { background: var(--brand); color: #fff; border-color: var(--brand); }
   main { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; min-width: 0; }
+  .inst { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 22px; }
+  .ib { display: grid; grid-template-columns: minmax(80px, 38%) 1fr auto; gap: 8px; align-items: center; font-size: 13.5px; margin: 3px 0; }
+  .ib .l { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ib .t i { display: block; height: 10px; border-radius: 5px; background: var(--brand); }
+  .ib .v { font-variant-numeric: tabular-nums; font-weight: 700; } .ib .v small { color: var(--muted); font-weight: 500; }
   .card h2 { margin: 0 0 4px; font-size: 17px; }
   .muted { color: var(--muted); } .small { font-size: 13px; }
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
@@ -92,7 +97,7 @@
   const addDays = (k, n) => { const d = fromKey(k); d.setDate(d.getDate() + n); return key(d); };
   const label = (k) => fromKey(k).toLocaleDateString([], { day: 'numeric', month: 'short' });
   const isoDay = (k) => k.slice(0, 4) + '-' + k.slice(4, 6) + '-' + k.slice(6, 8);
-  let RANGE = 30, DEV = {}, MAN = {}, META = {}, denied = false;
+  let RANGE = 30, DEV = {}, MAN = {}, META = {}, PLAY = {}, denied = false;
 
   /* ---------- auth (same pattern as users.html: the rules are the lock) ---------- */
   auth.getRedirectResult().catch(() => {});
@@ -117,8 +122,9 @@
       // anonymous daily totals (no player keys, no names): stats/<YYYYMMDD>/{e,f}
       db.ref('stats').once('value').then((s) => s.val() || {}, () => { statsDenied = true; return {}; }),
       db.ref('classes').once('value').then((s) => s.val() || {}, () => ({})),
-      db.ref('tasks').once('value').then((s) => s.val() || {}, () => ({}))
-    ]).then(([d, m, meta, st, cl, tk]) => { DEV = d; MAN = m; META = meta; STATS = st; CLASSES = cl; TASKS = tk; render(); });
+      db.ref('tasks').once('value').then((s) => s.val() || {}, () => ({})),
+      db.ref('growth/play').once('value').then((s) => s.val() || {}, () => ({}))
+    ]).then(([d, m, meta, st, cl, tk, pl]) => { DEV = d; MAN = m; META = meta; STATS = st; CLASSES = cl; TASKS = tk; PLAY = pl; render(); });
   }
 
   /* ---------- numbers from the app ---------- */
@@ -210,8 +216,27 @@
       (rows.length ? rows.map((k) => { const c = A.cohorts[k], ok1 = addDays(k, 1) < A.today, ok7 = addDays(k, 7) < A.today; return '<tr><td>' + label(k) + '</td><td>' + c.n + '</td><td>' + (ok1 ? pct(c.d1, c.n) : '…') + '</td><td>' + (ok7 ? pct(c.d7, c.n) : '…') + '</td><td>' + (ok1 ? pct(c.w, c.n) : '…') + '</td></tr>'; }).join('') : '<tr><td colspan="5" class="muted">No new devices in this range yet.</td></tr>') +
       '</table></div></div>';
     h += usageCard(A.days);
-    $app.innerHTML = h + manualCard() + tips();
+    $app.innerHTML = h + installedCard() + manualCard() + tips();
     bindForm();
+  }
+  /* ---------- Installed on (Play Console, growth/play from tools/play-stats) ----------
+     Every phone that has the app, per app version / device / Android version,
+     on the latest day of Google's report. Per-player version and device: admin -> Players. */
+  const VC_NAME = { 11: '1.0.10', 12: '1.0.11', 13: '1.0.12', 14: '1.0.12', 15: '1.0.13', 16: '1.0.14', 17: '1.0.15', 18: '1.0.16' };
+  function installedCard() {
+    const P = PLAY || {}, dims = [['app_version', '📱 App version'], ['device', '📲 Device'], ['os_version', '🤖 Android version']].filter(([k]) => P[k] && P[k].rows);
+    let h = '<div class="card"><h2>Installed on</h2>';
+    if (!dims.length) return h + '<p class="muted small">Comes from the daily Play Console import (GitHub Actions → “Play Console stats → Firebase”). The next run fills it; per-player app version and device are in <a href="users.html#players">Players</a>.</p></div>';
+    const d0 = P[dims[0][0]];
+    h += '<p class="muted small">Phones that have Kids Quiz, from Google Play’s report for ' + esc(d0.date) + ' (' + esc(d0.metric) + '). Per-player version and device: <a href="users.html#players">Players</a>.</p><div class="inst">';
+    dims.forEach(([k, title]) => {
+      const rows = (P[k].rows || []).filter((r) => r && r[1] > 0), tot = rows.reduce((t, r) => t + r[1], 0) || 1, max = Math.max(1, ...rows.map((r) => r[1]));
+      const name = (r) => k === 'app_version' && VC_NAME[r[0]] ? VC_NAME[r[0]] + ' (' + r[0] + ')' : r[0];
+      h += '<div><h3 style="margin:8px 0 6px;font-size:16px">' + title + '</h3>' + rows.slice(0, 12).map((r) =>
+        '<div class="ib" title="' + esc(name(r)) + ': ' + r[1] + '"><span class="l">' + esc(name(r)) + '</span><span class="t"><i style="width:' + Math.max(2, r[1] / max * 100) + '%"></i></span><span class="v">' + r[1] + ' <small>' + Math.round(r[1] / tot * 100) + '%</small></span></div>').join('') +
+        (rows.length > 12 ? '<details><summary class="small muted">All ' + rows.length + '</summary>' + rows.slice(12).map((r) => '<div class="ib"><span class="l">' + esc(name(r)) + '</span><span class="t"></span><span class="v">' + r[1] + '</span></div>').join('') + '</details>' : '') + '</div>';
+    });
+    return h + '</div></div>';
   }
   function manualCard() {
     const ds = Object.keys(MAN).sort().reverse().slice(0, 60);

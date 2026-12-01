@@ -493,6 +493,35 @@
     if (push || now - sesPushed > 60000) sesPush(s);
     return s;
   }
+  /* App version + device of this visit, saved with each session (admin -> Players).
+     App 1.0.16+ tells it (Android.getAppInfo); older apps are told apart by the
+     bridge functions each version added. Device = model from the WebView user agent. */
+  var appDevCache = null;
+  function appDev() {
+    if (appDevCache) return appDevCache;
+    var ua = navigator.userAgent || "", app = "web", dev = "", tv = false, A = null;
+    try { A = (typeof Android !== "undefined" && Android) ? Android : null; } catch (e) {}
+    var has = function (f) { try { return !!A && typeof A[f] === "function"; } catch (e) { return false; } };
+    try {
+      if (has("getAppInfo")) {
+        var j = JSON.parse(A.getAppInfo() || "{}");
+        if (j.vn) app = j.vn + " (" + j.vc + ")";
+        if (j.model) dev = ((j.maker && j.model.toLowerCase().indexOf(j.maker.toLowerCase()) !== 0) ? j.maker + " " : "") + j.model + (j.os ? " · Android " + j.os : "");
+        tv = !!j.tv;
+      } else if (A || /; wv\)/.test(ua)) {
+        app = has("consumeLaunchAction") ? "1.0.15 (17)" : has("speakEx") ? "1.0.14 (16)" : has("getAdNetworks") ? "1.0.13 (15)" :
+          has("getCountry") ? "1.0.12 (14)" : has("getAppConfig") ? "1.0.12 (13)" : has("isGoogleSignInReady") ? "1.0.11 (12)" : A ? "1.0.10 or older" : "app (unknown)";
+      }
+    } catch (e) {}
+    if (!dev) {
+      var m = ua.match(/Android ([\d.]+)(?:; ([^;)]+?))?(?: Build\/[^;)]*)?(?:;|\))/);
+      if (m) { var md = (m[2] || "").trim(); if (md === "K" || md === "wv") md = ""; dev = (md || "Android phone") + " · Android " + m[1]; }
+      else dev = /iPad/.test(ua) ? "iPad" : /iPhone/.test(ua) ? "iPhone" : /CrOS/.test(ua) ? "Chromebook" : /Windows/.test(ua) ? "Windows PC" : /Macintosh/.test(ua) ? "Mac" : /Linux/.test(ua) ? "Linux PC" : "Other";
+    }
+    if (tv) dev += " · TV";
+    appDevCache = { app: app.slice(0, 40), dev: dev.slice(0, 80) };
+    return appDevCache;
+  }
   function sesPush(s) {
     try {
       if (!db || !s || window.KQ_NO_SESSION) return;
@@ -502,7 +531,7 @@
       // full session detail: admin only (Firebase rules)
       db.ref("sessions/" + u.key + "/" + s.id).set({
         start: s.start, last: s.last, dur: Math.round(s.act / 1000), pages: s.pages || 1, t: t,
-        name: u.name, guest: !!u.isGuest, cc: CC || null
+        name: u.name, guest: !!u.isGuest, cc: CC || null, app: appDev().app, dev: appDev().dev
       }).catch(function () {});
       // public: only today's total seconds (no times, names or country) for the
       // leaderboard's "time played" — playtime/<player>/<YYYYMMDD> = seconds

@@ -230,7 +230,7 @@
   // common admin header (admin-nav.js) switches it without reloading.
   const TAB_IDS = ['dash', 'players', 'coins', 'app', 'tools', 'push'];
   const tabFromHash = () => { const h = (location.hash || '').slice(1); return TAB_IDS.indexOf(h) !== -1 ? h : 'dash'; };
-  const S = { q: '', type: 'all', sort: 'last', sel: new Set(), tab: tabFromHash(), range: 30, cc: 'all', fam: true, dBy: 'last', dFrom: '', dTo: '' };
+  const S = { q: '', type: 'all', sort: 'last', sel: new Set(), tab: tabFromHash(), range: 30, cc: 'all', app: 'all', fam: true, dBy: 'last', dFrom: '', dTo: '' };
   // Children added on one Google account play as "<uid>_c<code>" (profiles.js); the
   // child who first used the account keeps the plain uid. famOf() gives the account uid.
   const KID_RE = /^(.+)_(c[a-z0-9]{3,8})$/;
@@ -249,7 +249,7 @@
   }
   function player(key) {
     let p = BYKEY.get(key);
-    if (!p) { p = { key, name: '', photo: '', guest: /^g_/.test(key), boards: [], attempts: [], sessions: [], points: 0, time: 0, last: 0, first: 0, cc: '', ccAt: -1 }; BYKEY.set(key, p); }
+    if (!p) { p = { key, name: '', photo: '', guest: /^g_/.test(key), boards: [], attempts: [], sessions: [], points: 0, time: 0, last: 0, first: 0, cc: '', ccAt: -1, app: '', dev: '', appAt: -1 }; BYKEY.set(key, p); }
     return p;
   }
   function seen(p, t, name, photo, guest, cc) {
@@ -279,7 +279,8 @@
       const p = player(key);
       Object.keys(ses[key] || {}).forEach((id) => {
         const v = ses[key][id]; if (!v || typeof v !== 'object') return;
-        p.sessions.push({ id, start: v.start || 0, last: v.last || v.start || 0, dur: v.dur || 0, pages: v.pages || 0 });
+        p.sessions.push({ id, start: v.start || 0, last: v.last || v.start || 0, dur: v.dur || 0, pages: v.pages || 0, app: v.app || '', dev: v.dev || '' });
+        if (v.app && (v.last || v.start || 0) >= p.appAt) { p.app = String(v.app); p.dev = String(v.dev || ''); p.appAt = v.last || v.start || 0; }   // latest app version + device
         p.time += v.dur || 0;
         seen(p, v.last || v.start, v.name, '', v.guest, v.cc);
       });
@@ -303,6 +304,14 @@
   }
   const famLabel = (f) => { const m = FAMS.get(f) || []; const main = m.find((p) => !p.kid); return (main ? main.name + '’s family' : 'Family') + ' · ' + m.length + ' children'; };
 
+  /* app version + device (latest session, games/kq-leaderboard.js appDev) */
+  const appKey = (p) => p.app ? (/^web$/.test(p.app) ? 'Website' : p.app) : 'Not known yet';
+  const appSort = (a, b) => { const n = (x) => { const m = /\((\d+)\)/.exec(x); return m ? +m[1] : x === 'Website' ? -1 : x === 'Not known yet' ? -3 : -2; }; return n(b) - n(a); };
+  const BRANDS = [[/^SM-|samsung|galaxy/i, 'Samsung'], [/^RMX|realme/i, 'Realme'], [/^V2\d{3}|vivo|^iQOO/i, 'Vivo'], [/oneplus|^(KB|LE|NE|IN|AC|BE|GM|HD)\d{4}/i, 'OnePlus'], [/^CPH|oppo/i, 'Oppo'],
+    [/redmi|poco|xiaomi|^Mi |^M2\d{3}|^2\d{5,}[A-Z]/i, 'Xiaomi'], [/moto|motorola/i, 'Motorola'], [/pixel/i, 'Google Pixel'], [/infinix/i, 'Infinix'], [/^itel/i, 'itel'], [/tecno/i, 'Tecno'],
+    [/nokia/i, 'Nokia'], [/^lava/i, 'Lava'], [/huawei|honor/i, 'Huawei / Honor'], [/lenovo/i, 'Lenovo'], [/iphone|ipad/i, 'Apple'], [/windows pc|^mac$|linux pc|chromebook/i, 'Computer']];
+  const devBrand = (d) => { if (!d) return 'Not known yet'; if (/ · TV$/.test(d)) return '📺 TV'; const m = d.split(' · ')[0]; const b = BRANDS.find(([r]) => r.test(m)); return b ? b[1] : (/^Android phone$/.test(m) ? 'Android (model hidden)' : 'Other'); };
+
   /* ---------- list ---------- */
   // date range (Players): last active or first seen between From and To (whole days, this computer's time)
   const dayMs = (v, end) => { if (!v) return null; const d = new Date(v + 'T00:00:00'); if (end) d.setHours(23, 59, 59, 999); return d.getTime(); };
@@ -314,7 +323,7 @@
   }
   function filtered() {
     const q = S.q.trim().toLowerCase();
-    let list = PLAYERS.filter((p) => (S.type === 'all' || (S.type === 'guest') === p.guest) && (S.cc === 'all' || (p.cc || '') === S.cc) && inRange(p) &&
+    let list = PLAYERS.filter((p) => (S.type === 'all' || (S.type === 'guest') === p.guest) && (S.cc === 'all' || (p.cc || '') === S.cc) && (S.app === 'all' || appKey(p) === S.app) && inRange(p) &&
       (!q || p.name.toLowerCase().includes(q) || p.key.toLowerCase().includes(q)));
     const by = { last: (a, b) => b.last - a.last, points: (a, b) => b.points - a.points, plays: (a, b) => b.attempts.length - a.attempts.length,
       time: (a, b) => b.time - a.time, name: (a, b) => a.name.localeCompare(b.name), first: (a, b) => b.first - a.first,
@@ -478,6 +487,19 @@
         '<span><span class="tr" style="display:block;width:' + Math.max(1, r.act / maxC * 100) + '%;background:var(--s-one)"></span></span><span class="v">' + r.act + '</span></div>').join('') : '<p class="muted">No country data in this range yet.</p>') +
       '<details><summary>Show table</summary><table><thead><tr><th>Country</th><th class="num">Active (' + esc(rangeTxt) + ')</th><th class="num">All players</th></tr></thead><tbody>' +
       ccRows.map((r) => '<tr><td>' + ccLabel(r) + '</td><td class="num">' + r.act + '</td><td class="num">' + r.all + '</td></tr>').join('') + '</tbody></table></details></div>';
+    // app versions + devices of the active players (latest session of each)
+    const act = PLAYERS.filter((p) => D.activeAll.has(p.key));
+    const barsOf = (title, sub, rows, table) => { const mx = Math.max(1, ...rows.map((r) => r[1]));
+      return '<div class="chart"><h3>' + title + '</h3><div class="sub">' + sub + '</div>' + (rows.length ? rows.map((r) => '<div class="hbar" title="' + esc(r[0]) + ': ' + r[1] + ' players"><span class="lab">' + esc(r[0]) + '</span>' +
+        '<span><span class="tr" style="display:block;width:' + Math.max(1, r[1] / mx * 100) + '%;background:var(--s-one)"></span></span><span class="v">' + r[1] + '</span></div>').join('') : '<p class="muted">No data in this range yet.</p>') + (table || '') + '</div>'; };
+    const cntBy = (f) => { const m = {}; act.forEach((p) => { const k2 = f(p); m[k2] = (m[k2] || 0) + 1; }); return Object.entries(m); };
+    const vRows = cntBy(appKey).sort((a, b) => appSort(a[0], b[0]));
+    const bRows = cntBy((p) => devBrand(p.dev)).sort((a, b) => b[1] - a[1]);
+    const mRows = cntBy((p) => p.dev || 'Not known yet').sort((a, b) => b[1] - a[1]);
+    h += barsOf('App version', 'Active players, ' + rangeTxt + ' · version they used last (Google Play’s count of all installs: <a href="growth.html">Growth → Installed on</a>)', vRows) +
+      barsOf('Devices', 'Active players by phone brand, ' + rangeTxt, bRows.slice(0, 12),
+        '<details><summary>All models (' + mRows.length + ')</summary><table><thead><tr><th>Device · Android</th><th class="num">Players</th></tr></thead><tbody>' +
+        mRows.map((r) => '<tr><td>' + esc(r[0]) + '</td><td class="num">' + r[1] + '</td></tr>').join('') + '</tbody></table></details>');
     h += '</div>';
     $app.innerHTML = h; bindTabs();
     $app.querySelectorAll('[data-range]').forEach((b) => b.onclick = () => { S.range = +b.dataset.range; render(); });
@@ -888,6 +910,9 @@
       (() => { const cnt = {}; PLAYERS.forEach((p) => { cnt[p.cc || ''] = (cnt[p.cc || ''] || 0) + 1; });
         return '<select id="ccSel" aria-label="Country"><option value="all">🌍 All countries</option>' + Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).map((c) =>
           '<option value="' + esc(c) + '"' + (S.cc === c ? ' selected' : '') + '>' + esc(ccName(c)) + ' (' + cnt[c] + ')</option>').join('') + '</select>'; })() +
+      (() => { const cnt = {}; PLAYERS.forEach((p) => { const a = appKey(p); cnt[a] = (cnt[a] || 0) + 1; });
+        return '<select id="appSel" aria-label="App version"><option value="all">📱 All app versions</option>' + Object.keys(cnt).sort(appSort).map((a) =>
+          '<option value="' + esc(a) + '"' + (S.app === a ? ' selected' : '') + '>' + esc(a) + ' (' + cnt[a] + ')</option>').join('') + '</select>'; })() +
       '<span class="drange" title="Date range"><select id="dBy" aria-label="Date of">' + [['last', '📅 Active'], ['first', '🆕 Joined']].map(([v, l]) => '<option value="' + v + '"' + (S.dBy === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>' +
         '<input type="date" id="dFrom" aria-label="From" value="' + esc(S.dFrom) + '"' + (S.dTo ? ' max="' + esc(S.dTo) + '"' : '') + '><span class="muted">to</span><input type="date" id="dTo" aria-label="To" value="' + esc(S.dTo) + '"' + (S.dFrom ? ' min="' + esc(S.dFrom) + '"' : '') + '>' +
         '<select id="dPre" aria-label="Quick range"><option value="">Quick…</option><option value="0">Today</option><option value="1">Yesterday</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="m">This month</option><option value="all">All dates</option></select>' +
@@ -897,15 +922,15 @@
       '<button id="csv">⬇ CSV</button><button id="reload">↻ Refresh</button>' +
       '<button id="notifysel"' + (S.sel.size ? '' : ' disabled') + '>🔔 Notify selected (' + S.sel.size + ')</button>' +
       '<button class="danger" id="delsel"' + (S.sel.size ? '' : ' disabled') + '>🗑 Delete selected (' + S.sel.size + ')</button></div>';
-    if (S.dFrom || S.dTo || S.q || S.type !== 'all' || S.cc !== 'all') h += '<p class="muted" style="margin:6px 0">' + list.length + ' of ' + PLAYERS.length + ' players match' + ((S.dFrom || S.dTo) ? ' · ' + (S.dBy === 'first' ? 'joined' : 'active') + ' ' + (S.dFrom ? 'from ' + esc(S.dFrom) : '') + (S.dTo ? ' to ' + esc(S.dTo) : ' to today') : '') + '</p>';
+    if (S.dFrom || S.dTo || S.q || S.type !== 'all' || S.cc !== 'all' || S.app !== 'all') h += '<p class="muted" style="margin:6px 0">' + list.length + ' of ' + PLAYERS.length + ' players match' + ((S.dFrom || S.dTo) ? ' · ' + (S.dBy === 'first' ? 'joined' : 'active') + ' ' + (S.dFrom ? 'from ' + esc(S.dFrom) : '') + (S.dTo ? ' to ' + esc(S.dTo) : ' to today') : '') + '</p>';
     if (!list.length) h += '<div class="card empty">No players match.</div>';
     else {
       const allSel = list.every((p) => S.sel.has(p.key));
-      h += '<table><thead><tr><th style="width:34px"><input type="checkbox" id="selall"' + (allSel ? ' checked' : '') + ' aria-label="Select all shown"></th><th>Player</th><th class="hide-sm">Type</th><th>Country</th>' +
+      h += '<table><thead><tr><th style="width:34px"><input type="checkbox" id="selall"' + (allSel ? ' checked' : '') + ' aria-label="Select all shown"></th><th>Player</th><th class="hide-sm">Type</th><th>Country</th><th class="hide-sm">App · Device</th>' +
         '<th class="num">Points</th><th class="num hide-sm">🪙</th><th class="num hide-sm">Plays</th><th class="num hide-sm">Time</th><th class="num">Last active</th></tr></thead><tbody>' +
         (() => { let prev = null; return list.slice(0, 500).map((p) => { const inFam = S.fam && FAMS.has(p.fam);
           const head = inFam && p.fam !== prev ? (() => { const m = FAMS.get(p.fam);
-            return '<tr class="fam"><td></td><td colspan="8">👨‍👩‍👧 ' + esc(famLabel(p.fam)) + ' <span class="muted">· ' + fmtNum(m.reduce((s, x) => s + x.points, 0)) + ' points · ' +
+            return '<tr class="fam"><td></td><td colspan="9">👨‍👩‍👧 ' + esc(famLabel(p.fam)) + ' <span class="muted">· ' + fmtNum(m.reduce((s, x) => s + x.points, 0)) + ' points · ' +
               m.reduce((s, x) => s + x.attempts.length, 0) + ' plays · last ' + esc(ago(Math.max(...m.map((x) => x.last)))) + '</span></td></tr>'; })() : '';
           prev = inFam ? p.fam : null;
           return head + rowHtml(p, inFam); }).join(''); })() + '</tbody></table>' +
@@ -916,6 +941,7 @@
           '<td><div class="nm">' + avatar(p) + '<div style="min-width:0"><div><b>' + esc(p.name) + '</b></div><div class="key">' + esc(p.key) + '</div></div></div></td>' +
           '<td class="hide-sm"><span class="tag ' + (p.guest ? 'u">Guest' : 'g">Google') + '</span>' + (FAMS.has(p.fam) ? ' <span class="tag f">' + (p.kid ? 'Sibling' : 'Main') + '</span>' : '') + '</td>' +
           '<td title="' + esc(ccName(p.cc)) + '">' + flag(p.cc) + ' <span class="hide-sm">' + esc(p.cc ? ccName(p.cc) : '') + '</span></td>' +
+          '<td class="hide-sm" title="' + esc(p.dev) + '"><b style="font-weight:600">' + esc(p.app ? appKey(p) : '—') + '</b>' + (p.dev ? '<div class="key">' + esc(p.dev) + '</div>' : '') + '</td>' +
           '<td class="num">' + fmtNum(p.points) + '</td><td class="num hide-sm">' + (p.coins == null ? '—' : fmtNum(p.coins)) + '</td><td class="num hide-sm">' + p.attempts.length + '</td><td class="num hide-sm">' + fmtDur(p.time) + '</td>' +
           '<td class="num" title="' + esc(fmtDate(p.last)) + '">' + ago(p.last) + '</td></tr>';
     }
@@ -925,6 +951,7 @@
     $app.querySelectorAll('[data-type]').forEach((b) => b.onclick = () => { S.type = b.dataset.type; render(); });
     document.getElementById('sort').onchange = (e) => { S.sort = e.target.value; render(); };
     document.getElementById('ccSel').onchange = (e) => { S.cc = e.target.value; render(); };
+    document.getElementById('appSel').onchange = (e) => { S.app = e.target.value; render(); };
     document.getElementById('dBy').onchange = (e) => { S.dBy = e.target.value; render(); };
     document.getElementById('dFrom').onchange = (e) => { S.dFrom = e.target.value; render(); };
     document.getElementById('dTo').onchange = (e) => { S.dTo = e.target.value; render(); };
@@ -949,8 +976,8 @@
   }
   function csv(list) {
     const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-    const rows = [['id', 'family', 'name', 'type', 'country', 'points', 'best_scores', 'plays', 'sessions', 'time_seconds', 'first_seen', 'last_active']]
-      .concat(list.map((p) => [p.key, FAMS.has(p.fam) ? p.fam : '', p.name, p.guest ? 'guest' : 'google', p.cc || '', p.points, p.boards.length, p.attempts.length, p.sessions.length, p.time,
+    const rows = [['id', 'family', 'name', 'type', 'country', 'app_version', 'device', 'points', 'best_scores', 'plays', 'sessions', 'time_seconds', 'first_seen', 'last_active']]
+      .concat(list.map((p) => [p.key, FAMS.has(p.fam) ? p.fam : '', p.name, p.guest ? 'guest' : 'google', p.cc || '', p.app ? appKey(p) : '', p.dev, p.points, p.boards.length, p.attempts.length, p.sessions.length, p.time,
         p.first ? new Date(p.first).toISOString() : '', p.last ? new Date(p.last).toISOString() : '']));
     const blob = new Blob([rows.map((r) => r.map(q).join(',')).join('\n')], { type: 'text/csv' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'kidsquiz-players.csv'; a.click();
@@ -966,6 +993,7 @@
     let h = '<div class="nm" style="gap:12px">' + avatar(p) + '<div><h3>' + esc(p.name) + ' <span class="tag ' + (p.guest ? 'u">Guest' : 'g">Google') + '</span></h3>' +
       '<div class="key">' + esc(p.key) + '</div></div></div>' +
       '<p class="muted" style="margin:10px 0 0">' + flag(p.cc) + ' ' + esc(ccName(p.cc)) + ' · First seen ' + esc(fmtDate(p.first)) + ' · Last active ' + esc(fmtDate(p.last)) + '<br>' +
+      (p.app ? '📱 ' + esc(appKey(p)) + (p.dev ? ' · ' + esc(p.dev) : '') + '<br>' : '') +
       fmtNum(p.points) + ' points · ' + p.boards.length + ' best scores · ' + p.attempts.length + ' plays · ' + p.sessions.length + ' visits · ' + fmtDur(p.time) + ' played</p>';
     if (FAMS.has(p.fam)) h += '<h4>👨‍👩‍👧 ' + esc(famLabel(p.fam)) + '</h4><p class="muted" style="margin:0 0 4px">Same Google account; each child has their own scores and coins.</p><div class="list">' +
       FAMS.get(p.fam).map((x) => '<div class="li" data-sib="' + esc(x.key) + '" style="cursor:' + (x === p ? 'default' : 'pointer') + '"><span>' + (x === p ? '▶ ' : '') + '<b>' + esc(x.name) + '</b> <span class="key">' + esc(x.key) + '</span></span><small>' +

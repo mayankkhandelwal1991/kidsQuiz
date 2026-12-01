@@ -10,7 +10,7 @@
    cactus, rocks and hedgehogs; stay low under the birds; collect stars. */
 const EGGS = [
   { icon: '🥚', name: 'Eggy', base: '#fffbeb', spot: null },
-  { icon: '🦕', name: 'Dino', base: '#bbf7d0', spot: '#16a34a' },
+  { icon: '🦕', name: 'Dino', base: '#fffbeb', spot: '#86efac', dino: true },   // a baby dino hatching out of its egg (drawDino)
   { icon: '🌈', name: 'Painted', base: '#fbcfe8', stripes: true },
   { icon: '🌟', name: 'Golden', base: '#fde047', shine: true }
 ];
@@ -51,7 +51,7 @@ function spawnObs() {
 function crash() {
   KQ3D.sfx('hit'); G.flash('#fecaca');
   for (let k = 0; k < 14; k++) dust.push({ x: EX(), y: groundY() + y - ER, vx: (Math.random() - 0.5) * 300, vy: -Math.random() * 300, l: 0.7, c: '#fef3c7' });
-  G.over({ score: Math.floor(dist / 10) + starPts, title: 'Crack! 🥚', lines: ['🏃 ' + Math.floor(dist / 10) + ' m', '⭐ ' + starPts / 5 + ' stars'] });
+  G.over({ score: Math.floor(dist / 10) + starPts, title: egg.dino ? 'Oops, Dino! 🦕' : 'Crack! 🥚', lines: ['🏃 ' + Math.floor(dist / 10) + ' m', '⭐ ' + starPts / 5 + ' stars'] });
 }
 
 function drawEgg(x, gy, t) {
@@ -59,6 +59,7 @@ function drawEgg(x, gy, t) {
   const cy = gy - h;
   ctx.fillStyle = 'rgba(0,0,0,' + Math.max(0.05, 0.22 + y / 800) + ')'; ctx.beginPath(); ctx.ellipse(x, groundY() + 2, ER * Math.max(0.5, 1 + y / 400), 6, 0, 0, 7); ctx.fill();
   ctx.save(); ctx.translate(x, cy); ctx.rotate(jumps === 2 ? (t / 80) % (Math.PI * 2) : vy * 0.0002);
+  if (egg.dino) { ctx.scale(w / ER, h / (ER * 1.3)); drawDino(t); ctx.restore(); return; }
   const grd = ctx.createRadialGradient(-w * 0.35, -h * 0.4, 2, 0, 0, h * 1.1); grd.addColorStop(0, '#ffffff'); grd.addColorStop(0.3, egg.base); grd.addColorStop(1, egg.shine ? '#eab308' : '#e7d8b8');
   ctx.fillStyle = grd; ctx.beginPath(); ctx.ellipse(0, 0, w, h, 0, 0, 7); ctx.fill();
   ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, w, h, 0, 0, 7); ctx.clip();
@@ -78,14 +79,63 @@ function drawEgg(x, gy, t) {
   if (y > -2) { ctx.fillStyle = '#f97316'; [-1, 1].forEach((s) => { ctx.beginPath(); ctx.ellipse(s * 9 + Math.sin(t / 60 + s) * 3, h - 1, 6, 3.5, 0, 0, 7); ctx.fill(); }); }
   ctx.restore();
 }
+/* Dino: a little green dinosaur in the bottom half of its egg shell, with a bit
+   of shell still on its head. Drawn around the egg's centre (0,0), facing right
+   (the way it runs); the egg is ER wide and ER*1.3 tall each side of the centre. */
+function drawDino(t) {
+  const W = ER, H = ER * 1.3, green = '#4ade80', dark = '#15803d', run = y > -2 ? Math.sin(t / 60) : 0, air = y < -10;
+  const blob = (cx, cy, rx, ry, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, 7); ctx.fill(); };
+  const line = (c, lw) => { ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; };
+  // tail, wagging out of the back of the shell
+  ctx.fillStyle = green; line(dark, 2); ctx.beginPath(); ctx.moveTo(-W * 0.55, -6);
+  ctx.quadraticCurveTo(-W - 12, -6 + run * 3, -W - 20, -20 + run * 4); ctx.quadraticCurveTo(-W - 4, 2, -W * 0.5, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+  // orange spikes along the back
+  ctx.fillStyle = '#fb923c'; line('#c2410c', 1.5);
+  [[-4, -33, -0.5], [-14, -27, -0.95], [-21, -17, -1.3], [-24, -6, -1.6]].forEach(([px, py, a]) => {
+    ctx.save(); ctx.translate(px, py); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(-6, 3); ctx.lineTo(0, -9); ctx.lineTo(6, 3); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); });
+  // feet under the shell
+  if (!air) [-1, 1].forEach((s) => blob(s * 9 + run * 3 * s, H, 8, 4.5, dark));
+  // body + big head with a snout
+  line(dark, 2.2);
+  ctx.fillStyle = green; ctx.beginPath(); ctx.ellipse(-2, -6, W * 0.82, H * 0.8, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(9, -18, 19, 15, -0.08, 0, 7); ctx.fill(); ctx.stroke();
+  blob(9, -18, 18, 14, green);                                   // hide the body line inside the head
+  blob(5, -4, 9, 12, '#bbf7d0');                                 // light tummy
+  [[-8, -22, 3], [-14, -10, 2.5], [-3, -30, 2]].forEach(([a, b, r]) => blob(a, b, r, r, '#86efac'));   // freckles
+  // eyes (big, looking ahead) + blink
+  const blink = blinkT < 0.12;
+  [[4, -23], [16, -23]].forEach(([ex, ey]) => {
+    if (blink) { line('#1f2937', 2.5); ctx.beginPath(); ctx.moveTo(ex - 4, ey); ctx.lineTo(ex + 4, ey); ctx.stroke(); }
+    else { blob(ex, ey, 6, 7, '#fff'); blob(ex + 2, ey + 1, 3.6, 3.8, '#111827'); blob(ex + 3, ey - 1, 1.3, 1.3, '#fff'); }
+  });
+  blob(24, -17, 1.4, 1.4, '#14532d'); blob(20, -16, 1.4, 1.4, '#14532d');          // nostrils
+  blob(-1, -14, 3.5, 2.5, 'rgba(244,114,182,.65)'); blob(21, -11, 3.5, 2.5, 'rgba(244,114,182,.65)');
+  line('#14532d', 2); ctx.beginPath(); if (air) { blob(13, -9, 4, 4.5, '#7f1d1d'); } else { ctx.arc(13, -12, 5, 0.25, Math.PI - 0.25); ctx.stroke(); }
+  // bottom half of the egg shell (zigzag top), with green spots
+  const zig = (x0, x1, yy, up) => { const n = 6; for (let i = 0; i <= n; i++) ctx.lineTo(x0 + (x1 - x0) * i / n, yy + (i % 2 ? up : 0)); };
+  const shell = ctx.createLinearGradient(0, 0, 0, H); shell.addColorStop(0, '#fffbeb'); shell.addColorStop(1, '#e7d8b8');
+  ctx.fillStyle = shell; line('#a8a29e', 1.8); ctx.beginPath(); ctx.moveTo(-W, 4); zig(-W, W, 4, -8); ctx.ellipse(0, 4, W, H - 4, 0, 0, Math.PI); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.save(); ctx.clip(); [[-12, 16, 4], [8, 22, 5], [16, 10, 3], [-2, 28, 3]].forEach(([a, b, r]) => blob(a, b, r, r, egg.spot)); ctx.restore();
+  // little arms holding the shell rim
+  [[-12, 2], [17, 1]].forEach(([ax, ay]) => { ctx.fillStyle = green; line(dark, 1.8); ctx.beginPath(); ctx.ellipse(ax, ay, 5, 4, 0, 0, 7); ctx.fill(); ctx.stroke(); });
+  // a piece of shell still on its head (wobbles when it lands)
+  ctx.save(); ctx.translate(6, -32); ctx.rotate(-0.25 + squash * 0.8 + (air ? -0.15 : 0));
+  ctx.fillStyle = '#fffbeb'; line('#a8a29e', 1.6); ctx.beginPath(); ctx.ellipse(0, 0, 13, 10, 0, Math.PI, 0); zig(13, -13, 0, 5); ctx.closePath(); ctx.fill(); ctx.stroke();
+  blob(-3, -5, 2.5, 2.5, egg.spot); ctx.restore();
+}
 function background(t) {
   const w = C.w, h = C.h, gY = groundY();
   const sky = ctx.createLinearGradient(0, 0, 0, gY); sky.addColorStop(0, '#7dd3fc'); sky.addColorStop(1, '#fef9c3');
   ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
   KQ3D.drawPic(ctx, '🌞', w * 0.8, h * 0.14, 76);
   ctx.fillStyle = 'rgba(255,255,255,.9)'; for (let i = 0; i < 4; i++) { const cx = ((i * 260 - scroll * 0.08) % (w + 260) + w + 260) % (w + 260) - 130, cy = h * (0.12 + (i % 2) * 0.1); [[0, 0, 22], [24, -8, 18], [46, 0, 20]].forEach(([a, b, r]) => { ctx.beginPath(); ctx.arc(cx + a, cy + b, r, 0, 7); ctx.fill(); }); }
-  [['#c4b5fd', 0.15, gY - 70, 70, 220], ['#86efac', 0.35, gY - 30, 40, 140]].forEach(([c, sp, base, amp, per]) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(0, gY); for (let x = 0; x <= w + 20; x += 16) ctx.lineTo(x, base - Math.abs(Math.sin((x + scroll * sp) / per)) * amp); ctx.lineTo(w, gY); ctx.fill(); });
-  for (let i = 0; i < 6; i++) { const tx = ((i * 190 - scroll * 0.6) % (w + 190) + w + 190) % (w + 190) - 60; KQ3D.drawPic(ctx, i % 3 ? '🌳' : '🌲', tx, gY - 36, 70); }
+  const hill = (c, sp, base, amp, per) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(0, gY); for (let x = 0; x <= w + 20; x += 16) ctx.lineTo(x, base - Math.abs(Math.sin((x + scroll * sp) / per)) * amp); ctx.lineTo(w, gY); ctx.fill(); };
+  hill('#c4b5fd', 0.15, gY - 70, 70, 220);
+  // trees are far away scenery, not obstacles: small, pale and half behind the near hill
+  ctx.globalAlpha = 0.55;
+  for (let i = 0; i < 7; i++) { const tx = ((i * 170 - scroll * 0.25) % (w + 170) + w + 170) % (w + 170) - 50; KQ3D.drawPic(ctx, i % 3 ? '🌳' : '🌲', tx, gY - 58 - (i % 2) * 8, 40 + (i % 2) * 6); }
+  ctx.globalAlpha = 1;
+  hill('#86efac', 0.35, gY - 30, 40, 140);
   ctx.fillStyle = '#65a30d'; ctx.fillRect(0, gY, w, h - gY);
   ctx.fillStyle = '#84cc16'; ctx.fillRect(0, gY, w, 10);
   ctx.fillStyle = '#a16207'; for (let x = -(scroll % 60); x < w; x += 60) { ctx.beginPath(); ctx.ellipse(x + 20, gY + 34, 10, 4, 0, 0, 7); ctx.fill(); }

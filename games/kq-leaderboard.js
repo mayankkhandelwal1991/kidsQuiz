@@ -687,6 +687,9 @@
      full-screen ad (waits for the next finish), then waits repeatDays before
      asking again. Google also limits how often a person actually sees it. */
   var reviewPending = false;
+  // the app calls this when Google's review flow ends. Google never says whether the
+  // sheet was really shown (it isn't for people who already rated, or over its quota).
+  window.onReviewDone = function () { logEvent("review_flow_done"); };
   function maybeAskReview(adShown) {
     if (typeof Android === "undefined" || !Android || typeof Android.requestReview !== "function") return;
     var r = (APP_CFG && APP_CFG.rating) || {};
@@ -705,6 +708,7 @@
       if (document.hidden) return;
       localStorage.setItem("kq_review_n", 0);
       localStorage.setItem("kq_review_last", Date.now());
+      logEvent("review_asked");
       try { Android.requestReview(); } catch (e) {}
     }, 2500);
   }

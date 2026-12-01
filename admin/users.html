@@ -616,7 +616,8 @@
       h += '<div class="tool"><h3>⭐ Play Store rating (Android app)</h3><p>Google\'s own star-rating sheet, shown inside the app (no trip to the Play Store).</p>' +
         chk('rtOn', rt.enabled, 'Ask for a rating') +
         '<div class="row" style="margin:4px 0 0 28px">after ' + num('rtN', rt.afterN, 1) + ' finished quizzes/games, then again after at least ' + num('rtDays', rt.repeatDays, 0) + ' days</div>' +
-        '<p class="muted" style="font-size:13px;margin:8px 0 0">Never on top of a full-screen ad. Google limits how often each person sees it, so it may not appear every time.</p></div>';
+        '<p class="muted" style="font-size:13px;margin:8px 0 0">Never on top of a full-screen ad. Google decides if the sheet really appears: never for a Google account that already rated the app, never for an app not installed from Google Play, and only a few times a year per person. The days above start counting even when Google showed nothing. How often it was asked: <a href="growth.html">Growth</a> → “Rating sheet asked”.</p>' +
+        '<div class="row" style="margin-top:8px"><button id="rtTest" type="button">⭐ Test the rating sheet now</button><span class="muted" id="rtTestMsg" style="font-size:13px"></span></div></div>';
       h += '<div class="tool"><h3>💰 Ads (Android app)</h3>' +
         chk('adBanner', a.banner, 'Bottom banner ad') +
         chk('adInt', a.interstitial, 'Full-screen ad after finished games / quizzes') +
@@ -626,6 +627,12 @@
       h += adNetworksHtml(a);
       h += '<div class="actions" style="justify-content:flex-start"><button class="primary" id="saveCfg">💾 Save settings</button><button id="resetCfg">Reset to defaults</button><span id="cfgMsg" class="muted"></span></div>';
       $app.innerHTML = h; bindTabs(); bindAdNetworks();
+      document.getElementById('rtTest').onclick = () => {
+        const m = document.getElementById('rtTestMsg');
+        if (!(window.Android && typeof Android.requestReview === 'function')) { m.textContent = 'Open this page in the Android app (1.0.12 or newer).'; return; }
+        try { localStorage.removeItem('kq_review_last'); localStorage.setItem('kq_review_n', '0'); Android.requestReview(); } catch (e) {}
+        m.textContent = 'Asked Google. No sheet = this Google account already rated Kids Quiz, Google’s limit was reached, or the app was not installed from Google Play.';
+      };
       const dayWrap = document.getElementById('rDayWrap'), freq = document.getElementById('rFreq');
       const syncDay = () => { dayWrap.style.display = freq.value === 'weekly' ? '' : 'none'; };
       freq.onchange = syncDay; syncDay();

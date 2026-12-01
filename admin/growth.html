@@ -153,7 +153,7 @@
   }
   /* ---------- how the app is used (anonymous counters + teacher mode) ---------- */
   let STATS = {}, CLASSES = {}, TASKS = {}, statsDenied = false;
-  const EVN = { app_open: 'App opens', quiz_done: 'Quizzes & Olympiad papers', story_done: 'Stories & rhymes', game_done: 'Games', homework_finished: 'Homework finished', homework_assigned: 'Homework given', teacher_class_created: 'Teacher classes made', share_tapped: 'Share taps', referral_used: 'Invite codes used' };
+  const EVN = { app_open: 'App opens', quiz_done: 'Quizzes & Olympiad papers', story_done: 'Stories & rhymes', game_done: 'Games', homework_finished: 'Homework finished', homework_assigned: 'Homework given', teacher_class_created: 'Teacher classes made', share_tapped: 'Share taps', referral_used: 'Invite codes used', review_asked: 'Rating sheet asked', review_flow_done: 'Rating flow finished' };
   function featName(f) {
     const [kind, ...rest] = f.split('-'), id = rest.join(' ').replace(/_/g, ' ');
     const K = { quiz: 'Quiz', olympiad: 'Olympiad', game: 'Game', friends: 'Friends', homework: 'Homework', share: 'Share', open: 'Opened in' };

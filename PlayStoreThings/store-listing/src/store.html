@@ -1,0 +1,109 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=540">
+<title>Store screenshot</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<!-- Play Store screenshots (Dec 2026): store.html?set=en|hi|teach&n=1..8
+     540x960 CSS px at device scale 2 -> 1080x1920 PNG. Rendered by ../make-listing.py
+     en = main listing, hi = Hindi translation (hi-IN), teach = "Teachers" custom listing. -->
+<style>
+  html, body { margin: 0; width: 540px; height: 960px; overflow: hidden; font-family: "Baloo 2", system-ui, sans-serif; }
+  body { position: relative; color: #fff; }
+  .bg { position: absolute; inset: 0; }
+  .dots { position: absolute; inset: 0; background-image: radial-gradient(circle at 10% 12%, rgba(255,255,255,.28) 0 7px, transparent 8px), radial-gradient(circle at 88% 8%, rgba(255,255,255,.22) 0 5px, transparent 6px), radial-gradient(circle at 92% 60%, rgba(255,255,255,.18) 0 9px, transparent 10px), radial-gradient(circle at 6% 70%, rgba(255,255,255,.16) 0 6px, transparent 7px); }
+  .cap { position: absolute; top: 30px; left: 22px; right: 22px; text-align: center; }
+  .cap h1 { margin: 0; font-size: 44px; line-height: 1.04; font-weight: 800; text-shadow: 0 4px 0 rgba(0,0,0,.12); }
+  .hi .cap h1 { font-size: 42px; line-height: 1.18; }
+  .cap p { margin: 8px 0 0; font-size: 20px; font-weight: 700; opacity: .96; line-height: 1.25; }
+  .cap .pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.95); color: #4338ca; border-radius: 999px; padding: 3px 14px; font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+  .cap .pill img { width: 22px; height: 22px; }
+  .phone { position: absolute; left: 50%; bottom: -40px; width: 352px; height: 730px; transform: translateX(-50%); background: #111827; border-radius: 48px; padding: 12px; box-sizing: border-box; box-shadow: 0 30px 60px rgba(0,0,0,.35), inset 0 0 0 2px #374151; }
+  .hi .phone { height: 712px; }
+  .phone::before { content: ''; position: absolute; top: 20px; left: 50%; width: 90px; height: 22px; transform: translateX(-50%); background: #111827; border-radius: 0 0 14px 14px; z-index: 3; }
+  .screen { width: 100%; height: 100%; border-radius: 38px; overflow: hidden; background: #fff; position: relative; }
+  .screen iframe { border: 0; width: 390px; height: 800px; transform: scale(.841); transform-origin: 0 0; }
+  .float { position: absolute; z-index: 4; filter: drop-shadow(0 8px 10px rgba(0,0,0,.25)); }
+</style></head>
+<body>
+<div class="bg" id="bg"></div><div class="dots"></div>
+<div class="cap"><div class="pill" id="pill"></div><h1 id="h"></h1><p id="p"></p></div>
+<div class="phone"><div class="screen"><iframe id="f" scrolling="no"></iframe></div></div>
+<div id="fl"></div>
+<script>
+var A = '../../../';
+var E = function (cp, s) { return '<img src="' + A + 'images/emoji/' + cp + '.svg" width="' + s + '" height="' + s + '" alt="">'; };
+/* The screens (real app pages). go: page; scroll: element to scroll to; act: run inside the page. */
+var SCR = {
+  home:   { src: 'quiz-home.html', scroll: '.hm-grid', bg: 'linear-gradient(160deg,#8b5cf6,#ec4899)', fl: [['1f31f', 66, 16, 250], ['1f4da', 62, 456, 236]] },
+  story:  { src: 'stories/index.html#/s/lion_mouse', bg: 'linear-gradient(160deg,#f97316,#ec4899)', fl: [['1f4d6', 64, 18, 246], ['1f981', 64, 456, 236]] },
+  pquiz:  { src: 'quiz/play.html#/c/0', bg: 'linear-gradient(160deg,#0ea5e9,#22c55e)', fl: [['1f34c', 62, 20, 246], ['1f50a', 60, 458, 236]] },
+  zone:   { src: 'activities/index.html', bg: 'linear-gradient(160deg,#7c3aed,#f59e0b)', fl: [['1f9e0', 64, 18, 244], ['26a1', 62, 458, 236]] },
+  speak:  { src: 'activities/speak.html', bg: 'linear-gradient(160deg,#0ea5e9,#6366f1)', fl: [['1f5e3', 64, 18, 244], ['2b50', 60, 458, 236]] },
+  games:  { src: 'games/index.html', bg: 'linear-gradient(160deg,#f97316,#ef4444)', fl: [['1f680', 66, 18, 240], ['1f3b2', 60, 458, 240]] },
+  olym:   { src: 'Olympiad/index.html', bg: 'linear-gradient(160deg,#4f46e5,#06b6d4)', fl: [['1f3c5', 64, 18, 240], ['1f4a1', 60, 458, 244]] },
+  report: { noclean: true, src: 'PlayStoreThings/store-listing/src/fun.html#report', bg: 'linear-gradient(160deg,#6366f1,#22c55e)', fl: [['1f4ca', 62, 20, 244], ['1f393', 62, 456, 240]] },
+  join:   { src: 'quiz-home.html', act: 'sessionStorage.setItem("kq_parent_ok", Date.now()); KQClass.openJoin(function () {})', bg: 'linear-gradient(160deg,#16a34a,#0ea5e9)', fl: [['1f3eb', 66, 16, 240], ['1f4dd', 60, 458, 240]] },
+  subj:   { src: 'quiz/play.html#/c/3', bg: 'linear-gradient(160deg,#8b5cf6,#6366f1)', fl: [['1f3af', 64, 18, 244], ['1f4da', 60, 458, 236]] },
+  fmath:  { src: 'activities/fastmath.html', bg: 'linear-gradient(160deg,#f97316,#ef4444)', fl: [['26a1', 64, 18, 244], ['2795', 58, 460, 240]] }
+};
+/* Captions per listing: [screen, pill emoji, pill text, heading, line] */
+var SETS = {
+  en: [
+    ['home', '1f393', 'LKG – Class 5', 'Learn &amp; play<br>every day!', 'Quizzes, stories, games &amp; skills in one app'],
+    ['story', '1f50a', 'Read aloud', 'Stories told like<br>a storyteller', '75+ picture stories · every word lights up'],
+    ['pquiz', '1f9d2', 'LKG &amp; UKG', 'Quizzes that<br>read aloud', 'Big pictures – no reading needed'],
+    ['zone', '2728', 'New', 'Activity Zone<br>for every class', 'Fast maths, memory, speaking &amp; more'],
+    ['speak', '2728', 'New', 'Speak English<br>with the owl', 'Listen, say it, win stars'],
+    ['games', '1f3ae', '50+ games', 'Brain games<br>&amp; 3D fun', 'Puzzles, words, maths &amp; racing'],
+    ['olym', '1f3c5', '8 subjects', 'Olympiad<br>practice papers', 'Timer, marks &amp; answer review'],
+    ['report', '1f46a', 'For parents', 'Weekly report<br>&amp; certificates', 'See progress, share on WhatsApp']
+  ],
+  hi: [
+    ['home', '1f393', 'LKG – Class 5', 'हर दिन<br>पढ़ो और खेलो!', 'Quiz, कहानियाँ, games और skills – एक ही app में'],
+    ['story', '1f50a', 'बोलकर सुनाए', 'कहानियाँ जो<br>उल्लू सुनाए', '75+ चित्र कहानियाँ · हर शब्द चमकता है'],
+    ['pquiz', '1f9d2', 'LKG और UKG', 'बोलने वाले<br>picture quiz', 'बड़ी तस्वीरें – पढ़ना आना ज़रूरी नहीं'],
+    ['zone', '2728', 'नया', 'हर class के लिए<br>Activity Zone', 'Fast maths, memory, speaking और भी बहुत कुछ'],
+    ['speak', '2728', 'नया', 'अंग्रेज़ी बोलना<br>सीखो', 'सुनो, बोलो और stars जीतो'],
+    ['games', '1f3ae', '50+ games', 'दिमाग़ी games<br>और 3D मज़ा', 'Puzzles, शब्द, maths और racing'],
+    ['olym', '1f3c5', '8 विषय', 'Olympiad<br>की तैयारी', 'Timer, marks और सही जवाब के साथ'],
+    ['report', '1f46a', 'माता-पिता के लिए', 'हर हफ़्ते की<br>progress report', 'WhatsApp पर share करें · certificates']
+  ],
+  teach: [
+    ['join', '1f3eb', 'For teachers – free', 'Give your class<br>a quiz in 2 minutes', 'Make a class code, share it on WhatsApp'],
+    ['subj', '1f3af', '20 subjects', 'Quizzes for<br>every subject', 'LKG to Class 5 · timer &amp; due date'],
+    ['story', '1f4d6', 'Homework', 'Stories as<br>homework', 'Read aloud, with a short quiz after'],
+    ['fmath', '26a1', 'Daily practice', 'Fast maths &amp;<br>skills practice', 'Mental maths, speaking &amp; memory'],
+    ['olym', '1f3c5', 'Self practice', 'Olympiad<br>practice papers', 'Children practise on their own too'],
+    ['report', '1f46a', 'Parents too', 'Parents see<br>every week', 'Weekly report &amp; certificates']
+  ]
+};
+var q = new URLSearchParams(location.search), set = q.get('set') || 'en', n = +(q.get('n') || 1), c = SETS[set][n - 1], s = SCR[c[0]];
+if (set === 'hi') document.body.className = 'hi';
+document.getElementById('bg').style.background = s.bg;
+document.getElementById('pill').innerHTML = E(c[1], 22) + c[2];
+document.getElementById('h').innerHTML = c[3];
+document.getElementById('p').innerHTML = c[4];
+// Pages behind the sign-in screen open as a guest (this browser only); first-run popups off.
+try {
+  localStorage.setItem('kq_guest_session', '1'); localStorage.setItem('kq_nick', 'Aarav'); localStorage.setItem('kq_last_class', c[0] === 'pquiz' ? '0' : '2');
+  localStorage.setItem('kq_tour_done', '1'); localStorage.setItem('kq_prefs', JSON.stringify({ likes: ['stories', 'maths', 'brain'], lv: 2, friends: true, at: Date.now() }));
+} catch (e) {}
+var f = document.getElementById('f');
+f.onload = function () {
+  // clear first-run popups (name, daily gift, tour) that cover the page, keep the bottom bar
+  setTimeout(function () {
+    try {
+      var d = f.contentDocument, w = f.contentWindow;
+      if (s.act) { try { w.eval(s.act); } catch (e) {} return; }
+      if (s.noclean) return;
+      Array.prototype.forEach.call(d.querySelectorAll('body *'), function (el) {
+        var cs = w.getComputedStyle(el);
+        if (cs.position === 'fixed' && !el.querySelector('.kh-tab') && !el.classList.contains('kh-tab') && el.offsetHeight > 50) el.style.display = 'none';
+      });
+      if (s.scroll) { var t = d.querySelector(s.scroll); if (t) w.scrollTo(0, t.getBoundingClientRect().top + w.scrollY - 70); }
+    } catch (e) {}
+  }, 3500);
+};
+f.src = A + s.src;
+document.getElementById('fl').innerHTML = s.fl.map(function (x) { return '<div class="float" style="left:' + x[2] + 'px;top:' + x[3] + 'px">' + E(x[0], x[1]) + '</div>'; }).join('');
+</script>
+</body></html>

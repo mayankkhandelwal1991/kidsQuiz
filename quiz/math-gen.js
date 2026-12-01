@@ -10,11 +10,24 @@
    ============================================ */
 const LKG_COUNT_ICONS = ['🍎','⭐','🎈','🐶','🐱','🧸','🚗','🌸','🍭','⚽','🦋','🐣'];
 
+// LKG / UKG number order: what comes after, before, or between (max = biggest number used)
+function genNumberOrder(max) {
+  const kind = pickRandom(['after', 'before', 'between']);
+  let n, qText, answer;
+  let say;
+  if (kind === 'after') { n = rand(1, max - 1); answer = n + 1; qText = 'What comes after ' + n + '?  ' + n + ', __'; say = 'What number comes after ' + n + '?'; }
+  else if (kind === 'before') { n = rand(2, max); answer = n - 1; qText = 'What comes before ' + n + '?  __, ' + n; say = 'What number comes before ' + n + '?'; }
+  else { n = rand(2, max - 1); answer = n; qText = (n - 1) + ', __, ' + (n + 1) + '  —  What comes in between?'; say = 'What number comes between ' + (n - 1) + ' and ' + (n + 1) + '?'; }
+  return { question: qText, speak: say, answer: answer, options: buildNumericOptions(answer, 2), size: 'large' };
+}
+
 function genAddSub(level) {
   let a, b, op, answer, qText, size = 'large';
   if (level === 0) {
     // LKG — pure picture counting or tiny picture addition (numbers 1-5),
-    // no operators to read, just pictures a pre-reader can count.
+    // no operators to read, just pictures a pre-reader can count;
+    // and numbers in order up to 10 (after / before / between).
+    if (Math.random() < 0.3) return genNumberOrder(10);
     const icon = pickRandom(LKG_COUNT_ICONS);
     if (Math.random() < 0.5) {
       a = rand(1, 5);
@@ -28,7 +41,9 @@ function genAddSub(level) {
     return { question: qText, answer: answer, options: buildNumericOptions(answer, 3), size: 'pico' };
   }
   if (level === UKG_LEVEL) {
-    // UKG — counting up to 10, picture addition and "take away" up to 10.
+    // UKG — counting up to 10, picture addition and "take away" up to 10,
+    // and numbers in order up to 20 (after / before / between).
+    if (Math.random() < 0.3) return genNumberOrder(20);
     const icon = pickRandom(LKG_COUNT_ICONS);
     const r = Math.random();
     if (r < 0.3) {

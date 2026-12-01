@@ -387,11 +387,21 @@
   // one app_open per app session
   try { if (!sessionStorage.getItem("kq_open_logged")) { sessionStorage.setItem("kq_open_logged", "1"); logEvent("app_open", inAndroidApp() ? "open-app" : "open-web"); } } catch (e) {}
 
+  /* One finished game is often sent twice: a new best is saved (…Best, picked up
+     by games/ads.js) AND the game calls onGameComplete(score). The same game +
+     score again within 10 s is the same finish: no second play, coins or count. */
+  var lastSubmit = {};
+  function isRepeat(cat, gameId, score) {
+    var k = cat + "|" + gameId + "|" + score, now = Date.now(), dup = now - (lastSubmit[k] || 0) < 10000;
+    lastSubmit[k] = now;
+    return dup;
+  }
   function submit(cat, gameId, score, opts) {
     opts = opts || {};
     try { if (localStorage.getItem('kq_role') === 'teacher') return Promise.resolve(false); } catch (e) {}   // teacher preview
     score = Number(score);
     if (!isFinite(score)) return Promise.resolve(false);
+    if (isRepeat(cat, gameId, score)) return Promise.resolve(true);
     try {   // what was finished (quiz paper, game, friends game, Olympiad paper)
       var gid = String(gameId || "").split("__")[0];
       if (cat === "quiz") logEvent("quiz_done", "quiz-" + gid);
@@ -609,6 +619,21 @@
       return db.ref("leaderboards").once("value").then(function (snap) { return snap.val() || {}; });
     });
   }
+  /* Older saved doubles (before the isRepeat fix): same game + score within 10 s
+     is one play. Rows are newest first; keep the one with the real play time. */
+  function dedupeAttempts(rows) {
+    var out = [];
+    rows.forEach(function (r) {
+      var p = out[out.length - 1];
+      if (p && p.cat === r.cat && p.gameId === r.gameId && Number(p.score) === Number(r.score) && Math.abs((p.at || 0) - (r.at || 0)) < 10000) {
+        if ((r.dur || 0) > (p.dur || 0)) out[out.length - 1] = r;
+        return;
+      }
+      out.push(r);
+    });
+    return out;
+  }
+  window.KQDedupeAttempts = dedupeAttempts;
   /* A player's dated attempts, newest first. Empty if rules block it. */
   function fetchAttempts(userKey, limit) {
     return ready.then(function () {
@@ -618,7 +643,7 @@
           var rows = [];
           snap.forEach(function (c) { var v = c.val(); if (v) { v.id = c.key; rows.push(v); } });
           rows.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
-          return rows;
+          return dedupeAttempts(rows);
         }).catch(function () { return []; });
     });
   }
@@ -1213,4 +1238,73 @@
   function check() { var l = limitMin(); if (l > 0 && playedMin() >= l) show(); }
   setTimeout(check, 1500);
   setInterval(check, 30000);
+})();
+
+/* ============================================================
+   ANDROID BACK = THE SCREEN THIS ONE BELONGS TO
+   The app's Back button used to walk the raw page history, so after
+   Home -> Games -> Egg Jump -> (🏠 button) Home, Back opened Egg Jump again.
+   Now Back first goes back inside the page (a quiz paper -> its subject list,
+   a story -> the story list, an open sheet), and when there is nothing left
+   on this page it opens the page's parent:
+     game -> games list -> Home · friends game -> Friends -> Home
+     activity -> Activity Zone -> Home · Olympiad paper -> Olympiad -> Home
+     anything else -> Home · Home -> the "exit the app?" dialog
+   App 1.0.16+ asks window.kqBack() on every Back press (MainActivity).
+   Older apps: a guard step in the history catches Back on the same pages.
+   Steps inside the page are counted with the Navigation API (Chrome 102+);
+   without it, Back works as before.
+   ============================================================ */
+(function () {
+  'use strict';
+  try {
+    if (window.top !== window || window.kqBack) return;
+    var A = null; try { A = (typeof Android !== 'undefined' && Android) ? Android : null; } catch (e) {}
+    var nav = window.navigation;
+    if (!A || !nav || !nav.currentEntry || typeof nav.currentEntry.index !== 'number') return;
+    var src = (document.currentScript && document.currentScript.src) || '';
+    var ROOT = src.replace(/games\/kq-leaderboard\.js.*$/, '');
+    if (!ROOT || ROOT === src || location.href.indexOf(ROOT) !== 0) return;
+    var path = function (u) { return String(u || '').split('#')[0].split('?')[0]; };
+    var PAGE = path(location.href).slice(ROOT.length);
+    if (/^admin\//.test(PAGE)) return;
+    var role = ''; try { role = localStorage.getItem('kq_role') || ''; } catch (e) {}
+    function parentOf(p) {
+      if (p === '' || p === 'index.html' || p === 'quiz2.html' || p === 'quiz-home.html' || (p === 'teacher.html' && role === 'teacher')) return null;   // home: exit
+      if (/^games\/[^/]+\/[^/]+\.html$/.test(p)) return 'games/index.html';
+      if (/^multiplayer\/[^/]+\/./.test(p)) return 'multiplayer/index.html';
+      if (/^activities\/./.test(p) && p !== 'activities/index.html') return 'activities/index.html';
+      if (/^Olympiad\/./.test(p) && p !== 'Olympiad/index.html') return 'Olympiad/index.html';
+      return role === 'teacher' ? 'teacher.html' : 'quiz-home.html';
+    }
+    // first history entry of this page: walk back over entries with the same address
+    var es = [], BASE = nav.currentEntry.index;
+    try { es = nav.entries(); } catch (e) {}
+    while (BASE > 0 && es[BASE - 1] && path(es[BASE - 1].url) === path(location.href)) BASE--;
+    var steps = function () { return nav.currentEntry.index - BASE; };
+    var leaving = false;
+    function leave() {
+      var p = parentOf(PAGE);
+      if (p === null) { try { A.showExitConfirmation(); } catch (e) {} return; }
+      if (leaving) return; leaving = true;
+      location.replace(ROOT + p);
+    }
+    window.kqBack = function () {
+      if (steps() > 0) { history.back(); return true; }
+      leave(); return true;
+    };
+    window.kqBackParent = function () { return parentOf(PAGE); };
+    // Older apps call webView.goBack() themselves: keep one guard step on pages
+    // without their own Back handling, and catch the press when it is popped.
+    var native = typeof A.getAppInfo === 'function';
+    var ownBack = /^quiz\/|^teacher\.html$|^leaderboard\.html$/.test(PAGE);
+    if (!native && !ownBack) {
+      var guard = function () { try { history.pushState({ kqGuard: 1 }, '', location.href); } catch (e) {} };
+      if (steps() === 0) guard();
+      window.addEventListener('popstate', function () {
+        if (steps() > 0) return;                    // still a step inside the page
+        if (parentOf(PAGE) === null) { guard(); leave(); } else leave();
+      });
+    }
+  } catch (e) {}
 })();

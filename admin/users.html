@@ -244,8 +244,23 @@
   function load() {
     $app.innerHTML = '<div class="card center"><p class="muted">Loading players from Firebase…</p></div>';
     Promise.all(['leaderboards', 'sessions', 'attempts', 'wallets'].map((n) => db.ref(n).once('value').then((s) => s.val() || {}, () => ({}))))
-      .then(([lb, ses, att, wal]) => { RAW = { lb, ses, att, wal }; build(lb, ses, att); loaded = true; render(); })
+      .then(([lb, ses, att, wal]) => { RAW = { lb, ses, att, wal }; build(lb, ses, dedupeAtt(att)); loaded = true; render(); })
       .catch((e) => { $app.innerHTML = '<div class="card center"><p class="err">Could not load: ' + esc(e.message) + '</p><button id="rt">Retry</button></div>'; document.getElementById('rt').onclick = load; });
+  }
+  // one finish saved twice (new best + onGameComplete, before the Dec 2026 fix):
+  // same game + score within 10 s counts once; keep the row with the real play time
+  function dedupeAtt(att) {
+    const out = {};
+    Object.keys(att || {}).forEach((key) => {
+      const rows = Object.entries(att[key] || {}).filter(([, v]) => v && typeof v === 'object').sort((a, b) => (b[1].at || 0) - (a[1].at || 0)), keep = [];
+      rows.forEach((r) => {
+        const p = keep[keep.length - 1];
+        if (p && p[1].cat === r[1].cat && p[1].gameId === r[1].gameId && Number(p[1].score) === Number(r[1].score) && Math.abs((p[1].at || 0) - (r[1].at || 0)) < 10000) { if ((r[1].dur || 0) > (p[1].dur || 0)) keep[keep.length - 1] = r; return; }
+        keep.push(r);
+      });
+      out[key] = Object.fromEntries(keep);
+    });
+    return out;
   }
   function player(key) {
     let p = BYKEY.get(key);

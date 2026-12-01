@@ -29,4 +29,24 @@ registerQuiz("english", -1, [
   { question: "🦁 starts with which sound?", answer: "L", options: ["L", "R", "T", "M"] },
   { question: "Fill in: A ___ C", answer: "B", options: ["B", "D", "E", "F"] },
   { question: "🐄 says 'Moo'. A 🐄 is a ___", answer: "Cow", options: ["Cow", "Cat", "Car", "Cup"] },
+
+  /* BEFORE · AFTER · BETWEEN (UKG) — the order of the letters */
+  { question: "Which letter comes after C?", answer: "D", options: ["D", "E", "B", "C"] },
+  { question: "Which letter comes after I?", answer: "J", options: ["J", "G", "I", "H"] },
+  { question: "Which letter comes after P?", answer: "Q", options: ["Q", "R", "S", "O"] },
+  { question: "Which letter comes before E?", answer: "D", options: ["D", "C", "F", "G"] },
+  { question: "Which letter comes before G?", answer: "F", options: ["F", "C", "E", "H"] },
+  { question: "Which letter comes before U?", answer: "T", options: ["T", "W", "S", "V"] },
+  { question: "E __ G — which letter comes in between?", speak: "Which letter comes between E and G?", answer: "F", options: ["F", "C", "D", "H"] },
+  { question: "N __ P — which letter comes in between?", speak: "Which letter comes between N and P?", answer: "O", options: ["O", "Q", "N", "P"] },
+  { question: "R __ T — which letter comes in between?", speak: "Which letter comes between R and T?", answer: "S", options: ["S", "R", "T", "U"] },
+  { question: "Which small letter comes after a?", answer: "b", options: ["b", "a", "d", "e"] },
+  { question: "Which small letter comes after i?", answer: "j", options: ["j", "h", "k", "g"] },
+  { question: "Which small letter comes after j?", answer: "k", options: ["k", "h", "j", "i"] },
+  { question: "Which small letter comes before e?", answer: "d", options: ["d", "b", "c", "f"] },
+  { question: "Which small letter comes before n?", answer: "m", options: ["m", "l", "o", "j"] },
+  { question: "Which small letter comes before q?", answer: "p", options: ["p", "n", "o", "q"] },
+  { question: "d __ f — which small letter comes in between?", speak: "Which small letter comes between d and f?", answer: "e", options: ["e", "d", "c", "f"] },
+  { question: "l __ n — which small letter comes in between?", speak: "Which small letter comes between l and n?", answer: "m", options: ["m", "j", "p", "n"] },
+  { question: "r __ t — which small letter comes in between?", speak: "Which small letter comes between r and t?", answer: "s", options: ["s", "v", "r", "q"] }
 ]);

@@ -494,12 +494,19 @@ class MainActivity : ComponentActivity() {
             this,
             object : OnBackPressedCallback(true) {
                 override fun handleOnBackPressed() {
-                    if (authMode.isEmpty()) {
+                    if (authMode.isEmpty() || !::webView.isInitialized) {
                         showExitDialog()
-                    } else if (::webView.isInitialized && webView.canGoBack()) {
-                        webView.goBack()
-                    } else {
-                        showExitDialog()
+                        return
+                    }
+                    // The page decides first (games/kq-leaderboard.js window.kqBack):
+                    // a step back inside the page, or the screen this page belongs to
+                    // (game -> games list -> home), or the exit dialog on home.
+                    // Pages without it (admin) use the plain history.
+                    webView.evaluateJavascript(
+                        "(function(){try{return !!(window.kqBack&&window.kqBack());}catch(e){return false;}})()"
+                    ) { handled ->
+                        if (handled == "true") return@evaluateJavascript
+                        if (webView.canGoBack()) webView.goBack() else showExitDialog()
                     }
                 }
             }

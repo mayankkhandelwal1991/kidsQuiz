@@ -35,5 +35,22 @@ registerQuiz("english", 0, [
   { mode: "listen", speak: "Circle", question: "Listen — tap this shape!", answer: "⭕", options: ["⭕", "🔺", "🟧", "⭐"] },
   { mode: "listen", speak: "Triangle", question: "Listen — tap this shape!", answer: "🔺", options: ["🔺", "⭕", "🟧", "⭐"] },
   { mode: "listen", speak: "Square", question: "Listen — tap this shape!", answer: "🟧", options: ["🟧", "⭕", "🔺", "⭐"] },
-  { mode: "listen", speak: "Star", question: "Listen — tap this shape!", answer: "⭐", options: ["⭐", "⭕", "🔺", "🟧"] }
+  { mode: "listen", speak: "Star", question: "Listen — tap this shape!", answer: "⭐", options: ["⭐", "⭕", "🔺", "🟧"] },
+
+  /* BEFORE · AFTER · BETWEEN (LKG) — the order of the letters */
+  { question: "Which letter comes after B?", answer: "C", options: ["C", "D", "E", "B"] },
+  { question: "Which letter comes after E?", answer: "F", options: ["F", "E", "I", "G"] },
+  { question: "Which letter comes after K?", answer: "L", options: ["L", "K", "O", "N"] },
+  { question: "Which letter comes after M?", answer: "N", options: ["N", "L", "M", "O"] },
+  { question: "Which letter comes after U?", answer: "V", options: ["V", "T", "U", "S"] },
+  { question: "Which letter comes before C?", answer: "B", options: ["B", "E", "A", "D"] },
+  { question: "Which letter comes before F?", answer: "E", options: ["E", "F", "H", "B"] },
+  { question: "Which letter comes before K?", answer: "J", options: ["J", "H", "K", "M"] },
+  { question: "Which letter comes before O?", answer: "N", options: ["N", "K", "Q", "M"] },
+  { question: "Which letter comes before S?", answer: "R", options: ["R", "O", "U", "P"] },
+  { question: "C __ E — which letter comes in between?", speak: "Which letter comes between C and E?", answer: "D", options: ["D", "A", "G", "B"] },
+  { question: "F __ H — which letter comes in between?", speak: "Which letter comes between F and H?", answer: "G", options: ["G", "J", "E", "H"] },
+  { question: "H __ J — which letter comes in between?", speak: "Which letter comes between H and J?", answer: "I", options: ["I", "F", "K", "J"] },
+  { question: "S __ U — which letter comes in between?", speak: "Which letter comes between S and U?", answer: "T", options: ["T", "V", "U", "R"] },
+  { question: "W __ Y — which letter comes in between?", speak: "Which letter comes between W and Y?", answer: "X", options: ["X", "U", "V", "W"] }
 ]);

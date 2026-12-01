@@ -158,19 +158,20 @@
 
       '<div class="card"><h2>🗓 Last 14 days</h2>' + history() +
         '<div class="row" style="margin-top:12px"><a class="b" style="text-decoration:none" href="' + ACTIONS + '" target="_blank" rel="noopener">▶ Post now / see runs on GitHub</a>' +
-        '<span class="small muted">GitHub → Run workflow. Posting again on the same day only redoes what failed.</span></div></div>' +
+        '<span class="small muted">GitHub → Run workflow. Same day again: only redoes what failed — tick <b>force</b> to post an <b>extra</b> video (new question). YouTube allows about 6 uploads a day; 1–2 a day is best for reach.</span></div></div>' +
 
       '<div class="card"><details><summary>📖 One-time setup (about 20 minutes)</summary>' + setupHtml() + '</details></div>';
     bind();
   }
 
   function history() {
-    const days = Object.keys(LOG).sort().reverse();
+    const days = Object.keys(LOG).sort((a, b) => (b.slice(0, 10).localeCompare(a.slice(0, 10)) || (+(b.slice(11)) || 1) - (+(a.slice(11)) || 1)));
     if (!days.length) return '<p class="muted">Nothing posted yet.</p>';
     const cell = (p, label) => !p ? '<span class="muted">—</span>' : p.ok ? '<a href="' + esc(p.link || '#') + '" target="_blank" rel="noopener" class="good">✅ ' + label + '</a>' + (p.privacy && p.privacy !== 'public' ? ' <span class="bad">(' + esc(p.privacy) + ')</span>' : '') : '<span class="bad" title="' + esc(p.err) + '">❌ ' + esc(String(p.err || 'failed').slice(0, 90)) + '</span>';
     return '<div class="scroll"><table><tr><th>Day</th><th>Question</th><th>Instagram</th><th>YouTube</th></tr>' + days.map((d) => {
       const r = LOG[d] || {}, v = r.video || {}, lv = (LEVELS.find((l) => l[0] === v.level) || [0, ''])[1];
-      return '<tr><td style="white-space:nowrap">' + esc(new Date(d + 'T12:00:00').toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })) + '</td>' +
+      const nth = d.length > 10 ? ' <span class="muted small">#' + esc(d.slice(11)) + '</span>' : '';   // <day>-2: an extra post that day
+      return '<tr><td style="white-space:nowrap">' + esc(new Date(d.slice(0, 10) + 'T12:00:00').toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })) + nth + '</td>' +
         '<td>' + esc(v.q || '') + '<div class="small muted">' + esc((CATS[v.cat] || v.cat || '') + (lv ? ' · ' + lv : '') + (v.a ? ' · answer: ' + v.a : '')) + '</div></td>' +
         '<td>' + cell(r.ig, 'Reel') + '</td><td>' + cell(r.yt, 'Short') + '</td></tr>';
     }).join('') + '</table></div>';

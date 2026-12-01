@@ -16,7 +16,8 @@ Studio's "Make video" button — then ffmpeg turns it into H.264 + AAC MP4.
 
     python3 tools/social/daily_post.py              # normal run (skips what is already posted today)
     python3 tools/social/daily_post.py --dry-run    # only make the video (social/out.mp4), post nothing
-    python3 tools/social/daily_post.py --force      # post even if switched off / already posted today
+    python3 tools/social/daily_post.py --force      # manual run: post even if switched off; if today's is done, post an EXTRA video
+                                                    # (logged as social/log/<day>-2, -3 …; YouTube allows about 6 uploads a day)
 
 Environment: FIREBASE_SA_JSON (service-account JSON, already used by play-stats).
 """
@@ -314,16 +315,26 @@ def main():
     settings = dict(DEFAULTS, **((db.get('social/settings') if db else None) or {}))
     if not settings.get('enabled') and not force and not dry:
         log('Auto-post is switched off (admin → Auto-post). Nothing to do.'); return
-    done = (db.get('social/log/' + day) if db else None) or {}
-    want_ig = settings.get('instagram') and not (done.get('ig') or {}).get('ok')
-    want_yt = settings.get('youtube') and not (done.get('yt') or {}).get('ok')
+    # which log slot: today's post (<day>); a manual --force run when today is done -> an extra post (<day>-2, -3 …)
+    slot, extra = day, 0
+    for i in range(0, 12):
+        slot = day if i == 0 else '%s-%d' % (day, i + 1)
+        done = (db.get('social/log/' + slot) if db else None) or {}
+        want_ig = settings.get('instagram') and not (done.get('ig') or {}).get('ok')
+        want_yt = settings.get('youtube') and not (done.get('yt') or {}).get('ok')
+        if want_ig or want_yt or dry or not force:
+            extra = i; break
+    else:
+        log('Already 12 posts today. Nothing to do.'); return
     if not (want_ig or want_yt) and not dry:
-        log('Already posted today (%s). Nothing to do.' % day); return
+        log('Already posted today (%s). Run it by hand with "force" ticked to post an extra video.' % day); return
+    if extra:
+        log('➕ Extra post #%d for today (%s)' % (extra + 1, slot))
 
     # today's subject and class: walk through the chosen lists so every day is different
     cats = [c for c in settings.get('cats') or DEFAULTS['cats'] if c in CAT_NAME] or DEFAULTS['cats']
     levels = [int(l) for l in (settings.get('levels') or DEFAULTS['levels'])] or DEFAULTS['levels']
-    n = (now.date() - dt.date(2026, 1, 1)).days
+    n = (now.date() - dt.date(2026, 1, 1)).days + extra * 3   # extra posts: another subject/class
     used = list(((db.get('social/used') if db else None) or {}).values())
     opts = {'cat': cats[n % len(cats)], 'level': levels[(n // len(cats) + n) % len(levels)], 'theme': THEMES[n % len(THEMES)],
             'music': settings.get('music') or 'pop', 'cast': 'squad', 'games': True, 'voice': False,
@@ -350,7 +361,7 @@ def main():
             entry['yt'] = post_youtube(sec, settings, video, yt_meta(info)); log('✅ YouTube:', entry['yt'].get('link'), entry['yt'].get('privacy'))
         except Exception as e:
             entry['yt'] = {'ok': False, 'err': str(e)[:300]}; log('❌ YouTube:', e)
-    db.patch('social/log/' + day, entry)
+    db.patch('social/log/' + slot, entry)
     if (entry.get('ig') or {}).get('ok') or (entry.get('yt') or {}).get('ok'):
         db.put('social/used/' + hashlib.sha1(info['key'].encode()).hexdigest()[:12], {'k': info['key'], 'd': day})
     failed = [p for p in ('ig', 'yt') if p in entry and not entry[p].get('ok')]

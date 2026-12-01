@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>English Speaking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<!--
+  ENGLISH SPEAKING, by class (rank: LKG 0, UKG 1, Class n = n + 1):
+  · Listen & repeat: picture words, greetings, "all about me", classroom English,
+    Wh- questions, tongue twisters. 🔊 normal / 🐢 slow, then "Your turn".
+  · Talk time (role-play): the app says one part, the child says the other
+    (new friend, shop, phone call, doctor, library…).
+  · Speak up: describe a picture / a 30-second talk with sentence starters and a timer.
+  Where the browser can listen (SpeechRecognition), the child's words are checked;
+  in the app the child says it aloud and taps "I said it!" (no recording is kept).
+-->
+<style>
+  body { --bg: linear-gradient(180deg, #dbeafe, #ecfeff 50%, #fef9c3); }
+  .say { font-size: 30px; font-weight: 800; line-height: 1.25; margin: 8px 0; }
+  .say.lg { font-size: 40px; }
+  .lr { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+  .lr button { border: none; border-radius: 16px; padding: 10px 16px; font-size: 18px; font-weight: 800; background: #e0f2fe; color: #075985; box-shadow: 0 4px 0 #bae6fd; }
+  .mic { width: 120px; height: 120px; border-radius: 50%; border: none; background: linear-gradient(135deg, #f43f5e, #ec4899); color: #fff; font-size: 54px; margin: 12px auto 0; display: block; box-shadow: 0 6px 0 #be123c; }
+  .mic.on { animation: micP 1s ease-in-out infinite; } @keyframes micP { 50% { box-shadow: 0 0 0 18px rgba(244,63,94,.25), 0 6px 0 #be123c; } }
+  .fb { min-height: 28px; font-weight: 800; font-size: 18px; margin-top: 10px; }
+  .chat { text-align: left; margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+  .chat .m { display: flex; gap: 8px; align-items: flex-end; } .chat .m.me { flex-direction: row-reverse; }
+  .chat .m p { margin: 0; background: #f1f5f9; border-radius: 18px 18px 18px 4px; padding: 8px 12px; font-weight: 700; font-size: 17px; max-width: 78%; }
+  .chat .m.me p { background: #dcfce7; border-radius: 18px 18px 4px 18px; } .chat .m.now p { outline: 3px solid #f59e0b; }
+  .starters { text-align: left; background: #f5f3ff; border-radius: 18px; padding: 10px 14px; margin-top: 10px; font-weight: 700; }
+  .starters div { margin: 4px 0; } .tmr { font-size: 54px; font-weight: 800; color: #db2777; }
+</style>
+</head>
+<body>
+<div class="kqa" id="app"></div>
+<script src="../quiz-shared.js?v=20261201b"></script>
+<script src="../emoji-images.js?v=20261120i"></script>
+<script src="kq-act.js?v=20261202a"></script>
+<script>
+(function () {
+  'use strict';
+  const A = KQA, $app = document.getElementById('app');
+  const NAME = (() => { try { const n = (localStorage.getItem('kq_nick') || '').trim().split(/\s+/)[0]; return n && n !== 'Guest' ? n : 'Riya'; } catch (e) { return 'Riya'; } })();
+  const fill = (s) => s.replace(/\{name\}/g, NAME);
+
+  /* ---------- lessons: [min rank, max rank] ---------- */
+  const REPEAT = [
+    { id: 'words', r: [0, 2], ic: '🍎', t: 'Picture words', s: 'Say what you see', items: [['🍎', 'Apple'], ['🐶', 'Dog'], ['🐱', 'Cat'], ['🌞', 'Sun'], ['🚌', 'Bus'], ['🏠', 'House'], ['🌳', 'Tree'], ['🐟', 'Fish'], ['⚽', 'Ball'], ['📚', 'Book'], ['🥛', 'Milk'], ['🐘', 'Elephant']] },
+    { id: 'hello', r: [0, 6], ic: '👋', t: 'Magic words', s: 'Greetings and manners', items: [['👋', 'Good morning!'], ['🙏', 'Thank you!'], ['😊', 'Please.'], ['😔', 'I am sorry.'], ['🚪', 'May I come in?'], ['🙋', 'Excuse me.'], ['🌙', 'Good night!'], ['🤝', 'Nice to meet you!']] },
+    { id: 'me', r: [1, 6], ic: '🧒', t: 'All about me', s: 'Talk about yourself', items: [['🧒', 'My name is {name}.'], ['🎂', 'I am six years old.'], ['🏫', 'I go to school.'], ['🎨', 'My favourite colour is blue.'], ['👨‍👩‍👧', 'I love my family.'], ['⚽', 'I like to play football.'], ['🍕', 'My favourite food is pizza.'], ['🐶', 'I have a pet dog.']] },
+    { id: 'class', r: [2, 6], ic: '🏫', t: 'Classroom English', s: 'Speak to your teacher', items: [['🙋', 'May I drink water, please?'], ['🚻', 'May I go to the washroom?'], ['✅', 'I have finished my work.'], ['❓', 'Can you help me, please?'], ['🤔', 'I did not understand. Please explain again.'], ['✏️', 'Can I borrow your pencil?'], ['📖', 'Which page should we open?'], ['🙏', 'Thank you, teacher!']] },
+    { id: 'wh', r: [3, 6], ic: '❓', t: 'Ask questions', s: 'What, where, when, why, how', items: [['❓', 'What is your name?'], ['📍', 'Where do you live?'], ['⏰', 'When is your birthday?'], ['🤔', 'Why is the sky blue?'], ['🙂', 'How are you today?'], ['👤', 'Who is your best friend?'], ['🎒', 'Which subject do you like the most?'], ['💰', 'How much does this cost?']] },
+    { id: 'twist', r: [3, 6], ic: '👅', t: 'Tongue twisters', s: 'Say it fast, say it right', items: [['🐚', 'She sells sea shells by the sea shore.'], ['🫑', 'Peter Piper picked a peck of pickled peppers.'], ['🐻', 'Fuzzy Wuzzy was a bear.'], ['🔴', 'Red lorry, yellow lorry.'], ['🐦', 'Six sticky skeletons.'], ['🪵', 'How much wood would a woodchuck chuck?'], ['🧸', 'Betty bought a bit of butter.']] },
+    { id: 'tense', r: [4, 6], ic: '📅', t: 'Yesterday, today, tomorrow', s: 'Past, present and future', items: [['⬅️', 'Yesterday I played cricket.'], ['🟢', 'Today I am reading a book.'], ['➡️', 'Tomorrow I will visit my grandma.'], ['⬅️', 'Last week we went to the zoo.'], ['🟢', 'Now it is raining outside.'], ['➡️', 'Next year I will be in a new class.']] },
+    { id: 'polite', r: [5, 6], ic: '🎩', t: 'Polite English', s: 'Speak like a gentleman or lady', items: [['🙏', 'Could you please pass me the water?'], ['🙂', 'Would you like to play with us?'], ['😊', 'Thank you so much for your help.'], ['🙋', 'May I ask a question?'], ['🤝', 'It was nice talking to you.'], ['💬', 'I agree with you, but I also think…']] },
+  ];
+  const TALKS = [
+    { id: 'friend', r: [1, 6], ic: '🧒', t: 'Make a new friend', who: '👧', lines: [['a', 'Hi! What is your name?'], ['b', 'My name is {name}. What is your name?'], ['a', 'I am Riya. Which class are you in?'], ['b', 'I am in class two.'], ['a', 'Do you want to play with me?'], ['b', 'Yes! Let us play together.']] },
+    { id: 'shop', r: [2, 6], ic: '🛒', t: 'At the fruit shop', who: '👨‍🌾', lines: [['a', 'Good morning! What would you like?'], ['b', 'Good morning! I want some apples, please.'], ['a', 'How many apples do you want?'], ['b', 'Six apples, please. How much are they?'], ['a', 'That is sixty rupees.'], ['b', 'Here you are. Thank you!']] },
+    { id: 'phone', r: [3, 6], ic: '📞', t: 'Phone call with Grandma', who: '👵', lines: [['a', 'Hello! Who is speaking?'], ['b', 'Hello Grandma! It is me, {name}.'], ['a', 'Oh, my dear! How are you?'], ['b', 'I am fine, Grandma. How are you?'], ['a', 'I am well. What did you do today?'], ['b', 'I went to school and I learnt about plants.'], ['a', 'Very good! Take care, my dear.'], ['b', 'Bye Grandma! I love you.']] },
+    { id: 'doctor', r: [4, 6], ic: '🩺', t: 'At the doctor', who: '👩‍⚕️', lines: [['a', 'Hello! What is the problem?'], ['b', 'Good evening, doctor. I have a fever and a cough.'], ['a', 'Since when do you have a fever?'], ['b', 'Since yesterday night.'], ['a', 'Take this medicine and drink warm water.'], ['b', 'Thank you, doctor. Should I rest at home?'], ['a', 'Yes, rest for two days. You will be fine.']] },
+    { id: 'library', r: [4, 6], ic: '📚', t: 'At the library', who: '👨‍🏫', lines: [['a', 'Hello! How can I help you?'], ['b', 'I want a book about space, please.'], ['a', 'Here is one about planets and stars.'], ['b', 'Thank you! For how many days can I keep it?'], ['a', 'You can keep it for one week.'], ['b', 'Great! I will return it next Monday.']] },
+    { id: 'interview', r: [5, 6], ic: '🎤', t: 'Interview: My dream', who: '🧑‍💼', lines: [['a', 'What do you want to become when you grow up?'], ['b', 'I want to become a scientist.'], ['a', 'Why do you want to be a scientist?'], ['b', 'Because I love to find out how things work.'], ['a', 'What will you do as a scientist?'], ['b', 'I will make new things to help people and save our planet.']] },
+  ];
+  const UP = [
+    { id: 'pic', r: [3, 6], ic: '🖼️', t: 'Describe the picture', topics: [
+      ['🏖️', 'A day at the beach', ['I can see…', 'There is a… and a…', 'The children are…', 'The weather is…', 'I like this picture because…']],
+      ['🎪', 'A busy fair', ['In this picture there are…', 'Some people are…', 'I can see a big…', 'It looks… and fun because…']],
+      ['🏡', 'My dream house', ['My dream house is…', 'It has… rooms', 'Outside there is…', 'My favourite room is… because…']]] },
+    { id: 'talk', r: [4, 6], ic: '🎙️', t: '30-second talk', topics: [
+      ['🪔', 'My favourite festival', ['My favourite festival is…', 'We celebrate it in…', 'On this day we…', 'I love it because…']],
+      ['🐶', 'My pet / favourite animal', ['My favourite animal is…', 'It looks…', 'It eats…', 'I like it because…']],
+      ['🏏', 'My favourite game', ['I love to play…', 'I play it with…', 'To play it you need…', 'It makes me feel…']],
+      ['🌳', 'Save trees', ['Trees are important because…', 'They give us…', 'We should…', 'I will…']],
+      ['🦸', 'My hero', ['My hero is…', 'He / she is…', 'I admire… because…', 'I want to be like… because…']]] },
+  ];
+  const fits = (x) => { const r = A.rank(); return r >= x.r[0] && r <= x.r[1]; };
+
+  /* ---------- listening to the child (where the browser can) ---------- */
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9\s']/g, ' ').split(/\s+/).filter(Boolean);
+  function match(target, heard) { const t = norm(target), h = new Set(norm(heard)); return t.length ? t.filter((w) => h.has(w)).length / t.length : 0; }
+  function speakWait(t, slow) { A.say(fill(t).replace(/___/g, 'blank'), { rate: slow ? 0.6 : 0.9, pitch: 1.1 }); }
+  // "Your turn": resolves with a score 0..1 (or 1 when the child taps "I said it!")
+  function yourTurn(target, box) {
+    return new Promise((res) => {
+      if (SR) {
+        box.innerHTML = '<button class="mic" id="mic" aria-label="Speak">🎤</button><div class="fb" id="fb">Tap the mic and say it!</div>';
+        const mic = box.querySelector('#mic'), fb = box.querySelector('#fb');
+        mic.onclick = () => {
+          A.stopSay();
+          let rec; try { rec = new SR(); } catch (e) { return res(1); }
+          rec.lang = 'en-IN'; rec.interimResults = false; rec.maxAlternatives = 3;
+          mic.classList.add('on'); fb.textContent = 'Listening… 👂';
+          rec.onresult = (e) => { const alts = Array.from(e.results[0]).map((a) => a.transcript); const sc = Math.max.apply(null, alts.map((a) => match(fill(target), a))); mic.classList.remove('on'); res({ sc, heard: alts[0] }); };
+          rec.onerror = () => { mic.classList.remove('on'); fb.textContent = 'I could not hear you. Tap the mic and try again.'; };
+          rec.onend = () => mic.classList.remove('on');
+          try { rec.start(); } catch (e) { res(1); }
+        };
+      } else {
+        box.innerHTML = '<button class="mic on" aria-hidden="true" tabindex="-1">🗣️</button><div class="fb">Now say it out loud, clearly!</div>' +
+          '<div class="kqa-row"><button class="kqa-btn g" id="did" style="width:auto;padding:12px 22px">✅ I said it!</button></div>';
+        box.querySelector('#did').onclick = () => res({ sc: 1 });
+      }
+    });
+  }
+
+  /* ---------- screens ---------- */
+  function menu() {
+    A.stopSay();
+    const rep = REPEAT.filter(fits), talks = TALKS.filter(fits), up = UP.filter(fits), done = A.lsJ('kq_speak_done', {});
+    const tile = (x, kind, c1, c2) => '<button class="kqa-tile" data-k="' + kind + '" data-id="' + x.id + '" style="--a:' + c1 + ';--b:' + c2 + '">' + (done[x.id] ? '<span class="st">' + '⭐'.repeat(done[x.id]) + '</span>' : '') + A.emo(x.ic, 36) + '<b>' + x.t + '</b><small>' + (x.s || (kind === 'talk' ? 'Role-play: you talk to ' : 'Speak for 30 seconds')) + '</small></button>';
+    $app.innerHTML = A.bar('🗣️ English Speaking') + A.classChips() +
+      '<div class="kqa-card kqa-pop">' + A.emo('🗣️', 60) + '<h2>Let’s speak English!</h2><p class="kqa-note">Listen 🔊, then say it yourself. Speak loudly and clearly, like a star!</p></div>' +
+      '<h3 style="margin:14px 0 0">🔁 Listen & repeat</h3><div class="kqa-tiles">' + rep.map((x) => tile(x, 'rep', '#0ea5e9', '#6366f1')).join('') + '</div>' +
+      (talks.length ? '<h3 style="margin:14px 0 0">💬 Talk time</h3><div class="kqa-tiles">' + talks.map((x) => tile(Object.assign({ s: 'Role-play conversation' }, x), 'talk', '#22c55e', '#0d9488')).join('') + '</div>' : '') +
+      (up.length ? '<h3 style="margin:14px 0 0">🎙️ Speak up</h3><div class="kqa-tiles">' + up.map((x) => tile(Object.assign({ s: x.id === 'pic' ? 'Talk about a picture' : 'Talk on a topic' }, x), 'up', '#f43f5e', '#f59e0b')).join('') + '</div>' : '');
+    A.bind($app, null, menu);
+    $app.querySelectorAll('[data-k]').forEach((b) => b.onclick = () => {
+      const id = b.dataset.id, k = b.dataset.k;
+      if (k === 'rep') repeat(REPEAT.find((x) => x.id === id)); else if (k === 'talk') talk(TALKS.find((x) => x.id === id)); else speakUp(UP.find((x) => x.id === id));
+    });
+  }
+  function saveDone(id, st) { const d = A.lsJ('kq_speak_done', {}); if (!d[id] || st > d[id]) { d[id] = st; A.setJ('kq_speak_done', d); } }
+  function finish(id, title, good, total) {
+    const st = A.starsFor(good, total); saveDone(id, Math.max(1, st)); A.finished('speak_' + id);
+    $app.innerHTML = A.bar(title, menu) + '<div class="kqa-card kqa-pop">' + A.emo('🏆', 72) + '<h2>Great speaking, ' + A.esc(NAME) + '!</h2>' + A.starsHtml(Math.max(1, st)) +
+      '<p class="kqa-note">Practise every day and your English will become super strong 💪</p><button class="kqa-btn g" id="again">↻ Again</button><button class="kqa-btn l" id="menu">🗣️ More speaking</button></div>';
+    A.bind($app, menu); A.sfx.win(); A.confetti(); A.say('Great speaking, ' + NAME + '!');
+    document.getElementById('menu').onclick = menu;
+    return document.getElementById('again');
+  }
+
+  function repeat(u) {
+    const items = A.shuffle(u.items).slice(0, 6); let i = 0, good = 0;
+    function show() {
+      const it = items[i], text = fill(it[1]);
+      $app.innerHTML = A.bar(u.t, menu) + '<div class="hud" style="display:flex;justify-content:space-between;font-weight:800;margin-top:10px"><span>' + (i + 1) + ' / ' + items.length + '</span><span>⭐ ' + good + '</span></div>' +
+        '<div class="kqa-card kqa-pop">' + A.emo(it[0], 90) + '<div class="say' + (text.length < 14 ? ' lg' : '') + '">' + A.esc(text) + '</div>' +
+        '<div class="lr"><button id="l1">🔊 Listen</button><button id="l2">🐢 Slow</button></div><div id="turn"></div></div>';
+      A.bind($app, menu);
+      document.getElementById('l1').onclick = () => speakWait(it[1]); document.getElementById('l2').onclick = () => speakWait(it[1], true);
+      speakWait(it[1]);
+      setTimeout(() => {
+        const box = document.getElementById('turn'); if (!box) return;
+        yourTurn(it[1], box).then((r) => {
+          const ok = r.sc >= 0.6;
+          if (ok) { good++; A.sfx.ok(); } else A.sfx.no();
+          box.innerHTML = '<div class="fb" style="color:' + (ok ? '#16a34a' : '#ea580c') + '">' + (r.heard != null ? (ok ? '🎉 Super! ' : '💛 Almost! ') + 'I heard: “' + A.esc(r.heard) + '”' : '🎉 Well done!') + '</div>' +
+            '<div class="kqa-row">' + (ok ? '' : '<button class="kqa-btn l" id="rt" style="width:auto;padding:10px 18px">🔁 Try again</button>') + '<button class="kqa-btn" id="nx" style="width:auto;padding:10px 22px">Next ▶</button></div>';
+          if (ok && r.heard != null) A.say('Super!');
+          const rt = document.getElementById('rt'); if (rt) rt.onclick = show;
+          document.getElementById('nx').onclick = () => { i++; if (i < items.length) show(); else finish(u.id, u.t, good, items.length).onclick = () => repeat(u); };
+        });
+      }, Math.min(4200, 1100 + text.length * 70));
+    }
+    show();
+  }
+
+  function talk(d) {
+    let i = 0, good = 0; const mine = d.lines.filter((l) => l[0] === 'b').length;
+    function chat() {
+      return '<div class="chat">' + d.lines.slice(0, i + 1).map((l, k) => '<div class="m' + (l[0] === 'b' ? ' me' : '') + (k === i ? ' now' : '') + '">' + A.emo(l[0] === 'b' ? '🧒' : d.who, 34) + '<p>' + A.esc(fill(l[1])) + '</p></div>').join('') + '</div>';
+    }
+    function step() {
+      const l = d.lines[i];
+      $app.innerHTML = A.bar('💬 ' + d.t, menu) + '<div class="kqa-card" style="text-align:left">' + chat() + '<div id="turn" style="text-align:center"></div></div>';
+      A.bind($app, menu);
+      const box = document.getElementById('turn');
+      if (l[0] === 'a') {
+        speakWait(l[1]);
+        box.innerHTML = '<div class="lr"><button id="l1">🔊 Again</button><button id="nx" style="background:#dcfce7;color:#166534">Your answer ▶</button></div>';
+        document.getElementById('l1').onclick = () => speakWait(l[1]);
+        document.getElementById('nx').onclick = () => { i++; step(); };
+      } else {
+        box.innerHTML = '<div class="fb">Your turn! Say the green line 👆</div><div class="lr"><button id="l1">🔊 Help me</button></div><div id="t2"></div>';
+        document.getElementById('l1').onclick = () => speakWait(l[1], true);
+        yourTurn(l[1], document.getElementById('t2')).then((r) => {
+          if (r.sc >= 0.6) { good++; A.sfx.ok(); } else A.sfx.no();
+          i++; if (i < d.lines.length) setTimeout(step, 500); else finish(d.id, d.t, good, mine).onclick = () => talk(d);
+        });
+      }
+      const c = $app.querySelector('.chat .now'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    step();
+  }
+
+  let tmr = null;
+  function speakUp(u) {
+    const tp = A.pick(u.topics);
+    clearInterval(tmr);
+    $app.innerHTML = A.bar('🎙️ ' + u.t, menu) + '<div class="kqa-card kqa-pop">' + A.emo(tp[0], 96) + '<h2>' + A.esc(tp[1]) + '</h2><p class="kqa-note">Think for a moment. Use these to start your sentences:</p>' +
+      '<div class="starters">' + tp[2].map((s) => '<div>👉 ' + A.esc(s) + '</div>').join('') + '</div><div class="tmr" id="tm">30</div>' +
+      '<button class="kqa-btn o" id="go">🎙️ Start talking (30 s)</button><button class="kqa-btn l" id="other">🔀 Another topic</button></div>';
+    A.bind($app, () => { clearInterval(tmr); menu(); });
+    A.say(tp[1] + '. Talk for thirty seconds. You can start with: ' + tp[2][0]);
+    document.getElementById('other').onclick = () => speakUp(u);
+    document.getElementById('go').onclick = (e) => {
+      A.stopSay(); e.target.disabled = true; e.target.textContent = '🗣️ Talk now… keep going!';
+      let left = 30; tmr = setInterval(() => {
+        left--; const t = document.getElementById('tm'); if (!t) return clearInterval(tmr); t.textContent = left;
+        if (left <= 0) { clearInterval(tmr); finish(u.id, u.t, 1, 1).onclick = () => speakUp(u); }
+      }, 1000);
+    };
+  }
+  window.addEventListener('pagehide', () => clearInterval(tmr));
+  menu();
+})();
+</script>
+<script>window.KQ_NO_WIDGET = true; window.KQFX_NO_MUTE = true;</script>
+<script src="../games/kq-leaderboard.js?v=20261201b"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Activity Zone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<!--
+  ACTIVITY ZONE — every skill and extra activity for the chosen class (skills.js),
+  in four groups: 📚 Learn · 🗣️ Speak & stories · 🧠 Brain & memory · 🎨 Make & move.
+  "Today's 3" picks one activity from three groups (same all day).
+-->
+<style>
+  body { --bg: linear-gradient(180deg, #fef3c7, #fce7f3 50%, #e0e7ff); }
+  .grp { margin: 16px 0 0; font-size: 19px; }
+  .today { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .today a { text-decoration: none; color: #1e1b4b; background: #fff; border-radius: 20px; padding: 10px 6px; text-align: center; font-weight: 800; font-size: 14px; box-shadow: 0 4px 0 rgba(0,0,0,.08); }
+  .today a.done { background: #dcfce7; }
+  a.kqa-tile { text-decoration: none; }
+  .new { position: absolute; right: 8px; top: 8px; background: #fde047; color: #92400e; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 0 7px; }
+</style>
+</head>
+<body>
+<div class="kqa" id="app"></div>
+<script src="../quiz-shared.js?v=20261201b"></script>
+<script src="../emoji-images.js?v=20261120i"></script>
+<script src="kq-act.js?v=20261202a"></script>
+<script src="../skills.js?v=20261202a"></script>
+<script>
+(function () {
+  'use strict';
+  const A = KQA, $app = document.getElementById('app');
+  const GROUPS = [['learn', '📚 Learn'], ['speak', '🗣️ Speak & stories'], ['brain', '🧠 Brain & memory'], ['make', '🎨 Make & move']];
+  const img = (ic, px) => '<img src="../images/emoji/' + ic + '.svg" alt="" width="' + px + '" height="' + px + '">';
+  function render() {
+    const lv = A.level(), list = KQSkills.forLevel(lv).filter((k) => k.grp), day = Math.floor(Date.now() / 864e5);
+    const opened = A.lsJ('kq_zone_open', {}), td = opened.d === new Date().toDateString() ? opened.k || {} : {};
+    const three = ['brain', 'speak', 'make'].map((g, i) => { const xs = list.filter((k) => k.grp === g); return xs[(day + i) % xs.length]; }).filter(Boolean);
+    const href = (k) => '../' + KQSkills.href(k, lv);
+    $app.innerHTML = A.bar('🎯 Activity Zone') + A.classChips() +
+      '<div class="kqa-card kqa-pop" style="text-align:left"><h2>⭐ Today’s 3 for ' + A.label(lv) + '</h2><p class="kqa-note">Do all three for a super-brain day!</p><div class="today">' +
+      three.map((k) => '<a href="' + href(k) + '" data-t="' + A.esc(k.t) + '" class="' + (td[k.t] ? 'done' : '') + '">' + img(k.ic, 40) + '<br>' + A.esc(k.t) + (td[k.t] ? ' ✅' : '') + '</a>').join('') + '</div></div>' +
+      GROUPS.map((g) => { const xs = list.filter((k) => k.grp === g[0]); return xs.length ? '<h3 class="grp">' + g[1] + '</h3><div class="kqa-tiles">' + xs.map((k) => '<a class="kqa-tile" href="' + href(k) + '" data-t="' + A.esc(k.t) + '" style="--a:' + k.a + ';--b:' + k.b + '">' + (k.isNew ? '<span class="new">NEW</span>' : '') + img(k.ic, 38) + '<b>' + A.esc(k.t) + '</b><small>' + A.esc(k.s) + '</small></a>').join('') + '</div>' : ''; }).join('');
+    A.bind($app, null, render);
+    $app.querySelectorAll('a[data-t]').forEach((a) => a.addEventListener('click', () => { const o = A.lsJ('kq_zone_open', {}); if (o.d !== new Date().toDateString()) { o.d = new Date().toDateString(); o.k = {}; } o.k[a.dataset.t] = 1; A.setJ('kq_zone_open', o); }));
+  }
+  render();
+})();
+</script>
+<script>window.KQ_NO_WIDGET = true; window.KQFX_NO_MUTE = true;</script>
+<script src="../games/kq-leaderboard.js?v=20261201b"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Computer Fun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<!--
+  COMPUTER KNOWLEDGE, by class (rank: LKG 0, UKG 1, Class n = n + 1):
+  · 📘 Learn: picture cards read aloud (parts of a computer → input/output →
+    hardware/software → files, Word, Paint → internet, e-mail, safety, AI).
+  · ✅ Check: a quick quiz made from the cards of this class.
+  · ⌨️ Keyboard hero: find the key the owl asks for / type short words in 60 s.
+  · 🖱️ Click & catch (LKG–Class 1): tap the bugs to practise using a mouse/finger.
+  · 🎯 Computer quiz: the big quiz (quiz/play.html, topic "computers").
+-->
+<style>
+  body { --bg: linear-gradient(180deg, #e0f2fe, #ede9fe 55%, #fae8ff); }
+  .lc { text-align: center; } .lc .tx { font-size: 19px; font-weight: 700; line-height: 1.4; color: #334155; margin: 6px 0; }
+  .pg { display: flex; gap: 5px; justify-content: center; margin-top: 10px; } .pg i { width: 9px; height: 9px; border-radius: 50%; background: #ddd6fe; } .pg i.on { background: #7c3aed; width: 22px; border-radius: 6px; }
+  .kb { margin-top: 12px; user-select: none; } .kb .r { display: flex; gap: 4px; justify-content: center; margin-top: 4px; }
+  .kb button { flex: 1; max-width: 46px; height: 50px; border: none; border-radius: 10px; background: #fff; font-weight: 800; font-size: 19px; color: #1e1b4b; box-shadow: 0 4px 0 #c7d2fe; padding: 0; }
+  .kb button.w { max-width: 150px; flex: 4; font-size: 15px; } .kb button.ok { background: #bbf7d0; } .kb button.no { background: #fecaca; animation: kqaShake .4s; }
+  .target { font-size: 60px; font-weight: 800; color: #4338ca; letter-spacing: .08em; min-height: 70px; }
+  .typed { font-size: 34px; font-weight: 800; letter-spacing: .1em; min-height: 44px; color: #16a34a; }
+  .arena { position: relative; height: 56vh; min-height: 320px; background: linear-gradient(180deg, #ecfeff, #f0fdf4); border-radius: 26px; overflow: hidden; margin-top: 10px; box-shadow: inset 0 0 0 3px #bae6fd; }
+  .bug { position: absolute; border: none; background: none; padding: 0; transition: left .9s ease-in-out, top .9s ease-in-out; }
+  .bug.pop { animation: bugPop .3s forwards; } @keyframes bugPop { to { transform: scale(1.8); opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="kqa" id="app"></div>
+<script src="../quiz-shared.js?v=20261201b"></script>
+<script src="../emoji-images.js?v=20261120i"></script>
+<script src="kq-act.js?v=20261202a"></script>
+<script>
+(function () {
+  'use strict';
+  const A = KQA, $app = document.getElementById('app');
+  /* cards: [emoji, title, text, quiz question, right answer, wrong, wrong] by class rank */
+  const CARDS = {
+    0: [['💻', 'Computer', 'A computer is a machine that helps us learn, draw, play and talk to family far away.', 'Which one is a computer?', '💻', '🍎', '🚲'],
+        ['🖥️', 'Monitor', 'The monitor is the screen. It shows us pictures and words, like a TV.', 'Where do we see pictures?', 'Monitor', 'Mouse', 'Chair'],
+        ['⌨️', 'Keyboard', 'The keyboard has many keys with letters and numbers. We press keys to type.', 'We type with the…', 'Keyboard', 'Monitor', 'Speaker'],
+        ['🖱️', 'Mouse', 'The mouse is small, like a little mouse! We move it and click to choose things.', 'We click with the…', 'Mouse', 'Keyboard', 'Bag'],
+        ['🔌', 'Be safe', 'Never touch wires or plugs. Always ask a grown-up to switch the computer on.', 'Who should switch on the computer?', 'A grown-up', 'A baby', 'A cat']],
+    1: [['🔊', 'Speakers', 'Speakers let us hear sounds, songs and stories from the computer.', 'We hear sound from the…', 'Speakers', 'Mouse', 'Monitor'],
+        ['🖨️', 'Printer', 'A printer puts our drawings and words on paper.', 'Which puts pictures on paper?', 'Printer', 'Speaker', 'Mouse'],
+        ['🧠', 'CPU – the brain', 'The CPU is the brain of the computer. It does all the thinking and work.', 'The brain of the computer is the…', 'CPU', 'Mouse', 'Printer'],
+        ['💡', 'Switch on, switch off', 'Press the power button to switch on. Shut down properly when you finish.', 'To start a computer we press the…', 'Power button', 'Space bar', 'Screen'],
+        ['🪑', 'Sit properly', 'Sit straight, keep the screen at eye level and rest your eyes after a while.', 'How should we sit at a computer?', 'Straight', 'Upside down', 'Lying down']],
+    2: [['🧮', 'A computer is fast', 'A computer works very fast, never gets tired and remembers a lot. But it cannot think on its own!', 'A computer never gets…', 'Tired', 'Electricity', 'Commands'],
+        ['🏪', 'Computers everywhere', 'We see computers at banks, shops, hospitals, railway stations and schools.', 'Where do we use computers?', 'All of these', 'Only at home', 'Nowhere'],
+        ['⌨️', 'Special keys', 'Space bar makes a gap. Enter takes you to a new line. Backspace deletes. Shift makes capital letters.', 'Which key deletes a letter?', 'Backspace', 'Enter', 'Space bar'],
+        ['🖱️', 'Mouse clicks', 'Click: press the left button once. Double-click: press twice quickly. Drag: hold and move.', 'Pressing the left button two times quickly is…', 'Double-click', 'Drag', 'Scroll'],
+        ['🎨', 'Paint', 'In Paint we draw with the pencil, fill colours with the bucket and make shapes.', 'Which tool fills colour?', 'Fill bucket', 'Eraser', 'Text']],
+    3: [['⌨️', 'Input devices', 'Input devices give information to the computer: keyboard, mouse, microphone, scanner, webcam.', 'Which is an input device?', 'Keyboard', 'Printer', 'Speaker'],
+        ['🖥️', 'Output devices', 'Output devices show us the result: monitor, printer, speakers, headphones.', 'Which is an output device?', 'Monitor', 'Mouse', 'Scanner'],
+        ['🧩', 'Hardware & software', 'Hardware is the parts we can touch. Software is the programs that tell the computer what to do.', 'Paint and games are…', 'Software', 'Hardware', 'Furniture'],
+        ['💾', 'Storage', 'We save our work on the hard disk, a pen drive or in the cloud so we can open it later.', 'Where can we save our work?', 'Pen drive', 'Mouse pad', 'Speaker'],
+        ['🖐️', 'Home row keys', 'Keep your fingers on A S D F and J K L ; — the home row. Then type without looking!', 'The home row has the keys…', 'A S D F', 'Q W E R', 'Z X C V']],
+    4: [['🪟', 'Operating system', 'The operating system (like Windows or Android) runs the computer and all other programs.', 'Windows and Android are…', 'Operating systems', 'Printers', 'Games'],
+        ['📁', 'Files & folders', 'A file is one piece of work. A folder keeps many files together, like a school bag keeps books.', 'A folder keeps…', 'Files', 'Mouse', 'Electricity'],
+        ['📝', 'Word processor', 'In MS Word we type letters and stories, make text bold (B), italic (I) or underline (U).', 'B in MS Word makes text…', 'Bold', 'Blue', 'Bigger'],
+        ['✂️', 'Shortcut keys', 'Ctrl + C = copy, Ctrl + V = paste, Ctrl + Z = undo, Ctrl + S = save.', 'Ctrl + S is used to…', 'Save', 'Shut down', 'Search'],
+        ['🔢', 'Units of memory', 'Bit → Byte → Kilobyte (KB) → Megabyte (MB) → Gigabyte (GB) → Terabyte (TB).', 'Which is the biggest?', 'Terabyte', 'Kilobyte', 'Byte']],
+    5: [['🌐', 'Internet', 'The internet joins millions of computers around the world, so we can share information.', 'Millions of computers joined together make the…', 'Internet', 'Keyboard', 'Printer'],
+        ['🔎', 'Browser & search', 'A browser (like Chrome) opens websites. A search engine (like Google) finds information.', 'Chrome is a…', 'Browser', 'Printer', 'Virus'],
+        ['📧', 'E-mail', 'E-mail sends letters through the internet in seconds. An address looks like name@mail.com.', 'An e-mail address always has…', '@', '#', '%'],
+        ['🛡️', 'Cyber safety', 'Never share your password, address or photos with strangers online. Tell a grown-up if something feels wrong.', 'Your password should be shared with…', 'Nobody', 'Everyone', 'Strangers'],
+        ['🦠', 'Virus & antivirus', 'A computer virus is a harmful program. Antivirus software protects the computer.', 'What protects a computer from viruses?', 'Antivirus', 'A mouse', 'Water']],
+    6: [['🤖', 'Artificial intelligence', 'AI helps computers learn from examples, like voice assistants and face unlock. People still check its answers!', 'Face unlock on phones uses…', 'Artificial intelligence', 'A printer', 'Paint'],
+        ['🧑‍💻', 'Coding', 'Coding means giving step-by-step instructions to a computer. Scratch is a fun way to start.', 'Step-by-step instructions for a computer are called…', 'Code', 'Hardware', 'Mail'],
+        ['🔁', 'Algorithms & loops', 'An algorithm is a list of steps to solve a problem. A loop repeats steps again and again.', 'Something that repeats steps is a…', 'Loop', 'Mouse', 'Folder'],
+        ['📊', 'Spreadsheets', 'In MS Excel we write numbers in cells, add them with =SUM() and make charts.', 'Excel is used for…', 'Numbers and charts', 'Painting', 'Music'],
+        ['☁️', 'Cloud', 'The cloud keeps our files on big computers on the internet, so we can open them on any device.', 'Saving files online is called…', 'The cloud', 'The rain', 'The pen drive']],
+  };
+  // a class sees its own cards and the ones before (newest first)
+  const cardsFor = (r) => { const out = []; for (let k = r; k >= 0 && out.length < 12; k--) out.push(...CARDS[k]); return out; };
+
+  function menu() {
+    A.stopSay(); clearInterval(tm);
+    const r = A.rank(), lv = A.level(), seen = A.lsJ('kq_comp_seen', {});
+    $app.innerHTML = A.bar('💻 Computer Fun') + A.classChips() +
+      '<div class="kqa-card kqa-pop">' + A.emo('💻', 64) + '<h2>Computer for ' + A.label(lv) + '</h2><p class="kqa-note">Learn the cards, check yourself, then become a keyboard hero!</p></div>' +
+      '<div class="kqa-tiles"><button class="kqa-tile" id="learn" style="--a:#0ea5e9;--b:#6366f1">' + (seen[lv] ? '<span class="st">✓</span>' : '') + A.emo('📘', 36) + '<b>Learn</b><small>' + CARDS[r].length + ' picture cards</small></button>' +
+      '<button class="kqa-tile" id="check" style="--a:#22c55e;--b:#0d9488">' + (A.getBest('comp_q_' + lv) != null ? '<span class="st">' + '⭐'.repeat(A.getBest('comp_q_' + lv)) + '</span>' : '') + A.emo('✅', 36) + '<b>Check yourself</b><small>Quick quiz</small></button>' +
+      '<button class="kqa-tile" id="kb" style="--a:#f59e0b;--b:#ef4444">' + A.emo('⌨️', 36) + '<b>Keyboard hero</b><small>' + (r <= 1 ? 'Find the letters' : r <= 3 ? 'Find letters and keys' : 'Type words fast') + '</small></button>' +
+      (r <= 2 ? '<button class="kqa-tile" id="mouse" style="--a:#ec4899;--b:#a855f7">' + A.emo('🐞', 36) + '<b>Click & catch</b><small>Tap the bugs fast!</small></button>' : '') +
+      '<button class="kqa-tile" id="quiz" style="--a:#8b5cf6;--b:#4f46e5">' + A.emo('🎯', 36) + '<b>Big computer quiz</b><small>Papers for ' + A.label(lv) + '</small></button></div>';
+    A.bind($app, null, menu);
+    document.getElementById('learn').onclick = () => learn(0);
+    document.getElementById('check').onclick = check;
+    document.getElementById('kb').onclick = keyboard;
+    const m = document.getElementById('mouse'); if (m) m.onclick = mouse;
+    document.getElementById('quiz').onclick = () => { location.href = '../quiz/play.html#/c/' + lv + '/computers'; };
+  }
+
+  function learn(i) {
+    const cs = CARDS[A.rank()], c = cs[i];
+    $app.innerHTML = A.bar('📘 Learn', menu) + '<div class="kqa-card lc kqa-pop">' + A.emo(c[0], 110) + '<h2>' + A.esc(c[1]) + '</h2><div class="tx">' + A.esc(c[2]) + '</div>' +
+      '<div class="lr" style="display:flex;justify-content:center;gap:8px"><button class="kqa-btn l" id="hear" style="width:auto;padding:10px 18px">🔊 Hear it</button></div>' +
+      '<div class="pg">' + cs.map((_, k) => '<i class="' + (k === i ? 'on' : '') + '"></i>').join('') + '</div>' +
+      '<div class="kqa-row"><button class="kqa-btn l" id="prev" style="flex:1"' + (i ? '' : ' disabled') + '>‹ Back</button><button class="kqa-btn" id="next" style="flex:2">' + (i < cs.length - 1 ? 'Next ›' : 'Check yourself ✅') + '</button></div></div>';
+    A.bind($app, menu);
+    A.say(c[1] + '. ' + c[2]);
+    document.getElementById('hear').onclick = () => A.say(c[1] + '. ' + c[2]);
+    document.getElementById('prev').onclick = () => { if (i) learn(i - 1); };
+    document.getElementById('next').onclick = () => { if (i < cs.length - 1) learn(i + 1); else { const s = A.lsJ('kq_comp_seen', {}); s[A.level()] = 1; A.setJ('kq_comp_seen', s); check(); } };
+  }
+
+  function check() {
+    const qs = A.shuffle(cardsFor(A.rank())).slice(0, 8); let i = 0, ok = 0;
+    function show() {
+      const c = qs[i], opts = A.shuffle([c[4], c[5], c[6]]);
+      $app.innerHTML = A.bar('✅ Check yourself', menu) + '<div class="hud" style="display:flex;justify-content:space-between;font-weight:800;margin-top:10px"><span>' + (i + 1) + ' / ' + qs.length + '</span><span>⭐ ' + ok + '</span></div>' +
+        '<div class="kqa-card kqa-pop">' + A.emo(c[0], 70) + '<h2>' + A.esc(c[3]) + '</h2><div class="kqa-opts" style="grid-template-columns:1fr">' + opts.map((o) => '<button class="kqa-opt" style="font-size:22px" data-v="' + A.esc(o) + '">' + A.emo(o, 34) + '</button>').join('') + '</div><div class="kqa-note" id="why"></div></div>';
+      A.bind($app, menu);
+      A.say(c[3]);
+      $app.querySelectorAll('.kqa-opt').forEach((b) => b.onclick = () => {
+        if ($app.querySelector('.kqa-opt.ok')) return;
+        const right = b.dataset.v === c[4];
+        $app.querySelectorAll('.kqa-opt').forEach((x) => { if (x.dataset.v === c[4]) x.classList.add('ok'); });
+        if (right) { ok++; A.sfx.ok(); } else { b.classList.add('no'); A.sfx.no(); }
+        document.getElementById('why').textContent = '💡 ' + c[2];
+        setTimeout(() => { i++; if (i < qs.length) show(); else done(); }, right ? 1300 : 2600);
+      });
+    }
+    function done() {
+      const st = A.starsFor(ok, qs.length); A.best('comp_q_' + A.level(), st); A.finished('computer_check');
+      $app.innerHTML = A.bar('✅ Check yourself', menu) + '<div class="kqa-card kqa-pop">' + A.emo(st >= 2 ? '🏆' : '💪', 72) + '<h2>' + ok + ' / ' + qs.length + ' right!</h2>' + A.starsHtml(st) +
+        '<button class="kqa-btn g" id="again">↻ Again</button><button class="kqa-btn l" id="m">💻 Computer Fun</button></div>';
+      A.bind($app, menu); if (st >= 2) { A.sfx.win(); A.confetti(); }
+      document.getElementById('again').onclick = check; document.getElementById('m').onclick = menu;
+    }
+    show();
+  }
+
+  /* ⌨️ on-screen keyboard: find letters (younger) or type words (older), 60 seconds */
+  const ROWS = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+  const WORDS = { 2: ['CAT', 'DOG', 'SUN', 'PEN', 'BUS', 'HAT', 'MAP', 'CUP'], 3: ['MOUSE', 'MOUSE', 'SCREEN', 'PAINT', 'CLICK', 'TYPE', 'ENTER'], 4: ['KEYBOARD', 'MONITOR', 'PRINTER', 'SPEAKER', 'SCANNER', 'WEBCAM'], 5: ['FOLDER', 'WINDOWS', 'SOFTWARE', 'HARDWARE', 'MEMORY'], 6: ['INTERNET', 'BROWSER', 'PASSWORD', 'ANTIVIRUS', 'CODING', 'ROBOT'] };
+  let tm = null;
+  function keyboard() {
+    const r = A.rank(), words = r >= 3, special = r >= 2 && r <= 3, t0 = Date.now(); let score = 0, target = '', typed = '', over = false;
+    const pool = WORDS[Math.max(2, r)] || WORDS[2];
+    function newTarget() { typed = ''; if (words) target = A.pick(pool); else if (special && Math.random() < 0.3) target = A.pick(['SPACE', 'ENTER', 'BACKSPACE']); else target = A.pick((ROWS.join('') + (r ? '' : '')).split('')); }
+    function draw() {
+      $app.innerHTML = A.bar('⌨️ Keyboard hero', () => { over = true; clearInterval(tm); menu(); }) +
+        '<div class="hud" style="display:flex;justify-content:space-between;font-weight:800;margin-top:10px"><span>✅ ' + score + '</span><span id="t">⏱ 60</span></div>' +
+        '<div class="kqa-card"><p class="kqa-note">' + (words ? 'Type this word:' : target.length > 1 ? 'Press this key:' : 'Find this letter:') + '</p><div class="target">' + target + '</div>' + (words ? '<div class="typed">' + typed.padEnd(target.length, '_').split('').join(' ') + '</div>' : '') +
+        '<div class="kb">' + ROWS.map((row) => '<div class="r">' + row.split('').map((k) => '<button data-k="' + k + '">' + k + '</button>').join('') + '</div>').join('') +
+        '<div class="r"><button class="w" data-k="BACKSPACE">⌫ Back</button><button class="w" data-k="SPACE" style="max-width:220px;flex:6">Space</button><button class="w" data-k="ENTER">Enter ↵</button></div></div></div>';
+      A.bind($app, () => { over = true; clearInterval(tm); menu(); });
+      $app.querySelectorAll('.kb [data-k]').forEach((b) => b.onclick = () => press(b.dataset.k, b));
+    }
+    function press(k, b) {
+      if (over) return;
+      if (words) {
+        if (k === 'BACKSPACE') { typed = typed.slice(0, -1); draw(); return; }
+        if (target[typed.length] === k) { typed += k; A.sfx.tap(); if (typed === target) { score++; A.sfx.ok(); newTarget(); } draw(); }
+        else { b.classList.add('no'); A.sfx.no(); }
+        return;
+      }
+      if (k === target) { score++; A.sfx.ok(); b.classList.add('ok'); newTarget(); setTimeout(() => { draw(); if (r <= 1) A.say(target.length > 1 ? target : 'Find ' + target); }, 250); }
+      else { b.classList.add('no'); A.sfx.no(); }
+    }
+    newTarget(); draw(); if (!words) A.say('Find ' + target);
+    clearInterval(tm); tm = setInterval(() => {
+      const left = 60 - Math.floor((Date.now() - t0) / 1000), el = document.getElementById('t'); if (el) el.textContent = '⏱ ' + Math.max(0, left);
+      if (left <= 0) { over = true; clearInterval(tm); end('⌨️ Keyboard hero', score, words ? 'words' : 'keys', 'comp_kb_' + A.level(), keyboard); }
+    }, 300);
+  }
+  function end(title, score, unit, key, again) {
+    const rec = A.best(key, score); A.finished('computer_game');
+    $app.innerHTML = A.bar(title, menu) + '<div class="kqa-card kqa-pop">' + A.emo('🏆', 72) + '<div class="kqa-big">' + score + ' ' + unit + '!</div><p class="kqa-note">' + (rec === true ? '🎉 New best score!' : 'Best: ' + (A.getBest(key) || 0)) + '</p>' +
+      '<button class="kqa-btn o" id="again">↻ Play again</button><button class="kqa-btn l" id="m">💻 Computer Fun</button></div>';
+    A.bind($app, menu); A.sfx.win(); if (rec === true) A.confetti();
+    document.getElementById('again').onclick = again; document.getElementById('m').onclick = menu;
+  }
+
+  /* 🖱️ click & catch: bugs move around, tap them */
+  function mouse() {
+    let score = 0, over = false; const t0 = Date.now(), BUGS = ['🐞', '🐛', '🦋', '🐝'];
+    $app.innerHTML = A.bar('🐞 Click & catch', () => { over = true; clearInterval(tm); menu(); }) + '<div class="hud" style="display:flex;justify-content:space-between;font-weight:800;margin-top:10px"><span id="sc">🐞 0</span><span id="t">⏱ 40</span></div><div class="arena" id="ar"></div>';
+    A.bind($app, () => { over = true; clearInterval(tm); menu(); });
+    const ar = document.getElementById('ar');
+    function place(b) { b.style.left = A.rnd(2, 80) + '%'; b.style.top = A.rnd(2, 80) + '%'; }
+    for (let i = 0; i < 3; i++) {
+      const b = document.createElement('button'); b.className = 'bug'; b.innerHTML = A.emo(A.pick(BUGS), 64); place(b); ar.appendChild(b);
+      b.onclick = () => { if (over) return; score++; A.sfx.ok(); document.getElementById('sc').textContent = '🐞 ' + score; b.classList.add('pop'); setTimeout(() => { b.classList.remove('pop'); b.innerHTML = A.emo(A.pick(BUGS), 64); place(b); }, 300); };
+    }
+    A.say('Tap the bugs!');
+    clearInterval(tm); tm = setInterval(() => {
+      const left = 40 - Math.floor((Date.now() - t0) / 1000), el = document.getElementById('t'); if (el) el.textContent = '⏱ ' + Math.max(0, left);
+      ar.querySelectorAll('.bug').forEach((b) => { if (Math.random() < 0.25) place(b); });
+      if (left <= 0) { over = true; clearInterval(tm); end('🐞 Click & catch', score, 'bugs', 'comp_bug', mouse); }
+    }, 1000);
+  }
+  window.addEventListener('pagehide', () => clearInterval(tm));
+  menu();
+})();
+</script>
+<script>window.KQ_NO_WIDGET = true; window.KQFX_NO_MUTE = true;</script>
+<script src="../games/kq-leaderboard.js?v=20261201b"></script>
+</body>
+</html>

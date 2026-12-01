@@ -223,7 +223,7 @@ window.KQFX_NO_MUTE = true;
   const cp = (e) => Array.from(String(e)).map((c) => c.codePointAt(0)).filter((c) => c !== 0xfe0f).map((c) => c.toString(16)).join('-');
   const emo = (e, px) => '<img class="e" src="../images/emoji/' + cp(e) + '.svg" alt="" width="' + px + '" height="' + px + '" onerror="this.replaceWith(document.createTextNode(\'' + esc(e) + '\'))">';
   const isPic = (s) => !/[A-Za-z]/.test(s);
-  const GENRES = { reader: ['📚', 'Easy readers'], feelings: ['💛', 'Feelings'], rhyme: ['🎵', 'Rhymes'], song: ['🎤', 'Learning songs'], hindi: ['🇮🇳', 'Hindi'], animals: ['🐾', 'Animals'], moral: ['💡', 'Moral'], folk: ['🪔', 'Indian tales'], science: ['🔬', 'Science'], bedtime: ['🌙', 'Bedtime'], adventure: ['🚀', 'Adventure'], funny: ['😂', 'Funny'], habits: ['🧼', 'Good habits'] };
+  const GENRES = { reader: ['📚', 'Easy readers'], feelings: ['💛', 'Feelings'], rhyme: ['🎵', 'Rhymes'], song: ['🎤', 'Learning songs'], hindi: ['🇮🇳', 'Hindi'], animals: ['🐾', 'Animals'], moral: ['💡', 'Moral'], folk: ['🪔', 'Indian tales'], science: ['🔬', 'Science'], bedtime: ['🌙', 'Bedtime'], adventure: ['🚀', 'Adventure'], funny: ['😂', 'Funny'], habits: ['🧼', 'Good habits'], abc: ['🔤', 'Alphabet stories'], lesson: ['📘', 'Syllabus stories'] };
   let curGenre = 'all';
   function childName() {
     let n = window.isGuestUser ? (typeof kqGetNick === 'function' ? kqGetNick() : '') : (currentUser || '');
@@ -447,7 +447,7 @@ window.KQFX_NO_MUTE = true;
   function load() {
     if (STORIES) return Promise.resolve(STORIES);
     const rh = fetch('../data/rhymes.json?v=20261126a', { cache: 'no-cache' }).then((r) => r.json()).then((j) => (RHYMES = j.rhymes || [])).catch(() => {});
-    return Promise.all([fetch('../data/stories.json?v=20261126c', { cache: 'no-cache' }).then((r) => r.json()).then((j) => (STORIES = j.stories || [])), rh]);
+    return Promise.all([fetch('../data/stories.json?v=20261202a', { cache: 'no-cache' }).then((r) => r.json()).then((j) => (STORIES = j.stories || [])), rh]);
   }
   const done = () => lsGet('kq_story_done', {});
 
@@ -672,6 +672,7 @@ window.KQFX_NO_MUTE = true;
     if (parts[0] === 's' && parts[1]) return openStory(decodeURIComponent(parts[1]));
     if ((parts[0] === 'c' || parts[0] === 'r') && parts[1] != null) return showList(parseInt(parts[1], 10), parts[0]);
     if (parts[0] === 'r') return showList(myLevel(), 'r');
+    if (parts[0] === 'g' && parts[1]) { curGenre = parts[1]; return showList(myLevel()); }   // #/g/abc, #/g/lesson (skills tiles)
     showList(myLevel());
   }
   window.addEventListener('hashchange', route);

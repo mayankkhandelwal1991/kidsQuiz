@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Brain Gym</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<!--
+  BRAIN GYM — activity-based mind development and memory, by class.
+  #memory  🎵 Copy the tune (colour sequence that grows) · 👀 What's missing? ·
+           🔢 Number memory (digits flash, type them back) · 🃏 Picture pairs (games/puzzle)
+  #mind    🧩 Odd one out · ➡️ What comes next (picture / number patterns) ·
+           🤔 Think it through (small logic puzzles) · ⚖️ Which is more?
+  Each game is 8 rounds (the tune grows until a mistake); the level of every game
+  follows the class (rank: LKG 0, UKG 1, Class n = n + 1). Bests in kq_act_best (bg_*).
+  "Daily brain workout" = one memory game + one mind game, a streak in kq_brain_days.
+-->
+<style>
+  body { --bg: linear-gradient(180deg, #ede9fe, #fce7f3 55%, #fef3c7); }
+  .pads { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 340px; margin: 14px auto 0; }
+  .pad { height: 130px; border: none; border-radius: 28px; opacity: .55; transition: opacity .1s, transform .1s; box-shadow: 0 6px 0 rgba(0,0,0,.15); font-size: 46px; }
+  .pad.lit { opacity: 1; transform: scale(1.05); }
+  .row5 { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 12px 0; min-height: 70px; }
+  .row5 > span { background: #f5f3ff; border-radius: 18px; padding: 8px; }
+  .digits { font-size: 54px; font-weight: 800; letter-spacing: .18em; color: #4338ca; min-height: 70px; }
+  .pad3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 300px; margin: 10px auto 0; }
+  .pad3 button { height: 58px; border: none; border-radius: 16px; background: #f5f3ff; font-size: 26px; font-weight: 800; box-shadow: 0 4px 0 #ddd6fe; }
+  .seq { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; font-size: 34px; font-weight: 800; margin: 12px 0; }
+  .seq .gap { width: 60px; height: 60px; border-radius: 16px; border: 3px dashed #a78bfa; display: grid; place-items: center; color: #a78bfa; }
+  .puz { font-size: 20px; font-weight: 700; line-height: 1.4; margin: 8px 0; }
+  .streak { background: linear-gradient(135deg, #f97316, #ec4899); color: #fff; border-radius: 22px; padding: 12px 14px; margin-top: 12px; display: flex; align-items: center; gap: 10px; text-align: left; border: none; width: 100%; }
+  .streak b { font-size: 19px; display: block; } .streak small { font-weight: 700; opacity: .92; }
+</style>
+</head>
+<body>
+<div class="kqa" id="app"></div>
+<script src="../quiz-shared.js?v=20261201b"></script>
+<script src="../emoji-images.js?v=20261120i"></script>
+<script src="kq-act.js?v=20261202a"></script>
+<script>
+(function () {
+  'use strict';
+  const A = KQA, $app = document.getElementById('app'), R = A.rnd;
+  const today = () => new Date().toDateString();
+  const GROUPS = {
+    fruits: ['🍎', '🍌', '🍇', '🍓', '🍊', '🍉', '🍍', '🥭', '🍒'], animals: ['🐶', '🐱', '🐮', '🐷', '🐸', '🐵', '🦁', '🐯', '🐼'],
+    vehicles: ['🚗', '🚌', '🚲', '🚂', '✈️', '🚀', '🚁', '🚢', '🛵'], toys: ['⚽', '🧸', '🪁', '🎈', '🎲', '🪀', '🏀'],
+    birds: ['🐦', '🦆', '🦉', '🦜', '🐧', '🦚', '🐓'], weather: ['☀️', '🌧️', '❄️', '⛅', '🌈', '⚡'], food: ['🍕', '🍔', '🍟', '🌭', '🥪', '🍩', '🍪'],
+    sea: ['🐟', '🐙', '🦀', '🐬', '🐳', '🦈', '🐢'], body: ['👁️', '👂', '👃', '👄', '✋', '🦶'], clothes: ['👕', '👖', '👗', '🧢', '🧦', '👟'],
+  };
+  const ALL = [].concat.apply([], Object.values(GROUPS));
+  const GAMES = {
+    memory: [{ id: 'simon', ic: '🎵', t: 'Copy the tune', s: 'Watch, listen, repeat!', c: ['#ec4899', '#f97316'] }, { id: 'missing', ic: '👀', t: 'What’s missing?', s: 'Look, remember, find', c: ['#0ea5e9', '#6366f1'] },
+      { id: 'digits', ic: '🔢', t: 'Number memory', s: 'Remember the digits', c: ['#22c55e', '#0d9488'] }, { id: 'pairs', ic: '🃏', t: 'Picture pairs', s: 'Find matching cards', c: ['#a855f7', '#6366f1'], href: '../games/puzzle/memory_match.html' }],
+    mind: [{ id: 'odd', ic: '🧩', t: 'Odd one out', s: 'Which does not belong?', c: ['#f59e0b', '#ef4444'] }, { id: 'next', ic: '➡️', t: 'What comes next?', s: 'Find the pattern', c: ['#8b5cf6', '#ec4899'] },
+      { id: 'logic', ic: '🤔', t: 'Think it through', s: 'Little logic puzzles', c: ['#14b8a6', '#0ea5e9'] }, { id: 'more', ic: '⚖️', t: 'Which is more?', s: 'Compare quickly', c: ['#f43f5e', '#a855f7'] }],
+  };
+
+  let SEC = /mind/.test(location.hash) ? 'mind' : 'memory';
+  function menu() {
+    A.stopSay();
+    const d = A.lsJ('kq_brain_days', { last: '', n: 0, today: {} }), td = d.last === today() ? d.today || {} : {};
+    $app.innerHTML = A.bar('🧠 Brain Gym') + A.classChips() +
+      '<div class="kqa-cls" style="justify-content:center"><button data-sec="memory" class="' + (SEC === 'memory' ? 'on' : '') + '">🧠 Memory</button><button data-sec="mind" class="' + (SEC === 'mind' ? 'on' : '') + '">💡 Mind</button></div>' +
+      '<button class="streak" id="daily">' + A.emo('🏋️', 44) + '<span><b>Daily brain workout ' + (td.memory && td.mind ? '✅' : '') + '</b><small>1 memory game + 1 mind game · 🔥 ' + (d.n || 0) + ' day streak</small></span></button>' +
+      '<div class="kqa-card kqa-pop" style="padding:12px">' + (SEC === 'memory' ? '<b>Memory</b> makes you remember lessons, names and spellings better. Play a little every day!' : '<b>Mind games</b> train you to notice, compare and think step by step — like a detective!') + '</div>' +
+      '<div class="kqa-tiles">' + GAMES[SEC].map((g) => { const b = A.getBest('bg_' + g.id + '_' + A.level()); return '<button class="kqa-tile" data-g="' + g.id + '" style="--a:' + g.c[0] + ';--b:' + g.c[1] + '">' + (b != null ? '<span class="st">' + (g.id === 'simon' || g.id === 'digits' ? '🏆 ' + b : '⭐'.repeat(b)) + '</span>' : '') + A.emo(g.ic, 36) + '<b>' + g.t + '</b><small>' + g.s + '</small></button>'; }).join('') + '</div>';
+    A.bind($app, null, menu);
+    $app.querySelectorAll('[data-sec]').forEach((b) => b.onclick = () => { SEC = b.dataset.sec; history.replaceState(null, '', '#' + SEC); menu(); });
+    $app.querySelectorAll('[data-g]').forEach((b) => b.onclick = () => start(b.dataset.g));
+    document.getElementById('daily').onclick = () => { const m = A.pick(['simon', 'missing', 'digits']), n = A.pick(['odd', 'next', 'logic', 'more']); start(td.memory ? n : m, td.memory ? null : n); };
+  }
+  function markDay(kind) {
+    const d = A.lsJ('kq_brain_days', { last: '', n: 0, today: {} });
+    if (d.last !== today()) { const y = new Date(Date.now() - 864e5).toDateString(); d.today = {}; d.pending = d.last === y ? d.n : 0; d.last = today(); }
+    d.today[kind] = 1;
+    if (d.today.memory && d.today.mind && !d.today.counted) { d.today.counted = 1; d.n = (d.pending || 0) + 1; }
+    A.setJ('kq_brain_days', d);
+  }
+  function start(id, then) {
+    const g = GAMES.memory.concat(GAMES.mind).find((x) => x.id === id);
+    if (g.href) { location.href = g.href; return; }
+    ({ simon, missing, digits, odd, next, logic, more })[id](g, then);
+  }
+  function result(g, score, total, then, unit) {
+    const kind = GAMES.memory.some((x) => x.id === g.id) ? 'memory' : 'mind'; markDay(kind); A.finished('brain_' + g.id);
+    const st = unit ? Math.min(3, Math.floor(score / 3)) : A.starsFor(score, total), rec = A.best('bg_' + g.id + '_' + A.level(), unit ? score : st);
+    $app.innerHTML = A.bar(g.t, menu) + '<div class="kqa-card kqa-pop">' + A.emo(st >= 2 ? '🏆' : '💪', 72) + '<h2>' + (st >= 3 ? 'Super brain!' : st >= 2 ? 'Great thinking!' : 'Good try!') + '</h2>' + A.starsHtml(st) +
+      '<div class="kqa-big">' + (unit ? score + ' ' + unit : score + ' / ' + total) + '</div>' + (rec === true ? '<p class="kqa-note">🎉 New best!</p>' : '') +
+      (then ? '<button class="kqa-btn o" id="then">Next: ' + GAMES.mind.find((x) => x.id === then).t + ' ▶</button>' : '<button class="kqa-btn o" id="again">↻ Play again</button>') + '<button class="kqa-btn l" id="m">🧠 Brain Gym</button></div>';
+    A.bind($app, menu); if (st >= 2) { A.sfx.win(); A.confetti(); }
+    A.say(st >= 2 ? 'Great thinking!' : 'Good try! Practice makes your brain stronger.');
+    const t = document.getElementById('then'); if (t) t.onclick = () => start(then);
+    const a = document.getElementById('again'); if (a) a.onclick = () => start(g.id);
+    document.getElementById('m').onclick = menu;
+  }
+  // 8 rounds of "show, then choose": q() -> {html, opts:[{v,html}], a, say, why}
+  function rounds(g, then, make, n) {
+    n = n || 8; let i = 0, ok = 0;
+    function show() {
+      const q = make(i);
+      $app.innerHTML = A.bar(g.t, menu) + '<div class="hud" style="display:flex;justify-content:space-between;font-weight:800;margin-top:10px"><span>' + (i + 1) + ' / ' + n + '</span><span>⭐ ' + ok + '</span></div>' +
+        '<div class="kqa-card kqa-pop">' + q.html + '<div class="kqa-opts"' + (q.cols ? ' style="grid-template-columns:repeat(' + q.cols + ',1fr)"' : '') + '>' + q.opts.map((o) => '<button class="kqa-opt" data-v="' + A.esc(o.v) + '">' + o.html + '</button>').join('') + '</div><div class="kqa-note" id="why"></div></div>';
+      A.bind($app, menu);
+      if (q.say) A.say(q.say);
+      if (q.after) q.after();
+      $app.querySelectorAll('.kqa-opt').forEach((b) => b.onclick = () => {
+        if ($app.querySelector('.kqa-opt.ok') || b.disabled) return;
+        const right = b.dataset.v === String(q.a);
+        $app.querySelectorAll('.kqa-opt').forEach((x) => { if (x.dataset.v === String(q.a)) x.classList.add('ok'); });
+        if (right) { ok++; A.sfx.ok(); } else { b.classList.add('no'); A.sfx.no(); }
+        if (q.why) document.getElementById('why').textContent = '💡 ' + q.why;
+        setTimeout(() => { i++; if (i < n) show(); else result(g, ok, n, then); }, right ? 900 : 2200);
+      });
+    }
+    show();
+  }
+  const emoOpt = (e) => ({ v: e, html: A.emo(e, 48) });
+
+  /* ---------- 🎵 copy the tune ---------- */
+  function simon(g, then) {
+    const COL = [['#ef4444', '🔴'], ['#3b82f6', '🔵'], ['#22c55e', '🟢'], ['#facc15', '🟡']], seq = [], startLen = A.rank() <= 1 ? 1 : 2;
+    let k = 0, busy = true, over = false;
+    for (let i = 0; i < startLen; i++) seq.push(R(0, 3));
+    $app.innerHTML = A.bar(g.t, () => { over = true; menu(); }) + '<div class="kqa-card"><h2 id="msg">Watch…</h2><p class="kqa-note">Length: <b id="len">' + seq.length + '</b></p><div class="pads">' +
+      COL.map((c, i) => '<button class="pad" data-p="' + i + '" style="background:' + c[0] + '"></button>').join('') + '</div></div>';
+    A.bind($app, () => { over = true; menu(); });
+    const pads = $app.querySelectorAll('.pad');
+    const flash = (i, d) => { pads[i].classList.add('lit'); A.sfx.note(i); setTimeout(() => pads[i].classList.remove('lit'), d); };
+    function play() {
+      busy = true; document.getElementById('msg').textContent = 'Watch…'; document.getElementById('len').textContent = seq.length;
+      const gap = Math.max(380, 750 - seq.length * 30);
+      seq.forEach((p, i) => setTimeout(() => { if (!over) flash(p, gap * 0.6); }, 600 + i * gap));
+      setTimeout(() => { if (over) return; busy = false; k = 0; document.getElementById('msg').textContent = 'Your turn! 👆'; }, 600 + seq.length * gap);
+    }
+    pads.forEach((b) => b.onclick = () => {
+      if (busy || over) return; const p = +b.dataset.p; flash(p, 220);
+      if (p !== seq[k]) { over = true; A.sfx.no(); setTimeout(() => result(g, seq.length - 1, 0, then, 'long'), 700); return; }
+      k++; if (k === seq.length) { busy = true; seq.push(R(0, 3)); setTimeout(() => { A.sfx.ok(); play(); }, 600); }
+    });
+    play();
+  }
+  /* ---------- 👀 what's missing ---------- */
+  function missing(g, then) {
+    const r = A.rank(), n = Math.min(3 + Math.ceil(r / 2), 7), showMs = Math.max(2200, 4200 - r * 300);
+    rounds(g, then, () => {
+      const set = A.shuffle(ALL).slice(0, n), gone = A.pick(set), others = A.shuffle(ALL.filter((e) => set.indexOf(e) < 0)).slice(0, 3);
+      return {
+        html: '<h2 id="h">Remember these!</h2><div class="row5" id="row">' + set.map((e) => '<span>' + A.emo(e, 52) + '</span>').join('') + '</div>',
+        opts: A.shuffle([gone].concat(others)).map(emoOpt), a: gone, say: 'Remember these!',
+        after() {
+          const opts = $app.querySelectorAll('.kqa-opt'); opts.forEach((o) => { o.style.visibility = 'hidden'; o.disabled = true; });
+          setTimeout(() => {
+            const row = document.getElementById('row'), h = document.getElementById('h'); if (!row) return;
+            row.innerHTML = A.shuffle(set.filter((e) => e !== gone)).map((e) => '<span>' + A.emo(e, 52) + '</span>').join('') + '<span style="width:68px;display:grid;place-items:center;font-size:40px">❓</span>';
+            h.textContent = 'Which one is missing?'; A.say('Which one is missing?');
+            opts.forEach((o) => { o.style.visibility = ''; o.disabled = false; });
+          }, showMs);
+        },
+      };
+    });
+  }
+  /* ---------- 🔢 number memory: grows until a mistake ---------- */
+  function digits(g, then) {
+    let len = A.rank() <= 1 ? 2 : A.rank() <= 3 ? 3 : 4, lives = 2, best = 0, over = false;
+    function round() {
+      const num = Array.from({ length: len }, () => R(0, 9)).join('');
+      $app.innerHTML = A.bar(g.t, () => { over = true; menu(); }) + '<div class="hud" style="display:flex;justify-content:space-between;font-weight:800;margin-top:10px"><span>🔢 ' + len + ' digits</span><span>' + '❤️'.repeat(lives) + '</span></div>' +
+        '<div class="kqa-card"><h2 id="h">Remember!</h2><div class="digits" id="d">' + num + '</div><div class="pad3" id="kp" style="visibility:hidden">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0, '✓'].map((k) => '<button data-k="' + k + '">' + k + '</button>').join('') + '</div></div>';
+      A.bind($app, () => { over = true; menu(); });
+      A.say(num.split('').join(' '), { rate: 0.8 });
+      let typed = '';
+      setTimeout(() => {
+        if (over || !document.getElementById('d')) return;
+        document.getElementById('h').textContent = 'Type the number'; document.getElementById('d').textContent = '_'.repeat(len); document.getElementById('kp').style.visibility = '';
+      }, 1200 + len * 650);
+      $app.querySelectorAll('#kp [data-k]').forEach((b) => b.onclick = () => {
+        const k = b.dataset.k; A.sfx.tap();
+        if (k === '⌫') typed = typed.slice(0, -1); else if (k !== '✓') { if (typed.length < len) typed += k; }
+        document.getElementById('d').textContent = typed.padEnd(len, '_');
+        if (k === '✓' || typed.length === len) {
+          if (typed === num) { best = len; len++; A.sfx.ok(); setTimeout(round, 600); }
+          else { lives--; A.sfx.no(); document.getElementById('d').textContent = num; document.getElementById('h').textContent = 'It was…'; setTimeout(() => lives > 0 ? round() : result(g, best, 0, then, 'digits'), 1600); }
+        }
+      });
+    }
+    round();
+  }
+  /* ---------- 🧩 odd one out ---------- */
+  function odd(g, then) {
+    const r = A.rank();
+    rounds(g, then, () => {
+      if (r >= 4 && Math.random() < 0.5) {   // numbers
+        const kinds = [['even', (x) => x % 2 === 0, 'All are even except one.'], ['odd', (x) => x % 2 === 1, 'All are odd except one.'], ['×5', (x) => x % 5 === 0, 'All are in the 5 times table except one.'], ['×3', (x) => x % 3 === 0, 'All are in the 3 times table except one.']];
+        if (r >= 6) kinds.push(['square', (x) => [4, 9, 16, 25, 36, 49, 64, 81, 100].indexOf(x) >= 0, 'All are square numbers except one.']);
+        const [, f, why] = A.pick(kinds), good = [], bad = []; for (let x = 2; x <= 100; x++) (f(x) ? good : bad).push(x);
+        const out = A.pick(bad), set = A.shuffle(A.shuffle(good).slice(0, 3).concat([out]));
+        return { html: '<h2>Which number is the odd one out?</h2>', opts: set.map((x) => ({ v: x, html: x })), a: out, why };
+      }
+      const keys = Object.keys(GROUPS), gk = A.pick(keys), ok = A.pick(keys.filter((k) => k !== gk)), out = A.pick(GROUPS[ok]);
+      const set = A.shuffle(A.shuffle(GROUPS[gk]).slice(0, 3).concat([out]));
+      return { html: '<h2>Which one does not belong?</h2>', opts: set.map(emoOpt), a: out, say: 'Which one does not belong?', why: 'The others are all ' + gk + '.' };
+    });
+  }
+  /* ---------- ➡️ what comes next ---------- */
+  function next(g, then) {
+    const r = A.rank();
+    rounds(g, then, () => {
+      if (r <= 2 || Math.random() < 0.3) {   // picture patterns AB, AAB, ABC, ABB
+        const kind = A.pick(r <= 0 ? ['AB'] : r <= 1 ? ['AB', 'AAB', 'ABB'] : ['AB', 'AAB', 'ABC', 'ABB', 'ABCD'].slice(0, 3 + (r > 3 ? 2 : 0)));
+        const items = A.shuffle(ALL).slice(0, 4), map = { A: items[0], B: items[1], C: items[2], D: items[3] }, unit = kind.split('').map((c) => map[c]);
+        const seq = []; while (seq.length < 6 + (kind.length > 2 ? 1 : 0)) seq.push(unit[seq.length % unit.length]); const ans = unit[seq.length % unit.length];
+        return { html: '<h2>What comes next?</h2><div class="seq">' + seq.map((e) => A.emo(e, 44)).join('') + '<span class="gap">?</span></div>', opts: A.shuffle(Array.from(new Set(items.slice(0, Math.max(3, unit.length)))).slice(0, 4)).map(emoOpt), a: ans, say: 'What comes next?', why: 'The pattern repeats: ' + kind.split('').join(' ') };
+      }
+      const kinds = [['+2', (a, i) => a + 2 * i, 'Add 2 each time.'], ['+5', (a, i) => a + 5 * i, 'Add 5 each time.'], ['+10', (a, i) => a + 10 * i, 'Add 10 each time.'], ['−3', (a, i) => a + 30 - 3 * i, 'Take away 3 each time.']];
+      if (r >= 4) kinds.push(['×2', (a, i) => (a % 5 + 1) * Math.pow(2, i), 'Double each time.'], ['+1,+2,+3', (a, i) => a + i * (i + 1) / 2, 'Add 1, then 2, then 3… one more each time.']);
+      if (r >= 6) kinds.push(['squares', (a, i) => (i + 1 + a % 4) * (i + 1 + a % 4), 'Square numbers: 1×1, 2×2, 3×3…'], ['×3', (a, i) => (a % 3 + 1) * Math.pow(3, i), 'Multiply by 3 each time.']);
+      const [, f, why] = A.pick(kinds), a0 = R(1, 20), seq = [0, 1, 2, 3, 4].map((i) => f(a0, i)), ans = f(a0, 5);
+      const opts = A.shuffle(Array.from(new Set([ans, ans + 1, ans - 2, ans + 10, ans + 2])).filter((x) => x >= 0).slice(0, 4));
+      if (opts.indexOf(ans) < 0) opts[0] = ans;
+      return { html: '<h2>What comes next?</h2><div class="seq">' + seq.join(', ') + ', <span class="gap">?</span></div>', opts: A.shuffle(opts).map((x) => ({ v: x, html: x })), a: ans, why };
+    });
+  }
+  /* ---------- 🤔 think it through: little logic puzzles ---------- */
+  const NAMES = ['Aarav', 'Riya', 'Kabir', 'Meera', 'Ishaan', 'Anaya', 'Vihaan', 'Sara'];
+  function logic(g, then) {
+    const r = A.rank();
+    const easy = [
+      () => { const [a, b] = A.shuffle(NAMES); return { q: a + ' is taller than ' + b + '. Who is shorter?', a: b, o: [a, b] }; },
+      () => { const n = R(2, 5), m = R(1, 4); return { q: 'There are ' + n + ' birds on a tree. ' + m + ' more come. How many birds now?', a: n + m, o: [n + m, n + m + 1, n] }; },
+      () => ({ q: 'Which is heavier: an elephant or a cat?', a: 'Elephant', o: ['Elephant', 'Cat'] }),
+      () => ({ q: 'What do we wear on our feet?', a: 'Shoes', o: ['Shoes', 'Cap', 'Gloves'] }),
+      () => ({ q: 'If today is Monday, what is tomorrow?', a: 'Tuesday', o: ['Tuesday', 'Sunday', 'Friday'] }),
+    ];
+    const mid = [
+      () => { const [a, b, c] = A.shuffle(NAMES); return { q: a + ' is taller than ' + b + '. ' + b + ' is taller than ' + c + '. Who is the tallest?', a: a, o: [a, b, c] }; },
+      () => { const n = R(3, 8); return { q: 'A spider has 8 legs. How many legs do ' + n + ' spiders have?', a: 8 * n, o: [8 * n, 8 * n - 8, 8 + n] }; },
+      () => { const d = A.pick(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']), D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], k = D.indexOf(d); return { q: 'If today is ' + d + ', what was the day before yesterday?', a: D[(k + 5) % 7], o: [D[(k + 5) % 7], D[(k + 6) % 7], D[(k + 2) % 7]] }; },
+      () => { const a = R(5, 12); return { q: 'I am a number. If you add 5 to me you get ' + (a + 5) + '. Who am I?', a: a, o: [a, a + 5, a + 10] }; },
+      () => ({ q: 'All roses are flowers. Some flowers are red. Is every flower a rose?', a: 'No', o: ['No', 'Yes'] }),
+      () => { const [a, b] = A.shuffle(NAMES), x = R(3, 9); return { q: a + ' has ' + x + ' sweets. ' + b + ' has 2 more than ' + a + '. How many does ' + b + ' have?', a: x + 2, o: [x + 2, x - 2, x * 2] }; },
+    ];
+    const hard = [
+      () => { const [a, b, c, d] = A.shuffle(NAMES); return { q: 'In a race, ' + a + ' finished before ' + b + '. ' + c + ' finished after ' + b + '. ' + d + ' finished first. Who came last?', a: c, o: [c, b, a, d] }; },
+      () => { const age = R(6, 11), diff = R(2, 6); return { q: 'Riya is ' + age + '. Her brother is ' + diff + ' years older. How old will her brother be in 2 years?', a: age + diff + 2, o: [age + diff + 2, age + diff, age + 2] }; },
+      () => { const h = R(2, 5); return { q: 'A clock shows ' + h + ' o’clock. What time will it be after 9 hours?', a: (h + 9) % 12 || 12, o: [(h + 9) % 12 || 12, (h + 8) % 12 || 12, h + 9] }; },
+      () => { const n = R(4, 9); return { q: 'A farmer has hens and cows: ' + n + ' heads and ' + (2 * n + 4) + ' legs. How many cows?', a: 2, o: [2, 4, n - 2] }; },
+      () => ({ q: 'Which comes next in the alphabet: A, C, E, G, …?', a: 'I', o: ['I', 'H', 'J'] }),
+      () => { const p = R(3, 9) * 10; return { q: 'A book costs ₹' + p + '. A pen costs half of the book. What do 2 pens cost?', a: '₹' + p, o: ['₹' + p, '₹' + p / 2, '₹' + 2 * p] }; },
+    ];
+    const pool = r <= 1 ? easy : r <= 3 ? easy.concat(mid) : r <= 4 ? mid : mid.concat(hard).concat(hard);
+    rounds(g, then, () => { const z = A.pick(pool)(); return { html: A.emo('🤔', 54) + '<div class="puz">' + A.esc(z.q) + '</div>', opts: A.shuffle(Array.from(new Set(z.o.map(String)))).map((x) => ({ v: x, html: '<span style="font-size:20px">' + A.esc(x) + '</span>' })), a: String(z.a), say: z.q, cols: z.o.length > 2 ? 1 : 2 }; });
+  }
+  /* ---------- ⚖️ which is more ---------- */
+  function more(g, then) {
+    const r = A.rank();
+    rounds(g, then, () => {
+      if (r <= 1) {
+        const e = A.pick(ALL), a = R(1, 6); let b = R(1, 6); if (b === a) b = a + 1;
+        return { html: '<h2>Which side has more?</h2>', opts: [{ v: 'L', html: '<div style="display:flex;flex-wrap:wrap;gap:2px;justify-content:center">' + Array(a).fill(A.emo(e, 30)).join('') + '</div>' }, { v: 'R', html: '<div style="display:flex;flex-wrap:wrap;gap:2px;justify-content:center">' + Array(b).fill(A.emo(e, 30)).join('') + '</div>' }], a: a > b ? 'L' : 'R', say: 'Which side has more?', why: a + ' and ' + b + ': ' + Math.max(a, b) + ' is more.' };
+      }
+      const mk = () => { if (r <= 3) { const x = R(2, 30), y = R(2, 20); return Math.random() < 0.5 ? [x + ' + ' + y, x + y] : [(x + y) + ' − ' + y, x]; } if (r <= 5) { const x = R(2, 12), y = R(2, 12); return Math.random() < 0.5 ? [x + ' × ' + y, x * y] : [(x * y + R(5, 60)) + ' − ' + R(1, 30), null]; } const p = A.pick([10, 20, 25, 50]), n = A.pick([40, 80, 120, 200]); return Math.random() < 0.5 ? [p + '% of ' + n, p * n / 100] : ['1/' + A.pick([2, 4, 5]) + ' of ' + n, null]; };
+      const val = (s) => Function('return ' + s.replace(/×/g, '*').replace(/−/g, '-').replace(/(\d+)% of (\d+)/, '($1*$2/100)').replace(/1\/(\d+) of (\d+)/, '($2/$1)'))();
+      let L = mk()[0], Rr = mk()[0]; let tries = 0; while (val(L) === val(Rr) && tries++ < 10) Rr = mk()[0];
+      return { html: '<h2>Which is more?</h2><p class="kqa-note">Work it out in your head!</p>', opts: [{ v: 'L', html: '<span style="font-size:24px">' + L + '</span>' }, { v: 'R', html: '<span style="font-size:24px">' + Rr + '</span>' }], a: val(L) > val(Rr) ? 'L' : 'R', why: L + ' = ' + val(L) + ', ' + Rr + ' = ' + val(Rr) };
+    });
+  }
+  window.addEventListener('hashchange', () => { const h = /mind/.test(location.hash) ? 'mind' : 'memory'; if (h !== SEC) { SEC = h; menu(); } });
+  menu();
+})();
+</script>
+<script>window.KQ_NO_WIDGET = true; window.KQFX_NO_MUTE = true;</script>
+<script src="../games/kq-leaderboard.js?v=20261201b"></script>
+</body>
+</html>

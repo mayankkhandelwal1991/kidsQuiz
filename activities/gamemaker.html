@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>Game Maker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<!--
+  GAME MAKER — children design their own game, then play it.
+  · Learn the 5 parts of every game: player, goal, obstacles, rules, reward.
+  · Design: game type (🧺 Catch, 🛡️ Dodge, 🦘 Jump), hero, goodies, baddies, world,
+    speed, lives, time, "gets faster" (older classes see more rules), and a name.
+  · Play it, change it, save up to 10 games on this phone (kq_my_games).
+  · Designer challenges by class ("Make a game where a 🐼 catches 🎋 and avoids 🐝").
+  Nothing is shared or sent anywhere.
+-->
+<style>
+  body { --bg: linear-gradient(180deg, #fae8ff, #e0e7ff 50%, #dcfce7); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px; margin-top: 8px; }
+  .grid button { height: 58px; border: 3px solid transparent; border-radius: 16px; background: #f5f3ff; padding: 0; }
+  .grid button.on { border-color: #7c3aed; background: #ede9fe; transform: scale(1.06); }
+  .sec { text-align: left; margin-top: 14px; } .sec h3 { margin: 0; font-size: 18px; display: flex; gap: 6px; align-items: center; }
+  .sec small { color: #64748b; font-weight: 700; }
+  .types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .types button { border: 3px solid transparent; border-radius: 18px; background: #f5f3ff; padding: 8px 4px; font-weight: 800; font-size: 15px; color: #1e1b4b; }
+  .types button.on { border-color: #7c3aed; background: #ede9fe; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; } .seg button { border: none; border-radius: 999px; padding: 7px 14px; font-weight: 800; background: #f1f5f9; color: #334155; font-size: 15px; }
+  .seg button.on { background: #7c3aed; color: #fff; }
+  .nm { width: 100%; border: 3px solid #ddd6fe; border-radius: 16px; padding: 10px 12px; font: 800 18px "Baloo 2", system-ui, sans-serif; color: #1e1b4b; margin-top: 8px; }
+  .prev { display: flex; gap: 10px; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; background: #f5f3ff; border-radius: 18px; padding: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .parts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; margin-top: 10px; }
+  .parts div { background: #f5f3ff; border-radius: 16px; padding: 8px 10px; font-weight: 700; font-size: 14px; } .parts b { display: block; font-size: 16px; }
+  .mine { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 18px; padding: 8px 10px; margin-top: 8px; box-shadow: 0 3px 0 rgba(0,0,0,.06); text-align: left; }
+  .mine b { flex: 1; font-size: 17px; } .mine small { display: block; color: #64748b; font-weight: 700; }
+  .mine button { border: none; border-radius: 12px; padding: 7px 10px; font-weight: 800; background: #ede9fe; color: #5b21b6; }
+  .mine button.p { background: #22c55e; color: #fff; }
+  .stage { position: relative; margin-top: 8px; border-radius: 24px; overflow: hidden; touch-action: none; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+  .stage canvas { display: block; width: 100%; height: auto; }
+  .hud2 { position: absolute; left: 10px; right: 10px; top: 8px; display: flex; justify-content: space-between; font-weight: 800; font-size: 18px; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,.4); pointer-events: none; }
+  .tip { background: #fef9c3; border-radius: 16px; padding: 8px 12px; font-weight: 700; margin-top: 10px; text-align: left; }
+</style>
+</head>
+<body>
+<div class="kqa" id="app"></div>
+<script src="../quiz-shared.js?v=20261201b"></script>
+<script src="../emoji-images.js?v=20261120i"></script>
+<script src="kq-act.js?v=20261202a"></script>
+<script>
+(function () {
+  'use strict';
+  const A = KQA, $app = document.getElementById('app');
+  const TYPES = [['catch', '🧺', 'Catch', 'Catch the goodies, miss the baddies'], ['dodge', '🛡️', 'Dodge', 'Stay away from the baddies, grab stars'], ['jump', '🦘', 'Jump', 'Tap to jump over baddies']];
+  const HEROES = ['🐼', '🐱', '🐶', '🐸', '🦊', '🐵', '🦄', '🐧', '🤖', '🧒', '👧', '🦸', '🐢', '🐰', '🦖', '🚀'];
+  const GOODIES = ['🍎', '🍌', '⭐', '💎', '🍩', '🥕', '🎋', '🍓', '🪙', '🎁', '🧀', '❤️', '🌸', '🍪'];
+  const BADDIES = ['🐝', '💣', '🌵', '🔥', '🪨', '👾', '🦂', '⛈️', '🕷️', '☄️', '🦈', '🐍'];
+  const WORLDS = { sky: ['☁️ Sky', '#7dd3fc', '#e0f2fe', '☁️'], space: ['🌌 Space', '#1e1b4b', '#4c1d95', '✨'], sea: ['🌊 Sea', '#0e7490', '#67e8f9', '🫧'], jungle: ['🌴 Jungle', '#166534', '#86efac', '🍃'], candy: ['🍭 Candy', '#f9a8d4', '#fdf2f8', '🍬'], desert: ['🏜️ Desert', '#f59e0b', '#fef3c7', '☀️'] };
+  const CHALLENGES = [
+    { r: 0, t: 'Make a game where a 🐼 catches 🎋 and does not catch 🐝.', d: { type: 'catch', hero: '🐼', good: '🎋', bad: '🐝', world: 'jungle' } },
+    { r: 0, t: 'Make a space game: a 🚀 catches ⭐ and dodges ☄️!', d: { type: 'catch', hero: '🚀', good: '⭐', bad: '☄️', world: 'space' } },
+    { r: 2, t: 'Make a jumping game in the desert: jump over 🌵!', d: { type: 'jump', hero: '🦖', good: '🪙', bad: '🌵', world: 'desert' } },
+    { r: 2, t: 'Make an under-sea dodge game: the 🐢 must avoid 🦈.', d: { type: 'dodge', hero: '🐢', good: '🫧', bad: '🦈', world: 'sea' } },
+    { r: 4, t: 'Make a HARD game: fast speed, 1 life, gets faster. Can your friend beat it?', d: { speed: 3, lives: 1, faster: true } },
+    { r: 4, t: 'Make an EASY game for a little brother or sister: slow, 5 lives, no timer.', d: { speed: 1, lives: 5, time: 0 } },
+    { r: 5, t: 'Design a 30-second game where catching ❤️ gives you an extra life.', d: { type: 'catch', good: '❤️', heart: true, time: 30 } },
+  ];
+  const NEW = () => ({ id: '', name: '', type: 'catch', hero: '🐼', good: '🍎', bad: '🐝', world: 'sky', speed: 2, lives: 3, time: 60, faster: false, heart: false });
+  const mine = () => A.lsJ('kq_my_games', []);
+  let D = NEW();
+
+  function home() {
+    A.stopSay(); stop();
+    const r = A.rank(), list = mine(), ch = CHALLENGES.filter((c) => c.r <= r);
+    $app.innerHTML = A.bar('🎮 Game Maker') +
+      '<div class="kqa-card kqa-pop">' + A.emo('🎮', 64) + '<h2>Be a game designer!</h2><p class="kqa-note">Every game has 5 parts. Choose yours, then play your own game!</p>' +
+      '<div class="parts"><div><b>🦸 Player</b>Who you are</div><div><b>🎯 Goal</b>What you must do</div><div><b>💣 Obstacles</b>What stops you</div><div><b>📏 Rules</b>Lives, time, speed</div><div style="grid-column:span 2"><b>🏆 Reward</b>Points and a new best score!</div></div>' +
+      '<button class="kqa-btn o" id="new">✏️ Design a new game</button></div>' +
+      (list.length ? '<div class="kqa-card" style="text-align:left"><h2>🗂️ My games</h2>' + list.map((g, i) => '<div class="mine">' + A.emo(g.hero, 40) + '<b>' + A.esc(g.name || 'My game') + '<small>' + TYPES.find((t) => t[0] === g.type)[2] + ' · ' + WORLDS[g.world][0] + (g.best ? ' · 🏆 ' + g.best : '') + '</small></b><button class="p" data-p="' + i + '">▶</button><button data-e="' + i + '">✏️</button><button data-d="' + i + '">🗑</button></div>').join('') + '</div>' : '') +
+      '<div class="kqa-card" style="text-align:left"><h2>🏅 Designer challenges</h2>' + ch.map((c, i) => '<button class="kqa-btn l" data-c="' + i + '" style="text-align:left;font-size:16px">' + A.esc(c.t) + '</button>').join('') + '</div>';
+    A.bind($app);
+    document.getElementById('new').onclick = () => { D = NEW(); design(); };
+    $app.querySelectorAll('[data-p]').forEach((b) => b.onclick = () => { D = Object.assign(NEW(), mine()[+b.dataset.p]); play(); });
+    $app.querySelectorAll('[data-e]').forEach((b) => b.onclick = () => { D = Object.assign(NEW(), mine()[+b.dataset.e]); design(); });
+    $app.querySelectorAll('[data-d]').forEach((b) => b.onclick = () => { if (confirm('Delete this game?')) { const l = mine(); l.splice(+b.dataset.d, 1); A.setJ('kq_my_games', l); home(); } });
+    $app.querySelectorAll('[data-c]').forEach((b) => b.onclick = () => { const c = ch[+b.dataset.c]; D = Object.assign(NEW(), c.d); design(c.t); });
+  }
+
+  function design(challenge) {
+    const r = A.rank(), adv = r >= 2, pro = r >= 4;
+    const grid = (key, arr) => '<div class="grid">' + arr.map((e) => '<button data-' + key + '="' + e + '" class="' + (D[key] === e ? 'on' : '') + '">' + A.emo(e, 40) + '</button>').join('') + '</div>';
+    const seg = (key, opts) => '<div class="seg">' + opts.map((o) => '<button data-s="' + key + '" data-v="' + o[0] + '" class="' + (String(D[key]) === String(o[0]) ? 'on' : '') + '">' + o[1] + '</button>').join('') + '</div>';
+    $app.innerHTML = A.bar('✏️ Design your game', home) + (challenge ? '<div class="tip">🏅 ' + A.esc(challenge) + '</div>' : '') +
+      '<div class="kqa-card" style="text-align:left">' +
+      '<div class="sec" style="margin-top:0"><h3>1️⃣ Game type</h3><div class="types">' + TYPES.map((t) => '<button data-type="' + t[0] + '" class="' + (D.type === t[0] ? 'on' : '') + '">' + A.emo(t[1], 34) + '<br>' + t[2] + '</button>').join('') + '</div><small>' + TYPES.find((t) => t[0] === D.type)[3] + '</small></div>' +
+      '<div class="sec"><h3>2️⃣ Your hero 🦸</h3>' + grid('hero', HEROES) + '</div>' +
+      '<div class="sec"><h3>3️⃣ Goodies to collect 🎯</h3>' + grid('good', GOODIES) + '</div>' +
+      '<div class="sec"><h3>4️⃣ Baddies to avoid 💣</h3>' + grid('bad', BADDIES) + '</div>' +
+      '<div class="sec"><h3>5️⃣ World 🌍</h3><div class="seg">' + Object.keys(WORLDS).map((k) => '<button data-s="world" data-v="' + k + '" class="' + (D.world === k ? 'on' : '') + '">' + WORLDS[k][0] + '</button>').join('') + '</div></div>' +
+      '<div class="sec"><h3>6️⃣ Rules 📏</h3><small>Speed</small>' + seg('speed', [[1, '🐢 Slow'], [2, '🐇 Medium'], [3, '🚀 Fast']]) +
+        (adv ? '<small>Lives</small>' + seg('lives', [[1, '❤️ 1'], [3, '❤️ 3'], [5, '❤️ 5']]) + '<small>Time</small>' + seg('time', [[30, '30 s'], [60, '60 s'], [0, 'No timer']]) : '') +
+        (pro ? '<small>Extra rules</small><div class="seg"><button data-t="faster" class="' + (D.faster ? 'on' : '') + '">⚡ Gets faster</button><button data-t="heart" class="' + (D.heart ? 'on' : '') + '">❤️ = extra life</button></div>' : '') + '</div>' +
+      '<div class="sec"><h3>7️⃣ Name your game ✍️</h3><input class="nm" id="nm" maxlength="24" placeholder="e.g. Panda Bamboo Rush" value="' + A.esc(D.name) + '"></div>' +
+      '<div class="prev">' + A.emo(D.hero, 34) + ' ' + (D.type === 'catch' ? 'catches' : D.type === 'dodge' ? 'dodges' : 'jumps over') + ' ' + A.emo(D.type === 'catch' ? D.good : D.bad, 34) + (D.type === 'catch' ? ' · avoid ' + A.emo(D.bad, 28) : ' · grab ' + A.emo(D.good, 28)) + '</div>' +
+      '<button class="kqa-btn g" id="play">▶ Play my game!</button><button class="kqa-btn l" id="save">💾 Save to My games</button></div>';
+    A.bind($app, home);
+    const keep = () => { const n = document.getElementById('nm'); if (n) D.name = n.value.trim().slice(0, 24); };
+    ['hero', 'good', 'bad', 'type'].forEach((k) => $app.querySelectorAll('[data-' + k + ']').forEach((b) => b.onclick = () => { keep(); D[k] = b.getAttribute('data-' + k); A.sfx.tap(); design(challenge); }));
+    $app.querySelectorAll('[data-s]').forEach((b) => b.onclick = () => { keep(); const v = b.dataset.v; D[b.dataset.s] = isNaN(+v) ? v : +v; A.sfx.tap(); design(challenge); });
+    $app.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { keep(); D[b.dataset.t] = !D[b.dataset.t]; A.sfx.tap(); design(challenge); });
+    document.getElementById('play').onclick = () => { keep(); play(); };
+    document.getElementById('save').onclick = () => { keep(); save(); A.sfx.ok(); home(); };
+  }
+  function save() {
+    if (!D.name) D.name = (TYPES.find((t) => t[0] === D.type)[2]) + ' with ' + D.hero;
+    const l = mine(); if (!D.id) D.id = 'g' + Date.now().toString(36);
+    const i = l.findIndex((g) => g.id === D.id); if (i >= 0) l[i] = D; else l.unshift(D);
+    A.setJ('kq_my_games', l.slice(0, 10)); A.finished('game_designed');
+  }
+
+  /* ---------------- the game engine ---------------- */
+  let raf = 0, alive = false;
+  function stop() { alive = false; cancelAnimationFrame(raf); }
+  function play() {
+    stop();
+    const W = 540, H = 760, w = WORLDS[D.world];
+    $app.innerHTML = A.bar(A.esc(D.name || 'My game'), () => { stop(); design(); }) + '<div class="stage" id="st"><canvas id="cv" width="' + W + '" height="' + H + '"></canvas><div class="hud2"><span id="sc">⭐ 0</span><span id="lv"></span><span id="tm"></span></div></div>' +
+      '<p class="kqa-note">' + (D.type === 'jump' ? 'Tap the screen to jump!' : 'Slide your finger left and right to move.') + '</p>';
+    A.bind($app, () => { stop(); design(); });
+    const cv = document.getElementById('cv'), x = cv.getContext('2d'), st = document.getElementById('st');
+    const sp = [0, 3.2, 4.6, 6.4][D.speed] || 4.6;
+    const P = { x: W / 2, y: D.type === 'jump' ? H - 150 : H - 110, vy: 0, size: 76 };
+    let things = [], score = 0, lives = D.lives || 3, t0 = performance.now(), last = t0, spawn = 0, hurt = 0, speedUp = 1, deco = Array.from({ length: 8 }, () => [Math.random() * W, Math.random() * H, 14 + Math.random() * 20]);
+    const pointer = (e) => { const r = cv.getBoundingClientRect(), cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left; P.x = Math.max(40, Math.min(W - 40, cx / r.width * W)); };
+    if (D.type === 'jump') { st.onpointerdown = () => { if (P.y >= H - 151) { P.vy = -19; A.sfx.tap(); } }; }
+    else { st.onpointermove = pointer; st.onpointerdown = pointer; st.ontouchmove = (e) => { e.preventDefault(); pointer(e); }; }
+    const em = (e, px, X, Y) => { x.font = px + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(e, X, Y); };
+    function add() {
+      if (D.type === 'jump') { const bad = Math.random() < 0.65; things.push({ e: bad ? D.bad : D.good, bad, x: W + 40, y: bad ? H - 150 : H - 290 - Math.random() * 120, vx: -sp * speedUp * 1.4, vy: 0, s: bad ? 64 : 54 }); return; }
+      const badP = D.type === 'dodge' ? 0.78 : 0.32, bad = Math.random() < badP, heart = !bad && D.heart && Math.random() < 0.08;
+      things.push({ e: heart ? '❤️' : bad ? D.bad : D.good, bad, heart, x: 40 + Math.random() * (W - 80), y: -40, vx: 0, vy: sp * speedUp * (0.8 + Math.random() * 0.5), s: 60 });
+    }
+    function over(win) {
+      stop();
+      const g = mine().find((y) => y.id === D.id), rec = A.best('gm_' + (D.id || 'new'), score);
+      if (g && (!g.best || score > g.best)) { g.best = score; D.best = score; const l = mine().map((y) => y.id === D.id ? g : y); A.setJ('kq_my_games', l); }
+      A.finished('game_played');
+      setTimeout(() => {
+        $app.innerHTML = A.bar(A.esc(D.name || 'My game'), home) + '<div class="kqa-card kqa-pop">' + A.emo(win ? '🏆' : D.hero, 80) + '<h2>' + (win ? 'Time’s up! Great game!' : 'Game over!') + '</h2><div class="kqa-big">⭐ ' + score + '</div>' + (rec === true ? '<p class="kqa-note">🎉 New best score!</p>' : '') +
+          '<div class="tip">💡 Designer tip: ' + A.pick(['Too easy? Make it faster or give fewer lives.', 'Too hard? Choose slow speed or 5 lives.', 'Try “Gets faster” — good games get harder slowly!', 'Change the world and the baddies to make a brand-new game.', 'Ask a friend to play your game and tell you what to change!']) + '</div>' +
+          '<button class="kqa-btn g" id="again">↻ Play again</button><button class="kqa-btn o" id="edit">✏️ Change my design</button>' + (D.id ? '' : '<button class="kqa-btn l" id="save">💾 Save to My games</button>') + '<button class="kqa-btn l" id="home2">🎮 Game Maker</button></div>';
+        A.bind($app, home); if (win || rec === true) { A.sfx.win(); A.confetti(); }
+        document.getElementById('again').onclick = play; document.getElementById('edit').onclick = () => design();
+        const sv = document.getElementById('save'); if (sv) sv.onclick = () => { save(); home(); };
+        document.getElementById('home2').onclick = home;
+      }, 500);
+    }
+    function frame(now) {
+      if (!alive) return;
+      const dt = Math.min(2, (now - last) / 16.7); last = now;
+      const secs = (now - t0) / 1000, left = D.time ? Math.max(0, D.time - secs) : null;
+      if (D.faster) speedUp = 1 + Math.min(1.5, secs / 40);
+      // sky
+      const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, w[1]); gr.addColorStop(1, w[2]); x.fillStyle = gr; x.fillRect(0, 0, W, H);
+      x.globalAlpha = 0.5; deco.forEach((d) => { d[1] += 0.3 * dt; if (d[1] > H) d[1] = -20; em(w[3], d[2], d[0], d[1]); }); x.globalAlpha = 1;
+      if (D.type === 'jump') { x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(0, H - 110, W, 110); P.vy += 0.9 * dt; P.y = Math.min(H - 150, P.y + P.vy * dt); if (P.y >= H - 150) P.vy = 0; }
+      spawn -= dt; if (spawn <= 0) { add(); spawn = (D.type === 'jump' ? 70 : D.type === 'dodge' ? 26 : 34) / (D.speed * 0.6 + 0.4) / speedUp; }
+      things.forEach((o) => { o.x += o.vx * dt; o.y += o.vy * dt; em(o.e, o.s, o.x, o.y); });
+      // hero (blinks after a hit)
+      if (!(hurt > 0 && Math.floor(hurt / 5) % 2)) em(D.hero, P.size, P.x, P.y);
+      if (hurt > 0) hurt -= dt;
+      things = things.filter((o) => {
+        const hit = Math.abs(o.x - P.x) < (o.s + P.size) * 0.38 && Math.abs(o.y - P.y) < (o.s + P.size) * 0.38;
+        if (hit) {
+          if (o.bad) { if (hurt <= 0) { lives--; hurt = 60; A.sfx.no(); try { navigator.vibrate && navigator.vibrate(80); } catch (e) {} } }
+          else if (o.heart) { lives++; A.sfx.win(); } else { score++; A.sfx.ok(); }
+          return false;
+        }
+        return o.y < H + 60 && o.x > -60;
+      });
+      if (D.type === 'dodge') score = Math.max(score, 0);
+      document.getElementById('sc').textContent = '⭐ ' + score + (D.type === 'dodge' ? ' · ⏱ ' + Math.floor(secs) + 's' : '');
+      document.getElementById('lv').textContent = '❤️'.repeat(Math.max(0, Math.min(lives, 6)));
+      document.getElementById('tm').textContent = left != null ? '⏰ ' + Math.ceil(left) : '';
+      if (lives <= 0) return over(false);
+      if (left === 0) return over(true);
+      raf = requestAnimationFrame(frame);
+    }
+    alive = true; raf = requestAnimationFrame(frame);
+  }
+  window.addEventListener('pagehide', stop);
+  home();
+})();
+</script>
+<script>window.KQ_NO_WIDGET = true; window.KQFX_NO_MUTE = true;</script>
+<script src="../games/kq-leaderboard.js?v=20261201b"></script>
+</body>
+</html>

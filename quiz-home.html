@@ -311,7 +311,7 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
     <div class="hm-moresheet" id="hmMore" role="dialog" aria-label="More" aria-hidden="true">
       <div class="hm-mhead"><b>✨ More to explore</b><button type="button" class="hm-mx" onclick="hmCloseMore()" aria-label="Close">✕</button></div>
       <div class="hm-mbody">
-        <div class="hm-h" id="hmSkillsH"><img src="images/emoji/1f4da.svg" alt=""> Pick a skill <a class="hm-more" href="learn.html">See all ›</a></div>
+        <div class="hm-h" id="hmSkillsH"><img src="images/emoji/1f4da.svg" alt=""> Pick a skill <a class="hm-more" href="activities/index.html">See all ›</a></div>
         <div class="hm-skills grid" id="hmSkills"></div>
         <div class="hm-h" id="hmFunH"><img src="images/emoji/2728.svg" alt=""> Fun zone</div>
         <div class="kqp-home" id="kqpHome"></div>
@@ -431,9 +431,10 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
 
 <script src="parent-gate.js?v=20261124a" charset="utf-8"></script>
 <script src="profiles.js?v=20261201a" charset="utf-8"></script>
-<script src="guide-owl.js?v=20261127c" charset="utf-8"></script>
+<script src="guide-owl.js?v=20261202a" charset="utf-8"></script>
 <script src="onboard.js?v=20261127b" charset="utf-8"></script>
 <script src="app-tour.js?v=20261201a" charset="utf-8"></script>
+<script src="skills.js?v=20261202a" charset="utf-8"></script>
 <script src="parent-report.js?v=20261127a" charset="utf-8"></script>
 <script src="referral.js?v=20261127a" charset="utf-8"></script>
 <script src="push.js?v=20261201a" charset="utf-8"></script>
@@ -1122,7 +1123,7 @@ function renderPlan() {
   window.__planTip = next ? nm + ', let’s ' + next.say + '! ' + (next.k === 'story' ? '📖' : next.k === 'learn' ? '🎯' : '✏️') : 'You finished your plan! 🎉';
 }
 function loadPlanStories() {
-  fetch('data/stories.json?v=20261126c', { cache: 'no-cache' }).then((r) => r.json()).then((j) => { __stories = j.stories || []; renderPlan(); }).catch(() => {});
+  fetch('data/stories.json?v=20261202a', { cache: 'no-cache' }).then((r) => r.json()).then((j) => { __stories = j.stories || []; renderPlan(); }).catch(() => {});
 }
 function hmEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 /* 🏫 My class: tests from the teacher (class.js) + the Student / Teacher mode switch */
@@ -1161,7 +1162,7 @@ function hmDockTo(id) {
   window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 12, behavior: 'smooth' });
 }
 // what each answer in "What would you like to learn?" means on home
-const LIKE_SKILLS = { abc: ['ABC', 'Phonics', 'Tracing', 'Read'], maths: ['Counting', 'Maths', 'Tables', 'Shapes'], stories: ['Stories', 'Rhymes'], science: ['Science'], english: ['Read', 'Spelling'], hindi: [], art: ['Create', 'Colours'], brain: ['Brain'] };
+const LIKE_SKILLS = { abc: ['ABC Stories', 'ABC', 'Phonics', 'Tracing', 'Read'], maths: ['Fast Maths', 'Counting', 'Maths', 'Tables', 'Shapes'], stories: ['Stories', 'Lesson Stories', 'ABC Stories', 'Rhymes'], science: ['Lesson Stories', 'Science', 'Computer'], english: ['Speak English', 'Read', 'Spelling'], hindi: [], art: ['Game Maker', 'Create', 'Colours'], brain: ['Memory', 'Mind Gym', 'Brain', 'Fast Maths'] };
 const LIKE_PRE = { abc: ['k_abc', 'k_phonics'], maths: ['k_count', 'k_numbers', 'k_shapes'], science: ['k_animals', 'k_weather', 'k_body', 'k_fruits'], english: ['english', 'k_abc'], hindi: ['hindi'], brain: ['k_think', 'k_pattern'], art: ['k_colours'] };
 const LIKE_QUIZ = { abc: ['english'], maths: ['addsub', 'multiply', 'divide', 'mixedmath', 'k_addsub'], science: ['science', 'animals', 'plants', 'humanbody', 'space', 'gk'], english: ['english'], hindi: ['hindi'], brain: ['riddles', 'patterns', 'reasoning'] };
 function myPrefs() { return (window.KQOnboard && KQOnboard.prefs()) || null; }
@@ -1169,11 +1170,14 @@ function myLikes() { const p = myPrefs(); return (p && p.likes) || []; }
 function renderSkills() {
   const el = document.getElementById('hmSkills'); if (!el) return;
   const fav = [].concat.apply([], myLikes().map((k) => LIKE_SKILLS[k] || []));
-  const SK = SKILLS.slice().sort((x, y) => (fav.indexOf(x.t) < 0 ? 99 : fav.indexOf(x.t)) - (fav.indexOf(y.t) < 0 ? 99 : fav.indexOf(y.t)));
   let lv = null; try { lv = parseInt(localStorage.getItem('kq_last_class'), 10); } catch (e) {}
+  // only the skills for this child's class (skills.js); the ones the child likes first
+  const base = window.KQSkills ? KQSkills.forLevel(lv) : SKILLS;
+  const SK = base.map((k, i) => [k, i]).sort((x, y) => ((fav.indexOf(x[0].t) < 0 ? 99 : fav.indexOf(x[0].t)) - (fav.indexOf(y[0].t) < 0 ? 99 : fav.indexOf(y[0].t))) || (x[1] - y[1])).map((x) => x[0]);
   const pre = (lv === 0 || lv === UKG_LEVEL) ? lv : 0;
+  const hd = document.getElementById('hmSkillsH'); if (hd && !isNaN(lv) && lv != null) { const sp = hd.querySelector('.hm-skcls') || hd.insertBefore(document.createElement('span'), hd.querySelector('.hm-more')); sp.className = 'hm-skcls'; sp.style.cssText = 'font-size:13px;opacity:.75;margin-left:6px'; sp.textContent = '· ' + classLabel(lv); }
   el.innerHTML = SK.map(function (k) {
-    const href = /^k_/.test(k.go) ? 'quiz/play.html#/c/' + pre + '/' + k.go : /#\/r\/$/.test(k.go) ? k.go + (lv != null && !isNaN(lv) ? lv : 0) : k.go;
+    const href = window.KQSkills ? KQSkills.href(k, lv) : /^k_/.test(k.go) ? 'quiz/play.html#/c/' + pre + '/' + k.go : /#\/r\/$/.test(k.go) ? k.go + (lv != null && !isNaN(lv) ? lv : 0) : k.go;
     return '<a class="hm-sk" href="' + href + '" style="--a:' + k.a + ';--b:' + k.b + '"><span class="bub"><img src="images/emoji/' + k.ic + '.svg" alt="">' + (k.isNew ? '<span class="new">NEW</span>' : '') + '</span><b>' + k.t + '</b><small>' + k.s + '</small></a>';
   }).join('');
 }

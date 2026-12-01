@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Fast Maths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<!--
+  FAST MATHS (mental calculation), by class:
+  · ⚡ Speed sprint: as many right answers as possible in 60 s (LKG/UKG 90 s), combo bonus.
+  · 🧠 Speed tricks: a trick card (e.g. "+9 = +10 − 1", "×5 = ×10 then half",
+    "×11: split and put the sum in the middle"), then 8 questions with that trick.
+  · 🎯 Daily 10: ten mixed questions, a new set every day.
+  Best scores per class in kq_act_best (fm_<class>).
+-->
+<style>
+  body { --bg: linear-gradient(180deg, #fef3c7, #ffedd5 50%, #fce7f3); }
+  .q { font-size: 52px; font-weight: 800; line-height: 1.1; margin: 10px 0 4px; letter-spacing: .02em; }
+  .q.sm { font-size: 38px; }
+  .hud { display: flex; justify-content: space-between; font-weight: 800; font-size: 17px; margin-top: 10px; }
+  .hud span { background: #fff; border-radius: 999px; padding: 2px 12px; box-shadow: 0 3px 0 rgba(0,0,0,.06); }
+  .combo { color: #ea580c; min-height: 26px; font-weight: 800; font-size: 18px; }
+  .dotsq { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
+  .trick { text-align: left; background: #fff7ed; border-radius: 20px; padding: 12px 14px; margin-top: 10px; }
+  .trick b { color: #c2410c; } .trick .ex { font-size: 20px; font-weight: 800; margin-top: 6px; color: #1e1b4b; }
+  .why { background: #f0fdf4; color: #166534; border-radius: 16px; padding: 8px 12px; font-weight: 700; margin-top: 10px; min-height: 20px; }
+</style>
+</head>
+<body>
+<div class="kqa" id="app"></div>
+<script src="../quiz-shared.js?v=20261201b"></script>
+<script src="../emoji-images.js?v=20261120i"></script>
+<script src="kq-act.js?v=20261202a"></script>
+<script>
+(function () {
+  'use strict';
+  const A = KQA, $app = document.getElementById('app'), R = A.rnd;
+  const PICS = ['🍎', '⭐', '🐟', '🎈', '🍌', '🐥', '🌸', '⚽'];
+
+  /* ---------- one question for this class: {q, a, pics?} ---------- */
+  function gen(r) {
+    if (r === 0) {   // LKG: count pictures, one more
+      if (Math.random() < 0.6) { const n = R(1, 6), p = A.pick(PICS); return { q: 'How many?', a: n, pics: Array(n).fill(p) }; }
+      const n = R(1, 8); return { q: n + ' and 1 more', a: n + 1 };
+    }
+    if (r === 1) {   // UKG: add within 10 with pictures, what comes after
+      const t = Math.random();
+      if (t < 0.4) { const a = R(1, 5), b = R(1, 4), p = A.pick(PICS); return { q: a + ' + ' + b, a: a + b, pics: Array(a).fill(p).concat(['➕']).concat(Array(b).fill(p)) }; }
+      if (t < 0.7) { const n = R(1, 18); return { q: 'After ' + n + ' comes?', a: n + 1 }; }
+      const a = R(3, 9), b = R(1, a - 1); return { q: a + ' − ' + b, a: a - b };
+    }
+    if (r === 2) {   // Class 1: + − within 20
+      const a = R(2, 12), b = R(1, 9);
+      return Math.random() < 0.55 ? { q: a + ' + ' + b, a: a + b } : { q: (a + b) + ' − ' + b, a: a };
+    }
+    if (r === 3) {   // Class 2: within 100, × 2 5 10
+      const t = Math.random();
+      if (t < 0.35) { const a = R(11, 69), b = R(2, 29); return { q: a + ' + ' + b, a: a + b }; }
+      if (t < 0.6) { const a = R(30, 99), b = R(2, 25); return { q: a + ' − ' + b, a: a - b }; }
+      const m = A.pick([2, 5, 10, 3, 4]), n = R(1, 10); return { q: m + ' × ' + n, a: m * n };
+    }
+    if (r === 4) {   // Class 3: tables to 10, ÷, 2-digit + 2-digit
+      const t = Math.random();
+      if (t < 0.4) { const a = R(2, 10), b = R(2, 10); return { q: a + ' × ' + b, a: a * b }; }
+      if (t < 0.65) { const a = R(2, 10), b = R(2, 10); return { q: (a * b) + ' ÷ ' + a, a: b }; }
+      if (t < 0.85) { const a = R(15, 79), b = R(12, 49); return { q: a + ' + ' + b, a: a + b }; }
+      const a = R(101, 500), b = R(10, 99); return { q: a + ' − ' + b, a: a - b };
+    }
+    if (r === 5) {   // Class 4: 2-digit × 1-digit, ×10/×100, ÷, doubles
+      const t = Math.random();
+      if (t < 0.3) { const a = R(12, 49), b = R(2, 9); return { q: a + ' × ' + b, a: a * b }; }
+      if (t < 0.45) { const a = R(3, 99), m = A.pick([10, 100]); return { q: a + ' × ' + m, a: a * m }; }
+      if (t < 0.65) { const a = R(2, 12), b = R(3, 12); return { q: (a * b) + ' ÷ ' + b, a: a }; }
+      if (t < 0.8) { const a = R(26, 249); return { q: 'Double ' + a, a: a * 2 }; }
+      const a = R(120, 999), b = R(101, 499); return { q: a + ' + ' + b, a: a + b };
+    }
+    // Class 5: ×11, squares, % , fractions of, decimals
+    const t = Math.random();
+    if (t < 0.18) { const a = R(12, 45); return { q: a + ' × 11', a: a * 11 }; }
+    if (t < 0.34) { const a = R(4, 15); return { q: a + '²', a: a * a }; }
+    if (t < 0.5) { const p = A.pick([10, 25, 50, 20]), n = A.pick([40, 60, 80, 120, 200, 360, 400]); return { q: p + '% of ' + n, a: p * n / 100 }; }
+    if (t < 0.66) { const d = A.pick([2, 3, 4, 5]), n = d * R(3, 20); return { q: '1/' + d + ' of ' + n, a: n / d }; }
+    if (t < 0.82) { const a = R(1, 9) / 2, b = A.pick([0.25, 0.5, 1.5, 2.5]); return { q: a + ' + ' + b, a: +(a + b).toFixed(2) }; }
+    const a = R(12, 25), b = R(12, 19); return { q: a + ' × ' + b, a: a * b };
+  }
+  // 4 answer buttons: the answer and near misses
+  function choices(a) {
+    const s = new Set([a]), step = Number.isInteger(a) ? 1 : 0.5;
+    const near = [1, 2, 10, -1, -2, -10, 5, -5, 11, -11].map((d) => +(a + d * step).toFixed(2)).filter((x) => x >= 0);
+    for (const x of A.shuffle(near)) { if (s.size >= 4) break; s.add(x); }
+    while (s.size < 4) s.add(a + s.size + 2);
+    return A.shuffle([...s]);
+  }
+
+  /* ---------- speed tricks (from class rank min) ---------- */
+  const TRICKS = [
+    { id: 'more1', r: 0, t: 'One more', how: 'One more means the <b>next number</b>. Say the number, then count one step up.', ex: '4 and 1 more → 5', g: () => { const n = R(1, 9); return { q: n + ' + 1', a: n + 1, why: 'Next number after ' + n + ' is ' + (n + 1) }; } },
+    { id: 'bond10', r: 1, t: 'Make 10', how: 'Friends of 10: <b>1+9, 2+8, 3+7, 4+6, 5+5</b>. Know them by heart!', ex: '7 + ? = 10 → 3', g: () => { const n = R(1, 9); return { q: n + ' + ? = 10', a: 10 - n, why: n + ' and ' + (10 - n) + ' are friends of 10' }; } },
+    { id: 'double', r: 1, t: 'Doubles', how: 'Double means <b>add the same number</b> again: 4 + 4, 6 + 6.', ex: '6 + 6 → 12', g: () => { const n = R(1, 10); return { q: n + ' + ' + n, a: 2 * n, why: 'Double ' + n + ' is ' + 2 * n }; } },
+    { id: 'near', r: 2, t: 'Near doubles', how: '6 + 7 is <b>double 6, plus 1</b>.', ex: '6 + 7 = 6 + 6 + 1 → 13', g: () => { const n = R(2, 9); return { q: n + ' + ' + (n + 1), a: 2 * n + 1, why: n + ' + ' + n + ' = ' + 2 * n + ', plus 1 = ' + (2 * n + 1) }; } },
+    { id: 'plus9', r: 2, t: 'Add 9', how: 'To add 9: <b>add 10, then take away 1</b>.', ex: '34 + 9 = 44 − 1 → 43', g: () => { const n = R(5, 89); return { q: n + ' + 9', a: n + 9, why: n + ' + 10 = ' + (n + 10) + ', minus 1 = ' + (n + 9) }; } },
+    { id: 'minus9', r: 3, t: 'Take away 9', how: 'To subtract 9: <b>take away 10, then add 1</b>.', ex: '52 − 9 = 42 + 1 → 43', g: () => { const n = R(15, 99); return { q: n + ' − 9', a: n - 9, why: n + ' − 10 = ' + (n - 10) + ', plus 1 = ' + (n - 9) }; } },
+    { id: 'tens', r: 3, t: 'Add tens first', how: '36 + 23: <b>tens first</b> (36 + 20 = 56), <b>then ones</b> (56 + 3).', ex: '36 + 23 → 59', g: () => { const a = R(11, 59), b = R(11, 39); return { q: a + ' + ' + b, a: a + b, why: a + ' + ' + Math.floor(b / 10) * 10 + ' = ' + (a + Math.floor(b / 10) * 10) + ', + ' + b % 10 + ' = ' + (a + b) }; } },
+    { id: 'x4', r: 4, t: '× 4 = double double', how: 'To multiply by 4: <b>double it, then double again</b>.', ex: '13 × 4 → 26 → 52', g: () => { const n = R(6, 25); return { q: n + ' × 4', a: 4 * n, why: 'Double ' + n + ' = ' + 2 * n + ', double again = ' + 4 * n }; } },
+    { id: 'x5', r: 4, t: '× 5 = × 10, then half', how: 'To multiply by 5: <b>× 10, then cut it in half</b>.', ex: '18 × 5 → 180 → 90', g: () => { const n = R(4, 48); return { q: n + ' × 5', a: 5 * n, why: n + ' × 10 = ' + 10 * n + ', half = ' + 5 * n }; } },
+    { id: 'x9', r: 5, t: '× 9 = × 10 − the number', how: 'To multiply by 9: <b>× 10, then take away the number once</b>.', ex: '7 × 9 = 70 − 7 → 63', g: () => { const n = R(3, 25); return { q: n + ' × 9', a: 9 * n, why: n + ' × 10 = ' + 10 * n + ', − ' + n + ' = ' + 9 * n }; } },
+    { id: 'x25', r: 5, t: '× 25 = × 100 ÷ 4', how: 'Four 25s make 100. So <b>× 100, then ÷ 4</b>.', ex: '16 × 25 → 1600 ÷ 4 → 400', g: () => { const n = 4 * R(1, 12); return { q: n + ' × 25', a: 25 * n, why: n + ' × 100 = ' + 100 * n + ', ÷ 4 = ' + 25 * n }; } },
+    { id: 'x11', r: 6, t: '× 11 magic', how: 'For a 2-digit number: <b>split the digits and put their sum in the middle</b> (carry if 10 or more).', ex: '43 × 11 → 4 (4+3) 3 → 473', g: () => { const n = R(12, 81); return { q: n + ' × 11', a: 11 * n, why: Math.floor(n / 10) + ' | ' + (Math.floor(n / 10) + n % 10) + ' | ' + n % 10 + ' → ' + 11 * n }; } },
+    { id: 'sq5', r: 6, t: 'Squares ending in 5', how: 'For 35²: <b>3 × 4 = 12, then write 25</b> → 1225.', ex: '65² → 6 × 7 = 42 → 4225', g: () => { const t = R(1, 9), n = t * 10 + 5; return { q: n + '²', a: n * n, why: t + ' × ' + (t + 1) + ' = ' + t * (t + 1) + ', then 25 → ' + n * n }; } },
+    { id: 'pct', r: 6, t: '10% and 50%', how: '10% = <b>÷ 10</b>. 50% = <b>half</b>. 5% = half of 10%.', ex: '10% of 340 → 34', g: () => { const p = A.pick([10, 50, 5, 20]), n = A.pick([40, 80, 120, 240, 360, 500, 600]); return { q: p + '% of ' + n, a: p * n / 100, why: p === 10 ? n + ' ÷ 10' : p === 50 ? 'half of ' + n : p === 5 ? 'half of 10% (' + n / 10 + ')' : '2 × 10% (' + n / 10 + ')' }; } },
+  ];
+
+  /* ---------- screens ---------- */
+  function menu() {
+    A.stopSay();
+    const r = A.rank(), lv = A.level(), b = A.getBest('fm_' + lv), tr = TRICKS.filter((t) => t.r <= r);
+    $app.innerHTML = A.bar('⚡ Fast Maths') + A.classChips() +
+      '<div class="kqa-card kqa-pop">' + A.emo('🧮', 64) + '<h2>Quick brain, quick answers!</h2><p class="kqa-note">Mental maths for ' + A.label(lv) + '. No pencil, no fingers… just your brain! ' + (b != null ? '<br>🏆 Your best sprint: <b>' + b + '</b>' : '') + '</p></div>' +
+      '<div class="kqa-tiles"><button class="kqa-tile" id="sprint" style="--a:#f97316;--b:#ef4444">' + A.emo('⚡', 36) + '<b>Speed sprint</b><small>' + (r <= 1 ? 90 : 60) + ' seconds. How many can you get?</small></button>' +
+      '<button class="kqa-tile" id="daily" style="--a:#8b5cf6;--b:#6366f1">' + A.emo('🎯', 36) + '<b>Daily 10</b><small>10 questions, new every day</small></button></div>' +
+      '<div class="kqa-card" style="text-align:left"><h2>🧠 Speed tricks</h2><p class="kqa-note">Learn a trick, then use it 8 times. Tricks make maths super fast!</p>' +
+      tr.map((t) => '<button class="kqa-btn l" data-t="' + t.id + '" style="text-align:left;font-size:17px">✨ ' + t.t + (A.getBest('fmt_' + t.id) != null ? ' <span style="float:right">' + '⭐'.repeat(A.getBest('fmt_' + t.id)) + '</span>' : '') + '</button>').join('') + '</div>';
+    A.bind($app, null, menu);
+    document.getElementById('sprint').onclick = () => run({ mode: 'sprint' });
+    document.getElementById('daily').onclick = () => run({ mode: 'daily' });
+    $app.querySelectorAll('[data-t]').forEach((x) => x.onclick = () => trickCard(TRICKS.find((t) => t.id === x.dataset.t)));
+  }
+  function trickCard(t) {
+    $app.innerHTML = A.bar('✨ ' + t.t, menu) + '<div class="kqa-card kqa-pop">' + A.emo('💡', 60) + '<h2>' + t.t + '</h2><div class="trick">' + t.how + '<div class="ex">Example: ' + t.ex + '</div></div>' +
+      '<button class="kqa-btn g" id="go">Try it 8 times ▶</button></div>';
+    A.bind($app, menu);
+    A.say(t.t + '. ' + t.how.replace(/<[^>]+>/g, '') + ' For example: ' + t.ex.replace('→', 'equals').replace(/×/g, 'times').replace(/−/g, 'minus').replace(/÷/g, 'divided by'));
+    document.getElementById('go').onclick = () => run({ mode: 'trick', trick: t });
+  }
+
+  let timer = null;
+  function run(o) {
+    clearInterval(timer); A.stopSay();
+    const r = A.rank(), lv = A.level(), sprint = o.mode === 'sprint', total = o.mode === 'trick' ? 8 : 10;
+    const secs = r <= 1 ? 90 : 60, t0 = Date.now();
+    // the daily set is the same all day (seeded by the date)
+    let seed = Math.floor(Date.now() / 864e5) * 7 + r, srand = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    let n = 0, ok = 0, combo = 0, score = 0, busy = false, cur = null, over = false;
+    function next() {
+      if (o.mode === 'daily') { const m = Math.random; Math.random = srand; try { cur = gen(r); } finally { Math.random = m; } }
+      else cur = o.mode === 'trick' ? o.trick.g() : gen(r);
+      busy = false; draw();
+    }
+    function draw() {
+      const long = String(cur.q).length > 9;
+      $app.innerHTML = A.bar(sprint ? '⚡ Speed sprint' : o.mode === 'daily' ? '🎯 Daily 10' : '✨ ' + o.trick.t, menu) +
+        '<div class="hud"><span>' + (sprint ? '✅ ' + score : (n + 1) + ' / ' + total) + '</span><span id="tm">' + (sprint ? '⏱ ' + Math.max(0, Math.ceil(secs - (Date.now() - t0) / 1000)) : '⭐ ' + ok) + '</span></div>' +
+        (sprint ? '<div class="kqa-pbar"><i id="pb" style="width:' + Math.min(100, (Date.now() - t0) / 10 / secs) + '%"></i></div>' : '') +
+        '<div class="kqa-card kqa-pop">' + (cur.pics ? '<div class="dotsq">' + cur.pics.map((p) => A.emo(p, cur.pics.length > 8 ? 34 : 44)).join('') + '</div>' : '') +
+        '<div class="q' + (long ? ' sm' : '') + '">' + A.esc(cur.q) + (/[?=]/.test(cur.q) ? '' : ' = ?') + '</div><div class="combo" id="cb">' + (combo >= 3 ? '🔥 ' + combo + ' in a row!' : '') + '</div>' +
+        '<div class="kqa-opts">' + choices(cur.a).map((c) => '<button class="kqa-opt" data-v="' + c + '">' + c + '</button>').join('') + '</div>' +
+        (o.mode === 'trick' ? '<div class="why" id="why"></div>' : '') + '</div>';
+      A.bind($app, () => { over = true; clearInterval(timer); menu(); });
+      if (r <= 1) A.say(String(cur.q).replace('+', 'plus').replace('−', 'minus'));
+      $app.querySelectorAll('.kqa-opt').forEach((b) => b.onclick = () => answer(+b.dataset.v, b));
+    }
+    function answer(v, b) {
+      if (busy) return; busy = true;
+      const right = Math.abs(v - cur.a) < 1e-9;
+      $app.querySelectorAll('.kqa-opt').forEach((x) => { if (Math.abs(+x.dataset.v - cur.a) < 1e-9) x.classList.add('ok'); });
+      if (right) { ok++; combo++; score += combo >= 5 ? 2 : 1; A.sfx.ok(); } else { combo = 0; b.classList.add('no'); A.sfx.no(); }
+      const w = document.getElementById('why'); if (w && cur.why) w.textContent = (right ? '✅ ' : '💡 ') + cur.why;
+      n++;
+      setTimeout(() => { if (over) return; if (!sprint && n >= total) end(); else next(); }, right ? (o.mode === 'trick' ? 1100 : 380) : (o.mode === 'trick' ? 2200 : 900));
+    }
+    function end() {
+      if (over) return; over = true;
+      clearInterval(timer);
+      const val = sprint ? score : ok, tot = sprint ? [8, 10, 15, 15, 15, 12, 10][r] : total, st = A.starsFor(val, tot);
+      const key = sprint ? 'fm_' + lv : o.mode === 'daily' ? 'fmd_' + lv : 'fmt_' + o.trick.id, rec = A.best(key, sprint ? score : st);
+      A.finished('fastmath_' + o.mode);
+      $app.innerHTML = A.bar('⚡ Fast Maths', menu) + '<div class="kqa-card kqa-pop">' + A.emo(st >= 2 ? '🏆' : '💪', 72) + '<h2>' + (st === 3 ? 'Maths superstar!' : st === 2 ? 'Super fast!' : st === 1 ? 'Good going!' : 'Keep practising!') + '</h2>' + A.starsHtml(st) +
+        '<div class="kqa-big">' + (sprint ? score + ' points' : ok + ' / ' + total) + '</div>' + (sprint ? '<p class="kqa-note">' + ok + ' right answers in ' + secs + ' seconds' + (rec === true ? ' · 🎉 New best!' : '') + '</p>' : '') +
+        '<button class="kqa-btn o" id="again">↻ Again</button><button class="kqa-btn l" id="menu">⚡ More fast maths</button></div>';
+      A.bind($app, menu);
+      if (st >= 2) { A.sfx.win(); A.confetti(); }
+      A.say(sprint ? 'You got ' + score + ' points!' : 'You got ' + ok + ' out of ' + total + '!');
+      document.getElementById('again').onclick = () => run(o);
+      document.getElementById('menu').onclick = menu;
+    }
+    if (sprint) timer = setInterval(() => {
+      const left = secs - (Date.now() - t0) / 1000, tm = document.getElementById('tm'), pb = document.getElementById('pb');
+      if (tm) tm.textContent = '⏱ ' + Math.max(0, Math.ceil(left)); if (pb) pb.style.width = Math.min(100, (secs - left) / secs * 100) + '%';
+      if (left <= 0) end();
+    }, 250);
+    next();
+  }
+  window.addEventListener('pagehide', () => clearInterval(timer));
+  menu();
+})();
+</script>
+<script>window.KQ_NO_WIDGET = true; window.KQFX_NO_MUTE = true;</script>
+<script src="../games/kq-leaderboard.js?v=20261201b"></script>
+</body>
+</html>

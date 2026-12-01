@@ -6,7 +6,8 @@
      teachers (this phone has a teacher-mode class)
    The app subscribes to exactly these (Android.pushRegister) and gives back this
    phone's token (window.onPushToken), saved in Firebase so the admin can also message
-   selected players:  push/tokens/<player>/<id> = { t, at, cls, g, tch }
+   selected players:  push/tokens/<player>/<id> = { t, at, cls, g, tch, tp: [topics], off }
+   (tp lets the admin count how many phones each audience reaches; off = parent switched them off)
    Parents can switch notifications off in For parents (kq_push_off, for the whole phone).
    Sending: admin console → 🔔 Notifications (admin/users.html#push).
    ============================================================ */
@@ -36,13 +37,19 @@
   window.onPushToken = function (tok) {
     if (!/^[A-Za-z0-9:_\-]{20,300}$/.test(String(tok)) || off() || !window.KQ || !KQ.ready) return;
     KQ.ready.then(function () {
-      var key = KQ.user().key, mark = key + '|' + hash(tok) + '|' + new Date().toDateString();
+      var key = KQ.user().key, tp = topics(), mark = key + '|' + hash(tok) + '|' + new Date().toDateString() + '|' + tp.join(',');
       if (ls('kq_push_saved') === mark || !window.firebase) return;
-      return firebase.database().ref('push/tokens/' + key + '/' + hash(tok)).set({ t: tok, at: Date.now(), cls: cls() === null ? '' : String(cls()), g: isGoogle() ? 1 : 0, tch: (lsJ('kq_teacher_codes', []) || []).length ? 1 : 0 })
-        .then(function () { try { localStorage.setItem('kq_push_saved', mark); } catch (e) {} });
+      var path = 'push/tokens/' + key + '/' + hash(tok);
+      return firebase.database().ref(path).set({ t: tok, at: Date.now(), cls: cls() === null ? '' : String(cls()), g: isGoogle() ? 1 : 0, tch: (lsJ('kq_teacher_codes', []) || []).length ? 1 : 0, tp: tp })
+        .then(function () { try { localStorage.setItem('kq_push_saved', mark); localStorage.setItem('kq_push_path', path); } catch (e) {} });
     }).catch(function () {});
   };
-  function setOff(v) { try { localStorage.setItem('kq_push_off', v ? '1' : '0'); } catch (e) {} sync(); }
+  function setOff(v) {
+    try { localStorage.setItem('kq_push_off', v ? '1' : '0'); localStorage.removeItem('kq_push_saved'); } catch (e) {}
+    // tell the admin count this phone is off (switching on again saves a fresh record via onPushToken)
+    var path = ls('kq_push_path'); if (v && path && window.firebase) { try { firebase.database().ref(path + '/off').set(1).catch(function () {}); } catch (e) {} }
+    sync();
+  }
   window.KQPush = { sync: sync, topics: topics, off: off, setOff: setOff, inApp: inApp };
   setTimeout(sync, 2500);
 })();

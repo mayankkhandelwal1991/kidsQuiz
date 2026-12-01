@@ -700,10 +700,42 @@
     return { label: T[0], topic: T[1] };
   }
   function chunk(a, n) { const o = []; for (let i = 0; i < a.length; i += n) o.push(a.slice(i, i + n)); return o; }
+  /* How many phones each audience reaches: push/tokens (one record per child per phone, saved by push.js).
+     Counted per phone (same token = same phone), newest record wins; phones switched off are left out.
+     Phones from before 2026-12-01 have no topic list (tp): classes/teachers/Google come from cls/tch/g. */
+  function loadPushTokens() {
+    db.ref('push/tokens').once('value').then((s) => {
+      const dev = new Map();
+      Object.values(s.val() || {}).forEach((kids) => Object.values(kids || {}).forEach((r) => { if (r && r.t && (!dev.has(r.t) || (dev.get(r.t).at || 0) < (r.at || 0))) dev.set(r.t, r); }));
+      const C = { all: 0, teachers: 0, google: 0, guest: 0, friends: 0, cls: {}, like: {}, withTp: 0, off: 0 };
+      const clsKey = (v) => (v === '0' ? 'lkg' : v === '-1' ? 'ukg' : v);
+      dev.forEach((r) => {
+        if (r.off) { C.off++; return; }
+        const tp = Array.isArray(r.tp) ? r.tp : null; C.all++; if (tp) C.withTp++;
+        const has = (t) => (tp ? tp.indexOf(t) >= 0 : false);
+        const c = tp ? ((tp.find((t) => /^class_/.test(t)) || '').slice(6)) : (r.cls !== '' && r.cls != null ? clsKey(String(r.cls)) : '');
+        if (c) C.cls[c] = (C.cls[c] || 0) + 1;
+        if (tp ? has('teachers') : r.tch) C.teachers++;
+        if (tp ? has('google') : r.g) C.google++; else C.guest++;
+        if (has('friends')) C.friends++;
+        (tp || []).forEach((t) => { if (/^like_/.test(t)) C.like[t.slice(5)] = (C.like[t.slice(5)] || 0) + 1; });
+      });
+      P.counts = C; if (S.tab === 'push') renderPush();
+    }, (e) => { P.counts = { err: e.message }; if (S.tab === 'push') renderPush(); });
+  }
+  function audCount(d) {
+    const C = P.counts; if (!C || C.err) return null;
+    if (d.aud === 'sel') return null;
+    if (d.aud === 'classes') return d.classes.reduce((n, c) => n + (C.cls[c] || 0), 0);
+    if (d.aud === 'like') return C.like[d.like] || 0;
+    return { all: C.all, teachers: C.teachers, google: C.google, guest: C.guest, friends: C.friends }[d.aud] || 0;
+  }
   function loadPushLog() { db.ref('pushlog').limitToLast(25).once('value').then((s) => { P.log = s.val() || {}; if (S.tab === 'push') renderPush(); }, () => { P.log = {}; }); }
   function renderPush() {
     const d = P.draft, aud = audienceOf(d), ty = PUSH_TYPES.find((t) => t[0] === d.type) || PUSH_TYPES[0];
     if (P.log === null) loadPushLog();
+    if (P.counts === undefined) { P.counts = null; loadPushTokens(); }
+    const C = P.counts, n = (v) => (C && !C.err ? ' (' + (v || 0) + ')' : ''), nAud = audCount(d);
     const opt = (arr, v) => arr.map((x) => '<option value="' + esc(x[0]) + '"' + (x[0] === v ? ' selected' : '') + '>' + esc(x.length > 2 ? x[1] + ' ' + x[2] : x[1]) + '</option>').join('');
     let h = tabsHtml() +
       '<div class="tool"><h3>🔌 Sending from this computer</h3><p>Notifications are sent by <code>admin/api.php</code> with your Firebase key, so this tab works when the admin console is opened from your computer (or the start-public.sh link).</p>' +
@@ -713,14 +745,18 @@
       '<div class="row" style="margin-top:8px"><input id="pTitle" maxlength="65" placeholder="Title (max 65), e.g. New stories are here! 📖" style="flex:1;min-width:220px;' + inpStyle + '" value="' + esc(d.title) + '"></div>' +
       '<div class="row" style="margin-top:8px"><textarea id="pBody" maxlength="240" rows="3" placeholder="Message (max 240)" style="flex:1;min-width:220px;' + inpStyle + '">' + esc(d.body) + '</textarea></div>' +
       '<p class="muted" style="font-size:13px">For children: friendly and useful only. No ads or offers for other apps (Play Families policy). Parents can switch notifications off.</p>' +
-      '<h3 style="margin-top:12px">👥 Who gets it</h3><div class="row" style="flex-wrap:wrap;gap:10px">' +
-      [['all', 'Everyone'], ['classes', 'Classes'], ['teachers', 'Teachers'], ['like', 'Interest'], ['friends', 'Likes friends'], ['google', 'Google families'], ['guest', 'Guests'], ['sel', 'Selected players (' + S.sel.size + ')']].map((a) =>
+      '<h3 style="margin-top:12px">👥 Who gets it</h3>' +
+      '<p class="muted" style="font-size:13px;margin:0 0 6px">' + (!C ? 'Counting phones…' : C.err ? '⚠️ Cannot count phones: ' + esc(C.err) + ' — publish the <b>push</b> rule (admin/firebase-rules.proposed.json).' :
+        '📱 <b>' + C.all + '</b> phone' + (C.all === 1 ? '' : 's') + ' can get notifications' + (C.off ? ' · ' + C.off + ' switched off by parents' : '') + '. Numbers = phones in each group (app 1.0.15+, opened since notifications started).' +
+        (C.all && C.withTp < C.all ? ' Interest / likes-friends counts only include phones that opened the app after 1 Dec.' : '') + ' <a href="#" id="pRecount">Recount</a>') + '</p>' +
+      '<div class="row" style="flex-wrap:wrap;gap:10px">' +
+      [['all', 'Everyone' + n(C && C.all)], ['classes', 'Classes'], ['teachers', 'Teachers' + n(C && C.teachers)], ['like', 'Interest'], ['friends', 'Likes friends' + n(C && C.friends)], ['google', 'Google families' + n(C && C.google)], ['guest', 'Guests' + n(C && C.guest)], ['sel', 'Selected players (' + S.sel.size + ')']].map((a) =>
         '<label style="display:flex;gap:5px;align-items:center"><input type="radio" name="pAud" value="' + a[0] + '"' + (d.aud === a[0] ? ' checked' : '') + '>' + esc(a[1]) + '</label>').join('') + '</div>' +
-      (d.aud === 'classes' ? '<div class="row" style="flex-wrap:wrap;gap:10px;margin-top:6px">' + PUSH_CLASSES.map((c) => '<label style="display:flex;gap:4px;align-items:center"><input type="checkbox" class="pCls" value="' + c[0] + '"' + (d.classes.indexOf(c[0]) >= 0 ? ' checked' : '') + '>' + c[1] + '</label>').join('') + '</div>' : '') +
-      (d.aud === 'like' ? '<div class="row" style="margin-top:6px"><select id="pLike" style="' + inpStyle + '">' + opt(PUSH_LIKES, d.like) + '</select></div>' : '') +
+      (d.aud === 'classes' ? '<div class="row" style="flex-wrap:wrap;gap:10px;margin-top:6px">' + PUSH_CLASSES.map((c) => '<label style="display:flex;gap:4px;align-items:center"><input type="checkbox" class="pCls" value="' + c[0] + '"' + (d.classes.indexOf(c[0]) >= 0 ? ' checked' : '') + '>' + c[1] + n(C && C.cls && C.cls[c[0]]) + '</label>').join('') + '</div>' : '') +
+      (d.aud === 'like' ? '<div class="row" style="margin-top:6px"><select id="pLike" style="' + inpStyle + '">' + opt(PUSH_LIKES.map((x) => [x[0], x[1] + n(C && C.like && C.like[x[0]])]), d.like) + '</select></div>' : '') +
       (d.aud === 'sel' ? '<p class="muted">Tick players in 👥 Players first. Only players who opened the new app version (1.0.15+) can get it.</p>' : '') +
       '<div style="margin-top:12px;max-width:380px;border-radius:16px;background:#0f172a;color:#e2e8f0;padding:10px 12px;font:14px/1.35 system-ui"><div style="font-size:12px;opacity:.7">Kids Quiz · ' + esc(ty[2]) + '</div><b style="display:block;color:#fff">' + esc(d.title || 'Title') + '</b><span>' + esc(d.body || 'Your message') + '</span></div>' +
-      '<div class="row" style="margin-top:12px"><button class="primary" id="pSend">🔔 Send to ' + esc(aud.label) + '</button><span id="pRes" class="muted"></span></div></div>';
+      '<div class="row" style="margin-top:12px"><button class="primary" id="pSend">🔔 Send to ' + esc(aud.label) + (nAud != null ? ' · ' + nAud + ' phone' + (nAud === 1 ? '' : 's') : '') + '</button><span id="pRes" class="muted"></span></div></div>';
     const log = P.log ? Object.keys(P.log).sort().reverse().map((k) => P.log[k]) : [];
     h += '<div class="tool"><h3>📜 Sent</h3>' + (log.length ? '<table><thead><tr><th>When</th><th>Notification</th><th>To</th><th class="num">Sent</th></tr></thead><tbody>' + log.map((x) =>
       '<tr><td class="muted" style="white-space:nowrap">' + esc(fmtDate(x.at)) + '</td><td><b>' + esc((PUSH_TYPES.find((t) => t[0] === x.type) || ['', ''])[1] + ' ' + x.title) + '</b><br><span class="muted">' + esc(x.body) + '</span></td><td>' + esc(x.aud) + '</td><td class="num">' + esc(x.sent) + (x.failed ? ' <span class="muted">(' + esc(x.failed) + ' failed)</span>' : '') + '</td></tr>').join('') + '</tbody></table>' : '<p class="muted">Nothing sent yet.</p>') + '</div>';
@@ -731,6 +767,7 @@
     document.querySelectorAll('[name=pAud]').forEach((r) => r.onchange = () => { keep(); d.aud = r.value; renderPush(); });
     document.querySelectorAll('.pCls').forEach((c) => c.onchange = () => { keep(); renderPush(); });
     const pl = document.getElementById('pLike'); if (pl) pl.onchange = () => { keep(); renderPush(); };
+    const rc = document.getElementById('pRecount'); if (rc) rc.onclick = (e) => { e.preventDefault(); keep(); P.counts = undefined; renderPush(); };
     $('pApi').onchange = () => { P.api = $('pApi').value.trim() || 'api.php'; try { localStorage.setItem('kq_admin_api', P.api); } catch (e) {} };
     $('pKey').onchange = () => { P.key = $('pKey').value; try { sessionStorage.setItem('kq_admin_key', P.key); } catch (e) {} };
     $('pCheck').onclick = () => { P.api = $('pApi').value.trim() || 'api.php'; P.key = $('pKey').value; try { sessionStorage.setItem('kq_admin_key', P.key); localStorage.setItem('kq_admin_api', P.api); } catch (e) {}

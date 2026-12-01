@@ -150,7 +150,7 @@ class Chrome:
 
 def make_video(opts):
     os.makedirs(OUT_DIR, exist_ok=True)
-    raw, out = os.path.join(OUT_DIR, 'raw.mp4'), os.path.join(OUT_DIR, 'out.mp4')
+    raw, out, cover = os.path.join(OUT_DIR, 'raw.mp4'), os.path.join(OUT_DIR, 'out.mp4'), os.path.join(OUT_DIR, 'cover.jpg')
     httpd = serve(); c = None
     try:
         c = Chrome()
@@ -171,6 +171,13 @@ def make_video(opts):
                 js = ('window.__reelBlob.slice(%d,%d).arrayBuffer().then(b=>{let s="";const u=new Uint8Array(b);'
                       'for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)})') % (a, a + 2 * 1024 * 1024)
                 f.write(base64.b64decode(c.js(js, wait=True)))
+        # 🖼 cover image (branded first scene) for the YouTube thumbnail
+        n = c.js('(window.__coverJpeg || "").length') or 0
+        if n:
+            data = ''.join(c.js('window.__coverJpeg.slice(%d,%d)' % (a, a + 500000)) for a in range(0, n, 500000))
+            with open(cover, 'wb') as f:
+                f.write(base64.b64decode(data.split(',', 1)[1]))
+            info['cover'] = cover
     finally:
         if c:
             c.close()
@@ -224,7 +231,7 @@ def post_instagram(db, sec, video, caption):
     tok, user = ig_refresh(db, sec), str(sec.get('igUser') or '')
     if not tok or not user:
         raise RuntimeError('Instagram is not connected: add the Instagram user ID and token in admin → Auto-post.')
-    c = ig(tok, 'POST', user + '/media', media_type='REELS', upload_type='resumable', caption=caption[:2200], share_to_feed='true', thumb_offset='0')
+    c = ig(tok, 'POST', user + '/media', media_type='REELS', upload_type='resumable', caption=caption[:2200], share_to_feed='true', thumb_offset='1500')   # cover = branded first scene
     size = os.path.getsize(video)
     with open(video, 'rb') as f:
         r = requests.post('https://rupload.facebook.com/ig-api-upload/%s/%s' % (GV, c['id']), data=f, timeout=600,
@@ -276,6 +283,12 @@ def post_youtube(sec, settings, video, meta):
         raise RuntimeError('YouTube upload: ' + yt_err(u))
     v = u.json(); vid = v['id']; out = {'ok': True, 'id': vid, 'link': 'https://youtube.com/shorts/' + vid,
                                        'privacy': (v.get('status') or {}).get('privacyStatus', '')}
+    if meta.get('cover') and os.path.exists(meta['cover']):   # branded thumbnail (channel/search pages); needs a phone-verified channel
+        with open(meta['cover'], 'rb') as f:
+            th = requests.post('https://www.googleapis.com/upload/youtube/v3/thumbnails/set', params={'videoId': vid},
+                               headers={'Authorization': 'Bearer ' + tok, 'Content-Type': 'image/jpeg'}, data=f, timeout=60)
+        if th.status_code >= 300:
+            out['thumbErr'] = yt_err(th)
     pl = (settings.get('playlist') or '').strip()
     if pl:
         p = requests.post('https://www.googleapis.com/youtube/v3/playlistItems', params={'part': 'snippet'}, headers={'Authorization': 'Bearer ' + tok},
@@ -304,7 +317,7 @@ def yt_meta(info):
             '🔒 No chat, no real money, child-safe ads.\n\n#Shorts #KidsQuiz #KidsLearning #%sQuiz #QuizForKids') % (
         lvl, cat, info['question'], opts, link, re.sub(r'\W', '', cat))
     tags = ['kids quiz', 'quiz for kids', cat.lower() + ' quiz', lvl.lower() + ' quiz', 'kids learning', 'learning app', 'LKG UKG', 'class 1 to 5', 'shorts']
-    return {'title': title[:100], 'description': desc[:4900], 'tags': tags}
+    return {'title': title[:100], 'description': desc[:4900], 'tags': tags, 'cover': info.get('cover')}
 
 
 # ------------------------------------------------------------------ main
@@ -345,7 +358,7 @@ def main():
     video, info = make_video(opts)
     log('   question:', info['question'], '→', info['answer'])
     if dry:
-        log('Dry run: nothing posted. Caption:\n' + info['caption']); log('YouTube:', json.dumps(yt_meta(info), ensure_ascii=False, indent=1)); return
+        log('Dry run: nothing posted. Cover:', info.get('cover')); log('Caption:\n' + info['caption']); log('YouTube:', json.dumps(yt_meta(info), ensure_ascii=False, indent=1)); return
 
     sec = db.get('socialSecret') or {}
     entry = {'at': int(time.time() * 1000), 'video': {'cat': info['cat'], 'level': info['level'], 'q': info['question'][:140], 'a': info['answer'][:60], 'code': info['code']}}
@@ -359,6 +372,8 @@ def main():
     if want_yt:
         try:
             entry['yt'] = post_youtube(sec, settings, video, yt_meta(info)); log('✅ YouTube:', entry['yt'].get('link'), entry['yt'].get('privacy'))
+            if entry['yt'].get('thumbErr'):
+                log('   ⚠️ YouTube thumbnail not set:', entry['yt']['thumbErr'])
         except Exception as e:
             entry['yt'] = {'ok': False, 'err': str(e)[:300]}; log('❌ YouTube:', e)
     db.patch('social/log/' + slot, entry)

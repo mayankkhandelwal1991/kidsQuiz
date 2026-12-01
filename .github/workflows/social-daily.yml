@@ -5,7 +5,8 @@ name: Daily Reel (Instagram + YouTube)
 
 on:
   schedule:
-    - cron: "30 10 * * *"     # 10:30 UTC = 4:00 PM IST (GitHub may start it a few minutes late)
+    - cron: "0 12 * * 1-5"    # Mon–Fri 12:00 UTC = 5:30 PM IST (before the after-school peak)
+    - cron: "0 5 * * 0,6"     # Sat–Sun 05:00 UTC = 10:30 AM IST (weekend-morning peak)
   workflow_dispatch:          # Actions tab -> "Run workflow": post now
     inputs:
       dry_run:

@@ -23,7 +23,8 @@
    G.score(n), G.hudSet(id, n), G.pop(text, x, y, color), G.flash(color)
    G.over({ score, lines:['🪙 12 coins'], title:'Crash!' })
    KQ3D.renderer(el, opts) -> { renderer, camera, scene, resize }
-   KQ3D.emojiTexture(emoji) / KQ3D.emojiSprite(emoji, size)
+   KQ3D.emojiTexture(emoji[, px, outline]) / KQ3D.emojiSprite(emoji, size[, outline])   outline = { c: '#colour', w: px }
+   KQ3D.drawPic(ctx, emoji, x, y, size[, rot, outline])
    KQ3D.sfx(name)  (names from kq-fx.js: coin, pop, whoosh, blast, jump ...)
    ============================================================ */
 (function () {
@@ -505,21 +506,28 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
   }
 
   var texCache = {};
-  function emojiTexture(e, size) {
+  /* ol (optional) = { c: '#colour', w: width in texture px }: a solid outline around the picture,
+     so it stands out on a busy or same-coloured background (e.g. a yellow banana on green grass). */
+  function emojiTexture(e, size, ol) {
     size = size || 128;
-    var key = e + size; if (texCache[key]) return texCache[key];
+    var key = e + size + (ol ? ol.c + ol.w : ''); if (texCache[key]) return texCache[key];
     var c = document.createElement('canvas'); c.width = c.height = size;
     var x = c.getContext('2d');
     x.font = Math.floor(size * 0.8) + 'px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
     x.fillText(e, size / 2, size / 2 + size * 0.05);
     var t = new THREE.CanvasTexture(c);
     var img = new Image();
-    img.onload = function () { x.clearRect(0, 0, size, size); x.drawImage(img, size * 0.04, size * 0.04, size * 0.92, size * 0.92); t.needsUpdate = true; };
+    img.onload = function () {
+      x.clearRect(0, 0, size, size);
+      if (ol) { var m = ol.w + 2; x.drawImage(withOutline(img, size - 2 * m, ol.c, ol.w), m - ol.w, m - ol.w); }
+      else x.drawImage(img, size * 0.04, size * 0.04, size * 0.92, size * 0.92);
+      t.needsUpdate = true;
+    };
     img.src = emojiFile(e);
     texCache[key] = t; return t;
   }
-  function emojiSprite(e, s) {
-    var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: emojiTexture(e), transparent: true, depthWrite: false }));
+  function emojiSprite(e, s, ol) {
+    var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: emojiTexture(e, 128, ol), transparent: true, depthWrite: false }));
     sp.scale.set(s || 1, s || 1, 1); return sp;
   }
   function toScreen(v, cam, el) {
@@ -558,12 +566,32 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
     }
     return c;
   }
+  /* src picture (image/canvas) drawn at px size with a solid outline of width w around it.
+     Returns a canvas of (px + 2w) square: the picture's silhouette in colour c, stamped in a
+     ring of 16 directions, then the picture on top. */
+  function withOutline(src, px, c, w) {
+    var n = Math.round(px), sil = document.createElement('canvas'); sil.width = sil.height = n;
+    var sx = sil.getContext('2d'); sx.drawImage(src, 0, 0, n, n); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = c; sx.fillRect(0, 0, n, n);
+    var o = document.createElement('canvas'); o.width = o.height = n + 2 * w; var ox = o.getContext('2d');
+    for (var i = 0; i < 16; i++) { var a = i / 16 * Math.PI * 2; ox.drawImage(sil, w + Math.cos(a) * w, w + Math.sin(a) * w); }
+    ox.drawImage(src, w, w, n, n);
+    return o;
+  }
+  var olCache = {};
+  function bmpOutlined(e, im, px, ol) {
+    var b = px <= 48 ? 48 : px <= 96 ? 96 : px <= 160 ? 160 : px <= 256 ? 256 : 384, w = Math.max(2, Math.round(ol.w * b / px)), key = e + '@' + b + ol.c + ol.w, c = olCache[key];
+    if (!c) { try { c = withOutline(im, b, ol.c, w); } catch (err) { return null; } c._pad = w / b; olCache[key] = c; }
+    return c;
+  }
   var DPR = Math.min(window.devicePixelRatio || 1, 2);
   // draw an emoji picture centred at x,y with size s (falls back to text until loaded)
-  function drawPic(ctx, e, x, y, s, rot) {
+  // ol (optional) = { c: '#colour', w: px }: outline so the picture stands out on its background
+  function drawPic(ctx, e, x, y, s, rot, ol) {
     var im = img(e);
     ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(rot);
-    if (im.complete && im.naturalWidth) ctx.drawImage(bmp(e, im, s * DPR), -s / 2, -s / 2, s, s);
+    var oc = ol && im.complete && im.naturalWidth ? bmpOutlined(e, im, s * DPR, { c: ol.c, w: ol.w * DPR }) : null;
+    if (oc) { var S = s * (1 + 2 * oc._pad); ctx.drawImage(oc, -S / 2, -S / 2, S, S); }
+    else if (im.complete && im.naturalWidth) ctx.drawImage(bmp(e, im, s * DPR), -s / 2, -s / 2, s, s);
     else { ctx.font = Math.round(s * 0.85) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, 0, s * 0.05); }
     ctx.restore();
   }

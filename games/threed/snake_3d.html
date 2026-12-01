@@ -4,7 +4,7 @@
 <title>Snake 3D</title>
 </head><body>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="kq3d.js?v=20261124c"></script>
+<script src="kq3d.js?v=20261201a"></script>
 <script src="../ads.js?v=20261127a"></script>
 <script>
 /* Snake 3D — the classic snake on a floating garden island.
@@ -115,7 +115,8 @@ function syncSegments(n) {
 }
 
 /* ---------- food, golden apple, rocks, effects ---------- */
-const foodSp = KQ3D.emojiSprite('🍎', 1.25); scene.add(foodSp);
+const FOOD_OL = { c: '#3b2106', w: 6 };   // dark outline: fruit (esp. the yellow banana) stands out on the grass
+const foodSp = KQ3D.emojiSprite('🍎', 1.25, FOOD_OL); scene.add(foodSp);
 const goldGroup = new THREE.Group(); scene.add(goldGroup);
 const goldSp = KQ3D.emojiSprite('🍎', 1.4); goldGroup.add(goldSp);
 const goldStar = KQ3D.emojiSprite('⭐', 0.6); goldStar.position.set(0.45, 0.45, 0); goldGroup.add(goldStar);
@@ -141,7 +142,7 @@ const occupied = (x, y) => snake.some((p) => p.x === x && p.y === y) || rocks.so
 function freeCell() { let x, y, n = 0; do { x = Math.floor(Math.random() * COLS); y = Math.floor(Math.random() * ROWS); n++; } while (occupied(x, y) && n < 500); return { x, y }; }
 function placeFood() {
   food = null; food = freeCell(); food.e = FRUIT[Math.floor(Math.random() * FRUIT.length)];
-  foodSp.material.map = KQ3D.emojiTexture(food.e); foodSp.material.needsUpdate = true;
+  foodSp.material.map = KQ3D.emojiTexture(food.e, 128, FOOD_OL); foodSp.material.needsUpdate = true;
 }
 function turn(dx, dy) {
   if (G.state !== 'play') return;

@@ -3,7 +3,7 @@
 <link rel="icon" href="../../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../../images/favicon/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../images/favicon/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Space Shooter</title>
 </head><body>
-<script src="../threed/kq3d.js?v=20261124c"></script>
+<script src="../threed/kq3d.js?v=20261201a"></script>
 <script src="../ads.js?v=20261127a"></script>
 <script>
 /* Space Shooter — drag to fly, the ship fires by itself. Aliens & meteors;
@@ -27,6 +27,8 @@ const C = KQ3D.canvas(G.scene), ctx = C.ctx;
 let ship = G.choice || SHIPS[0], sx, sy, tx, ty, keyDir = 0, shots, foes, eshots, drops, bits, boss;
 let score, lives, fireT, spawnT, triple, shield, hurt, elapsed, nextBoss;
 const stars = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), z: 0.3 + Math.random() * 0.7 }));
+// Targets get a bright outline so small children can spot them on the dark sky (planets stay faint)
+const FOE_OL = { c: '#fde047', w: 3 }, BOSS_OL = { c: '#f43f5e', w: 4 };
 const planets = [{ e: '🪐', x: 0.2, y: 0.2, s: 90, v: 8 }, { e: '🌍', x: 0.8, y: 0.65, s: 70, v: 12 }, { e: '🌕', x: 0.6, y: -0.3, s: 50, v: 16 }];
 
 function reset(s) {
@@ -74,7 +76,7 @@ function frame(now) {
   const bg = ctx.createLinearGradient(0, 0, 0, C.h); bg.addColorStop(0, '#0f172a'); bg.addColorStop(1, '#312e81');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, C.w, C.h);
   const flow = G.state === 'pause' ? 0 : dt;
-  planets.forEach((p) => { p.y += p.v * flow / C.h; if (p.y > 1.2) { p.y = -0.2; p.x = Math.random(); } ctx.globalAlpha = 0.85; KQ3D.drawPic(ctx, p.e, p.x * C.w, p.y * C.h, p.s); ctx.globalAlpha = 1; });
+  planets.forEach((p) => { p.y += p.v * flow / C.h; if (p.y > 1.2) { p.y = -0.2; p.x = Math.random(); } ctx.globalAlpha = 0.3; KQ3D.drawPic(ctx, p.e, p.x * C.w, p.y * C.h, p.s); ctx.globalAlpha = 1;   // faint: background, not targets });
   stars.forEach((s) => { s.y += s.z * 0.25 * flow; if (s.y > 1) { s.y = 0; s.x = Math.random(); } ctx.fillStyle = 'rgba(255,255,255,' + s.z + ')'; ctx.fillRect(s.x * C.w, s.y * C.h, s.z * 2.2, s.z * 2.2 + (playing ? 3 : 0)); });
 
   if (playing) {
@@ -112,7 +114,7 @@ function frame(now) {
   eshots.forEach((b) => { ctx.fillStyle = '#f472b6'; ctx.beginPath(); ctx.arc(b.x, b.y, 6, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(b.x, b.y, 2.5, 0, 7); ctx.fill(); });
   foes.forEach((f) => {
     if (f.flash > 0) { f.flash -= dt; ctx.globalAlpha = 0.5; }
-    KQ3D.drawPic(ctx, f.e, f.x, f.y, f.s, f.rot); ctx.globalAlpha = 1;
+    KQ3D.drawPic(ctx, f.e, f.x, f.y, f.s, f.rot, f.boss ? BOSS_OL : FOE_OL); ctx.globalAlpha = 1;
     if (f.boss) { ctx.fillStyle = 'rgba(0,0,0,.4)'; KQ3D.roundRect(ctx, f.x - 60, f.y - 80, 120, 10, 5); ctx.fill(); ctx.fillStyle = '#a3e635'; KQ3D.roundRect(ctx, f.x - 60, f.y - 80, 120 * f.hp / f.max, 10, 5); ctx.fill(); }
   });
   drops.forEach((d) => { ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.arc(d.x, d.y, 22, 0, 7); ctx.fill(); KQ3D.drawPic(ctx, d.e, d.x, d.y, 30); });

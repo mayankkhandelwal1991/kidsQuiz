@@ -3,7 +3,7 @@
 <link rel="icon" href="../../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../../images/favicon/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../images/favicon/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Snake</title>
 </head><body>
-<script src="../threed/kq3d.js?v=20261124c"></script>
+<script src="../threed/kq3d.js?v=20261201a"></script>
 <script src="../ads.js?v=20261127a"></script>
 <script>
 /* Snake — eat fruit to grow. Golden apple = +5 (disappears soon). Rocks appear as you grow. */
@@ -14,6 +14,7 @@ const SKINS = [
   { icon: '🤖', name: 'Robo', cols: ['#94a3b8', '#64748b'], head: '#475569' }
 ];
 const FRUIT = ['🍎', '🍌', '🍓', '🍇', '🍊', '🍉', '🍒'];
+const FOOD_OL = { c: '#3b2106', w: 3 };   // dark brown outline around the fruit (easy to spot for small children)
 const G = KQ3D.init({
   id: 'snake', title: 'Snake', bestKey: 'snakeBest', music: true,
   hero: ['🐍', '🍎', '🪨'], colors: ['#22c55e', '#0f766e'],
@@ -93,7 +94,7 @@ function draw(t, k) {
   for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { ctx.fillStyle = (x + y) % 2 ? '#bef264' : '#a3e635'; ctx.fillRect(ox + x * cell, oy + y * cell, cell, cell); }
   rocks.forEach((r) => KQ3D.drawPic(ctx, '🪨', ox + (r.x + 0.5) * cell, oy + (r.y + 0.5) * cell, cell * 1.05));
   const bob = Math.sin(t / 200) * cell * 0.06;
-  KQ3D.drawPic(ctx, food.e, ox + (food.x + 0.5) * cell, oy + (food.y + 0.5) * cell + bob, cell * 1.05);
+  KQ3D.drawPic(ctx, food.e, ox + (food.x + 0.5) * cell, oy + (food.y + 0.5) * cell + bob, cell * 1.05, 0, FOOD_OL);   // dark outline: the yellow banana stands out on the green board
   if (gold) {
     ctx.save(); ctx.globalAlpha = gold.t < 2 && Math.floor(t / 150) % 2 ? 0.3 : 1;
     ctx.fillStyle = 'rgba(250,204,21,.45)'; ctx.beginPath(); ctx.arc(ox + (gold.x + 0.5) * cell, oy + (gold.y + 0.5) * cell, cell * 0.7 + Math.sin(t / 120) * 3, 0, 7); ctx.fill();

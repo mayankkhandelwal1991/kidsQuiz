@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kids Quiz for Teachers — poster</title>
+<!--
+  TEACHER POSTER (A4). Print it, or share teacher-poster.png / teacher-poster.pdf.
+  The QR (qr-play.svg) opens Kids Quiz on Google Play with
+  referrer utm_source=teacher_poster, so poster installs show in
+  Play Console -> Statistics / Acquisition by UTM source.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: 'Baloo 2', system-ui, sans-serif; color: #1e1b4b; background: #e5e7eb; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pg { width: 210mm; height: 297mm; margin: 0 auto; overflow: hidden; position: relative; background: linear-gradient(180deg, #fef3c7 0%, #fce7f3 48%, #e0e7ff 100%); padding: 13mm 13mm 10mm; display: flex; flex-direction: column; }
+  @media screen { .pg { margin: 16px auto; box-shadow: 0 10px 40px rgba(0,0,0,.2); } }
+  .bub { position: absolute; border-radius: 50%; background: rgba(255,255,255,.45); }
+  .top { display: flex; align-items: center; gap: 12px; position: relative; }
+  .top img { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 4px 0 rgba(0,0,0,.1); }
+  .top b { display: block; font-size: 30px; line-height: 1; color: #4c1d95; }
+  .top small { font-size: 15px; font-weight: 700; color: #6b21a8; }
+  .free { margin-left: auto; background: #16a34a; color: #fff; font-weight: 800; font-size: 17px; border-radius: 999px; padding: 6px 16px; transform: rotate(3deg); box-shadow: 0 4px 0 #166534; }
+  h1 { position: relative; margin: 6mm 0 0; font-size: 46px; line-height: 1; color: #4c1d95; }
+  h1 em { font-style: normal; color: #ea580c; }
+  .lead { position: relative; margin: 3mm 0 0; font-size: 19px; font-weight: 700; line-height: 1.3; color: #374151; }
+  .row { display: grid; grid-template-columns: 1fr 66mm; gap: 7mm; margin-top: 5mm; position: relative; }
+  .card { background: #fff; border-radius: 22px; padding: 14px 16px; box-shadow: 0 5px 0 #ddd6fe; }
+  .card h2 { margin: 0 0 6px; font-size: 22px; line-height: 1.1; display: flex; align-items: center; gap: 8px; }
+  .card h2 img { width: 30px; height: 30px; }
+  .st { display: flex; gap: 10px; align-items: flex-start; margin-top: 9px; }
+  .st i { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: #7c3aed; color: #fff; font-style: normal; font-weight: 800; font-size: 17px; display: grid; place-items: center; }
+  .st img { width: 30px; height: 30px; flex: 0 0 auto; }
+  .st span { font-size: 15.5px; font-weight: 600; line-height: 1.25; color: #374151; }
+  .st b { color: #1e1b4b; font-size: 17px; display: block; }
+  .qr { text-align: center; background: #fff; border-radius: 22px; padding: 14px 12px 12px; box-shadow: 0 5px 0 #fcd34d; display: flex; flex-direction: column; align-items: center; }
+  .qr .code { width: 52mm; height: 52mm; }
+  .qr b { display: block; font-size: 21px; line-height: 1.05; margin-top: 8px; color: #4c1d95; }
+  .qr small { display: block; font-size: 13.5px; font-weight: 700; color: #6b7280; line-height: 1.2; margin-top: 4px; }
+  .gp { margin-top: 8px; background: #1e1b4b; color: #fff; border-radius: 12px; padding: 5px 12px; font-size: 14px; font-weight: 800; }
+  .kid { margin-top: 5mm; }
+  .kid .card { box-shadow: 0 5px 0 #bae6fd; }
+  .kid .st i { background: #0284c7; }
+  .k3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .k3 .st { margin-top: 2px; }
+  .feat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 5mm 0 4mm; position: relative; }
+  .feat div { background: rgba(255,255,255,.85); border-radius: 18px; padding: 8px 6px; text-align: center; }
+  .feat img { width: 36px; height: 36px; }
+  .feat b { display: block; font-size: 17px; line-height: 1.05; margin-top: 2px; }
+  .feat small { display: block; font-size: 12.5px; font-weight: 700; color: #6b7280; line-height: 1.15; }
+  .cc { margin-top: auto; display: flex; align-items: center; gap: 12px; background: #fff; border: 3px dashed #a78bfa; border-radius: 22px; padding: 10px 16px; position: relative; }
+  .cc span { font-size: 20px; font-weight: 800; color: #4c1d95; white-space: nowrap; }
+  .cc .box { display: flex; gap: 6px; }
+  .cc .box i { width: 13mm; height: 15mm; border: 2.5px solid #c4b5fd; border-radius: 10px; background: #faf5ff; }
+  .cc small { font-size: 13px; font-weight: 700; color: #6b7280; line-height: 1.2; }
+  .foot { text-align: center; font-size: 13px; font-weight: 700; color: #6b7280; margin-top: 4mm; position: relative; }
+</style>
+</head>
+<body>
+<div class="pg">
+  <span class="bub" style="width:90mm;height:90mm;right:-30mm;top:-30mm"></span>
+  <span class="bub" style="width:60mm;height:60mm;left:-25mm;top:120mm"></span>
+
+  <div class="top">
+    <img src="../../images/app-logo.png" alt="Kids Quiz">
+    <div><b>Kids Quiz</b><small>LKG – Class 5 · learning games, quizzes &amp; stories</small></div>
+    <span class="free">FREE for teachers</span>
+  </div>
+
+  <h1>Give your class a quiz<br>in <em>2 minutes</em> 📝</h1>
+  <p class="lead">Homework quizzes, read-along stories or your own questions. Children play on a parent’s phone, and you see every child’s score.</p>
+
+  <div class="row">
+    <div class="card">
+      <h2><img src="../../images/emoji/1f3eb.svg" alt=""> For the teacher</h2>
+      <div class="st"><i>1</i><span><b>Install Kids Quiz</b>Scan the QR, sign in with Google and choose <b style="display:inline;font-size:inherit">“A teacher”</b>.</span></div>
+      <div class="st"><i>2</i><span><b>Make a class code</b>Name your class, e.g. “Class 3 B”, and tap “Make a class code”.</span></div>
+      <div class="st"><i>3</i><span><b>Share it on WhatsApp</b>Send the code to your class parents’ group.</span></div>
+      <div class="st"><i>4</i><span><b>Give a test</b>A quiz, a story or your own questions, with a time limit and a due date.</span></div>
+      <div class="st"><i>5</i><span><b>See every answer</b>Who finished, scores, time taken and the hardest questions.</span></div>
+    </div>
+    <div class="qr">
+      <img class="code" src="qr-play.svg" alt="QR code: Kids Quiz on Google Play">
+      <b>Scan to download</b>
+      <small>or search <b style="display:inline;font-size:inherit;color:#1e1b4b">“Kids Quiz”</b><br>on Google Play</small>
+      <span class="gp">▶ Google Play</span>
+    </div>
+  </div>
+
+  <div class="kid">
+    <div class="card">
+      <h2><img src="../../images/emoji/1f9d2.svg" alt=""> For parents &amp; children</h2>
+      <div class="k3">
+        <div class="st"><i>1</i><span><b>Install</b>Scan the QR or search “Kids Quiz”.</span></div>
+        <div class="st"><i>2</i><span><b>Join the class</b>Tap More → “Join my teacher’s class”.</span></div>
+        <div class="st"><i>3</i><span><b>Type the code</b>New tests appear on home with a notification.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div><img src="../../images/emoji/1f3af.svg" alt=""><b>20 subjects</b><small>Maths, English, Science, GK, Hindi</small></div>
+    <div><img src="../../images/emoji/1f4d6.svg" alt=""><b>75+ stories</b><small>Read aloud, with a quiz</small></div>
+    <div><img src="../../images/emoji/1f3ae.svg" alt=""><b>50+ games</b><small>Tables, spelling, puzzles</small></div>
+    <div><img src="../../images/emoji/1f3c5.svg" alt=""><b>Olympiad</b><small>Practice papers</small></div>
+  </div>
+
+  <div class="cc">
+    <span>Our class code:</span>
+    <div class="box"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <small>Teacher: write your<br>6-letter code here</small>
+  </div>
+  <div class="foot">Kids Quiz · Ages 3–10</div>
+</div>
+</body>
+</html>

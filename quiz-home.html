@@ -96,6 +96,8 @@ body.pg-home { background: linear-gradient(180deg, #e0f2fe 0%, #f5f3ff 45%, #fdf
 .t-multi { background: linear-gradient(140deg, #38bdf8, #0284c7); --sh: #075985; }
 .t-olym { background: linear-gradient(140deg, #34d399, #0d9488); --sh: #0f766e; }
 .t-story { background: linear-gradient(140deg, #fb7185, #c026d3); --sh: #a21caf; }
+.t-skill { background: linear-gradient(140deg, #a78bfa, #7c3aed); --sh: #5b21b6; }
+.t-lead { background: linear-gradient(140deg, #fbbf24, #f59e0b); --sh: #b45309; }
 .hm-tile.wide { grid-column: 1 / -1; min-height: 96px; }
 .hm-morebtn { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 14px; border: none; border-radius: 22px; padding: 12px 14px; background: #fff; color: #4c1d95; font-family: inherit; text-align: left; cursor: pointer; box-shadow: 0 5px 0 #ddd6fe, 0 10px 20px rgba(76,29,149,.08); }
 .hm-morebtn img { width: 40px; height: 40px; flex: 0 0 auto; }
@@ -115,7 +117,7 @@ body.pg-home { background: linear-gradient(180deg, #e0f2fe 0%, #f5f3ff 45%, #fdf
 .hm-art i { position: absolute; right: -14px; bottom: -10px; width: 34px; height: 34px; border-radius: 12px; background: #fff; display: grid; place-items: center; box-shadow: 0 3px 0 rgba(0,0,0,.12); }
 .hm-art i img { width: 22px; height: 22px; }
 @keyframes hmWig { 0%,80%,100% { transform: rotate(0); } 86% { transform: rotate(-12deg) scale(1.1); } 93% { transform: rotate(10deg) scale(1.1); } }
-.t-games .hm-art > img { animation-delay: .5s; } .t-multi .hm-art > img { animation-delay: 1s; } .t-olym .hm-art > img { animation-delay: 1.5s; }
+.t-games .hm-art > img { animation-delay: .5s; } .t-multi .hm-art > img { animation-delay: 1s; } .t-olym .hm-art > img { animation-delay: 1.5s; } .t-skill .hm-art > img { animation-delay: 2s; } .t-lead .hm-art > img { animation-delay: 2.5s; }
 .hm-tt { position: relative; z-index: 1; margin-top: auto; padding-top: 10px; font-size: 22px; font-weight: 800; line-height: 1.05; text-shadow: 0 2px 0 rgba(0,0,0,.15); }
 .hm-ts { position: relative; z-index: 1; font-size: 12.5px; font-weight: 700; opacity: .95; line-height: 1.25; margin-top: 2px; }
 .hm-go { position: relative; z-index: 1; align-self: flex-start; margin-top: 8px; background: rgba(255,255,255,.95); color: #1e1b4b; border-radius: 999px; padding: 2px 12px; font-size: 13px; font-weight: 800; }
@@ -284,6 +286,14 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
         <button type="button" class="hm-tile t-olym" onclick="window.location.href='Olympiad/index.html'">
           <span class="hm-art"><img src="images/emoji/1f3c5.svg" alt=""><i class="a2"><img src="images/emoji/1f9e0.svg" alt=""></i></span>
           <span class="hm-tt">Olympiad</span><span class="hm-ts">Test papers</span><span class="hm-go">Try ›</span>
+        </button>
+        <button type="button" class="hm-tile t-skill" onclick="location.href='activities/index.html'">
+          <span class="hm-art"><img src="images/emoji/1f9e0.svg" alt=""><i class="a2"><img src="images/emoji/1f5e3.svg" alt=""></i></span>
+          <span class="hm-tt">Skills</span><span class="hm-ts">Maths, speak, brain</span><span class="hm-go">Learn ›</span>
+        </button>
+        <button type="button" class="hm-tile t-lead" onclick="openLeaderboardHub()">
+          <span class="hm-art"><img src="images/emoji/1f3c6.svg" alt=""><i class="a2"><img src="images/emoji/1f947.svg" alt=""></i></span>
+          <span class="hm-tt">Leaderboard</span><span class="hm-ts">Top players</span><span class="hm-go">See ›</span>
         </button>
         <button type="button" class="hm-tile t-multi wide" onclick="openMultiplayer()">
           <span class="hm-art"><img src="images/emoji/1f465.svg" alt=""><i class="a2"><img src="images/emoji/1f3b2.svg" alt=""></i></span>

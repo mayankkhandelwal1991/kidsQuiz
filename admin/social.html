@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Daily auto-post</title>
+<script src="admin-nav.js" defer></script>
+<!--
+  Daily auto-post (admin only): every day at 4:00 PM India time a GitHub Actions job
+  (.github/workflows/social-daily.yml -> tools/social/daily_post.py) makes a quiz Reel
+  with Instagram Studio and posts it on Instagram (Reel) and YouTube (Short).
+  Firebase:
+    social/settings   on/off, platforms, subjects, classes, music, playlist   (this page)
+    social/meta       which accounts are connected, token dates               (this page + the job)
+    social/log/<day>  what the job posted                                     (the job)
+    socialSecret      tokens: this page can WRITE them, nobody can read them; the job reads
+                      them with the service account (rules: README-admin.md -> "Daily auto-post")
+-->
+<style>
+  :root { --bg: #f4f3ff; --card: #fff; --ink: #1e1b4b; --muted: #6b7280; --line: #e7e5f5; --brand: #4f46e5; --ok: #059669; --bad: #dc2626; --soft: #eef2ff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0f0e1a; --card: #1a1830; --ink: #eceaff; --muted: #a3a1c2; --line: #2c2948; --brand: #818cf8; --ok: #34d399; --bad: #f87171; --soft: #24214a; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); }
+  .bar { max-width: 980px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 10px; }
+  .bar h1 { font-size: 18px; margin: 0; flex: 1; }
+  main { max-width: 980px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; min-width: 0; }
+  .card h2 { margin: 0 0 4px; font-size: 17px; }
+  .muted { color: var(--muted); } .small { font-size: 13px; }
+  .good { color: var(--ok); font-weight: 700; } .bad { color: var(--bad); font-weight: 700; }
+  button.b { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 8px 14px; font: inherit; font-weight: 700; cursor: pointer; }
+  button.p { background: var(--brand); color: #fff; border-color: var(--brand); }
+  button:disabled { opacity: .5; cursor: default; }
+  .hero { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .hero .txt { flex: 1; min-width: 220px; }
+  .hero .big { font-size: 22px; font-weight: 800; }
+  .sw { position: relative; width: 72px; height: 40px; border-radius: 999px; border: none; background: #cbd5e1; cursor: pointer; flex: none; transition: background .2s; }
+  .sw::after { content: ''; position: absolute; top: 4px; left: 4px; width: 32px; height: 32px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); transition: left .2s; }
+  .sw.on { background: #22c55e; } .sw.on::after { left: 36px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .lbl { font-weight: 700; margin-top: 14px; display: block; }
+  .chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  input[type=text], input[type=password] { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 9px 10px; font: inherit; width: 100%; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .conn { background: var(--soft); border-radius: 14px; padding: 12px 14px; }
+  .conn h3 { margin: 0 0 4px; font-size: 16px; }
+  .conn label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 8px; }
+  .status { margin-top: 8px; font-size: 14px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  .scroll { overflow-x: auto; }
+  details summary { cursor: pointer; font-weight: 700; }
+  ol li { margin: 6px 0; }
+  code { background: var(--soft); padding: 1px 5px; border-radius: 6px; font-size: 13px; }
+  .center { max-width: 420px; margin: 50px auto; text-align: center; }
+  .save { position: sticky; bottom: 0; background: var(--card); border-top: 1px solid var(--line); margin: 14px -16px -16px; padding: 10px 16px; border-radius: 0 0 16px 16px; display: flex; gap: 10px; align-items: center; }
+</style>
+</head>
+<body>
+<header><div class="bar"><h1>📅 Daily auto-post</h1></div></header>
+<main id="app"><div class="card center"><p class="muted">Loading…</p></div></main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script>
+(function () {
+  'use strict';
+  firebase.initializeApp({
+    apiKey: "AIzaSyB0eMyeIUtCsuMVk-8LtRQs_iwOJV3ksv8",
+    authDomain: "kidsgames-3987c.firebaseapp.com",
+    databaseURL: "https://kidsgames-3987c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "kidsgames-3987c",
+    storageBucket: "kidsgames-3987c.appspot.com",
+    messagingSenderId: "851797718600",
+    appId: "1:851797718600:web:e990b3435751d209228a7d"
+  });
+  const auth = firebase.auth(), db = firebase.database(), $app = document.getElementById('app');
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ACTIONS = 'https://github.com/mayankkhandelwal1991/kidsQuiz/actions/workflows/social-daily.yml';
+  const CATS = { gk: '🌍 GK', animals: '🐾 Animals', science: '🔬 Science', space: '🚀 Space', english: '🔤 English', riddles: '❓ Riddles', geography: '🗺️ Geography',
+    humanbody: '🧠 Human body', plants: '🌱 Plants', inventions: '💡 Inventions', history: '📜 History', capitals: '🏛️ Capitals', sports: '🏏 Sports', computers: '💻 Computers', brainteasers: '🧩 Brain teasers', hindi: '🇮🇳 Hindi' };
+  const LEVELS = [[0, 'LKG'], [-1, 'UKG'], [1, 'Class 1'], [2, 'Class 2'], [3, 'Class 3'], [4, 'Class 4'], [5, 'Class 5']];
+  const MUSIC = { pop: '🎉 Happy pop', arcade: '🎮 Arcade', calm: '🌈 Calm', none: '🔇 Effects only' };
+  const DEF = { enabled: false, instagram: true, youtube: true, music: 'pop', playlist: '', cats: ['gk', 'animals', 'science', 'space', 'english', 'riddles', 'geography', 'humanbody'], levels: [1, 2, 3, 4, 5, 0] };
+  let S = null, META = {}, LOG = {};
+
+  /* ---------- sign-in (the Firebase rules are the lock, like the other admin pages) ---------- */
+  auth.getRedirectResult().catch(() => {});
+  auth.onAuthStateChanged((u) => {
+    if (!u) {
+      $app.innerHTML = '<div class="card center"><div style="font-size:42px">🔐</div><h2>Admin sign-in</h2><p class="muted">Sign in with the admin Google account.</p><button class="b p" id="si">Sign in with Google</button></div>';
+      $('si').onclick = () => { const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); auth.signInWithPopup(p).catch((e) => { if (e && /popup-blocked|not-supported/.test(e.code)) auth.signInWithRedirect(p); }); };
+      return;
+    }
+    db.ref('admin/check').once('value').then(load, () => { $app.innerHTML = '<div class="card center"><div style="font-size:42px">⛔</div><h2>Not an admin</h2><p class="muted">' + esc(u.email) + '</p></div>'; });
+  });
+
+  async function load() {
+    try {
+      const [s, m, l] = await Promise.all([db.ref('social/settings').once('value'), db.ref('social/meta').once('value'), db.ref('social/log').orderByKey().limitToLast(14).once('value')]);
+      S = Object.assign({}, DEF, s.val() || {}); META = m.val() || {}; LOG = l.val() || {};
+      render();
+    } catch (e) {
+      $app.innerHTML = '<div class="card"><h2>⚠️ Firebase rule missing</h2><p>' + esc(e.message) + '</p><p>Publish the <code>social</code> and <code>socialSecret</code> rules from <b>admin/README-admin.md → Daily auto-post</b> in Firebase → Realtime Database → Rules, then reload.</p></div>';
+    }
+  }
+
+  /* ---------- times (India) ---------- */
+  function nextRun() {
+    const now = new Date(), ist = new Date(now.getTime() + (330 + now.getTimezoneOffset()) * 60000);
+    const todayDone = (LOG[istDay(0)] || {}).at;
+    const today = ist.getHours() < 16 || (ist.getHours() === 16 && ist.getMinutes() < 30 && !todayDone);
+    return today ? 'today at 4:00 PM' : 'tomorrow at 4:00 PM';
+  }
+  function istDay(off) { const d = new Date(Date.now() + 330 * 60000 + off * 86400000); return d.toISOString().slice(0, 10); }
+  const when = (ms) => ms ? new Date(ms).toLocaleString([], { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '—';
+  const dateOnly = (ms) => ms ? new Date(ms).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+
+  /* ---------- page ---------- */
+  function render() {
+    const chips = (id, items, on) => '<div class="row" id="' + id + '">' + items.map(([v, l]) => '<button type="button" class="chip' + (on(v) ? ' on' : '') + '" data-v="' + esc(v) + '">' + esc(l) + '</button>').join('') + '</div>';
+    const igOk = !!META.igUser, ytOk = !!META.ytChannel;
+    const igExp = META.igTokenExp ? Math.round((META.igTokenExp - Date.now()) / 86400000) : null;
+    $app.innerHTML =
+      '<div class="card"><div class="hero"><button type="button" class="sw' + (S.enabled ? ' on' : '') + '" id="onoff" aria-label="Auto-post on or off"></button>' +
+        '<div class="txt"><div class="big">' + (S.enabled ? 'On — posts every day at 4:00 PM' : 'Off') + '</div>' +
+        '<div class="muted">' + (S.enabled ? 'Next post: ' + nextRun() + ' (India time) · ' + [S.instagram && '📸 Instagram Reel', S.youtube && '▶️ YouTube Short'].filter(Boolean).join(' + ') : 'Switch on to post one quiz video every day at 4:00 PM India time.') + '</div>' +
+        '<div class="small muted" style="margin-top:4px">GitHub starts the job at 4:00 PM; on busy days it can start up to ~20 minutes later.</div></div></div></div>' +
+
+      '<div class="card"><h2>🎬 What to post</h2><p class="muted small" style="margin:0">Each day: one quiz Reel made by Instagram Studio (question → countdown → answer → games → “Download free”). Subjects and classes take turns, and a question is never posted twice.</p>' +
+        '<span class="lbl">Post on</span>' + chips('plat', [['instagram', '📸 Instagram (Reel)'], ['youtube', '▶️ YouTube (Short)']], (v) => S[v]) +
+        '<span class="lbl">Subjects</span>' + chips('cats', Object.keys(CATS).map((k) => [k, CATS[k]]), (v) => S.cats.includes(v)) +
+        '<span class="lbl">Classes</span>' + chips('levels', LEVELS.map(([v, l]) => [String(v), l]), (v) => S.levels.map(String).includes(v)) +
+        '<span class="lbl">Music</span>' + chips('music', Object.keys(MUSIC).map((k) => [k, MUSIC[k]]), (v) => S.music === v) +
+        '<span class="lbl">YouTube playlist ID <span class="muted small">(optional — each Short is also added to it)</span></span>' +
+        '<input type="text" id="playlist" placeholder="PLxxxxxxxxxxxxxxxx" value="' + esc(S.playlist) + '" style="max-width:420px;margin-top:6px">' +
+        '<div class="small muted" style="margin-top:4px">YouTube Studio → Content → Playlists → open the playlist: the ID is after <code>list=</code> in the address.</div>' +
+        '<div class="save"><button class="b p" id="saveSet">💾 Save</button><span id="setMsg" class="small"></span></div></div>' +
+
+      '<div class="card"><h2>🔌 Accounts</h2><p class="muted small" style="margin:0">Tokens are saved where only the daily job can read them — not even this page can show them again.</p><div class="grid2" style="margin-top:10px">' +
+        '<div class="conn"><h3>📸 Instagram</h3><div class="small">' + (igOk ? '<span class="good">Connected</span> · @' + esc(META.igName || META.igUser) + ' · saved ' + dateOnly(META.igAt) + (igExp != null ? ' · token valid ' + (igExp > 0 ? igExp + ' more days (renewed automatically)' : '<span class="bad">expired</span>') : '') : '<span class="bad">Not connected</span>') + '</div>' +
+          '<label>Instagram access token (starts with IG…)</label><input type="password" id="igTok" autocomplete="new-password" placeholder="' + (igOk ? 'paste a new token to replace it' : 'IGAA…') + '">' +
+          '<div class="row"><button class="b p" id="igSave">Check & save</button></div><div class="status" id="igMsg"></div></div>' +
+        '<div class="conn"><h3>▶️ YouTube</h3><div class="small">' + (ytOk ? '<span class="good">Connected</span> · ' + esc(META.ytChannel) + ' · ' + dateOnly(META.ytAt) : '<span class="bad">Not connected</span>') + '</div>' +
+          '<label>OAuth client ID</label><input type="text" id="ytId" placeholder="xxxx.apps.googleusercontent.com" value="' + esc(META.ytClientId || '') + '">' +
+          '<label>OAuth client secret</label><input type="password" id="ytSec" autocomplete="new-password" placeholder="' + (ytOk ? 'only needed to connect again' : 'GOCSPX-…') + '">' +
+          '<div class="row"><button class="b p" id="ytGo">' + (ytOk ? 'Connect again' : 'Connect YouTube') + '</button></div><div class="status" id="ytMsg"></div></div>' +
+      '</div></div>' +
+
+      '<div class="card"><h2>🗓 Last 14 days</h2>' + history() +
+        '<div class="row" style="margin-top:12px"><a class="b" style="text-decoration:none" href="' + ACTIONS + '" target="_blank" rel="noopener">▶ Post now / see runs on GitHub</a>' +
+        '<span class="small muted">GitHub → Run workflow. Posting again on the same day only redoes what failed.</span></div></div>' +
+
+      '<div class="card"><details><summary>📖 One-time setup (about 20 minutes)</summary>' + setupHtml() + '</details></div>';
+    bind();
+  }
+
+  function history() {
+    const days = Object.keys(LOG).sort().reverse();
+    if (!days.length) return '<p class="muted">Nothing posted yet.</p>';
+    const cell = (p, label) => !p ? '<span class="muted">—</span>' : p.ok ? '<a href="' + esc(p.link || '#') + '" target="_blank" rel="noopener" class="good">✅ ' + label + '</a>' + (p.privacy && p.privacy !== 'public' ? ' <span class="bad">(' + esc(p.privacy) + ')</span>' : '') : '<span class="bad" title="' + esc(p.err) + '">❌ ' + esc(String(p.err || 'failed').slice(0, 90)) + '</span>';
+    return '<div class="scroll"><table><tr><th>Day</th><th>Question</th><th>Instagram</th><th>YouTube</th></tr>' + days.map((d) => {
+      const r = LOG[d] || {}, v = r.video || {}, lv = (LEVELS.find((l) => l[0] === v.level) || [0, ''])[1];
+      return '<tr><td style="white-space:nowrap">' + esc(new Date(d + 'T12:00:00').toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })) + '</td>' +
+        '<td>' + esc(v.q || '') + '<div class="small muted">' + esc((CATS[v.cat] || v.cat || '') + (lv ? ' · ' + lv : '') + (v.a ? ' · answer: ' + v.a : '')) + '</div></td>' +
+        '<td>' + cell(r.ig, 'Reel') + '</td><td>' + cell(r.yt, 'Short') + '</td></tr>';
+    }).join('') + '</table></div>';
+  }
+
+  function setupHtml() {
+    const o = location.origin;
+    return '<ol>' +
+      '<li><b>GitHub secret</b> (already there if Play stats import works): repo → Settings → Secrets and variables → Actions → <code>FIREBASE_SA_JSON</code> = the Firebase service-account JSON.</li>' +
+      '<li><b>Firebase rules</b>: add the <code>social</code> and <code>socialSecret</code> rules from <code>admin/README-admin.md → Daily auto-post</code>, then Publish.</li>' +
+      '<li><b>Instagram</b>: Meta for Developers → your app → Instagram → <i>API setup with Instagram login</i> → Generate token for <b>@kidsgames_quiz</b> (permission <code>instagram_business_content_publish</code>). Paste it above → <b>Check & save</b>. The job renews it every week, so it does not run out.</li>' +
+      '<li><b>YouTube</b>: <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Google Cloud</a> → enable <b>YouTube Data API v3</b> → Google Auth Platform: Audience = External, add your Google account as a test user, then <b>Publish app</b> (In production — otherwise the connection stops after 7 days) → Clients → Create client → <b>Web application</b>, Authorised JavaScript origin <code>' + esc(o) + '</code> → copy the client ID and secret above → <b>Connect YouTube</b> and pick the <b>Kids Game Quiz</b> channel. Google shows “app isn’t verified”: Advanced → Continue (it is your own app).</li>' +
+      '<li><b>⚠️ YouTube “private” rule</b>: Google makes videos uploaded by a new, unchecked API project <b>private</b> until the project passes a free check. Apply once: <a href="https://support.google.com/youtube/contact/yt_api_form" target="_blank" rel="noopener">YouTube API Services audit form</a> (takes a few weeks). Until then the Shorts appear in YouTube Studio as private — the table shows “(private)”; you can make them public there.</li>' +
+      '<li>Switch <b>On</b> at the top. Try it right away: <a href="' + ACTIONS + '" target="_blank" rel="noopener">GitHub → Daily Reel</a> → Run workflow.</li></ol>';
+  }
+
+  function bind() {
+    $('onoff').onclick = async () => { S.enabled = !S.enabled; await db.ref('social/settings/enabled').set(S.enabled); render(); };
+    const toggle = (id, fn) => $(id).onclick = (e) => { const b = e.target.closest('[data-v]'); if (!b) return; fn(b.dataset.v); b.classList.toggle('on'); };
+    toggle('plat', (v) => { S[v] = !S[v]; });
+    toggle('cats', (v) => { S.cats = S.cats.includes(v) ? S.cats.filter((x) => x !== v) : S.cats.concat(v); });
+    toggle('levels', (v) => { const n = +v; S.levels = S.levels.map(Number).includes(n) ? S.levels.filter((x) => +x !== n) : S.levels.concat(n); });
+    $('music').onclick = (e) => { const b = e.target.closest('[data-v]'); if (!b) return; S.music = b.dataset.v; $('music').querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c === b)); };
+    $('saveSet').onclick = async () => {
+      const m = $('setMsg');
+      if (!S.cats.length || !S.levels.length) { m.innerHTML = '<span class="bad">Pick at least one subject and one class.</span>'; return; }
+      if (!S.instagram && !S.youtube) { m.innerHTML = '<span class="bad">Pick Instagram, YouTube or both.</span>'; return; }
+      S.playlist = $('playlist').value.trim().replace(/^.*[?&]list=([\w-]+).*$/, '$1');
+      try { await db.ref('social/settings').set({ enabled: !!S.enabled, instagram: !!S.instagram, youtube: !!S.youtube, music: S.music, playlist: S.playlist, cats: S.cats, levels: S.levels.map(Number), at: firebase.database.ServerValue.TIMESTAMP }); m.innerHTML = '<span class="good">Saved ✅</span>'; }
+      catch (e) { m.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; }
+    };
+    $('igSave').onclick = igSave;
+    $('ytGo').onclick = ytConnect;
+  }
+
+  /* ---------- Instagram: check the token, then save it (write-only) ---------- */
+  async function igSave() {
+    const tok = $('igTok').value.trim(), m = $('igMsg'), btn = $('igSave');
+    if (!tok) { m.innerHTML = '<span class="bad">Paste the token first.</span>'; return; }
+    btn.disabled = true; m.textContent = 'Checking with Instagram…';
+    try {
+      const base = /^IG/.test(tok) ? 'https://graph.instagram.com' : 'https://graph.facebook.com';
+      const r = await (await fetch(base + '/v21.0/me?fields=user_id,username&access_token=' + encodeURIComponent(tok))).json();
+      if (r.error) throw new Error(r.error.message);
+      const user = String(r.user_id || r.id), now = Date.now();
+      await db.ref('socialSecret').update({ igToken: tok, igUser: user, igTokenAt: now });
+      await db.ref('social/meta').update({ igUser: user, igName: r.username || '', igAt: now, igTokenExp: /^IG/.test(tok) ? now + 60 * 86400000 : null });
+      META.igUser = user; META.igName = r.username; META.igAt = now; META.igTokenExp = /^IG/.test(tok) ? now + 60 * 86400000 : null;
+      render(); $('igMsg').innerHTML = '<span class="good">Saved ✅ @' + esc(r.username || user) + '</span>';
+    } catch (e) { m.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; btn.disabled = false; }
+  }
+
+  /* ---------- YouTube: Google sign-in popup -> code -> refresh token (write-only) ---------- */
+  function ytConnect() {
+    const id = $('ytId').value.trim(), sec = $('ytSec').value.trim(), m = $('ytMsg');
+    if (!/\.apps\.googleusercontent\.com$/.test(id) || !sec) { m.innerHTML = '<span class="bad">Fill in the client ID and client secret (setup step 4).</span>'; return; }
+    if (!window.google || !google.accounts || !google.accounts.oauth2) { m.innerHTML = '<span class="bad">Google sign-in is still loading — try again in a second.</span>'; return; }
+    const client = google.accounts.oauth2.initCodeClient({
+      client_id: id, scope: 'https://www.googleapis.com/auth/youtube', ux_mode: 'popup', select_account: true,
+      callback: async (resp) => {
+        if (resp.error) { m.innerHTML = '<span class="bad">' + esc(resp.error_description || resp.error) + '</span>'; return; }
+        m.textContent = 'Connecting…';
+        try {
+          const t = await (await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ code: resp.code, client_id: id, client_secret: sec, redirect_uri: 'postmessage', grant_type: 'authorization_code' }) })).json();
+          if (!t.refresh_token) throw new Error(t.error_description || t.error || 'Google gave no refresh token. Remove the app at myaccount.google.com → Security → Third-party access, then connect again.');
+          const ch = await (await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', { headers: { Authorization: 'Bearer ' + t.access_token } })).json();
+          const name = ch.items && ch.items[0] ? ch.items[0].snippet.title : '';
+          if (!name) throw new Error('This Google account has no YouTube channel. Pick the account (or brand account) of Kids Game Quiz.');
+          const now = Date.now();
+          await db.ref('socialSecret').update({ ytClientId: id, ytClientSecret: sec, ytRefresh: t.refresh_token });
+          await db.ref('social/meta').update({ ytChannel: name, ytAt: now, ytClientId: id });
+          Object.assign(META, { ytChannel: name, ytAt: now, ytClientId: id });
+          render(); $('ytMsg').innerHTML = '<span class="good">Connected ✅ ' + esc(name) + '</span>';
+        } catch (e) { m.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; }
+      }
+    });
+    client.requestCode();
+  }
+})();
+</script>
+</body>
+</html>

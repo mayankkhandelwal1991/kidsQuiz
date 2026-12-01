@@ -1181,7 +1181,9 @@ async function makeReel() {
         SC.forEach((sc) => { if (!sc.voice) return; const need = sc.say.off + sc.voice.dur + 0.45; sc.d = sc.kind === 'post' && isQuiz ? Math.max(sc.d, need + 5) : Math.max(sc.d, need); });
       } catch (e) { VOICED = false; SC.forEach((sc) => { delete sc.voice; }); setStatus('⚠️ AI voice could not load (' + e.message + ') — making the Reel without it…', 'bad'); await new Promise((r) => setTimeout(r, 1500)); }
     }
-    setPv('reel'); $('reelPv').style.display = 'none'; $('reelStill').style.display = 'none'; $('reelScreen').appendChild(rc);
+    setPv('reel'); $('reelPv').style.display = 'none'; $('reelStill').style.display = 'none';
+    if (window.KQ_AUTO_RAW) { rc.style.cssText = 'position:fixed;left:0;top:0;width:360px;z-index:2147483647'; document.body.appendChild(rc); }   // auto-post: on screen, or Chrome sends no new frames
+    else $('reelScreen').appendChild(rc);
     let acc = 0; SC.forEach((sc) => { sc.at = acc; acc += sc.d; });
     const total = acc, beat = 60 / ((MUSIC[MUSIC_STYLE] && MUSIC[MUSIC_STYLE].bpm) || 120);
     function frame(t) {
@@ -1227,17 +1229,17 @@ async function makeReel() {
         frame(Math.min(t, total - 0.001));
         setStatus('🎬 Recording… ' + Math.min(100, Math.round(t / total * 100)) + '% (keep this tab open)', 'info');
         if (t >= total) return resolve();
-        requestAnimationFrame(loop);
+        if (window.KQ_AUTO_RAW) setTimeout(loop, 1000 / 30); else requestAnimationFrame(loop);   // headless Chrome barely paints: timer
       })();
     });
     rec.stop(); await stopped; if (ac) ac.close();
     rc.remove();
     let blob = new Blob(chunks, { type: 'video/mp4' }), soundNote = withAudio ? ', with sound' : ', silent';
-    if (/opus/.test(mime)) {
+    if (/opus/.test(mime) && !window.KQ_AUTO_RAW) {   // the daily auto-post converts with real ffmpeg instead
       try { blob = await toAac(blob); }
       catch (e) { soundNote = ', ⚠️ sound could not be converted for Instagram (' + e.message + ') — Download it and add music in the Instagram app'; }
     }
-    ownFile = new File([blob], 'kidsquiz-reel.mp4', { type: 'video/mp4' }); ownFile._key = contentKey();
+    ownFile = new File([blob], 'kidsquiz-reel.mp4', { type: 'video/mp4' }); ownFile._key = contentKey(); window.__reelBlob = blob;
     const v = $('vidPreview'); v.src = URL.createObjectURL(blob); v.style.display = 'block'; $('ownPreview').style.display = 'none';
     const dl = $('dlVid'); dl.href = v.src; dl.style.display = '';
     pvReel();
@@ -1351,6 +1353,35 @@ $('hLoad').onclick = async () => {
   finally { btn.disabled = false; }
 };
 
+/* ------------------------------------------------------------------ 🤖 daily auto-post
+   tools/social/daily_post.py (GitHub Actions, 4 PM IST) opens this page in headless Chrome
+   and calls KQAuto({cat, level, theme, used}) -> a quiz Reel made exactly like "Make video".
+   The video stays in window.__reelBlob (the script copies it out); nothing is published here. */
+let BOOT_DONE; const BOOTED = new Promise((r) => { BOOT_DONE = r; });
+window.KQAuto = async function (o) {
+  o = o || {}; await BOOTED;
+  if (!QUIZ) throw new Error('data/quizzes.json did not load');
+  window.KQ_AUTO_RAW = true; document.documentElement.classList.remove('kq-locked');   // headless: nothing secret here, the page only draws
+  S.type = 'quiz'; S.showAnswer = false; S.code = null; S.codeKey = null;
+  if (o.theme && THEMES[o.theme]) S.theme = o.theme;
+  if (o.cat && QUIZ[o.cat]) S.cat = o.cat;
+  if (o.level != null && QUIZ[S.cat][String(o.level)]) S.level = +o.level;
+  const used = new Set(o.used || []), lv = QUIZ[S.cat][String(S.level)] || [];
+  const ok = lv.filter((q) => q.options && q.options.length >= 2 && String(q.question).length < 140);
+  const fresh = ok.filter((q) => !used.has(stripEmoji(q.question).toLowerCase().slice(0, 80)));
+  S.item = pick(fresh.length ? fresh : ok.length ? ok : lv); if (!S.item) throw new Error('No question for ' + S.cat + ' / ' + S.level);
+  $('optVoice').checked = !!o.voice; $('optGames').checked = o.games !== false;
+  setMusic(o.music && MUSIC[o.music] && o.music !== 'own' ? o.music : 'pop'); setCast(o.cast && CASTS[o.cast] ? o.cast : 'squad');
+  PUBAS = 'reel'; MEDIUM = 'reel'; captionEdited = false; ownFile = null;
+  await draw(); writeCaption();
+  const code = postCode(), caption = $('caption').value.replace('Answer tomorrow ⏰', 'Answer at the end of the video ⏰');
+  await makeReel();
+  const lvl = (LEVELS.find((l) => l[0] === S.level) || [0, ''])[1];
+  return { size: window.__reelBlob.size, mime: window.__reelBlob.type, code, caption, title: postTitle(), cat: S.cat, level: S.level, levelName: lvl,
+    question: stripEmoji(S.item.question), answer: stripEmoji(S.item.answer), options: (S.item.options || []).slice(0, 4).map(stripEmoji),
+    key: stripEmoji(S.item.question).toLowerCase().slice(0, 80) };
+};
+
 /* ------------------------------------------------------------------ boot */
 (async function boot() {
   try { QUIZ = await (await fetch('../data/quizzes.json', { cache: 'no-cache' })).json(); } catch (e) { QUIZ = null; }
@@ -1358,7 +1389,7 @@ $('hLoad').onclick = async () => {
   if (QUIZ && !QUIZ[S.cat]) S.cat = Object.keys(QUIZ)[0];
   await loadClips(); pickAll(); controls(); setStep(1); setPv('feed');
   try { await document.fonts.load('800 40px "Baloo 2"'); } catch (e) {}
-  draw();
+  draw(); BOOT_DONE();
 })();
 </script>
 </body>

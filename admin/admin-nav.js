@@ -8,6 +8,7 @@
      growth.html                               (Growth tracker)
      plan.html                                 (Growth plan checklist)
      index.html                                (Instagram Studio)
+     social.html                               (Daily auto-post: Instagram + YouTube at 4 PM)
    Sections of the same page switch without reloading (the page listens
    to the URL hash). Include with <script src="admin-nav.js"></script>.
    ============================================================ */
@@ -27,7 +28,8 @@
       ['plan.html', '✅', 'Growth plan']
     ]],
     ['Content', [
-      ['index.html', '📸', 'Instagram Studio']
+      ['index.html', '📸', 'Instagram Studio'],
+      ['social.html', '📅', 'Daily auto-post']
     ]]
   ];
   var APP = ['../quiz-home.html', '🎮', 'Open app'];

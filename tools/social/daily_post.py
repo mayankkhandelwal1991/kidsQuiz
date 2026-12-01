@@ -1,0 +1,362 @@
+#!/usr/bin/env python3
+"""Daily auto-post: one quiz Reel / Short on Instagram and YouTube at 4 PM IST.
+
+Runs in GitHub Actions (.github/workflows/social-daily.yml). Settings and tokens
+come from Firebase `social/` (admin -> 📅 Auto-post, admin/social.html):
+  social/settings   {enabled, instagram, youtube, cats[], levels[], music, playlist}
+  socialSecret      {igUser, igToken, igTokenAt, ytClientId, ytClientSecret, ytRefresh}
+                    (Firebase rules: nobody can read it; the admin page can only write it)
+  social/meta       connected accounts + token dates (shown on the admin page)
+  social/log/<day>  what was posted that day (the admin page shows it)
+  social/used/<k>   questions already posted (not posted again)
+
+How the video is made: the repo is served on localhost, headless Chrome opens
+Instagram Studio (admin/index.html) and calls KQAuto() — the same Reel as the
+Studio's "Make video" button — then ffmpeg turns it into H.264 + AAC MP4.
+
+    python3 tools/social/daily_post.py              # normal run (skips what is already posted today)
+    python3 tools/social/daily_post.py --dry-run    # only make the video (social/out.mp4), post nothing
+    python3 tools/social/daily_post.py --force      # post even if switched off / already posted today
+
+Environment: FIREBASE_SA_JSON (service-account JSON, already used by play-stats).
+"""
+import base64, datetime as dt, functools, hashlib, http.server, json, os, re, shutil, socketserver
+import subprocess, sys, tempfile, threading, time, urllib.request
+
+import requests
+import websocket
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+OUT_DIR = os.path.join(tempfile.gettempdir(), 'kq-social')
+DB_URL = os.environ.get('FIREBASE_DB_URL', 'https://kidsgames-3987c-default-rtdb.asia-southeast1.firebasedatabase.app').rstrip('/')
+APP_LINK = 'https://mayankkhandelwal1991.github.io/kidsQuiz/app/'
+PLAY = 'https://play.google.com/store/apps/details?id=com.mk.kidsquiz'
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+PORT = 8765
+GV = 'v21.0'
+DEFAULTS = {'enabled': False, 'instagram': True, 'youtube': True, 'music': 'pop', 'playlist': '',
+            'cats': ['gk', 'animals', 'science', 'space', 'english', 'riddles', 'geography', 'humanbody'],
+            'levels': [1, 2, 3, 4, 5, 0]}
+CAT_NAME = {'animals': 'Animals', 'brainteasers': 'Brain teaser', 'capitals': 'Capitals', 'computers': 'Computer', 'english': 'English',
+            'geography': 'Geography', 'gk': 'GK', 'hindi': 'Hindi', 'history': 'History', 'humanbody': 'Human body', 'inventions': 'Inventions',
+            'plants': 'Plants', 'riddles': 'Riddle', 'science': 'Science', 'space': 'Space', 'sports': 'Sports'}
+THEMES = ['sky', 'sunset', 'jungle', 'grape', 'sun']
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+# ------------------------------------------------------------------ Firebase (REST, service account)
+class DB:
+    def __init__(self):
+        raw = os.environ.get('FIREBASE_SA_JSON', '')
+        if not raw:
+            raise SystemExit('FIREBASE_SA_JSON is not set.')
+        from google.oauth2 import service_account
+        import google.auth.transport.requests
+        self.cred = service_account.Credentials.from_service_account_info(json.loads(raw), scopes=[
+            'https://www.googleapis.com/auth/firebase.database', 'https://www.googleapis.com/auth/userinfo.email'])
+        self._req = google.auth.transport.requests.Request()
+
+    def _tok(self):
+        if not self.cred.valid:
+            self.cred.refresh(self._req)
+        return self.cred.token
+
+    def get(self, path):
+        r = requests.get(f'{DB_URL}/{path}.json', params={'access_token': self._tok()}, timeout=30); r.raise_for_status()
+        return r.json()
+
+    def patch(self, path, body):
+        r = requests.patch(f'{DB_URL}/{path}.json', params={'access_token': self._tok()}, data=json.dumps(body), timeout=30); r.raise_for_status()
+
+    def put(self, path, body):
+        r = requests.put(f'{DB_URL}/{path}.json', params={'access_token': self._tok()}, data=json.dumps(body), timeout=30); r.raise_for_status()
+
+
+# ------------------------------------------------------------------ make the video
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+def serve():
+    socketserver.ThreadingTCPServer.allow_reuse_address = True
+    httpd = socketserver.ThreadingTCPServer(('127.0.0.1', PORT), functools.partial(QuietHandler, directory=ROOT))
+    httpd.daemon_threads = True
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd
+
+
+def chrome_bin():
+    for b in ('google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'):
+        if shutil.which(b):
+            return b
+    raise SystemExit('Google Chrome is not installed.')
+
+
+class Chrome:
+    """Headless Chrome over the DevTools protocol (own profile, closed with Browser.close)."""
+    BLOCK = 'MAP *.firebasedatabase.app 127.0.0.1, MAP *.firebaseio.com 127.0.0.1, MAP pagead2.googlesyndication.com 127.0.0.1, MAP *.doubleclick.net 127.0.0.1'
+
+    def __init__(self, port=9351):
+        self.prof = tempfile.mkdtemp(prefix='kq-social-chrome-')
+        self.p = subprocess.Popen([chrome_bin(), '--headless=new', '--no-sandbox', '--hide-scrollbars', '--user-data-dir=' + self.prof,
+                                   '--remote-debugging-port=%d' % port, '--autoplay-policy=no-user-gesture-required',
+                                   '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
+                                   '--disable-backgrounding-occluded-windows', '--window-size=1280,900',
+                                   '--host-resolver-rules=' + self.BLOCK, 'about:blank'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        tabs = None
+        for _ in range(80):
+            try:
+                tabs = json.load(urllib.request.urlopen('http://127.0.0.1:%d/json' % port)); break
+            except Exception:
+                time.sleep(0.25)
+        if not tabs:
+            self.close(); raise RuntimeError('Chrome did not start')
+        self.ws = websocket.create_connection([t for t in tabs if t['type'] == 'page'][0]['webSocketDebuggerUrl'], suppress_origin=True, timeout=600)
+        self.i = 0
+
+    def cmd(self, method, **params):
+        self.i += 1; mid = self.i
+        self.ws.send(json.dumps({'id': mid, 'method': method, 'params': params}))
+        while True:
+            m = json.loads(self.ws.recv())
+            if m.get('id') == mid:
+                if 'error' in m:
+                    raise RuntimeError('%s: %s' % (method, m['error']))
+                return m.get('result', {})
+
+    def js(self, expr, wait=False):
+        r = self.cmd('Runtime.evaluate', expression=expr, awaitPromise=wait, returnByValue=True)
+        if r.get('exceptionDetails'):
+            d = r['exceptionDetails']
+            raise RuntimeError((d.get('exception') or {}).get('description') or d.get('text') or 'page error')
+        return r.get('result', {}).get('value')
+
+    def close(self):
+        try:
+            self.cmd('Browser.close')
+        except Exception:
+            pass
+        try:
+            self.p.wait(15)
+        except Exception:
+            self.p.kill()
+        shutil.rmtree(self.prof, ignore_errors=True)
+
+
+def make_video(opts):
+    os.makedirs(OUT_DIR, exist_ok=True)
+    raw, out = os.path.join(OUT_DIR, 'raw.mp4'), os.path.join(OUT_DIR, 'out.mp4')
+    httpd = serve(); c = None
+    try:
+        c = Chrome()
+        c.cmd('Page.enable'); c.cmd('Runtime.enable')
+        c.cmd('Page.bringToFront'); c.cmd('Emulation.setFocusEmulationEnabled', enabled=True)
+        c.cmd('Page.navigate', url='http://127.0.0.1:%d/admin/index.html' % PORT)
+        for _ in range(120):
+            time.sleep(0.5)
+            if c.js('typeof window.KQAuto === "function"'):
+                break
+        else:
+            raise RuntimeError('Instagram Studio did not load')
+        log('🎬 Making the Reel:', opts['cat'], 'level', opts['level'], '(about 40 s)…')
+        info = c.js('KQAuto(%s)' % json.dumps(opts), wait=True)
+        size = int(info['size'])
+        with open(raw, 'wb') as f:   # copy out in 2 MB pieces (one big message stalls)
+            for a in range(0, size, 2 * 1024 * 1024):
+                js = ('window.__reelBlob.slice(%d,%d).arrayBuffer().then(b=>{let s="";const u=new Uint8Array(b);'
+                      'for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)})') % (a, a + 2 * 1024 * 1024)
+                f.write(base64.b64decode(c.js(js, wait=True)))
+    finally:
+        if c:
+            c.close()
+        httpd.shutdown()
+    log('   recorded %.1f MB (%s)' % (size / 1e6, info.get('mime')))
+    if shutil.which('ffmpeg'):
+        # H.264 + AAC, 30 fps, faststart: what Instagram Reels and YouTube Shorts both want
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p',
+                        '-r', '30', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', out], check=True)
+    else:
+        log('   ⚠️ ffmpeg not installed: keeping the raw recording'); shutil.copy(raw, out)
+    log('   video ready: %s (%.1f MB)' % (out, os.path.getsize(out) / 1e6))
+    return out, info
+
+
+# ------------------------------------------------------------------ Instagram (Instagram API with Instagram Login)
+def ig_base(tok):
+    return 'https://graph.instagram.com' if tok.startswith('IG') else 'https://graph.facebook.com'
+
+
+def ig(tok, method, path, **params):
+    url = '%s/%s/%s' % (ig_base(tok), GV, path)
+    h = {'Authorization': 'Bearer ' + tok}
+    r = requests.get(url, params=params, headers=h, timeout=60) if method == 'GET' else requests.post(url, data=params, headers=h, timeout=60)
+    j = r.json() if r.content else {}
+    if r.status_code >= 300 or 'error' in j:
+        raise RuntimeError('Instagram: ' + ((j.get('error') or {}).get('message') or 'HTTP %d' % r.status_code))
+    return j
+
+
+def ig_refresh(db, sec):
+    """Long-lived Instagram tokens last 60 days; refresh every 7 days so they never run out."""
+    tok = sec.get('igToken', '')
+    if not tok.startswith('IG') or time.time() * 1000 - (sec.get('igTokenAt') or 0) < 7 * 86400000:
+        return tok
+    try:
+        r = requests.get('https://graph.instagram.com/refresh_access_token', params={'grant_type': 'ig_refresh_token', 'access_token': tok}, timeout=30).json()
+        if r.get('access_token'):
+            now = int(time.time() * 1000)
+            db.patch('socialSecret', {'igToken': r['access_token'], 'igTokenAt': now})
+            db.patch('social/meta', {'igTokenExp': now + int(r.get('expires_in', 5184000)) * 1000})
+            log('   Instagram token refreshed (valid 60 more days)')
+            return r['access_token']
+        log('   ⚠️ Instagram token refresh failed:', r.get('error', {}).get('message', r))
+    except Exception as e:
+        log('   ⚠️ Instagram token refresh failed:', e)
+    return tok
+
+
+def post_instagram(db, sec, video, caption):
+    tok, user = ig_refresh(db, sec), str(sec.get('igUser') or '')
+    if not tok or not user:
+        raise RuntimeError('Instagram is not connected: add the Instagram user ID and token in admin → Auto-post.')
+    c = ig(tok, 'POST', user + '/media', media_type='REELS', upload_type='resumable', caption=caption[:2200], share_to_feed='true', thumb_offset='0')
+    size = os.path.getsize(video)
+    with open(video, 'rb') as f:
+        r = requests.post('https://rupload.facebook.com/ig-api-upload/%s/%s' % (GV, c['id']), data=f, timeout=600,
+                          headers={'Authorization': 'OAuth ' + tok, 'offset': '0', 'file_size': str(size), 'Content-Type': 'application/octet-stream'})
+    if r.status_code >= 300 or not (r.json() if r.content else {}).get('success'):
+        raise RuntimeError('Instagram video upload failed (HTTP %d): %s' % (r.status_code, r.text[:200]))
+    for _ in range(60):   # Instagram processes the video (usually 30–90 s)
+        time.sleep(10)
+        st = ig(tok, 'GET', c['id'], fields='status_code,status')
+        code = st.get('status_code', 'IN_PROGRESS')
+        if code == 'FINISHED':
+            pub = ig(tok, 'POST', user + '/media_publish', creation_id=c['id'])
+            link = ''
+            try:
+                link = ig(tok, 'GET', pub['id'], fields='permalink').get('permalink', '')
+            except Exception:
+                pass
+            return {'ok': True, 'id': pub['id'], 'link': link}
+        if code in ('ERROR', 'EXPIRED'):
+            raise RuntimeError('Instagram could not process the video: ' + str(st.get('status') or code))
+    raise RuntimeError('Instagram was still processing the video after 10 minutes.')
+
+
+# ------------------------------------------------------------------ YouTube (Data API v3)
+def yt_token(sec):
+    cid, cs, rt = sec.get('ytClientId'), sec.get('ytClientSecret'), sec.get('ytRefresh')
+    if not (cid and cs and rt):
+        raise RuntimeError('YouTube is not connected: admin → Auto-post → Connect YouTube.')
+    r = requests.post('https://oauth2.googleapis.com/token', data={'client_id': cid, 'client_secret': cs, 'refresh_token': rt, 'grant_type': 'refresh_token'}, timeout=30).json()
+    if not r.get('access_token'):
+        raise RuntimeError('YouTube sign-in failed: %s %s (connect YouTube again in admin → Auto-post)' % (r.get('error', ''), r.get('error_description', '')))
+    return r['access_token']
+
+
+def post_youtube(sec, settings, video, meta):
+    tok = yt_token(sec)
+    body = {'snippet': {'title': meta['title'], 'description': meta['description'], 'tags': meta['tags'], 'categoryId': '27',
+                        'defaultLanguage': 'en', 'defaultAudioLanguage': 'en'},
+            'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': True, 'embeddable': True}}
+    size = os.path.getsize(video)
+    r = requests.post('https://www.googleapis.com/upload/youtube/v3/videos', params={'uploadType': 'resumable', 'part': 'snippet,status'},
+                      headers={'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json; charset=UTF-8',
+                               'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': str(size)}, data=json.dumps(body), timeout=60)
+    if r.status_code >= 300 or 'Location' not in r.headers:
+        raise RuntimeError('YouTube: ' + yt_err(r))
+    with open(video, 'rb') as f:
+        u = requests.put(r.headers['Location'], data=f, headers={'Authorization': 'Bearer ' + tok, 'Content-Type': 'video/mp4'}, timeout=900)
+    if u.status_code >= 300:
+        raise RuntimeError('YouTube upload: ' + yt_err(u))
+    v = u.json(); vid = v['id']; out = {'ok': True, 'id': vid, 'link': 'https://youtube.com/shorts/' + vid,
+                                       'privacy': (v.get('status') or {}).get('privacyStatus', '')}
+    pl = (settings.get('playlist') or '').strip()
+    if pl:
+        p = requests.post('https://www.googleapis.com/youtube/v3/playlistItems', params={'part': 'snippet'}, headers={'Authorization': 'Bearer ' + tok},
+                          json={'snippet': {'playlistId': pl, 'resourceId': {'kind': 'youtube#video', 'videoId': vid}}}, timeout=30)
+        if p.status_code >= 300:
+            out['playlistErr'] = yt_err(p)
+    return out
+
+
+def yt_err(r):
+    try:
+        e = r.json().get('error', {})
+        return '%s (%s)' % (e.get('message', ''), ','.join(x.get('reason', '') for x in e.get('errors', [])))
+    except Exception:
+        return 'HTTP %d' % r.status_code
+
+
+def yt_meta(info):
+    cat, lvl, code = CAT_NAME.get(info['cat'], info['cat'].title()), info['levelName'], info['code']
+    title = 'Can your kid answer this? 🤔 %s Quiz for %s #Shorts' % (cat, lvl)
+    opts = '\n'.join('%s) %s' % ('ABCD'[i], o) for i, o in enumerate(info.get('options') or []))
+    link = APP_LINK + '?s=yt&m=short&p=' + code
+    desc = ('🧠 Quiz of the Day for %s: %s\n\n%s\n\n%s\n\n⏰ Wait for the answer at the end!\n\n'
+            '📲 Kids Quiz – free learning app for LKG to Class 5 (stories, rhymes, quizzes, Olympiad).\n'
+            'Search "Kids Quiz LKG to Class 5" on Google Play or open: %s\n\n'
+            '🔒 No chat, no real money, child-safe ads.\n\n#Shorts #KidsQuiz #KidsLearning #%sQuiz #QuizForKids') % (
+        lvl, cat, info['question'], opts, link, re.sub(r'\W', '', cat))
+    tags = ['kids quiz', 'quiz for kids', cat.lower() + ' quiz', lvl.lower() + ' quiz', 'kids learning', 'learning app', 'LKG UKG', 'class 1 to 5', 'shorts']
+    return {'title': title[:100], 'description': desc[:4900], 'tags': tags}
+
+
+# ------------------------------------------------------------------ main
+def main():
+    dry, force = '--dry-run' in sys.argv, '--force' in sys.argv
+    now = dt.datetime.now(IST); day = now.strftime('%Y-%m-%d')
+    db = None if dry and not os.environ.get('FIREBASE_SA_JSON') else DB()
+    settings = dict(DEFAULTS, **((db.get('social/settings') if db else None) or {}))
+    if not settings.get('enabled') and not force and not dry:
+        log('Auto-post is switched off (admin → Auto-post). Nothing to do.'); return
+    done = (db.get('social/log/' + day) if db else None) or {}
+    want_ig = settings.get('instagram') and not (done.get('ig') or {}).get('ok')
+    want_yt = settings.get('youtube') and not (done.get('yt') or {}).get('ok')
+    if not (want_ig or want_yt) and not dry:
+        log('Already posted today (%s). Nothing to do.' % day); return
+
+    # today's subject and class: walk through the chosen lists so every day is different
+    cats = [c for c in settings.get('cats') or DEFAULTS['cats'] if c in CAT_NAME] or DEFAULTS['cats']
+    levels = [int(l) for l in (settings.get('levels') or DEFAULTS['levels'])] or DEFAULTS['levels']
+    n = (now.date() - dt.date(2026, 1, 1)).days
+    used = list(((db.get('social/used') if db else None) or {}).values())
+    opts = {'cat': cats[n % len(cats)], 'level': levels[(n // len(cats) + n) % len(levels)], 'theme': THEMES[n % len(THEMES)],
+            'music': settings.get('music') or 'pop', 'cast': 'squad', 'games': True, 'voice': False,
+            'used': [u.get('k', '') for u in used if isinstance(u, dict)][-400:]}
+    if done.get('video'):   # a run earlier today made a video but a platform failed: use a fresh one, same topic
+        opts.update({k: done['video'][k] for k in ('cat', 'level') if k in done['video']})
+
+    video, info = make_video(opts)
+    log('   question:', info['question'], '→', info['answer'])
+    if dry:
+        log('Dry run: nothing posted. Caption:\n' + info['caption']); log('YouTube:', json.dumps(yt_meta(info), ensure_ascii=False, indent=1)); return
+
+    sec = db.get('socialSecret') or {}
+    entry = {'at': int(time.time() * 1000), 'video': {'cat': info['cat'], 'level': info['level'], 'q': info['question'][:140], 'a': info['answer'][:60], 'code': info['code']}}
+    if want_ig:
+        try:
+            entry['ig'] = post_instagram(db, sec, video, info['caption']); log('✅ Instagram:', entry['ig'].get('link'))
+            db.put('promo/posts/' + info['code'], {'t': {'.sv': 'timestamp'}, 'title': info['title'], 'kind': 'reel', 'permalink': entry['ig'].get('link', ''),
+                                                    'link': APP_LINK + '?s=ig&m=reel&p=' + info['code'], 'auto': True})
+        except Exception as e:
+            entry['ig'] = {'ok': False, 'err': str(e)[:300]}; log('❌ Instagram:', e)
+    if want_yt:
+        try:
+            entry['yt'] = post_youtube(sec, settings, video, yt_meta(info)); log('✅ YouTube:', entry['yt'].get('link'), entry['yt'].get('privacy'))
+        except Exception as e:
+            entry['yt'] = {'ok': False, 'err': str(e)[:300]}; log('❌ YouTube:', e)
+    db.patch('social/log/' + day, entry)
+    if (entry.get('ig') or {}).get('ok') or (entry.get('yt') or {}).get('ok'):
+        db.put('social/used/' + hashlib.sha1(info['key'].encode()).hexdigest()[:12], {'k': info['key'], 'd': day})
+    failed = [p for p in ('ig', 'yt') if p in entry and not entry[p].get('ok')]
+    if failed:
+        sys.exit('Failed: ' + ', '.join(failed))
+
+
+if __name__ == '__main__':
+    main()

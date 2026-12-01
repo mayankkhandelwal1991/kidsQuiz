@@ -258,3 +258,50 @@ Children's app (Play Families): keep messages friendly and useful — no ads or 
 - **Ranking**: per test, the teacher switches "🏆 Ranking: shown/hidden" (`tasks/<code>/<id>/pub`). Students then see who came first (best score, then who finished first).
 - **New test notification**: the app (1.0.15+) checks the child's classes every ~3 hours (`ClassWatch.kt`, public `tasks/<code>` read) and shows "📝 New test from Mrs Sharma". No server needed. On home a "🔔 New test" banner shows too.
 - **Rules**: publish `admin/firebase-rules.proposed.json` (adds `teachers`, `tdir`, `classes/<code>/tn`, `classes/<code>/requests`, `tasks/.../pub`).
+
+## 📅 Daily auto-post — Instagram Reel + YouTube Short at 4 PM (`admin/social.html`)
+
+Every day at **4:00 PM India time** (10:30 UTC) the GitHub Actions job
+`.github/workflows/social-daily.yml` runs `tools/social/daily_post.py`:
+
+1. serves this repo on localhost and opens Instagram Studio (`admin/index.html`) in headless
+   Chrome, then calls `KQAuto()` → the same quiz Reel as the Studio's **Make video** button
+   (hook → question + countdown → answer → gameplay → "Download free");
+2. ffmpeg turns it into H.264 + AAC MP4;
+3. posts it to **Instagram** as a Reel (resumable upload, no media repo needed) and to
+   **YouTube** as a Short (Education, *made for kids*, public, optional playlist);
+4. writes `social/log/<day>` (shown on the page) and `promo/posts/<code>` (Studio → History clicks).
+
+Subjects and classes take turns day by day; a question is never posted twice (`social/used`).
+Running it again the same day only redoes the platform that failed. The video of each run is kept
+for 7 days under the run's **Artifacts** (Actions tab).
+
+Firebase:
+
+| Path | Who writes | Who reads |
+|---|---|---|
+| `social/settings` | admin page | admin page, job |
+| `social/meta` (connected accounts, token dates) | admin page, job | admin page |
+| `social/log/<day>`, `social/used` | job | admin page |
+| `socialSecret` (Instagram + YouTube tokens) | admin page (write-only) | **only the job** (service account) |
+
+Rules (next to "promo"):
+```
+"social": { ".read": "<ADMIN>", ".write": "<ADMIN>" },
+"socialSecret": { ".read": false, ".write": "<ADMIN>" },
+```
+
+One-time setup (also on the page under **One-time setup**):
+1. GitHub secret `FIREBASE_SA_JSON` (the same one the Play stats import uses).
+2. Publish the two rules above.
+3. **Instagram:** Meta app → Instagram → API setup with Instagram login → Generate token for
+   @kidsgames_quiz → paste on the page → **Check & save**. The job refreshes it weekly (60-day tokens).
+4. **YouTube:** Google Cloud → enable *YouTube Data API v3* → Google Auth Platform: External,
+   test user = your account, **Publish app** (In production; in *Testing* the refresh token dies
+   after 7 days) → Clients → **Web application** with JavaScript origin
+   `https://mayankkhandelwal1991.github.io` → client ID + secret on the page → **Connect YouTube**
+   (pick the Kids Game Quiz channel; "app isn't verified" → Advanced → Continue).
+5. **YouTube audit:** uploads from an unaudited API project are forced **private**. Fill in the
+   free *YouTube API Services audit* form once; until it is approved, make each Short public in
+   YouTube Studio (the page marks them "(private)").
+6. Switch **On**. Test now: Actions → *Daily Reel* → Run workflow (tick *dry run* to only make the video).

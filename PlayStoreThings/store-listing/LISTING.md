@@ -104,15 +104,16 @@ Put each caption at the top of its screenshot (big, 2 lines max). Screens to cap
 
 ## What's new (release notes, max 500 characters)
 
+For 1.0.15 (17):
+
 ```
-👨‍👩‍👧 New for parents: weekly progress report you can share on WhatsApp
-🎯 3 quick questions, then a daily plan made for your child
-📖 Stories told like a storyteller, rhymes with their own music
-🐄 Real animal sounds in the "Who says?" quiz
-🏫 Teachers: share a class code on WhatsApp and see homework results
-🎓 Certificates after a great quiz or a story
-🎁 Invite a family: both get bonus coins
-🏠 A simpler home: five big cards
+🏫 Teacher mode: make classes, set quizzes and stories, see results and rankings
+🙋 Children find their teacher by name and join up to 10 classes
+🆕 New class tests appear on home, with a notification
+🔔 Notifications for news, reminders, homework and the weekly report (parents can turn them off)
+📊 Tap the weekly notification to open your child's report
+🧭 New bottom bar: Home, Quiz, Stories, Games, Skills, Leaders
+⏸️ App and voice pause when you leave; stories carry on when you come back
 ```
 
 ## Store settings

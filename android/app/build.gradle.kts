@@ -31,6 +31,12 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // Put the native libraries' symbol tables into the .aab so Play
+            // can read crash/ANR stack traces in native code (Unity Ads,
+            // androidx). Needs the NDK installed (SDK Manager -> SDK Tools).
+            ndk {
+                debugSymbolLevel = "SYMBOL_TABLE"
+            }
         }
     }
     compileOptions {

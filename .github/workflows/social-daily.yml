@@ -1,0 +1,50 @@
+# Daily at 4:00 PM India time: make a quiz Reel with Instagram Studio and post it
+# on Instagram (Reel) and YouTube (Short). Settings, accounts and history:
+# admin -> 📅 Auto-post (admin/social.html). Setup: admin/README-admin.md -> "Daily auto-post".
+name: Daily Reel (Instagram + YouTube)
+
+on:
+  schedule:
+    - cron: "30 10 * * *"     # 10:30 UTC = 4:00 PM IST (GitHub may start it a few minutes late)
+  workflow_dispatch:          # Actions tab -> "Run workflow": post now
+    inputs:
+      dry_run:
+        description: "Only make the video (download it from the run), post nothing"
+        type: boolean
+        default: false
+      force:
+        description: "Post even if auto-post is switched off"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: social-daily
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet google-auth==2.35.0 requests==2.32.3 websocket-client==1.8.0
+      - name: Make the video and post it
+        env:
+          FIREBASE_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: python tools/social/daily_post.py ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.force && '--force' || '' }}
+      - name: Keep the video (Actions run -> Artifacts)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-reel
+          path: /tmp/kq-social/out.mp4
+          if-no-files-found: ignore
+          retention-days: 7

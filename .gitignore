@@ -28,3 +28,6 @@ __pycache__/
 *.jks
 *.keystore
 PlayStoreThings/password
+
+# Play publishing service-account key (tools/play-publish) — kept in ~/keystores/kidsquiz/
+play-publisher*.json

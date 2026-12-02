@@ -136,7 +136,7 @@
       '<div class="card"><div class="hero"><button type="button" class="sw' + (S.enabled ? ' on' : '') + '" id="onoff" aria-label="Auto-post on or off"></button>' +
         '<div class="txt"><div class="big">' + (S.enabled ? 'On — posts every day (weekdays 5:30 PM · weekends 10:30 AM)' : 'Off') + '</div>' +
         '<div class="muted">' + (S.enabled ? 'Next post: ' + nextRun() + ' (India time) · ' + [S.instagram && '📸 Instagram Reel', S.youtube && '▶️ YouTube Short'].filter(Boolean).join(' + ') : 'Switch on to post one quiz video every day (weekdays 5:30 PM, weekends 10:30 AM India time).') + '</div>' +
-        '<div class="small muted" style="margin-top:4px">Times picked for kids and parents: weekdays just before the after-school peak (6–8 PM), weekends before the morning peak (10:30 AM–1 PM). GitHub can start the job up to ~20 minutes late.</div></div></div></div>' +
+        '<div class="small muted" style="margin-top:4px">Times picked for kids and parents: weekdays just before the after-school peak (6–8 PM), weekends before the morning peak (10:30 AM–1 PM). GitHub can start the job late or skip it: a backup run an hour later posts if the first one did not.</div></div></div></div>' +
 
       '<div class="card"><h2>🎬 What to post</h2><p class="muted small" style="margin:0">Each day: one quiz Reel made by Instagram Studio (question → countdown → answer → games → “Download free”). Subjects and classes take turns, and a question is never posted twice.</p>' +
         '<span class="lbl">Post on</span>' + chips('plat', [['instagram', '📸 Instagram (Reel)'], ['youtube', '▶️ YouTube (Short)']], (v) => S[v]) +

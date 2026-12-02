@@ -264,6 +264,7 @@ Children's app (Play Families): keep messages friendly and useful — no ads or 
 Every day — **Mon–Fri 5:30 PM** (12:00 UTC) and **Sat–Sun 10:30 AM** (05:00 UTC) India time, just before
 the kids' peak (after school 6–8 PM, weekend mornings) — the GitHub Actions job
 `.github/workflows/social-daily.yml` runs `tools/social/daily_post.py`:
+A backup run an hour later (6:30 PM / 11:30 AM IST) covers a late, skipped or failed run; it does nothing if today’s post is already done.
 
 1. serves this repo on localhost and opens Instagram Studio (`admin/index.html`) in headless
    Chrome, then calls `KQAuto()` → the same quiz Reel as the Studio's **Make video** button

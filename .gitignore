@@ -23,3 +23,8 @@ PlayStoreThings/store-listing/video/
 client_secret_*.json
 chrome-prof-*/
 __pycache__/
+
+# Signing key + its password: kept outside the repo in ~/keystores/kidsquiz/ (never commit)
+*.jks
+*.keystore
+PlayStoreThings/password

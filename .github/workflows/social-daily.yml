@@ -1,12 +1,16 @@
-# Daily at 4:00 PM India time: make a quiz Reel with Instagram Studio and post it
-# on Instagram (Reel) and YouTube (Short). Settings, accounts and history:
-# admin -> 📅 Auto-post (admin/social.html). Setup: admin/README-admin.md -> "Daily auto-post".
+# Daily: make a quiz Reel with Instagram Studio and post it on Instagram (Reel) and YouTube (Short).
+# Mon–Fri 5:30 PM, Sat–Sun 10:30 AM India time, with a backup run an hour later.
+# Settings, accounts and history: admin -> 📅 Auto-post (admin/social.html). Setup: admin/README-admin.md -> "Daily auto-post".
 name: Daily Reel (Instagram + YouTube)
 
 on:
   schedule:
     - cron: "0 12 * * 1-5"    # Mon–Fri 12:00 UTC = 5:30 PM IST (before the after-school peak)
     - cron: "0 5 * * 0,6"     # Sat–Sun 05:00 UTC = 10:30 AM IST (weekend-morning peak)
+    # Backup an hour later, in case GitHub starts the run above late, skips it, or it fails:
+    # the script does nothing when today's post is already done, and only retries a platform that failed.
+    - cron: "0 13 * * 1-5"    # Mon–Fri 13:00 UTC = 6:30 PM IST
+    - cron: "0 6 * * 0,6"     # Sat–Sun 06:00 UTC = 11:30 AM IST
   workflow_dispatch:          # Actions tab -> "Run workflow": post now
     inputs:
       dry_run:
@@ -40,7 +44,7 @@ jobs:
       - name: Make the video and post it
         env:
           FIREBASE_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
-        run: python tools/social/daily_post.py ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.force && '--force' || '' }}
+        run: python tools/social/daily_post.py ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.dry_run && '' || '' }}${{ inputs.force && '--force' || '' }}
       - name: Keep the video (Actions run -> Artifacts)
         if: always()
         uses: actions/upload-artifact@v4

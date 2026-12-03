@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<link rel="icon" href="../../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../../images/favicon/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../images/favicon/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Word Join</title>
+<style>
+.wj-eq { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; font-size: 30px; font-weight: 800; color: #9a3412; }
+.wj-p { min-width: 58px; padding: 4px 12px; border-radius: 16px; background: #ffedd5; box-shadow: 0 4px 0 #fed7aa; }
+.wj-p.q { background: #fff; border: 3px dashed #fb923c; box-shadow: none; color: #fb923c; }
+.wj-p.ok { background: #dcfce7; color: #15803d; border: 3px solid #22c55e; animation: wkPop .3s; }
+.wj-word { min-height: 40px; font-size: 26px; font-weight: 800; color: #15803d; letter-spacing: .04em; }
+.wj-opts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.wj-o { min-width: 92px; border: none; border-radius: 18px; padding: 8px 16px; font: 800 26px 'Baloo 2', sans-serif; color: #fff; cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,.2); }
+.wj-o:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
+.wj-o.no { background: #cbd5e1 !important; color: #64748b; box-shadow: none; }
+</style>
+</head><body>
+<script src="../threed/kq3d.js?v=20261202a"></script>
+<script src="../ads.js?v=20261127a"></script>
+<script src="wordkit.js?v=20261203a"></script>
+<script>
+/* Word Join — join two parts to make the word in the picture.
+   LKG/UKG: sounds (c + at = cat) · Class 1–2: compound words (sun + flower) and
+   endings · Class 3–5: prefixes and suffixes (un + happy, hope + ful).
+   An item is [first part, second part, picture, clue, [2 wrong parts], which part is hidden (default 1)].
+   The clue decides the meaning, so a wrong part may make another real word (hopeful / hopeless). */
+const DATA = {
+  0: [ // LKG
+    [['c', 'at', '🐱', 'It says meow', ['un', 'ip']], ['d', 'og', '🐶', 'It says woof', ['ip', 'un']], ['s', 'un', '☀️', 'It shines in the sky', ['ig', 'ot']], ['b', 'us', '🚌', 'It takes you to school', ['ip', 'od']], ['h', 'en', '🐔', 'It lays eggs', ['ox', 'ib']], ['p', 'ig', '🐷', 'A pink farm animal', ['un', 'og']], ['b', 'at', '🦇', 'It flies at night', ['ul', 'op']]],
+    [['c', 'ow', '🐄', 'It gives us milk', ['ib', 'ex']], ['b', 'ee', '🐝', 'It makes honey', ['ox', 'al']], ['b', 'ed', '🛏️', 'You sleep on it', ['ug', 'ix']], ['h', 'at', '🎩', 'You wear it on your head', ['ud', 'ix']], ['f', 'ox', '🦊', 'A clever animal with a bushy tail', ['ab', 'el']], ['m', 'ap', '🗺️', 'It shows places', ['ob', 'ek']]],
+    [['f', 'ish', '🐟', 'It lives in water', ['ump', 'ock']], ['d', 'uck', '🦆', 'It says quack', ['ilk', 'ong']], ['c', 'ake', '🎂', 'We eat it on birthdays', ['ent', 'ill']], ['b', 'all', '⚽', 'You kick it', ['ilm', 'ost']], ['st', 'ar', '⭐', 'It twinkles at night', ['ib', 'ud']], ['tr', 'ee', '🌳', 'It has leaves', ['oo', 'ub']]]
+  ],
+  '-1': [ // UKG
+    [['fr', 'og', '🐸', 'It jumps and croaks', ['ab', 'im']], ['m', 'oon', '🌙', 'We see it at night', ['eel', 'ank']], ['k', 'ite', '🪁', 'It flies in the wind', ['oat', 'ump']], ['l', 'ion', '🦁', 'King of the jungle', ['oat', 'emp']], ['b', 'ear', '🐻', 'A big furry animal', ['ilk', 'ump']], ['sh', 'ip', '🚢', 'It sails on the sea', ['ab', 'ux']]],
+    [['tr', 'ain', '🚂', 'It runs on tracks', ['ock', 'ilm']], ['cl', 'ock', '⏰', 'It shows the time', ['ub', 'ent']], ['sn', 'ake', '🐍', 'It crawls and hisses', ['ilk', 'ord']], ['dr', 'um', '🥁', 'Beat it: dum dum!', ['ilk', 'ag']], ['pl', 'ane', '✈️', 'It flies in the sky', ['ost', 'ib']], ['gr', 'apes', '🍇', 'Small fruits in a bunch', ['ilks', 'omps']]],
+    [['ap', 'ple', '🍎', 'A red fruit', ['tle', 'gon']], ['ti', 'ger', '🐯', 'A big cat with stripes', ['bon', 'sel']], ['ze', 'bra', '🦓', 'Black and white stripes', ['nik', 'pol']], ['man', 'go', '🥭', 'The king of fruits', ['tep', 'lun']], ['le', 'mon', '🍋', 'A sour yellow fruit', ['dun', 'pik']], ['pan', 'da', '🐼', 'A black and white bear', ['rol', 'mi']]]
+  ],
+  1: [ // Class 1
+    [['sun', 'flower', '🌻', 'A tall yellow flower', ['chair', 'cup']], ['rain', 'bow', '🌈', 'Seven colours in the sky', ['pen', 'shoe']], ['foot', 'ball', '⚽', 'A game played by kicking', ['cake', 'door']], ['butter', 'fly', '🦋', 'An insect with colourful wings', ['box', 'hat']], ['cup', 'cake', '🧁', 'A small cake', ['ball', 'fish']], ['snow', 'man', '⛄', 'Made of snow in winter', ['cup', 'pen']]],
+    [['tooth', 'brush', '🪥', 'We clean our teeth with it', ['cake', 'ball']], ['bed', 'room', '🛏️', 'The room where you sleep', ['fish', 'cup']], ['pop', 'corn', '🍿', 'A snack we eat at the movies', ['bell', 'hat']], ['water', 'melon', '🍉', 'A big green fruit, red inside', ['cup', 'box']], ['pan', 'cake', '🥞', 'Flat cakes eaten with honey', ['shoe', 'bell']], ['mail', 'box', '📮', 'We post letters in it', ['cake', 'fish']]],
+    [['grand', 'mother', '👵', 'Your mother’s or father’s mother', ['ball', 'cup']], ['lady', 'bug', '🐞', 'A red insect with black spots', ['box', 'pen']], ['note', 'book', '📓', 'We write in it', ['cake', 'fish']], ['air', 'plane', '✈️', 'It flies people across the sky', ['cup', 'bell']], ['fire', 'works', '🎆', 'Colourful lights in the sky at Diwali', ['cake', 'book']], ['sun', 'glasses', '🕶️', 'They protect your eyes from the sun', ['bell', 'book']]]
+  ],
+  2: [ // Class 2
+    [['hand', 'bag', '👜', 'A bag you carry in your hand', ['fish', 'cup']], ['head', 'phones', '🎧', 'You listen to music with them', ['ball', 'cake']], ['skate', 'board', '🛹', 'A board with wheels', ['fish', 'bell']], ['basket', 'ball', '🏀', 'A game where you throw a ball into a hoop', ['cup', 'pen']], ['key', 'board', '⌨️', 'You type on it', ['cake', 'fish']], ['sea', 'shell', '🐚', 'You find it on the beach', ['cup', 'book']]],
+    [['teach', 'er', '📚', 'Someone who teaches', ['ful', 'ness']], ['paint', 'er', '🎨', 'Someone who paints', ['less', 'ful']], ['sing', 'er', '🎤', 'Someone who sings', ['ness', 'ful']], ['help', 'ful', '🤝', 'Always ready to help', ['ness', 'ly']], ['kind', 'ness', '💝', 'Being kind', ['ful', 'less']], ['care', 'ful', '⚠️', 'Taking care', ['ness', 'ly']]],
+    [['class', 'room', '🏫', 'Where we study at school', ['ful', 'cake']], ['hand', 'shake', '🤝', 'Holding hands to say hello', ['bell', 'pen']], ['bed', 'time', '🛌', 'The time to go to sleep', ['fish', 'cake']], ['home', 'work', '📝', 'School work done at home', ['ball', 'cup']], ['out', 'side', '🌳', 'Not inside', ['cake', 'fish']], ['rain', 'coat', '🧥', 'It keeps you dry in the rain', ['cup', 'bell']]]
+  ],
+  3: [ // Class 3
+    [['un', 'happy', '😞', 'Not happy', ['re', 'pre'], 0], ['re', 'write', '✍️', 'Write again', ['un', 'dis'], 0], ['dis', 'like', '👎', 'Not like', ['re', 'pre'], 0], ['un', 'lock', '🔓', 'Open with a key', ['dis', 'pre'], 0], ['re', 'fill', '🫗', 'Fill again', ['un', 'dis'], 0], ['pre', 'view', '👀', 'See before others', ['dis', 'un'], 0]],
+    [['hope', 'ful', '🤞', 'Full of hope', ['less', 'ness']], ['fear', 'less', '🦸', 'Without any fear', ['ful', 'ness']], ['dark', 'ness', '🌑', 'Being dark', ['ful', 'less']], ['quick', 'ly', '⚡', 'In a quick way', ['ness', 'ful']], ['colour', 'ful', '🌈', 'Full of colours', ['less', 'ly']], ['pain', 'ful', '🤕', 'Full of pain; it hurts', ['less', 'ness']]],
+    [['water', 'fall', '🏞️', 'Water falling from a cliff', ['melon', 'proof']], ['sun', 'rise', '🌅', 'When the sun comes up', ['set', 'flower']], ['moon', 'light', '🌙', 'Light from the moon', ['walk', 'stone']], ['foot', 'print', '👣', 'A mark left by a foot', ['ball', 'path']], ['rain', 'drop', '💧', 'One single bit of rain', ['bow', 'coat']], ['honey', 'bee', '🐝', 'An insect that makes honey', ['moon', 'comb']]]
+  ],
+  4: [ // Class 4
+    [['im', 'possible', '🚫', 'Not possible', ['un', 'dis'], 0], ['mis', 'spell', '❌', 'Spell wrongly', ['dis', 're'], 0], ['in', 'correct', '✖️', 'Not correct', ['un', 'dis'], 0], ['dis', 'agree', '🙅', 'Not agree', ['un', 'mis'], 0], ['over', 'sleep', '😴', 'Sleep for too long', ['under', 're'], 0], ['inter', 'national', '🌐', 'Between nations', ['un', 'super'], 0]],
+    [['enjoy', 'ment', '🎡', 'The feeling of enjoying', ['ful', 'ly']], ['comfort', 'able', '🛋️', 'Giving comfort', ['ment', 'ness']], ['friend', 'ship', '🤝', 'Being friends', ['ment', 'able']], ['child', 'hood', '🧒', 'The time when you are a child', ['ship', 'ment']], ['danger', 'ous', '⚠️', 'Full of danger', ['ment', 'hood']], ['move', 'ment', '🏃', 'The act of moving', ['ous', 'hood']]],
+    [['un', 'believable', '😲', 'Very hard to believe', ['dis', 'mis'], 0], ['dis', 'honest', '🤥', 'Not honest', ['un', 'im'], 0], ['care', 'less', '🙈', 'Not careful', ['ful', 'ness']], ['govern', 'ment', '🏛️', 'The people who rule a country', ['ship', 'ous']], ['wonder', 'ful', '🤩', 'Amazing; very good', ['less', 'ment']], ['re', 'cycle', '♻️', 'Use something again', ['bi', 'tri'], 0]]
+  ],
+  5: [ // Class 5
+    [['ir', 'regular', '🔀', 'Not regular', ['un', 'in'], 0], ['il', 'legal', '🚫', 'Against the law', ['un', 'im'], 0], ['im', 'mature', '👶', 'Not grown-up; childish', ['in', 'un'], 0], ['non', 'stop', '🔁', 'Without stopping', ['un', 'dis'], 0], ['anti', 'biotic', '💊', 'A medicine that kills germs', ['pro', 'auto'], 0], ['auto', 'biography', '📖', 'A book about your own life', ['anti', 'bio'], 0]],
+    [['tele', 'scope', '🔭', 'It helps us see far-away things', ['micro', 'peri'], 0], ['micro', 'phone', '🎤', 'It makes your voice louder', ['tele', 'saxo'], 0], ['bi', 'cycle', '🚲', 'A cycle with two wheels', ['tri', 'uni'], 0], ['photo', 'graph', '📷', 'A picture taken by a camera', ['copy', 'synthesis']], ['thermo', 'meter', '🌡️', 'It measures temperature', ['baro', 'speedo'], 0], ['under', 'ground', '🚇', 'Below the ground', ['over', 'back'], 0]],
+    [['react', 'ion', '⚗️', 'What happens when chemicals mix', ['ive', 'or']], ['respons', 'ible', '📋', 'Trusted to do your duty', ['able', 'ive']], ['knowledge', 'able', '🧠', 'Knowing a lot', ['ment', 'ful']], ['independ', 'ence', '🇮🇳', 'Freedom of a country', ['ance', 'ent']], ['magn', 'ify', '🔍', 'Make something look bigger', ['ate', 'ence']], ['patriot', 'ism', '🎖️', 'Love for your country', ['ic', 'ly']]]
+  ]
+};
+const COLS = ['#ea580c', '#db2777', '#7c3aed'];
+WK.start({
+  id: 'word_join', title: 'Word Join', bestKey: 'wordJoinBest', scoreIcon: '🧩',
+  hero: ['🧩', '➕', '🔤'], colors: ['#ea580c', '#db2777'], soft: '#ffedd5', doneTitle: 'Word joiner! 🧩',
+  bg: 'radial-gradient(circle at 15% 15%, rgba(255,255,255,.3) 0 80px, transparent 81px), linear-gradient(170deg, #fdba74, #f9a8d4)',
+  how: [['🖼️', 'Look at the picture and read the clue'], ['➕', 'One part of the word is missing'], ['👆', 'Tap the part that makes the right word'], ['🔊', 'Hear the whole word when you get it']],
+  data: DATA,
+  render(it, A) {
+    const [a, b, pic, clue, wrong, hideIdx] = it, hide = hideIdx === 0 ? 0 : 1, parts = [a, b];
+    const opts = A.shuffle([parts[hide]].concat(wrong));
+    const part = (k) => k === hide ? '<span class="wj-p q" id="wjQ">?</span>' : '<span class="wj-p">' + A.esc(parts[k]) + '</span>';
+    A.box.innerHTML = '<div class="wk-pic">' + A.pic(pic) + '</div><div class="wk-clue">' + A.esc(clue) + '</div>' +
+      '<div class="wj-eq">' + part(0) + '<span>+</span>' + part(1) + '</div><div class="wj-word" id="wjW"></div>' +
+      '<div class="wj-opts">' + opts.map((o, i) => '<button type="button" class="wj-o" data-o="' + A.esc(o) + '" style="background:' + COLS[i] + '">' + A.esc(o) + '</button>').join('') + '</div>';
+    A.box.querySelectorAll('.wj-o').forEach((btn) => btn.onclick = () => {
+      if (!A.playing() || btn.classList.contains('no')) return;
+      if (btn.dataset.o === parts[hide]) {
+        const q = document.getElementById('wjQ'); q.textContent = parts[hide]; q.className = 'wj-p ok';
+        document.getElementById('wjW').textContent = '= ' + a + b; A.say(a + b); A.done();
+      } else { btn.classList.add('no'); A.slip(); A.shake(btn); }
+    });
+    setTimeout(() => A.say(clue), 400);
+  }
+});
+</script>
+</body></html>

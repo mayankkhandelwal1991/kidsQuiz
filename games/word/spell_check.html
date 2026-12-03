@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<link rel="icon" href="../../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../../images/favicon/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../images/favicon/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Spell Check</title>
+<style>
+.sc-q { font-size: 15px; font-weight: 800; color: #0369a1; margin-top: 2px; }
+.sc-opts { display: grid; gap: 10px; margin-top: 10px; }
+.sc-o { border: none; border-radius: 18px; padding: 10px 8px; font: 800 26px 'Baloo 2', sans-serif; letter-spacing: .06em; color: #fff; cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,.2); word-break: break-word; }
+.sc-o.long { font-size: 21px; letter-spacing: .03em; }
+.sc-o:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
+.sc-o.no { background: #cbd5e1 !important; color: #64748b; text-decoration: line-through; box-shadow: none; }
+.sc-o.yes { background: #22c55e !important; animation: wkPop .3s; }
+</style>
+</head><body>
+<script src="../threed/kq3d.js?v=20261202a"></script>
+<script src="../ads.js?v=20261127a"></script>
+<script src="wordkit.js?v=20261203a"></script>
+<script>
+/* Spell Check — which spelling is right? One right and two common mistakes.
+   Pick a class (LKG … Class 5): 3 levels x 4 words, harder each level.
+   An item is [right, wrong, wrong, picture, clue]. No wrong spelling is a real word. */
+const DATA = {
+  0: [ // LKG
+    [['CAT', 'KAT', 'CTA', '🐱', 'It says meow'], ['DOG', 'DOGG', 'DGO', '🐶', 'It says woof'], ['SUN', 'SUNN', 'SNU', '☀️', 'It shines in the sky'], ['BUS', 'BAS', 'BUSS', '🚌', 'It takes you to school'], ['HEN', 'HAN', 'HENN', '🐔', 'It lays eggs'], ['PIG', 'PIGG', 'PGI', '🐷', 'A pink farm animal'], ['EGG', 'EG', 'EGE', '🥚', 'A chick comes out of it']],
+    [['BALL', 'BAL', 'BOLL', '⚽', 'You kick it'], ['FISH', 'FIS', 'FESH', '🐟', 'It lives in water'], ['TREE', 'TRE', 'TRIE', '🌳', 'It has leaves'], ['STAR', 'STARR', 'SATR', '⭐', 'It twinkles at night'], ['CAKE', 'KAKE', 'CAEK', '🎂', 'We eat it on birthdays'], ['DUCK', 'DUK', 'DUCC', '🦆', 'It says quack']],
+    [['APPLE', 'APLE', 'APPEL', '🍎', 'A red fruit'], ['HOUSE', 'HOWS', 'HOUS', '🏠', 'A family lives in it'], ['TRAIN', 'TRANE', 'TRAEN', '🚂', 'It runs on tracks'], ['MILK', 'MILKE', 'MELK', '🥛', 'A white drink'], ['FROG', 'FROGG', 'FORG', '🐸', 'It jumps and croaks'], ['MOON', 'MUN', 'MOOM', '🌙', 'We see it at night']]
+  ],
+  '-1': [ // UKG
+    [['LION', 'LOYN', 'LIONN', '🦁', 'King of the jungle'], ['BEAR', 'BAER', 'BEARR', '🐻', 'A big furry animal'], ['KITE', 'KYTE', 'KIET', '🪁', 'It flies in the wind'], ['BOOK', 'BUK', 'BOOC', '📚', 'We read it'], ['SHIP', 'SHEP', 'SHIPP', '🚢', 'It sails on the sea'], ['DRUM', 'DRUMM', 'DROM', '🥁', 'Beat it: dum dum!']],
+    [['TIGER', 'TIGAR', 'TIGOR', '🐯', 'A big cat with stripes'], ['ZEBRA', 'ZEEBRA', 'ZIBRA', '🦓', 'Black and white stripes'], ['HORSE', 'HORS', 'HURSE', '🐴', 'You can ride it'], ['MANGO', 'MENGO', 'MANGOE', '🥭', 'The king of fruits'], ['LEMON', 'LEMAN', 'LEMMON', '🍋', 'A sour yellow fruit'], ['CLOCK', 'CLOK', 'KLOCK', '⏰', 'It shows the time']],
+    [['BANANA', 'BANANNA', 'BANNANA', '🍌', 'A long yellow fruit'], ['CARROT', 'CAROT', 'CARRUT', '🥕', 'An orange vegetable'], ['RABBIT', 'RABIT', 'RABBUT', '🐰', 'It hops and has long ears'], ['FLOWER', 'FLOWR', 'FLAWER', '🌸', 'It is colourful and smells nice'], ['ORANGE', 'ORENGE', 'ORANJ', '🍊', 'A juicy fruit'], ['PENCIL', 'PENSIL', 'PENCEL', '✏️', 'You write with it']]
+  ],
+  1: [ // Class 1
+    [['SCHOOL', 'SKOOL', 'SCOOL', '🏫', 'Children learn here'], ['FRIEND', 'FREIND', 'FRIND', '🤝', 'Someone you like to play with'], ['WATER', 'WATAR', 'WOTER', '💧', 'We drink it every day'], ['MONKEY', 'MONKY', 'MUNKEY', '🐒', 'It loves bananas'], ['TOMATO', 'TOMATOE', 'TAMATO', '🍅', 'A red vegetable'], ['PEOPLE', 'PEEPLE', 'PEPOLE', '👥', 'Men, women and children']],
+    [['BECAUSE', 'BECOZ', 'BECUASE', '🤔', 'It tells the reason why'], ['LITTLE', 'LITTEL', 'LITLE', '🐭', 'Very small'], ['YELLOW', 'YELLO', 'YELOW', '🌻', 'The colour of a sunflower'], ['GREEN', 'GREAN', 'GRENE', '🍀', 'The colour of grass'], ['PURPLE', 'PURPEL', 'PURPAL', '🍇', 'The colour of grapes'], ['COLOUR', 'CULLER', 'COLUR', '🎨', 'Red, blue and green are each a…']],
+    [['BIRTHDAY', 'BIRTDAY', 'BRITHDAY', '🎂', 'The day you were born'], ['TEACHER', 'TECHER', 'TEECHER', '📚', 'She teaches us in class'], ['MORNING', 'MORNIG', 'MORNIN', '🌅', 'The start of the day'], ['BEAUTIFUL', 'BUTIFUL', 'BEAUTYFUL', '🌺', 'Very pretty'], ['ELEPHANT', 'ELEFANT', 'ELEPHENT', '🐘', 'It has a long trunk'], ['BUTTERFLY', 'BUTTERFLI', 'BUTERFLY', '🦋', 'An insect with colourful wings']]
+  ],
+  2: [ // Class 2
+    [['WEDNESDAY', 'WENSDAY', 'WEDNSDAY', '📅', 'The day after Tuesday'], ['FEBRUARY', 'FEBUARY', 'FEBRUERY', '📅', 'The second month of the year'], ['ANSWER', 'ANSER', 'ANSWAR', '✍️', 'What you write after a question'], ['ANIMAL', 'ANIMEL', 'ANNIMAL', '🐾', 'A cow, a dog or a tiger'], ['LISTEN', 'LISEN', 'LISSEN', '👂', 'Hear carefully'], ['KNEE', 'NEE', 'KNEA', '🦵', 'Your leg bends here']],
+    [['QUEEN', 'QWEEN', 'QUENE', '👑', 'The wife of a king'], ['WHALE', 'WHAEL', 'WHAIL', '🐋', 'The biggest animal in the sea'], ['CIRCLE', 'CIRCEL', 'SIRCLE', '⭕', 'A round shape'], ['SQUARE', 'SQUAR', 'SKWARE', '🟥', 'A shape with four equal sides'], ['LAUGH', 'LAFF', 'LAUF', '😂', 'What you do when something is funny'], ['THOUGHT', 'THOGHT', 'THAUGHT', '💭', 'An idea in your mind']],
+    [['VEGETABLE', 'VEGTABLE', 'VEGITABLE', '🥦', 'Peas and beans are each a…'], ['CHOCOLATE', 'CHOCLATE', 'CHOCOLET', '🍫', 'A sweet brown treat'], ['DIFFERENT', 'DIFFRENT', 'DIFERENT', '🔀', 'Not the same'], ['BREAKFAST', 'BREKFAST', 'BREAKFAS', '🍳', 'The first meal of the day'], ['NEIGHBOUR', 'NIEGHBOUR', 'NEIBOUR', '🏘️', 'Someone who lives next door'], ['SANDWICH', 'SANWICH', 'SANDWHICH', '🥪', 'Bread with a filling inside']]
+  ],
+  3: [ // Class 3
+    [['BELIEVE', 'BELEIVE', 'BELIVE', '🙏', 'To feel sure something is true'], ['RECEIVE', 'RECIEVE', 'RESEIVE', '📬', 'To get something'], ['ISLAND', 'ILAND', 'ISLEND', '🏝️', 'Land with water all around'], ['CALENDAR', 'CALANDER', 'CALENDOR', '📅', 'It shows days and months'], ['SCIENCE', 'SCIENSE', 'SIENCE', '🔬', 'The subject of experiments'], ['SEPARATE', 'SEPERATE', 'SEPARET', '✂️', 'To keep apart']],
+    [['NECESSARY', 'NECESARY', 'NESSESARY', '✅', 'Needed; you must have it'], ['TOMORROW', 'TOMMOROW', 'TOMORO', '📆', 'The day after today'], ['GOVERNMENT', 'GOVERMENT', 'GOVERNMANT', '🏛️', 'The people who run a country'], ['LIBRARY', 'LIBARY', 'LIBRERY', '📚', 'A place full of books'], ['FAVOURITE', 'FAVORIT', 'FAVOURATE', '⭐', 'The one you like best'], ['FOREIGN', 'FOREIN', 'FORIEGN', '🌐', 'From another country']],
+    [['ENVIRONMENT', 'ENVIROMENT', 'ENVIRONMANT', '🌍', 'Everything around us in nature'], ['BEGINNING', 'BEGINING', 'BIGINNING', '🏁', 'The start'], ['DISAPPEAR', 'DISSAPEAR', 'DISAPEAR', '🎩', 'To go out of sight'], ['EXCITEMENT', 'EXCITMENT', 'EXITEMENT', '🎉', 'A very happy, eager feeling'], ['PRONUNCIATION', 'PRONOUNCIATION', 'PRONUNSIATION', '🗣️', 'How a word is spoken'], ['KNOWLEDGE', 'KNOWLEGE', 'NOWLEDGE', '🧠', 'What you know']]
+  ],
+  4: [ // Class 4
+    [['ACCOMMODATE', 'ACCOMODATE', 'ACOMMODATE', '🏨', 'To give someone a place to stay'], ['EMBARRASS', 'EMBARASS', 'EMBARRAS', '😳', 'To make someone feel shy'], ['OCCASION', 'OCASSION', 'OCCASSION', '🎊', 'A special event'], ['RHYTHM', 'RYTHM', 'RHYTHEM', '🎵', 'A regular beat in music'], ['DEFINITELY', 'DEFINATELY', 'DEFINITLY', '👍', 'Surely; without doubt'], ['ATTENDANCE', 'ATTENDENCE', 'ATENDANCE', '📋', 'Being present in class']],
+    [['CONSCIENCE', 'CONSCIENSE', 'CONCIENCE', '🤔', 'The inner voice that tells right from wrong'], ['MISCHIEVOUS', 'MISCHEVIOUS', 'MISCHIEVIOUS', '😜', 'Naughty in a playful way'], ['VACUUM', 'VACCUM', 'VACUME', '🧹', 'Empty space with no air'], ['WEIRD', 'WIERD', 'WEERD', '👽', 'Very strange'], ['GUARANTEE', 'GAURANTEE', 'GUARENTEE', '📜', 'A promise that something will happen'], ['PARALLEL', 'PARRALEL', 'PARALEL', '🛤️', 'Lines that never meet']],
+    [['MAINTENANCE', 'MAINTAINANCE', 'MAINTENENCE', '🔧', 'Keeping things in good condition'], ['PRIVILEGE', 'PRIVILAGE', 'PRIVELEGE', '🎟️', 'A special right'], ['QUESTIONNAIRE', 'QUESTIONAIRE', 'QUESTIONNARE', '📝', 'A list of questions'], ['RESTAURANT', 'RESTARANT', 'RESTURANT', '🍽️', 'A place where you buy meals'], ['SUCCESSFUL', 'SUCESSFUL', 'SUCCESFUL', '🏆', 'Doing well; getting what you aimed for'], ['TEMPERATURE', 'TEMPRATURE', 'TEMPERATUR', '🌡️', 'How hot or cold something is']]
+  ],
+  5: [ // Class 5
+    [['ACQUAINTANCE', 'AQUAINTANCE', 'ACQUAINTENCE', '🤝', 'A person you know a little'], ['CONSCIENTIOUS', 'CONCIENTIOUS', 'CONSCIENCIOUS', '📘', 'Careful and hard-working'], ['EXAGGERATE', 'EXAGERATE', 'EXXAGERATE', '🎈', 'To make something sound bigger than it is'], ['HIERARCHY', 'HEIRARCHY', 'HIERARCY', '🪜', 'An order from top to bottom'], ['LIAISON', 'LIASON', 'LAISON', '🔗', 'A link between people or groups'], ['MILLENNIUM', 'MILLENIUM', 'MILENNIUM', '🗓️', 'A thousand years']],
+    [['PERSEVERANCE', 'PERSEVERENCE', 'PERSEVERANSE', '🧗', 'Not giving up'], ['RECOMMEND', 'RECOMEND', 'RECCOMMEND', '👍', 'To suggest something as good'], ['SUPERSEDE', 'SUPERCEDE', 'SUPERSEED', '🔁', 'To take the place of'], ['PHARAOH', 'PHAROAH', 'PHARAO', '🏺', 'A king of ancient Egypt'], ['SILHOUETTE', 'SILHOUETE', 'SILLHOUETTE', '🌆', 'A dark shape against a light background'], ['CONNOISSEUR', 'CONOISSEUR', 'CONNOISEUR', '🎨', 'An expert judge of art or food']],
+    [['ONOMATOPOEIA', 'ONOMATOPEIA', 'ONOMATOPOIA', '💥', 'A word that sounds like its meaning: buzz, boom'], ['BUREAUCRACY', 'BUREAUCRASY', 'BEAUROCRACY', '🏢', 'Government by many officials and rules'], ['ENTREPRENEUR', 'ENTERPRENEUR', 'ENTREPRENUER', '💼', 'A person who starts a business'], ['MNEMONIC', 'NEMONIC', 'MNEUMONIC', '🧠', 'A trick to help you remember'], ['PNEUMONIA', 'NEUMONIA', 'PNUEMONIA', '🫁', 'An illness of the lungs'], ['RECONNAISSANCE', 'RECONNAISANCE', 'RECONAISSANCE', '🔭', 'Exploring an area to gather information']]
+  ]
+};
+const COLS = ['#0ea5e9', '#6366f1', '#f97316'];
+WK.start({
+  id: 'spell_check', title: 'Spell Check', bestKey: 'spellCheckBest', scoreIcon: '✅',
+  hero: ['✅', '🔤', '🔍'], colors: ['#0284c7', '#6366f1'], soft: '#e0f2fe', doneTitle: 'Spelling detective! 🔍',
+  bg: 'radial-gradient(circle at 85% 12%, rgba(255,255,255,.3) 0 80px, transparent 81px), linear-gradient(170deg, #7dd3fc, #a5b4fc)',
+  how: [['🖼️', 'Look at the picture and read the clue'], ['🔊', 'Tap to hear the word'], ['✅', 'Tap the word that is spelled right'], ['❌', 'A wrong one gets crossed out: try again!']],
+  data: DATA,
+  render(it, A) {
+    const [right, w1, w2, pic, clue] = it, opts = A.shuffle([right, w1, w2]);
+    const long = right.length > 9;
+    A.box.innerHTML = '<div class="wk-pic">' + A.pic(pic) + '</div><div class="wk-clue">' + A.esc(clue) + '</div>' +
+      '<div class="wk-tools"><button type="button" class="wk-tool" id="scSay">🔊 Hear the word</button></div>' +
+      '<div class="sc-q">Which spelling is right?</div><div class="sc-opts">' +
+      opts.map((o, i) => '<button type="button" class="sc-o' + (long ? ' long' : '') + '" data-o="' + o + '" style="background:' + COLS[i] + '">' + o.toLowerCase() + '</button>').join('') + '</div>';
+    A.box.querySelectorAll('.sc-o').forEach((b) => b.onclick = () => {
+      if (!A.playing() || b.classList.contains('no')) return;
+      if (b.dataset.o === right) { b.classList.add('yes'); A.say(right); A.done(); }
+      else { b.classList.add('no'); A.slip(); A.shake(b); }
+    });
+    document.getElementById('scSay').onclick = () => A.say(right);
+    setTimeout(() => A.say(right), 400);
+  }
+});
+</script>
+</body></html>

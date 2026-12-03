@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<link rel="icon" href="../../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../../images/favicon/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../images/favicon/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Word Scramble</title>
+<style>
+.ws-slots { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; margin: 4px 0 14px; }
+.ws-slot { width: var(--t); height: calc(var(--t) * 1.15); border-radius: 12px; border: 3px dashed #c4b5fd; display: grid; place-items: center; font-size: calc(var(--t) * .6); font-weight: 800; color: #5b21b6; background: #f5f3ff; cursor: pointer; }
+.ws-slot.full { border-style: solid; background: #ede9fe; }
+.ws-slot.lock { border-style: solid; border-color: #f59e0b; background: #fef3c7; color: #b45309; cursor: default; }
+.ws-slot.ok { border-style: solid; border-color: #22c55e; background: #dcfce7; color: #15803d; animation: wkPop .3s; }
+.ws-pool { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; min-height: 56px; }
+.ws-l { width: calc(var(--t) + 4px); height: calc(var(--t) * 1.15 + 4px); border: none; border-radius: 14px; font: 800 calc(var(--t) * .62) 'Baloo 2', sans-serif; color: #fff; cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,.2); }
+.ws-l:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
+.ws-l.used { visibility: hidden; }
+</style>
+</head><body>
+<script src="../threed/kq3d.js?v=20261202a"></script>
+<script src="../ads.js?v=20261127a"></script>
+<script src="wordkit.js?v=20261203a"></script>
+<script>
+/* Word Scramble — the letters of a word are jumbled: put them back in order.
+   A picture and a clue help. Pick a class (LKG … Class 5): 3 levels x 4 words. */
+const DATA = {
+  0: [ // LKG
+    [['CAT', '🐱', 'It says meow'], ['DOG', '🐶', 'It says woof'], ['SUN', '☀️', 'It shines in the sky'], ['BUS', '🚌', 'It takes you to school'], ['HEN', '🐔', 'It lays eggs'], ['PIG', '🐷', 'A pink farm animal'], ['ANT', '🐜', 'A tiny insect'], ['EGG', '🥚', 'A chick comes out of it']],
+    [['COW', '🐄', 'It gives us milk'], ['BEE', '🐝', 'It makes honey'], ['BED', '🛏️', 'You sleep on it'], ['HAT', '🎩', 'You wear it on your head'], ['CAR', '🚗', 'It has four wheels'], ['BOX', '📦', 'You keep things in it'], ['MAP', '🗺️', 'It shows places']],
+    [['BALL', '⚽', 'You kick it'], ['FISH', '🐟', 'It lives in water'], ['DUCK', '🦆', 'It says quack'], ['CAKE', '🎂', 'We eat it on birthdays'], ['STAR', '⭐', 'It twinkles at night'], ['TREE', '🌳', 'It has leaves and branches']]
+  ],
+  '-1': [ // UKG
+    [['FROG', '🐸', 'It jumps and says croak'], ['MOON', '🌙', 'We see it at night'], ['BOOK', '📚', 'We read it'], ['KITE', '🪁', 'It flies in the wind'], ['LION', '🦁', 'King of the jungle'], ['BEAR', '🐻', 'A big furry animal']],
+    [['MILK', '🥛', 'A white drink'], ['DRUM', '🥁', 'Beat it: dum dum!'], ['SHIP', '🚢', 'It sails on the sea'], ['BELL', '🔔', 'It rings: ding dong!'], ['CORN', '🌽', 'A yellow vegetable'], ['GIFT', '🎁', 'A present for you']],
+    [['APPLE', '🍎', 'A red fruit'], ['HORSE', '🐴', 'You can ride it'], ['ZEBRA', '🦓', 'It has black and white stripes'], ['TIGER', '🐯', 'A big cat with stripes'], ['HOUSE', '🏠', 'A family lives in it'], ['TRAIN', '🚂', 'It runs on tracks']]
+  ],
+  1: [ // Class 1
+    [['MANGO', '🥭', 'The king of fruits'], ['LEMON', '🍋', 'A sour yellow fruit'], ['CLOCK', '⏰', 'It shows the time'], ['PANDA', '🐼', 'A black and white bear'], ['SNAKE', '🐍', 'It crawls and hisses'], ['PIZZA', '🍕', 'Round food with cheese on top']],
+    [['GRAPES', '🍇', 'Small fruits in a bunch'], ['RABBIT', '🐰', 'It has long ears and hops'], ['CARROT', '🥕', 'An orange vegetable'], ['BANANA', '🍌', 'A long yellow fruit'], ['FLOWER', '🌸', 'It is colourful and smells nice'], ['PENCIL', '✏️', 'You write with it']],
+    [['MONKEY', '🐒', 'It loves bananas and climbs trees'], ['TURTLE', '🐢', 'It carries its home on its back'], ['ROCKET', '🚀', 'It flies into space'], ['ORANGE', '🍊', 'A juicy fruit and a colour'], ['SCHOOL', '🏫', 'Children learn here'], ['WINDOW', '🪟', 'You look outside through it']]
+  ],
+  2: [ // Class 2
+    [['PENGUIN', '🐧', 'A bird that cannot fly but swims'], ['GIRAFFE', '🦒', 'The animal with the longest neck'], ['PARROT', '🦜', 'A green bird that can talk'], ['SPIDER', '🕷️', 'It has eight legs and spins a web'], ['TOMATO', '🍅', 'A red vegetable used in salad'], ['CAMEL', '🐫', 'Ship of the desert']],
+    [['KITCHEN', '🍳', 'The room where food is cooked'], ['BRIDGE', '🌉', 'It helps you cross a river'], ['CASTLE', '🏰', 'A king lives in it'], ['PLANET', '🪐', 'Earth is one of these'], ['DOLPHIN', '🐬', 'A clever animal of the sea'], ['PUMPKIN', '🎃', 'A big orange vegetable']],
+    [['ELEPHANT', '🐘', 'The biggest animal on land'], ['UMBRELLA', '☂️', 'It keeps you dry in the rain'], ['DINOSAUR', '🦕', 'It lived millions of years ago'], ['SANDWICH', '🥪', 'Bread with a filling inside'], ['BUTTERFLY', '🦋', 'An insect with colourful wings'], ['MOUNTAIN', '⛰️', 'Very high land']]
+  ],
+  3: [ // Class 3
+    [['OCEAN', '🌊', 'A very big body of salt water'], ['DESERT', '🏜️', 'A hot, dry and sandy place'], ['FOREST', '🌲', 'A place with many trees'], ['ISLAND', '🏝️', 'Land with water all around it'], ['VOLCANO', '🌋', 'A mountain that throws out lava'], ['RAINBOW', '🌈', 'Seven colours in the sky']],
+    [['MAGNET', '🧲', 'It pulls things made of iron'], ['BATTERY', '🔋', 'It stores electricity'], ['MIRROR', '🪞', 'You see yourself in it'], ['COMPASS', '🧭', 'It shows the direction north'], ['LADDER', '🪜', 'You climb it step by step'], ['ROBOT', '🤖', 'A machine that can do work']],
+    [['TELESCOPE', '🔭', 'It helps us see far-away stars'], ['MICROSCOPE', '🔬', 'It shows very tiny things'], ['LIBRARY', '📚', 'A place full of books'], ['HOSPITAL', '🏥', 'Doctors treat sick people here'], ['NEWSPAPER', '📰', 'We read the news in it'], ['VEGETABLE', '🥦', 'Carrot, peas and beans are each a…']]
+  ],
+  4: [ // Class 4
+    [['TORNADO', '🌪️', 'A spinning, very strong wind'], ['THUNDER', '⛈️', 'The loud sound after lightning'], ['GLACIER', '🧊', 'A huge slow river of ice'], ['HARVEST', '🌾', 'Cutting and gathering the crops'], ['CACTUS', '🌵', 'A desert plant with spines'], ['MEADOW', '🌼', 'A field of grass and flowers']],
+    [['STOMACH', '🍽️', 'Food is digested here'], ['LUNGS', '🫁', 'We breathe with them'], ['BRAIN', '🧠', 'It controls the whole body'], ['TOOTH', '🦷', 'We use it to chew food'], ['MUSCLE', '💪', 'It helps the body move'], ['SKELETON', '🦴', 'All the bones of the body together']],
+    [['SATELLITE', '🛰️', 'It goes around the Earth in space'], ['CALENDAR', '📅', 'It shows days, weeks and months'], ['DICTIONARY', '📖', 'A book of word meanings'], ['ORCHESTRA', '🎻', 'A big group of musicians'], ['ADVENTURE', '🗺️', 'An exciting journey'], ['CHAMPION', '🏆', 'The winner of a contest']]
+  ],
+  5: [ // Class 5
+    [['POLLUTION', '🏭', 'Making air, water or land dirty'], ['ELECTRICITY', '⚡', 'It makes bulbs and fans work'], ['TEMPERATURE', '🌡️', 'How hot or cold something is'], ['HURRICANE', '🌀', 'A huge storm over the sea'], ['ENVIRONMENT', '🌍', 'Everything around us in nature'], ['RECYCLING', '♻️', 'Using old things to make new ones']],
+    [['PARLIAMENT', '🏛️', 'Laws of a country are made here'], ['DEMOCRACY', '🗳️', 'Government chosen by the people'], ['CONTINENT', '🗺️', 'Asia and Africa are each one'], ['POPULATION', '👥', 'The number of people living in a place'], ['HISTORY', '📜', 'The study of the past'], ['CURRENCY', '💰', 'The money used in a country']],
+    [['KNOWLEDGE', '🧠', 'What you learn and know'], ['EXPERIMENT', '🧪', 'A test done to find something out'], ['DISCOVERY', '🔍', 'Finding something for the first time'], ['CELEBRATION', '🎉', 'A happy event like a party'], ['IMAGINATION', '💭', 'Making pictures in your mind'], ['ACHIEVEMENT', '🏅', 'Something done well with effort']]
+  ]
+};
+const COLS = ['#f43f5e', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899'];
+WK.start({
+  id: 'word_scramble', title: 'Word Scramble', bestKey: 'scrambleBest', scoreIcon: '🔀',
+  hero: ['🔀', '🔤', '🧩'], colors: ['#8b5cf6', '#ec4899'], soft: '#ede9fe', doneTitle: 'Unscramble star! 🔀',
+  bg: 'radial-gradient(circle at 85% 90%, rgba(255,255,255,.3) 0 90px, transparent 91px), linear-gradient(170deg, #c4b5fd, #f9a8d4)',
+  how: [['🔀', 'The letters are jumbled up'], ['👆', 'Tap them in the right order to make the word'], ['↩️', 'Tap a letter in a box to take it back'], ['💡', 'Stuck? A hint puts one letter in place']],
+  data: DATA,
+  render(it, A) {
+    const [word, pic, clue] = it, n = word.length;
+    const t = Math.max(22, Math.min(48, Math.floor(Math.min(312, innerWidth - 48) / n) - 4));   // box size: the whole word fits one line on a phone
+    const letters = A.jumble(word.split(''), (s) => s.join('') === word);
+    const slot = Array(n).fill(null), lock = Array(n).fill(false);   // slot[i] = pool index
+    A.box.innerHTML = '<div class="wk-pic">' + A.pic(pic) + '</div><div class="wk-clue">' + A.esc(clue) + '</div>' +
+      '<div class="wk-tools"><button type="button" class="wk-tool" id="wsSay">🔊 Clue</button><button type="button" class="wk-tool" id="wsHint">💡 Hint</button></div>' +
+      '<div class="ws-slots" id="wsS" style="--t:' + t + 'px"></div><div class="ws-pool" id="wsP" style="--t:' + t + 'px">' +
+      letters.map((c, i) => '<button type="button" class="ws-l" data-i="' + i + '" style="background:' + COLS[i % COLS.length] + '">' + c + '</button>').join('') + '</div>';
+    const S = document.getElementById('wsS'), P = [...A.box.querySelectorAll('.ws-l')];
+    function paint() {
+      S.innerHTML = slot.map((p, i) => '<div class="ws-slot' + (lock[i] ? ' lock' : p != null ? ' full' : '') + '" data-s="' + i + '">' + (p != null ? letters[p] : '') + '</div>').join('');
+      P.forEach((b, i) => b.classList.toggle('used', slot.includes(i)));
+      S.querySelectorAll('.ws-slot').forEach((d) => d.onclick = () => {
+        const i = +d.dataset.s; if (!A.playing() || lock[i] || slot[i] == null) return;
+        slot[i] = null; A.sfx('tap'); paint();
+      });
+    }
+    function check() {
+      if (slot.includes(null)) return;
+      if (slot.map((p) => letters[p]).join('') === word) {
+        S.querySelectorAll('.ws-slot').forEach((d) => d.className = 'ws-slot ok'); A.say(word); A.done(); return;
+      }
+      A.slip(); A.shake(S);
+      setTimeout(() => { slot.forEach((p, i) => { if (!lock[i] && letters[p] !== word[i]) slot[i] = null; }); paint(); }, 450);
+    }
+    P.forEach((b) => b.onclick = () => {
+      const i = +b.dataset.i; if (!A.playing() || slot.includes(i)) return;
+      const free = slot.indexOf(null); if (free < 0) return;
+      slot[free] = i; A.sfx('pop'); paint(); check();
+    });
+    document.getElementById('wsSay').onclick = () => A.say(clue);
+    document.getElementById('wsHint').onclick = () => {
+      if (!A.playing()) return;
+      const i = slot.findIndex((p, k) => !lock[k] && (p == null || letters[p] !== word[k])); if (i < 0) return;
+      // the right letter: a free tile if there is one, else take it from a wrong box
+      let p = letters.findIndex((c, k) => c === word[i] && !slot.includes(k));
+      if (p < 0) { const j = slot.findIndex((q, k) => !lock[k] && k !== i && q != null && letters[q] === word[i]); p = slot[j]; slot[j] = null; }
+      slot[i] = p; lock[i] = true; A.slip(true); paint(); check();
+    };
+    paint();
+    setTimeout(() => A.say(clue), 400);
+  }
+});
+</script>
+</body></html>

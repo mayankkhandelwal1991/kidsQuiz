@@ -158,7 +158,7 @@
   const GAME_SETS = {
     math: ['times_tables', 'math_games', 'quick_math', 'number_order', 'sudoku_mini', 'game_2048'],
     brain: ['pattern_detective', 'memory_match', 'odd_one_out', 'simon_says', 'color_tap', 'reaction_test', 'water_sort', 'slide_puzzle', 'hidden_objects', 'tic_tac_toe', 'connect_four'],
-    learn: ['tracing', 'spelling_bee', 'word_builder', 'missing_letter', 'rhyme_time', 'word_search', 'word_ladder', 'hangman', 'category_sort', 'typing_speed', 'train_the_robot'],
+    learn: ['tracing', 'spelling_bee', 'word_scramble', 'spell_check', 'word_join', 'sentence_builder', 'word_builder', 'missing_letter', 'rhyme_time', 'word_search', 'word_ladder', 'hangman', 'category_sort', 'typing_speed', 'train_the_robot'],
     science: ['feed_monster']
   };
   const PAL = [['#f43f5e', '#e11d48'], ['#f59e0b', '#d97706'], ['#22c55e', '#16a34a'], ['#3b82f6', '#2563eb'], ['#a855f7', '#9333ea'], ['#06b6d4', '#0891b2'], ['#ec4899', '#db2777'], ['#f97316', '#ea580c']];
@@ -277,6 +277,6 @@
   else fetch('data/games.json').then((r) => r.json()).then(loaded).catch(() => {});
 })();
 </script>
-<script src="games/kq-leaderboard.js?v=20261202e"></script>
+<script src="games/kq-leaderboard.js?v=20261203a"></script>
 </body>
 </html>

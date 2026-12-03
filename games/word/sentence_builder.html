@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<link rel="icon" href="../../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../../images/favicon/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../images/favicon/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Sentence Builder</title>
+<style>
+.sn-line { min-height: 62px; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 6px; padding: 8px; margin: 4px 0 14px; border-radius: 18px; border: 3px dashed #86efac; background: #f0fdf4; }
+.sn-line:empty::before { content: 'Tap the words in order'; color: #86a99a; font-weight: 700; }
+.sn-line.ok { border-style: solid; border-color: #22c55e; background: #dcfce7; }
+.sn-w { border: none; border-radius: 14px; padding: 6px 12px; font: 800 19px 'Baloo 2', sans-serif; color: #fff; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.2); }
+.sn-w:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.2); }
+.sn-line .sn-w { background: #fff !important; color: #166534; box-shadow: 0 3px 0 #bbf7d0; }
+.sn-line .sn-w.lock { background: #fef3c7 !important; color: #b45309; box-shadow: 0 3px 0 #fde68a; }
+.sn-pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; min-height: 50px; }
+.sn-pool .sn-w.used { display: none; }
+</style>
+</head><body>
+<script src="../threed/kq3d.js?v=20261202a"></script>
+<script src="../ads.js?v=20261127a"></script>
+<script src="wordkit.js?v=20261203a"></script>
+<script>
+/* Sentence Builder — the words of a sentence are jumbled: tap them in order.
+   Pick a class (LKG … Class 5): 3 levels x 4 sentences, longer each level.
+   An item is [sentence, picture, other correct orders (optional)]. */
+const DATA = {
+  0: [ // LKG
+    [['I like milk.', '🥛'], ['I can run.', '🏃'], ['I am happy.', '😊'], ['Look at me.', '👀'], ['It is red.', '🍎'], ['I can jump.', '🐸']],
+    [['I see a cat.', '🐱'], ['The sun is hot.', '☀️'], ['I have a ball.', '⚽'], ['A bee can fly.', '🐝'], ['My dog is big.', '🐶'], ['I love my mom.', '❤️']],
+    [['The fish is in water.', '🐟'], ['I can see a bird.', '🐦'], ['The cake is very big.', '🎂'], ['My cat is so cute.', '🐱'], ['I like to play ball.', '⚽'], ['We go to the park.', '🌳']]
+  ],
+  '-1': [ // UKG
+    [['The cat is black.', '🐱'], ['I eat an apple.', '🍎'], ['Birds can fly high.', '🐦'], ['The bus is yellow.', '🚌'], ['I brush my teeth.', '🪥'], ['We play with toys.', '🧸']],
+    [['The frog can jump high.', '🐸'], ['My mother cooks tasty food.', '🍲'], ['I go to school daily.', '🏫'], ['The baby is sleeping now.', '👶'], ['We eat fruits every day.', '🍇'], ['The tree has green leaves.', '🌳']],
+    [['I drink a glass of milk.', '🥛'], ['The kite is flying very high.', '🪁'], ['The elephant has a long trunk.', '🐘'], ['We wash our hands before eating.', '🧼'], ['The stars shine at night.', '⭐'], ['My father reads the newspaper.', '📰']]
+  ],
+  1: [ // Class 1
+    [['The dog wags its tail.', '🐶'], ['Rain makes the grass green.', '🌧️'], ['The farmer grows rice.', '🌾'], ['The train runs on tracks.', '🚂'], ['Cows give us milk.', '🐄'], ['My teacher is very kind.', '📚']],
+    [['The monkey climbs the tall tree.', '🐒'], ['I go to bed at nine.', '🛏️'], ['Fish live in rivers and seas.', '🐟', ['Fish live in seas and rivers.']], ['We should not waste water.', '💧'], ['The owl sleeps in the day.', '🦉'], ['My brother plays football every evening.', '⚽']],
+    [['The children are playing in the park.', '🌳'], ['I brush my teeth twice a day.', '🪥'], ['The rabbit has long ears and soft fur.', '🐰', ['The rabbit has soft fur and long ears.']], ['Please close the door when you leave.', '🚪'], ['The sun rises in the east.', '🌅'], ['Grandmother tells me a story every night.', '📖']]
+  ],
+  2: [ // Class 2
+    [['Honey bees make sweet honey.', '🍯'], ['Plants need sunlight and water to grow.', '🌱', ['Plants need water and sunlight to grow.']], ['The postman brings us letters.', '📮'], ['We celebrate Diwali with lights.', '🪔'], ['My school bag is very heavy.', '🎒'], ['The clock shows the time.', '⏰']],
+    [['The doctor checks the patient carefully.', '🩺'], ['We must cross the road carefully.', '🚦'], ['The squirrel hides nuts for winter.', '🐿️'], ['My friend and I built a sandcastle.', '🏖️'], ['Birds build their nests on trees.', '🪺'], ['The rainbow has seven bright colours.', '🌈']],
+    [['The farmer wakes up early in the morning.', '🌄'], ['Our national bird is the peacock.', '🦚'], ['We should always keep our classroom clean.', '🧹'], ['The train stopped at the busy station.', '🚉'], ['Elephants are the largest animals on land.', '🐘'], ['My sister won a medal in the race.', '🏅']]
+  ],
+  3: [ // Class 3
+    [['The Earth goes around the Sun.', '🌍'], ['Water turns into ice when it freezes.', '🧊'], ['Bees carry pollen from flower to flower.', '🐝'], ['Reading every day is a good habit.', '📚'], ['The mountains were covered with snow.', '🏔️'], ['Trees give us oxygen and shade.', '🌳', ['Trees give us shade and oxygen.']]],
+    [['Our heart pumps blood to the whole body.', '❤️'], ['We use a thermometer to measure temperature.', '🌡️'], ['The camel can live in the desert.', '🐫'], ['Kindness is the best gift you can give.', '🎁'], ['The library has many interesting books.', '📚'], ['Let us save trees to save our planet.', '🌳', ['Let us save our planet to save trees.']]],
+    [['The brave soldier protects our country day and night.', '🪖', ['The brave soldier protects our country night and day.']], ['If it rains, we will stay indoors.', '☔'], ['The moon has no light of its own.', '🌙'], ['Plants make their own food using sunlight.', '🌿'], ['Saving water today will help us tomorrow.', '💧'], ['Gandhiji is called the Father of the Nation.', '🇮🇳']]
+  ],
+  4: [ // Class 4
+    [['The Ganga is a holy river in India.', '🏞️'], ['Volcanoes throw out hot lava and ash.', '🌋', ['Volcanoes throw out ash and hot lava.']], ['Our lungs help us to breathe air.', '🫁'], ['A magnet attracts things made of iron.', '🧲'], ['Healthy food keeps our body strong.', '🥦'], ['The astronaut floated inside the space station.', '🛰️']],
+    [['Although it was raining, we went to school.', '☔'], ['The Taj Mahal is made of white marble.', '🕌'], ['Solar energy comes from the bright sun.', '☀️'], ['The detective solved the mystery very quickly.', '🔍'], ['Dolphins are clever animals that live in the sea.', '🐬'], ['Regular exercise keeps our heart healthy.', '🏃']],
+    [['We should switch off the lights when leaving the room.', '💡'], ['The wise old owl lived in a hollow tree.', '🦉'], ['Fresh fruits and vegetables give us many vitamins.', '🥕', ['Fresh vegetables and fruits give us many vitamins.']], ['The children planted twenty trees on Earth Day.', '🌱'], ['The scientist carefully mixed the two liquids.', '🧪', ['The scientist mixed the two liquids carefully.']], ['The pilot landed the plane safely despite the storm.', '✈️']]
+  ],
+  5: [ // Class 5
+    [['India became independent on 15 August 1947.', '🇮🇳'], ['The human brain controls every part of the body.', '🧠'], ['Cutting down forests causes floods and soil erosion.', '🌳', ['Cutting down forests causes soil erosion and floods.']], ['In a democracy, people choose their leaders.', '🗳️'], ['Light travels much faster than sound.', '⚡'], ['The Himalayas protect India from cold winds.', '🏔️']],
+    [['Reading newspapers improves our general knowledge.', '📰'], ['The judge listened patiently to both sides.', '⚖️'], ['Recycling helps reduce the waste we throw away.', '♻️'], ['Despite the heavy traffic, she reached on time.', '🚗'], ['The orchestra played a beautiful melody last night.', '🎻'], ['Honesty is the best policy in life.', '🤝']],
+    [['The students who worked hard got excellent results.', '🏅'], ['Photosynthesis is the process by which plants make food.', '🌿'], ['Our Constitution gives every citizen equal rights.', '📜'], ['If we save electricity today, we protect tomorrow.', '⚡'], ['The explorer discovered an ancient city in the jungle.', '🗺️'], ['Mount Everest is the highest peak in the world.', '🏔️']]
+  ]
+};
+const COLS = ['#16a34a', '#0891b2', '#7c3aed', '#db2777', '#ea580c', '#2563eb', '#ca8a04', '#0d9488'];
+WK.start({
+  id: 'sentence_builder', title: 'Sentence Builder', bestKey: 'sentenceBest', scoreIcon: '📝',
+  hero: ['📝', '🧱', '⭐'], colors: ['#16a34a', '#0891b2'], soft: '#dcfce7', doneTitle: 'Sentence star! 📝',
+  bg: 'radial-gradient(circle at 12% 88%, rgba(255,255,255,.3) 0 90px, transparent 91px), linear-gradient(170deg, #86efac, #67e8f9)',
+  how: [['🔀', 'The words of a sentence are mixed up'], ['👆', 'Tap the words in the right order'], ['🔤', 'Tip: the word with a Capital letter comes first'], ['💡', 'Stuck? A hint puts the next word in place']],
+  data: DATA,
+  render(it, A) {
+    const [sentence, pic, alts] = it;
+    // tiles have no full stop / question mark at the end (shown once the sentence is right),
+    // so another right order ending in a different word can still be built
+    const mark = (/[.!?]$/.exec(sentence) || [''])[0], bare = (s) => s.replace(/[.!?]$/, '');
+    const answers = [sentence].concat(alts || []).map((s) => bare(s).split(' '));
+    const words = answers[0];
+    const tiles = A.jumble(words, (s) => answers.some((a) => a.join(' ') === s.join(' ')));
+    let line = [], locked = 0;   // line = tile indexes in order; the first `locked` came from hints
+    A.box.innerHTML = '<div class="wk-pic">' + A.pic(pic) + '</div>' +
+      '<div class="wk-tools"><button type="button" class="wk-tool" id="snSay">🔊 Hear it</button><button type="button" class="wk-tool" id="snHint">💡 Hint</button></div>' +
+      '<div class="sn-line" id="snL"></div><div class="sn-pool" id="snP">' +
+      tiles.map((w, i) => '<button type="button" class="sn-w" data-i="' + i + '" style="background:' + COLS[i % COLS.length] + '">' + A.esc(w) + '</button>').join('') + '</div>';
+    const L = document.getElementById('snL'), P = [...A.box.querySelectorAll('#snP .sn-w')];
+    const text = (ix) => ix.map((i) => tiles[i]);
+    // longest start of the line that matches one of the right answers
+    function goodPrefix() { let best = 0; answers.forEach((a) => { let k = 0; while (k < line.length && tiles[line[k]] === a[k]) k++; best = Math.max(best, k); }); return best; }
+    function paint() {
+      L.innerHTML = line.map((i, k) => '<button type="button" class="sn-w' + (k < locked ? ' lock' : '') + '" data-k="' + k + '">' + A.esc(tiles[i]) + '</button>').join('');
+      P.forEach((b, i) => b.classList.toggle('used', line.includes(i)));
+      L.querySelectorAll('.sn-w').forEach((b) => b.onclick = () => {
+        const k = +b.dataset.k; if (!A.playing() || k < locked) return;
+        line.splice(k, 1); A.sfx('tap'); paint();
+      });
+    }
+    function check() {
+      if (line.length < tiles.length) return;
+      const got = text(line).join(' ');
+      if (answers.some((a) => a.join(' ') === got)) { L.classList.add('ok'); L.lastElementChild.textContent += mark; A.say(got); A.done(); return; }
+      A.slip(); A.shake(L);
+      setTimeout(() => { line = line.slice(0, Math.max(locked, goodPrefix())); paint(); }, 500);
+    }
+    P.forEach((b) => b.onclick = () => {
+      const i = +b.dataset.i; if (!A.playing() || line.includes(i)) return;
+      line.push(i); A.sfx('pop'); paint(); check();
+    });
+    document.getElementById('snSay').onclick = () => A.say(sentence);
+    document.getElementById('snHint').onclick = () => {
+      if (!A.playing()) return;
+      line = line.slice(0, Math.max(locked, goodPrefix()));
+      // follow the answer the line already matches (the first one if none yet)
+      const a = answers.find((x) => text(line).every((w, k) => x[k] === w)) || answers[0];
+      const i = tiles.findIndex((w, k) => w === a[line.length] && !line.includes(k)); if (i < 0) return;
+      line.push(i); locked = line.length; A.slip(true); paint(); check();
+    };
+    paint();
+  }
+});
+</script>
+</body></html>

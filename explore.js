@@ -21,6 +21,7 @@
 
   // p: path test (lower case); r: class ranks it fits; hash: test on location.hash too
   var AREAS = [
+    { id: 'tour', ic: '1f989', t: 'Tour with Ollie', s: 'Ollie shows you around', go: 'quiz-home.html#tour', p: /^$/ },   // stamped by app-tour.js
     { id: 'quiz', ic: '1f3af', t: 'Quiz', s: 'Questions for your class', go: 'quiz/play.html', p: /\/quiz\/play\.html/ },
     { id: 'stories', ic: '1f4d6', t: 'Story Time', s: 'Picture stories read aloud', go: 'stories/index.html', p: /\/stories\//, hash: function (h) { return !/^#\/r/.test(h); } },
     { id: 'rhymes', ic: '1f3b5', t: 'Rhymes', s: 'Sing along', go: 'stories/index.html#/r/', p: /\/stories\//, hash: function (h) { return /^#\/r/.test(h); }, cls: true },

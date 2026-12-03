@@ -630,7 +630,9 @@ window.KQFX_NO_MUTE = true;
     const plan = lsGet('kq_plan', {}); const today = new Date().toDateString();
     if (plan.d !== today) { plan.d = today; plan.done = {}; } plan.done.story = 1; lsSet('kq_plan', plan);
     try { if (stars && window.KQCoins) KQCoins.earn('quiz', 'story_' + s.id); } catch (e) {}
-    try { if (window.KQ && KQ.finished) KQ.finished(); } catch (e) {}
+    // a finished story / rhyme is an ad break like a finished quiz or game (same admin rules:
+    // every Nth finish, minimum gap); adBreak also counts it for the owl guide and the rating sheet
+    try { if (window.KQ && KQ.adBreak) KQ.adBreak('complete'); else if (window.KQ && KQ.finished) KQ.finished(); } catch (e) {}
     try { if (window.KQEvents) KQEvents.log('story_done', R.rhyme ? 'rhymes' : 'stories'); } catch (e) {}
     try { if (typeof kqTaskDone === 'function') kqTaskDone('story', s.id, s.level, skipped ? '✓' : stars + '★'); } catch (e) {}
     try { if (stars === 3 && window.KQFX && KQFX.celebrate) KQFX.celebrate(); } catch (e) {}

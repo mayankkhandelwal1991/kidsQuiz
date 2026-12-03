@@ -113,6 +113,7 @@
     var G = KQ3D.init({
       id: o.id, title: o.title, bestKey: o.bestKey, music: true, hero: o.hero, colors: o.colors, how: o.how,
       scoreIcon: o.scoreIcon || '➕', stars: o.stars || [50, 120, 200], picks: picks, stepPicks: true,
+      buttons: o.buttons, hud: o.hud, hint: o.hint, musicStyle: o.musicStyle,
       onReset: function (c, ch) {
         var ctx = { cls: ch.cls.value, diff: ch.diff.value, two: false, clsName: ch.cls.name, diffName: ch.diff.name };
         G.ctx = ctx; o.onReset(ctx);

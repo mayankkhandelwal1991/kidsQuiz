@@ -102,7 +102,6 @@
   }
 
   function start(o) {
-    css(CSS);
     // first time: open on the child's class
     try {
       if (localStorage.getItem('k3pick_' + o.id + '_cls') == null) {
@@ -184,5 +183,6 @@
   function shake(e) { e.classList.remove('mk-shake'); void e.offsetWidth; e.classList.add('mk-shake'); }
   function frac(n, d) { return '<span class="mk-fr"><b>' + n + '</b><b>' + d + '</b></span>'; }
   function fmt(n) { return n.toLocaleString('en-IN'); }
+  css(CSS);   // question + answer styles: the 1-player game and the online duel both need them
   window.MK = { game: game, css: css, LV: LV, el: el, tap: tap, shake: shake, frac: frac, fmt: fmt, battle: battle, start: start, q: q, options: options, panel: panel, shuffle: shuffle, R: R, pick: pick, rank: rank, CLASSES: CLASSES, DIFFS: DIFFS };
 })();

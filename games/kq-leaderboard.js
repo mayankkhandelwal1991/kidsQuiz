@@ -117,6 +117,7 @@
   if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=20261201a").catch(function () {}); }
   function prettify(id) {
     if (GAME_NAMES[id]) return GAME_NAMES[id];
+    if (/^maths-/.test(id)) return prettify(id.slice(6)) + " · online";   // multiplayer/maths-duel
     return String(id || "").replace(/[_-]+/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
   }
   function esc(s) {

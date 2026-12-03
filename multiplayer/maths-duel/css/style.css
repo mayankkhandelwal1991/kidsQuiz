@@ -1,0 +1,59 @@
+@import url('../../common/theme.css');
+
+.arena-bg {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(51, 229, 255, 0.14), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(255, 62, 200, 0.14), transparent 45%),
+    var(--bg-void);
+}
+
+/* landing: one step at a time */
+.md-step.hidden { display: none; }
+.md-step-no { font-size: 13px; font-weight: 800; color: var(--text-dim); text-align: center; }
+.md-ask { text-align: center; font-size: 24px; margin: 2px 0 12px; color: var(--text-main); }
+.md-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.md-grid.one { grid-template-columns: 1fr; }
+.md-opt {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  border: 2px solid var(--border-glow); background: rgba(255,255,255,0.92); border-radius: 18px;
+  padding: 10px 8px; font: 800 17px 'Baloo 2', sans-serif; color: #1e293b; cursor: pointer;
+}
+.md-opt img { width: 32px; height: 32px; }
+.md-opt.on { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(51, 229, 255, 0.35); }
+.md-opt:active { transform: scale(0.97); }
+.md-back { width: 100%; margin-top: 6px; background: transparent; border: none; color: var(--text-dim); font: 800 15px 'Baloo 2', sans-serif; cursor: pointer; padding: 8px; }
+.md-level { text-align: center; font-weight: 800; color: var(--text-main); margin: 4px 0 12px; }
+.md-level img { width: 22px; height: 22px; vertical-align: middle; }
+
+/* game screen */
+.board-wrap.md-board { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: 6px 10px 16px; min-height: 0; }
+.timer-track { width: min(360px, 88vw); height: 6px; border-radius: 999px; background: rgba(37,99,235,0.19); overflow: hidden; flex: 0 0 auto; }
+.timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--cyan), var(--success)); transition: width 0.25s linear; }
+.timer-fill.low { background: linear-gradient(90deg, var(--danger), var(--amber)); }
+.md-area {
+  position: relative; width: min(440px, 100%); flex: 1 1 auto; min-height: 340px; height: calc(100dvh - 250px);
+  border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; transition: opacity .2s, filter .2s;
+}
+.md-area > .md-panel { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.md-area.wait { opacity: .55; filter: grayscale(.4); }
+.md-area .md-got {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 5;
+  font: 800 26px 'Baloo 2', sans-serif; color: #fff; background: rgba(15, 23, 42, .45); text-align: center; padding: 20px;
+  animation: mdIn .25s ease;
+}
+@keyframes mdIn { from { opacity: 0; transform: scale(1.1); } }
+
+/* rope / race between the two players */
+.md-track.hidden { display: none; }
+.md-track { position: relative; width: min(360px, 92vw); height: 44px; flex: 0 0 auto; }
+.md-rope { position: absolute; left: 4%; right: 4%; top: 19px; height: 6px; border-radius: 3px; background: repeating-linear-gradient(60deg, #a16207 0 6px, #ca8a04 6px 12px); }
+.md-knot { position: absolute; top: 8px; width: 18px; height: 28px; margin-left: -9px; border-radius: 6px; background: #facc15; border: 3px solid #fff; transition: left .35s cubic-bezier(.34,1.56,.64,1); }
+.md-line { position: absolute; top: 4px; bottom: 4px; width: 4px; border-radius: 2px; }
+.md-line.l { background: #33e5ff; } .md-line.r { background: #ff3ec8; }
+.md-lane { position: relative; height: 20px; margin: 1px 0; border-radius: 10px; background: rgba(255,255,255,.12); }
+.md-lane img { position: absolute; top: -3px; width: 26px; height: 26px; margin-left: -13px; transition: left .35s ease; }
+.md-lane .fin { position: absolute; right: 6px; top: 1px; font-size: 14px; }
+
+.spectator-count { font-size: 12px; color: var(--text-dim); min-height: 16px; }
+#play-again-btn { max-width: 220px; }

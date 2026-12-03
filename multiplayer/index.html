@@ -46,6 +46,13 @@ const GAMES=[
  {f:'whack-a-mole/index.html',id:'whack-a-mole',ic:'🔨',nm:'Whack-a-Mole',how:'Enter your name and tap Play. The same mole pops up for both of you — tap it first to score. Most whacks when the 30-second clock runs out wins!',isNew:true},
  {f:'doodle-guess/index.html',id:'doodle-guess',ic:'✏️',nm:'Doodle Guess',how:'Enter your name and tap Play. Take turns drawing a secret word while the other player races to guess it. Roles swap each round — most correct guesses after 6 rounds wins!',isNew:true},
  {f:'math-blitz/index.html',id:'math-blitz',ic:'➕',nm:'Math Blitz',how:'Enter your name, pick a difficulty, and tap Play. Same math question for both of you — fastest correct answer scores. First to 7 points wins!',isNew:true},
+ {f:'maths-duel/index.html?g=tug_of_war',id:'maths-tug_of_war',ic:'💪',nm:'Maths Tug of War',how:'Pick your class and level, then tap Play. Every right answer pulls the rope to your side: pull 5 ahead to win!',isNew:true,maths:true},
+ {f:'maths-duel/index.html?g=tables_battle',id:'maths-tables_battle',ic:'✖️',nm:'Times Table Battle',how:'Pick your class and level, then tap Play. Same times-table sum for both: first right answer scores, first to 10 wins!',isNew:true,maths:true},
+ {f:'maths-duel/index.html?g=odd_even',id:'maths-odd_even',ic:'🔢',nm:'Odd or Even',how:'Pick your class and level, then tap Play. Same number for both: tap ODD or EVEN first. First to 10 wins!',isNew:true,maths:true},
+ {f:'maths-duel/index.html?g=greater_less',id:'maths-greater_less',ic:'🐊',nm:'Greater or Less',how:'Pick your class and level, then tap Play. Tap <, = or > before your rival. First to 10 wins!',isNew:true,maths:true},
+ {f:'maths-duel/index.html?g=skip_count',id:'maths-skip_count',ic:'🐸',nm:'Skip Count',how:'Pick your class and level, then tap Play. Find the missing number in the pattern first. First to 10 wins!',isNew:true,maths:true},
+ {f:'maths-duel/index.html?g=maths_bubbles',id:'maths-maths_bubbles',ic:'🫧',nm:'Maths Bubbles',how:'Pick your class and level, then tap Play. Pop the bubble with the answer before your rival. First to 10 wins!',isNew:true,maths:true},
+ {f:'maths-duel/index.html?g=sum_match',id:'maths-sum_match',ic:'🃏',nm:'Sum Match',how:'Pick your class and level, then tap Play. Match every sum with its answer on your cards. First to clear 3 boards wins!',isNew:true,maths:true},
  {f:'ludo-royale/index.html',id:'ludo-royale',ic:'🎲',nm:'Ludo Royale',how:'Enter your name and tap Play to join a room of 2-4 players. Once at least 2 have joined, anyone can tap Start. Roll the dice, race all 4 tokens home, and capture opponents along the way!',isNew:true,multi:true},
  {f:'trivia-party/index.html',id:'trivia-party',ic:'🎉',nm:'Trivia Party',how:'Enter your name and tap Play to join a room of 2-8 players. Once at least 2 have joined, anyone can tap Start. Same question for everyone — fastest correct answer scores the most across 8 rounds!',isNew:true,multi:true,playerRange:'2-8'},
  {f:'red-light-green-light/index.html',id:'red-light-green-light',ic:'🚦',nm:'Red Light, Green Light',how:'Enter your name and tap Play to join a room of 2-8 players. Tap fast to race forward on green — freeze the instant it turns red or you\'re out. First to the finish (or last one standing) wins!',isNew:true,multi:true,playerRange:'2-8'},
@@ -53,9 +60,9 @@ const GAMES=[
 KQHub.render({
   mode: 'multi', base: '../', boardCat: 'multi', colorByTab: false,
   title: 'Play with Friends', subtitle: 'Online games for 2 or more players!',
-  tabs: [{ id: 'two', label: '2 Players', icon: '👥' }, { id: 'party', label: 'Party (2–8)', icon: '🎉' }],
+  tabs: [{ id: 'two', label: '2 Players', icon: '👥' }, { id: 'maths', label: 'Maths', icon: '➕' }, { id: 'party', label: 'Party (2–8)', icon: '🎉' }],
   games: GAMES.map(function (g) {
-    return { id: g.id, file: g.f, icon: g.ic, title: g.nm, how: g.how, tab: g.multi ? 'party' : 'two',
+    return { id: g.id, file: g.f, icon: g.ic, title: g.nm, how: g.how, tab: g.maths ? 'maths' : g.multi ? 'party' : 'two', boardId: g.id,
              badge: g.isNew ? '⭐ NEW' : '', players: g.playerRange || (g.multi ? '2-4' : '2') };
   })
 });
@@ -88,7 +95,7 @@ KQHub.render({
   };
 })();
 </script>
-<script src="../games/kq-leaderboard.js?v=20261203i"></script>
+<script src="../games/kq-leaderboard.js?v=20261203j"></script>
 <script src="../web-ads.js?v=20261123a"></script>
 </body>
 </html>

@@ -66,6 +66,7 @@
 .mk-o{border:none;border-radius:16px;padding:8px 4px;font:800 26px "Baloo 2",sans-serif;color:#1e293b;background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.22);cursor:pointer}\
 .mk-o:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}\
 .mk-o.ok{background:#bbf7d0}.mk-o.no{background:#fecaca}\
+.mk-opts.three{grid-template-columns:1fr 1fr 1fr}.mk-opts.two .mk-o,.mk-opts.three .mk-o{padding:14px 4px}\
 .mk-lock .mk-o{opacity:.55}';
 
   /* A question + 4 answers for one player. A wrong answer locks the buttons for a moment. */
@@ -73,14 +74,16 @@
     el.classList.add('mk-panel'); if (o.flip) el.classList.add('flip');
     var cur = null, locked = false, gen = 0;
     function ask(item) {
-      cur = item; locked = false; gen++;
+      cur = item; locked = false; gen++; el.mkItem = item;   // (tests read the answer from here)
       el.classList.remove('mk-lock');
-      el.innerHTML = '<div class="mk-q">' + item.text + ' = ?</div><div class="mk-opts">' +
-        options(item.a, 4).map(function (v) { return '<button type="button" class="mk-o" data-v="' + v + '">' + v + '</button>'; }).join('') + '</div>';
+      // item.opts = [{ v, label }] for answers that are not numbers (ODD / EVEN, < = >); item.ask = own question line
+      var opts = item.opts || options(item.a, 4).map(function (v) { return { v: v, label: v }; });
+      el.innerHTML = '<div class="mk-q">' + (item.ask != null ? item.ask : item.text + ' = ?') + '</div><div class="mk-opts' + (opts.length === 3 ? ' three' : opts.length === 2 ? ' two' : '') + '">' +
+        opts.map(function (o) { return '<button type="button" class="mk-o" data-v="' + o.v + '">' + o.label + '</button>'; }).join('') + '</div>';
       el.querySelectorAll('.mk-o').forEach(function (b) {
         b.addEventListener('pointerdown', function (e) {
           e.preventDefault(); if (locked || !o.live()) return;
-          var ok = +b.dataset.v === cur.a;
+          var ok = String(b.dataset.v) === String(cur.a);
           b.classList.add(ok ? 'ok' : 'no');
           if (!ok) {
             var qd = el.querySelector('.mk-q'); qd.classList.remove('bad'); void qd.offsetWidth; qd.classList.add('bad');
@@ -116,5 +119,74 @@
     });
     return G;
   }
-  window.MK = { start: start, q: q, options: options, panel: panel, shuffle: shuffle, R: R, pick: pick, rank: rank, CLASSES: CLASSES, DIFFS: DIFFS };
+  /* ---- Battle / sprint: the play of the quick games -------------------
+     2 players: the same question on both ends, first right answer wins the point, first to `win`.
+     1 player: a `sprint`-second run, streaks give bonus points.
+     MK.battle({ id, title, bestKey, hero, colors, how, scoreIcon, stars, bg, gen(ctx) -> item, win, sprint }) */
+  var BCSS = '\
+.mb{position:absolute;inset:0;display:flex;flex-direction:column;font-family:"Baloo 2",sans-serif}\
+.mb-top,.mb-bot{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:0}\
+.mb-top{padding-top:62px}.mb-bot{padding-bottom:14px}\
+.mb-mid{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 0;color:#fff;font-weight:800}\
+.mb-pts{min-width:70px;text-align:center;font-size:32px;border-radius:18px;padding:0 12px;box-shadow:0 4px 0 rgba(0,0,0,.18)}\
+.mb-pts.p1{background:#4f46e5}.mb-pts.p2{background:#ea580c;transform:rotate(180deg)}\
+.mb-pts.hit{animation:mbHit .4s}@keyframes mbHit{50%{transform:scale(1.3)}}\
+.mb-pts.p2.hit{animation:mbHit2 .4s}@keyframes mbHit2{50%{transform:rotate(180deg) scale(1.3)}}\
+.mb-vs{font-size:17px;color:#1e293b;background:rgba(255,255,255,.7);border-radius:999px;padding:0 10px}\
+.mb-clock{text-align:center;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2)}\
+.mb-clock b{display:block;font-size:64px;line-height:1}.mb-clock span{font-size:18px;font-weight:800}\
+.mb-clock .streak{display:inline-block;margin-top:6px;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 14px}\
+.mb-clock .time{width:220px;height:12px;border-radius:6px;background:rgba(255,255,255,.35);overflow:hidden;margin:10px auto 0}\
+.mb-clock .time i{display:block;height:100%;background:#fff;border-radius:6px}';
+  function battle(o) {
+    var WIN = o.win || 10, SPRINT = o.sprint || 60;
+    var st = document.createElement('style'); st.textContent = BCSS; document.head.appendChild(st);
+    var ctx, pts, score, streak, best, timeLeft, cur, p1, p2, box = document.createElement('div');
+    var G = start({
+      id: o.id, title: o.title, bestKey: o.bestKey, hero: o.hero, colors: o.colors, scoreIcon: o.scoreIcon, stars: o.stars || [100, 250, 400], twoPlayer: true,
+      how: o.how.concat([['👫', '2 players: same question — first right answer wins the point, first to ' + WIN], ['⏱️', '1 player: as many as you can in ' + SPRINT + ' seconds']]),
+      onReset: function (c) { reset(c); }
+    });
+    box.className = 'mb'; G.scene.appendChild(box);
+    function live() { return G.state === 'play'; }
+    function reset(c) {
+      ctx = c; pts = [0, 0]; score = 0; streak = 0; best = 0; timeLeft = SPRINT;
+      box.style.background = ctx.two ? (o.bg2 || 'linear-gradient(180deg,#f97316 0%,#fdba74 40%,#fef3c7 50%,#a5b4fc 60%,#6366f1 100%)') : (o.bg || 'radial-gradient(circle at 50% 30%,#fde68a,#f59e0b 45%,#c2410c)');
+      box.innerHTML = '<div class="mb-top" id="mbTop"></div>' +
+        (ctx.two ? '<div class="mb-mid"><span class="mb-pts p1" id="mbP1">0</span><span class="mb-vs">first to ' + WIN + '</span><span class="mb-pts p2" id="mbP2">0</span></div>' : '') +
+        '<div class="mb-bot" id="mbBot"></div>';
+      p1 = panel(document.getElementById('mbBot'), { live: live, onAnswer: function (ok) { answer(0, ok); } });
+      if (ctx.two) p2 = panel(document.getElementById('mbTop'), { flip: true, live: live, onAnswer: function (ok) { answer(1, ok); } });
+      else { p2 = null; document.getElementById('mbTop').innerHTML = '<div class="mb-clock"><b id="mbT">' + SPRINT + '</b><span>seconds</span><div class="time"><i id="mbBar" style="width:100%"></i></div><div class="streak" id="mbS">🔥 0 in a row</div></div>'; }
+      next();
+    }
+    function next() { cur = o.gen(ctx); p1.ask(cur); if (p2) p2.ask(cur); }
+    function streakText() { var s = document.getElementById('mbS'); if (s) s.textContent = '🔥 ' + streak + ' in a row'; }
+    function answer(who, ok) {
+      if (!ok) { streak = 0; KQ3D.sfx('wrong'); streakText(); return; }
+      if (ctx.two) {
+        pts[who]++; KQ3D.sfx('coin');
+        var el = document.getElementById(who ? 'mbP2' : 'mbP1'); el.textContent = pts[who]; el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+        if (pts[who] >= WIN) return finish(who);
+        return next();
+      }
+      streak++; best = Math.max(best, streak);
+      var add = 10 + Math.min(10, Math.floor(streak / 3) * 2);
+      score += add; G.score(score); KQ3D.sfx(streak % 5 === 0 ? 'levelup' : 'coin');
+      G.pop('+' + add, innerWidth / 2, innerHeight * 0.55, '#fde047'); streakText(); next();
+    }
+    setInterval(function () {
+      if (!ctx || ctx.two || G.state !== 'play') return;
+      timeLeft = Math.max(0, timeLeft - 0.1);
+      var t = document.getElementById('mbT'), b = document.getElementById('mbBar');
+      if (t) t.textContent = Math.ceil(timeLeft); if (b) b.style.width = (timeLeft / SPRINT * 100) + '%';
+      if (timeLeft <= 0) finish(0);
+    }, 100);
+    function finish(winner) {
+      if (ctx.two) G.over({ score: pts[winner] * 10, result: 'win', title: winner ? '🟠 Orange wins!' : '🟣 Purple wins!', lines: ['🟣 ' + pts[0] + ' points', '🟠 ' + pts[1] + ' points', '🎓 ' + ctx.clsName + ' · ' + ctx.diffName] });
+      else G.over({ score: score, title: o.doneTitle || 'Time’s up! ⏱️', lines: ['🔥 Best streak: ' + best, '🎓 ' + ctx.clsName + ' · ' + ctx.diffName] });
+    }
+    return G;
+  }
+  window.MK = { battle: battle, start: start, q: q, options: options, panel: panel, shuffle: shuffle, R: R, pick: pick, rank: rank, CLASSES: CLASSES, DIFFS: DIFFS };
 })();

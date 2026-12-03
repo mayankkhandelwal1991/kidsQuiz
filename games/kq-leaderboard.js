@@ -86,7 +86,7 @@
     target_gallery:"Target Gallery", feed_monster:"Feed the Monster", ant_attack:"Ant Attack", cricket_superover:"Super Over Cricket",
     word_search:"Word Search", spelling_bee:"Spelling Bee", hangman:"Balloon Rescue",
     missing_letter:"Letter Fun", word_match:"Word Match", rhyme_time:"Word Wizard",
-    first_letter_find:"First Letter Find", category_sort:"Category Sort", word_ladder:"Word Ladder", word_scramble:"Word Scramble", sentence_builder:"Sentence Builder", spell_check:"Spell Check", word_join:"Word Join", tug_of_war:"Maths Tug of War", tables_battle:"Times Table Battle",
+    first_letter_find:"First Letter Find", category_sort:"Category Sort", word_ladder:"Word Ladder", word_scramble:"Word Scramble", sentence_builder:"Sentence Builder", spell_check:"Spell Check", word_join:"Word Join", tug_of_war:"Maths Tug of War", odd_even:"Odd or Even", tables_battle:"Times Table Battle",
     synonym_match:"Synonym Match", word_builder:"Word Builder", speed_spell:"Speed Spell",
     train_the_robot:"Train the Robot", ai_quiz_master:"AI Quiz Master",
     "tic-tac-toe":"Tic Tac Toe"
@@ -1342,7 +1342,7 @@
     'brain/quick_math.html', 'brain/reaction_test.html', 'brain/times_tables.html', 'puzzle/memory_match.html', 'puzzle/water_sort.html', 'strategy/simon_says.html',
     'strategy/tic_tac_toe.html', 'word/spelling_bee.html', 'word/word_builder.html', 'word/word_ladder.html',
     'word/word_scramble.html', 'word/sentence_builder.html', 'word/spell_check.html', 'word/word_join.html',
-    'maths/tug_of_war.html', 'maths/tables_battle.html'];
+    'maths/tug_of_war.html', 'maths/odd_even.html', 'maths/tables_battle.html'];
   var gameOf = function (p) { var x = /games\/([^/]+\/[^/]+\.html)/.exec(p || ''); return x ? x[1] : ''; };
   window.KQTV = {
     on: on,

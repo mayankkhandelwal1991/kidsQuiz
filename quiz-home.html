@@ -264,6 +264,8 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
       <div class="pf-stats hm-stats" id="pfStats"></div>
       <div id="hmRole"></div>
 
+      <!-- Festival season banner (events.js): Winter Fest, Republic Day week, Festival of Lights … -->
+      <div id="hmEvent"></div>
       <!-- Today: the owl's plan for this child, built from their answers (onboard.js) -->
       <div class="hm-h"><img src="images/emoji/1f31f.svg" alt=""> Today for you</div>
       <div class="hm-plan" id="hmPlan"></div>
@@ -458,8 +460,9 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
 <script src="profiles.js?v=6e794b60" charset="utf-8"></script>
 <script src="guide-owl.js?v=2ea25e61" charset="utf-8"></script>
 <script src="onboard.js?v=f31f5104" charset="utf-8"></script>
+<script src="events.js?v=8b9740e2" charset="utf-8"></script>
 <script src="explore.js?v=eb294699" charset="utf-8"></script>
-<script src="app-tour.js?v=44c78b89" charset="utf-8"></script>
+<script src="app-tour.js?v=82da44ca" charset="utf-8"></script>
 <script src="skills.js?v=00ff4e10" charset="utf-8"></script>
 <script src="parent-report.js?v=727a2fa9" charset="utf-8"></script>
 <script src="referral.js?v=df47b1cb" charset="utf-8"></script>
@@ -1450,8 +1453,8 @@ renderHomeProfile();
 renderDailyCard();
 renderSkills(); renderGameGroups();
 renderPlan();
-try { KQExplore.mountCard(document.getElementById('hmExplore')); } catch (e) {}
-window.addEventListener('pageshow', function () { try { KQExplore.mountCard(document.getElementById('hmExplore')); } catch (e) {} });   // back from a new place: next idea
+try { KQExplore.mountCard(document.getElementById('hmExplore')); KQFest.mountBanner(document.getElementById('hmEvent')); } catch (e) {}
+window.addEventListener('pageshow', function () { try { KQExplore.mountCard(document.getElementById('hmExplore')); KQFest.mountBanner(document.getElementById('hmEvent')); } catch (e) {} });   // back from a new place: next idea
 loadPlanStories();
 owlTalk();
 // 🦉 Guide owl: home page only (never inside quizzes or games)
@@ -1490,7 +1493,7 @@ function hmStartFlow() {
 if (window.KQRole && KQRole.needAsk()) setTimeout(function () { KQRole.ask().then(function (r) { if (r === 'student') hmStartFlow(); }); }, 300);
 else hmStartFlow();
 </script>
-<script src="games/kq-leaderboard.js?v=7e709948"></script>
+<script src="games/kq-leaderboard.js?v=7f911337"></script>
 <script>try { KQFollow.maybe(); } catch (e) {}</script>
 <script src="web-ads.js?v=c2420f14"></script>
 <script>try { KQWebAds.rails(); } catch (e) {}</script>

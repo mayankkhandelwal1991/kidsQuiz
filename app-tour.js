@@ -3,7 +3,7 @@
    phone after the first-day questions (onboard.js). Ollie flies to each real
    button on the screen (it lights up), says the line out loud (unless the sound
    is off), and the child can go Back / Next / Skip. 14 short stops:
-     hello · today's plan · try something new · maths games · quiz · stories ·
+     hello · festival season (when one is on) · today's plan · try something new · maths games · quiz · stories ·
      learning games · skills · leaderboard · More (Fun zone) · switch child ·
      Student / Teacher mode · For parents · finish (Tour guide stamp + coins)
    A stop whose button is not on the screen is left out.
@@ -23,6 +23,7 @@
   // t: title, s: what Ollie says; sel: the button to light up (first one on screen wins)
   var STEPS = [
     { ic: '1f989', t: 'Hi {name}! I’m Ollie 🦉', s: 'Welcome to Kids Quiz! Let me show you around. It only takes a minute.', mood: 'wave' },
+    { sel: '#hmEvent .kqev', ic: '1f389', t: 'Festival fun', s: 'In festival seasons, five special games appear here. Play all five to win a badge and coins!' },
     { sel: '#hmPlan', ic: '1f31f', t: 'Today for you', s: 'Every day I make a little plan just for you: three fun things. Do all three to fill your day!' },
     { sel: '#hmExplore', ic: '1f6c2', t: 'Try something new', s: 'Each new place you visit gives you a stamp in your Explorer Passport, and coins too!' },
     { sel: '.hm-tile.t-maths', ic: '1f9ee', t: 'Maths Learning Games', s: '21 maths games. They get harder as you get better, so they are always just right.' },

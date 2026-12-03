@@ -109,15 +109,30 @@ class Chrome:
                                    '--disable-backgrounding-occluded-windows', '--window-size=1280,900',
                                    '--host-resolver-rules=' + self.BLOCK, 'about:blank'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         tabs = None
-        for _ in range(80):
+        for _ in range(160):   # up to 40 s: a busy GitHub runner can be slow to start Chrome
             try:
                 tabs = json.load(urllib.request.urlopen('http://127.0.0.1:%d/json' % port)); break
             except Exception:
                 time.sleep(0.25)
         if not tabs:
             self.close(); raise RuntimeError('Chrome did not start')
-        self.ws = websocket.create_connection([t for t in tabs if t['type'] == 'page'][0]['webSocketDebuggerUrl'], suppress_origin=True, timeout=600)
         self.i = 0
+        try:
+            self.ws = websocket.create_connection([t for t in tabs if t['type'] == 'page'][0]['webSocketDebuggerUrl'], suppress_origin=True, timeout=600)
+        except Exception:
+            self.close(); raise
+
+    @classmethod
+    def start(cls, tries=3):
+        """Chrome now and then fails to start on a GitHub runner ("Chrome did not start" cost
+        the 2 Dec 2026 post): try again on a fresh port and profile before giving up."""
+        for n in range(1, tries + 1):
+            try:
+                return cls(port=9350 + n)
+            except Exception as e:
+                if n == tries:
+                    raise
+                log('   ⚠️ Chrome did not start (%s): trying again (%d of %d)…' % (e, n + 1, tries)); time.sleep(5)
 
     def cmd(self, method, **params):
         self.i += 1; mid = self.i
@@ -153,7 +168,7 @@ def make_video(opts):
     raw, out, cover = os.path.join(OUT_DIR, 'raw.mp4'), os.path.join(OUT_DIR, 'out.mp4'), os.path.join(OUT_DIR, 'cover.jpg')
     httpd = serve(); c = None
     try:
-        c = Chrome()
+        c = Chrome.start()
         c.cmd('Page.enable'); c.cmd('Runtime.enable')
         c.cmd('Page.bringToFront'); c.cmd('Emulation.setFocusEmulationEnabled', enabled=True)
         c.cmd('Page.navigate', url='http://127.0.0.1:%d/admin/index.html' % PORT)

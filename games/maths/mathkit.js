@@ -67,7 +67,9 @@
 .mk-o:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}\
 .mk-o.ok{background:#bbf7d0}.mk-o.no{background:#fecaca}\
 .mk-opts.three{grid-template-columns:1fr 1fr 1fr}.mk-opts.two .mk-o,.mk-opts.three .mk-o{padding:14px 4px}\
-.mk-lock .mk-o{opacity:.55}';
+.mk-lock .mk-o{opacity:.55}\
+.mk-shake{animation:mkShake .35s}\
+.mk-fr{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1;text-align:center;margin:0 2px}.mk-fr b:first-child{border-bottom:3px solid currentColor;padding:0 3px 2px}.mk-fr b:last-child{padding-top:2px}';
 
   /* A question + 4 answers for one player. A wrong answer locks the buttons for a moment. */
   function panel(el, o) {
@@ -122,7 +124,11 @@
   /* ---- Battle / sprint: the play of the quick games -------------------
      2 players: the same question on both ends, first right answer wins the point, first to `win`.
      1 player: a `sprint`-second run, streaks give bonus points.
-     MK.battle({ id, title, bestKey, hero, colors, how, scoreIcon, stars, bg, gen(ctx) -> item, win, sprint }) */
+     MK.battle({ id, title, bestKey, hero, colors, how, scoreIcon, stars, bg, gen(ctx) -> item, win, sprint,
+                 panel, pts, unit })
+       panel(el, { flip, live, onAnswer(ok) }) -> { ask(item) }: own play area instead of question + buttons
+         (puzzles call onAnswer(true) when solved); it sets el.mkTest = () => one right move, for the tests.
+       pts: points for one right answer / solved puzzle in the 1-player run (10).  unit: 'points' word. */
   var BCSS = '\
 .mb{position:absolute;inset:0;display:flex;flex-direction:column;font-family:"Baloo 2",sans-serif}\
 .mb-top,.mb-bot{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:0}\
@@ -155,8 +161,9 @@
       box.innerHTML = '<div class="mb-top" id="mbTop"></div>' +
         (ctx.two ? '<div class="mb-mid"><span class="mb-pts p1" id="mbP1">0</span><span class="mb-vs">first to ' + WIN + '</span><span class="mb-pts p2" id="mbP2">0</span></div>' : '') +
         '<div class="mb-bot" id="mbBot"></div>';
-      p1 = panel(document.getElementById('mbBot'), { live: live, onAnswer: function (ok) { answer(0, ok); } });
-      if (ctx.two) p2 = panel(document.getElementById('mbTop'), { flip: true, live: live, onAnswer: function (ok) { answer(1, ok); } });
+      var mk = o.panel || panel;
+      p1 = mk(document.getElementById('mbBot'), { live: live, ctx: ctx, onAnswer: function (ok) { answer(0, ok); } });
+      if (ctx.two) p2 = mk(document.getElementById('mbTop'), { flip: true, ctx: ctx, live: live, onAnswer: function (ok) { answer(1, ok); } });
       else { p2 = null; document.getElementById('mbTop').innerHTML = '<div class="mb-clock"><b id="mbT">' + SPRINT + '</b><span>seconds</span><div class="time"><i id="mbBar" style="width:100%"></i></div><div class="streak" id="mbS">🔥 0 in a row</div></div>'; }
       next();
     }
@@ -171,7 +178,7 @@
         return next();
       }
       streak++; best = Math.max(best, streak);
-      var add = 10 + Math.min(10, Math.floor(streak / 3) * 2);
+      var base = o.pts || 10, add = base + Math.min(base, Math.floor(streak / 3) * Math.ceil(base / 5));
       score += add; G.score(score); KQ3D.sfx(streak % 5 === 0 ? 'levelup' : 'coin');
       G.pop('+' + add, innerWidth / 2, innerHeight * 0.55, '#fde047'); streakText(); next();
     }
@@ -183,10 +190,16 @@
       if (timeLeft <= 0) finish(0);
     }, 100);
     function finish(winner) {
-      if (ctx.two) G.over({ score: pts[winner] * 10, result: 'win', title: winner ? '🟠 Orange wins!' : '🟣 Purple wins!', lines: ['🟣 ' + pts[0] + ' points', '🟠 ' + pts[1] + ' points', '🎓 ' + ctx.clsName + ' · ' + ctx.diffName] });
+      if (ctx.two) G.over({ score: pts[winner] * (o.pts || 10), result: 'win', title: winner ? '🟠 Orange wins!' : '🟣 Purple wins!', lines: ['🟣 ' + pts[0] + ' ' + (o.unit || 'points'), '🟠 ' + pts[1] + ' ' + (o.unit || 'points'), '🎓 ' + ctx.clsName + ' · ' + ctx.diffName] });
       else G.over({ score: score, title: o.doneTitle || 'Time’s up! ⏱️', lines: ['🔥 Best streak: ' + best, '🎓 ' + ctx.clsName + ' · ' + ctx.diffName] });
     }
     return G;
   }
-  window.MK = { battle: battle, start: start, q: q, options: options, panel: panel, shuffle: shuffle, R: R, pick: pick, rank: rank, CLASSES: CLASSES, DIFFS: DIFFS };
+  /* small helpers for the play areas */
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function tap(e, fn) { e.addEventListener('pointerdown', function (ev) { ev.preventDefault(); fn(ev); }); }
+  function shake(e) { e.classList.remove('mk-shake'); void e.offsetWidth; e.classList.add('mk-shake'); }
+  function frac(n, d) { return '<span class="mk-fr"><b>' + n + '</b><b>' + d + '</b></span>'; }
+  function fmt(n) { return n.toLocaleString('en-IN'); }
+  window.MK = { el: el, tap: tap, shake: shake, frac: frac, fmt: fmt, battle: battle, start: start, q: q, options: options, panel: panel, shuffle: shuffle, R: R, pick: pick, rank: rank, CLASSES: CLASSES, DIFFS: DIFFS };
 })();

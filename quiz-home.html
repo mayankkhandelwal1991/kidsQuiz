@@ -93,6 +93,7 @@ body.pg-home { background: linear-gradient(180deg, #e0f2fe 0%, #f5f3ff 45%, #fdf
 .hm-tile::after { content: ''; position: absolute; width: 90px; height: 90px; left: -30px; bottom: -40px; border-radius: 50%; background: rgba(255,255,255,.12); }
 .t-quiz { background: linear-gradient(140deg, #818cf8, #6366f1); --sh: #4338ca; }
 .t-games { background: linear-gradient(140deg, #fb923c, #f43f5e); --sh: #be123c; }
+.t-maths { background: linear-gradient(140deg, #22c55e, #0ea5e9); --sh: #0369a1; }
 .t-multi { background: linear-gradient(140deg, #38bdf8, #0284c7); --sh: #075985; }
 .t-olym { background: linear-gradient(140deg, #34d399, #0d9488); --sh: #0f766e; }
 .t-story { background: linear-gradient(140deg, #fb7185, #c026d3); --sh: #a21caf; }
@@ -271,6 +272,10 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
       <!-- The five main places (everything else is under "More") -->
       <div class="hm-h"><img src="images/emoji/1f3ae.svg" alt=""> Learn &amp; Play</div>
       <div class="hm-grid">
+        <button type="button" class="hm-tile t-maths wide" onclick="location.href='games/index.html#tab=maths'">
+          <span class="hm-art"><img src="images/emoji/2795.svg" alt=""><i class="a2"><img src="images/emoji/1f4aa.svg" alt=""></i></span>
+          <span class="hm-tt">Maths Games</span><span class="hm-ts">Tug of war, races &amp; more · 1 or 2 players</span><span class="hm-go">Play ›</span>
+        </button>
         <button type="button" class="hm-tile t-quiz" onclick="openQuizFlow()">
           <span class="hm-art"><img src="images/emoji/1f3af.svg" alt=""><i class="a2"><img src="images/emoji/1f4da.svg" alt=""></i></span>
           <span class="hm-tt">Quiz</span><span class="hm-ts">20 subjects</span><span class="hm-go">Start ›</span>
@@ -385,6 +390,13 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
     <h2 style="margin-bottom:6px;">Play a Game</h2>
     <p class="subtitle" style="margin-bottom:16px;">Which game do you want to play?</p>
     <div style="display:flex; flex-direction:column; gap:10px;">
+      <button class="mode-btn" onclick="closeGameModal(); location.href='games/index.html#tab=maths'" style="background:linear-gradient(135deg,#22c55e,#0ea5e9);">
+        <div class="mode-icon">➕</div>
+        <div>
+          <div class="mode-title">Maths Games</div>
+          <div class="mode-sub">1 player or 2 on one phone · pick your class</div>
+        </div>
+      </button>
       <button class="mode-btn" onclick="openSinglePlayer()" style="background:linear-gradient(135deg,#ff7a59,#ff4fa3);">
         <div class="mode-icon">🕹️</div>
         <div>
@@ -1013,6 +1025,7 @@ const SKILLS = [
   { t: 'Shapes', s: 'Circle…', ic: '1f53a', go: 'k_shapes', a: '#14b8a6', b: '#2dd4bf' },
   { t: 'Tables', s: '2 to 20', ic: '2716', go: 'games/brain/times_tables.html', a: '#ea580c', b: '#facc15', isNew: 1 },
   { t: 'Spelling', s: 'Spell it', ic: '1f41d', go: 'games/word/spelling_bee.html', a: '#eab308', b: '#f59e0b' },
+  { t: 'Maths games', s: 'Play & solve', ic: '1f4aa', go: 'games/index.html#tab=maths', a: '#22c55e', b: '#0ea5e9', isNew: 1 },
   { t: 'Maths', s: '+ − × ÷', ic: '2795', go: 'learn.html#math', a: '#f59e0b', b: '#ef4444' },
   { t: 'Science', s: 'Facts', ic: '1f52c', go: 'learn.html#science', a: '#16a34a', b: '#0d9488' },
   { t: 'Brain', s: 'Puzzles', ic: '1f9e0', go: 'learn.html#brain', a: '#6366f1', b: '#8b5cf6' },
@@ -1446,7 +1459,7 @@ function hmStartFlow() {
 if (window.KQRole && KQRole.needAsk()) setTimeout(function () { KQRole.ask().then(function (r) { if (r === 'student') hmStartFlow(); }); }, 300);
 else hmStartFlow();
 </script>
-<script src="games/kq-leaderboard.js?v=20261203a"></script>
+<script src="games/kq-leaderboard.js?v=20261203b"></script>
 <script>try { KQFollow.maybe(); } catch (e) {}</script>
 <script src="web-ads.js?v=20261123a"></script>
 <script>try { KQWebAds.rails(); } catch (e) {}</script>

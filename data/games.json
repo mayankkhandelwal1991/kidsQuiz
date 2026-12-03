@@ -72,6 +72,14 @@
       "bg": "#A855F7",
       "shadow": "#7E22CE",
       "order": 3
+    },
+    {
+      "id": "maths",
+      "icon": "➕",
+      "title": "Maths Games",
+      "bg": "#16A34A",
+      "shadow": "#0E7A36",
+      "order": 0
     }
   ],
   "games": [
@@ -712,6 +720,17 @@
       "badge": "NEW",
       "featured": false,
       "order": 69
+    },
+    {
+      "id": "tug_of_war",
+      "file": "maths/tug_of_war.html",
+      "icon": "💪",
+      "title": "Maths Tug of War",
+      "how": "Solve sums to pull the rope! Every right answer pulls your team one step — drag the knot over your line to win. Play the robot team, or a friend on the same phone. Pick your class and Easy, Medium or Hard.",
+      "category": "maths",
+      "badge": "NEW",
+      "featured": true,
+      "order": 70
     }
   ]
 }

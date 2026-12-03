@@ -146,7 +146,15 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
     try { pickIdx = +(localStorage.getItem('k3pick_' + cfg.id) || 0) || 0; } catch (e) {}
     if (cfg.pick && cfg.pick.options[pickIdx]) choice = cfg.pick.options[pickIdx]; else if (cfg.pick) { pickIdx = 0; choice = cfg.pick.options[0]; }
 
-    var G = { state: 'menu', root: root, scene: $('k3scene'), best: best, choice: choice, _score: 0 };
+    // several pickers (e.g. class, difficulty, players): cfg.picks = [{ key, label, options }]
+    // -> G.choices = { key: option }; each remembered per game in localStorage
+    var choices = {};
+    (cfg.picks || []).forEach(function (pk) {
+      var i = 0; try { i = +(localStorage.getItem('k3pick_' + cfg.id + '_' + pk.key) || 0) || 0; } catch (e) {}
+      if (!pk.options[i]) i = pk.def || 0;
+      choices[pk.key] = pk.options[i];
+    });
+    var G = { state: 'menu', root: root, scene: $('k3scene'), best: best, choice: choice, choices: choices, _score: 0 };
     try { window.KQ3D.game = G; } catch (e) {}   // current game (TV remote: kq-leaderboard.js)
     // Background music: each game gets its own generated tune (see SongMaker);
     // a game can still name an mp3 file instead (cfg.music = 'file.mp3').
@@ -172,9 +180,23 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
           return '<button class="k3opt' + (i === pickIdx ? ' on' : '') + '" data-i="' + i + '">' + pic(o.icon, 36) + esc(o.name) + (o.color ? '<span class="sw" style="background:' + o.color + '"></span>' : '') + '</button>';
         }).join('') + '</div></div>';
       }
+      (cfg.picks || []).forEach(function (pk) {
+        h += '<div class="k3pick"><h3>' + esc(pk.label) + '</h3><div class="k3opts">' + pk.options.map(function (o, i) {
+          return '<button class="k3opt' + (o === choices[pk.key] ? ' on' : '') + '" data-k="' + esc(pk.key) + '" data-i="' + i + '">' + pic(o.icon, 32) + esc(o.name) + '</button>';
+        }).join('') + '</div></div>';
+      });
       h += '<button class="k3go" id="k3play">' + pic('▶️', 30) + ' Play!</button></div>';
       $('k3start').innerHTML = h;
-      $('k3start').querySelectorAll('.k3opt').forEach(function (b) {
+      $('k3start').querySelectorAll('.k3opt[data-k]').forEach(function (b) {
+        b.onclick = function () {
+          var pk = cfg.picks.filter(function (x) { return x.key === b.dataset.k; })[0], i = +b.dataset.i;
+          choices[pk.key] = pk.options[i];
+          try { localStorage.setItem('k3pick_' + cfg.id + '_' + pk.key, i); } catch (e) {}
+          $('k3start').querySelectorAll('.k3opt[data-k="' + pk.key + '"]').forEach(function (x) { x.classList.toggle('on', x === b); });
+          sfx('pop'); if (cfg.onPick) cfg.onPick(choices);
+        };
+      });
+      $('k3start').querySelectorAll('.k3opt:not([data-k])').forEach(function (b) {
         b.onclick = function () {
           pickIdx = +b.dataset.i; choice = G.choice = cfg.pick.options[pickIdx];
           try { localStorage.setItem('k3pick_' + cfg.id, pickIdx); } catch (e) {}
@@ -210,7 +232,7 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
       try { if (window.KQ && KQ.markStart) KQ.markStart(); } catch (e) {}
       G._score = 0; setText('k3score', 0);
       (cfg.hud || []).forEach(function (h) { G.hudSet(h.id, 0); });
-      if (cfg.onReset) cfg.onReset(choice);
+      if (cfg.onReset) cfg.onReset(choice, choices);
       show(null);
       G.state = 'count';
       var n = 3, c = $('k3count');

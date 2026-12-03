@@ -131,7 +131,9 @@
       '<svg class="hills" viewBox="0 0 1200 260" preserveAspectRatio="none"><path d="M0 140 Q 200 40 420 130 T 860 110 T 1200 120 V260 H0Z" fill="var(--hill1)"/><path d="M0 190 Q 260 110 520 185 T 1000 170 T 1200 175 V260 H0Z" fill="var(--hill2)"/></svg></div>' +
       '<div class="h-app" id="hApp"></div><div class="h-sheet-bg" id="hBg"></div><div class="h-sheet" id="hSheet" role="dialog" aria-modal="true"></div>';
     const $app = document.getElementById('hApp');
-    let tab = 'all';
+    // a link can open one section: games/index.html#tab=maths
+    let tab = (/[#&]tab=([^&]+)/.exec(location.hash || '') || [])[1] || 'all';
+    if (tab !== 'all' && !(cfg.tabs || []).some((t) => t.id === tab)) tab = 'all';
     const tabColor = {}; (cfg.tabs || []).forEach((t, i) => { tabColor[t.id] = t.color || COLORS[i % COLORS.length]; });
     const colorOf = (g, i) => (cfg.colorByTab !== false && tabColor[g.tab]) || COLORS[cfg.games.indexOf(g) % COLORS.length];
 

@@ -65,7 +65,7 @@
     var G = KQ3D.init({
       id: o.id, title: o.title, bestKey: o.bestKey, music: true, hero: o.hero, colors: o.colors, how: o.how,
       scoreIcon: o.scoreIcon || '⭐', stars: [60, 120, 165],
-      pick: { label: 'Pick your class', options: CLASSES },
+      pick: { label: 'Pick your class', options: CLASSES, shared: 'kq_last_class' },
       onReset: function (c) { reset(c); }
     });
     var wrap = document.createElement('div'); wrap.className = 'wk';

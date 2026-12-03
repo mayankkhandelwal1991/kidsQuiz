@@ -92,6 +92,9 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
 .k3how li{display:flex;align-items:center;gap:10px;padding:5px 0;font-weight:700;font-size:15px;line-height:1.25;color:#334155}\
 .k3pick h3{font-size:15px;margin-bottom:6px;color:#475569}\
 .k3step{font-size:14px;font-weight:800;color:#64748b;margin-bottom:2px}\
+.k3cls{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto 4px;background:#f1f5f9;border-radius:999px;padding:4px 6px 4px 12px;width:max-content;max-width:100%;font-size:16px;color:#1e293b}\
+.k3cls .k3e{width:24px;height:24px}.k3clsChg{border:none;border-radius:999px;background:#8b5cf6;color:#fff;font:800 14px inherit;font-family:inherit;padding:4px 12px;cursor:pointer}\
+.k3pick.k3hide{display:none}\
 .k3big3{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}.k3big3.one{grid-template-columns:1fr}\
 .k3big3 button{border:3px solid #e2e8f0;background:#fff;border-radius:20px;padding:10px 8px;font:800 19px "Baloo 2",sans-serif;color:#1e293b;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 5px 0 #e2e8f0}\
 .k3big3 button.on{border-color:var(--k3b);background:#eef2ff;box-shadow:0 5px 0 var(--k3b)}\
@@ -147,8 +150,16 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
 
     var $ = function (id) { return document.getElementById(id); };
     var best = 0; try { best = +(localStorage.getItem(cfg.bestKey) || 0) || 0; } catch (e) {}
+    function sharedIdx(pk) {   // index of the option saved in the child's profile (pk.shared key), or -1
+      if (!pk || !pk.shared) return -1;
+      var v = null; try { v = localStorage.getItem(pk.shared); } catch (e) {}
+      if (v == null || v === '') return -1;
+      for (var k = 0; k < pk.options.length; k++) if (String(pk.options[k].value) === String(v)) return k;
+      return -1;
+    }
     var choice = null, pickIdx = 0;
     try { pickIdx = +(localStorage.getItem('k3pick_' + cfg.id) || 0) || 0; } catch (e) {}
+    if (cfg.pick && sharedIdx(cfg.pick) >= 0) pickIdx = sharedIdx(cfg.pick);
     if (cfg.pick && cfg.pick.options[pickIdx]) choice = cfg.pick.options[pickIdx]; else if (cfg.pick) { pickIdx = 0; choice = cfg.pick.options[0]; }
 
     // several pickers (e.g. class, difficulty, players): cfg.picks = [{ key, label, options }]
@@ -157,6 +168,7 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
     (cfg.picks || []).forEach(function (pk) {
       var i = 0; try { i = +(localStorage.getItem('k3pick_' + cfg.id + '_' + pk.key) || 0) || 0; } catch (e) {}
       if (!pk.options[i]) i = pk.def || 0;
+      if (sharedIdx(pk) >= 0) i = sharedIdx(pk);
       choices[pk.key] = pk.options[i];
     });
     var G = { state: 'menu', root: root, scene: $('k3scene'), best: best, choice: choice, choices: choices, _score: 0 };
@@ -180,8 +192,14 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
         '<h1>' + esc(cfg.title) + '</h1>' +
         (best ? '<div class="k3best">' + pic('🏆', 22) + ' Best: ' + best + '</div>' : '<div class="k3best">' + pic('🌟', 22) + ' New game — have fun!</div>') +
         '<ul class="k3how">' + (cfg.how || []).map(function (x) { return '<li>' + pic(x[0], 30) + '<span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ul>';
+      var known = cfg.pick && sharedIdx(cfg.pick) >= 0;
+      (cfg.stepPicks ? cfg.picks || [] : known ? [cfg.pick] : []).forEach(function (pk) {   // the child's class: shown, not asked
+        if (sharedIdx(pk) < 0) return;
+        var o = pk.options[sharedIdx(pk)];
+        h += '<div class="k3cls">' + pic(o.icon, 24) + '<b>' + esc(o.name) + '</b><button type="button" class="k3clsChg" data-k="' + esc(pk.key || '') + '">Change</button></div>';
+      });
       if (cfg.pick) {
-        h += '<div class="k3pick"><h3>' + esc(cfg.pick.label) + '</h3><div class="k3opts">' + cfg.pick.options.map(function (o, i) {
+        h += '<div class="k3pick' + (known ? ' k3hide' : '') + '"><h3>' + esc(cfg.pick.label) + '</h3><div class="k3opts">' + cfg.pick.options.map(function (o, i) {
           return '<button class="k3opt' + (i === pickIdx ? ' on' : '') + '" data-i="' + i + '">' + pic(o.icon, 36) + esc(o.name) + (o.color ? '<span class="sw" style="background:' + o.color + '"></span>' : '') + '</button>';
         }).join('') + '</div></div>';
       }
@@ -204,17 +222,39 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
       $('k3start').querySelectorAll('.k3opt:not([data-k])').forEach(function (b) {
         b.onclick = function () {
           pickIdx = +b.dataset.i; choice = G.choice = cfg.pick.options[pickIdx];
-          try { localStorage.setItem('k3pick_' + cfg.id, pickIdx); } catch (e) {}
+          try { localStorage.setItem('k3pick_' + cfg.id, pickIdx); if (cfg.pick.shared) localStorage.setItem(cfg.pick.shared, String(choice.value)); } catch (e) {}
           $('k3start').querySelectorAll('.k3opt').forEach(function (x) { x.classList.toggle('on', x === b); });
           sfx('pop'); if (cfg.onPick) cfg.onPick(choice);
         };
       });
-      $('k3play').onclick = cfg.stepPicks && cfg.picks ? function () { sfx('click'); stepScreen(0); } : begin;
+      $('k3start').querySelectorAll('.k3clsChg').forEach(function (b) {
+        b.onclick = function () {
+          sfx('tap');
+          if (!b.dataset.k) { b.parentNode.style.display = 'none'; var pp = $('k3start').querySelector('.k3pick.k3hide'); if (pp) pp.classList.remove('k3hide'); return; }
+          stepScreen(0, steps(b.dataset.k));
+        };
+      });
+      $('k3play').onclick = cfg.stepPicks && cfg.picks ? function () { sfx('click'); var l = steps(); if (l.length) stepScreen(0, l); else begin(); } : begin;
+    }
+    // the steps still to ask: a pick tied to the child's profile (pk.shared = localStorage key, e.g. the class)
+    // is skipped once it is known, unless `force` names it (the "Change" buttons)
+    function steps(force) {
+      return (cfg.picks || []).filter(function (pk) {
+        var i = sharedIdx(pk);
+        if (i >= 0 && pk.key !== force) { choices[pk.key] = pk.options[i]; return false; }
+        return true;
+      });
     }
     // cfg.stepPicks: after Play, one screen per picker (class, then difficulty …); the last pick starts the game
-    function stepScreen(n) {
-      var pk = cfg.picks[n], one = pk.options.length <= 3;
-      var h = '<div class="k3card"><div class="k3step">Step ' + (n + 1) + ' of ' + cfg.picks.length + '</div><h1 style="font-size:28px">' + esc(pk.ask || pk.label) + '</h1>' +
+    function stepScreen(n, list) {
+      list = list || steps();
+      if (!list.length) { begin(); return; }
+      var pk = list[n], one = pk.options.length <= 3;
+      var mine = (cfg.picks || []).filter(function (x) { return x !== pk && list.indexOf(x) < 0 && sharedIdx(x) >= 0; }).map(function (x) {
+        var o = x.options[sharedIdx(x)];
+        return '<div class="k3cls">' + pic(o.icon, 24) + '<b>' + esc(o.name) + '</b><button type="button" class="k3clsChg" data-k="' + esc(x.key) + '">Change</button></div>';
+      }).join('');
+      var h = '<div class="k3card">' + (list.length > 1 ? '<div class="k3step">Step ' + (n + 1) + ' of ' + list.length + '</div>' : '') + mine + '<h1 style="font-size:28px">' + esc(pk.ask || pk.label) + '</h1>' +
         '<div class="k3big3' + (one ? ' one' : '') + '">' + pk.options.map(function (o, i) {
           return '<button class="' + (o === choices[pk.key] ? 'on' : '') + '" data-i="' + i + '">' + pic(o.icon, one ? 40 : 34) + esc(o.name) + '</button>';
         }).join('') + '</div><button class="k3alt" id="k3stepBack" style="width:100%">← Back</button></div>';
@@ -222,12 +262,13 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
       $('k3start').querySelectorAll('.k3big3 button').forEach(function (b) {
         b.onclick = function () {
           var i = +b.dataset.i; choices[pk.key] = pk.options[i];
-          try { localStorage.setItem('k3pick_' + cfg.id + '_' + pk.key, i); } catch (e) {}
+          try { localStorage.setItem('k3pick_' + cfg.id + '_' + pk.key, i); if (pk.shared) localStorage.setItem(pk.shared, String(pk.options[i].value)); } catch (e) {}
           sfx('pop'); if (cfg.onPick) cfg.onPick(choices);
-          if (n + 1 < cfg.picks.length) stepScreen(n + 1); else begin();
+          if (n + 1 < list.length) stepScreen(n + 1, list); else begin();
         };
       });
-      $('k3stepBack').onclick = function () { sfx('tap'); if (n) stepScreen(n - 1); else startScreen(); };
+      $('k3start').querySelectorAll('.k3clsChg').forEach(function (b) { b.onclick = function () { sfx('tap'); stepScreen(0, steps(b.dataset.k)); }; });
+      $('k3stepBack').onclick = function () { sfx('tap'); if (n) stepScreen(n - 1, list); else startScreen(); };
     }
     G.stepScreen = stepScreen;
 
@@ -396,7 +437,7 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
         show('k3over');
         if ($('k3share')) $('k3share').onclick = function () { parentGate(function () { shareScore({ title: cfg.title, score: score, stars: stars, rec: rec, heading: o.title || (rec ? 'New record!' : 'Great try!'), lines: o.lines || [] }); }); };
         $('k3again').onclick = begin;
-        if ($('k3change')) $('k3change').onclick = function () { sfx('click'); stepScreen(0); };
+        if ($('k3change')) $('k3change').onclick = function () { sfx('click'); stepScreen(0, steps(cfg.picks[0].key)); };
         $('k3home2').onclick = function () { try { if (window.KQ && KQ.adBreak) KQ.adBreak('quit'); } catch (e) {} location.href = '../index.html'; };
         $('k3lb').onclick = function () { if (window.KQ && KQ.open) KQ.open('single', cfg.id, cfg.title); else location.href = ROOT + 'leaderboard.html?cat=single'; };
         // win / game over / lose animation (a different one each time); games can force it with o.result

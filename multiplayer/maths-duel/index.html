@@ -7,7 +7,7 @@
 <title>Maths Duel</title>
 <meta name="description" content="Online maths duels for kids: the same question for both players, first right answer scores." />
 <link rel="stylesheet" href="../common/theme.css" />
-<link rel="stylesheet" href="css/style.css?v=20261203b" />
+<link rel="stylesheet" href="css/style.css?v=20261204a" />
 </head>
 <body>
 
@@ -28,9 +28,10 @@
       </div>
       <div class="md-step hidden" id="md-step-2">
         <div class="md-step-no">Step 2 of 3</div>
+        <div class="md-mycls hidden" id="md-mycls"></div>
         <h2 class="md-ask">How hard?</h2>
         <div class="md-grid one" id="md-diff"></div>
-        <button class="md-back" data-to="1">← Back</button>
+        <button class="md-back" data-to="1" id="md-back2">← Back</button>
       </div>
       <div class="md-step hidden" id="md-step-3">
         <div class="md-step-no">Step 3 of 3</div>
@@ -103,9 +104,9 @@
     window.MD_GAME = (new URLSearchParams(location.search).get('g') || 'tables_battle').replace(/[^a-z0-9_]/g, '');
     window.KQ_CONTEXT = { category: 'multi', gameId: 'maths-' + window.MD_GAME, title: 'Maths Duel' };
   </script>
-  <script src="../../games/kq-leaderboard.js?v=20261203y"></script>
+  <script src="../../games/kq-leaderboard.js?v=20261203z"></script>
   <script src="../common/ads.js?v=20261127a"></script>
-  <script src="../../games/maths/mathkit.js?v=20261203g"></script>
-  <script type="module" src="js/duel.js?v=20261203a"></script>
+  <script src="../../games/maths/mathkit.js?v=20261204a"></script>
+  <script type="module" src="js/duel.js?v=20261204a"></script>
 </body>
 </html>

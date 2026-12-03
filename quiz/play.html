@@ -59,6 +59,8 @@
   .bar h1 { flex: 1; margin: 0; font-size: 24px; line-height: 1.1; font-weight: 800; }
   body[data-theme="space"] .bar h1, body[data-theme="space"] .hello h2, body[data-theme="space"] .hello p, body[data-theme="space"] .sub { color: #fff; }
   .sub { font-size: 14px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+  .chg-cls { border: none; background: rgba(139,92,246,.14); color: #6d28d9; font: inherit; font-size: 13px; border-radius: 999px; padding: 1px 10px; cursor: pointer; }
+  body[data-theme="space"] .chg-cls { background: rgba(255,255,255,.2); color: #fff; }
 
   /* ---------- mascot ---------- */
   .owl { width: 96px; height: 96px; flex: 0 0 auto; filter: drop-shadow(0 6px 6px rgba(0,0,0,.15)); }
@@ -330,7 +332,7 @@ function registerQuiz(subject, level, questions) {
 window.KQ_NO_WIDGET = true;
 window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, isMuted: isSoundMuted };
 </script>
-<script src="../games/kq-leaderboard.js?v=20261203y"></script>
+<script src="../games/kq-leaderboard.js?v=20261203z"></script>
 <script src="../web-ads.js?v=20261123a"></script>
 <script>
 (function () {
@@ -532,11 +534,18 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     if (parts[0] === 'c' && parts.length === 2) return showCats(parts[1]);
     if (parts[0] === 'c' && parts.length === 3) return showPapers(parts[1], decodeURIComponent(parts[2]));
     if (parts[0] === 'play' && parts.length === 4) return startPaper(parts[1], decodeURIComponent(parts[2]), +parts[3]);
+    // the class is asked once (new child / switched account); after that open on the child's class
+    const mine = myClass();
+    if (parts[0] !== 'classes' && mine !== null) { history.replaceState(null, '', '#/c/' + mine); return showCats(mine); }
     return showClasses();
   }
 
   function nameOf() { return window.isGuestUser ? (kqGetNick() || 'Champ') : (currentUser || 'Champ'); }
 
+  function myClass() {
+    let l = null; try { l = localStorage.getItem('kq_last_class'); } catch (e) {}
+    return l !== null && l !== '' && quizLevels().map(String).indexOf(String(l)) >= 0 ? String(l) : null;
+  }
   function showClasses() {
     setLevelTheme(0);
     const levels = quizLevels();
@@ -552,7 +561,7 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     });
     h += '</div></div>';
     $app.innerHTML = h;
-    $app.querySelectorAll('[data-lv]').forEach((b) => b.onclick = () => { KidSound.unlock(); KidSound.tap(); try { localStorage.setItem('kq_last_class', b.dataset.lv); } catch (e) {} go('#/c/' + b.dataset.lv); });
+    $app.querySelectorAll('[data-lv]').forEach((b) => b.onclick = () => { KidSound.unlock(); KidSound.tap(); try { localStorage.setItem('kq_last_class', b.dataset.lv); } catch (e) {} if (location.hash === '#/classes') location.replace('#/c/' + b.dataset.lv); else go('#/c/' + b.dataset.lv); });
     bindCommon();
   }
 
@@ -562,7 +571,7 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     const m = CLASS_META[String(level)];
     const cats = quizCategoriesFor(level);
     const b = bests();
-    let h = '<div class="screen on"><div class="bar"><button class="round-btn" data-back="#/" aria-label="Back">‹</button><h1>' + m.t + ' <span style="font-size:18px;opacity:.8">' + img(m.icon, 26) + '</span><div class="sub">Pick a topic</div></h1>' + muteBtn() + '</div>' +
+    let h = '<div class="screen on"><div class="bar"><button class="round-btn" id="homeBtn" aria-label="Home">🏠</button><h1>' + m.t + ' <span style="font-size:18px;opacity:.8">' + img(m.icon, 26) + '</span><div class="sub">Pick a topic · <button type="button" class="chg-cls" id="chgCls">' + img('🎓', 16) + ' Change class</button></div></h1>' + muteBtn() + '</div>' +
       '<div class="grid kgrid">';
     cats.forEach((c, i) => {
       const col = c.c || POOL_COLORS[i % POOL_COLORS.length];
@@ -575,6 +584,7 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     h += '</div></div>';
     $app.innerHTML = h;
     $app.querySelectorAll('[data-cat]').forEach((el) => el.onclick = () => { KidSound.unlock(); KidSound.tap(); go('#/c/' + level + '/' + encodeURIComponent(el.dataset.cat)); });
+    document.getElementById('chgCls').onclick = () => { KidSound.tap(); location.replace('#/classes'); };   // replace: Back still leaves the quiz
     bindCommon();
     if (isPre(level)) sayIt('Pick a topic!', level);
   }

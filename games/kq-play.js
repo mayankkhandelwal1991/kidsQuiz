@@ -47,9 +47,11 @@
   var LEVELS = [0, -1, 1, 2, 3, 4, 5];
   function classLbl(n) { n = parseInt(n, 10); return n === 0 ? 'LKG' : n === -1 ? 'UKG' : 'Class ' + n; }
   function myClass() {
-    var w = W(); if (w && w.cls != null && LEVELS.indexOf(+w.cls) >= 0) return +w.cls;
+    // the class in the child's profile (kq_last_class) wins: it is what every other page uses
     var l = null; try { l = localStorage.getItem('kq_last_class'); } catch (e) {}
-    l = parseInt(l, 10); return LEVELS.indexOf(l) >= 0 ? l : 1;
+    l = parseInt(l, 10); if (LEVELS.indexOf(l) >= 0) return l;
+    var w = W(); if (w && w.cls != null && LEVELS.indexOf(+w.cls) >= 0) return +w.cls;
+    return 1;
   }
   function setClass(n) { save(0, '', function (w) { w.cls = n; }); try { localStorage.setItem('kq_last_class', n); } catch (e) {} }
   function classChips(cur, attr) {

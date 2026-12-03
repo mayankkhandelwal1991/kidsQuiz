@@ -66,19 +66,29 @@ let clsIdx = 2, diffIdx = 0;
 try {
   const c = localStorage.getItem(K + 'cls'), d = localStorage.getItem(K + 'diff');
   if (c != null && MK.CLASSES[+c]) clsIdx = +c;
-  else { const i = MK.CLASSES.findIndex((x) => x.value === parseInt(localStorage.getItem('kq_last_class'), 10)); if (i >= 0) clsIdx = i; }
+  if (myClsIdx() >= 0) clsIdx = myClsIdx();   // the child's class (asked once, in the profile) wins
   if (d != null && MK.DIFFS[+d]) diffIdx = +d;
 } catch (e) {}
-function step(n) { [1, 2, 3].forEach((i) => $('md-step-' + i).classList.toggle('hidden', i !== n)); if (n === 3) $('md-level').innerHTML = pic(MK.CLASSES[clsIdx].icon, 22) + ' ' + MK.CLASSES[clsIdx].name + ' · ' + pic(MK.DIFFS[diffIdx].icon, 22) + ' ' + MK.DIFFS[diffIdx].name; }
+function myClsIdx() { const v = localStorage.getItem('kq_last_class'); return v == null || v === '' ? -1 : MK.CLASSES.findIndex((x) => String(x.value) === v); }
+function step(n) {
+  // class known: no class step; show it on the difficulty step with a Change button
+  const known = myClsIdx() >= 0, total = known ? 2 : 3;
+  document.querySelectorAll('.md-step-no').forEach((e, i) => { e.textContent = 'Step ' + (known ? i : i + 1) + ' of ' + total; });
+  $('md-mycls').classList.toggle('hidden', !known);
+  $('md-back2').classList.toggle('hidden', known);
+  if (known) $('md-mycls').innerHTML = pic(MK.CLASSES[clsIdx].icon, 22) + ' ' + MK.CLASSES[clsIdx].name + ' <button type="button" id="md-chg">Change</button>';
+  if (known) $('md-chg').onclick = () => { sounds.playClick(); [1, 2, 3].forEach((i) => $('md-step-' + i).classList.toggle('hidden', i !== 1)); document.querySelector('#md-step-1 .md-step-no').textContent = 'Change class'; };
+  [1, 2, 3].forEach((i) => $('md-step-' + i).classList.toggle('hidden', i !== n)); if (n === 3) $('md-level').innerHTML = pic(MK.CLASSES[clsIdx].icon, 22) + ' ' + MK.CLASSES[clsIdx].name + ' · ' + pic(MK.DIFFS[diffIdx].icon, 22) + ' ' + MK.DIFFS[diffIdx].name; }
 function options(box, list, cur, onPick) {
   box.innerHTML = list.map((o, i) => '<button type="button" class="md-opt' + (i === cur ? ' on' : '') + '" data-i="' + i + '">' + pic(o.icon, 32) + o.name + '</button>').join('');
   box.querySelectorAll('.md-opt').forEach((b) => b.addEventListener('click', () => { sounds.playClick(); onPick(+b.dataset.i); }));
 }
-function renderCls() { options($('md-cls'), MK.CLASSES, clsIdx, (i) => { clsIdx = i; try { localStorage.setItem(K + 'cls', i); } catch (e) {} renderCls(); step(2); }); }
+function renderCls() { options($('md-cls'), MK.CLASSES, clsIdx, (i) => { clsIdx = i; try { localStorage.setItem(K + 'cls', i); localStorage.setItem('kq_last_class', String(MK.CLASSES[i].value)); } catch (e) {} renderCls(); step(2); }); }
 function renderDiff() { options($('md-diff'), MK.DIFFS, diffIdx, (i) => { diffIdx = i; try { localStorage.setItem(K + 'diff', i); } catch (e) {} renderDiff(); step(3); }); }
 renderCls(); renderDiff();
 document.querySelectorAll('.md-back').forEach((b) => b.addEventListener('click', () => { sounds.playClick(); step(+b.dataset.to); }));
 if (new URLSearchParams(location.search).get('room')) step(3);   // a friend's link: straight to the name
+else step(myClsIdx() >= 0 ? 2 : 1);
 
 // ---- room state ------------------------------------------------------------
 let roomRef = null, playersRef = null, selfRef = null, playerId = null, mySeat = null;

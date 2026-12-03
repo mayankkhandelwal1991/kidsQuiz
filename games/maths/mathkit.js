@@ -109,7 +109,7 @@
         if (i >= 0) localStorage.setItem('k3pick_' + o.id + '_cls', i);
       }
     } catch (e) {}
-    var picks = [{ key: 'cls', label: 'Your class', ask: 'Choose your class', options: CLASSES, def: 2 }, { key: 'diff', label: 'Difficulty', ask: 'How hard?', options: DIFFS }];
+    var picks = [{ key: 'cls', label: 'Your class', ask: 'Choose your class', options: CLASSES, def: 2, shared: 'kq_last_class' }, { key: 'diff', label: 'Difficulty', ask: 'How hard?', options: DIFFS }];
     var G = KQ3D.init({
       id: o.id, title: o.title, bestKey: o.bestKey, music: true, hero: o.hero, colors: o.colors, how: o.how,
       scoreIcon: o.scoreIcon || '➕', stars: o.stars || [50, 120, 200], picks: picks, stepPicks: true,

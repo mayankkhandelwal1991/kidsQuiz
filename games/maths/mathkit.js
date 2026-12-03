@@ -3,11 +3,14 @@
    ------------------------------------------------------------
    Load order:  ../threed/kq3d.js -> ../ads.js -> mathkit.js -> game script
 
-   const G = MK.start({
-     id, title, bestKey, hero, colors, how, scoreIcon, stars,
-     twoPlayer: true,                // offer "1 player / 2 players (same phone)"
-     onReset(ctx) {}                 // ctx = { cls, diff, two, clsName, diffName }
-   });
+   Each game lives in games/maths/<id>.js and calls MK.game({...}). The same file runs in
+   two places:
+     games/maths/<id>.html            Single Player section: 1 player, 60-second run (MK.battle)
+     multiplayer/maths-duel/?g=<id>   Multiplayer section: online duel, or the Computer (duel.js)
+   Class, then difficulty, are asked one screen at a time (kq3d.js stepPicks).
+
+   const G = MK.start({ id, title, bestKey, hero, colors, how, scoreIcon, stars,
+     onReset(ctx) {} });             // ctx = { cls, diff, clsName, diffName }
    MK.q(cls, diff[, kinds])  -> { text: '7 + 5', a: 12 }   sums for the class + difficulty
    MK.options(a, n)          -> n answer choices (a + near misses), shuffled
    MK.panel(el, { flip, color, onAnswer(ok) })  -> a question + 4 answer buttons
@@ -22,7 +25,6 @@
     { icon: '🚀', name: 'Class 4', value: 4 }, { icon: '🏆', name: 'Class 5', value: 5 }
   ];
   var DIFFS = [{ icon: '🟢', name: 'Easy', value: 0 }, { icon: '🟡', name: 'Medium', value: 1 }, { icon: '🔴', name: 'Hard', value: 2 }];
-  var PLAYERS = [{ icon: '🧒', name: '1 Player', value: 1 }, { icon: '👫', name: '2 Players', value: 2 }];
 
   var R = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
   var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
@@ -100,7 +102,7 @@
   }
 
   function start(o) {
-    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    css(CSS);
     // first time: open on the child's class
     try {
       if (localStorage.getItem('k3pick_' + o.id + '_cls') == null) {
@@ -108,98 +110,79 @@
         if (i >= 0) localStorage.setItem('k3pick_' + o.id + '_cls', i);
       }
     } catch (e) {}
-    var picks = [{ key: 'cls', label: 'Your class', options: CLASSES, def: 2 }, { key: 'diff', label: 'Difficulty', options: DIFFS }];
-    if (o.twoPlayer) picks.push({ key: 'pl', label: 'Players', options: PLAYERS });
+    var picks = [{ key: 'cls', label: 'Your class', ask: 'Choose your class', options: CLASSES, def: 2 }, { key: 'diff', label: 'Difficulty', ask: 'How hard?', options: DIFFS }];
     var G = KQ3D.init({
       id: o.id, title: o.title, bestKey: o.bestKey, music: true, hero: o.hero, colors: o.colors, how: o.how,
-      scoreIcon: o.scoreIcon || '➕', stars: o.stars || [50, 120, 200], picks: picks,
+      scoreIcon: o.scoreIcon || '➕', stars: o.stars || [50, 120, 200], picks: picks, stepPicks: true,
       onReset: function (c, ch) {
-        var ctx = { cls: ch.cls.value, diff: ch.diff.value, two: !!(ch.pl && ch.pl.value === 2), clsName: ch.cls.name, diffName: ch.diff.name };
+        var ctx = { cls: ch.cls.value, diff: ch.diff.value, two: false, clsName: ch.cls.name, diffName: ch.diff.name };
         G.ctx = ctx; o.onReset(ctx);
       },
       onPause: o.onPause
     });
     return G;
   }
-  /* ---- Battle / sprint: the play of the quick games -------------------
-     2 players: the same question on both ends, first right answer wins the point, first to `win`.
-     1 player: a `sprint`-second run, streaks give bonus points.
-     MK.battle({ id, title, bestKey, hero, colors, how, scoreIcon, stars, bg, gen(ctx) -> item, win, sprint,
-                 panel, pts, unit })
-       panel(el, { flip, live, onAnswer(ok) }) -> { ask(item) }: own play area instead of question + buttons
+  /* ---- Sprint: the 1-player run of the quick games (Single Player section) ----
+     As many as you can in `sprint` seconds; streaks give bonus points.
+     MK.battle({ id, title, bestKey, hero, colors, how, scoreIcon, stars, bg, gen(ctx) -> item, sprint,
+                 panel, pts, win, unit, botMs })
+       panel(el, { live, ctx, onAnswer(ok) }) -> { ask(item) }: own play area instead of question + buttons
          (puzzles call onAnswer(true) when solved); it sets el.mkTest = () => one right move, for the tests.
-       pts: points for one right answer / solved puzzle in the 1-player run (10).  unit: 'points' word. */
+       pts: points for one right answer / solved puzzle (10).
+       win, unit, botMs: used by the online duel (first to `win` `unit`; the Computer answers in about botMs). */
   var BCSS = '\
 .mb{position:absolute;inset:0;display:flex;flex-direction:column;font-family:"Baloo 2",sans-serif}\
 .mb-top,.mb-bot{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:0}\
 .mb-top{padding-top:62px}.mb-bot{padding-bottom:14px}\
-.mb-mid{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 0;color:#fff;font-weight:800}\
-.mb-pts{min-width:70px;text-align:center;font-size:32px;border-radius:18px;padding:0 12px;box-shadow:0 4px 0 rgba(0,0,0,.18)}\
-.mb-pts.p1{background:#4f46e5}.mb-pts.p2{background:#ea580c;transform:rotate(180deg)}\
-.mb-pts.hit{animation:mbHit .4s}@keyframes mbHit{50%{transform:scale(1.3)}}\
-.mb-pts.p2.hit{animation:mbHit2 .4s}@keyframes mbHit2{50%{transform:rotate(180deg) scale(1.3)}}\
-.mb-vs{font-size:17px;color:#1e293b;background:rgba(255,255,255,.7);border-radius:999px;padding:0 10px}\
 .mb-clock{text-align:center;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2)}\
 .mb-clock b{display:block;font-size:64px;line-height:1}.mb-clock span{font-size:18px;font-weight:800}\
 .mb-clock .streak{display:inline-block;margin-top:6px;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 14px}\
 .mb-clock .time{width:220px;height:12px;border-radius:6px;background:rgba(255,255,255,.35);overflow:hidden;margin:10px auto 0}\
 .mb-clock .time i{display:block;height:100%;background:#fff;border-radius:6px}';
   function battle(o) {
-    var WIN = o.win || 10, SPRINT = o.sprint || 60;
-    var st = document.createElement('style'); st.textContent = BCSS; document.head.appendChild(st);
-    var ctx, pts, score, streak, best, timeLeft, cur, p1, p2, box = document.createElement('div');
+    var SPRINT = o.sprint || 60;
+    css(BCSS);
+    var ctx, score, streak, best, timeLeft, p1, box = document.createElement('div');
     var G = start({
-      id: o.id, title: o.title, bestKey: o.bestKey, hero: o.hero, colors: o.colors, scoreIcon: o.scoreIcon, stars: o.stars || [100, 250, 400], twoPlayer: true,
-      how: o.how.concat([['👫', '2 players: same question — first right answer wins the point, first to ' + WIN], ['⏱️', '1 player: as many as you can in ' + SPRINT + ' seconds']]),
+      id: o.id, title: o.title, bestKey: o.bestKey, hero: o.hero, colors: o.colors, scoreIcon: o.scoreIcon, stars: o.stars || [100, 250, 400],
+      how: o.how.concat([['⏱️', 'As many as you can in ' + SPRINT + ' seconds']]),
       onReset: function (c) { reset(c); }
     });
     box.className = 'mb'; G.scene.appendChild(box);
     function live() { return G.state === 'play'; }
     function reset(c) {
-      ctx = c; pts = [0, 0]; score = 0; streak = 0; best = 0; timeLeft = SPRINT;
-      box.style.background = ctx.two ? (o.bg2 || 'linear-gradient(180deg,#f97316 0%,#fdba74 40%,#fef3c7 50%,#a5b4fc 60%,#6366f1 100%)') : (o.bg || 'radial-gradient(circle at 50% 30%,#fde68a,#f59e0b 45%,#c2410c)');
-      box.innerHTML = '<div class="mb-top" id="mbTop"></div>' +
-        (ctx.two ? '<div class="mb-mid"><span class="mb-pts p1" id="mbP1">0</span><span class="mb-vs">first to ' + WIN + '</span><span class="mb-pts p2" id="mbP2">0</span></div>' : '') +
-        '<div class="mb-bot" id="mbBot"></div>';
-      var mk = o.panel || panel;
-      p1 = mk(document.getElementById('mbBot'), { live: live, ctx: ctx, onAnswer: function (ok) { answer(0, ok); } });
-      if (ctx.two) p2 = mk(document.getElementById('mbTop'), { flip: true, ctx: ctx, live: live, onAnswer: function (ok) { answer(1, ok); } });
-      else { p2 = null; document.getElementById('mbTop').innerHTML = '<div class="mb-clock"><b id="mbT">' + SPRINT + '</b><span>seconds</span><div class="time"><i id="mbBar" style="width:100%"></i></div><div class="streak" id="mbS">🔥 0 in a row</div></div>'; }
-      next();
+      ctx = c; score = 0; streak = 0; best = 0; timeLeft = SPRINT;
+      box.style.background = o.bg || 'radial-gradient(circle at 50% 30%,#fde68a,#f59e0b 45%,#c2410c)';
+      box.innerHTML = '<div class="mb-top" id="mbTop"></div><div class="mb-bot" id="mbBot"></div>';
+      p1 = (o.panel || panel)(document.getElementById('mbBot'), { live: live, ctx: ctx, onAnswer: answer });
+      document.getElementById('mbTop').innerHTML = '<div class="mb-clock"><b id="mbT">' + SPRINT + '</b><span>seconds</span><div class="time"><i id="mbBar" style="width:100%"></i></div><div class="streak" id="mbS">🔥 0 in a row</div></div>';
+      p1.ask(o.gen(ctx));
     }
-    function next() { cur = o.gen(ctx); p1.ask(cur); if (p2) p2.ask(cur); }
     function streakText() { var s = document.getElementById('mbS'); if (s) s.textContent = '🔥 ' + streak + ' in a row'; }
-    function answer(who, ok) {
+    function answer(ok) {
       if (!ok) { streak = 0; KQ3D.sfx('wrong'); streakText(); return; }
-      if (ctx.two) {
-        pts[who]++; KQ3D.sfx('coin');
-        var el = document.getElementById(who ? 'mbP2' : 'mbP1'); el.textContent = pts[who]; el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
-        if (pts[who] >= WIN) return finish(who);
-        return next();
-      }
       streak++; best = Math.max(best, streak);
       var base = o.pts || 10, add = base + Math.min(base, Math.floor(streak / 3) * Math.ceil(base / 5));
       score += add; G.score(score); KQ3D.sfx(streak % 5 === 0 ? 'levelup' : 'coin');
-      G.pop('+' + add, innerWidth / 2, innerHeight * 0.55, '#fde047'); streakText(); next();
+      G.pop('+' + add, innerWidth / 2, innerHeight * 0.55, '#fde047'); streakText(); p1.ask(o.gen(ctx));
     }
     setInterval(function () {
-      if (!ctx || ctx.two || G.state !== 'play') return;
+      if (!ctx || G.state !== 'play') return;
       timeLeft = Math.max(0, timeLeft - 0.1);
       var t = document.getElementById('mbT'), b = document.getElementById('mbBar');
       if (t) t.textContent = Math.ceil(timeLeft); if (b) b.style.width = (timeLeft / SPRINT * 100) + '%';
-      if (timeLeft <= 0) finish(0);
+      if (timeLeft <= 0) G.over({ score: score, title: o.doneTitle || 'Time’s up! ⏱️', lines: ['🔥 Best streak: ' + best, '🎓 ' + ctx.clsName + ' · ' + ctx.diffName] });
     }, 100);
-    function finish(winner) {
-      if (ctx.two) G.over({ score: pts[winner] * (o.pts || 10), result: 'win', title: winner ? '🟠 Orange wins!' : '🟣 Purple wins!', lines: ['🟣 ' + pts[0] + ' ' + (o.unit || 'points'), '🟠 ' + pts[1] + ' ' + (o.unit || 'points'), '🎓 ' + ctx.clsName + ' · ' + ctx.diffName] });
-      else G.over({ score: score, title: o.doneTitle || 'Time’s up! ⏱️', lines: ['🔥 Best streak: ' + best, '🎓 ' + ctx.clsName + ' · ' + ctx.diffName] });
-    }
     return G;
   }
+  /* MK.game(def): the 1-player run here, or the online duel when duel.js is loaded first */
+  function game(def) { return window.MK_ONLINE ? window.MK_ONLINE(def) : battle(def); }
+  function css(t) { var st = document.createElement('style'); st.textContent = t; document.head.appendChild(st); }
   /* small helpers for the play areas */
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function tap(e, fn) { e.addEventListener('pointerdown', function (ev) { ev.preventDefault(); fn(ev); }); }
   function shake(e) { e.classList.remove('mk-shake'); void e.offsetWidth; e.classList.add('mk-shake'); }
   function frac(n, d) { return '<span class="mk-fr"><b>' + n + '</b><b>' + d + '</b></span>'; }
   function fmt(n) { return n.toLocaleString('en-IN'); }
-  window.MK = { el: el, tap: tap, shake: shake, frac: frac, fmt: fmt, battle: battle, start: start, q: q, options: options, panel: panel, shuffle: shuffle, R: R, pick: pick, rank: rank, CLASSES: CLASSES, DIFFS: DIFFS };
+  window.MK = { game: game, css: css, LV: LV, el: el, tap: tap, shake: shake, frac: frac, fmt: fmt, battle: battle, start: start, q: q, options: options, panel: panel, shuffle: shuffle, R: R, pick: pick, rank: rank, CLASSES: CLASSES, DIFFS: DIFFS };
 })();

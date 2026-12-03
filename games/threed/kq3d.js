@@ -91,6 +91,11 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
 .k3how{list-style:none;text-align:left;background:#f8fafc;border-radius:20px;padding:8px 12px;margin-bottom:12px}\
 .k3how li{display:flex;align-items:center;gap:10px;padding:5px 0;font-weight:700;font-size:15px;line-height:1.25;color:#334155}\
 .k3pick h3{font-size:15px;margin-bottom:6px;color:#475569}\
+.k3step{font-size:14px;font-weight:800;color:#64748b;margin-bottom:2px}\
+.k3big3{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}.k3big3.one{grid-template-columns:1fr}\
+.k3big3 button{border:3px solid #e2e8f0;background:#fff;border-radius:20px;padding:10px 8px;font:800 19px "Baloo 2",sans-serif;color:#1e293b;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 5px 0 #e2e8f0}\
+.k3big3 button.on{border-color:var(--k3b);background:#eef2ff;box-shadow:0 5px 0 var(--k3b)}\
+.k3big3 button:active{transform:translateY(3px);box-shadow:none}\
 .k3opts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}\
 .k3opt{border:3px solid #e2e8f0;background:#fff;border-radius:18px;padding:6px 8px 4px;min-width:64px;font:800 12px "Baloo 2",sans-serif;color:#334155;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}\
 .k3opt.on{border-color:var(--k3b);background:#eef2ff;transform:translateY(-3px);box-shadow:0 4px 0 var(--k3b)}\
@@ -180,7 +185,7 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
           return '<button class="k3opt' + (i === pickIdx ? ' on' : '') + '" data-i="' + i + '">' + pic(o.icon, 36) + esc(o.name) + (o.color ? '<span class="sw" style="background:' + o.color + '"></span>' : '') + '</button>';
         }).join('') + '</div></div>';
       }
-      (cfg.picks || []).forEach(function (pk) {
+      (cfg.stepPicks ? [] : cfg.picks || []).forEach(function (pk) {
         h += '<div class="k3pick"><h3>' + esc(pk.label) + '</h3><div class="k3opts">' + pk.options.map(function (o, i) {
           return '<button class="k3opt' + (o === choices[pk.key] ? ' on' : '') + '" data-k="' + esc(pk.key) + '" data-i="' + i + '">' + pic(o.icon, 32) + esc(o.name) + '</button>';
         }).join('') + '</div></div>';
@@ -204,8 +209,27 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
           sfx('pop'); if (cfg.onPick) cfg.onPick(choice);
         };
       });
-      $('k3play').onclick = begin;
+      $('k3play').onclick = cfg.stepPicks && cfg.picks ? function () { sfx('click'); stepScreen(0); } : begin;
     }
+    // cfg.stepPicks: after Play, one screen per picker (class, then difficulty …); the last pick starts the game
+    function stepScreen(n) {
+      var pk = cfg.picks[n], one = pk.options.length <= 3;
+      var h = '<div class="k3card"><div class="k3step">Step ' + (n + 1) + ' of ' + cfg.picks.length + '</div><h1 style="font-size:28px">' + esc(pk.ask || pk.label) + '</h1>' +
+        '<div class="k3big3' + (one ? ' one' : '') + '">' + pk.options.map(function (o, i) {
+          return '<button class="' + (o === choices[pk.key] ? 'on' : '') + '" data-i="' + i + '">' + pic(o.icon, one ? 40 : 34) + esc(o.name) + '</button>';
+        }).join('') + '</div><button class="k3alt" id="k3stepBack" style="width:100%">← Back</button></div>';
+      $('k3start').innerHTML = h; show('k3start');
+      $('k3start').querySelectorAll('.k3big3 button').forEach(function (b) {
+        b.onclick = function () {
+          var i = +b.dataset.i; choices[pk.key] = pk.options[i];
+          try { localStorage.setItem('k3pick_' + cfg.id + '_' + pk.key, i); } catch (e) {}
+          sfx('pop'); if (cfg.onPick) cfg.onPick(choices);
+          if (n + 1 < cfg.picks.length) stepScreen(n + 1); else begin();
+        };
+      });
+      $('k3stepBack').onclick = function () { sfx('tap'); if (n) stepScreen(n - 1); else startScreen(); };
+    }
+    G.stepScreen = stepScreen;
 
     // ---- on-screen control pad
     if (cfg.buttons && cfg.buttons.length) {
@@ -366,11 +390,13 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
           (rec ? '<div class="k3rec">🏆 NEW BEST!</div>' : '<div class="k3best">' + pic('🏆', 22) + ' Best: ' + best + '</div>') +
           (o.lines && o.lines.length ? '<div class="k3lines">' + o.lines.map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('') + '</div>' : '') +
           '<button class="k3go" id="k3again" style="margin-top:10px">' + pic('🔁', 28) + ' Play again</button>' +
+          (cfg.stepPicks && cfg.picks ? '<button class="k3alt" id="k3change" style="width:100%;margin-top:8px">' + pic(cfg.picks[0].options[0].icon, 20) + ' Change ' + esc((cfg.picks[0].label || 'level').replace(/^Your /, '').toLowerCase()) + '</button>' : '') +
           '<div class="k3row"><button class="k3alt" id="k3lb">' + pic('🏆', 20) + ' Top players</button><button class="k3alt" id="k3home2">🏠 Games</button></div>' +
           (shareOn() ? '<button class="k3alt" id="k3share" style="width:100%;margin-top:8px">📤 Share my score</button>' : '') + '</div>';
         show('k3over');
         if ($('k3share')) $('k3share').onclick = function () { parentGate(function () { shareScore({ title: cfg.title, score: score, stars: stars, rec: rec, heading: o.title || (rec ? 'New record!' : 'Great try!'), lines: o.lines || [] }); }); };
         $('k3again').onclick = begin;
+        if ($('k3change')) $('k3change').onclick = function () { sfx('click'); stepScreen(0); };
         $('k3home2').onclick = function () { try { if (window.KQ && KQ.adBreak) KQ.adBreak('quit'); } catch (e) {} location.href = '../index.html'; };
         $('k3lb').onclick = function () { if (window.KQ && KQ.open) KQ.open('single', cfg.id, cfg.title); else location.href = ROOT + 'leaderboard.html?cat=single'; };
         // win / game over / lose animation (a different one each time); games can force it with o.result

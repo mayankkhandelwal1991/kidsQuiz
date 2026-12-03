@@ -109,7 +109,7 @@
         if (i >= 0) localStorage.setItem('k3pick_' + o.id + '_cls', i);
       }
     } catch (e) {}
-    var picks = [{ key: 'cls', label: 'Your class', ask: 'Choose your class', options: CLASSES, def: 2, shared: 'kq_last_class' }, { key: 'diff', label: 'Difficulty', ask: 'How hard?', options: DIFFS }];
+    var picks = [{ key: 'cls', label: 'Your class', ask: 'Choose your class', options: CLASSES, def: 2, shared: 'kq_last_class' }, { key: 'diff', label: 'Difficulty', ask: 'How hard?', options: DIFFS, shared: 'kq_mk_lvl_' + o.id, auto: true }];   // difficulty: set by the game as the child plays (battle)
     var G = KQ3D.init({
       id: o.id, title: o.title, bestKey: o.bestKey, music: true, hero: o.hero, colors: o.colors, how: o.how,
       scoreIcon: o.scoreIcon || '➕', stars: o.stars || [50, 120, 200], picks: picks, stepPicks: true,
@@ -156,25 +156,54 @@
       box.style.background = o.bg || 'radial-gradient(circle at 50% 30%,#fde68a,#f59e0b 45%,#c2410c)';
       box.innerHTML = '<div class="mb-top' + (o.big ? ' small' : '') + '" id="mbTop"></div><div class="mb-bot" id="mbBot"></div>';   // big: puzzles get most of the screen
       p1 = (o.panel || panel)(document.getElementById('mbBot'), { live: live, ctx: ctx, onAnswer: answer });
-      document.getElementById('mbTop').innerHTML = '<div class="mb-clock"><b id="mbT">' + SPRINT + '</b><span>seconds</span><div class="time"><i id="mbBar" style="width:100%"></i></div><div class="streak" id="mbS">🔥 0 in a row</div></div>';
+      document.getElementById('mbTop').innerHTML = '<div class="mb-clock"><b id="mbT">' + SPRINT + '</b><span>seconds</span><div class="time"><i id="mbBar" style="width:100%"></i></div><div class="streak" id="mbS">🔥 0 in a row</div> <div class="streak" id="mbL"></div></div>';
+      recent = []; upRun = 0; topDiff = ctx.diff; levelText();
       p1.ask(o.gen(ctx));
     }
     function streakText() { var s = document.getElementById('mbS'); if (s) s.textContent = '🔥 ' + streak + ' in a row'; }
-    function answer(ok) {
-      if (!ok) { streak = 0; KQ3D.sfx('wrong'); streakText(); return; }
+    function levelText() { var l = document.getElementById('mbL'); if (l) l.innerHTML = DIFFS[ctx.diff].name; }
+    /* auto level: up after a run of right answers (2 puzzles), down after 2 slips in the last 4 */
+    var recent = [], upRun = 0, topDiff = 0;
+    function setLevel(d, msg, col) {
+      ctx.diff = d; ctx.diffName = DIFFS[d].name; topDiff = Math.max(topDiff, d); recent = []; upRun = 0;
+      try { localStorage.setItem('kq_mk_lvl_' + o.id, String(d)); } catch (e) {}
+      levelText(); G.pop(msg, innerWidth / 2, innerHeight * 0.35, col);
+    }
+    function adapt(ok) {
+      recent.push(ok); if (recent.length > 4) recent.shift();
+      upRun = ok ? upRun + 1 : 0;
+      if (ok && upRun >= (o.big ? 2 : 5) && ctx.diff < 2) { setLevel(ctx.diff + 1, '⬆️ Level up: ' + DIFFS[ctx.diff + 1].name + '!', '#fde047'); KQ3D.sfx('levelup'); return true; }
+      if (!ok && recent.filter(function (x) { return !x; }).length >= 2 && ctx.diff > 0) { setLevel(ctx.diff - 1, '👍 Let’s try ' + DIFFS[ctx.diff - 1].name, '#bfdbfe'); return true; }
+      return false;
+    }
+    function answer(ok, it) {
+      if (!ok) { noteMistake(it || (p1.el && p1.el.mkItem), o, ctx); streak = 0; KQ3D.sfx('wrong'); streakText(); adapt(false); return; }
       streak++; best = Math.max(best, streak);
       var base = o.pts || 10, add = base + Math.min(base, Math.floor(streak / 3) * Math.ceil(base / 5));
       score += add; G.score(score); KQ3D.sfx(streak % 5 === 0 ? 'levelup' : 'coin');
-      G.pop('+' + add, innerWidth / 2, innerHeight * 0.55, '#fde047'); streakText(); p1.ask(o.gen(ctx));
+      G.pop('+' + add, innerWidth / 2, innerHeight * 0.55, '#fde047'); streakText(); adapt(true); p1.ask(o.gen(ctx));
     }
     setInterval(function () {
       if (!ctx || G.state !== 'play') return;
       timeLeft = Math.max(0, timeLeft - 0.1);
       var t = document.getElementById('mbT'), b = document.getElementById('mbBar');
       if (t) t.textContent = Math.ceil(timeLeft); if (b) b.style.width = (timeLeft / SPRINT * 100) + '%';
-      if (timeLeft <= 0) G.over({ score: score, title: o.doneTitle || 'Time’s up! ⏱️', lines: ['🔥 Best streak: ' + best, '🎓 ' + ctx.clsName + ' · ' + ctx.diffName] });
+      if (timeLeft <= 0) G.over({ score: score, title: o.doneTitle || 'Time’s up! ⏱️', lines: ['🔥 Best streak: ' + best, '🎓 ' + ctx.clsName + ' · ' + (topDiff > 0 ? 'reached ' + DIFFS[topDiff].name : DIFFS[ctx.diff].name)] });
     }, 100);
     return G;
+  }
+  /* A wrong sum goes to the child's "Fix my mistakes" list (activities/mistakes.html):
+     kq_mistakes = [{ q, a, opts?, src, title, cls, t }], newest first, at most 40, no repeats */
+  function noteMistake(it, o, ctx) {
+    try {
+      if (!it || it.text == null || it.a == null || typeof it.a === 'object') return;
+      var q = String(it.ask != null ? it.ask : it.text + ' = ?').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!q || q.length > 80) return;
+      var list = JSON.parse(localStorage.getItem('kq_mistakes') || '[]').filter(function (m) { return m.q !== q; });
+      var opts = it.opts ? it.opts.map(function (x) { return { v: String(x.v), label: String(x.label).replace(/<[^>]*>/g, '') }; }) : null;
+      list.unshift({ q: q, a: String(it.a), opts: opts, src: 'games/maths/' + o.id + '.html', title: o.title, cls: ctx.cls, t: Date.now() });
+      localStorage.setItem('kq_mistakes', JSON.stringify(list.slice(0, 40)));
+    } catch (e) {}
   }
   /* MK.game(def): the 1-player run here, or the online duel when duel.js is loaded first */
   function game(def) { return window.MK_ONLINE ? window.MK_ONLINE(def) : battle(def); }
@@ -186,5 +215,5 @@
   function frac(n, d) { return '<span class="mk-fr"><b>' + n + '</b><b>' + d + '</b></span>'; }
   function fmt(n) { return n.toLocaleString('en-IN'); }
   css(CSS);   // question + answer styles: the 1-player game and the online duel both need them
-  window.MK = { game: game, css: css, LV: LV, el: el, tap: tap, shake: shake, frac: frac, fmt: fmt, battle: battle, start: start, q: q, options: options, panel: panel, shuffle: shuffle, R: R, pick: pick, rank: rank, CLASSES: CLASSES, DIFFS: DIFFS };
+  window.MK = { noteMistake: noteMistake, game: game, css: css, LV: LV, el: el, tap: tap, shake: shake, frac: frac, fmt: fmt, battle: battle, start: start, q: q, options: options, panel: panel, shuffle: shuffle, R: R, pick: pick, rank: rank, CLASSES: CLASSES, DIFFS: DIFFS };
 })();

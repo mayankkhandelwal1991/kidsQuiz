@@ -7,7 +7,7 @@
  * -----------------------------------------------------------------------
  */
 
-import { NetworkManager } from './network.js?v=20261125a';
+import { NetworkManager } from './network.js?v=6ce85d68';
 import { UIManager } from './ui.js';
 import { generateRoomCode, sanitizeNickname, SoundManager } from './utils.js';
 import { computeBotMove } from './bot.js';

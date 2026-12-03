@@ -22,7 +22,7 @@ import { generateRoomCode, generatePlayerId, sanitizeNickname, SoundManager } fr
 
 const G_ID = window.MD_GAME;
 const GAME_ID = 'maths-' + G_ID;
-const GAME_V = '20261203d';
+const GAME_V = '20261204b';   // the game scripts it loads (raise when a maths game changes)
 const MATCH_WAIT_SECONDS = 10;
 const SEATS = ['P1', 'P2'];
 const NEXT_ROUND_DELAY_MS = 1400;
@@ -68,27 +68,42 @@ try {
   if (c != null && MK.CLASSES[+c]) clsIdx = +c;
   if (myClsIdx() >= 0) clsIdx = myClsIdx();   // the child's class (asked once, in the profile) wins
   if (d != null && MK.DIFFS[+d]) diffIdx = +d;
+  const lv = localStorage.getItem('kq_mk_lvl_' + G_ID); if (lv != null && MK.DIFFS[+lv]) diffIdx = +lv;   // the level the 1-player game reached
 } catch (e) {}
 function myClsIdx() { const v = localStorage.getItem('kq_last_class'); return v == null || v === '' ? -1 : MK.CLASSES.findIndex((x) => String(x.value) === v); }
+function lvlKnown() { const v = localStorage.getItem('kq_mk_lvl_' + G_ID); return v != null && !!MK.DIFFS[+v]; }
+// The class comes from the child's profile and the level from the 1-player game (it moves up
+// and down as the child plays), so usually only the name is left: both show with a Change button.
+let force = 0;   // 1 = Change class was tapped, 2 = Change level
 function step(n) {
-  // class known: no class step; show it on the difficulty step with a Change button
-  const known = myClsIdx() >= 0, total = known ? 2 : 3;
-  document.querySelectorAll('.md-step-no').forEach((e, i) => { e.textContent = 'Step ' + (known ? i : i + 1) + ' of ' + total; });
+  if (n === 1 && myClsIdx() >= 0 && force !== 1) n = 2;
+  if (n === 2 && lvlKnown() && force !== 2 && force !== 1) n = 3;
+  const asks = [myClsIdx() < 0 || force === 1, !lvlKnown() || force === 2 || force === 1, true], total = asks.filter(Boolean).length;
+  let k = 0; asks.forEach((a, i) => { if (a) k++; const e = document.querySelector('#md-step-' + (i + 1) + ' .md-step-no'); if (e) e.textContent = total > 1 ? 'Step ' + k + ' of ' + total : ''; });
+  const known = myClsIdx() >= 0 && force !== 1;
   $('md-mycls').classList.toggle('hidden', !known);
   $('md-back2').classList.toggle('hidden', known);
-  if (known) $('md-mycls').innerHTML = pic(MK.CLASSES[clsIdx].icon, 22) + ' ' + MK.CLASSES[clsIdx].name + ' <button type="button" id="md-chg">Change</button>';
-  if (known) $('md-chg').onclick = () => { sounds.playClick(); [1, 2, 3].forEach((i) => $('md-step-' + i).classList.toggle('hidden', i !== 1)); document.querySelector('#md-step-1 .md-step-no').textContent = 'Change class'; };
-  [1, 2, 3].forEach((i) => $('md-step-' + i).classList.toggle('hidden', i !== n)); if (n === 3) $('md-level').innerHTML = pic(MK.CLASSES[clsIdx].icon, 22) + ' ' + MK.CLASSES[clsIdx].name + ' · ' + pic(MK.DIFFS[diffIdx].icon, 22) + ' ' + MK.DIFFS[diffIdx].name; }
+  if (known) { $('md-mycls').innerHTML = pic(MK.CLASSES[clsIdx].icon, 22) + ' ' + MK.CLASSES[clsIdx].name + ' <button type="button" id="md-chg">Change</button>'; $('md-chg').onclick = () => { sounds.playClick(); force = 1; step(1); }; }
+  [1, 2, 3].forEach((i) => $('md-step-' + i).classList.toggle('hidden', i !== n));
+  if (n === 3) {
+    force = 0;
+    const bk = document.querySelector('#md-step-3 .md-back'); if (bk) bk.classList.toggle('hidden', myClsIdx() >= 0 && lvlKnown());   // nothing to go back to
+    $('md-level').innerHTML = pic(MK.CLASSES[clsIdx].icon, 22) + ' ' + MK.CLASSES[clsIdx].name + ' <button type="button" class="md-mini" id="md-c1">Change</button> · ' +
+      pic(MK.DIFFS[diffIdx].icon, 22) + ' ' + MK.DIFFS[diffIdx].name + ' <button type="button" class="md-mini" id="md-c2">Change</button>';
+    $('md-c1').onclick = () => { sounds.playClick(); force = 1; step(1); };
+    $('md-c2').onclick = () => { sounds.playClick(); force = 2; step(2); };
+  }
+}
 function options(box, list, cur, onPick) {
   box.innerHTML = list.map((o, i) => '<button type="button" class="md-opt' + (i === cur ? ' on' : '') + '" data-i="' + i + '">' + pic(o.icon, 32) + o.name + '</button>').join('');
   box.querySelectorAll('.md-opt').forEach((b) => b.addEventListener('click', () => { sounds.playClick(); onPick(+b.dataset.i); }));
 }
-function renderCls() { options($('md-cls'), MK.CLASSES, clsIdx, (i) => { clsIdx = i; try { localStorage.setItem(K + 'cls', i); localStorage.setItem('kq_last_class', String(MK.CLASSES[i].value)); } catch (e) {} renderCls(); step(2); }); }
-function renderDiff() { options($('md-diff'), MK.DIFFS, diffIdx, (i) => { diffIdx = i; try { localStorage.setItem(K + 'diff', i); } catch (e) {} renderDiff(); step(3); }); }
+function renderCls() { options($('md-cls'), MK.CLASSES, clsIdx, (i) => { clsIdx = i; try { localStorage.setItem(K + 'cls', i); localStorage.setItem('kq_last_class', String(MK.CLASSES[i].value)); } catch (e) {} renderCls(); if (force === 1) force = 0; step(2); }); }
+function renderDiff() { options($('md-diff'), MK.DIFFS, diffIdx, (i) => { diffIdx = i; try { localStorage.setItem(K + 'diff', i); localStorage.setItem('kq_mk_lvl_' + G_ID, String(i)); } catch (e) {} renderDiff(); force = 0; step(3); }); }
 renderCls(); renderDiff();
 document.querySelectorAll('.md-back').forEach((b) => b.addEventListener('click', () => { sounds.playClick(); step(+b.dataset.to); }));
 if (new URLSearchParams(location.search).get('room')) step(3);   // a friend's link: straight to the name
-else step(myClsIdx() >= 0 ? 2 : 1);
+else step(1);
 
 // ---- room state ------------------------------------------------------------
 let roomRef = null, playersRef = null, selfRef = null, playerId = null, mySeat = null;

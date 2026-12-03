@@ -126,7 +126,7 @@
       speed = Math.min(baseSpeed * 1.7, baseSpeed * (1 + right * 0.03));
       gate.parts[ln].children.forEach((m) => { if (m.material && m.material.color) m.material.color.set(0x22c55e); });
     } else {
-      streak = 0; hearts--; hShow(); KQ3D.sfx('wrong'); G.flash('#ef4444');
+      streak = 0; hearts--; hShow(); KQ3D.sfx('wrong'); G.flash('#ef4444'); MK.noteMistake(it, DEF, ctx);
       qEl.innerHTML = it.text + ' = ' + MK.fmt(it.a); qEl.className = 'mr-q no';
       const k = it.opts.findIndex((o) => String(o.v) === String(it.a));
       gate.parts[k].children.forEach((m) => { if (m.material && m.material.color) m.material.color.set(0x22c55e); });

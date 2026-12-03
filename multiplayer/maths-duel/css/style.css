@@ -25,6 +25,7 @@
 .md-back { width: 100%; margin-top: 6px; background: transparent; border: none; color: var(--text-dim); font: 800 15px 'Baloo 2', sans-serif; cursor: pointer; padding: 8px; }
 .md-level { text-align: center; font-weight: 800; color: var(--text-main); margin: 4px 0 12px; }
 .md-mycls { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; color: var(--text-main); margin: 4px 0 2px; }
+.md-mini { border: none; border-radius: 999px; background: #8b5cf6; color: #fff; font: inherit; font-size: 12px; padding: 1px 9px; cursor: pointer; vertical-align: middle; }
 .md-mycls img { width: 22px; height: 22px; }
 .md-mycls button { border: none; border-radius: 999px; background: #8b5cf6; color: #fff; font: inherit; font-size: 13px; padding: 3px 12px; cursor: pointer; }
 .md-level img { width: 22px; height: 22px; vertical-align: middle; }

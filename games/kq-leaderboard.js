@@ -108,13 +108,13 @@
   }
 
   // Load the shared sounds + animations module (sits next to this file).
-  if (!window.KQFX) { loadScript(SELF_BASE + "kq-fx.js?v=20261124b").catch(function () {}); }
+  if (!window.KQFX) { loadScript(SELF_BASE + "kq-fx.js?v=ea89c3be").catch(function () {}); }
   // End-of-game animations (win / game over / lose) — on every page, even ones with their own sounds.
-  if (!window.KQEnd) { loadScript(SELF_BASE + "kq-endfx.js?v=20261126b").catch(function () {}); }
+  if (!window.KQEnd) { loadScript(SELF_BASE + "kq-endfx.js?v=3d8b50aa").catch(function () {}); }
   // Coins + achievements (switched on/off in the admin console)
-  if (!window.KQCoins) { loadScript(SELF_BASE + "kq-coins.js?v=20261128a").catch(function () {}); }
+  if (!window.KQCoins) { loadScript(SELF_BASE + "kq-coins.js?v=a544c753").catch(function () {}); }
   // Fun zone: owl shop, daily gift, question of the day, learning path, leagues, weekly report
-  if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=20261204a").catch(function () {}); }
+  if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=d86aafbe").catch(function () {}); }
   function prettify(id) {
     if (GAME_NAMES[id]) return GAME_NAMES[id];
     if (/^maths-/.test(id)) return prettify(id.slice(6)) + " · online";   // multiplayer/maths-duel

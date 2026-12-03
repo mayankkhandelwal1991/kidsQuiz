@@ -94,7 +94,7 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
 .k3step{font-size:14px;font-weight:800;color:#64748b;margin-bottom:2px}\
 .k3cls{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto 4px;background:#f1f5f9;border-radius:999px;padding:4px 6px 4px 12px;width:max-content;max-width:100%;font-size:16px;color:#1e293b}\
 .k3cls .k3e{width:24px;height:24px}.k3clsChg{border:none;border-radius:999px;background:#8b5cf6;color:#fff;font:800 14px inherit;font-family:inherit;padding:4px 12px;cursor:pointer}\
-.k3pick.k3hide{display:none}\
+.k3pick.k3hide{display:none}.k3cls small{font-weight:700;color:#64748b;font-size:12px}.k3cls+.k3cls{margin-top:0}\
 .k3big3{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}.k3big3.one{grid-template-columns:1fr}\
 .k3big3 button{border:3px solid #e2e8f0;background:#fff;border-radius:20px;padding:10px 8px;font:800 19px "Baloo 2",sans-serif;color:#1e293b;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 5px 0 #e2e8f0}\
 .k3big3 button.on{border-color:var(--k3b);background:#eef2ff;box-shadow:0 5px 0 var(--k3b)}\
@@ -153,9 +153,8 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
     function sharedIdx(pk) {   // index of the option saved in the child's profile (pk.shared key), or -1
       if (!pk || !pk.shared) return -1;
       var v = null; try { v = localStorage.getItem(pk.shared); } catch (e) {}
-      if (v == null || v === '') return -1;
-      for (var k = 0; k < pk.options.length; k++) if (String(pk.options[k].value) === String(v)) return k;
-      return -1;
+      if (v != null && v !== '') for (var k = 0; k < pk.options.length; k++) if (String(pk.options[k].value) === String(v)) return k;
+      return pk.auto ? (pk.def || 0) : -1;   // auto: the game sets it as the child plays (never asked)
     }
     var choice = null, pickIdx = 0;
     try { pickIdx = +(localStorage.getItem('k3pick_' + cfg.id) || 0) || 0; } catch (e) {}
@@ -196,7 +195,7 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
       (cfg.stepPicks ? cfg.picks || [] : known ? [cfg.pick] : []).forEach(function (pk) {   // the child's class: shown, not asked
         if (sharedIdx(pk) < 0) return;
         var o = pk.options[sharedIdx(pk)];
-        h += '<div class="k3cls">' + pic(o.icon, 24) + '<b>' + esc(o.name) + '</b><button type="button" class="k3clsChg" data-k="' + esc(pk.key || '') + '">Change</button></div>';
+        h += '<div class="k3cls">' + pic(o.icon, 24) + '<b>' + esc(o.name) + (pk.auto ? ' <small>(auto)</small>' : '') + '</b><button type="button" class="k3clsChg" data-k="' + esc(pk.key || '') + '">Change</button></div>';
       });
       if (cfg.pick) {
         h += '<div class="k3pick' + (known ? ' k3hide' : '') + '"><h3>' + esc(cfg.pick.label) + '</h3><div class="k3opts">' + cfg.pick.options.map(function (o, i) {
@@ -252,7 +251,7 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
       var pk = list[n], one = pk.options.length <= 3;
       var mine = (cfg.picks || []).filter(function (x) { return x !== pk && list.indexOf(x) < 0 && sharedIdx(x) >= 0; }).map(function (x) {
         var o = x.options[sharedIdx(x)];
-        return '<div class="k3cls">' + pic(o.icon, 24) + '<b>' + esc(o.name) + '</b><button type="button" class="k3clsChg" data-k="' + esc(x.key) + '">Change</button></div>';
+        return '<div class="k3cls">' + pic(o.icon, 24) + '<b>' + esc(o.name) + (x.auto ? ' <small>(auto)</small>' : '') + '</b><button type="button" class="k3clsChg" data-k="' + esc(x.key) + '">Change</button></div>';
       }).join('');
       var h = '<div class="k3card">' + (list.length > 1 ? '<div class="k3step">Step ' + (n + 1) + ' of ' + list.length + '</div>' : '') + mine + '<h1 style="font-size:28px">' + esc(pk.ask || pk.label) + '</h1>' +
         '<div class="k3big3' + (one ? ' one' : '') + '">' + pk.options.map(function (o, i) {
@@ -543,7 +542,7 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
      parent-gate.js is loaded the first time it is needed. */
   function parentGate(fn) {
     if (window.kqParentGate) { window.kqParentGate(fn); return; }
-    var sc = document.createElement('script'); sc.src = ROOT + 'parent-gate.js?v=20261124a';
+    var sc = document.createElement('script'); sc.src = ROOT + 'parent-gate.js?v=168e286d';
     sc.onload = function () { if (window.kqParentGate) window.kqParentGate(fn); };
     document.head.appendChild(sc);
   }

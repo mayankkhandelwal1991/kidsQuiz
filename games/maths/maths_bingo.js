@@ -75,6 +75,6 @@ MK.css(`
     hero: ['🎱', '🎉', '⭐'], colors: ['#be185d', '#0284c7'],
     bg: 'radial-gradient(circle at 50% 30%, #fbcfe8, #f472b6 45%, #9d174d)',
     how: [['📣', 'A sum is called'], ['👆', 'Find its answer on your card'], ['🎉', 'A full line is BINGO!']],
-    gen, panel: card, pts: 40, unit: 'bingos', win: 3, sprint: 90, botMs: [22000, 26000, 30000], roundSec: 60
+    gen, big: true, panel: card, pts: 40, unit: 'bingos', win: 3, sprint: 90, botMs: [22000, 26000, 30000], roundSec: 60
   });
 })();

@@ -127,7 +127,7 @@
                  panel, pts, win, unit, botMs })
        panel(el, { live, ctx, onAnswer(ok) }) -> { ask(item) }: own play area instead of question + buttons
          (puzzles call onAnswer(true) when solved); it sets el.mkTest = () => one right move, for the tests.
-       pts: points for one right answer / solved puzzle (10).
+       pts: points for one right answer / solved puzzle (10).  big: small clock, the play area gets the room.
        win, unit, botMs: used by the online duel (first to `win` `unit`; the Computer answers in about botMs). */
   var BCSS = '\
 .mb{position:absolute;inset:0;display:flex;flex-direction:column;font-family:"Baloo 2",sans-serif}\
@@ -137,7 +137,8 @@
 .mb-clock b{display:block;font-size:64px;line-height:1}.mb-clock span{font-size:18px;font-weight:800}\
 .mb-clock .streak{display:inline-block;margin-top:6px;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 14px}\
 .mb-clock .time{width:220px;height:12px;border-radius:6px;background:rgba(255,255,255,.35);overflow:hidden;margin:10px auto 0}\
-.mb-clock .time i{display:block;height:100%;background:#fff;border-radius:6px}';
+.mb-clock .time i{display:block;height:100%;background:#fff;border-radius:6px}\
+.mb-top.small{flex:0 0 auto}.mb-top.small .mb-clock b{font-size:34px;display:inline}.mb-top.small .mb-clock span{font-size:14px;margin-left:4px}.mb-top.small .mb-clock .time{margin-top:4px;height:8px}.mb-top.small .mb-clock .streak{margin-top:4px;font-size:13px}';
   function battle(o) {
     var SPRINT = o.sprint || 60;
     css(BCSS);
@@ -152,7 +153,7 @@
     function reset(c) {
       ctx = c; score = 0; streak = 0; best = 0; timeLeft = SPRINT;
       box.style.background = o.bg || 'radial-gradient(circle at 50% 30%,#fde68a,#f59e0b 45%,#c2410c)';
-      box.innerHTML = '<div class="mb-top" id="mbTop"></div><div class="mb-bot" id="mbBot"></div>';
+      box.innerHTML = '<div class="mb-top' + (o.big ? ' small' : '') + '" id="mbTop"></div><div class="mb-bot" id="mbBot"></div>';   // big: puzzles get most of the screen
       p1 = (o.panel || panel)(document.getElementById('mbBot'), { live: live, ctx: ctx, onAnswer: answer });
       document.getElementById('mbTop').innerHTML = '<div class="mb-clock"><b id="mbT">' + SPRINT + '</b><span>seconds</span><div class="time"><i id="mbBar" style="width:100%"></i></div><div class="streak" id="mbS">🔥 0 in a row</div></div>';
       p1.ask(o.gen(ctx));

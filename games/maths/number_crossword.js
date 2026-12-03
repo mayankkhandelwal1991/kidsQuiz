@@ -101,6 +101,6 @@ MK.css(`
     hero: ['🧩', '➕', '⭐'], colors: ['#7c3aed', '#0d9488'],
     bg: 'radial-gradient(circle at 50% 30%, #c4b5fd, #8b5cf6 45%, #4c1d95)',
     how: [['➕', 'Every row and column adds up'], ['❓', 'Tap a gap, then a number tile'], ['🧩', 'Fill every gap to solve it']],
-    gen, panel: grid, pts: 40, unit: 'puzzles', win: 3, sprint: 120, botMs: [18000, 24000, 30000], roundSec: 70
+    gen, big: true, panel: grid, pts: 40, unit: 'puzzles', win: 3, sprint: 120, botMs: [18000, 24000, 30000], roundSec: 70
   });
 })();

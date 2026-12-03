@@ -820,7 +820,21 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
       else b.classList.add('dim');
     });
     const right = q.options.find((o) => String(o.id) === String(q.answer));
+    if (!ok) noteMistake(P, q);
     finishQ(ok, ok ? null : (right && (right.say || right.text) ? 'It’s ' + (right.say || right.text) + '!' : 'Oops!'));
+  }
+  // a wrong answer goes to the child's "Fix my mistakes" list (activities/mistakes.html)
+  function noteMistake(P, q) {
+    try {
+      if (q.type !== 'pick' || q.listen || !q.prompt || !q.options || q.options.length < 2) return;
+      const text = String(q.prompt).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!text || text.length > 160) return;
+      const list = JSON.parse(localStorage.getItem('kq_mistakes') || '[]').filter((m) => m.q !== text);
+      const c = (quizCategoriesFor(+P.level) || []).find((x) => x.id === P.cat) || {};
+      list.unshift({ q: text, a: String(q.answer), opts: q.options.map((o) => ({ v: String(o.id), label: String(o.text || o.pic || o.id), pic: !!o.pic && !o.text })),
+        src: 'quiz/play.html#/c/' + P.level + '/' + encodeURIComponent(P.cat), title: c.title || 'Quiz', icon: c.icon || '', cls: +P.level, t: Date.now() });
+      localStorage.setItem('kq_mistakes', JSON.stringify(list.slice(0, 40)));
+    } catch (e) {}
   }
 
   function finishQ(ok, msg) {

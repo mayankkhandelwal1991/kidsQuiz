@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Fix my mistakes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<!--
+  FIX MY MISTAKES: the questions this child got wrong in quizzes and maths games
+  (kq_mistakes, saved by quiz/play.html and games/maths/mathkit.js; per child, because
+  profiles.js swaps every kq_ key). A round = up to 8 of them. Right = fixed: it leaves
+  the list and earns coins. Wrong = the right answer is shown and it stays for next time.
+-->
+<style>
+  body { --bg: linear-gradient(180deg, #dcfce7, #e0f2fe 50%, #fae8ff); }
+  .mq { font-size: 30px; font-weight: 800; line-height: 1.2; margin: 12px 0 6px; }
+  .mq.sm { font-size: 22px; }
+  .from { display: inline-block; background: #f1f5f9; border-radius: 999px; padding: 2px 12px; font-weight: 700; font-size: 14px; color: #475569; }
+  .why { min-height: 26px; font-weight: 800; font-size: 18px; margin-top: 8px; }
+  .why.ok { color: #15803d; } .why.no { color: #b45309; }
+  .kqa-opt.ok { background: #bbf7d0 !important; } .kqa-opt.no { background: #fecaca !important; }
+  .list { text-align: left; margin-top: 10px; }
+  .list div { background: #fff; border-radius: 14px; padding: 6px 12px; margin: 6px 0; font-weight: 700; box-shadow: 0 2px 0 rgba(0,0,0,.06); display: flex; justify-content: space-between; gap: 8px; }
+  .list small { color: #64748b; white-space: nowrap; }
+  .big { font-size: 46px; font-weight: 800; color: #16a34a; line-height: 1; }
+</style>
+</head>
+<body>
+<div class="kqa" id="app"></div>
+<script src="../quiz-shared.js?v=c23ea914"></script>
+<script src="../emoji-images.js?v=9a1b29d8"></script>
+<script src="kq-act.js?v=a5691488"></script>
+<script>
+(function () {
+  'use strict';
+  const A = KQA, $app = document.getElementById('app'), KEY = 'kq_mistakes', PER = 8, COINS = 5;
+  const all = () => A.lsJ(KEY, []);
+  const save = (l) => A.setJ(KEY, l);
+  const isNum = (v) => /^-?\d+(\.\d+)?$/.test(String(v).replace(/,/g, ''));
+  // maths mistakes may have no saved choices: make 4 near the answer
+  function choices(m) {
+    if (m.opts && m.opts.length >= 2) return A.shuffle(m.opts);
+    const a = parseFloat(String(m.a).replace(/,/g, '')), set = new Set([a]), near = [1, -1, 2, -2, 10, -10, 3];
+    for (let i = 0; set.size < 4 && i < 40; i++) { const v = a + (i < near.length ? near[i] : A.rnd(-9, 9)); if (v >= 0) set.add(v); }
+    return A.shuffle([...set].map((v) => ({ v: String(v), label: v.toLocaleString('en-IN') })));
+  }
+  const label = (o) => (o.pic ? A.emo(o.label, 44) : A.esc(o.label));
+
+  function menu() {
+    const l = all();
+    if (!l.length) {
+      $app.innerHTML = A.bar('🩹 Fix my mistakes') + '<div class="kqa-card kqa-pop">' + A.emo('🎉', 72) + '<h2>Nothing to fix!</h2>' +
+        '<p class="kqa-note">When you get a question wrong in a quiz or a maths game, it comes here. Fix it later and win ' + COINS + ' coins for each one!</p>' +
+        '<div class="kqa-tiles"><a class="kqa-tile" href="../quiz/play.html" style="--a:#8b5cf6;--b:#6366f1;text-decoration:none">' + A.emo('🎯', 36) + '<b>Play a quiz</b><small>Questions for your class</small></a>' +
+        '<a class="kqa-tile" href="../games/index.html" style="--a:#f59e0b;--b:#ef4444;text-decoration:none">' + A.emo('🧮', 36) + '<b>Maths games</b><small>21 learning games</small></a></div></div>';
+      A.bind($app);
+      return;
+    }
+    const show = l.slice(0, 5);
+    $app.innerHTML = A.bar('🩹 Fix my mistakes') + '<div class="kqa-card kqa-pop">' + A.emo('🦉', 64) +
+      '<h2>' + l.length + ' question' + (l.length === 1 ? '' : 's') + ' to fix</h2>' +
+      '<p class="kqa-note">Everybody makes mistakes. Champions fix them! Get one right and it is fixed: <b>+' + COINS + ' coins</b> each.</p>' +
+      '<div class="list">' + show.map((m) => '<div><span>' + A.esc(m.q.length > 34 ? m.q.slice(0, 32) + '…' : m.q) + '</span><small>' + A.esc(m.title || '') + '</small></div>').join('') +
+      (l.length > show.length ? '<p class="kqa-note">…and ' + (l.length - show.length) + ' more</p>' : '') + '</div>' +
+      '<button class="kqa-btn g" id="go">Fix ' + Math.min(PER, l.length) + ' now ▶</button></div>';
+    A.bind($app);
+    document.getElementById('go').onclick = () => { A.sfx.tap(); round(); };
+    A.say(l.length + ' to fix. Let us fix them!');
+  }
+
+  function round() {
+    const qs = all().slice(0, PER);
+    let i = 0, fixed = 0, busy = false;
+    function ask() {
+      const m = qs[i], opts = choices(m);
+      $app.innerHTML = A.bar('🩹 ' + (i + 1) + ' of ' + qs.length, menu) +
+        '<div class="kqa-card kqa-pop"><span class="from">' + (m.icon ? A.emo(m.icon, 18) + ' ' : '') + A.esc(m.title || 'Practice') + '</span>' +
+        '<div class="mq' + (m.q.length > 40 ? ' sm' : '') + '">' + A.esc(m.q) + '</div>' +
+        '<div class="kqa-opts">' + opts.map((o) => '<button class="kqa-opt" data-v="' + A.esc(o.v) + '">' + label(o) + '</button>').join('') + '</div>' +
+        '<div class="why" id="why"></div></div>';
+      A.bind($app, menu);
+      busy = false;
+      $app.querySelectorAll('.kqa-opt').forEach((b) => b.onclick = () => {
+        if (busy) return; busy = true;
+        const ok = b.dataset.v === String(m.a) || (isNum(b.dataset.v) && isNum(m.a) && parseFloat(b.dataset.v.replace(/,/g, '')) === parseFloat(String(m.a).replace(/,/g, '')));
+        const right = [...$app.querySelectorAll('.kqa-opt')].find((x) => x.dataset.v === String(m.a) || (isNum(x.dataset.v) && isNum(m.a) && parseFloat(x.dataset.v) === parseFloat(String(m.a).replace(/,/g, ''))));
+        if (right) right.classList.add('ok');
+        const why = document.getElementById('why');
+        let l = all().filter((x) => x.q !== m.q);
+        if (ok) {
+          fixed++; A.sfx.ok(); why.className = 'why ok'; why.textContent = '✅ Fixed it! +' + COINS + ' coins';
+          try { if (window.KQCoins && KQCoins.enabled() && KQCoins.tx) KQCoins.tx(COINS, 'Fixed a mistake'); } catch (e) {}
+        } else {
+          b.classList.add('no'); A.sfx.no(); why.className = 'why no';
+          why.innerHTML = '💛 The answer is ' + (right ? right.innerHTML : A.esc(m.a)) + '. It stays for next time.';
+          l.push(Object.assign({}, m, { t: Date.now() }));   // to the back of the list
+        }
+        save(l);
+        setTimeout(() => { i++; if (i < qs.length) ask(); else done(); }, ok ? 900 : 2000);
+      });
+    }
+    function done() {
+      const stars = A.starsFor(fixed, qs.length), left = all().length;
+      $app.innerHTML = A.bar('🩹 Fix my mistakes') + '<div class="kqa-card kqa-pop">' + A.emo(fixed ? '🏆' : '💪', 72) +
+        '<div class="big">' + fixed + ' / ' + qs.length + '</div><h2>' + (fixed === qs.length ? 'All fixed! Super star!' : fixed ? 'Well done! You fixed ' + fixed + '!' : 'Good try! Try them again soon.') + '</h2>' +
+        A.starsHtml(stars) + (fixed ? '<p class="kqa-note">+' + fixed * COINS + ' coins</p>' : '') +
+        (left ? '<button class="kqa-btn g" id="again">Fix more (' + left + ' left) ▶</button>' : '<p class="kqa-note">No mistakes left. 🎉</p>') +
+        '<button class="kqa-btn" id="home">🏠 Home</button></div>';
+      A.bind($app);
+      if (fixed) A.confetti(40);
+      A.sfx.win(); A.finished('mistakes');
+      A.say(fixed === qs.length ? 'All fixed! Super star!' : 'Well done!');
+      const ag = document.getElementById('again'); if (ag) ag.onclick = () => { A.sfx.tap(); round(); };
+      document.getElementById('home').onclick = () => { location.href = '../quiz-home.html'; };
+    }
+    ask();
+  }
+  menu();
+})();
+</script>
+<script>window.KQ_NO_WIDGET = true; window.KQFX_NO_MUTE = true;</script>
+<script src="../games/kq-leaderboard.js?v=4fd232bc"></script>
+</body>
+</html>

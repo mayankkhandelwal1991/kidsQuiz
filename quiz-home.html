@@ -454,10 +454,10 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
 
 <script src="parent-gate.js?v=168e286d" charset="utf-8"></script>
 <script src="profiles.js?v=6e794b60" charset="utf-8"></script>
-<script src="guide-owl.js?v=b8051d54" charset="utf-8"></script>
+<script src="guide-owl.js?v=a03befe4" charset="utf-8"></script>
 <script src="onboard.js?v=f31f5104" charset="utf-8"></script>
 <script src="app-tour.js?v=c234d912" charset="utf-8"></script>
-<script src="skills.js?v=1499b1bf" charset="utf-8"></script>
+<script src="skills.js?v=83bec9e7" charset="utf-8"></script>
 <script src="parent-report.js?v=727a2fa9" charset="utf-8"></script>
 <script src="referral.js?v=df47b1cb" charset="utf-8"></script>
 <script src="push.js?v=fe0050fe" charset="utf-8"></script>
@@ -1075,6 +1075,9 @@ function planSteps(lv) {
   else if (likes_('maths') && lv >= 2) last = play;
   else if (likes_('art') && first !== create) last = create;
   else if (likes_('brain') && first !== puzzle) last = puzzle;
+  // 3 or more wrong answers waiting: today's last step is fixing them (activities/mistakes.html)
+  let miss = 0; try { miss = (JSON.parse(localStorage.getItem('kq_mistakes') || '[]') || []).length; } catch (e) {}
+  if (miss >= 3) last = { k: 'fix', t: 'Fix my mistakes', s: miss + ' to fix · +5 coins each', ic: '1fa79', href: 'activities/mistakes.html', a: '#16a34a', b: '#0ea5e9', say: 'fix your mistakes and win coins' };
   return [first, learn, last];
 }
 /* Adaptive quiz step: practise the weakest subject (under 70%), else a subject never

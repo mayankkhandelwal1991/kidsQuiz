@@ -11,6 +11,7 @@
   'use strict';
   var ALL = [
     // new (Dec 2026)
+    { t: 'Fix my mistakes', s: 'Fix wrong answers, win coins', ic: '1fa79', go: 'activities/mistakes.html', a: '#16a34a', b: '#0ea5e9', r: [0, 6], grp: 'brain', isNew: 1 },
     { t: 'Fast Maths', s: 'Quick mental maths', ic: '26a1', go: 'activities/fastmath.html', a: '#f97316', b: '#ef4444', r: [0, 6], grp: 'brain', isNew: 1 },
     { t: 'Speak English', s: 'Listen & talk', ic: '1f5e3', go: 'activities/speak.html', a: '#0ea5e9', b: '#6366f1', r: [0, 6], grp: 'speak', isNew: 1 },
     { t: 'Memory', s: 'Remember more', ic: '1f9e0', go: 'activities/brain.html#memory', a: '#ec4899', b: '#a855f7', r: [0, 6], grp: 'brain', isNew: 1 },

@@ -274,7 +274,7 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
       <div class="hm-grid">
         <button type="button" class="hm-tile t-maths wide" onclick="location.href='games/index.html#tab=maths'">
           <span class="hm-art"><img src="images/emoji/2795.svg" alt=""><i class="a2"><img src="images/emoji/1f4aa.svg" alt=""></i></span>
-          <span class="hm-tt">Maths Games</span><span class="hm-ts">Tug of war, races &amp; more · 1 or 2 players</span><span class="hm-go">Play ›</span>
+          <span class="hm-tt">Maths Learning Games</span><span class="hm-ts">Learn maths by playing · tug of war, bubbles &amp; more</span><span class="hm-go">Play ›</span>
         </button>
         <button type="button" class="hm-tile t-quiz" onclick="openQuizFlow()">
           <span class="hm-art"><img src="images/emoji/1f3af.svg" alt=""><i class="a2"><img src="images/emoji/1f4da.svg" alt=""></i></span>
@@ -286,7 +286,7 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
         </button>
         <button type="button" class="hm-tile t-games" onclick="openSinglePlayer()">
           <span class="hm-art"><img src="images/emoji/1f3ae.svg" alt=""><i class="a2"><img src="images/emoji/1f680.svg" alt=""></i></span>
-          <span class="hm-tt">Games</span><span class="hm-ts">50+ games</span><span class="hm-go">Play ›</span>
+          <span class="hm-tt">Learning Games</span><span class="hm-ts">50+ games to learn &amp; play</span><span class="hm-go">Play ›</span>
         </button>
         <button type="button" class="hm-tile t-olym" onclick="window.location.href='Olympiad/index.html'">
           <span class="hm-art"><img src="images/emoji/1f3c5.svg" alt=""><i class="a2"><img src="images/emoji/1f9e0.svg" alt=""></i></span>
@@ -307,7 +307,7 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
       </div>
 
 
-      <button type="button" class="hm-morebtn" onclick="hmOpenMore()"><img src="images/emoji/2728.svg" alt=""><span><b>More</b><small>Skills, Fun zone, badges, league &amp; leaderboard</small></span><i>›</i></button>
+      <button type="button" class="hm-morebtn" onclick="hmOpenMore()"><img src="images/emoji/2728.svg" alt=""><span><b>More</b><small>Skills, maths brain, word games, fun zone &amp; leaderboard</small></span><i>›</i></button>
 
       <!-- 5. Grown-ups (everything here is behind the parent gate) -->
       <div class="hm-grown">
@@ -328,6 +328,7 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
       <div class="hm-mbody">
         <div class="hm-h" id="hmSkillsH"><img src="images/emoji/1f4da.svg" alt=""> Pick a skill <a class="hm-more" href="activities/index.html">See all ›</a></div>
         <div class="hm-skills grid" id="hmSkills"></div>
+        <div id="hmGameGroups"></div>
         <div class="hm-h" id="hmFunH"><img src="images/emoji/2728.svg" alt=""> Fun zone</div>
         <div class="kqp-home" id="kqpHome"></div>
         <button type="button" class="hm-morebtn" onclick="hmCloseMore(); KQClass.openJoin(renderTeacherTasks)"><img src="images/emoji/1f3eb.svg" alt=""><span><b>Join my teacher’s class</b><small>Class code, or find your teacher by name</small></span><i>›</i></button>
@@ -339,8 +340,8 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
       <button type="button" class="kh-tab on" data-tab="home" onclick="hmCloseMore(); hmDockTo('top')"><i>🏠</i><b>Home</b></button>
       <button type="button" class="kh-tab" data-tab="quiz" onclick="hmCloseMore(); openQuizFlow()"><i>🎯</i><b>Quiz</b></button>
       <button type="button" class="kh-tab" data-tab="stories" onclick="location.href='stories/index.html'"><i>📖</i><b>Stories</b></button>
-      <button type="button" class="kh-tab" data-tab="games" onclick="hmCloseMore(); showGameOptions()"><i>🎮</i><b>Games</b></button>
-      <button type="button" class="kh-tab" data-tab="skills" onclick="hmOpenMore('hmSkillsH')"><i>📚</i><b>Skills</b></button>
+      <button type="button" class="kh-tab" data-tab="games" onclick="hmCloseMore(); showGameOptions()"><i>🎮</i><b>Learn</b></button>
+      <button type="button" class="kh-tab" data-tab="skills" onclick="location.href='activities/index.html'"><i>📚</i><b>Skills</b></button>
       <button type="button" class="kh-tab" data-tab="ranks" onclick="hmCloseMore(); openLeaderboardHub()"><i>🏆</i><b>Leaders</b></button>
       <button type="button" class="kh-tab" data-tab="more" onclick="hmOpenMore()"><i>✨</i><b>More</b></button>
     </nav>
@@ -387,28 +388,28 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
   <div style="background:linear-gradient(180deg,#ffffff,#fff5f8); border:6px solid #fff; border-radius:30px; padding:28px 22px 20px; max-width:380px; width:100%; box-shadow:0 20px 50px rgba(0,0,0,.3); text-align:center; position:relative;">
     <button class="modal-close-x" onclick="closeGameModal()" aria-label="Close">×</button>
     <div style="font-size:48px; margin-bottom:8px;">🎮</div>
-    <h2 style="margin-bottom:6px;">Play a Game</h2>
-    <p class="subtitle" style="margin-bottom:16px;">Which game do you want to play?</p>
+    <h2 style="margin-bottom:6px;">Play &amp; Learn</h2>
+    <p class="subtitle" style="margin-bottom:16px;">Learning games: which one do you want to play?</p>
     <div style="display:flex; flex-direction:column; gap:10px;">
       <button class="mode-btn" onclick="closeGameModal(); location.href='games/index.html#tab=maths'" style="background:linear-gradient(135deg,#22c55e,#0ea5e9);">
         <div class="mode-icon">➕</div>
         <div>
-          <div class="mode-title">Maths Games</div>
-          <div class="mode-sub">1 player or 2 on one phone · pick your class</div>
+          <div class="mode-title">Maths Learning Games</div>
+          <div class="mode-sub">Pick your class, then how hard · learn by playing</div>
         </div>
       </button>
       <button class="mode-btn" onclick="openSinglePlayer()" style="background:linear-gradient(135deg,#ff7a59,#ff4fa3);">
         <div class="mode-icon">🕹️</div>
         <div>
           <div class="mode-title">Single Player</div>
-          <div class="mode-sub">Play solo &amp; beat your best score</div>
+          <div class="mode-sub">Learning games: play solo &amp; beat your best</div>
         </div>
       </button>
       <button class="mode-btn" onclick="openMultiplayer()" style="background:linear-gradient(135deg,#667eea,#764ba2);">
         <div class="mode-icon">👥</div>
         <div>
           <div class="mode-title">Multiplayer</div>
-          <div class="mode-sub">Challenge a friend, same device</div>
+          <div class="mode-sub">Play a friend online, or the Computer</div>
         </div>
       </button>
     </div>
@@ -1025,7 +1026,7 @@ const SKILLS = [
   { t: 'Shapes', s: 'Circle…', ic: '1f53a', go: 'k_shapes', a: '#14b8a6', b: '#2dd4bf' },
   { t: 'Tables', s: '2 to 20', ic: '2716', go: 'games/brain/times_tables.html', a: '#ea580c', b: '#facc15', isNew: 1 },
   { t: 'Spelling', s: 'Spell it', ic: '1f41d', go: 'games/word/spelling_bee.html', a: '#eab308', b: '#f59e0b' },
-  { t: 'Maths games', s: 'Play & solve', ic: '1f4aa', go: 'games/index.html#tab=maths', a: '#22c55e', b: '#0ea5e9', isNew: 1 },
+  { t: 'Maths learning games', s: 'Play & solve', ic: '1f4aa', go: 'games/index.html#tab=maths', a: '#22c55e', b: '#0ea5e9', isNew: 1 },
   { t: 'Maths', s: '+ − × ÷', ic: '2795', go: 'learn.html#math', a: '#f59e0b', b: '#ef4444' },
   { t: 'Science', s: 'Facts', ic: '1f52c', go: 'learn.html#science', a: '#16a34a', b: '#0d9488' },
   { t: 'Brain', s: 'Puzzles', ic: '1f9e0', go: 'learn.html#brain', a: '#6366f1', b: '#8b5cf6' },
@@ -1199,10 +1200,32 @@ function renderSkills() {
   const SK = base.map((k, i) => [k, i]).sort((x, y) => ((fav.indexOf(x[0].t) < 0 ? 99 : fav.indexOf(x[0].t)) - (fav.indexOf(y[0].t) < 0 ? 99 : fav.indexOf(y[0].t))) || (x[1] - y[1])).map((x) => x[0]);
   const pre = (lv === 0 || lv === UKG_LEVEL) ? lv : 0;
   const hd = document.getElementById('hmSkillsH'); if (hd && !isNaN(lv) && lv != null) { const sp = hd.querySelector('.hm-skcls') || hd.insertBefore(document.createElement('span'), hd.querySelector('.hm-more')); sp.className = 'hm-skcls'; sp.style.cssText = 'font-size:13px;opacity:.75;margin-left:6px'; sp.textContent = '· ' + classLabel(lv); }
-  el.innerHTML = SK.map(function (k) {
+  el.innerHTML = SK.slice(0, 5).map(function (k) {   // a few here; "See all" opens every skill
     const href = window.KQSkills ? KQSkills.href(k, lv) : /^k_/.test(k.go) ? 'quiz/play.html#/c/' + pre + '/' + k.go : /#\/r\/$/.test(k.go) ? k.go + (lv != null && !isNaN(lv) ? lv : 0) : k.go;
     return '<a class="hm-sk" href="' + href + '" style="--a:' + k.a + ';--b:' + k.b + '"><span class="bub"><img src="images/emoji/' + k.ic + '.svg" alt="">' + (k.isNew ? '<span class="new">NEW</span>' : '') + '</span><b>' + k.t + '</b><small>' + k.s + '</small></a>';
   }).join('');
+}
+// More sheet: a few learning games from each group (data/games.json), "See all" opens that group
+const HM_GROUPS = [
+  { cat: 'maths', t: 'Maths brain', ic: '1f9ee' },
+  { cat: 'word', t: 'Word wizards', ic: '1f524' },
+  { cat: 'brain', t: 'Brain boost', ic: '1f9e0' },
+  { cat: 'puzzle', t: 'Puzzle time', ic: '1f9e9' }
+];
+function renderGameGroups() {
+  const box = document.getElementById('hmGameGroups'); if (!box) return;
+  fetch('data/games.json?v=' + Date.now().toString().slice(0, 7)).then((r) => r.json()).then((d) => {
+    const cats = {}; (d.categories || []).forEach((c) => { cats[c.id] = c; });
+    const esc = (t) => String(t).replace(/[<>&"]/g, '');
+    box.innerHTML = HM_GROUPS.map((gr) => {
+      const c = cats[gr.cat] || {}, list = (d.games || []).filter((g) => g.category === gr.cat && !g.hidden)
+        .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.badge ? 1 : 0) - (a.badge ? 1 : 0) || a.order - b.order).slice(0, 5);
+      if (!list.length) return '';
+      return '<div class="hm-h"><img src="images/emoji/' + gr.ic + '.svg" alt=""> ' + gr.t + ' <a class="hm-more" href="games/index.html#tab=' + gr.cat + '">See all ›</a></div>' +
+        '<div class="hm-skills grid">' + list.map((g) => '<a class="hm-sk" href="games/' + esc(g.file) + '" style="--a:' + (c.bg || '#6366f1') + ';--b:' + (c.shadow || '#4338ca') + '"><span class="bub">' +
+          (typeof emojiImgHtml === 'function' ? emojiImgHtml(g.icon || '🎮', 46, '') : esc(g.icon || '🎮')) + (g.badge ? '<span class="new">NEW</span>' : '') + '</span><b>' + esc(g.title) + '</b></a>').join('') + '</div>';
+    }).join('');
+  }).catch(() => {});
 }
 function renderContinue() {
   const box = document.getElementById('hmContinue'); if (!box) return;
@@ -1419,7 +1442,7 @@ getOrCreateUser(currentUser);
 
 renderHomeProfile();
 renderDailyCard();
-renderSkills();
+renderSkills(); renderGameGroups();
 renderPlan();
 loadPlanStories();
 owlTalk();
@@ -1459,7 +1482,7 @@ function hmStartFlow() {
 if (window.KQRole && KQRole.needAsk()) setTimeout(function () { KQRole.ask().then(function (r) { if (r === 'student') hmStartFlow(); }); }, 300);
 else hmStartFlow();
 </script>
-<script src="games/kq-leaderboard.js?v=20261203j"></script>
+<script src="games/kq-leaderboard.js?v=20261203k"></script>
 <script>try { KQFollow.maybe(); } catch (e) {}</script>
 <script src="web-ads.js?v=20261123a"></script>
 <script>try { KQWebAds.rails(); } catch (e) {}</script>

@@ -22,7 +22,7 @@ import { generateRoomCode, generatePlayerId, sanitizeNickname, SoundManager } fr
 
 const G_ID = window.MD_GAME;
 const GAME_ID = 'maths-' + G_ID;
-const GAME_V = '20261204b';   // the game scripts it loads (raise when a maths game changes)
+const GAME_V = '20261204c';   // the game scripts it loads (raise when a maths game changes)
 const MATCH_WAIT_SECONDS = 10;
 const SEATS = ['P1', 'P2'];
 const NEXT_ROUND_DELAY_MS = 1400;
@@ -102,7 +102,7 @@ function renderCls() { options($('md-cls'), MK.CLASSES, clsIdx, (i) => { clsIdx 
 function renderDiff() { options($('md-diff'), MK.DIFFS, diffIdx, (i) => { diffIdx = i; try { localStorage.setItem(K + 'diff', i); localStorage.setItem('kq_mk_lvl_' + G_ID, String(i)); } catch (e) {} renderDiff(); force = 0; step(3); }); }
 renderCls(); renderDiff();
 document.querySelectorAll('.md-back').forEach((b) => b.addEventListener('click', () => { sounds.playClick(); step(+b.dataset.to); }));
-if (new URLSearchParams(location.search).get('room')) step(3);   // a friend's link: straight to the name
+if (new URLSearchParams(location.search).get('room')) { step(3); $('advanced-panel').classList.remove('hidden'); $('family-btn').classList.add('hidden'); }   // a friend's link: straight to the name and the code
 else step(1);
 
 // ---- room state ------------------------------------------------------------
@@ -138,6 +138,23 @@ async function handlePlay(rawNickname) {
     shell.showError('Could not find or create a match. Please try again.');
   } finally { shell.setBusy(false); }
 }
+// Family room: a private room (not in the QuickMatch lobby, no Computer); share the code or link
+async function handleFamily(rawNickname) {
+  const nickname = sanitizeNickname(rawNickname);
+  shell.setBusy(true);
+  try {
+    const code = generateRoomCode(), r = buildInitialRoom(); r.priv = true;
+    await quickMatch.roomRef(code).set(r);
+    await enterRoom(code, nickname);
+    setTimeout(() => { try { shell.shareRoom(code); } catch (e) {} }, 600);
+  } catch (err) { console.error(err); shell.showError('Could not make a family room. Please try again.'); }
+  finally { shell.setBusy(false); }
+}
+$('family-btn').addEventListener('click', () => {
+  const nm = $('nickname-input').value;
+  const go = () => handleFamily(nm);
+  if (window.KQ && KQ.gate) KQ.gate('multi', 'maths-duel', go); else go();
+});
 async function handleJoinCode(rawNickname, rawCode) {
   const nickname = sanitizeNickname(rawNickname), code = (rawCode || '').trim().toUpperCase();
   if (!code) { shell.showError('Enter a room code to join.'); return; }
@@ -265,6 +282,12 @@ async function activateBot() {
 function handleMatchmakingCountdown(r) {
   const alone = mySeat === 'P1' && r.status === 'waiting';
   if (!alone) { stopCountdown(); return; }
+  if (r.priv) {   // family room: wait for the family, never the Computer
+    stopCountdown();
+    shell.waitingBar.textContent = '👨‍👩‍👧 Family room ' + roomRef.key + ': on the other phone open this game, tap “Have a friend’s room code?” and type ' + roomRef.key + ' (or send the link with 🔗).';
+    shell.waitingBar.classList.remove('hidden');
+    return;
+  }
   if (matchmakingInterval) return;
   matchmakingSecondsLeft = window.kqBotWaitSeconds ? kqBotWaitSeconds() : MATCH_WAIT_SECONDS;   // admin: App settings -> Multiplayer
   shell.showWaitingCountdown(matchmakingSecondsLeft);

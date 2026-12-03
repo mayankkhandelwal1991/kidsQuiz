@@ -73,7 +73,7 @@ const GAMES=[
 ];
 KQHub.render({
   mode: 'multi', base: '../', boardCat: 'multi', colorByTab: false,
-  title: 'Play with Friends', subtitle: 'Online games for 2 or more players!',
+  title: 'Play with Friends', subtitle: 'Friends online, the Computer, or family at home (Maths games: Family room)',
   tabs: [{ id: 'two', label: '2 Players', icon: '👥' }, { id: 'maths', label: 'Maths', icon: '➕' }, { id: 'party', label: 'Party (2–8)', icon: '🎉' }],
   games: GAMES.map(function (g) {
     return { id: g.id, file: g.f, icon: g.ic, title: g.nm, how: g.how, tab: g.maths ? 'maths' : g.multi ? 'party' : 'two', boardId: g.id,

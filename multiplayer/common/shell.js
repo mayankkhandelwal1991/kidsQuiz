@@ -181,7 +181,9 @@ export class GameShell {
   }
 
   async shareRoom(roomCode) {
-    const url = `${location.origin}${location.pathname}?room=${roomCode}`;
+    // keep the page's own settings (e.g. maths-duel ?g=<game>) so the friend opens the same game
+    const u = new URL(location.href); u.searchParams.set('room', roomCode); u.hash = '';
+    const url = u.toString();
     const shareData = { title: this.gameTitle, text: `Join my room "${roomCode}"!`, url };
     try {
       if (navigator.share) {

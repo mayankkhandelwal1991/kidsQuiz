@@ -268,6 +268,8 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
       <div class="hm-h"><img src="images/emoji/1f31f.svg" alt=""> Today for you</div>
       <div class="hm-plan" id="hmPlan"></div>
       <div class="hm-plan hm-tasks" id="hmTasks" style="margin-top:12px"></div>
+      <!-- Explorer passport: something this child has not tried yet (explore.js) -->
+      <div id="hmExplore"></div>
 
       <!-- The five main places (everything else is under "More") -->
       <div class="hm-h"><img src="images/emoji/1f3ae.svg" alt=""> Learn &amp; Play</div>
@@ -454,10 +456,11 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
 
 <script src="parent-gate.js?v=168e286d" charset="utf-8"></script>
 <script src="profiles.js?v=6e794b60" charset="utf-8"></script>
-<script src="guide-owl.js?v=a03befe4" charset="utf-8"></script>
+<script src="guide-owl.js?v=2ea25e61" charset="utf-8"></script>
 <script src="onboard.js?v=f31f5104" charset="utf-8"></script>
+<script src="explore.js?v=bdeb73f2" charset="utf-8"></script>
 <script src="app-tour.js?v=c234d912" charset="utf-8"></script>
-<script src="skills.js?v=83bec9e7" charset="utf-8"></script>
+<script src="skills.js?v=00ff4e10" charset="utf-8"></script>
 <script src="parent-report.js?v=727a2fa9" charset="utf-8"></script>
 <script src="referral.js?v=df47b1cb" charset="utf-8"></script>
 <script src="push.js?v=fe0050fe" charset="utf-8"></script>
@@ -1447,6 +1450,8 @@ renderHomeProfile();
 renderDailyCard();
 renderSkills(); renderGameGroups();
 renderPlan();
+try { KQExplore.mountCard(document.getElementById('hmExplore')); } catch (e) {}
+window.addEventListener('pageshow', function () { try { KQExplore.mountCard(document.getElementById('hmExplore')); } catch (e) {} });   // back from a new place: next idea
 loadPlanStories();
 owlTalk();
 // 🦉 Guide owl: home page only (never inside quizzes or games)
@@ -1485,7 +1490,7 @@ function hmStartFlow() {
 if (window.KQRole && KQRole.needAsk()) setTimeout(function () { KQRole.ask().then(function (r) { if (r === 'student') hmStartFlow(); }); }, 300);
 else hmStartFlow();
 </script>
-<script src="games/kq-leaderboard.js?v=4fd232bc"></script>
+<script src="games/kq-leaderboard.js?v=fcd092ab"></script>
 <script>try { KQFollow.maybe(); } catch (e) {}</script>
 <script src="web-ads.js?v=c2420f14"></script>
 <script>try { KQWebAds.rails(); } catch (e) {}</script>

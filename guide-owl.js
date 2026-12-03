@@ -46,6 +46,7 @@
     { id: 'read', ic: '1f4da', t: 'Sight words', say: 'learn some new words to read', go: 'activities/read.html#go', tried: function () { return !!ls('kq_sight'); }, when: function () { return lvl() >= -1 && lvl() <= 2; } },
     { id: 'create', ic: '1f3a8', t: 'Creative corner', say: 'colour a picture or play music', go: 'activities/create.html', tried: function () { return !!ls('kq_drawing') || hasKey('kq_colour_'); } },
     { id: 'move', ic: '1f438', t: 'Move like an animal', say: 'hop like a frog and stretch like a giraffe', go: 'activities/move.html' },
+    { id: 'passport', ic: '1f6c2', t: 'Explorer passport', say: 'collect stamps from every place in the app', go: 'activities/explore.html', tried: function () { return Object.keys(lsJ('kq_explore', {})).length > 3 && !!ls('kq_passport_seen'); } },
     { id: 'mistakes', ic: '1fa79', t: 'Fix my mistakes', say: 'fix the questions you got wrong and win coins', go: 'activities/mistakes.html', tried: function () { return lsJ('kq_mistakes', []).length < 2; } },
     { id: 'friends', ic: '1f465', t: 'Play with Friends', say: 'play a game with a friend', go: 'multiplayer/index.html' },
     { id: 'path', ic: '1f5fa', t: 'My learning path', say: 'win stars on your learning map', fn: function () { if (window.KQPlay && KQPlay.openMap) KQPlay.openMap(); } },

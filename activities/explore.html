@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>My Explorer Passport</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- EXPLORER PASSPORT: every place in the app as a stamp (explore.js). Collected stamps
+     are in colour with the day they were found; the others are grey with "?" — tap any
+     stamp to go there. -->
+<style>
+  body { --bg: linear-gradient(180deg, #fef3c7, #ecfccb 50%, #e0f2fe); }
+  .pp { background: linear-gradient(160deg, #1e3a8a, #312e81); color: #fff; border-radius: 26px; padding: 14px 16px; text-align: center; box-shadow: 0 7px 0 #1e1b4b; }
+  .pp h2 { margin: 2px 0; font-size: 24px; } .pp .rk { font-size: 18px; font-weight: 800; color: #fde68a; }
+  .pp .bar { height: 12px; border-radius: 8px; background: rgba(255,255,255,.25); margin: 8px 0 4px; overflow: hidden; }
+  .pp .bar i { display: block; height: 100%; background: linear-gradient(90deg, #fbbf24, #4ade80); border-radius: 8px; transition: width .8s; }
+  .pp small { font-weight: 700; opacity: .9; }
+  .stamps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .st { position: relative; border: 3px dashed #cbd5e1; border-radius: 20px; background: #fff; padding: 10px 4px 8px; text-align: center; text-decoration: none; color: #1e1b4b; font-weight: 800; font-size: 13px; line-height: 1.15; animation: stIn .4s both; }
+  .st img { width: 44px; height: 44px; display: block; margin: 0 auto 4px; }
+  .st.no img { filter: grayscale(1); opacity: .35; }
+  .st.no { color: #94a3b8; background: #f8fafc; }
+  .st.no::after { content: '?'; position: absolute; top: 4px; right: 8px; font-size: 18px; color: #cbd5e1; }
+  .st.yes { border: 3px solid #16a34a; transform: rotate(-2deg); box-shadow: 0 4px 0 #bbf7d0; }
+  .st.yes:nth-child(2n) { transform: rotate(2deg); }
+  .st.yes small { display: block; color: #16a34a; font-size: 11px; margin-top: 2px; }
+  .st.today { border-color: #f59e0b; box-shadow: 0 0 0 4px #fde68a; animation: stIn .4s both, glow 1.4s ease-in-out infinite; }
+  @keyframes glow { 50% { box-shadow: 0 0 0 8px #fde68a; } }
+  @keyframes stIn { from { opacity: 0; transform: scale(.7); } }
+  .hint { text-align: center; font-weight: 800; color: #7c2d12; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="kqa" id="app"></div>
+<script src="../quiz-shared.js?v=c23ea914"></script>
+<script src="../emoji-images.js?v=9a1b29d8"></script>
+<script src="kq-act.js?v=a5691488"></script>
+<script src="../explore.js?v=bdeb73f2"></script>
+<script>
+(function () {
+  'use strict';
+  const A = KQA, X = KQExplore, $app = document.getElementById('app');
+  function render() {
+    const s = X.stamps(), list = X.mine(), n = X.count(), rk = X.rankOf(n), nx = X.nextRank(n), sg = X.suggestion();
+    const fmt = (t) => new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    $app.innerHTML = A.bar('🛂 My Explorer Passport') +
+      '<div class="pp"><div style="font-size:42px">' + rk.ic + '</div><div class="rk">' + rk.name + '</div><h2>' + n + ' of ' + list.length + ' stamps</h2>' +
+      '<div class="bar"><i style="width:0%"></i></div><small>' + (nx ? nx.need + ' more to become ' + nx.ic + ' ' + nx.name : 'You found every place in the app!') + '</small></div>' +
+      (sg ? '<div class="hint">✨ Today\'s new place glows. Tap it to explore!</div>' : '') +
+      '<div class="stamps">' + list.map((a, i) => {
+        const got = s[a.id], cls = got ? 'yes' : 'no' + (sg && sg.id === a.id ? ' today' : '');
+        return '<a class="st ' + cls + '" href="' + X.href(a) + '" style="animation-delay:' + i * 30 + 'ms"><img src="../images/emoji/' + a.ic + '.svg" alt="">' + a.t + (got ? '<small>✓ ' + fmt(got) + '</small>' : '') + '</a>';
+      }).join('') + '</div>' +
+      '<p class="kqa-note" style="text-align:center;margin-top:12px">Every new place gives you a stamp and 10 coins. New rank: 50 coins!</p>';
+    A.bind($app);
+    setTimeout(() => { const b = $app.querySelector('.pp .bar i'); if (b) b.style.width = Math.round(n / list.length * 100) + '%'; }, 80);
+  }
+  render();
+  A.say('Your explorer passport! Collect a stamp from every place.');
+  try { localStorage.setItem('kq_passport_seen', '1'); } catch (e) {}
+})();
+</script>
+<script>window.KQ_NO_WIDGET = true; window.KQFX_NO_MUTE = true;</script>
+<script src="../games/kq-leaderboard.js?v=fcd092ab"></script>
+</body>
+</html>

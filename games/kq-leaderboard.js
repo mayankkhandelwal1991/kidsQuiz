@@ -115,6 +115,8 @@
   if (!window.KQCoins) { loadScript(SELF_BASE + "kq-coins.js?v=a544c753").catch(function () {}); }
   // Fun zone: owl shop, daily gift, question of the day, learning path, leagues, weekly report
   if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=d86aafbe").catch(function () {}); }
+  // Explorer passport: the first visit to each place in the app collects a stamp (explore.js)
+  if (!window.KQExplore) { loadScript(SELF_BASE + "../explore.js?v=bdeb73f2").catch(function () {}); }
   function prettify(id) {
     if (GAME_NAMES[id]) return GAME_NAMES[id];
     if (/^maths-/.test(id)) return prettify(id.slice(6)) + " · online";   // multiplayer/maths-duel

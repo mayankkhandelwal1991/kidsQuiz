@@ -418,7 +418,8 @@ function submitTest() {
   h.push(attempt);
   saveHistory(h);
   state.lastResult = attempt;
-  try { if (window.KQ && KQ.adBreak) KQ.adBreak('complete'); } catch (e) {}
+  // the ad break (admin rules: every Nth finish, minimum gap); also counts the paper for the owl guide and the rating sheet
+  try { if (window.KQ && KQ.adBreak) KQ.adBreak('complete'); else if (window.KQ && KQ.finished) KQ.finished(); } catch (e) {}
   try { if (window.KQEnd) { const pct = state.totalMarks ? score / state.totalMarks : 0; KQEnd.show(pct >= 0.75 ? 'win' : pct >= 0.4 ? 'over' : 'lose'); } } catch (e) {}
 
   // Shared leaderboard + player history (leaderboard.html). Board id:
@@ -435,16 +436,6 @@ function submitTest() {
   $("reviewList").classList.add("hidden");
   renderReview(attempt);
   show("screenResult");
-  setTimeout(showOlympiadCompletionAd, 1500);
-}
-
-function showOlympiadCompletionAd() {
-  try { if (window.KQ && KQ.finished) KQ.finished(); } catch (e) {}   // counts for the owl guide and the rating sheet
-  try {
-    if (typeof Android !== "undefined" && Android.showAd && Android.showAd("interstitial") !== false) { try { if (window.KQ && KQ.adQuiet) KQ.adQuiet(true); } catch (e) {} }
-  } catch (e) {
-    console.log("Olympiad ad skipped:", e);
-  }
 }
 
 function renderReview(a) {

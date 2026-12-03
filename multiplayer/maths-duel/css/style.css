@@ -52,7 +52,7 @@
 .md-line { position: absolute; top: 4px; bottom: 4px; width: 4px; border-radius: 2px; }
 .md-line.l { background: #33e5ff; } .md-line.r { background: #ff3ec8; }
 .md-lane { position: relative; height: 20px; margin: 1px 0; border-radius: 10px; background: rgba(255,255,255,.12); }
-.md-lane img { position: absolute; top: -3px; width: 26px; height: 26px; margin-left: -13px; transition: left .35s ease; }
+.md-lane img { position: absolute; top: -3px; width: 26px; height: 26px; margin-left: -13px; transition: left .35s ease; transform: scaleX(-1); }
 .md-lane .fin { position: absolute; right: 6px; top: 1px; font-size: 14px; }
 
 .spectator-count { font-size: 12px; color: var(--text-dim); min-height: 16px; }

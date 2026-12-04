@@ -24,12 +24,16 @@
 .cs-bin.ok { animation: csPop .4s; }
 @keyframes csPop { 50% { transform: scale(1.12); } }
 .cs-hint { font-weight: 800; color: #065f46; margin: 6px 0 10px; text-align: center; }
+.cs-item.word b { font-size: 34px; padding: 18px 8px; display: block; }
 </style>
 </head><body>
 <script src="../threed/kq3d.js?v=6283544d"></script>
 <script src="../ads.js?v=e0fe14a3"></script>
 <script>
-/* Category Sort — tap (or drag) the picture into the right basket. 15 items. */
+/* Category Sort — tap (or drag) the picture into the right basket.
+   By the child's class: LKG/UKG 8 pictures of the easy sets … Class 2 12; Class 3–5 sort 15
+   with school-level sets too (naming/doing/describing words, solid/liquid/gas, mammals/birds/
+   reptiles, plant-eaters/meat-eaters). */
 const SETS = [
   { icon: '🐾', name: 'Animals · Fruits · Vehicles', bins: [['Animals', '🐾', '#f97316'], ['Fruits', '🍎', '#ef4444'], ['Vehicles', '🚗', '#3b82f6']],
     items: [['Lion', '🦁', 0], ['Cat', '🐱', 0], ['Cow', '🐄', 0], ['Panda', '🐼', 0], ['Frog', '🐸', 0], ['Rabbit', '🐰', 0], ['Elephant', '🐘', 0], ['Apple', '🍎', 1], ['Banana', '🍌', 1], ['Grapes', '🍇', 1], ['Mango', '🥭', 1], ['Pear', '🍐', 1], ['Cherries', '🍒', 1], ['Melon', '🍉', 1], ['Bus', '🚌', 2], ['Train', '🚂', 2], ['Plane', '✈️', 2], ['Bike', '🚲', 2], ['Ship', '🚢', 2], ['Tractor', '🚜', 2], ['Rocket', '🚀', 2]] },
@@ -40,24 +44,44 @@ const SETS = [
   { icon: '🔥', name: 'Hot · Cold', bins: [['Hot', '🔥', '#ef4444'], ['Cold', '❄️', '#0ea5e9']],
     items: [['Sun', '☀️', 0], ['Fire', '🔥', 0], ['Tea', '☕', 0], ['Desert', '🏜️', 0], ['Pizza', '🍕', 0], ['Volcano', '🌋', 0], ['Ice', '🧊', 1], ['Ice cream', '🍦', 1], ['Snowman', '⛄', 1], ['Penguin', '🐧', 1], ['Snowflake', '❄️', 1], ['Mittens', '🧤', 1], ['Scarf', '🧣', 1]] }
 ];
-const N = 15;
+// school-level sets for Class 3–5 (big: true); an item with no picture shows only its word
+const BIG_SETS = [
+  { big: true, icon: '📝', name: 'Naming · Doing · Describing', bins: [['Naming word', '🧑', '#f97316'], ['Doing word', '🏃', '#22c55e'], ['Describing word', '🎨', '#8b5cf6']],
+    items: [['teacher', '', 0], ['school', '', 0], ['river', '', 0], ['pencil', '', 0], ['Delhi', '', 0], ['garden', '', 0], ['run', '', 1], ['jump', '', 1], ['write', '', 1], ['sing', '', 1], ['sleep', '', 1], ['climb', '', 1],
+      ['happy', '', 2], ['tall', '', 2], ['soft', '', 2], ['quick', '', 2], ['beautiful', '', 2], ['noisy', '', 2]] },
+  { big: true, icon: '🧪', name: 'Solid · Liquid · Gas', bins: [['Solid', '🧱', '#64748b'], ['Liquid', '💧', '#0284c7'], ['Gas', '💨', '#a855f7']],
+    items: [['Rock', '🪨', 0], ['Ice', '🧊', 0], ['Wood', '🪵', 0], ['Coin', '🪙', 0], ['Brick', '🧱', 0], ['Milk', '🥛', 1], ['Water', '💧', 1], ['Juice', '🧃', 1], ['Honey', '🍯', 1], ['Tea', '🍵', 1],
+      ['Steam', '💨', 2], ['Air in a balloon', '🎈', 2], ['Fog', '🌫️', 2], ['Wind', '🌬️', 2], ['Bubbles', '🫧', 2]] },
+  { big: true, icon: '🐾', name: 'Mammals · Birds · Reptiles', bins: [['Mammals', '🐄', '#f97316'], ['Birds', '🦅', '#0ea5e9'], ['Reptiles', '🦎', '#16a34a']],
+    items: [['Cow', '🐄', 0], ['Whale', '🐋', 0], ['Bat', '🦇', 0], ['Monkey', '🐒', 0], ['Elephant', '🐘', 0], ['Dolphin', '🐬', 0], ['Eagle', '🦅', 1], ['Penguin', '🐧', 1], ['Owl', '🦉', 1], ['Peacock', '🦚', 1], ['Parrot', '🦜', 1], ['Duck', '🦆', 1],
+      ['Snake', '🐍', 2], ['Crocodile', '🐊', 2], ['Turtle', '🐢', 2], ['Lizard', '🦎', 2]] },
+  { big: true, icon: '🥕', name: 'Plant-eaters · Meat-eaters · Both', bins: [['Plant-eaters', '🌿', '#22c55e'], ['Meat-eaters', '🦁', '#ef4444'], ['Eats both', '🍽️', '#f59e0b']],
+    items: [['Cow', '🐄', 0], ['Rabbit', '🐰', 0], ['Giraffe', '🦒', 0], ['Horse', '🐴', 0], ['Deer', '🦌', 0], ['Zebra', '🦓', 0], ['Goat', '🐐', 0], ['Lion', '🦁', 1], ['Tiger', '🐯', 1], ['Wolf', '🐺', 1], ['Eagle', '🦅', 1], ['Crocodile', '🐊', 1],
+      ['Bear', '🐻', 2], ['Pig', '🐷', 2], ['Hen', '🐔', 2], ['Squirrel', '🐿️', 2]] }
+];
+// which sets a class sorts: little ones the picture sets, Class 3+ the school sets (and living/non-living)
+const setsFor = (rk) => rk <= 3 ? SETS : BIG_SETS.concat(SETS.filter((x) => /Living/.test(x.name)));
+const rank0 = KQ3D.clsRank((() => { try { const v = localStorage.getItem('kq_last_class'); return v == null ? 1 : +v; } catch (e) { return 1; } })());
+let N = 15;
 const G = KQ3D.init({
   id: 'category_sort', title: 'Category Sort', bestKey: 'sortBest', music: true,
   hero: ['🧺', '🐾', '🍎'], colors: ['#16a34a', '#0ea5e9'],
-  how: [['🖼️', 'A picture pops up — where does it belong?'], ['👆', 'Tap the right basket, or drag the picture into it'], ['🔥', 'Get a streak of right answers for bonus points'], ['🧺', 'Sort 15 pictures to finish']],
+  how: [['🖼️', 'A picture pops up — where does it belong?'], ['👆', 'Tap the right basket, or drag the picture into it'], ['🔥', 'Get a streak of right answers for bonus points'], ['🎓', 'Bigger sets and harder sorting as your class goes up']],
   scoreIcon: '🧺', stars: [100, 180, 240],
-  pick: { label: 'Pick what to sort', options: SETS },
-  onReset: (s) => reset(s)
+  picks: [KQ3D.classPick(), { key: 's', label: 'What to sort', ask: 'Pick what to sort', options: setsFor(rank0) }], stepPicks: true,
+  onReset: (c, ch) => reset(ch.s, ch.cls)
 });
 const box = document.createElement('div'); box.className = 'cs'; G.scene.appendChild(box);
-let set, queue, i, score, streak, right, counts, busy;
+let set, cls, queue, i, score, streak, right, counts, busy;
 function say(t) {
   try { if (localStorage.getItem('kq_muted') === '1') return; } catch (e) {}
   try { if (window.Android && Android.speak) { Android.speak(t, 'en'); return; } } catch (e) {}
   try { const u = new SpeechSynthesisUtterance(t); u.rate = 0.9; u.pitch = 1.15; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
-function reset(s) {
-  set = s || SETS[0]; i = 0; score = 0; streak = 0; right = 0; counts = set.bins.map(() => 0); G.score(0);
+function reset(s, c) {
+  cls = c || KQ3D.CLASSES[2]; const rk = KQ3D.clsRank(cls.value), ok = setsFor(rk);
+  set = s && ok.indexOf(s) >= 0 ? s : ok[0];   // class changed on the start screen: a set that fits it
+  N = [8, 8, 10, 12, 15, 15, 15][rk]; i = 0; score = 0; streak = 0; right = 0; counts = set.bins.map(() => 0); G.score(0);
   let pool = []; while (pool.length < N) pool = pool.concat(set.items.slice().sort(() => Math.random() - 0.5));
   queue = pool.slice(0, N);
   box.innerHTML = '<div class="cs-prog"><i id="csP" style="width:0"></i></div><div class="cs-hint" id="csH">Where does it go?</div><div class="cs-stage" id="csS"></div>' +
@@ -71,7 +95,7 @@ function next() {
   const it = queue[i];
   document.getElementById('csP').style.width = (i / N * 100) + '%';
   const st = document.getElementById('csS');
-  st.innerHTML = '<div class="cs-item" id="csI"><img src="' + KQ3D.emojiFile(it[1]) + '" alt=""><b>' + it[0] + '</b></div>';
+  st.innerHTML = '<div class="cs-item' + (it[1] ? '' : ' word') + '" id="csI">' + (it[1] ? '<img src="' + KQ3D.emojiFile(it[1]) + '" alt="">' : '') + '<b>' + it[0] + '</b></div>';
   dragify(document.getElementById('csI'));
   setTimeout(() => say(it[0]), 200);
 }
@@ -108,7 +132,7 @@ function choose(k, bin) {
 }
 function finish() {
   document.getElementById('csP').style.width = '100%';
-  G.over({ score, title: 'All sorted! 🧺', lines: ['✅ ' + right + ' sorted', set.icon + ' ' + set.name.split(' · ').length + ' baskets'] });
+  G.over({ score, title: 'All sorted! 🧺', lines: ['✅ ' + right + ' sorted', set.icon + ' ' + set.name.split(' · ').length + ' baskets', cls.icon + ' ' + cls.name] });
 }
 reset(G.choice);
 </script>

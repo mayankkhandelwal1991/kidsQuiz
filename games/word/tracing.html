@@ -37,18 +37,26 @@ const MODES = [
   { icon: '🔤', name: 'ABC', key: 'up', set: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('') },
   { icon: '✏️', name: 'abc', key: 'low', set: 'abcdefghijklmnopqrstuvwxyz'.split('') },
   { icon: '🔢', name: '123', key: 'num', set: '0123456789'.split('') },
+  { icon: '📝', name: 'Short words', key: 'w3', set: ['cat', 'dog', 'sun', 'bus', 'pen', 'hat', 'egg', 'cup', 'box', 'fox', 'bat', 'pig', 'cow', 'bed', 'car', 'key'] },
+  { icon: '📖', name: 'Words', key: 'w5', set: ['fish', 'frog', 'star', 'tree', 'moon', 'book', 'cake', 'kite', 'apple', 'house', 'train', 'tiger', 'clock', 'smile', 'water', 'bread'] }
 ];
+const WPIC = { cat: '🐱', dog: '🐶', sun: '☀️', bus: '🚌', pen: '🖊️', hat: '🎩', egg: '🥚', cup: '☕', box: '📦', fox: '🦊', bat: '🦇', pig: '🐷', cow: '🐄', bed: '🛏️', car: '🚗', key: '🔑',
+  fish: '🐟', frog: '🐸', star: '⭐', tree: '🌳', moon: '🌙', book: '📚', cake: '🎂', kite: '🪁', apple: '🍎', house: '🏠', train: '🚂', tiger: '🐯', clock: '⏰', smile: '😀', water: '💧', bread: '🍞' };
+const isWord = (ch) => ch.length > 1;
+// what each class traces: LKG capitals and numbers … Class 1–2 small letters and short words · Class 3–5 words
+const modesFor = (rk) => rk === 0 ? [MODES[0], MODES[2]] : rk === 1 ? MODES.slice(0, 3) : rk <= 3 ? [MODES[1], MODES[3], MODES[2]] : [MODES[4], MODES[3]];
+const rank0 = KQ3D.clsRank((() => { try { const v = localStorage.getItem('kq_last_class'); return v == null ? 1 : +v; } catch (e) { return 1; } })());
 const PER_GAME = 5, DONE_AT = 0.9, PART_AT = 0.75, INK = ['#7c3aed', '#ec4899', '#0ea5e9', '#22c55e', '#f97316'];
 const G = KQ3D.init({
   id: 'tracing', title: 'Letter Tracing', bestKey: 'traceBest', music: false,
   hero: ['✏️', '🔤', '⭐'], colors: ['#7c3aed', '#ec4899'],
   how: [['👆', 'Trace the dotted letter with your finger'], ['🌈', 'Fill the letter — the bar shows how much is done'], ['🔊', 'Hear each letter and a word that starts with it'], ['⭐', 'Stay on the lines to get 3 stars!']],
   scoreIcon: '✏️', stars: [60, 110, 140],
-  pick: { label: 'What do you want to trace?', options: MODES },
-  onReset: (m) => reset(m)
+  picks: [KQ3D.classPick(), { key: 'm', label: 'Trace', ask: 'What do you want to trace?', options: modesFor(rank0) }], stepPicks: true,
+  onReset: (c, ch) => reset(ch.m, ch.cls)
 });
 const box = document.createElement('div'); box.className = 'tr'; G.scene.appendChild(box);
-let part, mode, list, startPos, i, score, got, cv, ctx, need, allow, pts, drawn, size, dpr, down, last, won;
+let part, cls, mode, list, startPos, i, score, got, cv, ctx, need, allow, pts, drawn, size, dpr, down, last, won;
 
 function say(t) {
   try { if (localStorage.getItem('kq_muted') === '1') return; } catch (e) {}
@@ -56,32 +64,43 @@ function say(t) {
   try { const u = new SpeechSynthesisUtterance(t); u.rate = 0.85; u.pitch = 1.2; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
 function spoken(ch) {
+  if (isWord(ch)) return ch + '. ' + ch.split('').join(', ') + '.';
   if (/\d/.test(ch)) return ch + '. ' + NUM[+ch];
   const w = WORD[ch.toUpperCase()];
   return (ch === ch.toUpperCase() ? 'Capital ' : 'Small ') + ch.toUpperCase() + '. ' + ch.toUpperCase() + ' is for ' + w[0];
 }
 function posKey() { return 'kq_trace_pos_' + mode.key; }
-function reset(m) {
-  mode = m || MODES[0]; i = 0; score = 0; got = []; G.score(0);
+function reset(m, c) {
+  cls = c || KQ3D.CLASSES[2]; const ok = modesFor(KQ3D.clsRank(cls.value));
+  mode = m && ok.indexOf(m) >= 0 ? m : ok[0];   // class changed on the start screen: a choice that fits it
+  i = 0; score = 0; got = []; G.score(0);
   let p = 0; try { p = parseInt(localStorage.getItem(posKey()) || '0', 10) || 0; } catch (e) {}
   startPos = p;
   list = Array.from({ length: PER_GAME }, (_, k) => mode.set[(p + k) % mode.set.length]);
   show();
 }
-function fontFor(ch, s) { return '800 ' + Math.round(s * (/[a-z]/.test(ch) ? 0.9 : 0.78)) + "px 'Baloo 2', 'Arial Rounded MT Bold', Arial, sans-serif"; }
+const FONT = "px 'Baloo 2', 'Arial Rounded MT Bold', Arial, sans-serif";
+function fontFor(ch, s) {
+  let px = Math.round(s * (/[a-z]/.test(ch) ? 0.9 : 0.78));
+  if (isWord(ch)) {   // a word: as big as fits the pad
+    const g = document.createElement('canvas').getContext('2d'); g.font = '800 100' + FONT;
+    px = Math.round(Math.min(s * 0.62, 100 * s * 0.92 / g.measureText(ch).width));
+  }
+  return '800 ' + px + FONT;
+}
 function glyphCanvas(ch, s, stroke) {
   const c = document.createElement('canvas'); c.width = c.height = s;
   const g = c.getContext('2d'); g.font = fontFor(ch, s); g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillStyle = g.strokeStyle = '#000'; g.lineJoin = 'round';
-  const y = s * (/[a-z]/.test(ch) ? 0.44 : 0.53);
+  const y = s * (isWord(ch) ? 0.5 : /[a-z]/.test(ch) ? 0.44 : 0.53);
   g.fillText(ch, s / 2, y);
   if (stroke) { g.lineWidth = stroke; g.strokeText(ch, s / 2, y); }
   return { c, g, y };
 }
 function show() {
   const ch = list[i]; won = false;
-  const w = /\d/.test(ch) ? null : WORD[ch.toUpperCase()];
-  box.innerHTML = '<div class="tr-top"><img src="' + KQ3D.emojiFile(w ? w[1] : '🦉') + '" alt=""><div class="tr-say">Trace ' + (/\d/.test(ch) ? 'the number ' + ch : (ch === ch.toUpperCase() ? 'capital ' : 'small ') + ch) + (w ? ' — ' + ch + ' is for ' + w[0] : '') + '</div></div>' +
+  const w = isWord(ch) ? [ch, WPIC[ch]] : /\d/.test(ch) ? null : WORD[ch.toUpperCase()];
+  box.innerHTML = '<div class="tr-top"><img src="' + KQ3D.emojiFile(w ? w[1] : '🦉') + '" alt=""><div class="tr-say">Trace ' + (isWord(ch) ? 'the word “' + ch + '”' : /\d/.test(ch) ? 'the number ' + ch : (ch === ch.toUpperCase() ? 'capital ' : 'small ') + ch) + (w && !isWord(ch) ? ' — ' + ch + ' is for ' + w[0] : '') + '</div></div>' +
     '<div class="tr-card"><div class="tr-prog">' + list.map((_, k) => '<i class="' + (got[k] ? 'ok' : k === i ? 'cur' : '') + '"></i>').join('') + '</div>' +
     '<div class="tr-pad" id="trPad"><canvas id="trGuide"></canvas><canvas id="trInk"></canvas></div>' +
     '<div class="tr-meter"><i id="trM"></i></div>' +
@@ -169,11 +188,11 @@ function win(acc) {
   got[i] = stars; score += pts10; G.score(score);
   KQ3D.sfx(stars === 3 ? 'levelup' : 'success');
   const r = cv.getBoundingClientRect(); G.pop('+' + pts10, r.left + r.width / 2, r.top + 30, '#fde047');
-  const ch = list[i], w = /\d/.test(ch) ? null : WORD[ch.toUpperCase()];
+  const ch = list[i], w = isWord(ch) ? [ch, WPIC[ch]] : /\d/.test(ch) ? null : WORD[ch.toUpperCase()];
   const wn = document.createElement('div'); wn.className = 'tr-win';
   wn.innerHTML = '<img src="' + KQ3D.emojiFile(w ? w[1] : '🎉') + '" alt=""><b>' + (stars === 3 ? 'Perfect!' : stars === 2 ? 'Great!' : 'Good!') + '</b><span>' + '★★★'.slice(0, stars) + '☆☆☆'.slice(0, 3 - stars) + '</span>';
   document.getElementById('trPad').appendChild(wn);
-  say(w ? ch.toUpperCase() + ' is for ' + w[0] : 'Well done! ' + NUM[+ch]);
+  say(isWord(ch) ? 'Well done! ' + ch : w ? ch.toUpperCase() + ' is for ' + w[0] : 'Well done! ' + NUM[+ch]);
   G.later(next, 1900);
 }
 function next() {

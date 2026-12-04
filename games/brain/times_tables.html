@@ -29,23 +29,30 @@
 @keyframes ttPop { 50% { transform: scale(1.08); } } @keyframes ttShake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 .tt-hint { margin-top: 10px; font-size: 14px; font-weight: 700; color: #9a3412; min-height: 20px; }
 @media (max-width: 360px) { .tt-chart { font-size: 17px; } .tt-q { font-size: 40px; } }
+.tt-all { display: block; margin: 12px auto 0; border: none; background: none; color: #9a3412; font: 800 15px 'Baloo 2', sans-serif; text-decoration: underline; cursor: pointer; }
 </style>
 </head><body>
 <script src="../threed/kq3d.js?v=6283544d"></script>
 <script src="../ads.js?v=e0fe14a3"></script>
 <script src="../kq-chant.js?v=97701718"></script>
 <script>
-/* Times Tables — pick a table (2–20 or a mix), see it, then 10 questions. Stars are saved per table. */
+/* Times Tables — pick a table, see it, then 10 questions. Stars are saved per table.
+   The tables offered follow the child's class (LKG/UKG ×2 ×5 ×10 … Class 2 ×2–×10 …
+   Class 5 ×2–×20 and both mixes); "Show all tables" opens the rest. */
+const TABLES_BY_CLASS = [[[2, 5, 10], []], [[2, 5, 10], []], [[2, 3, 4, 5, 10], []], [[2, 3, 4, 5, 6, 7, 8, 9, 10], ['m1']],
+  [[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], ['m1']], [[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], ['m1', 'm2']], [[6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], ['m1', 'm2']]];
 const COLS = ['#f43f5e', '#f59e0b', '#06b6d4', '#8b5cf6'];
 const TILE = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#14b8a6', '#0ea5e9', '#6366f1', '#a855f7', '#ec4899'];
 const MIXES = [{ id: 'm1', name: 'Mix 2–10', from: 2, to: 10 }, { id: 'm2', name: 'Mix 11–20', from: 11, to: 20 }];
 const G = KQ3D.init({
   id: 'times_tables', title: 'Times Tables', bestKey: 'ttBest', music: true,
   hero: ['✖️', '🦉', '⭐'], colors: ['#ea580c', '#facc15'],
-  how: [['🔢', 'Pick a table from 2 to 20, or a mix'], ['👀', 'Look at the table — it is read out loud'], ['✖️', 'Answer 10 questions — fast answers get bonus points'], ['⭐', 'Get 3 stars on every table!']],
+  how: [['🔢', 'Pick a table — the ones for your class come first'], ['👀', 'Look at the table — it is read out loud'], ['✖️', 'Answer 10 questions — fast answers get bonus points'], ['⭐', 'Get 3 stars on every table!']],
   scoreIcon: '✖️', stars: [60, 100, 140],
-  onReset: () => reset()
+  pick: { label: 'Pick your class', options: KQ3D.CLASSES, shared: 'kq_last_class' },
+  onReset: (c) => { cls = c || KQ3D.CLASSES[2]; showAll = false; reset(); }
 });
+let cls = G.choice || KQ3D.CLASSES[2], showAll = false;
 const box = document.createElement('div'); box.className = 'tt'; G.scene.appendChild(box);
 // the game's own music stays off while the table is being sung
 const gameMusic = G.music; G.music = (on) => gameMusic(on && !document.querySelector('.tt-chart'));
@@ -65,10 +72,13 @@ function reset() {
   stopChant();
   score = 0; G.score(0);
   const st = loadStars();
-  let h = '<div class="tt-card"><div class="tt-h">Which table?</div><div class="tt-grid">';
-  for (let n = 2; n <= 20; n++) h += '<button type="button" class="tt-t" data-t="' + n + '" style="background:' + TILE[(n - 2) % TILE.length] + '">×' + n + '<small>' + (st[n] ? starTxt(st[n]) : '') + '</small></button>';
-  h += MIXES.map((m) => '<button type="button" class="tt-t mix" data-t="' + m.id + '" style="background:#1e1b4b">🎲 ' + m.name + '<small>' + (st[m.id] ? starTxt(st[m.id]) : '') + '</small></button>').join('');
-  box.innerHTML = h + '</div></div>';
+  const [mine, mixes] = TABLES_BY_CLASS[KQ3D.clsRank(cls.value)];
+  const list = showAll ? Array.from({ length: 19 }, (_, k) => k + 2) : mine, mx = showAll ? MIXES.map((m) => m.id) : mixes;
+  let h = '<div class="tt-card"><div class="tt-h">Which table? <small style="font-size:14px;opacity:.75">' + cls.icon + ' ' + cls.name + '</small></div><div class="tt-grid">';
+  for (const n of list) h += '<button type="button" class="tt-t" data-t="' + n + '" style="background:' + TILE[(n - 2) % TILE.length] + '">×' + n + '<small>' + (st[n] ? starTxt(st[n]) : '') + '</small></button>';
+  h += MIXES.filter((m) => mx.indexOf(m.id) >= 0).map((m) => '<button type="button" class="tt-t mix" data-t="' + m.id + '" style="background:#1e1b4b">🎲 ' + m.name + '<small>' + (st[m.id] ? starTxt(st[m.id]) : '') + '</small></button>').join('');
+  box.innerHTML = h + '</div>' + (showAll ? '' : '<button type="button" class="tt-all" id="ttAll">Show all tables</button>') + '</div>';
+  const all = document.getElementById('ttAll'); if (all) all.onclick = () => { KQ3D.sfx('tap'); showAll = true; reset(); };
   box.querySelectorAll('.tt-t').forEach((b) => b.onclick = () => { KQ3D.sfx('pop'); pick(b.dataset.t); });
   box.scrollTop = 0;
 }

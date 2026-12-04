@@ -26,6 +26,7 @@
 .wl-o:active { transform: translateY(3px); }
 .wl-o.ok { background: #22c55e !important; } .wl-o.no { background: #ef4444 !important; animation: wlShake .4s; }
 @keyframes wlShake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.wl-clue { font-size: 17px; font-weight: 800; color: #4c1d95; line-height: 1.25; max-width: 260px; }
 </style>
 </head><body>
 <script src="../threed/kq3d.js?v=6283544d"></script>
@@ -42,24 +43,48 @@ const CHAINS = [
   ['CAKE', '🎂', [['LAKE', '🏞️', ['CAVE', 'CAME', 'BAKE']], ['LIKE', '👍', ['LANE', 'LATE', 'MAKE']], ['BIKE', '🚲', ['LIME', 'LINE', 'LIFE']], ['HIKE', '🥾', ['BAKE', 'BITE', 'LIKE']]]],
   ['RING', '💍', [['KING', '👑', ['RANG', 'RUNG', 'SING']], ['WING', '🪽', ['KIND', 'SING', 'RING']], ['WINK', '😉', ['WIND', 'SING', 'WINE']]]]
 ];
+// Class 3–5: longer words; the goal is a CLUE to read (no picture). [start, [[word, clue, decoys], …]]
+const CLUE_CHAINS = [
+  ['COLD', [['CORD', 'A thin rope or string', ['COLT', 'BOLD', 'CORE']], ['WORD', 'Letters that make sense together', ['WARD', 'CARD', 'LORD']], ['WORM', 'A long wriggly animal in the soil', ['WORN', 'FORM', 'WORK']], ['WARM', 'A little bit hot', ['FARM', 'WART', 'HARM']]]],
+  ['LOVE', [['LIVE', 'To have your home somewhere; not dead', ['LOSE', 'DOVE', 'MOVE']], ['LINE', 'A long thin mark', ['LIKE', 'FIVE', 'LIFE']], ['LIME', 'A small green sour fruit', ['LINK', 'MINE', 'LICE']], ['TIME', 'What a clock shows', ['LIMP', 'DIME', 'TIRE']]]],
+  ['RAIN', [['PAIN', 'The feeling when you get hurt', ['GAIN', 'RAID', 'MAIN']], ['PAID', 'You gave money for it', ['PAIL', 'MAID', 'PAWN']], ['SAID', 'Spoke; told', ['RAID', 'PAIR', 'SAIL']], ['SAND', 'Tiny grains on a beach', ['SAIL', 'BAND', 'SEND']]]],
+  ['SHIP', [['SHOP', 'A place to buy things', ['SHIN', 'CHIP', 'SLIP']], ['STOP', 'What a red traffic light tells you', ['CHOP', 'SHOT', 'SLOP']], ['STEP', 'One part of a staircase', ['SLOP', 'SHOP', 'STEW']], ['STEM', 'The stalk of a flower', ['STEW', 'SEEM', 'STAY']]]],
+  ['BOAT', [['COAT', 'You wear it over your clothes when it is cold', ['BOLT', 'GOAT', 'BEAT']], ['COST', 'The price of something', ['COLT', 'MOAT', 'CART']], ['POST', 'Letters come by this', ['HOST', 'CAST', 'COAT']], ['PAST', 'Time that has gone by', ['PEST', 'LAST', 'POUT']]]],
+  ['FAST', [['LAST', 'The end one; not first', ['FIST', 'MAST', 'VAST']], ['LOST', 'Cannot be found', ['LIST', 'LUST', 'COST']], ['MOST', 'More than all the others', ['LOFT', 'POST', 'HOST']], ['MIST', 'A light fog', ['MUST', 'FIST', 'MOSS']]]],
+  ['STONE', [['STORE', 'A shop', ['STOVE', 'SHONE', 'SCORE']], ['STORM', 'Heavy rain and strong wind', ['STARE', 'SNORE', 'STOOL']], ['STORY', 'A tale you read in a book', ['STORK', 'STONY', 'SORRY']]]],
+  ['TRAIN', [['BRAIN', 'You think with it', ['TRAIL', 'TRAIT', 'STAIN']], ['DRAIN', 'Water goes down it', ['BRAID', 'BRAND', 'CHAIN']], ['GRAIN', 'Seeds of wheat or rice', ['DRAWN', 'GROAN', 'STAIN']]]],
+  ['SHARP', [['SHARE', 'Give part of what you have to others', ['SHARK', 'SHAPE', 'SPARE']], ['SHAME', 'A bad feeling after doing something wrong', ['SHADE', 'SHAPE', 'SHARK']], ['SHAKE', 'Move quickly up and down', ['SHADE', 'SHAVE', 'SNARE']], ['SNAKE', 'A long animal with no legs', ['SHAPE', 'SNACK', 'SHADE']]]],
+  ['PLANT', [['PLANE', 'It flies in the sky', ['PLANK', 'PLANS', 'GIANT']], ['PLATE', 'You eat food from it', ['PLACE', 'SLANT', 'PLANK']], ['SLATE', 'A small board to write on with chalk', ['SKATE', 'PLACE', 'STATE']], ['STATE', 'A part of a country, like Kerala or Goa', ['SKATE', 'SLAVE', 'SPACE']]]]
+];
 const COLS = ['#f43f5e', '#f59e0b', '#06b6d4', '#8b5cf6'];
 const G = KQ3D.init({
   id: 'word_ladder', title: 'Word Ladder', bestKey: 'ladderBest', music: true,
   hero: ['🪜', '🐒', '🍌'], colors: ['#0891b2', '#16a34a'],
   how: [['🖼️', 'Look at the picture — that’s the word to make'], ['🔤', 'Change just ONE letter of your word'], ['🪜', 'Each right word climbs a rung — reach the banana!'], ['⭐', 'Right first time = more points']],
   scoreIcon: '🪜', stars: [80, 140, 180],
-  onReset: () => reset()
+  pick: { label: 'Pick your class', options: KQ3D.CLASSES, shared: 'kq_last_class' },
+  onReset: (c) => reset(c)
 });
 const box = document.createElement('div'); box.className = 'wl'; G.scene.appendChild(box);
-let steps, si, score, tries, rights;
+let cls, steps, si, score, tries, rights;
 function say(t) {
   try { if (localStorage.getItem('kq_muted') === '1') return; } catch (e) {}
   try { if (window.Android && Android.speak) { Android.speak(t, 'en'); return; } } catch (e) {}
   try { const u = new SpeechSynthesisUtterance(t.toLowerCase()); u.rate = 0.85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
-function reset() {
-  const picks = CHAINS.slice().sort(() => Math.random() - 0.5).slice(0, 3);
-  steps = []; picks.forEach((c) => { let from = c[0]; c[2].forEach((s) => { steps.push({ from, to: s[0], pic: s[1], decoys: s[2], first: s === c[2][0], startPic: c[1] }); from = s[0]; }); });
+// by the child's class: LKG/UKG two ladders of 3-letter words with 3 choices · Class 1–2 picture ladders ·
+// Class 3 4-letter words · Class 4 clue ladders (4 letters) · Class 5 clue ladders, mostly 5 letters
+function reset(c) {
+  cls = c || KQ3D.CLASSES[2]; const rk = KQ3D.clsRank(cls.value), mix = (a) => a.slice().sort(() => Math.random() - 0.5);
+  steps = [];
+  const addPic = (list, nDec) => list.forEach((c) => { let from = c[0]; c[2].forEach((s) => { steps.push({ from, to: s[0], pic: s[1], decoys: s[2].slice(0, nDec), first: s === c[2][0] }); from = s[0]; }); });
+  const addClue = (list) => list.forEach((c) => { let from = c[0]; c[1].forEach((s) => { steps.push({ from, to: s[0], clue: s[1], decoys: s[2], first: s === c[1][0] }); from = s[0]; }); });
+  const short = CHAINS.filter((c) => c[0].length === 3), four = CLUE_CHAINS.filter((c) => c[0].length === 4), five = CLUE_CHAINS.filter((c) => c[0].length === 5);
+  if (rk <= 1) addPic(mix(short).slice(0, 2), 2);
+  else if (rk <= 3) addPic(mix(CHAINS).slice(0, 3), 3);
+  else if (rk === 4) { addPic(mix(CHAINS.filter((c) => c[0].length === 4)).slice(0, 1), 3); addClue(mix(four).slice(0, 2)); }
+  else if (rk === 5) addClue(mix(four).slice(0, 3));
+  else addClue(mix(five).slice(0, 2).concat(mix(four).slice(0, 1)));
   si = 0; score = 0; rights = 0; G.score(0); draw();
 }
 function diffIdx(a, b) { for (let k = 0; k < a.length; k++) if (a[k] !== b[k]) return k; return -1; }
@@ -73,7 +98,7 @@ function draw(justWon) {
   const opts = [s.to].concat(s.decoys).sort(() => Math.random() - 0.5);
   box.innerHTML = lad + '<div class="wl-main"><div class="wl-card"><div class="wl-cur">' + (s.first ? 'New ladder! Start word' : 'Your word') + '</div>' +
     '<div class="wl-word">' + s.from + '</div><div class="wl-arrow">⬇ change ONE letter to make…</div>' +
-    '<div class="wl-goal"><img src="' + KQ3D.emojiFile(s.pic) + '" alt=""></div></div>' +
+    '<div class="wl-goal">' + (s.pic ? '<img src="' + KQ3D.emojiFile(s.pic) + '" alt="">' : '<span class="wl-clue">' + s.clue + '</span>') + '</div></div>' +
     '<div class="wl-opts">' + opts.map((o, k) => '<button type="button" class="wl-o" data-w="' + o + '" style="background:' + COLS[k] + '">' + o + '</button>').join('') + '</div></div>';
   box.querySelectorAll('.wl-o').forEach((b) => b.onclick = () => pickW(b));
 }
@@ -89,11 +114,11 @@ function pickW(b) {
     box.querySelectorAll('.wl-o').forEach((x) => { x.disabled = true; });
     si++;
     G.later(() => {
-            if (si >= steps.length) { draw(); KQ3D.sfx('win'); setTimeout(() => G.over({ score, title: 'Top of the ladder! 🍌', lines: ['🪜 ' + steps.length + ' rungs', '⭐ ' + rights + ' first-try'] }), 700); }
+            if (si >= steps.length) { draw(); KQ3D.sfx('win'); setTimeout(() => G.over({ score, title: 'Top of the ladder! 🍌', lines: ['🪜 ' + steps.length + ' rungs', '⭐ ' + rights + ' first-try', cls.icon + ' ' + cls.name] }), 700); }
       else { if (steps[si].first) { KQ3D.sfx('levelup'); G.pop('New ladder! 🪜', null, innerHeight * 0.3, '#bbf7d0'); } draw(); }
     }, 1100);
   } else { tries++; b.classList.add('no'); b.disabled = true; KQ3D.sfx('wrong'); }
 }
-reset();
+reset(G.choice);
 </script>
 </body></html>

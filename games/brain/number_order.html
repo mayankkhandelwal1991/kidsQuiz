@@ -18,23 +18,52 @@
 <script src="../threed/kq3d.js?v=6283544d"></script>
 <script src="../ads.js?v=e0fe14a3"></script>
 <script>
-/* Number Rush — pop the bubbles in order (1, 2, 3… or A, B, C…) as fast as you can. */
-const MODES = [{ icon: '🔟', name: '1 to 10', n: 10 }, { icon: '🔢', name: '1 to 25', n: 25 }, { icon: '🔤', name: 'A to Z', n: 26, abc: true }];
+/* Number Rush — pop the bubbles in order as fast as you can. The races follow the child's class:
+   LKG 1–10 and A–J … Class 1–2 count in 2s / 5s … Class 3 count in 3s and 4s, 2-digit numbers
+   smallest → biggest … Class 4–5 times tables, 3- and 4-digit numbers, decimals. */
+const seq = (a, step, n) => Array.from({ length: n }, (_, i) => a + i * step);
+const ord = (n, lo, hi) => { const s = new Set(); while (s.size < n) s.add(lo + Math.floor(Math.random() * (hi - lo + 1))); return [...s].sort((a, b) => a - b); };
+const AZ = (n) => Array.from({ length: n }, (_, i) => String.fromCharCode(65 + i));
+const MODES = [
+  { k: 'n10', icon: '🔟', name: '1 to 10', gen: () => seq(1, 1, 10) },
+  { k: 'aj', icon: '🔤', name: 'A to J', gen: () => AZ(10) },
+  { k: 'n20', icon: '🔢', name: '1 to 20', gen: () => seq(1, 1, 20) },
+  { k: 'az', icon: '🔤', name: 'A to Z', gen: () => AZ(26) },
+  { k: 'n25', icon: '🔢', name: '1 to 25', gen: () => seq(1, 1, 25) },
+  { k: 'by2', icon: '2️⃣', name: 'Count in 2s', gen: () => seq(2, 2, 15) },
+  { k: 'by5', icon: '5️⃣', name: 'Count in 5s', gen: () => seq(5, 5, 15) },
+  { k: 'by10', icon: '🔟', name: 'Count in 10s', gen: () => seq(10, 10, 15) },
+  { k: 'by3', icon: '3️⃣', name: 'Count in 3s', gen: () => seq(3, 3, 15) },
+  { k: 'by4', icon: '🔢', name: 'Count in 4s', gen: () => seq(4, 4, 15) },
+  { k: 'o2', icon: '📶', name: 'Small → big (2 digits)', gen: () => ord(15, 10, 99) },
+  { k: 'by6', icon: '🔢', name: 'Table of 6', gen: () => seq(6, 6, 12) },
+  { k: 'by7', icon: '7️⃣', name: 'Table of 7', gen: () => seq(7, 7, 12) },
+  { k: 'o3', icon: '📶', name: 'Small → big (3 digits)', gen: () => ord(15, 100, 999) },
+  { k: 'by8', icon: '8️⃣', name: 'Table of 8', gen: () => seq(8, 8, 12) },
+  { k: 'by9', icon: '🔢', name: 'Table of 9', gen: () => seq(9, 9, 12) },
+  { k: 'o4', icon: '📶', name: 'Small → big (4 digits)', gen: () => ord(12, 1000, 9999).map((n) => n.toLocaleString('en-IN')) },
+  { k: 'dec', icon: '🔟', name: 'Decimals', gen: () => ord(12, 1, 99).map((n) => (n / 10).toFixed(1)) }
+];
+const BY_CLASS = [['n10', 'aj'], ['n20', 'az'], ['n25', 'by2', 'az'], ['by2', 'by5', 'by10'], ['by3', 'by4', 'o2'], ['by6', 'by7', 'o3'], ['by8', 'by9', 'o4', 'dec']];
+const modesFor = (rk) => BY_CLASS[rk].map((k) => MODES.find((m) => m.k === k));
+const rank0 = KQ3D.clsRank((() => { try { const v = localStorage.getItem('kq_last_class'); return v == null ? 1 : +v; } catch (e) { return 1; } })());
 const COLS = ['#f43f5e', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899'];
 const G = KQ3D.init({
   id: 'number_order', title: 'Number Rush', bestKey: 'rushPtsBest', music: true,
   hero: ['🫧', '🔢', '⚡'], colors: ['#0ea5e9', '#14b8a6'],
-  how: [['🫧', 'Bubbles with numbers (or letters) float around'], ['👆', 'Pop them in order: 1, 2, 3… or A, B, C…'], ['⚡', 'The faster you finish, the more points'], ['❌', 'Wrong bubble = 1 second added']],
+  how: [['🫧', 'Bubbles with numbers (or letters) float around'], ['👆', 'Pop them in order, smallest first'], ['🎓', 'Races fit your class: counting in 2s, tables, big numbers…'], ['⚡', 'The faster you finish, the more points'], ['❌', 'Wrong bubble = 1 second added']],
   scoreIcon: '⚡', stars: [50, 90, 130],
   hud: [{ id: 'time', icon: '⏱️' }],
-  pick: { label: 'Pick a race', options: MODES },
-  onReset: (m) => reset(m)
+  picks: [KQ3D.classPick(), { key: 'm', label: 'Race', ask: 'Pick a race', options: modesFor(rank0) }], stepPicks: true,
+  onReset: (c, ch) => reset(ch.m, ch.cls)
 });
 const box = document.createElement('div'); box.className = 'nr'; G.scene.appendChild(box);
-let mode, nextI, t0, penalty, timer;
-const lab = (i) => mode.abc ? String.fromCharCode(65 + i) : String(i + 1);
-function reset(m) {
-  mode = m || MODES[0]; nextI = 0; penalty = 0; t0 = 0; G.score(0); G.hudSet('time', '0.0');
+let mode, cls, labels, nextI, t0, penalty, timer;
+const lab = (i) => String(labels[i]);
+function reset(m, c) {
+  cls = c || KQ3D.CLASSES[2]; const ok = modesFor(KQ3D.clsRank(cls.value));
+  mode = m && ok.indexOf(m) >= 0 ? m : ok[0];   // class changed on the start screen: a race that fits it
+  labels = mode.gen(); mode.n = labels.length; nextI = 0; penalty = 0; t0 = 0; G.score(0); G.hudSet('time', '0.0');
   const W = innerWidth, H = innerHeight, top = 120, bottom = 20, s = Math.max(50, Math.min(76, Math.sqrt((W * (H - top - bottom)) / (mode.n * 2.2))));
   const pts = [];
   for (let i = 0; i < mode.n; i++) {
@@ -42,7 +71,7 @@ function reset(m) {
     do { p = { x: 8 + Math.random() * (W - s - 16), y: top + Math.random() * (H - top - bottom - s) }; k++; } while (k < 300 && pts.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < s * 1.05));
     pts.push(p);
   }
-  box.innerHTML = '<div class="nr-find" id="nrF">Pop <b>' + lab(0) + '</b> first!</div>' + pts.map((p, i) => '<button type="button" class="nr-b" data-i="' + i + '" style="left:' + p.x + 'px;top:' + p.y + 'px;width:' + s + 'px;height:' + s + 'px;background:' + COLS[i % COLS.length] + ';animation-delay:-' + (Math.random() * 3).toFixed(2) + 's">' + lab(i) + '</button>').join('');
+  box.innerHTML = '<div class="nr-find" id="nrF">Pop <b>' + lab(0) + '</b> first!</div>' + pts.map((p, i) => '<button type="button" class="nr-b" data-i="' + i + '" style="left:' + p.x + 'px;top:' + p.y + 'px;width:' + s + 'px;height:' + s + 'px;background:' + COLS[i % COLS.length] + ';animation-delay:-' + (Math.random() * 3).toFixed(2) + 's' + (lab(i).length > 3 ? ';font-size:' + Math.max(13, Math.round(s / lab(i).length * 1.45)) + 'px' : lab(i).length > 2 ? ';font-size:20px' : '') + '">' + lab(i) + '</button>').join('');
   box.querySelectorAll('.nr-b').forEach((b) => b.onclick = () => tap(b, +b.dataset.i));
   clearInterval(timer); timer = setInterval(() => { if (G.state === 'play' && t0) G.hudSet('time', elapsed().toFixed(1)); }, 100);
 }
@@ -56,7 +85,7 @@ function tap(b, i) {
   if (nextI >= mode.n) {
     clearInterval(timer);
     const t = elapsed(), pts = Math.max(10, Math.round(mode.n * 60 / t));
-    G.score(pts); G.over({ score: pts, title: 'Super fast! ⚡', lines: ['⏱️ ' + t.toFixed(1) + ' s', mode.icon + ' ' + mode.name] });
+    G.score(pts); G.over({ score: pts, title: 'Super fast! ⚡', lines: ['⏱️ ' + t.toFixed(1) + ' s', mode.icon + ' ' + mode.name, cls.icon + ' ' + cls.name] });
   }
 }
 reset(G.choice);

@@ -24,7 +24,7 @@
       { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'Communicate with Cambridge 3', f: 'data/c3-english.js?v=998c1646' },
       { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Grammar Gear 3', f: 'data/c3-grammar.js?v=f3918cab' },
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'वितान हिंदी पाठमाला', lang: 'hi-IN' },
-      { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'व्याकरण संबोध 3', lang: 'hi-IN' },
+      { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'व्याकरण संबोध 3', lang: 'hi-IN', f: 'data/c3-vyakaran.js?v=7a412974' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: "Let's Decode 3", f: 'data/c3-computer.js?v=f6c1543d' }
     ]
   };
@@ -78,7 +78,7 @@
     var chs = bk.ch.filter(function (c) { return from.indexOf(c.n) >= 0; }), pool = [];
     chs.forEach(function (c) {
       var each = Math.max(1, Math.ceil(n / chs.length / c.ex.length));
-      c.ex.forEach(function (ex) { draw(ex, each).forEach(function (x) { x.from = c.kind ? c.t : 'Chapter ' + c.n; pool.push(x); }); });
+      c.ex.forEach(function (ex) { draw(ex, each).forEach(function (x) { x.from = c.kind ? c.t : c.n; pool.push(x); }); });
     });
     var seen = {};
     return shuffle(pool).filter(function (x) { if (seen[x.q]) return false; seen[x.q] = 1; return true; }).slice(0, n);

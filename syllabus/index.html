@@ -52,8 +52,8 @@
 <script src="../quiz-shared.js?v=c23ea914"></script>
 <script src="../emoji-images.js?v=9a1b29d8"></script>
 <script src="../activities/kq-act.js?v=a5691488"></script>
-<script src="syl.js?v=3557a518"></script>
-<script src="learn.js?v=c0396e47"></script>
+<script src="syl.js?v=b82d3330"></script>
+<script src="learn.js?v=9ba76124"></script>
 <script>
 (function () {
   'use strict';
@@ -101,7 +101,8 @@
       body = '<div class="kqa-card kqa-pop">' + ico('📚', 64) + '<h2>' + A.label(cls) + ' is coming soon</h2>' +
         '<p class="kqa-note">We are adding the school books class by class.</p>' + have + '</div>';
     } else {
-      body = '<p class="sub">' + A.label(cls) + ' school books · pick a subject</p><div class="kqa-tiles">' + subs.map((s) => {
+      const gen = subs.every((s) => /^(General|सामान्य)/.test(s.book));
+      body = '<p class="sub">' + A.label(cls) + (gen ? ' · general syllabus (CBSE topics) · pick a subject' : ' school books · pick a subject') + '</p><div class="kqa-tiles">' + subs.map((s) => {
         const got = s.f ? doneIn(s) : null;
         return '<a class="kqa-tile' + (s.f ? '' : ' soon') + '" href="#' + cls + '/' + s.id + '" style="--a:' + s.a + ';--b:' + s.b + '">' +
           '<span class="st">' + (s.f ? (got ? '⭐ ' + got : 'New') : 'Soon') + '</span>' + ico(s.ic, 40) +

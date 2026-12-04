@@ -877,6 +877,23 @@
     });
     lessons[o.cls + '/' + o.id] = o.ch;
   };
+  /* A whole subject in one file: chapters in the quick format, each with title (t is the true/false list) and optional unit, kind, lbl,
+     x: [EX…] (extra exercises, e.g. number generators). Builds the book (exercises come from the quick lists)
+     and its mix tests: one per half of the book and one for the whole book. */
+  SYL.course = function (o) {
+    var sub = SYL.subject(o.cls, o.id), hi = !!(sub && sub.lang === 'hi-IN'), T2 = function (e, h) { return hi ? h : e; };
+    var ch = o.ch.map(function (c) { return { n: c.n, t: c.title, unit: c.unit, kind: c.kind, lbl: c.lbl, ex: (c.x || []).slice() }; });
+    var ns = ch.filter(function (c) { return typeof c.n === 'number'; }).map(function (c) { return c.n; }), units = o.units || [];
+    if (!o.units && ns.length >= 4) {
+      var h = Math.ceil(ns.length / 2), a = ns.slice(0, h), b = ns.slice(h), rng = function (l) { return l[0] + '–' + l[l.length - 1]; };
+      units = [{ t: T2('Mix test 1', 'मिश्रित अभ्यास 1'), s: T2('Chapters ', 'पाठ ') + rng(a), from: a, n: 12 },
+        { t: T2('Mix test 2', 'मिश्रित अभ्यास 2'), s: T2('Chapters ', 'पाठ ') + rng(b), from: b, n: 12 },
+        { t: T2('Whole book test', 'पूरी पुस्तक का अभ्यास'), s: T2('All chapters', 'सभी पाठ'), from: ns, n: 15 }];
+    }
+    SYL.book({ cls: o.cls, id: o.id, ch: ch, units: units });
+    var m = {}; o.ch.forEach(function (c) { m[c.n] = c; });
+    SYL.lessons({ cls: o.cls, id: o.id, ch: m });
+  };
 
   window.SYLL = { V: V, steps: steps, get: get, hub: hub, open: open, F: F, ico: ico, words: null };
 })();

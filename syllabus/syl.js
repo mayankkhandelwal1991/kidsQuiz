@@ -21,7 +21,7 @@
   var SUBJECTS = {
     3: [
       { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: "'I Did It' Mathematics 3", f: 'data/c3-maths.js?v=dbd2f327', lf: 'data/c3-maths-learn.js?v=9baeb5f8' },
-      { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'I Care 3 · Environmental Studies', f: 'data/c3-evs.js?v=5aa34624' },
+      { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'I Care 3 · Environmental Studies', f: 'data/c3-evs.js?v=5aa34624', lf: 'data/c3-evs-learn.js?v=9a406c00' },
       { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'Communicate with Cambridge 3', f: 'data/c3-english.js?v=998c1646' },
       { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Grammar Gear 3', f: 'data/c3-grammar.js?v=f3918cab' },
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'वितान हिंदी पाठमाला', lang: 'hi-IN', f: 'data/c3-hindi.js?v=45d2dd1b' },
@@ -99,6 +99,7 @@
     return 0;
   }
 
-  window.SYL = { SUBJECTS: SUBJECTS, subjects: subjects, subject: subject, classes: classes, book: book, load: load,
+  function got(c, s) { return books[key(c, s)] || null; }
+  window.SYL = { SUBJECTS: SUBJECTS, got: got, subjects: subjects, subject: subject, classes: classes, book: book, load: load,
     norm: norm, draw: draw, choices: choices, mix: mix, shuffle: shuffle, stars: stars, setStars: setStars };
 })();

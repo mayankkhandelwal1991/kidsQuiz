@@ -69,7 +69,7 @@
     '.gslots .gb{background:#dcfce7}.gslot{min-width:64px;min-height:50px;border:3px dashed #c4b5fd;border-radius:16px}' +
     '.gmatch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gmatch .gb{width:100%;font-size:18px;min-height:56px}' +
     '.gitem{font-size:30px;font-weight:800;margin:10px 0;min-height:60px;display:flex;align-items:center;justify-content:center}' +
-    '.gbins{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.gbins .gb{min-height:64px;font-size:18px}' +
+    '.gbins{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.gbins .gb{min-height:64px;font-size:18px;overflow-wrap:anywhere;padding:10px 6px}' +
     '.gdisp{font-size:34px;font-weight:800;background:#f8fafc;border:3px solid #c4b5fd;border-radius:16px;min-height:58px;display:grid;place-items:center;margin:8px auto;max-width:240px}' +
     '.gkeys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:0 auto}.gkeys .gb{font-size:26px;padding:10px 0}' +
     '.gbuild{display:flex;flex-direction:column;gap:6px;margin:8px 0}.gbrow{display:flex;align-items:center;gap:8px;background:#f8fafc;border-radius:16px;padding:6px 8px}' +
@@ -91,11 +91,14 @@
     return String(s).replace(/<[^>]*>/g, ' ').replace(/\*\*/g, '')
       .replace(/(\d),(\d)/g, '$1$2')
       .replace(/(\d)\s*\/\s*(\d)/g, '$1 by $2')
+      .replace(/(\d)\s*>\s*(\d)/g, '$1 is greater than $2').replace(/(\d)\s*<\s*(\d)/g, '$1 is less than $2')
       .replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' minus ').replace(/(\s)-(\s)/g, '$1minus$2')
-      .replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/→/g, ', ').replace(/>/g, ' is greater than ').replace(/</g, ' is less than ')
+      .replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/→/g, ', ')
       .replace(/₹\s?([\d.]+)/g, '$1 rupees').replace(/\s+/g, ' ').trim();
   }
-  function say(s) { A.say(speakable(s), { lang: 'en-IN', rate: 0.9 }); }
+  var HI = false;                                   // the subject is Hindi: Hindi labels and voice
+  function T(en, hi) { return HI ? hi : en; }
+  function say(s) { if (HI) A.say(String(s).replace(/<[^>]*>/g, ' ').replace(/\*\*/g, ''), { lang: 'hi-IN', rate: 0.9 }); else A.say(speakable(s), { lang: 'en-IN', rate: 0.9 }); }
 
   /* ---------- visuals (HTML strings) ---------- */
   var V = {};
@@ -503,15 +506,17 @@
   /** the learning tiles on a chapter page (HTML) */
   function hub(ctx) {
     var L = ctx.les; if (!L) return '';
+    HI = ctx.sub.lang === 'hi-IN';
     var base = ctx.base, tiles = '';
     function t(cls, href, ic, title, sub, done) { return '<button class="' + cls + '" data-h="' + href + '">' + (done ? '<span class="ok">✅</span>' : '') + ico(ic, 34) + title + '<small>' + sub + '</small></button>'; }
-    if (L.learn) tiles += t('b1', base + '/learn', '📖', 'Learn the chapter', L.learn.length + ' picture cards', SYL.stars(base + '/learn'));
+    if (L.learn) tiles += t('b1', base + '/learn', '📖', T('Learn the chapter', 'पाठ सीखो'), L.learn.length + T(' picture cards', ' चित्र-कार्ड'), SYL.stars(base + '/learn'));
     if (L.worked) tiles += t('b2', base + '/worked', '✏️', 'Solved examples', L.worked.length + ' step by step', 0);
+    if (L.qa) tiles += t('b2', base + '/qa', '📘', T('Questions and answers', 'प्रश्न-उत्तर'), L.qa.length + T(' to read and learn', ' पढ़ो और याद करो'), SYL.stars(base + '/qa'));
     if (L.ways) tiles += t('b3', base + '/ways', '🔀', 'Different ways', L.ways.length + (L.ways.length > 1 ? ' problems' : ' problem') + ', many methods', 0);
-    if (L.home) tiles += t('b4', base + '/home', '🏠', 'Try at home', L.home.length + ' activities', 0);
+    if (L.home) tiles += t('b4', base + '/home', '🏠', T('Try at home', 'घर पर करो'), L.home.length + T(' activities', ' गतिविधियाँ'), 0);
     var h = '<div class="lhub">' + tiles + '</div>';
     if (L.games && L.games.length) {
-      h += '<div class="hd">🎮 Games</div><div class="chs">' + L.games.map(function (g, i) {
+      h += '<div class="hd">🎮 ' + T('Games', 'खेल') + '</div><div class="chs">' + L.games.map(function (g, i) {
         var st = SYL.stars(base + '/g' + i);
         return '<button class="ch" data-h="' + base + '/g/' + i + '" style="--a:#22c55e;--b:#0ea5e9"><span class="no">' + ico(GI[g.ty] || '🎮', 24) + '</span><span class="tt">' + esc(g.t) + (g.s ? '<small>' + esc(g.s) + '</small>' : '') + '</span><span class="sr">' + (st ? '⭐'.repeat(st) : '▶') + '</span></button>';
       }).join('') + '</div>';
@@ -532,7 +537,7 @@
         (s.t ? '<h2>' + esc(s.t) + '</h2>' : '') + (s.v ? '<div class="lv">' + s.v + '</div>' : '') +
         '<p class="lx">' + md(s.x || '') + '</p>' +
         '<div class="lnav"><button class="kqa-btn l sm" id="lp"' + (i ? '' : ' style="visibility:hidden"') + '>‹</button><button class="kqa-btn l sm" id="ls">🔊</button>' +
-        '<button class="kqa-btn ' + (i + 1 < S.length ? '' : 'g') + '" id="ln">' + (i + 1 < S.length ? (o.nextTxt || 'Next') + ' ▶' : (o.endTxt || 'Done ✓')) + '</button></div>' +
+        '<button class="kqa-btn ' + (i + 1 < S.length ? '' : 'g') + '" id="ln">' + (i + 1 < S.length ? (o.nextTxt || T('Next', 'आगे')) + ' ▶' : (o.endTxt || T('Done ✓', 'पूरा ✓'))) + '</button></div>' +
         (o.extra && i + 1 === S.length ? o.extra : '') + '</div>';
       A.bind(ctx.$app, o.back);
       document.getElementById('lp').onclick = function () { if (i) { i--; A.sfx.tap(); show(); } };
@@ -547,7 +552,7 @@
 
   function learn(ctx) {
     var base = ctx.base;
-    deck(ctx, { title: '📖 ' + ctx.ch.t, slides: ctx.les.learn, back: ctx.up, endTxt: 'I learnt it! ✓',
+    deck(ctx, { title: '📖 ' + ctx.ch.t, slides: ctx.les.learn, back: ctx.up, endTxt: T('I learnt it! ✓', 'मैंने सीख लिया! ✓'),
       end: function () {
         var more = SYL.setStars(base + '/learn', 1);
         if (more) coins(5, 'Learnt: ' + ctx.ch.t);
@@ -600,12 +605,12 @@
 
   function home(ctx) {
     var H = ctx.les.home;
-    ctx.$app.innerHTML = A.bar('🏠 Try at home', ctx.up) + '<div class="kqa-card"><h2>' + esc(ctx.ch.t) + ' at home</h2><p class="kqa-note">Do these with your family. Tap “I did it!” when you finish.</p></div>' +
+    ctx.$app.innerHTML = A.bar('🏠 ' + T('Try at home', 'घर पर करो'), ctx.up) + '<div class="kqa-card"><h2>' + esc(ctx.ch.t) + '</h2><p class="kqa-note">' + T('Do these with your family. Tap “I did it!” when you finish.', 'इन्हें परिवार के साथ करो। पूरा होने पर “मैंने कर लिया!” दबाओ।') + '</p></div>' +
       H.map(function (a, i) {
         var done = SYL.stars(ctx.base + '/h' + i);
         return '<div class="kqa-card lact kqa-pop">' + '<div style="display:flex;gap:10px;align-items:center">' + ico(a.ic || '🏠', 44) + '<h2 style="text-align:left;font-size:21px">' + esc(a.t) + '</h2></div>' +
           '<p class="lx" style="font-size:17px">' + md(a.x) + '</p>' + (a.list ? '<ol>' + a.list.map(function (l) { return '<li>' + md(l) + '</li>'; }).join('') + '</ol>' : '') +
-          '<button class="kqa-btn ' + (done ? 'l' : 'g') + '" data-i="' + i + '">' + (done ? '✅ Done! Do it again any time' : 'I did it! ✓') + '</button></div>';
+          '<button class="kqa-btn ' + (done ? 'l' : 'g') + '" data-i="' + i + '">' + (done ? T('✅ Done! Do it again any time', '✅ हो गया! फिर कभी भी करो') : T('I did it! ✓', 'मैंने कर लिया! ✓')) + '</button></div>';
       }).join('');
     A.bind(ctx.$app, ctx.up);
     ctx.$app.querySelectorAll('[data-i]').forEach(function (b) {
@@ -613,7 +618,7 @@
         var i = +b.dataset.i, more = SYL.setStars(ctx.base + '/h' + i, 1);
         A.sfx.win(); A.confetti(25);
         if (more) coins(3, 'Home activity: ' + H[i].t);
-        b.className = 'kqa-btn l'; b.textContent = '✅ Done! Do it again any time';
+        b.className = 'kqa-btn l'; b.textContent = T('✅ Done! Do it again any time', '✅ हो गया! फिर कभी भी करो');
       };
     });
   }
@@ -638,11 +643,11 @@
     function finish(ok, r, ans) {
       var why = document.getElementById('why');
       if (ok) {
-        right++; A.sfx.ok(); why.className = 'why ok'; why.innerHTML = A.pick(['✅ Correct!', '✅ Well done!', '✅ Super!', '✅ Yes!']) + (r.tip ? ' ' + r.tip : '');
+        right++; A.sfx.ok(); why.className = 'why ok'; why.innerHTML = A.pick(HI ? ['✅ सही!', '✅ शाबाश!', '✅ बहुत बढ़िया!'] : ['✅ Correct!', '✅ Well done!', '✅ Super!', '✅ Yes!']) + (r.tip ? ' ' + esc(r.tip) : '');
         setTimeout(next, r.tip ? 1900 : 1100);
       } else {
-        A.sfx.no(); why.className = 'why no'; why.innerHTML = (ans != null ? '💛 The answer is <b>' + ans + '</b>' : '💛 Nearly! Look at the right answer above.') + (r.tip ? '<br>' + esc(r.tip) : '');
-        var nb = document.createElement('button'); nb.className = 'kqa-btn'; nb.textContent = k + 1 < N ? 'Next ▶' : 'See my score ▶';
+        A.sfx.no(); why.className = 'why no'; why.innerHTML = (ans != null ? T('💛 The answer is <b>', '💛 सही उत्तर है <b>') + ans + '</b>' : T('💛 Nearly! Look at the right answer above.', '💛 लगभग! ऊपर सही उत्तर देखो।')) + (r.tip ? '<br>' + esc(r.tip) : '');
+        var nb = document.createElement('button'); nb.className = 'kqa-btn'; nb.textContent = k + 1 < N ? T('Next ▶', 'आगे ▶') : T('See my score ▶', 'मेरे अंक देखो ▶');
         nb.onclick = function () { A.sfx.tap(); next(); };
         document.getElementById('nx').appendChild(nb);
       }
@@ -656,13 +661,13 @@
       var st = A.starsFor(right, N), more = SYL.setStars(id, st);
       if (more) coins(more * 3, 'Game: ' + G.t);
       ctx.$app.innerHTML = A.bar(esc(G.t), ctx.up) + '<div class="kqa-card kqa-pop">' + ico(st === 3 ? '🏆' : st ? '🌟' : '💪', 68) +
-        '<div class="big">' + right + ' / ' + N + '</div><h2>' + (st === 3 ? 'Excellent!' : st ? 'Well done!' : 'Good try! Play again.') + '</h2>' + A.starsHtml(st) +
+        '<div class="big">' + right + ' / ' + N + '</div><h2>' + (st === 3 ? T('Excellent!', 'बहुत बढ़िया!') : st ? T('Well done!', 'शाबाश!') : T('Good try! Play again.', 'अच्छी कोशिश! फिर से खेलो।')) + '</h2>' + A.starsHtml(st) +
         (more && window.KQCoins && KQCoins.enabled() ? '<p class="kqa-note">+' + more * 3 + ' coins</p>' : '') +
-        '<button class="kqa-btn o" id="again">↻ Play again</button><button class="kqa-btn l" id="back">‹ ' + esc(ctx.ch.t) + '</button></div>';
+        '<button class="kqa-btn o" id="again">' + T('↻ Play again', '↻ फिर से खेलो') + '</button><button class="kqa-btn l" id="back">‹ ' + esc(ctx.ch.t) + '</button></div>';
       A.bind(ctx.$app, ctx.up);
       if (st) A.confetti(st * 15);
       A.sfx.win(); A.finished('syllabus');
-      say(st === 3 ? 'Excellent!' : st ? 'Well done!' : 'Good try!');
+      say(st === 3 ? T('Excellent!', 'बहुत बढ़िया!') : st ? T('Well done!', 'शाबाश!') : T('Good try!', 'अच्छी कोशिश!'));
       document.getElementById('again').onclick = function () { game(ctx, gi); };
       document.getElementById('back').onclick = ctx.up;
     }
@@ -740,7 +745,7 @@
     var cnt = r.parts.map(function () { return 0; }), done = false;
     frame(r, '<div class="gbuild">' + r.parts.map(function (p, i) {
       return '<div class="gbrow"><span class="lb">' + p.l + '</span><button class="gb" data-m="' + i + '">−</button><span class="pcs" id="pc' + i + '"></span><button class="gb" data-p="' + i + '">+</button></div>';
-    }).join('') + '</div>' + (r.tot ? '<div class="gdisp" id="tt">0</div>' : '') + '<button class="kqa-btn g" id="chk">Check ✓</button>');
+    }).join('') + '</div>' + (r.tot ? '<div class="gdisp" id="tt">0</div>' : '') + '<button class="kqa-btn g" id="chk">' + T('Check ✓', 'जाँचो ✓') + '</button>');
     function total() { return r.parts.reduce(function (s, p, i) { return s + p.v * cnt[i]; }, 0); }
     function draw(i) {
       document.getElementById('pc' + i).innerHTML = cnt[i] > 9 ? r.parts[i].pc + ' × ' + cnt[i] : new Array(cnt[i] + 1).join(r.parts[i].pc) + (cnt[i] ? ' <b>' + cnt[i] + '</b>' : '');
@@ -780,7 +785,7 @@
   /* shade: colour k parts. ROUND = { q, shape, n, k } */
   TY.shade = function (r, frame, finish) {
     var on = {}, done = false;
-    frame(r, '<div class="lv" id="sh">' + V.frac(r.shape, r.n, 0, { px: 170 }) + '</div><p class="kqa-note">Tap the parts to colour them</p><button class="kqa-btn g" id="chk">Check ✓</button>');
+    frame(r, '<div class="lv" id="sh">' + V.frac(r.shape, r.n, 0, { px: 170 }) + '</div><p class="kqa-note">' + T('Tap the parts to colour them', 'हिस्सों को छूकर रंग भरो') + '</p><button class="kqa-btn g" id="chk">Check ✓</button>');
     document.querySelectorAll('#sh [data-i]').forEach(function (p) {
       p.style.cursor = 'pointer';
       p.addEventListener('click', function () { if (done) return; var i = p.getAttribute('data-i'); on[i] = !on[i]; p.setAttribute('fill', on[i] ? '#f59e0b' : '#fff'); A.sfx.tap(); });
@@ -798,7 +803,9 @@
   /** route a lesson page: rest = what follows the chapter in the address */
   function open(ctx, rest) {
     if (!ctx.les) return false;
+    HI = ctx.sub.lang === 'hi-IN';
     var a = rest[0];
+    if (a === 'qa' && ctx.les.qa) { deck(ctx, { title: '📘 ' + ctx.ch.t, slides: ctx.les.qa, back: ctx.up, end: function () { if (SYL.setStars(ctx.base + '/qa', 1)) coins(3, 'Read: ' + ctx.ch.t); A.sfx.win(); ctx.go(ctx.base); } }); return true; }
     if (a === 'learn' && ctx.les.learn) { learn(ctx); return true; }
     if (a === 'worked' && ctx.les.worked) { if (rest.length > 1) worked(ctx, +rest[1]); else workedList(ctx); return true; }
     if (a === 'ways' && ctx.les.ways) { if (rest.length > 1) ways(ctx, +rest[1], rest.length > 2 ? +rest[2] : null); else waysList(ctx); return true; }
@@ -807,6 +814,69 @@
     return false;
   }
 
-  SYL.lessons = function (o) { lessons[o.cls + '/' + o.id] = o.ch; };
+  /* ---------- the short format for word subjects ----------
+     A chapter can be written as QUICK = {
+       c: [ [title, text, 'emoji emoji', 'big words (HTML)'] … ]   picture cards
+       f: [ [sentence with ____, answer, wrong…] … ]                 fill in the blanks (no wrongs: other answers of the chapter)
+       t: [ [statement, 1 true / 0 false, 'why'] … ]                 true or false
+       m: [ [left, right] … ]                                         match the following
+       q: [ [question, answer, wrong…] … ]                            question answers (also read as cards)
+       d: [ [word, meaning] … ]                                       word meanings / definitions
+       s: { q, bins: [..], items: [ [item, bin] … ] }                 a sorting game
+       o: [ { q, items: [in order] } … ]                              put-in-order game
+       h: [ [title, emoji, text, [steps…]] … ]                        try at home
+     }
+     It becomes the lesson pages AND book exercises added to the chapter (fill, true/false, match, questions, meanings). */
+  function others(list, a, k) {
+    var seen = {}, out = []; seen[a] = 1;
+    A.shuffle(list).forEach(function (x) { if (!seen[x] && out.length < k) { seen[x] = 1; out.push(x); } });
+    return out;
+  }
+  V.emo = function (s, px) {
+    return '<div class="lpics">' + String(s).split(/\s+/).filter(Boolean).map(function (e, i) {
+      return /^[\x00-\x7F\u0900-\u097F]+$/.test(e) ? '<span class="lp" style="--d:' + i * 0.15 + 's;font-size:22px;font-weight:800;align-self:center">' + esc(e) + '</span>' : ico(e, px || 52, i * 0.15);
+    }).join('') + '</div>';
+  };
+  function quick(Q, hi) {
+    var T2 = function (e, h) { return hi ? h : e; }, L = {}, g = [];
+    function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
+    if (Q.c) L.learn = Q.c.map(function (c) { return { t: c[0], x: c[1], v: (c[3] ? V.big(c[3], 1) : '') + (c[2] ? V.emo(c[2]) : '') }; });
+    var qa = [];
+    (Q.q || []).forEach(function (x) { qa.push({ t: x[0], x: '**' + x[1] + '**' }); });
+    (Q.d || []).forEach(function (x) { qa.push({ t: x[0], x: x[1] }); });
+    if (qa.length) L.qa = qa;
+    if (Q.m && Q.m.length >= 3) g.push({ t: T2('Match the pairs', 'सही जोड़ी मिलाओ'), ty: 'match', n: 4, g: function () { return { q: T2('Match each one with its partner', 'हर एक को उसकी जोड़ी से मिलाओ'), pairs: A.shuffle(Q.m).slice(0, 4) }; } });
+    if (Q.d && Q.d.length >= 3) g.push({ t: T2('Words and meanings', 'शब्द और अर्थ'), ty: 'match', n: 4, g: function () { return { q: T2('Match each word with its meaning', 'हर शब्द को उसके अर्थ से मिलाओ'), pairs: A.shuffle(Q.d).slice(0, 4) }; } });
+    if (Q.s) g.push({ t: Q.s.t || T2('Sort it out', 'सही खाने में रखो'), ty: 'sort', n: Math.min(8, Q.s.items.length), g: function () { var x = rnd(Q.s.items); return { q: Q.s.q, item: '<span style="font-size:' + (String(x[0]).length > 14 ? 22 : 30) + 'px">' + esc(x[0]) + '</span>', bins: Q.s.bins, bin: x[1], tip: x[2] || '' }; } });
+    if (Q.t && Q.t.length >= 4) g.push({ t: T2('True or false?', 'सही या गलत?'), ty: 'sort', n: Math.min(8, Q.t.length), g: function () { var x = rnd(Q.t); return { q: T2('Is this true or false?', 'यह सही है या गलत?'), item: '<span style="font-size:21px;line-height:1.3">' + esc(x[0]) + '</span>', bins: [T2('True ✔', 'सही ✔'), T2('False ✘', 'गलत ✘')], bin: x[1] ? 0 : 1, tip: x[2] || '' }; } });
+    if (Q.f && Q.f.length >= 4) g.push({ t: T2('Fill the gap', 'खाली जगह भरो'), ty: 'sort', n: Math.min(8, Q.f.length), g: function () { var x = rnd(Q.f), w = x.length > 2 ? A.shuffle(x.slice(2)).slice(0, 2) : others(Q.f.map(function (y) { return y[1]; }), x[1], 2), o = A.shuffle([x[1]].concat(w)); return { q: T2('Pick the word that fits', 'सही शब्द चुनो'), item: '<span style="font-size:21px;line-height:1.3">' + esc(x[0]) + '</span>', bins: o.map(esc), bin: o.indexOf(x[1]) }; } });
+    if (Q.o && Q.o.length) g.push({ t: T2('Put in order', 'सही क्रम में लगाओ'), ty: 'order', n: Math.min(4, Q.o.length), g: function () { return rnd(Q.o); } });
+    if (g.length) L.games = g;
+    if (Q.h) L.home = Q.h.map(function (h) { return { t: h[0], ic: h[1], x: h[2], list: h[3] }; });
+    return L;
+  }
+  function quickEx(Q, hi) {
+    var T2 = function (e, h) { return hi ? h : e; }, ex = [], P = T2('Book practice', 'पुस्तक अभ्यास');
+    function col(l, i) { return l.map(function (x) { return x[i]; }); }
+    if (Q.f && Q.f.length) ex.push({ t: T2('Fill in the blanks', 'रिक्त स्थान भरो'), s: P, q: Q.f.map(function (x) { return { q: x[0], a: x[1], w: x.length > 2 ? x.slice(2) : others(col(Q.f, 1), x[1], 3) }; }) });
+    if (Q.t && Q.t.length) ex.push({ t: T2('True or false', 'सही या गलत'), s: P, q: Q.t.map(function (x) { return { q: x[0], a: x[1] ? T2('True', 'सही') : T2('False', 'गलत'), w: [x[1] ? T2('False', 'गलत') : T2('True', 'सही')], tip: x[2] || '' }; }) });
+    if (Q.m && Q.m.length >= 3) ex.push({ t: T2('Match the following', 'सही मिलान करो'), s: P, q: Q.m.map(function (x) { return { q: x[0] + '  →  ?', a: x[1], w: others(col(Q.m, 1), x[1], 3) }; }) });
+    if (Q.q && Q.q.length) ex.push({ t: T2('Answer the questions', 'प्रश्नों के उत्तर दो'), s: P, q: Q.q.map(function (x) { return { q: x[0], a: x[1], w: x.length > 2 ? x.slice(2) : others(col(Q.q, 1), x[1], 3) }; }) });
+    if (Q.d && Q.d.length >= 3) ex.push({ t: T2('Word meanings', 'शब्द-अर्थ'), s: P, q: Q.d.map(function (x) { return { q: T2('What does “' + x[0] + '” mean?', '“' + x[0] + '” का अर्थ है:'), a: x[1], w: others(col(Q.d, 1), x[1], 3) }; }) });
+    return ex;
+  }
+  SYL.lessons = function (o) {
+    var bk = SYL.got(o.cls, o.id), sub = SYL.subject(o.cls, o.id), hi = !!(sub && sub.lang === 'hi-IN');
+    Object.keys(o.ch).forEach(function (n) {
+      var L = o.ch[n];
+      if (!(L.c || L.f || L.t || L.q || L.m || L.d)) return;
+      var q = quick(L, hi);
+      Object.keys(q).forEach(function (k) { if (k === 'games' && L.games) L.games = L.games.concat(q.games); else if (!L[k] || k === 'learn' && L.c) L[k] = q[k]; });
+      var c = bk && bk.ch.filter(function (x) { return String(x.n) === String(n); })[0];
+      if (c && !c._quick) { c._quick = 1; quickEx(L, hi).forEach(function (e) { c.ex.push(e); }); }
+    });
+    lessons[o.cls + '/' + o.id] = o.ch;
+  };
+
   window.SYLL = { V: V, steps: steps, get: get, hub: hub, open: open, F: F, ico: ico, words: null };
 })();

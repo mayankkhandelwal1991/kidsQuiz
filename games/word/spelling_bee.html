@@ -26,77 +26,111 @@
 @keyframes sbShake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 .sb-bee { position: absolute; width: 54px; top: -26px; left: 12px; animation: sbFly 2.4s ease-in-out infinite; }
 @keyframes sbFly { 50% { transform: translate(-12px, -8px) rotate(-8deg); } }
-.sb-time { height: 10px; border-radius: 5px; background: #fef3c7; overflow: hidden; margin: 8px 0 2px; }
-.sb-time i { display: block; height: 100%; background: linear-gradient(90deg, #f59e0b, #ef4444); border-radius: 5px; }
+.sb-clue { font-size: 19px; font-weight: 800; color: #7c2d12; line-height: 1.3; margin: 10px 6px 0; }
+.sb-len { font-size: 13px; font-weight: 800; color: #b45309; margin-top: 2px; }
+.sb-l.sm { width: 44px; height: 50px; font-size: 25px; }
 </style>
 </head><body>
 <script src="../threed/kq3d.js?v=0bc296d5"></script>
 <script src="../ads.js?v=e0fe14a3"></script>
 <script>
-/* Spelling Bee — look at the picture and spell the word.
-   Easy: the first letter shown + 2 extra letters · Jumbled: just the word's letters · Speed: 60 s, decoys.
-   The word itself is never shown before it is spelled (only heard, and the 💡 hint gives one letter). */
-const MODES = [
-  { icon: '🐣', name: 'Easy', hints: true, extra: 2, count: 10 },
-  { icon: '🔀', name: 'Jumbled', hints: false, extra: 0, count: 10 },
-  { icon: '⏱️', name: 'Speed', hints: false, extra: 2, count: 99, time: 60 }
+/* Spelling Bee — spell the word, by the child's class (kq_last_class, asked once in the app).
+   LKG / UKG: picture + the word is spoken (they cannot read clues yet); LKG sees the first letter.
+   Class 1–2: picture + a clue to read (🔊 reads the CLUE, never the word); class words.
+   Class 3–5: only a clue, longer and trickier words, more wrong letters in the pool.
+   The word is never shown or spoken before it is spelled (💡 gives one letter for 5 points). */
+const CLASSES = [
+  { icon: '🐣', name: 'LKG', value: 0 }, { icon: '🐥', name: 'UKG', value: -1 },
+  { icon: '🌱', name: 'Class 1', value: 1 }, { icon: '🌿', name: 'Class 2', value: 2 }, { icon: '🌳', name: 'Class 3', value: 3 },
+  { icon: '🚀', name: 'Class 4', value: 4 }, { icon: '🏆', name: 'Class 5', value: 5 }
 ];
-const WORDS = [
-  ['CAT', '🐱'], ['DOG', '🐶'], ['SUN', '☀️'], ['BUS', '🚌'], ['BEE', '🐝'], ['COW', '🐄'], ['PIG', '🐷'], ['HEN', '🐔'], ['EGG', '🥚'], ['CAR', '🚗'], ['HAT', '🎩'], ['KEY', '🔑'], ['BED', '🛏️'],
-  ['BALL', '⚽'], ['CAKE', '🎂'], ['FISH', '🐟'], ['FROG', '🐸'], ['STAR', '⭐'], ['TREE', '🌳'], ['MOON', '🌙'], ['BOOK', '📚'], ['DUCK', '🦆'], ['LION', '🦁'], ['BEAR', '🐻'], ['KITE', '🪁'], ['BIKE', '🚲'], ['SHIP', '🚢'], ['CORN', '🌽'], ['MILK', '🥛'], ['GIFT', '🎁'], ['BELL', '🔔'], ['DRUM', '🥁'], ['SHOE', '👟'],
-  ['APPLE', '🍎'], ['MANGO', '🥭'], ['LEMON', '🍋'], ['HORSE', '🐴'], ['ZEBRA', '🦓'], ['TIGER', '🐯'], ['PANDA', '🐼'], ['HOUSE', '🏠'], ['TRAIN', '🚂'], ['CLOCK', '⏰'], ['PIZZA', '🍕'], ['ROBOT', '🤖'], ['SNAKE', '🐍'], ['GRAPES', '🍇'],
-  ['RABBIT', '🐰'], ['ROCKET', '🚀'], ['CARROT', '🥕'], ['BANANA', '🍌'], ['TURTLE', '🐢'], ['FLOWER', '🌸'], ['PENCIL', '✏️'], ['ORANGE', '🍊'], ['MONKEY', '🐒'], ['PENGUIN', '🐧'], ['GIRAFFE', '🦒'], ['ELEPHANT', '🐘']
-];
+// per class: hear = speak the word, pic = show the picture, first = show the first letter, extra = wrong letters
+const RULES = {
+  0: { hear: true, pic: true, first: true, extra: 1 },
+  '-1': { hear: true, pic: true, first: false, extra: 2 },
+  1: { pic: true, extra: 2 }, 2: { pic: true, extra: 3 },
+  3: { extra: 3 }, 4: { extra: 4 }, 5: { extra: 4 }
+};
+// [word, picture, clue]
+const WORDS = {
+  0: [['CAT', '🐱'], ['DOG', '🐶'], ['SUN', '☀️'], ['BUS', '🚌'], ['BEE', '🐝'], ['COW', '🐄'], ['PIG', '🐷'], ['HEN', '🐔'], ['EGG', '🥚'], ['CAR', '🚗'], ['HAT', '🎩'], ['KEY', '🔑'], ['BED', '🛏️']],
+  '-1': [['CAT', '🐱'], ['SUN', '☀️'], ['EGG', '🥚'], ['KEY', '🔑'], ['BALL', '⚽'], ['CAKE', '🎂'], ['FISH', '🐟'], ['FROG', '🐸'], ['STAR', '⭐'], ['TREE', '🌳'], ['MOON', '🌙'], ['BOOK', '📚'], ['DUCK', '🦆'], ['LION', '🦁'], ['BEAR', '🐻']],
+  1: [['FISH', '🐟', 'It swims in water'], ['FROG', '🐸', 'A green animal that hops'], ['CAKE', '🎂', 'We eat it on birthdays'], ['STAR', '⭐', 'It twinkles in the night sky'],
+      ['TREE', '🌳', 'It has leaves and branches'], ['MOON', '🌙', 'It shines in the sky at night'], ['BOOK', '📚', 'You read stories in it'], ['DUCK', '🦆', 'A bird that says quack'],
+      ['KITE', '🪁', 'It flies high on a string'], ['SHIP', '🚢', 'A very big boat'], ['MILK', '🥛', 'A white drink from cows'], ['DRUM', '🥁', 'Hit it with sticks to make music'],
+      ['APPLE', '🍎', 'A red, crunchy fruit'], ['HORSE', '🐴', 'An animal you can ride'], ['TRAIN', '🚂', 'It runs on rails'], ['CLOCK', '⏰', 'It tells the time'], ['HOUSE', '🏠', 'A family lives in it']],
+  2: [['TIGER', '🐯', 'A big wild cat with stripes'], ['ZEBRA', '🦓', 'It looks like a horse with black and white stripes'], ['PIZZA', '🍕', 'Round and cheesy, cut into slices'],
+      ['ROBOT', '🤖', 'A machine that can move and work'], ['SNAKE', '🐍', 'A long animal with no legs'], ['GRAPES', '🍇', 'Small fruits that grow in bunches'],
+      ['RABBIT', '🐰', 'It has long ears and hops'], ['ROCKET', '🚀', 'It flies up into space'], ['CARROT', '🥕', 'An orange vegetable that bunnies love'],
+      ['BANANA', '🍌', 'A long yellow fruit'], ['TURTLE', '🐢', 'It carries its home on its back'], ['FLOWER', '🌸', 'It grows in a garden and smells nice'],
+      ['PENCIL', '✏️', 'You write and draw with it'], ['MONKEY', '🐒', 'It swings from tree to tree'], ['CASTLE', '🏰', 'A king and a queen live in it'], ['DOLPHIN', '🐬', 'A clever sea animal that jumps and clicks']],
+  3: [['PENGUIN', '🐧', 'A bird that cannot fly but swims very well'], ['GIRAFFE', '🦒', 'The tallest animal, with a very long neck'], ['ELEPHANT', '🐘', 'A huge animal with a trunk'],
+      ['KITCHEN', '', 'The room where food is cooked'], ['TEACHER', '', 'The person who helps you learn at school'], ['BICYCLE', '', 'It has two wheels and pedals'],
+      ['PICTURE', '', 'A drawing, a painting or a photo'], ['WEATHER', '', 'Sunny, rainy or windy: what it is like outside'], ['MORNING', '', 'The early part of the day'],
+      ['HOLIDAY', '', 'A day with no school'], ['LIBRARY', '', 'A place full of books you can borrow'], ['MIRROR', '', 'You see yourself in it'],
+      ['PLANET', '', 'Earth and Mars are each one of these'], ['THUNDER', '', 'The loud boom in a storm'], ['VILLAGE', '', 'A small place in the countryside where people live'], ['BUTTERFLY', '', 'An insect with big, colourful wings']],
+  4: [['DINOSAUR', '', 'A huge animal that lived millions of years ago'], ['MOUNTAIN', '', 'A very, very high hill'], ['TOMORROW', '', 'The day after today'],
+      ['SANDWICH', '', 'A filling between two slices of bread'], ['UMBRELLA', '', 'It keeps you dry in the rain'], ['HOSPITAL', '', 'Doctors and nurses look after sick people here'],
+      ['FESTIVAL', '', 'A special day of celebration, like Diwali or Eid'], ['CALENDAR', '', 'It shows the days and months of the year'], ['SCISSORS', '', 'You cut paper with them'],
+      ['KANGAROO', '', 'An animal that carries its baby in a pouch'], ['TELESCOPE', '', 'You look at the stars through it'], ['CHOCOLATE', '', 'A sweet brown treat made from cocoa'],
+      ['VEGETABLE', '', 'A plant we eat, like a carrot or a pea'], ['EXCELLENT', '', 'Very, very good'], ['DIFFERENT', '', 'Not the same'], ['FAVOURITE', '', 'The one you like the best']],
+  5: [['BEAUTIFUL', '', 'Very pretty, lovely to look at'], ['NECESSARY', '', 'Needed; you must have it'], ['KNOWLEDGE', '', 'Everything you know and learn'],
+      ['SEPARATE', '', 'Kept apart; not together'], ['RHYTHM', '', 'The steady beat in music'], ['TEMPERATURE', '', 'How hot or cold something is'],
+      ['ENVIRONMENT', '', 'The air, water and land all around us'], ['DICTIONARY', '', 'A book that tells you what words mean'], ['DISAPPEAR', '', 'To vanish; to go out of sight'],
+      ['EMBARRASS', '', 'To make someone feel shy and silly'], ['GOVERNMENT', '', 'The group of people who run a country'], ['QUEUE', '', 'A line of people waiting for their turn'],
+      ['ISLAND', '', 'Land with water all around it'], ['CHARACTER', '', 'A person in a story'], ['OCCASION', '', 'A special event or time'],
+      ['IMMEDIATELY', '', 'Right now, without waiting'], ['INTERESTING', '', 'It holds your attention; not boring']]
+};
+const COUNT = 10;
 const COLORS = ['#f43f5e', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899'];
+// first time: open on the class the child last picked anywhere in the app
+try { if (localStorage.getItem('k3pick_spelling_bee') == null) { const i = [0, -1, 1, 2, 3, 4, 5].indexOf(parseInt(localStorage.getItem('kq_last_class'), 10)); if (i >= 0) localStorage.setItem('k3pick_spelling_bee', i); } } catch (e) {}
 const G = KQ3D.init({
   id: 'spelling_bee', title: 'Spelling Bee', bestKey: 'spellBest', music: true,
   hero: ['🐝', '🔤', '🍎'], colors: ['#f59e0b', '#ea580c'],
-  how: [['🖼️', 'Look at the picture — tap 🔊 to hear the word'], ['👆', 'Tap the letters in the right order'], ['💡', 'Stuck? Use a hint (costs 5 points)'], ['⏱️', 'Speed mode: spell as many as you can in 60 s!']],
+  how: [['🖼️', 'Little ones: look at the picture and hear the word'], ['📖', 'Big kids: read the clue and spell the word'], ['👆', 'Tap the letters in the right order'], ['💡', 'Stuck? A hint gives one letter (costs 5 points)']],
   scoreIcon: '🐝', stars: [60, 120, 180],
-  pick: { label: 'Pick a mode', options: MODES },
-  onReset: (m) => reset(m)
+  pick: { label: 'Pick your class', options: CLASSES, shared: 'kq_last_class' },
+  onReset: (c) => reset(c)
 });
 const box = document.createElement('div'); box.className = 'sb'; G.scene.appendChild(box);
-let mode, list, idx, score, pos, slips, solved, timeLeft, timer;
+let cls, rule, list, idx, score, pos, slips, solved;
 
 function say(t) {
   try { if (localStorage.getItem('kq_muted') === '1') return; } catch (e) {}
   try { if (window.Android && Android.speak) { Android.speak(t, 'en'); return; } } catch (e) {}
   try { const u = new SpeechSynthesisUtterance(t.toLowerCase()); u.rate = 0.85; u.pitch = 1.2; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
-function reset(m) {
-  mode = m || MODES[0]; score = 0; idx = 0; solved = 0; G.score(0);
-  // easier words first, a few longer ones later
-  const by = (a, b) => WORDS.filter((w) => w[0].length >= a && w[0].length <= b).sort(() => Math.random() - 0.5);
-  list = mode.time ? by(3, 6).concat(by(3, 8)) : by(3, 3).slice(0, 3).concat(by(4, 4).slice(0, 3), by(5, 5).slice(0, 2), by(6, 8).slice(0, 2));
-  clearInterval(timer); timer = null; timeLeft = mode.time || 0;
+function reset(c) {
+  cls = c || CLASSES[2]; rule = RULES[cls.value] || RULES[1]; score = 0; idx = 0; solved = 0; G.score(0);
+  // shorter words first, then the longer ones of the class
+  const all = (WORDS[cls.value] || WORDS[1]).slice().sort(() => Math.random() - 0.5).slice(0, COUNT);
+  list = all.sort((a, b) => a[0].length - b[0].length);
   next();
 }
 function next() {
-  if (idx >= Math.min(mode.count, list.length)) { finish(); return; }
-  const [word, pic] = list[idx]; pos = 0; slips = 0;
+  if (idx >= list.length) { finish(); return; }
+  const [word, pic, clue] = list[idx]; pos = 0; slips = 0;
   let letters = word.split('');
-  for (let i = 0; i < mode.extra; i++) letters.push(String.fromCharCode(65 + Math.floor(Math.random() * 26)));
-  letters.sort(() => Math.random() - 0.5);
-  if (!mode.extra && letters.join('') === word && word.length > 1) letters.reverse();
+  // wrong letters: not already in the word, so every tile is either needed or clearly extra
+  const pool = 'ABCDEFGHIJKLMNOPRSTUVWY'.split('').filter((ch) => !word.includes(ch));
+  for (let i = 0; i < rule.extra && pool.length; i++) letters.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  for (let k = 0; k < 20 && letters.slice(0, word.length).join('') === word; k++) letters.sort(() => Math.random() - 0.5);
+  if (letters.slice(0, word.length).join('') === word) letters.reverse();
+  const big = word.length > 7, sz = big ? Math.max(26, Math.min(40, Math.floor((Math.min(440, innerWidth - 56) - word.length * 5) / word.length))) : 46;
   box.innerHTML = '<div class="sb-card"><img class="sb-bee" src="' + KQ3D.emojiFile('🐝') + '" alt="">' +
-    '<div class="sb-n">' + (mode.time ? 'Words: ' + solved : 'Word ' + (idx + 1) + ' of ' + Math.min(mode.count, list.length)) + '</div>' +
-    (mode.time ? '<div class="sb-time"><i id="sbT" style="width:' + (timeLeft / mode.time * 100) + '%"></i></div>' : '') +
-    '<div class="sb-pic"><img src="' + KQ3D.emojiFile(pic) + '" alt=""></div>' +
-    '<div class="sb-tools"><button type="button" class="sb-tool" id="sbSay">🔊 Hear it</button><button type="button" class="sb-tool" id="sbHint">💡 Hint</button></div>' +
-    '<div class="sb-slots">' + word.split('').map((ch, i) => { const h = mode.hints && i === 0; return '<div class="sb-slot' + (h ? ' hint' : '') + '">' + (h ? ch : '') + '</div>'; }).join('') + '</div>' +
-    '<div class="sb-pool">' + letters.map((ch, i) => '<button type="button" class="sb-l" data-c="' + ch + '" style="background:' + COLORS[i % COLORS.length] + '">' + ch + '</button>').join('') + '</div></div>';
+    '<div class="sb-n">' + cls.name + ' · word ' + (idx + 1) + ' of ' + list.length + '</div>' +
+    (rule.pic && pic ? '<div class="sb-pic"><img src="' + KQ3D.emojiFile(pic) + '" alt=""></div>' : '') +
+    (!rule.hear && clue ? '<div class="sb-clue">' + clue + '</div><div class="sb-len">' + word.length + ' letters</div>' : '') +
+    '<div class="sb-tools"><button type="button" class="sb-tool" id="sbSay">' + (rule.hear ? '🔊 Hear it' : '🔊 Read the clue') + '</button><button type="button" class="sb-tool" id="sbHint">💡 Hint</button></div>' +
+    '<div class="sb-slots">' + word.split('').map((ch, i) => { const h = rule.first && i === 0; return '<div class="sb-slot' + (h ? ' hint' : '') + '" style="width:' + sz + 'px;height:' + (sz + 8) + 'px;font-size:' + Math.round(sz * 0.62) + 'px">' + (h ? ch : '') + '</div>'; }).join('') + '</div>' +
+    '<div class="sb-pool">' + letters.map((ch, i) => '<button type="button" class="sb-l' + (big ? ' sm' : '') + '" data-c="' + ch + '" style="background:' + COLORS[i % COLORS.length] + '">' + ch + '</button>').join('') + '</div></div>';
   box.querySelectorAll('.sb-l').forEach((b) => b.onclick = () => tap(b, word));
-  document.getElementById('sbSay').onclick = () => say(word);
+  // little ones hear the word; big kids hear only the clue (the word is the answer)
+  const speak = () => say(rule.hear ? word : clue);
+  document.getElementById('sbSay').onclick = speak;
   document.getElementById('sbHint').onclick = () => { const b = [...box.querySelectorAll('.sb-l:not(.used)')].find((x) => x.dataset.c === word[pos]); if (b) { score = Math.max(0, score - 5); G.score(score); slips++; tap(b, word); } };
-  if (idx === 0 || !mode.time) setTimeout(() => say(word), 300);
-  if (mode.time && !timer) timer = setInterval(tick, 100);
-}
-function tick() {
-  if (G.state === 'pause') return;
-  if (G.state !== 'play') { clearInterval(timer); timer = null; return; }
-  timeLeft -= 0.1; const t = document.getElementById('sbT'); if (t) t.style.width = Math.max(0, timeLeft / mode.time * 100) + '%';
-  if (timeLeft <= 0) { clearInterval(timer); timer = null; finish(); }
+  if (rule.hear) setTimeout(speak, 300);
 }
 function tap(b, word) {
   if (G.state !== 'play' || b.classList.contains('used')) return;
@@ -106,15 +140,14 @@ function tap(b, word) {
   KQ3D.sfx('pop'); pos++;
   if (pos === word.length) {
     solved++;
-    const pts = 10 + (slips ? 0 : 5) + (mode.time ? 0 : word.length > 4 ? 5 : 0);
-    score += pts; G.score(score); KQ3D.sfx('success'); say(word);
-    const r = box.querySelector('.sb-pic').getBoundingClientRect(); G.pop((slips ? 'Good! +' : 'Perfect! +') + pts, r.left + r.width / 2, r.top, '#fde047');
-    idx++; G.later(() => { next(); }, mode.time ? 350 : 1100);
+    const pts = 10 + (slips ? 0 : 5) + (word.length > 6 ? 5 : 0);
+    score += pts; G.score(score); KQ3D.sfx('success'); say(word);   // spelled: now hear it
+    const r = box.querySelector('.sb-slots').getBoundingClientRect(); G.pop((slips ? 'Good! +' : 'Perfect! +') + pts, r.left + r.width / 2, r.top, '#fde047');
+    idx++; G.later(() => { next(); }, 1300);
   }
 }
 function finish() {
-  clearInterval(timer); timer = null;
-  G.over({ score, title: mode.time ? 'Time’s up! ⏱️' : 'Spelling star! 🐝', lines: ['🔤 ' + solved + ' words', '🐣 ' + mode.name + ' mode'] });
+  G.over({ score, title: 'Spelling star! 🐝', lines: ['🔤 ' + solved + ' words', cls.icon + ' ' + cls.name] });
 }
 reset(G.choice);
 </script>

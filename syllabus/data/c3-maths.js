@@ -317,7 +317,7 @@
       ['A door is shaped like a', 'rectangle', 'circle', 'triangle', 'hexagon'],
       ['A slice of sandwich cut corner to corner is a', 'triangle', 'circle', 'square', 'pentagon'],
       ['Which has no straight lines?', 'circle', 'square', 'triangle', 'rectangle'],
-      ['A chessboard square is shaped like a', 'square', 'circle', 'triangle', 'cone'],
+      ['Each box on a chessboard is shaped like a', 'square', 'circle', 'triangle', 'cone'],
       ['How many triangles make a square when it is cut corner to corner?', '2', '3', '4', '1'],
       ['Which shape has 4 sides and 4 corners, all sides equal?', 'square', 'rectangle', 'triangle', 'circle'],
       ['A line that goes from left to right like the horizon is a', 'horizontal line', 'vertical line', 'curved line', 'slanting line'],

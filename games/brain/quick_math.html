@@ -56,8 +56,11 @@ function make() {
   else if (op === '-') { const m = [5, 10, 20, 50, 99, 300, 999][lvl]; a = rnd(2, m); b = rnd(1, a - 1); ans = a - b; }
   else if (op === '×') { const m = [2, 3, 5, 10, 12, 15, 25][lvl]; a = rnd(lvl >= 4 ? 2 : 1, m); b = rnd(lvl >= 4 ? 2 : 1, lvl >= 4 ? 12 : 10); ans = a * b; }
   else { const m = [2, 3, 5, 10, 12, 12, 15][lvl]; b = rnd(lvl >= 4 ? 2 : 1, m); ans = rnd(1, lvl >= 4 ? 12 : 10); a = b * ans; }
-  const opts = new Set([ans]);
-  while (opts.size < 4) { const d = ans + (Math.random() < 0.5 ? -1 : 1) * rnd(1, Math.max(3, Math.round(ans * 0.25))); if (d >= 0) opts.add(d); }
+  // the right answer's place (smallest … biggest) is random: no "pick the middle one"
+  const opts = new Set([ans]), sp = Math.max(3, Math.round(ans * 0.25)), below = Math.min(rnd(0, 3), ans);
+  for (let t = 0; opts.size < 1 + below && t < 60; t++) { const d = ans - rnd(1, sp); if (d >= 0) opts.add(d); }
+  for (let t = 0; opts.size < 4 && t < 60; t++) opts.add(ans + rnd(1, sp));
+  for (let k = 1; opts.size < 4; k++) opts.add(ans + k);
   return { a, b, op, ans, opts: [...opts].sort(() => Math.random() - 0.5) };
 }
 function next() {

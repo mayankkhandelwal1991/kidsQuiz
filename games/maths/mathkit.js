@@ -47,14 +47,20 @@
     /* Class 5 */ [function () { var k = Math.random(); return k < 0.5 ? mul(range(6, 12), 12) : k < 0.8 ? div(range(6, 12), 12) : add(5000, 1000); }, function () { var a = R(11, 25), b = R(11, 19); return Math.random() < 0.6 ? { text: a + ' × ' + b, a: a * b } : (function () { var d = R(11, 19), q = R(5, 25); return { text: (d * q) + ' ÷ ' + d, a: q }; })(); }, function () { var k = Math.random(); if (k < 0.4) { var a = R(2, 20), b = R(2, 9), c = R(2, 9); return { text: a + ' + ' + b + ' × ' + c, a: a + b * c }; } if (k < 0.7) { var x = R(21, 45), y = R(12, 29); return { text: x + ' × ' + y, a: x * y }; } var p = pick([10, 20, 25, 50]), n = pick([40, 60, 80, 100, 120, 200, 300]); return { text: p + '% of ' + n, a: p * n / 100 }; }]
   ];
   function q(cls, diff) { return LEVELS[rank(cls)][Math.max(0, Math.min(2, diff))](); }
+  /* n answers: the right one + look-alike mistakes (±1, ±2, ±10, a bit further).
+     The right answer's place among them (smallest … biggest) is picked at random, so a child
+     cannot find it by position ("the middle one"). */
   function options(a, n) {
-    n = n || 4; var set = [a], spread = Math.max(3, Math.round(Math.abs(a) * 0.15)), tries = 0;
-    var near = [a + 1, a - 1, a + 10, a - 10, a + 2, a - 2];
-    while (set.length < n && tries++ < 60) {
-      var o = tries < 8 ? pick(near) : a + R(-spread, spread);
-      if (o >= 0 && set.indexOf(o) < 0) set.push(o);
+    n = n || 4; var set = [a], spread = Math.max(3, Math.round(Math.abs(a) * 0.15));
+    var below = Math.min(R(0, n - 1), a), above = n - 1 - below;   // how many wrong answers under / over it
+    function add(sign, count) {
+      for (var t = 0, got = 0; got < count && t < 80; t++) {
+        var o = a + sign * (t < 10 ? pick([1, 2, 10, 3]) : R(1, spread + 2));
+        if (o >= 0 && set.indexOf(o) < 0) { set.push(o); got++; }
+      }
     }
-    while (set.length < n) set.push(a + set.length * 3);
+    add(-1, below); add(1, n - set.length);
+    for (var k = 1; set.length < n; k++) if (set.indexOf(a + k) < 0) set.push(a + k);
     return shuffle(set);
   }
 

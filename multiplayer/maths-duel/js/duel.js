@@ -22,7 +22,7 @@ import { generateRoomCode, generatePlayerId, sanitizeNickname, SoundManager } fr
 
 const G_ID = window.MD_GAME;
 const GAME_ID = 'maths-' + G_ID;
-const GAME_V = '20261204c';   // the game scripts it loads (raise when a maths game changes)
+const GAME_V = '20261204d';   // the game scripts it loads (raise when a maths game changes)
 const MATCH_WAIT_SECONDS = 10;
 const SEATS = ['P1', 'P2'];
 const NEXT_ROUND_DELAY_MS = 1400;

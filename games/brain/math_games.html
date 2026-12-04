@@ -47,9 +47,10 @@ const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
 const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
 const word = (n) => n <= 20 ? WORDS[n] : TENS[Math.floor(n / 10)] + (n % 10 ? '-' + WORDS[n % 10] : '');
 const pics = (e, n) => Array.from({ length: n }, () => e);
-function near(ans, spread) {   // 3 wrong answers close to the right one (never negative)
-  const s = new Set([ans]); let guard = 0;
-  while (s.size < 4 && guard++ < 50) { const d = ans + (Math.random() < 0.5 ? -1 : 1) * rnd(1, Math.max(2, spread)); if (d >= 0) s.add(d); }
+function near(ans, spread) {   // 3 wrong answers close to the right one (never negative); its place among them is random
+  const s = new Set([ans]), sp = Math.max(2, spread), below = Math.min(rnd(0, 3), ans);
+  for (let t = 0; s.size < 1 + below && t < 50; t++) { const d = ans - rnd(1, sp); if (d >= 0) s.add(d); }
+  for (let t = 0; s.size < 4 && t < 50; t++) s.add(ans + rnd(1, sp));
   for (let k = 1; s.size < 4; k++) s.add(ans + k);
   return [...s];
 }

@@ -25,6 +25,12 @@
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'सामान्य पाठ्यक्रम · स्वर, व्यंजन, गिनती', lang: 'hi-IN', f: 'data/lkg-hindi.js?v=16e96771' },
       { id: 'evs', t: 'My World', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'General syllabus · me, family, animals', f: 'data/lkg-evs.js?v=9ba17eb5' }
     ],
+    '-1': [
+      { id: 'english', t: 'English', ic: '🔤', a: '#ec4899', b: '#8b5cf6', book: 'General syllabus · phonics, words, sentences', f: 'data/ukg-english.js?v=569c80d3' },
+      { id: 'maths', t: 'Maths', ic: '🔢', a: '#f59e0b', b: '#ef4444', book: 'General syllabus · numbers to 100, add, subtract', f: 'data/ukg-maths.js?v=549fdef6' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'सामान्य पाठ्यक्रम · शब्द और मात्राएँ', lang: 'hi-IN', f: 'data/ukg-hindi.js?v=74ab1384' },
+      { id: 'evs', t: 'My World', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'General syllabus · senses, plants, helpers, safety', f: 'data/ukg-evs.js?v=bff8fdeb' }
+    ],
     3: [
       { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: "'I Did It' Mathematics 3", f: 'data/c3-maths.js?v=dbd2f327', lf: 'data/c3-maths-learn.js?v=9baeb5f8' },
       { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'I Care 3 · Environmental Studies', f: 'data/c3-evs.js?v=5aa34624', lf: 'data/c3-evs-learn.js?v=9a406c00' },

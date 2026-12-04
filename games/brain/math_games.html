@@ -29,12 +29,13 @@
 .mg-best { font-size: 13px; color: #9a3412; font-weight: 700; }
 </style>
 </head><body>
-<script src="../threed/kq3d.js?v=0bc296d5"></script>
+<script src="../threed/kq3d.js?v=6283544d"></script>
 <script src="../ads.js?v=e0fe14a3"></script>
 <script>
 /* Math Games — 10 questions per round, multiple choice, instant feedback.
-   Difficulty starts easy and goes up (level 1-5) with every 2 right answers
-   in a row; a wrong answer steps it back down.
+   Difficulty follows the child's class: it starts at the class's level (LKG 1 … Class 5 5)
+   and goes up with every 2 right answers in a row, up to the class's top (Class 5 reaches 6);
+   a wrong answer steps it back down, never below the class's start.
 
    MODULAR: every game is one entry in MODES with a gen(level) function that
    returns { ask, q (html), ans, opts?, pics?, why }. To add a math game,
@@ -55,19 +56,19 @@ function near(ans, spread) {   // 3 wrong answers close to the right one (never 
 const MODES = [
   { id: 'add', icon: '➕', name: 'Addition', gen(l) {
       if (l === 1) { const a = rnd(1, 5), b = rnd(1, 4), e = pick(PICS); return { ask: 'How many ' + e + ' in all?', q: a + ' <span class="op">+</span> ' + b, pics: pics(e, a).concat(['|'], pics(e, b)), ans: a + b, why: a + ' + ' + b + ' = ' + (a + b) }; }
-      const m = [0, 0, 10, 20, 50, 99][l]; const a = rnd(2, m), b = rnd(1, m - (l < 4 ? a % 10 : 0)); return { ask: 'Add the numbers', q: a + ' <span class="op">+</span> ' + b, ans: a + b, why: a + ' + ' + b + ' = ' + (a + b) };
+      const m = [0, 0, 10, 20, 50, 99, 999][l]; const a = rnd(2, m), b = rnd(1, m - (l < 4 ? a % 10 : 0)); return { ask: 'Add the numbers', q: a + ' <span class="op">+</span> ' + b, ans: a + b, why: a + ' + ' + b + ' = ' + (a + b) };
     } },
   { id: 'sub', icon: '➖', name: 'Subtraction', gen(l) {
       if (l === 1) { const a = rnd(3, 7), b = rnd(1, a - 1), e = pick(PICS); return { ask: a + ' ' + e + ', ' + b + ' fly away. How many are left?', q: a + ' <span class="op">−</span> ' + b, pics: pics(e, a), ans: a - b, why: a + ' − ' + b + ' = ' + (a - b) }; }
-      const m = [0, 0, 10, 20, 50, 99][l]; const a = rnd(3, m), b = rnd(1, a - 1); return { ask: 'Take away', q: a + ' <span class="op">−</span> ' + b, ans: a - b, why: a + ' − ' + b + ' = ' + (a - b) };
+      const m = [0, 0, 10, 20, 50, 99, 999][l]; const a = rnd(3, m), b = rnd(1, a - 1); return { ask: 'Take away', q: a + ' <span class="op">−</span> ' + b, ans: a - b, why: a + ' − ' + b + ' = ' + (a - b) };
     } },
   { id: 'mul', icon: '✖️', name: 'Multiplication', gen(l) {
       if (l === 1) { const g = rnd(2, 3), n = rnd(2, 4), e = pick(PICS); const p = []; for (let i = 0; i < g; i++) { if (i) p.push('|'); p.push(...pics(e, n)); } return { ask: g + ' groups of ' + n + ' ' + e + '. How many?', q: g + ' <span class="op">×</span> ' + n, pics: p, ans: g * n, why: g + ' × ' + n + ' = ' + g * n }; }
-      const t = [0, 0, 5, 5, 10, 12][l], a = rnd(2, t), b = rnd(l < 4 ? 1 : 2, l < 3 ? 5 : 10); return { ask: 'Times table', q: a + ' <span class="op">×</span> ' + b, ans: a * b, why: a + ' × ' + b + ' = ' + a * b };
+      const t = [0, 0, 5, 5, 10, 12, 15][l], a = rnd(2, t), b = rnd(l < 4 ? 1 : 2, l < 3 ? 5 : l < 6 ? 10 : 12); return { ask: 'Times table', q: a + ' <span class="op">×</span> ' + b, ans: a * b, why: a + ' × ' + b + ' = ' + a * b };
     } },
   { id: 'div', icon: '➗', name: 'Division', gen(l) {
       if (l === 1) { const f = 2, each = rnd(1, 4), e = pick(['🍪', '🍬', '🍎', '🎈']); return { ask: 'Share ' + f * each + ' ' + e + ' between ' + f + ' friends. How many each?', q: (f * each) + ' <span class="op">÷</span> ' + f, pics: pics(e, f * each), ans: each, why: (f * each) + ' ÷ ' + f + ' = ' + each }; }
-      const t = [0, 0, 5, 5, 10, 12][l], b = rnd(2, t), ans = rnd(1, l < 3 ? 5 : 10); return { ask: 'Divide', q: (b * ans) + ' <span class="op">÷</span> ' + b, ans, why: (b * ans) + ' ÷ ' + b + ' = ' + ans + ' (because ' + b + ' × ' + ans + ' = ' + b * ans + ')' };
+      const t = [0, 0, 5, 5, 10, 12, 12][l], b = rnd(2, t), ans = rnd(1, l < 3 ? 5 : l < 6 ? 10 : 12); return { ask: 'Divide', q: (b * ans) + ' <span class="op">÷</span> ' + b, ans, why: (b * ans) + ' ÷ ' + b + ' = ' + ans + ' (because ' + b + ' × ' + ans + ' = ' + b * ans + ')' };
     } },
   { id: 'num', icon: '🔢', name: 'Numbers', gen(l) {
       if (l === 1) { const n = rnd(1, 10), e = pick(PICS); return { ask: 'Count the ' + e, q: '?', pics: pics(e, n), ans: n, why: 'There are ' + n + ' ' + e }; }
@@ -90,15 +91,16 @@ const G = KQ3D.init({
   hero: ['➕', '🔢', '⭐'], colors: ['#f59e0b', '#ea580c'],
   how: [['🎯', 'Pick a game: add, subtract, times, divide, numbers or puzzles'], ['👆', 'Tap the right answer — you find out straight away'], ['📈', 'Get 2 in a row right and it gets a little harder'], ['⭐', '10 questions a round — how many can you get?']],
   scoreIcon: '⭐', stars: [60, 150, 260],
-  pick: { label: 'Pick a math game', options: MODES },
-  onReset: (m) => reset(m)
+  picks: [KQ3D.classPick(), { key: 'm', label: 'Math game', ask: 'Pick a math game', options: MODES }], stepPicks: true,
+  onReset: (c, ch) => reset(ch.m, ch.cls)
 });
 const box = document.createElement('div'); box.className = 'mg'; G.scene.appendChild(box);
-let mode, q, n, right, level, run, score, marks, lock;
+let mode, cls, lo, hi, q, n, right, level, run, score, marks, lock;
 const PKEY = 'kq_math_progress';
 const progress = () => { try { return JSON.parse(localStorage.getItem(PKEY) || '{}'); } catch (e) { return {}; } };
-function reset(m) {
-  mode = m || MODES[0]; n = 0; right = 0; level = 1; run = 0; score = 0; marks = []; G.score(0);
+function reset(m, c) {
+  cls = c || KQ3D.CLASSES[2]; const rk = KQ3D.clsRank(cls.value); lo = [1, 1, 2, 2, 3, 4, 5][rk]; hi = [2, 3, 3, 4, 5, 6, 6][rk];
+  mode = m || MODES[0]; n = 0; right = 0; level = lo; run = 0; score = 0; marks = []; G.score(0);
   const p = progress()[mode.id];
   box.innerHTML = '<div class="mg-top"><div class="mg-dots" id="mgD"></div><span class="mg-lvl" id="mgL"></span></div>' +
     '<div id="mgC"></div><div class="mg-opts" id="mgO"></div><div class="mg-fb" id="mgF"></div>' +
@@ -127,12 +129,12 @@ function answer(b, v) {
     b.classList.add('ok'); KQ3D.sfx(run >= 3 ? 'coin' : 'success');
     F.textContent = pick(PRAISE); F.className = 'mg-fb good';
     const r = b.getBoundingClientRect(); G.pop('+' + pts, r.left + r.width / 2, r.top, '#fde047');
-    if (run % 2 === 0 && level < 5) { level++; G.pop('Level ' + level + '! 📈', null, innerHeight * 0.3, '#fff'); }
+    if (run % 2 === 0 && level < hi) { level++; G.pop('Level ' + level + '! 📈', null, innerHeight * 0.3, '#fff'); }
   } else {
     run = 0; marks[n] = 'no'; b.classList.add('no'); KQ3D.sfx('wrong');
     document.querySelectorAll('.mg-o').forEach((x) => { if (+x.dataset.v === q.ans) x.classList.add('ok'); else if (x !== b) x.classList.add('dim'); });
     F.textContent = 'Good try! ' + q.why; F.className = 'mg-fb bad';
-    if (level > 1) level--;
+    if (level > lo) level--;
   }
   n++; dots();
   G.later(() => { if (n >= ROUND) finish(); else next(); }, ok ? 900 : 2200);

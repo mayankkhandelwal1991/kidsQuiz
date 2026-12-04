@@ -701,5 +701,17 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
   }
   function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 
-  window.KQ3D = { img: img, drawPic: drawPic, canvas: canvas, roundRect: roundRect, init: init, renderer: renderer, emojiTexture: emojiTexture, emojiSprite: emojiSprite, emojiFile: emojiFile, toScreen: toScreen, swipe: swipe, sfx: sfx, ROOT: ROOT };
+  /* The child's class as a pick (games that have a topic/mode pick too): taken from the profile
+     (kq_last_class), shown as "Class 3 · Change", asked only if unknown. Use with stepPicks: true:
+       picks: [KQ3D.classPick(), { key: 't', label: 'Topic', ask: 'Pick a topic', options: TOPICS }]
+       onReset(c, ch) -> ch.cls.value (0 LKG, -1 UKG, 1..5), ch.t */
+  var CLASSES = [
+    { icon: '🐣', name: 'LKG', value: 0 }, { icon: '🐥', name: 'UKG', value: -1 },
+    { icon: '🌱', name: 'Class 1', value: 1 }, { icon: '🌿', name: 'Class 2', value: 2 }, { icon: '🌳', name: 'Class 3', value: 3 },
+    { icon: '🚀', name: 'Class 4', value: 4 }, { icon: '🏆', name: 'Class 5', value: 5 }
+  ];
+  function classPick() { return { key: 'cls', label: 'Your class', ask: 'Choose your class', options: CLASSES, def: 2, shared: 'kq_last_class' }; }
+  /** 0..6 from LKG (0) to Class 5 (6), for "harder as the class goes up". */
+  function clsRank(v) { v = +v; return v === 0 ? 0 : v === -1 ? 1 : v + 1; }
+  window.KQ3D = { CLASSES: CLASSES, classPick: classPick, clsRank: clsRank, img: img, drawPic: drawPic, canvas: canvas, roundRect: roundRect, init: init, renderer: renderer, emojiTexture: emojiTexture, emojiSprite: emojiSprite, emojiFile: emojiFile, toScreen: toScreen, swipe: swipe, sfx: sfx, ROOT: ROOT };
 })();

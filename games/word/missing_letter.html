@@ -22,25 +22,42 @@
 .ww-o:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
 .ww-o.ok { background: #22c55e !important; animation: wwPop .4s; } .ww-o.no { background: #ef4444 !important; animation: wwShake .4s; } .ww-o.dim { opacity: .45; }
 @keyframes wwPop { 50% { transform: scale(1.08); } } @keyframes wwShake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.ww-q { flex-wrap: wrap; justify-content: center; }
+.ww-clue { font-size: 18px; font-weight: 800; color: #475569; margin-bottom: 4px; width: 100%; }
 </style>
 </head><body>
-<script src="../threed/kq3d.js?v=0bc296d5"></script>
+<script src="../threed/kq3d.js?v=6283544d"></script>
 <script src="../ads.js?v=e0fe14a3"></script>
 <script>
-/* Letter Fun — missing letters and first letters. 10 rounds. */
+/* Letter Fun — missing letters and first letters. 10 rounds, by the child's class:
+   LKG first letters · UKG first + missing letter (3-letter words) · Class 1 missing letter
+   (3–4 letters) · Class 2 (4–6 letters) · Class 3 longer words with a clue · Class 4–5 TWO
+   missing letters in long, tricky words with a clue (no picture). */
 const WORDS = [['CAT', '🐱'], ['DOG', '🐶'], ['SUN', '☀️'], ['BUS', '🚌'], ['PIG', '🐷'], ['HEN', '🐔'], ['EGG', '🥚'], ['CAR', '🚗'], ['HAT', '🎩'], ['KEY', '🔑'], ['BALL', '⚽'], ['CAKE', '🎂'], ['FISH', '🐟'], ['FROG', '🐸'], ['STAR', '⭐'], ['TREE', '🌳'], ['MOON', '🌙'], ['BOOK', '📚'], ['DUCK', '🦆'], ['LION', '🦁'], ['BEAR', '🐻'], ['KITE', '🪁'], ['APPLE', '🍎'], ['MANGO', '🥭'], ['LEMON', '🍋'], ['HORSE', '🐴'], ['ZEBRA', '🦓'], ['TIGER', '🐯'], ['PANDA', '🐼'], ['HOUSE', '🏠'], ['TRAIN', '🚂'], ['ROBOT', '🤖'], ['SNAKE', '🐍'], ['WHALE', '🐳'], ['UMBRELLA', '☂️'], ['IGLOO', '🧊'], ['OWL', '🦉'], ['VAN', '🚐'], ['YO-YO', '🪀'], ['QUEEN', '👸'], ['NEST', '🪺'], ['JAM', '🍯'], ['GIFT', '🎁'], ['RABBIT', '🐰'], ['ROCKET', '🚀'], ['CARROT', '🥕'], ['ORANGE', '🍊'], ['MONKEY', '🐒'], ['PENGUIN', '🐧'], ['ELEPHANT', '🐘']];
-const MODES = [{ icon: '❓', name: 'Missing letter', key: 'm' }, { icon: '🅰️', name: 'First letter', key: 'f' }, { icon: '🎲', name: 'Mixed', key: 'x' }];
+// big kids: [word, clue]
+const BIG = {
+  3: [['PENGUIN', 'A bird that cannot fly but swims very well'], ['GIRAFFE', 'The tallest animal'], ['KITCHEN', 'The room where food is cooked'], ['TEACHER', 'The person who helps you learn'],
+      ['BICYCLE', 'It has two wheels and pedals'], ['PICTURE', 'A drawing or a photo'], ['WEATHER', 'Sunny, rainy or windy'], ['MORNING', 'The early part of the day'], ['HOLIDAY', 'A day with no school'],
+      ['LIBRARY', 'A place full of books to borrow'], ['THUNDER', 'The loud boom in a storm'], ['VILLAGE', 'A small place in the countryside'], ['DOLPHIN', 'A clever sea animal that clicks'], ['ELEPHANT', 'A huge animal with a trunk']],
+  4: [['DINOSAUR', 'A huge animal from long ago'], ['MOUNTAIN', 'A very high hill'], ['TOMORROW', 'The day after today'], ['SANDWICH', 'A filling between two slices of bread'],
+      ['UMBRELLA', 'It keeps you dry in the rain'], ['HOSPITAL', 'Doctors look after sick people here'], ['FESTIVAL', 'A special day of celebration'], ['CALENDAR', 'It shows the days and months'],
+      ['SCISSORS', 'You cut paper with them'], ['KANGAROO', 'It carries its baby in a pouch'], ['TELESCOPE', 'You look at the stars through it'], ['CHOCOLATE', 'A sweet brown treat'], ['VEGETABLE', 'A plant we eat, like a pea'], ['FAVOURITE', 'The one you like the best']],
+  5: [['BEAUTIFUL', 'Very pretty'], ['NECESSARY', 'Needed; you must have it'], ['KNOWLEDGE', 'Everything you know and learn'], ['SEPARATE', 'Kept apart; not together'],
+      ['RHYTHM', 'The steady beat in music'], ['TEMPERATURE', 'How hot or cold something is'], ['ENVIRONMENT', 'The air, water and land around us'], ['DICTIONARY', 'A book of word meanings'],
+      ['DISAPPEAR', 'To vanish; go out of sight'], ['EMBARRASS', 'To make someone feel shy and silly'], ['GOVERNMENT', 'The people who run a country'], ['QUEUE', 'A line of people waiting'],
+      ['ISLAND', 'Land with water all around it'], ['CHARACTER', 'A person in a story'], ['OCCASION', 'A special event or time'], ['IMMEDIATELY', 'Right now, without waiting']]
+};
 const COLS = ['#f43f5e', '#f59e0b', '#06b6d4', '#8b5cf6'];
 const G = KQ3D.init({
   id: 'missing_letter', title: 'Letter Fun', bestKey: 'letterBest', music: true,
   hero: ['🔤', '🦉', '🍎'], colors: ['#10b981', '#65a30d'],
-  how: [['❓', 'Missing letter: pick the letter that fills the gap'], ['🅰️', 'First letter: find the picture that starts with the letter'], ['🔊', 'Listen — every word is read out loud'], ['⚡', 'Answer fast for bonus points — 10 rounds!']],
+  how: [['🅰️', 'Little ones: find the picture that starts with the letter'], ['❓', 'Pick the letter that fills the gap'], ['🎓', 'Longer words and two missing letters as your class goes up'], ['⚡', 'Answer fast for bonus points — 10 rounds!']],
   scoreIcon: '🔤', stars: [60, 110, 150],
-  pick: { label: 'Pick a game', options: MODES },
-  onReset: (m) => reset(m)
+  pick: { label: 'Pick your class', options: KQ3D.CLASSES, shared: 'kq_last_class' },
+  onReset: (c) => reset(c)
 });
 const box = document.createElement('div'); box.className = 'ww'; G.scene.appendChild(box);
-let mode, qs, i, score, results, streak, t0, locked;
+let cls, qs, i, score, results, streak, t0, locked;
 const shuffle = (a) => a.slice().sort(() => Math.random() - 0.5);
 const ABC = 'ABCDEFGHIJKLMNOPRSTUVWYZ';
 function say(t) {
@@ -48,27 +65,41 @@ function say(t) {
   try { if (window.Android && Android.speak) { Android.speak(t, 'en'); return; } } catch (e) {}
   try { const u = new SpeechSynthesisUtterance(t.toLowerCase()); u.rate = 0.85; u.pitch = 1.15; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
+// two letters side by side are missing (Class 4–5): the choices are look-alike pairs
+function missing2(w) {
+  const word = w[0], k = 1 + Math.floor(Math.random() * (word.length - 3)), right = word.slice(k, k + 2);
+  const V = 'AEIOU', opts = new Set([right]), alt = (c) => V.includes(c) ? V[(V.indexOf(c) + 1 + Math.floor(Math.random() * 4)) % 5] : ABC[Math.floor(Math.random() * ABC.length)];
+  opts.add(right[1] + right[0] !== right ? right[1] + right[0] : alt(right[0]) + right[1]);
+  for (let t = 0; opts.size < 4 && t < 50; t++) opts.add(Math.random() < 0.5 ? alt(right[0]) + right[1] : right[0] + alt(right[1]));
+  return { kind: 'm', word, clue: w[1], show: word.slice(0, k) + '<u>?</u><u>?</u>' + word.slice(k + 2), ask: 'Which two letters are missing?', right: { w: right }, opts: shuffle([...opts].map((c) => ({ w: c }))), sayAfter: word };
+}
 function missing(w) {
   const word = w[0], letters = [...word].map((c, k) => k).filter((k) => /[A-Z]/.test(word[k]));
   const k = letters[Math.floor(Math.random() * letters.length)], right = word[k];
   const opts = new Set([right]); while (opts.size < 4) opts.add(ABC[Math.floor(Math.random() * ABC.length)]);
-  return { kind: 'm', word, pic: w[1], show: word.slice(0, k) + '<u>?</u>' + word.slice(k + 1), ask: 'Which letter is missing?', right: { w: right }, opts: shuffle([...opts].map((c) => ({ w: c }))), sayAfter: word };
+  const big = !/[^\x00-\x7f]/.test(w[1] || '') && w[1];   // [word, clue] (no picture)
+  return { kind: 'm', word, pic: big ? null : w[1], clue: big ? w[1] : null, show: word.slice(0, k) + '<u>?</u>' + word.slice(k + 1), ask: 'Which letter is missing?', right: { w: right }, opts: shuffle([...opts].map((c) => ({ w: c }))), sayAfter: word };
 }
 function first(w) {
   const L = w[0][0], wrong = shuffle(WORDS.filter((x) => x[0][0] !== L)).slice(0, 3);
   return { kind: 'f', word: L, show: L + ' ' + L.toLowerCase(), ask: 'Which picture starts with “' + L + '”?', right: { w: w[0] }, opts: shuffle([{ w: w[0], e: w[1] }].concat(wrong.map((x) => ({ w: x[0], e: x[1] })))), sayAfter: L + ' is for ' + w[0] };
 }
-function reset(m) {
-  mode = m || MODES[0]; i = 0; score = 0; results = []; streak = 0; G.score(0);
-  const ws = shuffle(WORDS).slice(0, 10);
-  qs = ws.map((w, k) => (mode.key === 'm' || (mode.key === 'x' && k % 2)) ? missing(w) : first(w));
+function reset(c) {
+  cls = c || KQ3D.CLASSES[2]; i = 0; score = 0; results = []; streak = 0; G.score(0);
+  const rk = KQ3D.clsRank(cls.value), len = (a, b) => shuffle(WORDS.filter((w) => w[0].length >= a && w[0].length <= b));
+  if (rk === 0) qs = shuffle(WORDS).slice(0, 10).map(first);
+  else if (rk === 1) qs = len(3, 3).slice(0, 10).map((w, k) => k % 2 ? missing(w) : first(w));
+  else if (rk === 2) qs = len(3, 4).slice(0, 10).map(missing);
+  else if (rk === 3) qs = len(4, 8).slice(0, 10).map(missing);
+  else if (rk === 4) qs = shuffle(BIG[3]).slice(0, 10).map(missing);
+  else qs = shuffle(BIG[rk === 5 ? 4 : 5]).slice(0, 10).map(missing2);
   show();
 }
 function show() {
   const q = qs[i]; locked = false; t0 = performance.now();
   box.innerHTML = '<div class="ww-top"><img class="ww-wiz" src="' + KQ3D.emojiFile('🦉') + '" alt=""><div class="ww-say">' + q.ask + '</div></div>' +
     '<div class="ww-card"><div class="ww-prog">' + qs.map((_, k) => '<i class="' + (results[k] === true ? 'ok' : results[k] === false ? 'no' : k === i ? 'cur' : '') + '"></i>').join('') + '</div>' +
-    '<div class="ww-q">' + (q.pic ? '<img src="' + KQ3D.emojiFile(q.pic) + '" alt="">' : '') + '<b>' + q.show + '</b></div>' +
+    '<div class="ww-q">' + (q.pic ? '<img src="' + KQ3D.emojiFile(q.pic) + '" alt="">' : '') + (q.clue ? '<div class="ww-clue">' + q.clue + '</div>' : '') + '<b' + (q.word.length > 8 ? ' style="font-size:30px;letter-spacing:1px"' : '') + '>' + q.show + '</b></div>' +
     '<div class="ww-opts">' + q.opts.map((o, k) => '<button type="button" class="ww-o' + (q.kind === 'm' ? ' big' : '') + '" data-k="' + k + '" style="background:' + COLS[k] + '">' + (o.e ? '<img src="' + KQ3D.emojiFile(o.e) + '" alt="">' : '') + (q.kind === 'm' ? o.w : o.w.toLowerCase()) + '</button>').join('') + '</div></div>';
   box.querySelectorAll('.ww-o').forEach((b) => b.onclick = () => answer(b, q.opts[+b.dataset.k], q));
   setTimeout(() => say(q.kind === 'f' ? q.word : 'Find the missing letter'), 250);
@@ -91,7 +122,7 @@ function answer(b, o, q) {
 }
 function finish() {
   const right = results.filter(Boolean).length;
-  G.over({ score, title: right >= 9 ? 'Letter Champion! 🔤' : right >= 6 ? 'Great job!' : 'Keep practising!', lines: ['✅ ' + right + ' / 10 right', mode.icon + ' ' + mode.name] });
+  G.over({ score, title: right >= 9 ? 'Letter Champion! 🔤' : right >= 6 ? 'Great job!' : 'Keep practising!', lines: ['✅ ' + right + ' / 10 right', cls.icon + ' ' + cls.name] });
 }
 reset(G.choice);
 </script>

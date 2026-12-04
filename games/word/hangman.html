@@ -30,30 +30,41 @@
 .br-k:disabled { cursor: default; }
 </style>
 </head><body>
-<script src="../threed/kq3d.js?v=0bc296d5"></script>
+<script src="../threed/kq3d.js?v=6283544d"></script>
 <script src="../ads.js?v=e0fe14a3"></script>
 <script>
 /* Balloon Rescue — guess the word letter by letter. Each wrong letter pops a balloon;
-   if all 6 pop the puppy lands softly (no word). 5 words per game. */
+   if all 6 pop the puppy lands softly (no word). 5 words per game.
+   By the child's class: LKG/UKG short words, the picture from the start and the first
+   letter shown; then longer words, and the picture hint comes later (Class 3+ after 3 misses). */
 const TOPICS = [
-  { icon: '🐾', name: 'Animals', words: [['TIGER', '🐯'], ['RABBIT', '🐰'], ['MONKEY', '🐒'], ['ZEBRA', '🦓'], ['PANDA', '🐼'], ['TURTLE', '🐢'], ['PARROT', '🦜'], ['CAMEL', '🐫'], ['WHALE', '🐳'], ['SNAKE', '🐍'], ['HORSE', '🐴'], ['GIRAFFE', '🦒']] },
-  { icon: '🍎', name: 'Food', words: [['APPLE', '🍎'], ['BANANA', '🍌'], ['MANGO', '🥭'], ['PIZZA', '🍕'], ['CARROT', '🥕'], ['GRAPES', '🍇'], ['CHERRY', '🍒'], ['BREAD', '🍞'], ['CHEESE', '🧀'], ['COOKIE', '🍪'], ['LEMON', '🍋'], ['POTATO', '🥔']] },
-  { icon: '🏫', name: 'School', words: [['PENCIL', '✏️'], ['BOOK', '📚'], ['TEACHER', '🧑‍🏫'], ['CLOCK', '⏰'], ['RULER', '📏'], ['CRAYON', '🖍️'], ['SCHOOL', '🏫'], ['GLOBE', '🌍'], ['PAINT', '🎨'], ['BELL', '🔔'], ['MUSIC', '🎵'], ['ROBOT', '🤖']] },
-  { icon: '🚀', name: 'Things that go', words: [['ROCKET', '🚀'], ['TRAIN', '🚂'], ['TRUCK', '🚚'], ['PLANE', '✈️'], ['BICYCLE', '🚲'], ['TRACTOR', '🚜'], ['HELICOPTER', '🚁'], ['BOAT', '⛵'], ['SCOOTER', '🛵'], ['BUS', '🚌'], ['TAXI', '🚕'], ['SHIP', '🚢']] }
+  { icon: '🐾', name: 'Animals', words: [['TIGER', '🐯'], ['RABBIT', '🐰'], ['MONKEY', '🐒'], ['ZEBRA', '🦓'], ['PANDA', '🐼'], ['TURTLE', '🐢'], ['PARROT', '🦜'], ['CAMEL', '🐫'], ['WHALE', '🐳'], ['SNAKE', '🐍'], ['HORSE', '🐴'], ['GIRAFFE', '🦒'], ['CAT', '🐱'], ['DOG', '🐶'], ['COW', '🐄'], ['PIG', '🐷'], ['LION', '🦁'], ['FROG', '🐸'], ['DUCK', '🦆'], ['KANGAROO', '🦘'], ['CROCODILE', '🐊'], ['ELEPHANT', '🐘'], ['PENGUIN', '🐧'], ['DOLPHIN', '🐬'], ['OCTOPUS', '🐙'], ['BUTTERFLY', '🦋']] },
+  { icon: '🍎', name: 'Food', words: [['APPLE', '🍎'], ['BANANA', '🍌'], ['MANGO', '🥭'], ['PIZZA', '🍕'], ['CARROT', '🥕'], ['GRAPES', '🍇'], ['CHERRY', '🍒'], ['BREAD', '🍞'], ['CHEESE', '🧀'], ['COOKIE', '🍪'], ['LEMON', '🍋'], ['POTATO', '🥔'], ['EGG', '🥚'], ['CAKE', '🎂'], ['MILK', '🥛'], ['PEAR', '🍐'], ['CORN', '🌽'], ['SANDWICH', '🥪'], ['PINEAPPLE', '🍍'], ['CHOCOLATE', '🍫'], ['BROCCOLI', '🥦'], ['PANCAKE', '🥞'], ['POPCORN', '🍿']] },
+  { icon: '🏫', name: 'School', words: [['PENCIL', '✏️'], ['BOOK', '📚'], ['TEACHER', '🧑‍🏫'], ['CLOCK', '⏰'], ['RULER', '📏'], ['CRAYON', '🖍️'], ['SCHOOL', '🏫'], ['GLOBE', '🌍'], ['PAINT', '🎨'], ['BELL', '🔔'], ['MUSIC', '🎵'], ['ROBOT', '🤖'], ['PEN', '🖊️'], ['BAG', '🎒'], ['DESK', '🪑'], ['NOTEBOOK', '📓'], ['SCISSORS', '✂️'], ['BACKPACK', '🎒'], ['CRAYONS', '🖍️']] },
+  { icon: '🚀', name: 'Things that go', words: [['ROCKET', '🚀'], ['TRAIN', '🚂'], ['TRUCK', '🚚'], ['PLANE', '✈️'], ['BICYCLE', '🚲'], ['TRACTOR', '🚜'], ['HELICOPTER', '🚁'], ['BOAT', '⛵'], ['SCOOTER', '🛵'], ['BUS', '🚌'], ['TAXI', '🚕'], ['SHIP', '🚢'], ['CAR', '🚗'], ['VAN', '🚐'], ['KITE', '🪁'], ['AMBULANCE', '🚑'], ['FIRETRUCK', '🚒'], ['MOTORBIKE', '🏍️']] }
 ];
 const BAL = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#3b82f6', '#a855f7'];
 const ROUNDS = 5;
 const G = KQ3D.init({
   id: 'hangman', title: 'Balloon Rescue', bestKey: 'hangBest', music: true,
   hero: ['🎈', '🐶', '🔤'], colors: ['#0ea5e9', '#a855f7'],
-  how: [['🔤', 'Guess the hidden word one letter at a time'], ['🎈', 'Each wrong letter pops a balloon — keep the puppy flying!'], ['💡', 'After 2 wrong letters you get a picture hint'], ['⭐', 'Fewer pops = more points. 5 words!']],
+  how: [['🔤', 'Guess the hidden word one letter at a time'], ['🎈', 'Each wrong letter pops a balloon — keep the puppy flying!'], ['💡', 'Little ones see the picture; big kids get it after a few misses'], ['🎓', 'Words get longer as your class goes up']],
   scoreIcon: '🎈', stars: [100, 200, 270],
-  pick: { label: 'Pick a topic', options: TOPICS },
-  onReset: (t) => reset(t)
+  picks: [KQ3D.classPick(), { key: 't', label: 'Topic', ask: 'Pick a topic', options: TOPICS }], stepPicks: true,
+  onReset: (c, ch) => reset(ch.t, ch.cls)
 });
 const box = document.createElement('div'); box.className = 'br'; G.scene.appendChild(box);
-let topic, words, r, score, word, pic, got, wrong, saved, done;
-function reset(t) { topic = t || TOPICS[0]; words = topic.words.slice().sort(() => Math.random() - 0.5).slice(0, ROUNDS); r = 0; score = 0; saved = 0; G.score(0); round(); }
+let topic, cls, rk, hintAt, words, r, score, word, pic, got, wrong, saved, done;
+// word length for each class rank (0 LKG … 6 Class 5)
+const LEN = [[3, 4], [3, 4], [3, 5], [4, 6], [5, 7], [6, 9], [7, 12]];
+function reset(t, c) {
+  topic = t || TOPICS[0]; cls = c || KQ3D.CLASSES[2]; rk = KQ3D.clsRank(cls.value);
+  hintAt = rk <= 1 ? 0 : rk <= 3 ? 2 : 3;   // misses before the picture shows
+  let [lo, hi] = LEN[rk], pool = [];
+  for (let k = 0; k < 4 && pool.length < ROUNDS; k++, lo--, hi++) pool = topic.words.filter((w) => w[0].length >= lo && w[0].length <= hi);
+  words = pool.sort(() => Math.random() - 0.5).slice(0, ROUNDS).sort((a, b) => a[0].length - b[0].length);
+  r = 0; score = 0; saved = 0; G.score(0); round();
+}
 function round() {
   [word, pic] = words[r]; got = new Set(); wrong = 0; done = false;
   const bals = BAL.map((c, k) => {
@@ -62,10 +73,14 @@ function round() {
     return '<div class="br-b" id="brB' + k + '" style="left:calc(50% + ' + (dx - 23) + 'px);background:' + c + ';bottom:' + h + 'px;--len:' + sl + 'px;--rot:' + ang + 'deg"></div>';
   }).join('');
   box.innerHTML = '<div class="br-sky" id="brSky"><div class="br-grp" id="brPup" style="bottom:10px">' + bals + '<div class="br-pup"><img src="' + KQ3D.emojiFile('🐶') + '" alt=""></div></div></div>' +
-    '<div class="br-card"><div class="br-top"><span>Word ' + (r + 1) + ' of ' + ROUNDS + ' · ' + topic.name + '</span><span class="br-hint" id="brHint">💡 hint after 2 misses</span></div>' +
+    '<div class="br-card"><div class="br-top"><span>Word ' + (r + 1) + ' of ' + ROUNDS + ' · ' + topic.name + '</span><span class="br-hint" id="brHint">' + (hintAt ? '💡 hint after ' + hintAt + ' misses' : '<img src="' + KQ3D.emojiFile(pic) + '" alt=""> Hint!') + '</span></div>' +
     '<div class="br-word" id="brW">' + [...word].map(() => '<span></span>').join('') + '</div>' +
     '<div class="br-keys">' + 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((c) => '<button type="button" class="br-k" data-c="' + c + '">' + c + '</button>').join('') + '</div></div>';
   box.querySelectorAll('.br-k').forEach((b) => b.onclick = () => guess(b.dataset.c, b));
+  if (rk <= 1) {   // little ones: the first letter is given
+    const c = word[0], b = box.querySelector('.br-k[data-c="' + c + '"]'); got.add(c); b.disabled = true; b.classList.add('ok');
+    [...word].forEach((ch, k) => { if (ch === c) { const s = document.getElementById('brW').children[k]; s.textContent = c; s.classList.add('got'); } });
+  }
 }
 function guess(c, b) {
   if (G.state !== 'play' || done || got.has(c)) return;
@@ -78,7 +93,7 @@ function guess(c, b) {
     b.classList.add('no'); wrong++; KQ3D.sfx('blast');
     const bal = document.getElementById('brB' + (BAL.length - wrong)); if (bal) bal.classList.add('pop');
     document.getElementById('brPup').style.bottom = (10 - wrong * 6) + 'px';
-    if (wrong === 2) { document.getElementById('brHint').innerHTML = '<img src="' + KQ3D.emojiFile(pic) + '" alt=""> Hint!'; KQ3D.sfx('chime'); }
+    if (hintAt && wrong === hintAt) { document.getElementById('brHint').innerHTML = '<img src="' + KQ3D.emojiFile(pic) + '" alt=""> Hint!'; KQ3D.sfx('chime'); }
     if (wrong >= BAL.length) lose();
   }
 }
@@ -101,7 +116,7 @@ function lose() {
 function nextRound() {
   if (G.state !== 'play') return;
   r++;
-  if (r >= ROUNDS) G.over({ score, title: saved >= 4 ? 'Hero rescuer! 🎈' : 'Nice try!', lines: ['🐶 ' + saved + ' / ' + ROUNDS + ' saved', topic.icon + ' ' + topic.name] });
+  if (r >= ROUNDS) G.over({ score, title: saved >= 4 ? 'Hero rescuer! 🎈' : 'Nice try!', lines: ['🐶 ' + saved + ' / ' + ROUNDS + ' saved', topic.icon + ' ' + topic.name, cls.icon + ' ' + cls.name] });
   else round();
 }
 document.addEventListener('keydown', (e) => { const c = (e.key || '').toUpperCase(); if (/^[A-Z]$/.test(c)) { const b = box.querySelector('.br-k[data-c="' + c + '"]'); if (b) guess(c, b); } });

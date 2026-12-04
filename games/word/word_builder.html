@@ -29,29 +29,35 @@
 .wb-b:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.2); }
 </style>
 </head><body>
-<script src="../threed/kq3d.js?v=0bc296d5"></script>
+<script src="../threed/kq3d.js?v=6283544d"></script>
 <script src="../ads.js?v=e0fe14a3"></script>
 <script>
 /* Word Builder — tap letters on the wheel to build words. Fill every slot to clear
    the level; extra real words score bonus points. 6 levels. */
-const LEVELS = [
+const ALL = [
   { letters: 'CATS', icon: '🐱', words: ['CAT', 'ACT', 'SAT', 'CATS', 'CAST'], bonus: ['AT', 'AS'] },
   { letters: 'STAR', icon: '⭐', words: ['RAT', 'ART', 'TAR', 'STAR', 'RATS', 'ARTS'], bonus: ['SAT', 'AT', 'AS'] },
   { letters: 'PLAY', icon: '🎮', words: ['LAP', 'PAL', 'PAY', 'LAY', 'PLAY'], bonus: ['YAP'] },
   { letters: 'HOUSE', icon: '🏠', words: ['USE', 'SHE', 'HOE', 'HUE', 'HOSE', 'SHOE', 'HOUSE'], bonus: ['HUES', 'OH', 'SO', 'US', 'HE', 'HUSH'] },
   { letters: 'TRAIN', icon: '🚂', words: ['RAN', 'ANT', 'RAT', 'TIN', 'AIR', 'RAIN', 'TRAIN'], bonus: ['ART', 'TAR', 'TAN', 'IN', 'AN', 'AT', 'IT', 'RANT', 'NIT'] },
-  { letters: 'PLANET', icon: '🪐', words: ['PEN', 'TEN', 'NET', 'PLAN', 'LANE', 'LATE', 'PLATE', 'PLANE', 'PLANET'], bonus: ['PET', 'PAN', 'TAP', 'PAT', 'APE', 'ATE', 'EAT', 'TEA', 'LAP', 'LEAP', 'PANT', 'TALE', 'PALE', 'ANT', 'LET', 'NEAT', 'PEAL', 'PELT', 'LENT'] }
+  { letters: 'PLANET', icon: '🪐', words: ['PEN', 'TEN', 'NET', 'PLAN', 'LANE', 'LATE', 'PLATE', 'PLANE', 'PLANET'], bonus: ['PET', 'PAN', 'TAP', 'PAT', 'APE', 'ATE', 'EAT', 'TEA', 'LAP', 'LEAP', 'PANT', 'TALE', 'PALE', 'ANT', 'LET', 'NEAT', 'PEAL', 'PELT', 'LENT'] },
+  { letters: 'GARDEN', icon: '🌻', words: ['RED', 'END', 'AGE', 'EAR', 'DEN', 'DEAR', 'READ', 'GEAR', 'RANGE', 'GARDEN', 'DANGER'], bonus: ['RAN', 'RAG', 'NAG', 'AND', 'GRAND', 'GRADE', 'RAGE', 'NEAR', 'EARN', 'DARN', 'DRAG', 'DARE'] },
+  { letters: 'MONSTER', icon: '👾', words: ['TEN', 'SON', 'ONE', 'MOST', 'NOTE', 'NOSE', 'STONE', 'STORE', 'STORM', 'MONSTER'], bonus: ['NOT', 'NET', 'MET', 'TOE', 'ROT', 'ROSE', 'SORE', 'TONE', 'MORE', 'TERM', 'STEM', 'NEST', 'RENT', 'TORN', 'SNORE', 'NOTES', 'REST', 'METRO'] }
 ];
+// levels by the child's class (rank 0 LKG … 6 Class 5): little ones the 3-letter wheels, big kids the long ones
+const BY_CLASS = [[0, 1], [0, 1, 2], [0, 1, 2, 3], [1, 2, 3, 4], [2, 3, 4, 5], [3, 4, 5, 6], [4, 5, 6, 7]];
+let LEVELS = ALL;
 const G = KQ3D.init({
   id: 'word_builder', title: 'Word Builder', bestKey: 'builderBest', music: true,
   hero: ['🔤', '🏗️', '⭐'], colors: ['#0d9488', '#0891b2'],
   how: [['👆', 'Tap letters on the wheel to make a word'], ['✅', 'Tap ✓ to check it — it fills a slot'], ['⭐', 'Extra real words = bonus points'], ['💡', 'Stuck? A hint shows one letter']],
   scoreIcon: '🔤', stars: [250, 500, 700],
-  onReset: () => reset()
+  pick: { label: 'Pick your class', options: KQ3D.CLASSES, shared: 'kq_last_class' },
+  onReset: (c) => reset(c)
 });
 const box = document.createElement('div'); box.className = 'wb'; G.scene.appendChild(box);
-let lvl, L, found, bonusFound, pick, letters, score, hints;
-function reset() { lvl = 0; score = 0; G.score(0); load(); }
+let cls, lvl, L, found, bonusFound, pick, letters, score, hints;
+function reset(c) { cls = c || KQ3D.CLASSES[2]; LEVELS = BY_CLASS[KQ3D.clsRank(cls.value)].map((k) => ALL[k]); lvl = 0; score = 0; G.score(0); load(); }
 function load() {
   L = LEVELS[lvl]; found = new Set(); bonusFound = new Set(); pick = []; hints = {}; letters = L.letters.split('');
   shuffle(); draw();
@@ -104,7 +110,7 @@ function levelDone(skipped) {
   if (G.state !== 'play') return;
   if (!skipped) { score += 50; G.score(score); KQ3D.sfx('levelup'); G.pop('Level clear! +50', null, innerHeight * 0.35, '#bbf7d0'); try { if (window.KQFX) KQFX.celebrate({ power: 0.5 }); } catch (e) {} }
   lvl++;
-  if (lvl >= LEVELS.length) setTimeout(() => G.over({ score, title: 'Word master! 🏗️', lines: ['🔤 All ' + LEVELS.length + ' levels'] }), 900);
+  if (lvl >= LEVELS.length) setTimeout(() => G.over({ score, title: 'Word master! 🏗️', lines: ['🔤 All ' + LEVELS.length + ' levels', cls.icon + ' ' + cls.name] }), 900);
   else G.later(() => { load(); }, 1200);
 }
 reset();

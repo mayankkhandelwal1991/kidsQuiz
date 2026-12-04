@@ -15,37 +15,49 @@
 .ws-w.got { background: #22c55e; color: #fff; text-decoration: line-through; }
 </style>
 </head><body>
-<script src="../threed/kq3d.js?v=0bc296d5"></script>
+<script src="../threed/kq3d.js?v=6283544d"></script>
 <script src="../ads.js?v=e0fe14a3"></script>
 <script>
-/* Word Search — drag across letters to find the hidden words. 3 levels. */
+/* Word Search — drag across letters to find the hidden words. 3 levels, sized by the child's class:
+   LKG/UKG small grids, words only left → right · Class 1 also downwards · Class 2–3 diagonals ·
+   Class 4–5 big grids, words can also go backwards. */
 const THEMES = [
   { icon: '🐾', name: 'Animals', words: [['CAT', '🐱'], ['DOG', '🐶'], ['LION', '🦁'], ['FROG', '🐸'], ['BEAR', '🐻'], ['TIGER', '🐯'], ['ZEBRA', '🦓'], ['PANDA', '🐼'], ['HORSE', '🐴'], ['MONKEY', '🐒'], ['RABBIT', '🐰'], ['TURTLE', '🐢']] },
   { icon: '🍎', name: 'Fruits', words: [['FIG', '🍈'], ['PEAR', '🍐'], ['KIWI', '🥝'], ['LIME', '🍋'], ['MANGO', '🥭'], ['APPLE', '🍎'], ['GRAPE', '🍇'], ['PEACH', '🍑'], ['MELON', '🍉'], ['BANANA', '🍌'], ['CHERRY', '🍒'], ['ORANGE', '🍊']] },
   { icon: '🌈', name: 'Colours', words: [['RED', '🔴'], ['BLUE', '🔵'], ['PINK', '🌸'], ['GOLD', '🥇'], ['GREEN', '🟢'], ['BROWN', '🟤'], ['BLACK', '⚫'], ['WHITE', '⚪'], ['PURPLE', '🟣'], ['ORANGE', '🟠'], ['YELLOW', '🟡'], ['SILVER', '🥈']] },
   { icon: '🏫', name: 'School', words: [['PEN', '🖊️'], ['BAG', '🎒'], ['BOOK', '📚'], ['DESK', '🪑'], ['BELL', '🔔'], ['CHALK', '🧑‍🏫'], ['RULER', '📏'], ['PAINT', '🎨'], ['CLOCK', '⏰'], ['PENCIL', '✏️'], ['CRAYON', '🖍️'], ['ERASER', '🧽']] }
 ];
-const LEVELS = [{ n: 8, words: 5, diag: false }, { n: 9, words: 6, diag: true }, { n: 10, words: 7, diag: true }];
+// per class rank (0 LKG … 6 Class 5): 3 levels of { n: grid size, words, down, diag, back }
+const BY_CLASS = [
+  [{ n: 5, words: 3 }, { n: 6, words: 3 }, { n: 6, words: 4 }],
+  [{ n: 6, words: 3 }, { n: 6, words: 4 }, { n: 7, words: 4, down: true }],
+  [{ n: 7, words: 4, down: true }, { n: 8, words: 5, down: true }, { n: 8, words: 5, down: true }],
+  [{ n: 8, words: 5, down: true }, { n: 9, words: 6, down: true, diag: true }, { n: 10, words: 7, down: true, diag: true }],
+  [{ n: 9, words: 6, down: true, diag: true }, { n: 10, words: 7, down: true, diag: true }, { n: 10, words: 8, down: true, diag: true }],
+  [{ n: 10, words: 7, down: true, diag: true }, { n: 10, words: 8, down: true, diag: true, back: true }, { n: 10, words: 8, down: true, diag: true, back: true }],
+  [{ n: 10, words: 8, down: true, diag: true, back: true }, { n: 10, words: 9, down: true, diag: true, back: true }, { n: 10, words: 10, down: true, diag: true, back: true }]
+];
+let LEVELS = BY_CLASS[3];
 const HL = ['#fca5a5', '#fdba74', '#fde047', '#86efac', '#67e8f9', '#a5b4fc', '#f0abfc'];
 const G = KQ3D.init({
   id: 'word_search', title: 'Word Search', bestKey: 'searchBest', music: true,
   hero: ['🔎', '🔤', '⭐'], colors: ['#2563eb', '#7c3aed'],
-  how: [['👆', 'Drag across letters in a straight line'], ['🔎', 'Find every word in the list below the grid'], ['↘️', 'From level 2, words can go diagonally too!'], ['⏱️', 'Be quick for a time bonus']],
+  how: [['👆', 'Drag across letters in a straight line'], ['🔎', 'Find every word in the list below the grid'], ['🎓', 'Bigger grids as your class goes up: down, diagonal, even backwards!'], ['⏱️', 'Be quick for a time bonus']],
   scoreIcon: '🔎', stars: [200, 330, 420],
-  pick: { label: 'Pick a theme', options: THEMES },
-  onReset: (t) => reset(t)
+  picks: [KQ3D.classPick(), { key: 't', label: 'Theme', ask: 'Pick a theme', options: THEMES }], stepPicks: true,
+  onReset: (c, ch) => reset(ch.t, ch.cls)
 });
 const box = document.createElement('div'); box.className = 'ws'; G.scene.appendChild(box);
-let theme, lvl, score, grid, place, found, cell, sel, t0;
+let theme, cls, lvl, score, grid, place, found, cell, sel, t0;
 function say(t) {
   try { if (localStorage.getItem('kq_muted') === '1') return; } catch (e) {}
   try { if (window.Android && Android.speak) { Android.speak(t, 'en'); return; } } catch (e) {}
   try { const u = new SpeechSynthesisUtterance(t.toLowerCase()); u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
-function reset(t) { theme = t || THEMES[0]; lvl = 0; score = 0; G.score(0); build(); }
+function reset(t, c) { theme = t || THEMES[0]; cls = c || KQ3D.CLASSES[2]; LEVELS = BY_CLASS[KQ3D.clsRank(cls.value)]; lvl = 0; score = 0; G.score(0); build(); }
 function build() {
   const L = LEVELS[lvl], N = L.n;
-  const dirs = [[1, 0], [0, 1]].concat(L.diag ? [[1, 1], [1, -1]] : []);
+  const dirs = [[1, 0]].concat(L.down ? [[0, 1]] : [], L.diag ? [[1, 1], [1, -1]] : [], L.back ? [[-1, 0], [0, -1], [-1, -1], [-1, 1]] : []);
   let tries = 0;
   do {
     grid = Array.from({ length: N }, () => Array(N).fill('')); place = [];
@@ -110,7 +122,7 @@ function check(s) {
     score += 30 + bonus; G.score(score); KQ3D.sfx('levelup'); G.pop('All found! +' + (30 + bonus), null, innerHeight * 0.35, '#bbf7d0');
     try { if (window.KQFX) KQFX.celebrate({ power: 0.5 }); } catch (e) {}
     lvl++;
-    if (lvl >= LEVELS.length) setTimeout(() => G.over({ score, title: 'Super searcher! 🔎', lines: [theme.icon + ' ' + theme.name, '🔤 ' + place.length + ' words in the last grid'] }), 1000);
+    if (lvl >= LEVELS.length) setTimeout(() => G.over({ score, title: 'Super searcher! 🔎', lines: [theme.icon + ' ' + theme.name, cls.icon + ' ' + cls.name, '🔤 ' + place.length + ' words in the last grid'] }), 1000);
     else G.later(() => { build(); }, 1300);
   }
 }

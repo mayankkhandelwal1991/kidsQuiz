@@ -21,38 +21,41 @@
 .qm-streak { color: #fde047; font-weight: 800; min-height: 26px; }
 </style>
 </head><body>
-<script src="../threed/kq3d.js?v=0bc296d5"></script>
+<script src="../threed/kq3d.js?v=6283544d"></script>
 <script src="../ads.js?v=e0fe14a3"></script>
 <script>
-/* Quick Math — 60 seconds of sums. Right answers fly the rocket to the moon. */
+/* Quick Math — 60 seconds of sums. Right answers fly the rocket to the moon.
+   Numbers by the child's class: LKG adds up to 5, Class 5 works with hundreds and big tables;
+   they still grow every 5 right answers, up to the class's top level. */
 const MODES = [{ icon: '➕', name: 'Add', ops: ['+'] }, { icon: '➖', name: 'Subtract', ops: ['-'] }, { icon: '✖️', name: 'Times', ops: ['×'] }, { icon: '🎲', name: 'Mix', ops: ['+', '-', '×', '÷'] }];
 const COLS = ['#f43f5e', '#f59e0b', '#06b6d4', '#8b5cf6'];
 const TIME = 60;
 const G = KQ3D.init({
   id: 'quick_math', title: 'Quick Math', bestKey: 'mathBest', music: true,
   hero: ['🚀', '➕', '🌙'], colors: ['#4338ca', '#0ea5e9'],
-  how: [['🔢', 'Solve the sum and tap the right answer'], ['🚀', 'Every right answer flies the rocket up'], ['🔥', '5 in a row = streak bonus!'], ['⏱️', 'You have 60 seconds — numbers grow as you go']],
+  how: [['🔢', 'Solve the sum and tap the right answer'], ['🚀', 'Every right answer flies the rocket up'], ['🔥', '5 in a row = streak bonus!'], ['⏱️', '60 seconds — numbers fit your class and grow as you go']],
   scoreIcon: '🚀', stars: [100, 220, 350],
   hud: [{ id: 'time', icon: '⏱️' }],
-  pick: { label: 'Pick a sum type', options: MODES },
-  onReset: (m) => reset(m)
+  picks: [KQ3D.classPick(), { key: 'm', label: 'Sum type', ask: 'Pick a sum type', options: MODES }], stepPicks: true,
+  onReset: (c, ch) => reset(ch.m, ch.cls)
 });
 const box = document.createElement('div'); box.className = 'qm'; G.scene.appendChild(box);
-let mode, q, score, right, wrong, streak, timeLeft, tick, timer, lock;
+let mode, cls, base, cap, q, score, right, wrong, streak, timeLeft, tick, timer, lock;
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-function reset(m) {
-  mode = m || MODES[0]; score = 0; right = 0; wrong = 0; streak = 0; timeLeft = TIME; tick = TIME; G.score(0); G.hudSet('time', TIME);
+function reset(m, c) {
+  mode = m || MODES[0]; cls = c || KQ3D.CLASSES[2];
+  const rk = KQ3D.clsRank(cls.value); base = [0, 0, 1, 2, 3, 4, 5][rk]; cap = [1, 2, 3, 4, 5, 6, 6][rk]; score = 0; right = 0; wrong = 0; streak = 0; timeLeft = TIME; tick = TIME; G.score(0); G.hudSet('time', TIME);
   box.innerHTML = '<div class="qm-track" id="qmT"><img class="qm-moon" src="' + KQ3D.emojiFile('🌙') + '" alt=""><img class="qm-rocket" id="qmR" src="' + KQ3D.emojiFile('🚀') + '" alt="" style="bottom:6px;transform:rotate(-45deg)"></div>' +
     '<div class="qm-main"><div class="qm-time"><i id="qmTi" style="width:100%"></i></div><div id="qmQ"></div><div class="qm-opts" id="qmO"></div><div class="qm-streak" id="qmS"></div></div>';
   clearInterval(timer); timer = setInterval(step, 100); next();
 }
 function make() {
-  const lvl = Math.min(4, Math.floor(right / 5)), op = mode.ops[Math.floor(Math.random() * mode.ops.length)];
+  const lvl = Math.min(cap, base + Math.floor(right / 5)), op = mode.ops[Math.floor(Math.random() * mode.ops.length)];
   let a, b, ans;
-  if (op === '+') { const m = [9, 15, 30, 60, 99][lvl]; a = rnd(1, m); b = rnd(1, m); ans = a + b; }
-  else if (op === '-') { const m = [10, 20, 40, 70, 99][lvl]; a = rnd(2, m); b = rnd(1, a - 1); ans = a - b; }
-  else if (op === '×') { const m = [3, 5, 6, 9, 12][lvl]; a = rnd(1, m); b = rnd(1, 10); ans = a * b; }
-  else { const m = [3, 5, 6, 9, 10][lvl]; b = rnd(1, m); ans = rnd(1, 10); a = b * ans; }
+  if (op === '+') { const m = [5, 9, 20, 50, 99, 250, 999][lvl]; a = rnd(1, m); b = rnd(1, m); ans = a + b; }
+  else if (op === '-') { const m = [5, 10, 20, 50, 99, 300, 999][lvl]; a = rnd(2, m); b = rnd(1, a - 1); ans = a - b; }
+  else if (op === '×') { const m = [2, 3, 5, 10, 12, 15, 25][lvl]; a = rnd(lvl >= 4 ? 2 : 1, m); b = rnd(lvl >= 4 ? 2 : 1, lvl >= 4 ? 12 : 10); ans = a * b; }
+  else { const m = [2, 3, 5, 10, 12, 12, 15][lvl]; b = rnd(lvl >= 4 ? 2 : 1, m); ans = rnd(1, lvl >= 4 ? 12 : 10); a = b * ans; }
   const opts = new Set([ans]);
   while (opts.size < 4) { const d = ans + (Math.random() < 0.5 ? -1 : 1) * rnd(1, Math.max(3, Math.round(ans * 0.25))); if (d >= 0) opts.add(d); }
   return { a, b, op, ans, opts: [...opts].sort(() => Math.random() - 0.5) };

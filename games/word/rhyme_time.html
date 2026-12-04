@@ -23,13 +23,23 @@
 @keyframes wwPop { 50% { transform: scale(1.08); } } @keyframes wwShake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 </style>
 </head><body>
-<script src="../threed/kq3d.js?v=0bc296d5"></script>
+<script src="../threed/kq3d.js?v=6283544d"></script>
 <script src="../ads.js?v=e0fe14a3"></script>
 <script>
-/* Word Wizard — rhymes, same-meaning words and opposites. 10 rounds. */
+/* Word Wizard — rhymes, same-meaning words and opposites. 10 rounds.
+   By the child's class: LKG/UKG 3 choices with pictures · Class 1–2 4 choices with pictures ·
+   Class 3 half harder words · Class 4–5 harder words (enormous / huge, ancient ↔ modern,
+   laugh / half), no pictures. */
 const RHYMES = [['cat', '🐱', 'hat', '🎩'], ['dog', '🐶', 'frog', '🐸'], ['bee', '🐝', 'tree', '🌳'], ['car', '🚗', 'star', '⭐'], ['cake', '🎂', 'snake', '🐍'], ['moon', '🌙', 'spoon', '🥄'], ['king', '👑', 'ring', '💍'], ['bear', '🐻', 'pear', '🍐'], ['goat', '🐐', 'boat', '⛵'], ['house', '🏠', 'mouse', '🐭'], ['bell', '🔔', 'shell', '🐚'], ['rain', '🌧️', 'train', '🚂'], ['fox', '🦊', 'box', '📦'], ['sock', '🧦', 'clock', '⏰'], ['bed', '🛏️', 'bread', '🍞'], ['mug', '☕', 'bug', '🐛'], ['kite', '🪁', 'light', '💡'], ['fish', '🐟', 'dish', '🍽️']];
 const SAME = [['big', 'large'], ['small', 'tiny'], ['happy', 'glad'], ['fast', 'quick'], ['begin', 'start'], ['shut', 'close'], ['smart', 'clever'], ['scared', 'afraid'], ['pretty', 'lovely'], ['angry', 'cross'], ['jump', 'leap'], ['look', 'see'], ['shout', 'yell'], ['end', 'finish'], ['sick', 'ill'], ['gift', 'present'], ['kind', 'nice'], ['chat', 'talk']];
 const OPP = [['hot', 'cold', '🔥', '🧊'], ['big', 'small', '🐘', '🐭'], ['up', 'down', '⬆️', '⬇️'], ['happy', 'sad', '😀', '😢'], ['fast', 'slow', '🐇', '🐢'], ['day', 'night', '☀️', '🌙'], ['open', 'shut', null, null], ['tall', 'short', '🦒', '🐁'], ['full', 'empty', null, null], ['wet', 'dry', '💧', '🏜️'], ['old', 'new', null, null], ['in', 'out', null, null], ['push', 'pull', null, null], ['hard', 'soft', '🪨', '🧸'], ['loud', 'quiet', '📢', '🤫'], ['first', 'last', '🥇', null]];
+// harder words for Class 3–5 (no pictures)
+const RHYMES_HARD = [['blue', 'shoe'], ['eight', 'plate'], ['phone', 'bone'], ['laugh', 'half'], ['tough', 'stuff'], ['weigh', 'play'], ['caught', 'taught'], ['know', 'slow'],
+  ['heart', 'start'], ['ghost', 'toast'], ['flower', 'tower'], ['cough', 'off'], ['thumb', 'drum'], ['climb', 'time'], ['school', 'pool'], ['juice', 'goose']];   // every pair a different sound
+const SAME_HARD = [['enormous', 'huge'], ['difficult', 'hard'], ['silent', 'quiet'], ['rapid', 'swift'], ['wealthy', 'rich'], ['ancient', 'old'], ['repair', 'fix'], ['purchase', 'buy'],
+  ['assist', 'help'], ['correct', 'right'], ['weep', 'cry'], ['tidy', 'neat'], ['timid', 'shy'], ['fortunate', 'lucky'], ['brave', 'bold'], ['gather', 'collect'], ['tired', 'weary'], ['error', 'mistake']];
+const OPP_HARD = [['ancient', 'modern'], ['generous', 'selfish'], ['victory', 'defeat'], ['arrive', 'depart'], ['narrow', 'wide'], ['shallow', 'deep'], ['rough', 'smooth'], ['polite', 'rude'],
+  ['accept', 'refuse'], ['increase', 'decrease'], ['entrance', 'exit'], ['present', 'absent'], ['visible', 'invisible'], ['remember', 'forget'], ['strong', 'weak'], ['expensive', 'cheap'], ['awake', 'asleep'], ['borrow', 'lend']];
 const MODES = [{ icon: '🎵', name: 'Rhymes', key: 'r' }, { icon: '🤝', name: 'Same meaning', key: 's' }, { icon: '🔄', name: 'Opposites', key: 'o' }];
 const COLS = ['#f43f5e', '#f59e0b', '#06b6d4', '#8b5cf6'];
 const G = KQ3D.init({
@@ -37,11 +47,11 @@ const G = KQ3D.init({
   hero: ['🧙', '🎵', '✨'], colors: ['#7c3aed', '#c026d3'],
   how: [['🎵', 'Rhymes: find the word that sounds the same at the end'], ['🤝', 'Same meaning: find the word that means the same'], ['🔄', 'Opposites: find the word that means the opposite'], ['⚡', 'Answer fast for bonus points — 10 rounds!']],
   scoreIcon: '✨', stars: [60, 110, 150],
-  pick: { label: 'Pick a spell book', options: MODES },
-  onReset: (m) => reset(m)
+  picks: [KQ3D.classPick(), { key: 'm', label: 'Spell book', ask: 'Pick a spell book', options: MODES }], stepPicks: true,
+  onReset: (c, ch) => reset(ch.m, ch.cls)
 });
 const box = document.createElement('div'); box.className = 'ww'; G.scene.appendChild(box);
-let mode, qs, i, score, results, streak, t0, locked;
+let mode, cls, qs, i, score, results, streak, t0, locked;
 const shuffle = (a) => a.slice().sort(() => Math.random() - 0.5);
 function say(t) {
   try { if (localStorage.getItem('kq_muted') === '1') return; } catch (e) {}
@@ -49,20 +59,32 @@ function say(t) {
   try { const u = new SpeechSynthesisUtterance(t); u.rate = 0.9; u.pitch = 1.15; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
 function build() {
+  const rk = KQ3D.clsRank(cls.value), n = rk <= 1 ? 2 : 3;   // wrong answers per question
+  const hard = rk >= 5 ? 10 : rk === 4 ? 5 : 0;               // how many of the 10 are harder words
+  if (hard) {
+    const HARD = { r: RHYMES_HARD, s: SAME_HARD, o: OPP_HARD }[mode.key], ask = { r: 'Which word rhymes with', s: 'Which word means the same as', o: 'What is the opposite of' }[mode.key];
+    const easy = { r: RHYMES.map((x) => [x[0], x[2]]), s: SAME, o: OPP.map((x) => [x[0], x[1]]) }[mode.key];
+    const list = shuffle(HARD).slice(0, hard).concat(shuffle(easy).slice(0, 10 - hard));
+    return shuffle(list).map((r) => {
+      const others = HARD.concat(easy).filter((x) => x[0] !== r[0] && x[1] !== r[1] && x[0] !== r[1] && x[1] !== r[0]);
+      const wrong = shuffle(others).slice(0, 3).map((x) => ({ w: x[mode.key === 'r' ? 0 : Math.random() < 0.5 ? 0 : 1] }));
+      return { word: r[0], ask: ask + ' “' + r[0] + '”?', right: { w: r[1] }, opts: shuffle([{ w: r[1] }].concat(wrong)) };
+    });
+  }
   if (mode.key === 'r') return shuffle(RHYMES).slice(0, 10).map((r) => {
-    const wrong = shuffle(RHYMES.filter((x) => x !== r)).slice(0, 3).map((x) => ({ w: x[0], e: x[1] }));
+    const wrong = shuffle(RHYMES.filter((x) => x !== r)).slice(0, n).map((x) => ({ w: x[0], e: x[1] }));
     return { word: r[0], pic: r[1], ask: 'Which word rhymes with “' + r[0] + '”?', right: { w: r[2], e: r[3] }, opts: shuffle([{ w: r[2], e: r[3] }].concat(wrong)) };
   });
   if (mode.key === 's') return shuffle(SAME).slice(0, 10).map((r) => {
-    const wrong = shuffle(SAME.filter((x) => x !== r)).slice(0, 3).map((x) => ({ w: x[Math.random() < 0.5 ? 0 : 1] }));
+    const wrong = shuffle(SAME.filter((x) => x !== r)).slice(0, n).map((x) => ({ w: x[Math.random() < 0.5 ? 0 : 1] }));
     return { word: r[0], ask: 'Which word means the same as “' + r[0] + '”?', right: { w: r[1] }, opts: shuffle([{ w: r[1] }].concat(wrong)) };
   });
   return shuffle(OPP).slice(0, 10).map((r) => {
-    const wrong = shuffle(OPP.filter((x) => x !== r)).slice(0, 3).map((x) => ({ w: x[0], e: x[2] }));
+    const wrong = shuffle(OPP.filter((x) => x !== r)).slice(0, n).map((x) => ({ w: x[0], e: x[2] }));
     return { word: r[0], pic: r[2], ask: 'What is the opposite of “' + r[0] + '”?', right: { w: r[1], e: r[3] }, opts: shuffle([{ w: r[1], e: r[3] }].concat(wrong)) };
   });
 }
-function reset(m) { mode = m || MODES[0]; qs = build(); i = 0; score = 0; results = []; streak = 0; G.score(0); show(); }
+function reset(m, c) { mode = m || MODES[0]; cls = c || KQ3D.CLASSES[2]; qs = build(); i = 0; score = 0; results = []; streak = 0; G.score(0); show(); }
 function show() {
   const q = qs[i]; locked = false; t0 = performance.now();
   box.innerHTML = '<div class="ww-top"><img class="ww-wiz" src="' + KQ3D.emojiFile('🧙') + '" alt=""><div class="ww-say">' + q.ask + '</div></div>' +
@@ -89,7 +111,7 @@ function answer(b, o, q) {
 }
 function finish() {
   const right = results.filter(Boolean).length;
-  G.over({ score, title: right >= 9 ? 'Word Wizard! 🧙' : right >= 6 ? 'Great spells!' : 'Keep practising!', lines: ['✅ ' + right + ' / 10 right', mode.icon + ' ' + mode.name] });
+  G.over({ score, title: right >= 9 ? 'Word Wizard! 🧙' : right >= 6 ? 'Great spells!' : 'Keep practising!', lines: ['✅ ' + right + ' / 10 right', mode.icon + ' ' + mode.name, cls.icon + ' ' + cls.name] });
 }
 reset(G.choice);
 </script>

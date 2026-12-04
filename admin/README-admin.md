@@ -261,10 +261,11 @@ Children's app (Play Families): keep messages friendly and useful — no ads or 
 
 ## 📅 Daily auto-post — Instagram Reel + YouTube Short (`admin/social.html`)
 
-Every day — **Mon–Fri 5:30 PM** (12:00 UTC) and **Sat–Sun 10:30 AM** (05:00 UTC) India time, just before
-the kids' peak (after school 6–8 PM, weekend mornings) — the GitHub Actions job
-`.github/workflows/social-daily.yml` runs `tools/social/daily_post.py`:
-A backup run an hour later (6:30 PM / 11:30 AM IST) covers a late, skipped or failed run; it does nothing if today’s post is already done.
+Two posts a day, India time — **morning** (Mon–Fri 7:30 AM, Sat–Sun 10:30 AM) and **evening** (every day 5:30 PM).
+The server's crontab starts them (`tools/social/cron-dispatch.sh`, because GitHub's own schedule runs late);
+the GitHub Actions job `.github/workflows/social-daily.yml` runs `tools/social/daily_post.py`, which posts the
+morning video before 1 PM (log `social/log/<day>`) and the evening one after (`social/log/<day>-pm`).
+The workflow's own `schedule` is a late backup; a run does nothing if that half of the day is already posted.
 
 1. serves this repo on localhost and opens Instagram Studio (`admin/index.html`) in headless
    Chrome, then calls `KQAuto()` → the same quiz Reel as the Studio's **Make video** button

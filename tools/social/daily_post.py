@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Daily auto-post: one quiz Reel / Short on Instagram and YouTube (Mon–Fri 5:30 PM, Sat–Sun 10:30 AM IST).
+"""Daily auto-post: two quiz Reels / Shorts a day on Instagram and YouTube, India time:
+morning (Mon–Fri 7:30 AM, Sat–Sun 10:30 AM) and evening (every day 5:30 PM).
 
 Runs in GitHub Actions (.github/workflows/social-daily.yml). Settings and tokens
 come from Firebase `social/` (admin -> 📅 Auto-post, admin/social.html):
@@ -7,7 +8,7 @@ come from Firebase `social/` (admin -> 📅 Auto-post, admin/social.html):
   socialSecret      {igUser, igToken, igTokenAt, ytClientId, ytClientSecret, ytRefresh}
                     (Firebase rules: nobody can read it; the admin page can only write it)
   social/meta       connected accounts + token dates (shown on the admin page)
-  social/log/<day>  what was posted that day (the admin page shows it)
+  social/log/<day>  the morning post, <day>-pm the evening post (the admin page shows them)
   social/used/<k>   questions already posted (not posted again)
 
 How the video is made: the repo is served on localhost, headless Chrome opens
@@ -368,10 +369,13 @@ def main():
     settings = dict(DEFAULTS, **((db.get('social/settings') if db else None) or {}))
     if not settings.get('enabled') and not force and not dry:
         log('Auto-post is switched off (admin → Auto-post). Nothing to do.'); return
-    # which log slot: today's post (<day>); a manual --force run when today is done -> an extra post (<day>-2, -3 …)
-    slot, extra = day, 0
-    for i in range(0, 12):
-        slot = day if i == 0 else '%s-%d' % (day, i + 1)
+    # two posts a day: a run before 1 PM India time is the morning post (log slot <day>),
+    # a later one the evening post (<day>-pm). A backup run retries only its own half of the day.
+    # A manual --force run when that post is done -> an extra post (<day>-2, -3 …)
+    pm = now.hour >= 13
+    half = 'evening' if pm else 'morning'
+    slots = [day + '-pm' if pm else day] + ['%s-%d' % (day, i) for i in range(2, 13)]
+    for i, slot in enumerate(slots):
         done = (db.get('social/log/' + slot) if db else None) or {}
         want_ig = settings.get('instagram') and not (done.get('ig') or {}).get('ok')
         want_yt = settings.get('youtube') and not (done.get('yt') or {}).get('ok')
@@ -380,14 +384,13 @@ def main():
     else:
         log('Already 12 posts today. Nothing to do.'); return
     if not (want_ig or want_yt) and not dry:
-        log('Already posted today (%s). Run it by hand with "force" ticked to post an extra video.' % day); return
-    if extra:
-        log('➕ Extra post #%d for today (%s)' % (extra + 1, slot))
+        log('Already posted this %s (%s). Run it by hand with "force" ticked to post an extra video.' % (half, slot)); return
+    log('Posting the %s video (%s)' % (half, slot) if not extra else '➕ Extra post #%d for today (%s)' % (extra + 1, slot))
 
     # today's subject and class: walk through the chosen lists so every day is different
     cats = [c for c in settings.get('cats') or DEFAULTS['cats'] if c in CAT_NAME] or DEFAULTS['cats']
     levels = [int(l) for l in (settings.get('levels') or DEFAULTS['levels'])] or DEFAULTS['levels']
-    n = (now.date() - dt.date(2026, 1, 1)).days + extra * 3   # extra posts: another subject/class
+    n = (now.date() - dt.date(2026, 1, 1)).days * 2 + (1 if pm else 0) + extra * 3   # morning and evening: another subject/class; extra posts too
     used = list(((db.get('social/used') if db else None) or {}).values())
     opts = {'cat': cats[n % len(cats)], 'level': levels[(n // len(cats) + n) % len(levels)], 'theme': THEMES[n % len(THEMES)],
             'music': settings.get('music') or 'pop', 'cast': 'squad', 'games': True, 'voice': False,

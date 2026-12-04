@@ -1,7 +1,8 @@
 #!/bin/sh
 # Start the "Daily Reel" GitHub workflow from this server's cron, because GitHub's own
 # schedule for this repo runs hours late or not at all. Same as Actions -> Run workflow.
-# The workflow itself does nothing if today's post is already done.
+# Runs twice a day (morning + 5:30 PM IST); the workflow posts the morning or evening
+# video by the time it runs, and does nothing if that one is already done.
 #
 # Token: a fine-grained GitHub token for this repo with "Actions: Read and write",
 # kept outside the repo in ~/keystores/kidsquiz/gh-dispatch-token (chmod 600).

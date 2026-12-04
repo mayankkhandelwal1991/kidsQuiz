@@ -8,8 +8,8 @@
 <title>Daily auto-post</title>
 <script src="admin-nav.js" defer></script>
 <!--
-  Daily auto-post (admin only): Mon–Fri 5:30 PM and Sat–Sun 10:30 AM India time (kids' peak: after school /
-  weekend mornings) a GitHub Actions job
+  Daily auto-post (admin only): twice a day, India time — morning (Mon–Fri 7:30 AM, Sat–Sun 10:30 AM)
+  and evening (every day 5:30 PM), started by the server's crontab (tools/social/cron-dispatch.sh) — a GitHub Actions job
   (.github/workflows/social-daily.yml -> tools/social/daily_post.py) makes a quiz Reel
   with Instagram Studio and posts it on Instagram (Reel) and YouTube (Short).
   Firebase:
@@ -115,13 +115,13 @@
   }
 
   /* ---------- times (India) ---------- */
-  /* Schedule (.github/workflows/social-daily.yml): Mon–Fri 5:30 PM, Sat–Sun 10:30 AM India time. */
-  const SLOT = (dow) => (dow === 0 || dow === 6 ? [10, 30, '10:30 AM'] : [17, 30, '5:30 PM']);
+  /* Schedule (server crontab, tools/social/cron-dispatch.sh): morning Mon–Fri 7:30 AM, Sat–Sun 10:30 AM;
+     evening every day 5:30 PM India time. Log: social/log/<day> = morning, <day>-pm = evening. */
+  const SLOTS = (dow) => [(dow === 0 || dow === 6 ? [10, 30, '10:30 AM', ''] : [7, 30, '7:30 AM', '']), [17, 30, '5:30 PM', '-pm']];
   function nextRun() {
-    const now = new Date(), ist = new Date(now.getTime() + (330 + now.getTimezoneOffset()) * 60000);
-    const t = SLOT(ist.getDay()), todayDone = (LOG[istDay(0)] || {}).at, mins = ist.getHours() * 60 + ist.getMinutes();
-    if (!todayDone && mins < t[0] * 60 + t[1] + 30) return 'today at ' + t[2];
-    return 'tomorrow at ' + SLOT((ist.getDay() + 1) % 7)[2];
+    const now = new Date(), ist = new Date(now.getTime() + (330 + now.getTimezoneOffset()) * 60000), mins = ist.getHours() * 60 + ist.getMinutes();
+    for (const t of SLOTS(ist.getDay())) if (!(LOG[istDay(0) + t[3]] || {}).at && mins < t[0] * 60 + t[1] + 30) return 'today at ' + t[2];
+    return 'tomorrow at ' + SLOTS((ist.getDay() + 1) % 7)[0][2];
   }
   function istDay(off) { const d = new Date(Date.now() + 330 * 60000 + off * 86400000); return d.toISOString().slice(0, 10); }
   const when = (ms) => ms ? new Date(ms).toLocaleString([], { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '—';
@@ -134,9 +134,9 @@
     const igExp = META.igTokenExp ? Math.round((META.igTokenExp - Date.now()) / 86400000) : null;
     $app.innerHTML =
       '<div class="card"><div class="hero"><button type="button" class="sw' + (S.enabled ? ' on' : '') + '" id="onoff" aria-label="Auto-post on or off"></button>' +
-        '<div class="txt"><div class="big">' + (S.enabled ? 'On — posts every day (weekdays 5:30 PM · weekends 10:30 AM)' : 'Off') + '</div>' +
-        '<div class="muted">' + (S.enabled ? 'Next post: ' + nextRun() + ' (India time) · ' + [S.instagram && '📸 Instagram Reel', S.youtube && '▶️ YouTube Short'].filter(Boolean).join(' + ') : 'Switch on to post one quiz video every day (weekdays 5:30 PM, weekends 10:30 AM India time).') + '</div>' +
-        '<div class="small muted" style="margin-top:4px">Times picked for kids and parents: weekdays just before the after-school peak (6–8 PM), weekends before the morning peak (10:30 AM–1 PM). GitHub can start the job late or skip it: a backup run an hour later posts if the first one did not.</div></div></div></div>' +
+        '<div class="txt"><div class="big">' + (S.enabled ? 'On — 2 posts a day (morning: weekdays 7:30 AM · weekends 10:30 AM; evening: 5:30 PM)' : 'Off') + '</div>' +
+        '<div class="muted">' + (S.enabled ? 'Next post: ' + nextRun() + ' (India time) · ' + [S.instagram && '📸 Instagram Reel', S.youtube && '▶️ YouTube Short'].filter(Boolean).join(' + ') : 'Switch on to post two quiz videos every day (morning and 5:30 PM, India time).') + '</div>' +
+        '<div class="small muted" style="margin-top:4px">Times picked for kids and parents: before school (weekdays) or the weekend-morning peak, and just before the after-school peak (6–8 PM). This server starts both runs; the GitHub timer is a late backup for the evening one.</div></div></div></div>' +
 
       '<div class="card"><h2>🎬 What to post</h2><p class="muted small" style="margin:0">Each day: one quiz Reel made by Instagram Studio (question → countdown → answer → games → “Download free”). Subjects and classes take turns, and a question is never posted twice.</p>' +
         '<span class="lbl">Post on</span>' + chips('plat', [['instagram', '📸 Instagram (Reel)'], ['youtube', '▶️ YouTube (Short)']], (v) => S[v]) +
@@ -168,12 +168,13 @@
   }
 
   function history() {
-    const days = Object.keys(LOG).sort((a, b) => (b.slice(0, 10).localeCompare(a.slice(0, 10)) || (+(b.slice(11)) || 1) - (+(a.slice(11)) || 1)));
+    const rank = (k) => { const x = k.slice(11); return !x ? 0 : x === 'pm' ? 1 : +x || 9; };   // morning, evening, extras
+    const days = Object.keys(LOG).sort((a, b) => (b.slice(0, 10).localeCompare(a.slice(0, 10)) || rank(b) - rank(a)));
     if (!days.length) return '<p class="muted">Nothing posted yet.</p>';
     const cell = (p, label) => !p ? '<span class="muted">—</span>' : p.ok ? '<a href="' + esc(p.link || '#') + '" target="_blank" rel="noopener" class="good">✅ ' + label + '</a>' + (p.privacy && p.privacy !== 'public' ? ' <span class="bad">(' + esc(p.privacy) + ')</span>' : '') : '<span class="bad" title="' + esc(p.err) + '">❌ ' + esc(String(p.err || 'failed').slice(0, 90)) + '</span>';
     return '<div class="scroll"><table><tr><th>Day</th><th>Question</th><th>Instagram</th><th>YouTube</th></tr>' + days.map((d) => {
       const r = LOG[d] || {}, v = r.video || {}, lv = (LEVELS.find((l) => l[0] === v.level) || [0, ''])[1];
-      const nth = d.length > 10 ? ' <span class="muted small">#' + esc(d.slice(11)) + '</span>' : '';   // <day>-2: an extra post that day
+      const nth = d.slice(11) === 'pm' ? ' <span class="muted small">🌙 evening</span>' : d.length > 10 ? ' <span class="muted small">#' + esc(d.slice(11)) + '</span>' : '';   // <day>-pm: evening; <day>-2: an extra post
       return '<tr><td style="white-space:nowrap">' + esc(new Date(d.slice(0, 10) + 'T12:00:00').toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })) + nth + '</td>' +
         '<td>' + esc(v.q || '') + '<div class="small muted">' + esc((CATS[v.cat] || v.cat || '') + (lv ? ' · ' + lv : '') + (v.a ? ' · answer: ' + v.a : '')) + '</div></td>' +
         '<td>' + cell(r.ig, 'Reel') + '</td><td>' + cell(r.yt, 'Short') + '</td></tr>';

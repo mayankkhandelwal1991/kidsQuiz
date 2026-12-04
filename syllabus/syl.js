@@ -24,7 +24,7 @@
       { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'I Care 3 · Environmental Studies', f: 'data/c3-evs.js?v=5aa34624', lf: 'data/c3-evs-learn.js?v=9a406c00' },
       { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'Communicate with Cambridge 3', f: 'data/c3-english.js?v=998c1646', lf: 'data/c3-english-learn.js?v=1572f5ec' },
       { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Grammar Gear 3', f: 'data/c3-grammar.js?v=f3918cab', lf: 'data/c3-grammar-learn.js?v=91c41a91' },
-      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'वितान हिंदी पाठमाला', lang: 'hi-IN', f: 'data/c3-hindi.js?v=45d2dd1b' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'वितान हिंदी पाठमाला', lang: 'hi-IN', f: 'data/c3-hindi.js?v=45d2dd1b', lf: 'data/c3-hindi-learn.js?v=432badaa' },
       { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'व्याकरण संबोध 3', lang: 'hi-IN', f: 'data/c3-vyakaran.js?v=7a412974', lf: 'data/c3-vyakaran-learn.js?v=6202f188' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: "Let's Decode 3", f: 'data/c3-computer.js?v=f6c1543d', lf: 'data/c3-computer-learn.js?v=7b7577f1' }
     ]

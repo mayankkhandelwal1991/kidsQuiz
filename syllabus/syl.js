@@ -38,6 +38,13 @@
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'सामान्य पाठ्यक्रम · मात्राएँ, पाठ, व्याकरण', lang: 'hi-IN', f: 'data/c1-hindi.js?v=49d6a2da' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer basics', f: 'data/c1-computer.js?v=861eba03' }
     ],
+    2: [
+      { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'General syllabus · CBSE Class 2 topics', f: 'data/c2-maths.js?v=682b9916' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'General syllabus · reading and grammar', f: 'data/c2-english.js?v=65289052' },
+      { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'General syllabus · CBSE Class 2 topics', f: 'data/c2-evs.js?v=fa6f25ac' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'सामान्य पाठ्यक्रम · पाठ और व्याकरण', lang: 'hi-IN', f: 'data/c2-hindi.js?v=e6bc79f6' },
+      { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer basics', f: 'data/c2-computer.js?v=4acbf443' }
+    ],
     3: [
       { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: "'I Did It' Mathematics 3", f: 'data/c3-maths.js?v=dbd2f327', lf: 'data/c3-maths-learn.js?v=9baeb5f8' },
       { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'I Care 3 · Environmental Studies', f: 'data/c3-evs.js?v=5aa34624', lf: 'data/c3-evs-learn.js?v=9a406c00' },

@@ -936,7 +936,7 @@ function editGuestName() {
   kqAskName({ canCancel: true, title: 'Change your name' }).then(function (n) { if (n) renderHomeProfile(); });
 }
 /* The Syllabus tile shows for the classes that have their school books (syllabus/syl.js SUBJECTS) */
-const SYL_CLASSES = [0, -1, 1, 3];
+const SYL_CLASSES = [0, -1, 1, 2, 3];
 function renderSylTile() {
   const t = document.getElementById('hmSyl'); if (!t) return;
   let l = null; try { l = parseInt(localStorage.getItem('kq_last_class'), 10); } catch (e) {}

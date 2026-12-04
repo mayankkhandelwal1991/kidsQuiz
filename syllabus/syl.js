@@ -21,7 +21,7 @@
       { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: "'I Did It' Mathematics 3", f: 'data/c3-maths.js?v=f9d3b5b0' },
       { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'I Care 3 · Environmental Studies', f: 'data/c3-evs.js?v=5aa34624' },
       { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'Communicate with Cambridge 3' },
-      { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Grammar Gear 3' },
+      { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Grammar Gear 3', f: 'data/c3-grammar.js?v=ca2e2eac' },
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'वितान हिंदी पाठमाला', lang: 'hi-IN' },
       { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'व्याकरण संबोध 3', lang: 'hi-IN' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: "Let's Decode 3" }

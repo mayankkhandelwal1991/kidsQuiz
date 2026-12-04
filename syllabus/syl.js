@@ -6,6 +6,7 @@
    when it is opened; that file calls SYL.book({...}):
      { cls: 3, id: 'maths', ch: [ { n: 1, t: 'Numbers up to 10000', ex: [ EX, EX, EX ] } ],
        units: [ { t: 'Unit Test 1', s: 'Chapters 1–6', from: [1,2,3,4,5,6], n: 12 } ] }
+   lf: the subject's lessons file (learn.js has its format: cards, solved examples, ways, games, home activities).
    A chapter can have kind: 'Poem' (shown instead of "Chapter n") and lbl: the badge (default n).
    EX = { t: 'Place value', q: [ ITEM… ], keep: 1 (questions in this order, e.g. a story) }   or   { t: …, g: function () { return ITEM; }, n: 8 }
    ITEM = [question, right answer, wrong, wrong, …]   (the choices are shuffled)
@@ -19,7 +20,7 @@
   // f: the data file (a literal path, so tools/bump-assets.py keeps its ?v= fresh); none = coming soon. lang: speech + font. Order = order on the page.
   var SUBJECTS = {
     3: [
-      { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: "'I Did It' Mathematics 3", f: 'data/c3-maths.js?v=f9d3b5b0' },
+      { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: "'I Did It' Mathematics 3", f: 'data/c3-maths.js?v=dbd2f327', lf: 'data/c3-maths-learn.js?v=9baeb5f8' },
       { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'I Care 3 · Environmental Studies', f: 'data/c3-evs.js?v=5aa34624' },
       { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'Communicate with Cambridge 3', f: 'data/c3-english.js?v=998c1646' },
       { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Grammar Gear 3', f: 'data/c3-grammar.js?v=f3918cab' },
@@ -40,13 +41,17 @@
     var k = key(c, s);
     if (books[k]) return Promise.resolve(books[k]);
     var sub = subject(c, s); if (!sub || !sub.f) return Promise.resolve(null);
-    return new Promise(function (res) {
-      var el = document.createElement('script');
-      el.src = ROOT + sub.f;
-      el.onload = function () { res(books[k] || null); };
-      el.onerror = function () { res(null); };
-      document.head.appendChild(el);
-    });
+    function js(f) {
+      return new Promise(function (res) {
+        var el = document.createElement('script');
+        el.src = ROOT + f;
+        el.onload = function () { res(true); };
+        el.onerror = function () { res(false); };
+        document.head.appendChild(el);
+      });
+    }
+    // the chapters, then the lessons (lf: "learn the chapter" pages, if the subject has them)
+    return js(sub.f).then(function () { return sub.lf && books[k] ? js(sub.lf) : null; }).then(function () { return books[k] || null; });
   }
 
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }

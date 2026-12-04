@@ -52,7 +52,8 @@
 <script src="../quiz-shared.js?v=c23ea914"></script>
 <script src="../emoji-images.js?v=9a1b29d8"></script>
 <script src="../activities/kq-act.js?v=a5691488"></script>
-<script src="syl.js?v=4b1bc716"></script>
+<script src="syl.js?v=42ebcd8c"></script>
+<script src="learn.js?v=a87319e1"></script>
 <script>
 (function () {
   'use strict';
@@ -85,6 +86,7 @@
       const ch = bk.ch.filter((c) => String(c.n) === p[2])[0];
       if (!ch) return chapters(sub, bk);
       if (p.length === 3) return chapter(sub, bk, ch);
+      if (isNaN(+p[3])) { if (!SYLL.open(lctx(sub, ch), p.slice(3))) chapter(sub, bk, ch); return; }
       return play(sub, bk, ch, +p[3]);
     });
   }
@@ -145,11 +147,18 @@
     $app.querySelectorAll('[data-h]').forEach((b) => b.onclick = () => { A.sfx.tap(); go(b.dataset.h); });
   }
 
-  /* 3. One chapter's exercises */
+  // what learn.js needs for a chapter's lesson pages
+  function lctx(sub, ch) {
+    const base = cls + '/' + sub.id + '/' + ch.n, L = SYLL.get(cls, sub.id);
+    return { $app: $app, sub: sub, ch: ch, cls: cls, base: base, les: L && L[ch.n], go: go, up: () => go(base) };
+  }
+
+  /* 3. One chapter: learn it (lessons, if any), then its exercises */
   function chapter(sub, bk, ch) {
     const base = cls + '/' + sub.id + '/' + ch.n;
     const h = '<div class="kqa-card kqa-pop"><span class="from">' + A.esc(ch.kind || chNo(ch.n)) + '</span><h2>' + A.esc(ch.t) + '</h2>' +
-      (ch.note ? '<p class="kqa-note">' + A.esc(ch.note) + '</p>' : '') + '</div><div class="chs">' +
+      (ch.note ? '<p class="kqa-note">' + A.esc(ch.note) + '</p>' : '') + '</div>' + SYLL.hub(lctx(sub, ch)) +
+      (SYLL.get(cls, sub.id) ? '<div class="hd">📝 ' + L('Exercises', 'अभ्यास') + '</div>' : '') + '<div class="chs">' +
       ch.ex.map((e, i) => {
         const st = SYL.stars(base + '/' + i);
         return '<button class="ch" data-h="' + base + '/' + i + '" style="--a:' + sub.a + ';--b:' + sub.b + '"><span class="no">' + (i + 1) + '</span>' +

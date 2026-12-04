@@ -485,6 +485,136 @@
     } }
   ];
 
+  /* ---------- book-style practice: fill in the blanks, true or false (every chapter) ---------- */
+  var TF = function (l) { return l.map(function (x) { return { q: 'True or false? ' + x[0], a: x[1] ? 'True' : 'False', w: [x[1] ? 'False' : 'True'], tip: x[2] || '' }; }); };
+  [
+    [ch1, [
+      ['10 hundreds = 1 ____', 'thousand', 'hundred', 'ten', 'ten thousand'], ['The place value of 7 in 4,723 is ____', '700', '7', '70', '7,000'],
+      ['The face value of 5 in 5,281 is ____', '5', '5,000', '500', '50'], ['3,000 + 400 + 6 = ____', '3,406', '3,460', '3,046', '346'],
+      ['The number just after 6,999 is ____', '7,000', '6,998', '6,000', '7,999'], ['The number just before 5,000 is ____', '4,999', '5,001', '4,000', '4,990'],
+      ['8,420 ____ 8,402 (>, < or =)', '>', '<', '='], ['The smallest 4-digit number made from 3, 0, 7, 1 is ____', '1,037', '0,137', '1,307', '7,310'],
+      ['5 thousands 2 tens = ____', '5,020', '5,200', '520', '5,002'], ['Two thousand sixty is written as ____', '2,060', '2,600', '2,006', '20,060'],
+      ['47 rounded to the nearest ten is ____', '50', '40', '45', '100'], ['In Roman numerals, 9 is written as ____', 'IX', 'XI', 'VIIII', 'IIX']
+    ], [
+      ['A 4-digit number is always bigger than a 3-digit number.', 1], ['The smallest 4-digit number is 1,111.', 0, 'It is 1,000.'], ['In 6,305 the digit 0 is in the tens place.', 1],
+      ['9,999 + 1 = 10,000.', 1], ['3,708 is an even number.', 1], ['The place value of 0 is always 0.', 1], ['4,560 comes just after 4,561.', 0, '4,560 comes just before.'],
+      ['Ascending order means from biggest to smallest.', 0, 'Ascending means smallest first.'], ['In Roman numerals, X stands for 10.', 1], ['The expanded form of 2,045 is 2000 + 40 + 5.', 1]
+    ]],
+    [ch2, [
+      ['The answer of an addition is called the ____', 'sum', 'difference', 'product', 'quotient'], ['345 + 0 = ____', '345', '0', '3,450', '346'],
+      ['26 + 48 = 48 + ____', '26', '48', '74', '0'], ['400 + 500 = ____', '900', '9,000', '450', '800'],
+      ['2,000 + 3,000 = ____', '5,000', '500', '50,000', '6,000'], ['When the ones add up to 10 or more, we ____ to the tens.', 'carry', 'borrow', 'divide', 'multiply'],
+      ['1,234 + 1,111 = ____', '2,345', '2,335', '1,345', '2,445'], ['99 + 1 = ____', '100', '991', '98', '110'],
+      ['The words "in all" and "altogether" tell us to ____', 'add', 'subtract', 'divide', 'stop'], ['398 + 205 is about ____ (estimate)', '600', '500', '700', '400']
+    ], [
+      ['Changing the order of numbers changes their sum.', 0, '4 + 9 = 9 + 4.'], ['Adding 0 to a number gives the same number.', 1], ['567 + 233 = 800.', 1],
+      ['We always start adding from the thousands.', 0, 'We start from the ones.'], ['A carried 1 is added to the next place.', 1], ['250 + 250 = 5,000.', 0, '250 + 250 = 500.'],
+      ['We can check addition by subtraction.', 1], ['1,000 + 1,000 + 1,000 = 3,000.', 1]
+    ]],
+    [ch3, [
+      ['The answer of a subtraction is called the ____', 'difference', 'sum', 'product', 'remainder'], ['567 − 0 = ____', '567', '0', '566', '5,670'],
+      ['789 − 789 = ____', '0', '789', '1', '1,578'], ['800 − 300 = ____', '500', '1,100', '5,000', '400'],
+      ['When the top digit is smaller, we ____ from the next place.', 'borrow', 'carry', 'add', 'multiply'], ['1 ten = ____ ones', '10', '1', '100', '9'],
+      ['To check 52 − 27 = 25, we add 25 + ____', '27', '52', '25', '0'], ['5,000 − 1 = ____', '4,999', '4,000', '5,001', '4,099'],
+      ['"How many are left?" tells us to ____', 'subtract', 'add', 'multiply', 'carry'], ['700 − ____ = 450', '250', '350', '1,150', '150']
+    ], [
+      ['A number minus itself is 0.', 1], ['Subtracting 0 from a number gives 0.', 0, 'It gives the same number.'], ['600 − 250 = 350.', 1],
+      ['When we borrow 1 ten, we get 10 ones.', 1], ['In subtraction, the smaller number is written on top.', 0, 'The bigger number goes on top.'],
+      ['1,000 − 1 = 999.', 1], ['Difference + smaller number = bigger number.', 1], ['9 − 4 is the same as 4 − 9.', 0]
+    ]],
+    [ch4, [
+      ['The answer of a multiplication is called the ____', 'product', 'sum', 'quotient', 'difference'], ['5 + 5 + 5 + 5 = 4 × ____', '5', '4', '20', '9'],
+      ['Any number × 0 = ____', '0', 'the same number', '1', '10'], ['Any number × 1 = ____', 'the same number', '0', '1', '10'],
+      ['7 × 8 = 8 × ____', '7', '8', '56', '15'], ['36 × 10 = ____', '360', '3,600', '46', '36'],
+      ['12 × 100 = ____', '1,200', '120', '12,000', '112'], ['3 rows of 6 chairs = ____ chairs', '18', '9', '36', '63'],
+      ['9 × 6 = ____', '54', '45', '56', '63'], ['25 × 4 = ____', '100', '29', '80', '125']
+    ], [
+      ['3 × 4 means 4 + 4 + 4.', 1], ['Any number multiplied by 0 is the number itself.', 0, 'The answer is 0.'], ['6 × 7 = 7 × 6.', 1],
+      ['To multiply by 10, put a zero at the end.', 1], ['8 × 9 = 63.', 0, '8 × 9 = 72.'], ['All answers in the table of 5 end in 0 or 5.', 1],
+      ['The table of 2 has only even numbers.', 1], ['45 × 2 = 80.', 0, '45 × 2 = 90.']
+    ]],
+    [ch5, [
+      ['In 20 ÷ 4 = 5, the number 4 is the ____', 'divisor', 'dividend', 'quotient', 'remainder'], ['In 20 ÷ 4 = 5, the number 5 is the ____', 'quotient', 'divisor', 'dividend', 'product'],
+      ['In 20 ÷ 4 = 5, the number 20 is the ____', 'dividend', 'divisor', 'quotient', 'remainder'], ['15 ÷ 1 = ____', '15', '1', '0', '16'],
+      ['15 ÷ 15 = ____', '1', '0', '15', '30'], ['0 ÷ 9 = ____', '0', '9', '1', '90'],
+      ['The remainder is always ____ than the divisor.', 'smaller', 'bigger', 'equal to', 'double'], ['If 6 × 7 = 42, then 42 ÷ 6 = ____', '7', '6', '42', '36'],
+      ['80 ÷ 10 = ____', '8', '80', '800', '10'], ['17 ÷ 5 = 3, remainder ____', '2', '3', '5', '1']
+    ], [
+      ['Division is sharing equally.', 1], ['We can divide a number by 0.', 0, 'We can never divide by 0.'], ['24 ÷ 6 = 4.', 1],
+      ['The remainder can be bigger than the divisor.', 0, 'It is always smaller.'], ['Division is the opposite of multiplication.', 1],
+      ['Quotient × divisor + remainder = dividend.', 1], ['50 ÷ 10 = 500.', 0, '50 ÷ 10 = 5.'], ['In long division we start from the ones.', 0, 'We start from the left (biggest place).']
+    ]],
+    [ch6, [
+      ['A fraction is a ____ of a whole.', 'part', 'double', 'group of ten', 'sum'], ['The bottom number of a fraction is the ____', 'denominator', 'numerator', 'quotient', 'divisor'],
+      ['The top number of a fraction is the ____', 'numerator', 'denominator', 'product', 'whole'], ['Two halves make one ____', 'whole', 'quarter', 'third', 'half'],
+      ['4 quarters make ____ whole', '1', '4', '2', '0'], ['Half of 18 is ____', '9', '8', '36', '6'],
+      ['1/3 of 15 is ____', '5', '3', '15', '45'], ['1/4 is also called one ____', 'quarter', 'half', 'third', 'fifth'],
+      ['1/2 ____ 1/4 (>, < or =)', '>', '<', '='], ['3/5 ____ 4/5 (>, < or =)', '<', '>', '=']
+    ], [
+      ['The parts of a fraction must be equal.', 1], ['1/4 is bigger than 1/2.', 0, 'More parts means smaller pieces.'], ['3/3 means one whole.', 1],
+      ['In 2/7, 7 is the numerator.', 0, '7 is the denominator.'], ['Half of 20 is 10.', 1], ['1/3 of 12 is 4.', 1], ['2/5 is more than 4/5.', 0]
+    ]],
+    [ch7, [
+      ['A triangle has ____ sides.', '3', '4', '2', '5'], ['A square has ____ equal sides.', '4', '2', '3', '0'],
+      ['A circle has ____ corners.', '0', '1', '2', '4'], ['A cube has ____ faces.', '6', '4', '8', '12'],
+      ['A cube has ____ edges.', '12', '6', '8', '4'], ['A cube has ____ corners (vertices).', '8', '6', '12', '4'],
+      ['A ball is shaped like a ____', 'sphere', 'cube', 'cone', 'cuboid'], ['A shape that can both roll and slide is a ____', 'cylinder', 'cube', 'sphere', 'cuboid'],
+      ['A straight line standing up is a ____ line.', 'vertical', 'horizontal', 'curved', 'slanting'], ['The face of a cuboid is a ____', 'rectangle', 'circle', 'triangle', 'cone']
+    ], [
+      ['A circle has no corners.', 1], ['A cuboid has 8 faces.', 0, 'It has 6 faces.'], ['A sphere can roll.', 1], ['A cube can roll.', 0, 'It slides.'],
+      ['A rectangle has 4 equal sides.', 0, 'Only opposite sides are equal.'], ['A hexagon has 6 sides.', 1], ['A cone has one flat face.', 1], ['A line segment has two end points.', 1]
+    ]],
+    [ch8, [
+      ['2, 4, 6, 8, ____', '10', '9', '12', '16'], ['5, 10, 15, 20, ____', '25', '30', '21', '24'],
+      ['100, 90, 80, ____', '70', '60', '79', '90'], ['3, 6, 9, 12, ____', '15', '14', '16', '18'],
+      ['The fold line that makes two matching halves is the line of ____', 'symmetry', 'pattern', 'shape', 'number'], ['A square has ____ lines of symmetry.', '4', '1', '2', '0'],
+      ['🔺🔵🔺🔵🔺 ____', '🔵', '🔺', '🟩', '⭐'], ['1, 11, 21, 31, ____', '41', '32', '40', '51']
+    ], [
+      ['The letter A has a line of symmetry.', 1], ['The letter F is symmetrical.', 0], ['A butterfly is symmetrical.', 1],
+      ['In 10, 20, 30, 40 the rule is add 10.', 1], ['Bees make honeycombs with hexagons.', 1], ['A circle has only one line of symmetry.', 0, 'It has very many.']
+    ]],
+    [ch9, [
+      ['1 m = ____ cm', '100', '10', '1,000', '50'], ['1 km = ____ m', '1,000', '100', '10', '10,000'],
+      ['1 kg = ____ g', '1,000', '100', '10', '500'], ['1 L = ____ mL', '1,000', '100', '10', '500'],
+      ['2 m 50 cm = ____ cm', '250', '2,050', '25', '205'], ['3 kg = ____ g', '3,000', '300', '30', '3,100'],
+      ['The length of a pencil is measured in ____', 'cm', 'km', 'kg', 'L'], ['Milk in a jug is measured in ____', 'litres', 'metres', 'kilograms', 'centimetres'],
+      ['Half a kilogram = ____ g', '500', '50', '250', '5,000'], ['When measuring with a ruler, start at ____', '0', '1', '10', 'any number']
+    ], [
+      ['1 m = 100 cm.', 1], ['A watermelon is weighed in grams only.', 0, 'We use kilograms for heavy things.'], ['1 L = 100 mL.', 0, '1 L = 1000 mL.'],
+      ['The heavier side of a balance goes down.', 1], ['Distance between two cities is measured in km.', 1], ['500 g is more than 1 kg.', 0], ['Hand spans are a standard unit.', 0, 'Different people have different hands.']
+    ]],
+    [ch10, [
+      ['1 hour = ____ minutes', '60', '100', '30', '24'], ['1 day = ____ hours', '24', '12', '60', '7'],
+      ['1 week = ____ days', '7', '5', '30', '10'], ['1 year = ____ months', '12', '10', '52', '365'],
+      ['The short hand of a clock shows the ____', 'hour', 'minutes', 'seconds', 'date'], ['When the long hand is on 6, it is ____ past.', 'half', 'quarter', '6 minutes', 'nothing'],
+      ['Quarter past 3 = ____', '3:15', '3:45', '3:30', '2:45'], ['Quarter to 5 = ____', '4:45', '5:15', '5:45', '4:15'],
+      ['A leap year has ____ days.', '366', '365', '360', '364'], ['April has ____ days.', '30', '31', '28', '29']
+    ], [
+      ['There are 60 minutes in an hour.', 1], ['p.m. is used for the morning.', 0, 'a.m. is morning; p.m. is afternoon and night.'], ['February has 28 or 29 days.', 1],
+      ['The long hand moves from one number to the next in 5 minutes.', 1], ['July has 30 days.', 0, 'July has 31 days.'], ['A clock goes round twice in a day.', 1], ['Half past 7 is 7:30.', 1]
+    ]],
+    [ch11, [
+      ['₹ 1 = ____ paise', '100', '10', '1,000', '50'], ['₹ 5 = ____ paise', '500', '50', '5,000', '105'],
+      ['250 paise = ₹ ____', '2.50', '25.0', '250', '0.25'], ['₹ 12 and 75 paise = ₹ ____', '12.75', '75.12', '12.075', '1,275'],
+      ['₹ 50 + ₹ 20 + ₹ 5 = ₹ ____', '75', '70', '57', '85'], ['Change from ₹ 100 for ₹ 65 = ₹ ____', '35', '45', '165', '25'],
+      ['A list of things bought with their prices is a ____', 'bill', 'tally', 'calendar', 'graph'], ['₹ 10 note + ₹ 10 coin = ₹ ____', '20', '10', '100', '1']
+    ], [
+      ['₹ 1 = 100 paise.', 1], ['₹ 3.50 means 3 rupees 50 paise.', 1], ['₹ 2 = 20 paise.', 0, '₹ 2 = 200 paise.'], ['When adding money, we keep the dots in a line.', 1],
+      ['₹ 500 is the same as five ₹ 100 notes.', 1], ['₹ 25.50 + ₹ 4.50 = ₹ 30.', 1]
+    ]],
+    [ch12, [
+      ['Facts and numbers we collect are called ____', 'data', 'tally', 'graph', 'key'], ['In tally marks, a bundle has ____ lines.', '5', '4', '10', '2'],
+      ['𝍸 𝍸 ||| stands for ____ (two bundles and 3 lines)', '13', '8', '23', '10'], ['A graph made with pictures is a ____', 'pictograph', 'bar graph', 'table', 'tally'],
+      ['If 🙂 = 2 children, then 🙂🙂🙂 = ____ children', '6', '3', '5', '9'], ['If 🙂 = 10, then half a 🙂 = ____', '5', '10', '2', '20'],
+      ['In a bar graph, the tallest bar shows the ____', 'most', 'least', 'total', 'key']
+    ], [
+      ['A tally bundle has 5 lines.', 1], ['In a pictograph, one picture always means 1.', 0, 'The key tells how many.'], ['The tallest bar shows the biggest number.', 1],
+      ['Data can be shown in a table.', 1], ['We need a key to read a pictograph.', 1]
+    ]]
+  ].forEach(function (b) {
+    b[0].push({ t: 'Fill in the blanks', s: 'Book practice', q: b[1] }, { t: 'True or false', s: 'Book practice', q: TF(b[2]) });
+  });
+
   SYL.book({ cls: 3, id: 'maths', ch: [
     { n: 1, t: 'Numbers up to 10000', ex: ch1 },
     { n: 2, t: 'Addition', ex: ch2 },

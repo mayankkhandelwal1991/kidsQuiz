@@ -15,7 +15,7 @@
 .sb-tool:active { transform: translateY(2px); box-shadow: none; }
 .sb-slots { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
 .sb-slot { width: 46px; height: 54px; border-radius: 14px; border: 3px dashed #fcd34d; display: grid; place-items: center; font-size: 30px; font-weight: 800; color: #92400e; background: #fffbeb; }
-.sb-slot.hint { color: rgba(146,64,14,.22); }
+.sb-slot.hint { color: rgba(146,64,14,.45); }
 .sb-slot.ok { border-style: solid; border-color: #22c55e; background: #dcfce7; color: #15803d; animation: sbPop .3s; }
 @keyframes sbPop { 50% { transform: scale(1.18); } }
 .sb-pool { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
@@ -34,7 +34,8 @@
 <script src="../ads.js?v=e0fe14a3"></script>
 <script>
 /* Spelling Bee — look at the picture and spell the word.
-   Easy: faint hints + 2 extra letters · Jumbled: just the word's letters · Speed: 60 s, decoys. */
+   Easy: the first letter shown + 2 extra letters · Jumbled: just the word's letters · Speed: 60 s, decoys.
+   The word itself is never shown before it is spelled (only heard, and the 💡 hint gives one letter). */
 const MODES = [
   { icon: '🐣', name: 'Easy', hints: true, extra: 2, count: 10 },
   { icon: '🔀', name: 'Jumbled', hints: false, extra: 0, count: 10 },
@@ -83,7 +84,7 @@ function next() {
     (mode.time ? '<div class="sb-time"><i id="sbT" style="width:' + (timeLeft / mode.time * 100) + '%"></i></div>' : '') +
     '<div class="sb-pic"><img src="' + KQ3D.emojiFile(pic) + '" alt=""></div>' +
     '<div class="sb-tools"><button type="button" class="sb-tool" id="sbSay">🔊 Hear it</button><button type="button" class="sb-tool" id="sbHint">💡 Hint</button></div>' +
-    '<div class="sb-slots">' + word.split('').map((ch) => '<div class="sb-slot' + (mode.hints ? ' hint' : '') + '">' + (mode.hints ? ch : '') + '</div>').join('') + '</div>' +
+    '<div class="sb-slots">' + word.split('').map((ch, i) => { const h = mode.hints && i === 0; return '<div class="sb-slot' + (h ? ' hint' : '') + '">' + (h ? ch : '') + '</div>'; }).join('') + '</div>' +
     '<div class="sb-pool">' + letters.map((ch, i) => '<button type="button" class="sb-l" data-c="' + ch + '" style="background:' + COLORS[i % COLORS.length] + '">' + ch + '</button>').join('') + '</div></div>';
   box.querySelectorAll('.sb-l').forEach((b) => b.onclick = () => tap(b, word));
   document.getElementById('sbSay').onclick = () => say(word);

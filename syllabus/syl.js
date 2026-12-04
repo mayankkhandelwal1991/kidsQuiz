@@ -60,6 +60,13 @@
       { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'General syllabus · CBSE Class 4 topics', f: 'data/c4-evs.js?v=b4ba8c7f' },
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'सामान्य पाठ्यक्रम · पाठ और व्याकरण', lang: 'hi-IN', f: 'data/c4-hindi.js?v=a8018481' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer skills', f: 'data/c4-computer.js?v=e4816e3a' }
+    ],
+    5: [
+      { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'General syllabus · CBSE Class 5 topics', f: 'data/c5-maths.js?v=03e505a4' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'General syllabus · reading and grammar', f: 'data/c5-english.js?v=adbdd3a6' },
+      { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'General syllabus · science and social studies', f: 'data/c5-evs.js?v=81fa5004' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'सामान्य पाठ्यक्रम · पाठ और व्याकरण', lang: 'hi-IN', f: 'data/c5-hindi.js?v=3547fe6a' },
+      { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer skills', f: 'data/c5-computer.js?v=84fa0542' }
     ]
   };
   var books = {};

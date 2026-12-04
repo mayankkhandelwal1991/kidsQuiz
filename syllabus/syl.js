@@ -6,7 +6,8 @@
    when it is opened; that file calls SYL.book({...}):
      { cls: 3, id: 'maths', ch: [ { n: 1, t: 'Numbers up to 10000', ex: [ EX, EX, EX ] } ],
        units: [ { t: 'Unit Test 1', s: 'Chapters 1–6', from: [1,2,3,4,5,6], n: 12 } ] }
-   EX = { t: 'Place value', q: [ ITEM… ] }   or   { t: …, g: function () { return ITEM; }, n: 8 }
+   A chapter can have kind: 'Poem' (shown instead of "Chapter n") and lbl: the badge (default n).
+   EX = { t: 'Place value', q: [ ITEM… ], keep: 1 (questions in this order, e.g. a story) }   or   { t: …, g: function () { return ITEM; }, n: 8 }
    ITEM = [question, right answer, wrong, wrong, …]   (the choices are shuffled)
         or { q, a, w: [wrong…], tip, h: 1 (q is HTML), hc: 1 (choices are HTML) }
    Progress: kq_syl = { "3/maths/4/1": stars } (per child: profiles.js swaps kq_ keys).
@@ -20,8 +21,8 @@
     3: [
       { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: "'I Did It' Mathematics 3", f: 'data/c3-maths.js?v=f9d3b5b0' },
       { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'I Care 3 · Environmental Studies', f: 'data/c3-evs.js?v=5aa34624' },
-      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'Communicate with Cambridge 3' },
-      { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Grammar Gear 3', f: 'data/c3-grammar.js?v=ca2e2eac' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'Communicate with Cambridge 3', f: 'data/c3-english.js?v=998c1646' },
+      { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Grammar Gear 3', f: 'data/c3-grammar.js?v=f3918cab' },
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'वितान हिंदी पाठमाला', lang: 'hi-IN' },
       { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'व्याकरण संबोध 3', lang: 'hi-IN' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: "Let's Decode 3" }
@@ -63,6 +64,7 @@
       }
       return out;
     }
+    if (ex.keep) return ex.q.map(norm).slice(0, n || ex.n || 8);   // a story read in order
     return shuffle(ex.q.map(norm)).slice(0, n || ex.n || 8);
   }
   /** The answer and the wrong ones, shuffled; repeats removed. */
@@ -76,7 +78,7 @@
     var chs = bk.ch.filter(function (c) { return from.indexOf(c.n) >= 0; }), pool = [];
     chs.forEach(function (c) {
       var each = Math.max(1, Math.ceil(n / chs.length / c.ex.length));
-      c.ex.forEach(function (ex) { draw(ex, each).forEach(function (x) { x.from = c.n; pool.push(x); }); });
+      c.ex.forEach(function (ex) { draw(ex, each).forEach(function (x) { x.from = c.kind ? c.t : 'Chapter ' + c.n; pool.push(x); }); });
     });
     var seen = {};
     return shuffle(pool).filter(function (x) { if (seen[x.q]) return false; seen[x.q] = 1; return true; }).slice(0, n);

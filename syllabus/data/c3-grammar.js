@@ -507,7 +507,7 @@
       ] }
     ] },
     { n: 19, unit: V, t: 'Reading Comprehension', note: 'Read the short story in each question, then answer.', ex: [
-      { t: 'The thirsty crow', q: [
+      { t: 'The thirsty crow', keep: 1, q: [
         ['Read: "It was a hot day. A crow was very thirsty. He found a pot with a little water at the bottom." — Why was the crow looking for water?', 'He was thirsty.', 'He was hungry.', 'He was cold.', 'He was sleepy.'],
         ['Read: "The water was too low. The crow could not reach it." — What was the crow\'s problem?', 'He could not reach the water.', 'He was too full to drink.', 'The pot was broken.', 'It was raining.'],
         ['Read: "The crow dropped pebbles into the pot one by one." — What did the crow drop into the pot?', 'pebbles', 'leaves', 'sticks', 'seeds'],
@@ -515,7 +515,7 @@
         ['What does the crow story teach us?', 'Think and do not give up.', 'Always sleep in the day.', 'Never drink water.', 'Crows cannot fly.'],
         ['In the story, a word that means "small stones" is', 'pebbles', 'pot', 'bottom', 'thirsty']
       ] },
-      { t: 'Tara\'s garden', q: [
+      { t: 'Tara\'s garden', keep: 1, q: [
         ['Read: "Tara planted seeds in a small pot. Every morning she watered them." — When did Tara water the seeds?', 'every morning', 'every night', 'once a year', 'never'],
         ['Read: "After a week, tiny green shoots came out of the soil." — What came out after a week?', 'tiny green shoots', 'big flowers', 'red apples', 'worms'],
         ['Read: "Tara kept the pot near the window, in the sunlight." — Why did Tara keep the pot near the window?', 'for sunlight', 'to hide it', 'to keep it cold', 'to make it dry'],
@@ -523,7 +523,7 @@
         ['In "Tara clapped with joy", the word "joy" means', 'happiness', 'sadness', 'anger', 'sleep'],
         ['Which is the best title for this story?', 'Tara\'s Little Garden', 'The Big Ship', 'A Rainy Night', 'The Lost Dog']
       ] },
-      { t: 'A poem: The Moon', q: [
+      { t: 'A poem: The Moon', keep: 1, q: [
         ['Read: "The moon is round, the moon is bright, / It shines on us all through the night." — When does the moon shine?', 'at night', 'in the morning', 'at noon', 'never'],
         ['In the lines, which word rhymes with "bright"?', 'night', 'moon', 'round', 'shines'],
         ['Read: "It smiles at the stars, it smiles at me, / It smiles at the fish in the deep blue sea." — Who does the moon smile at?', 'the stars, the child and the fish', 'only the sun', 'only the birds', 'nobody'],

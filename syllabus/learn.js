@@ -513,7 +513,7 @@
     if (L.worked) tiles += t('b2', base + '/worked', '✏️', 'Solved examples', L.worked.length + ' step by step', 0);
     if (L.qa) tiles += t('b2', base + '/qa', '📘', T('Questions and answers', 'प्रश्न-उत्तर'), L.qa.length + T(' to read and learn', ' पढ़ो और याद करो'), SYL.stars(base + '/qa'));
     if (L.ways) tiles += t('b3', base + '/ways', '🔀', 'Different ways', L.ways.length + (L.ways.length > 1 ? ' problems' : ' problem') + ', many methods', 0);
-    if (L.home) tiles += t('b4', base + '/home', '🏠', T('Try at home', 'घर पर करो'), L.home.length + T(' activities', ' गतिविधियाँ'), 0);
+    if (L.home) tiles += t('b4', base + '/home', '🏠', T('Try at home', 'घर पर करो'), L.home.length + (L.home.length === 1 ? T(' activity', ' गतिविधि') : T(' activities', ' गतिविधियाँ')), 0);
     var h = '<div class="lhub">' + tiles + '</div>';
     if (L.games && L.games.length) {
       h += '<div class="hd">🎮 ' + T('Games', 'खेल') + '</div><div class="chs">' + L.games.map(function (g, i) {

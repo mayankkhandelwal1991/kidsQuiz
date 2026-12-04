@@ -116,7 +116,7 @@
   // Fun zone: owl shop, daily gift, question of the day, learning path, leagues, weekly report
   if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=d86aafbe").catch(function () {}); }
   // Explorer passport: the first visit to each place in the app collects a stamp (explore.js)
-  if (!window.KQExplore) { loadScript(SELF_BASE + "../explore.js?v=eb294699").catch(function () {}); }
+  if (!window.KQExplore) { loadScript(SELF_BASE + "../explore.js?v=6a1f669d").catch(function () {}); }
   // Festival events: visiting one of the season's picks ticks it (events.js)
   if (!window.KQFest) { loadScript(SELF_BASE + "../events.js?v=8b9740e2").catch(function () {}); }
   // Google accounts: the same progress on every device (sync.js)

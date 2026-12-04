@@ -33,6 +33,7 @@
     { id: 'puzzle', ic: '1f9e9', t: 'Puzzle games', s: 'Sudoku, 2048, water sort …', go: 'games/index.html', p: /\/games\/puzzle\// },
     { id: 'action', ic: '1f388', t: 'Action games', s: 'Pop, catch and fly', go: 'games/index.html', p: /\/games\/(action|shooting|funny)\// },
     { id: 'friends', ic: '1f465', t: 'Play with friends', s: 'Online, or the Computer', go: 'multiplayer/index.html', p: /\/multiplayer\// },
+    { id: 'syllabus', ic: '1f4da', t: 'My School Syllabus', s: 'Your school book chapters', go: 'syllabus/index.html', p: /\/syllabus\//, r: [4, 4] },
     { id: 'olympiad', ic: '1f3c5', t: 'Olympiad', s: 'Test papers and certificates', go: 'Olympiad/index.html', p: /\/olympiad\//, r: [2, 6] },
     { id: 'fastmath', ic: '26a1', t: 'Fast maths', s: 'Race the clock', go: 'activities/fastmath.html', p: /\/activities\/fastmath/ },
     { id: 'speak', ic: '1f5e3', t: 'Speak English', s: 'Talk with the owl', go: 'activities/speak.html', p: /\/activities\/speak/ },

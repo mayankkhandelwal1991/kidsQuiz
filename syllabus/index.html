@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>My School Syllabus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Baloo+Bhai+2:wght@600;700;800&display=swap" rel="stylesheet">
+<!--
+  MY SCHOOL SYLLABUS (syl.js has the data format): the child's class → subjects →
+  chapters → exercises, and unit mixes. Address: #<class>/<subject>/<chapter>/<exercise>,
+  chapter "u" = the unit mixes. Android back goes up one step (it is the browser history).
+-->
+<style>
+  body { --bg: linear-gradient(180deg, #e0f2fe, #fdf4ff 55%, #fef9c3); }
+  .hi, .hi button { font-family: "Baloo Bhai 2", "Baloo 2", system-ui, sans-serif; }
+  .sub { font-size: 14px; font-weight: 700; color: #64748b; margin: 2px 0 0; }
+  .kqa-tile { text-decoration: none; }
+  .kqa-tile .bk { font-size: 12px; opacity: .85; font-weight: 700; }
+  .soon { opacity: .55; filter: grayscale(.5); }
+  .soon .st { background: rgba(0,0,0,.25) !important; }
+  .chs { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .ch { display: flex; align-items: center; gap: 10px; background: #fff; border: none; border-radius: 20px; padding: 10px 12px; text-align: left; box-shadow: 0 4px 0 rgba(0,0,0,.07); font-size: 17px; font-weight: 800; color: #1e1b4b; width: 100%; }
+  .ch:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.07); }
+  .ch .no { flex: 0 0 38px; height: 38px; border-radius: 12px; color: #fff; display: grid; place-items: center; font-size: 17px; background: linear-gradient(135deg, var(--a), var(--b)); }
+  .ch .tt { flex: 1; line-height: 1.2; }
+  .ch .tt small { display: block; font-size: 13px; color: #64748b; font-weight: 700; }
+  .ch .sr { font-size: 13px; white-space: nowrap; color: #b45309; }
+  .ch.unit .no { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+  .hd { font-weight: 800; font-size: 15px; color: #5b21b6; margin: 16px 4px 0; }
+  .prog { font-weight: 800; color: #5b21b6; display: flex; justify-content: space-between; align-items: center; }
+  .prog button { border: none; background: #ede9fe; border-radius: 14px; font-size: 20px; padding: 4px 12px; }
+  .qq { font-size: 24px; font-weight: 800; line-height: 1.3; margin: 10px 0 4px; white-space: pre-line; }
+  .qq.sm { font-size: 20px; }
+  .qq svg { max-width: 100%; height: auto; }
+  .kqa-opts.one { grid-template-columns: 1fr; }
+  .kqa-opt { font-size: 21px; min-height: 58px; line-height: 1.2; }
+  .kqa-opt.long { font-size: 17px; }
+  .kqa-opt svg { max-width: 100%; height: auto; vertical-align: middle; }
+  .why { min-height: 24px; font-weight: 800; font-size: 17px; margin-top: 10px; line-height: 1.3; }
+  .why.ok { color: #15803d; } .why.no { color: #b45309; }
+  .from { display: inline-block; background: #f1f5f9; border-radius: 999px; padding: 1px 10px; font-weight: 700; font-size: 13px; color: #475569; }
+  .big { font-size: 46px; font-weight: 800; color: #16a34a; line-height: 1; }
+  .rev { text-align: left; margin-top: 10px; }
+  .rev div { background: #fef3c7; border-radius: 14px; padding: 6px 12px; margin: 6px 0; font-weight: 700; font-size: 15px; }
+  .rev b { color: #15803d; }
+</style>
+</head>
+<body>
+<div class="kqa" id="app"></div>
+<script src="../quiz-shared.js?v=c23ea914"></script>
+<script src="../emoji-images.js?v=9a1b29d8"></script>
+<script src="../activities/kq-act.js?v=a5691488"></script>
+<script src="syl.js?v=30487fe3"></script>
+<script>
+(function () {
+  'use strict';
+  const A = KQA, $app = document.getElementById('app');
+  let cls = A.level();
+  const go = (h) => { location.hash = h; };
+  const stopAll = () => A.stopSay();
+  const starTxt = (n, of) => '⭐ ' + n + '/' + of;
+  // an emoji as its picture (images/emoji/<code points>.svg), whatever the emoji list knows
+  const ico = (e, px) => '<img src="../images/emoji/' + Array.from(String(e)).map((c) => c.codePointAt(0)).filter((c) => c !== 0xfe0f).map((c) => c.toString(16)).join('-') + '.svg" alt="" width="' + px + '" height="' + px + '" style="vertical-align:middle">';
+
+  function route() {
+    stopAll();
+    const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    if (p.length && +p[0] !== cls && !isNaN(+p[0])) { cls = +p[0]; A.setLevel(cls); }
+    if (p.length < 2) return home();
+    const sub = SYL.subject(cls, p[1]);
+    if (!sub) return home();
+    document.body.classList.toggle('hi', sub.lang === 'hi-IN');
+    $app.innerHTML = A.bar(ico(sub.ic, 30) + ' ' + A.esc(sub.t)) + '<div class="kqa-card"><p class="kqa-note">Loading…</p></div>';
+    SYL.load(cls, sub.id).then((bk) => {
+      if (!bk) return soon(sub);
+      if (p.length === 2) return chapters(sub, bk);
+      if (p[2] === 'u') return p.length > 3 ? play(sub, bk, 'u', +p[3]) : chapters(sub, bk);
+      const ch = bk.ch.filter((c) => String(c.n) === p[2])[0];
+      if (!ch) return chapters(sub, bk);
+      if (p.length === 3) return chapter(sub, bk, ch);
+      return play(sub, bk, ch, +p[3]);
+    });
+  }
+
+  /* 1. The class's subjects */
+  function home() {
+    document.body.classList.remove('hi');
+    const subs = SYL.subjects(cls);
+    let body;
+    if (!subs.length) {
+      const have = SYL.classes().map((c) => '<button class="kqa-btn l" data-c="' + c + '">See Class ' + c + ' books</button>').join('');
+      body = '<div class="kqa-card kqa-pop">' + ico('📚', 64) + '<h2>' + A.label(cls) + ' is coming soon</h2>' +
+        '<p class="kqa-note">We are adding the school books class by class.</p>' + have + '</div>';
+    } else {
+      body = '<p class="sub">' + A.label(cls) + ' school books · pick a subject</p><div class="kqa-tiles">' + subs.map((s) => {
+        const got = s.f ? doneIn(s) : null;
+        return '<a class="kqa-tile' + (s.f ? '' : ' soon') + '" href="#' + cls + '/' + s.id + '" style="--a:' + s.a + ';--b:' + s.b + '">' +
+          '<span class="st">' + (s.f ? (got ? '⭐ ' + got : 'New') : 'Soon') + '</span>' + ico(s.ic, 40) +
+          '<b>' + A.esc(s.t) + '</b><small class="bk">' + A.esc(s.book) + '</small></a>';
+      }).join('') + '</div>';
+    }
+    $app.innerHTML = A.bar('📚 My School Syllabus') + A.classChips() + body;
+    A.bind($app, null, (c) => { cls = c; go(String(c)); home(); });
+    $app.querySelectorAll('[data-c]').forEach((b) => b.onclick = () => { cls = +b.dataset.c; A.setLevel(cls); go(String(cls)); home(); });
+  }
+  // stars this child has in a subject (any chapter)
+  function doneIn(s) { const all = A.lsJ('kq_syl', {}), pre = cls + '/' + s.id + '/'; let n = 0; Object.keys(all).forEach((k) => { if (k.indexOf(pre) === 0) n += all[k]; }); return n; }
+
+  function soon(sub) {
+    $app.innerHTML = A.bar(ico(sub.ic, 30) + ' ' + A.esc(sub.t), () => go(String(cls))) +
+      '<div class="kqa-card kqa-pop">' + ico('🚧', 64) + '<h2>Coming soon</h2><p class="kqa-note">' + A.esc(sub.book) + ' chapters are being added.</p>' +
+      '<button class="kqa-btn" id="bk">‹ All subjects</button></div>';
+    A.bind($app, () => go(String(cls)));
+    document.getElementById('bk').onclick = () => go(String(cls));
+  }
+
+  /* 2. A subject's chapters and unit mixes */
+  function chapters(sub, bk) {
+    const base = cls + '/' + sub.id;
+    const row = (href, no, t, s, sr, unit) => '<button class="ch' + (unit ? ' unit' : '') + '" data-h="' + href + '" style="--a:' + sub.a + ';--b:' + sub.b + '"><span class="no">' + no + '</span>' +
+      '<span class="tt">' + A.esc(t) + (s ? '<small>' + A.esc(s) + '</small>' : '') + '</span><span class="sr">' + sr + '</span></button>';
+    let h = '<p class="sub">' + A.esc(sub.book) + '</p><div class="hd">Chapters</div><div class="chs">';
+    let lastUnit = null;
+    bk.ch.forEach((c) => {
+      if (c.unit && c.unit !== lastUnit) { h += '</div><div class="hd">' + A.esc(c.unit) + '</div><div class="chs">'; lastUnit = c.unit; }
+      const got = c.ex.reduce((s, e, i) => s + SYL.stars(base + '/' + c.n + '/' + i), 0);
+      h += row(base + '/' + c.n, c.n, c.t, c.ex.length + ' exercises', got ? starTxt(got, c.ex.length * 3) : '', 0);
+    });
+    h += '</div>';
+    if (bk.units && bk.units.length) {
+      h += '<div class="hd">🏆 Mix tests</div><div class="chs">' + bk.units.map((u, i) => {
+        const st = SYL.stars(base + '/u/' + i);
+        return row(base + '/u/' + i, '★', u.t, u.s, st ? starTxt(st, 3) : '', 1);
+      }).join('') + '</div>';
+    }
+    $app.innerHTML = A.bar(ico(sub.ic, 30) + ' ' + A.esc(sub.t), () => go(String(cls))) + h;
+    A.bind($app, () => go(String(cls)));
+    $app.querySelectorAll('[data-h]').forEach((b) => b.onclick = () => { A.sfx.tap(); go(b.dataset.h); });
+  }
+
+  /* 3. One chapter's exercises */
+  function chapter(sub, bk, ch) {
+    const base = cls + '/' + sub.id + '/' + ch.n;
+    const h = '<div class="kqa-card kqa-pop"><span class="from">Chapter ' + ch.n + '</span><h2>' + A.esc(ch.t) + '</h2>' +
+      (ch.note ? '<p class="kqa-note">' + A.esc(ch.note) + '</p>' : '') + '</div><div class="chs">' +
+      ch.ex.map((e, i) => {
+        const st = SYL.stars(base + '/' + i);
+        return '<button class="ch" data-h="' + base + '/' + i + '" style="--a:' + sub.a + ';--b:' + sub.b + '"><span class="no">' + (i + 1) + '</span>' +
+          '<span class="tt">' + A.esc(e.t) + '<small>' + (e.s ? A.esc(e.s) + ' · ' : '') + (e.g ? (e.n || 8) : Math.min(e.n || 8, e.q.length)) + ' questions</small></span>' +
+          '<span class="sr">' + (st ? '⭐'.repeat(st) : '▶') + '</span></button>';
+      }).join('') + '</div>';
+    $app.innerHTML = A.bar(ico(sub.ic, 30) + ' ' + A.esc(sub.t), () => go(cls + '/' + sub.id)) + h;
+    A.bind($app, () => go(cls + '/' + sub.id));
+    $app.querySelectorAll('[data-h]').forEach((b) => b.onclick = () => { A.sfx.tap(); go(b.dataset.h); });
+  }
+
+  /* 4. Playing an exercise (ch = chapter) or a unit mix (ch = 'u', i = unit) */
+  function play(sub, bk, ch, i) {
+    const unit = ch === 'u', U = unit ? bk.units[i] : null, ex = unit ? null : ch.ex[i];
+    if (unit ? !U : !ex) return chapters(sub, bk);
+    const id = cls + '/' + sub.id + '/' + (unit ? 'u' : ch.n) + '/' + i;
+    const up = unit ? cls + '/' + sub.id : cls + '/' + sub.id + '/' + ch.n;
+    const title = unit ? U.t : ex.t;
+    const qs = unit ? SYL.mix(bk, U.from, U.n || 12) : SYL.draw(ex);
+    const lang = sub.lang || 'en-IN';
+    let k = 0, right = 0, busy = false;
+    const missed = [];
+    const plain = (s) => String(s).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    const sayQ = (x) => A.say(plain(x.q).replace(/_{2,}/g, ' blank '), { lang: lang, rate: 0.9 });
+
+    function ask() {
+      const x = qs[k], opts = SYL.choices(x), long = opts.some((o) => plain(o).length > 14);
+      busy = false;
+      $app.innerHTML = A.bar(A.esc(title), () => go(up)) +
+        '<div class="kqa-card kqa-pop"><div class="prog"><span>' + (k + 1) + ' / ' + qs.length + '</span>' +
+        (unit && x.from ? '<span class="from">Chapter ' + x.from + '</span>' : '') + '<button id="spk" aria-label="Read aloud">🔊</button></div>' +
+        '<div class="kqa-pbar"><i style="width:' + Math.round(k / qs.length * 100) + '%"></i></div>' +
+        '<div class="qq' + (plain(x.q).length > 70 ? ' sm' : '') + '">' + (x.h ? x.q : A.esc(x.q)) + '</div>' +
+        '<div class="kqa-opts' + (long ? ' one' : '') + '">' + opts.map((o) => '<button class="kqa-opt' + (long ? ' long' : '') + '" data-v="' + A.esc(o) + '">' + (x.hc ? o : A.esc(o)) + '</button>').join('') + '</div>' +
+        '<div class="why" id="why"></div><div id="nx"></div></div>';
+      A.bind($app, () => go(up));
+      document.getElementById('spk').onclick = () => sayQ(x);
+      $app.querySelectorAll('.kqa-opt').forEach((b) => b.onclick = () => {
+        if (busy) return; busy = true;
+        const ok = b.dataset.v === x.a, why = document.getElementById('why');
+        $app.querySelectorAll('.kqa-opt').forEach((o) => { if (o.dataset.v === x.a) o.classList.add('ok'); });
+        if (ok) {
+          right++; A.sfx.ok(); why.className = 'why ok'; why.textContent = A.pick(['✅ Correct!', '✅ Well done!', '✅ Super!', '✅ Yes!']) + (x.tip ? ' ' + x.tip : '');
+          setTimeout(next, x.tip ? 1800 : 900);
+        } else {
+          b.classList.add('no'); A.sfx.no(); why.className = 'why no';
+          why.innerHTML = '💛 The answer is <b>' + (x.hc ? x.a : A.esc(x.a)) + '</b>' + (x.tip ? '<br>' + A.esc(x.tip) : '');
+          missed.push(x); note(x, opts);
+          const nb = document.createElement('button'); nb.className = 'kqa-btn'; nb.textContent = k + 1 < qs.length ? 'Next ▶' : 'See my score ▶';
+          nb.onclick = () => { A.sfx.tap(); next(); };
+          document.getElementById('nx').appendChild(nb);
+        }
+      });
+    }
+    function next() { k++; if (k < qs.length) ask(); else done(); }
+    // wrong answers wait in "Fix my mistakes" (not the picture questions: they need the picture)
+    function note(x, opts) {
+      if (x.h || x.hc) return;
+      try {
+        const q = plain(x.q); if (q.length > 120) return;
+        const list = A.lsJ('kq_mistakes', []).filter((m) => m.q !== q);
+        list.unshift({ q: q, a: x.a, opts: opts.map((o) => ({ v: o, label: o })), src: 'syllabus/index.html#' + id, title: sub.t + ' · ' + title, cls: cls, t: Date.now() });
+        A.setJ('kq_mistakes', list.slice(0, 40));
+      } catch (e) {}
+    }
+    function done() {
+      const st = A.starsFor(right, qs.length), more = SYL.setStars(id, st);
+      if (more) { try { if (window.KQCoins && KQCoins.enabled() && KQCoins.tx) KQCoins.tx(more * 3, 'Syllabus: ' + title); } catch (e) {} }
+      const nextEx = !unit && i + 1 < ch.ex.length ? up + '/' + (i + 1) : null;
+      $app.innerHTML = A.bar(A.esc(title), () => go(up)) + '<div class="kqa-card kqa-pop">' + ico(st === 3 ? '🏆' : st ? '🌟' : '💪', 68) +
+        '<div class="big">' + right + ' / ' + qs.length + '</div><h2>' + (st === 3 ? 'Excellent!' : st ? 'Well done!' : 'Good try! Practice makes perfect.') + '</h2>' + A.starsHtml(st) +
+        (more && window.KQCoins && KQCoins.enabled() ? '<p class="kqa-note">+' + more * 3 + ' coins</p>' : '') +
+        (missed.length ? '<div class="rev"><p class="kqa-note">Remember these:</p>' + missed.slice(0, 6).map((x) => '<div>' + (x.h ? 'Picture question' : A.esc(plain(x.q))) + ' → <b>' + (x.hc ? x.a : A.esc(x.a)) + '</b></div>').join('') + '</div>' : '') +
+        (nextEx ? '<button class="kqa-btn g" id="nxt">Next exercise ▶</button>' : '') +
+        '<button class="kqa-btn o" id="again">↻ Play again</button><button class="kqa-btn l" id="back">' + (unit ? '‹ All chapters' : '‹ Chapter ' + ch.n) + '</button></div>';
+      A.bind($app, () => go(up));
+      if (st) A.confetti(st * 15);
+      A.sfx.win(); A.finished('syllabus');
+      A.say(st === 3 ? 'Excellent!' : st ? 'Well done!' : 'Good try!');
+      if (nextEx) document.getElementById('nxt').onclick = () => go(nextEx);
+      document.getElementById('again').onclick = () => play(sub, bk, ch, i);
+      document.getElementById('back').onclick = () => go(up);
+    }
+    ask();
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+<script>window.KQ_NO_WIDGET = true; window.KQFX_NO_MUTE = true;</script>
+<script src="../games/kq-leaderboard.js?v=c9fa4461"></script>
+</body>
+</html>

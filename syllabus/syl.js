@@ -1,0 +1,97 @@
+/* ============================================================
+   SYLLABUS — the child's school books, chapter by chapter.
+   Class → subjects (SUBJECTS below) → chapters → at least 3 exercises each,
+   plus "unit mix" tests that take questions from several chapters.
+   A subject's chapters live in syllabus/data/c<class>-<subject>.js, loaded only
+   when it is opened; that file calls SYL.book({...}):
+     { cls: 3, id: 'maths', ch: [ { n: 1, t: 'Numbers up to 10000', ex: [ EX, EX, EX ] } ],
+       units: [ { t: 'Unit Test 1', s: 'Chapters 1–6', from: [1,2,3,4,5,6], n: 12 } ] }
+   EX = { t: 'Place value', q: [ ITEM… ] }   or   { t: …, g: function () { return ITEM; }, n: 8 }
+   ITEM = [question, right answer, wrong, wrong, …]   (the choices are shuffled)
+        or { q, a, w: [wrong…], tip, h: 1 (q is HTML), hc: 1 (choices are HTML) }
+   Progress: kq_syl = { "3/maths/4/1": stars } (per child: profiles.js swaps kq_ keys).
+   Wrong answers go to kq_mistakes, so "Fix my mistakes" brings them back.
+   ============================================================ */
+(function () {
+  'use strict';
+  if (window.SYL) return;
+  // f: the data file (a literal path, so tools/bump-assets.py keeps its ?v= fresh); none = coming soon. lang: speech + font. Order = order on the page.
+  var SUBJECTS = {
+    3: [
+      { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: "'I Did It' Mathematics 3", f: 'data/c3-maths.js?v=f6ee2553' },
+      { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'I Care 3 · Environmental Studies' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'Communicate with Cambridge 3' },
+      { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Grammar Gear 3' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'वितान हिंदी पाठमाला', lang: 'hi-IN' },
+      { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'व्याकरण संबोध 3', lang: 'hi-IN' },
+      { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: "Let's Decode 3" }
+    ]
+  };
+  var books = {};
+  function key(c, s) { return c + '/' + s; }
+  function subjects(c) { return SUBJECTS[c] || []; }
+  function subject(c, s) { return subjects(c).filter(function (x) { return x.id === s; })[0] || null; }
+  function classes() { return Object.keys(SUBJECTS).map(Number); }
+  function book(b) { books[key(b.cls, b.id)] = b; }
+  var ROOT = (function () { var sc = document.currentScript && document.currentScript.src; return sc ? sc.replace(/[^/]*$/, '') : ''; })();
+  /** Load a subject's chapters (once). Resolves with the book, or null. */
+  function load(c, s) {
+    var k = key(c, s);
+    if (books[k]) return Promise.resolve(books[k]);
+    var sub = subject(c, s); if (!sub || !sub.f) return Promise.resolve(null);
+    return new Promise(function (res) {
+      var el = document.createElement('script');
+      el.src = ROOT + sub.f;
+      el.onload = function () { res(books[k] || null); };
+      el.onerror = function () { res(null); };
+      document.head.appendChild(el);
+    });
+  }
+
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /** One question in the common form { q, a, w, tip, h, hc }. */
+  function norm(it) {
+    if (Array.isArray(it)) return { q: String(it[0]), a: String(it[1]), w: it.slice(2).map(String) };
+    return { q: String(it.q), a: String(it.a), w: (it.w || []).map(String), tip: it.tip || '', h: it.h, hc: it.hc };
+  }
+  /** n questions from an exercise (all of them, shuffled, when it has fewer). */
+  function draw(ex, n) {
+    var out = [], seen = {};
+    if (ex.g) {
+      for (var t = 0; out.length < (n || ex.n || 8) && t < 200; t++) {
+        var x = norm(ex.g()); if (seen[x.q]) continue; seen[x.q] = 1; out.push(x);
+      }
+      return out;
+    }
+    return shuffle(ex.q.map(norm)).slice(0, n || ex.n || 8);
+  }
+  /** The answer and the wrong ones, shuffled; repeats removed. */
+  function choices(x) {
+    var seen = {}, l = [x.a].concat(x.w).filter(function (v) { if (seen[v]) return false; seen[v] = 1; return true; });
+    return shuffle(l);
+  }
+  /** Questions for a unit mix: about the same number from every chapter it covers. */
+  function mix(bk, from, n) {
+    n = n || 12;
+    var chs = bk.ch.filter(function (c) { return from.indexOf(c.n) >= 0; }), pool = [];
+    chs.forEach(function (c) {
+      var each = Math.max(1, Math.ceil(n / chs.length / c.ex.length));
+      c.ex.forEach(function (ex) { draw(ex, each).forEach(function (x) { x.from = c.n; pool.push(x); }); });
+    });
+    var seen = {};
+    return shuffle(pool).filter(function (x) { if (seen[x.q]) return false; seen[x.q] = 1; return true; }).slice(0, n);
+  }
+
+  function lsJ(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function setJ(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function stars(id) { return lsJ('kq_syl', {})[id] || 0; }
+  /** Keep the best stars; returns how many more than before (0 = not better). */
+  function setStars(id, n) {
+    var all = lsJ('kq_syl', {}), old = all[id] || 0;
+    if (n > old) { all[id] = n; setJ('kq_syl', all); return n - old; }
+    return 0;
+  }
+
+  window.SYL = { SUBJECTS: SUBJECTS, subjects: subjects, subject: subject, classes: classes, book: book, load: load,
+    norm: norm, draw: draw, choices: choices, mix: mix, shuffle: shuffle, stars: stars, setStars: setStars };
+})();

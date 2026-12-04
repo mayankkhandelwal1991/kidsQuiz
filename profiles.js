@@ -7,8 +7,11 @@
    Guest play: each child gets their own guest id. Google sign-in: the child who
    already used the account keeps its id (the uid), every other child gets
    "<uid>_<sfx>"; the children list is kept in Firebase users/<uid>/kids so every
-   phone signed in with that account shows the same children. Nothing is ever
-   deleted from Firebase: removing a child only hides it on this phone.
+   phone signed in with that account shows the same children (and, with sync.js,
+   the same progress). The account's own child ("main") is made on sign-in and
+   can never be removed; added children can. Two children cannot share a name,
+   not even a first name, last name or full name of another child. Nothing is
+   ever deleted from Firebase: removing a child only hides it.
    ============================================================ */
 (function () {
   'use strict';
@@ -36,6 +39,26 @@
   // the account children belong to: a Google uid, 'guest', or null (Google, uid not known yet)
   function acct() { return isGoogle() ? (uid() || null) : 'guest'; }
   function acctOf(p) { return p.acct || 'guest'; }
+  // the Google account's own child: made on sign-in, never removed
+  function isMain(p) { return !!p && acctOf(p) !== 'guest' && !p.sfx; }
+  function gFull() { try { return String((JSON.parse(localStorage.getItem('kq_cached_auth') || '{}').name) || '').trim(); } catch (e) { return ''; } }
+  function norm(s) { return String(s || '').toLowerCase().normalize('NFKD').replace(/[^\p{L}]/gu, ''); }
+  function parts(n) { var w = String(n || '').trim().split(/\s+/).filter(Boolean); return [norm(n), norm(w.join(''))].concat(w.map(norm)).filter(function (x) { return x.length >= 2; }); }
+  // every way a child's name can be written: full name, each word, words joined;
+  // the main child still named after the account owner also has the owner's other names
+  function namesOf(p) {
+    var out = parts(p.name), g = gFull();
+    if (isMain(p) && g && parts(g).indexOf(norm(p.name)) >= 0) out = out.concat(parts(g));
+    return out;
+  }
+  /** The child (on this account) who already has this name, or null. */
+  function clash(name, exceptId) {
+    var mine = parts(name);
+    return list().filter(function (q) {
+      if (q.id === exceptId) return false;
+      var ns = namesOf(q); return mine.some(function (x) { return ns.indexOf(x) >= 0; });
+    })[0] || null;
+  }
   function all() { return get(LIST, []); }
   function hidden() { return get('kq_profiles_hidden', []); }
   function list() { var a = acct(); return all().filter(function (p) { return a === null || acctOf(p) === a; }); }
@@ -62,6 +85,11 @@
         var id = newId();
         every.push({ id: id, acct: A, sfx: '', name: (A === 'guest' ? (raw('kq_nick') || 'Player') : (raw('kq_nick') || gName())).split(' ')[0], av: AVATARS[0], cls: raw('kq_last_class') });
         set(LIST, every); try { localStorage.setItem(ACTIVE, id); } catch (e) {}
+      } else if (A !== 'guest' && !every.some(function (p) { return acctOf(p) === A && !p.sfx; })) {
+        // the account's own child was removed on an older version: bring it back (not as the one playing)
+        every.push({ id: newId(), acct: A, sfx: '', name: gName(), av: AVATARS[0] });
+        set(LIST, every);
+        set('kq_profiles_hidden', hidden().filter(function (x) { return x !== A + ':'; }));
       }
     }
     var ps = list();
@@ -79,7 +107,7 @@
   function cloudPut(p) {
     var u = acctOf(p); if (u === 'guest' || !window.KQ || !KQ.ready) return Promise.resolve();
     // t = when this phone last changed the child; a newer local change is never undone by an older cloud copy
-    return KQ.ready.then(function () { var d = db(); if (d) return d.ref('users/' + u + '/kids/' + (p.sfx || 'main')).set({ n: p.name || 'Player', av: p.av || AVATARS[0], cls: p.cls == null ? '' : String(p.cls), t: p.t || 0, h: !!p.h }); }).catch(function () {});
+    return KQ.ready.then(function () { var d = db(); if (d) return d.ref('users/' + u + '/kids/' + (p.sfx || 'main')).update({ n: p.name || 'Player', av: p.av || AVATARS[0], cls: p.cls == null ? '' : String(p.cls), t: p.t || 0, h: !!p.h && !!p.sfx }); }).catch(function () {});
   }
   function cloudSync(after) {
     var A = acct(); if (!A || A === 'guest' || !window.KQ || !KQ.ready) { if (after) after(); return; }
@@ -90,13 +118,14 @@
         Object.keys(kids).forEach(function (k) {
           var sfx = k === 'main' ? '' : k, kd = kids[k] || {};
           var have = ev.filter(function (p) { return acctOf(p) === A && (p.sfx || '') === sfx; })[0];
+          if (kd.h && !sfx) { kd.h = false; var mn = ev.filter(function (p) { return acctOf(p) === A && !p.sfx; })[0]; if (mn) cloudPut(mn); }   // the account's own child is never removed
           if (kd.h) {   // removed (on this or another phone); scores stay in Firebase
             if (have && have.id !== activeId()) { ev = ev.filter(function (p) { return p !== have; }); try { localStorage.removeItem(DATA + have.id); } catch (e) {} added = true; }
             return;
           }
           if (have) {
             var ct = +kd.t || 0, lt = +have.t || 0;
-            if (ct > lt) {   // changed on another phone after this one
+            if (ct > lt || (!lt && (kd.n || kd.av))) {   // changed on another phone after this one (or never on this one)
               if (kd.n && kd.n !== have.name) {
                 have.name = kd.n; added = true;
                 if (have.id === activeId()) { try { localStorage.setItem('kq_nick', kd.n); } catch (e) {} } else patchData(have.id, { kq_nick: kd.n });
@@ -107,7 +136,7 @@
             } else if (lt > ct || kd.n !== have.name || (kd.av && kd.av !== have.av)) cloudPut(have);   // this phone is newer: save it
             return;
           }
-          if (hid.indexOf(A + ':' + sfx) >= 0) return;
+          if (sfx && hid.indexOf(A + ':' + sfx) >= 0) return;
           ev.push({ id: newId(), acct: A, sfx: sfx, name: kd.n || 'Player', av: kd.av || AVATARS[1], cls: kd.cls, t: +kd.t || 0 }); added = true;
         });
         set(LIST, ev);
@@ -132,6 +161,8 @@
   function switchTo(id) {
     if (id === activeId()) { close(); try { sessionStorage.setItem('kq_who_asked', '1'); } catch (e) {} return; }
     var p = all().filter(function (q) { return q.id === id; })[0]; if (!p) return;
+    // save this child's progress to the cloud first (sync.js), then switch
+    if (window.KQSync && switchTo.flushed !== id) { switchTo.flushed = id; KQSync.flush(1500).then(function () { switchTo(id); }); return; }
     if (!saveCurrentAndClear()) { alert('Not enough space on this phone to switch.'); return; }
     var had = loadData(id);
     // the list holds the latest name (it may have been changed while this child was saved away)
@@ -164,6 +195,7 @@
   function remove(id) {
     if (id === activeId()) return;
     var p = all().filter(function (q) { return q.id === id; })[0];
+    if (isMain(p)) return;   // the Google account's own child stays
     if (p && acctOf(p) !== 'guest') {
       set('kq_profiles_hidden', hidden().concat([acctOf(p) + ':' + (p.sfx || '')]));
       p.h = true; p.t = Date.now(); cloudPut(p);   // every phone with this account removes it too
@@ -213,13 +245,13 @@
     if (acct() === null) {   // Google, account id not known yet (first open after the update)
       var b0 = shell('<div style="font-size:40px">⏳</div><h2>One moment…</h2><p>Getting your account ready. Please try again in a few seconds.</p>', true); return;
     }
-    var ps = ensure(), a = activeId(), g = isGoogle();
-    var b = shell('<div style="font-size:40px">👋</div><h2>Who is playing?</h2><p>Each child has their own stars, coins and leaderboard name' + (g ? ' — on every phone with this Google account' : '') + '</p><div class="kqpf-g">' +
+    var ps = ensure(), a = activeId(), g = isGoogle(), rem = ps.some(function (p) { return p.id !== a && !isMain(p); });
+    var b = shell('<div style="font-size:40px">👋</div><h2>Who is playing?</h2><p>Each child has their own stars, coins and leaderboard name' + (g ? ' — on every phone and computer with this Google account' : '') + '</p><div class="kqpf-g">' +
       ps.map(function (p) {
-        return '<button type="button" class="kqpf-p' + (p.id === a ? ' on' : '') + '" data-id="' + esc(p.id) + '"><span class="x" data-x="' + esc(p.id) + '" aria-label="Remove">×</span><span class="av">' + emo(p.av || '🦁', 44) + '</span><b>' + esc(p.name || 'Player') + '</b><small>' + esc(clsLbl(p.cls)) + '</small></button>';
+        return '<button type="button" class="kqpf-p' + (p.id === a ? ' on' : '') + '" data-id="' + esc(p.id) + '">' + (isMain(p) ? '' : '<span class="x" data-x="' + esc(p.id) + '" aria-label="Remove">×</span>') + '<span class="av">' + emo(p.av || '🦁', 44) + '</span><b>' + esc(p.name || 'Player') + '</b><small>' + esc(clsLbl(p.cls)) + (isMain(p) && ps.length > 1 ? ' · ' + emo('🔒', 12) : '') + '</small></button>';
       }).join('') +
       (ps.length < MAX ? '<button type="button" class="kqpf-p kqpf-add" id="kqpfAdd"><span class="av" style="background:#fff">' + emo('➕', 36) + '</span><b>Add a child</b><small>New profile</small></button>' : '') +
-      '</div><button class="kqpf-lnk" id="kqpfManage">✏️ Grown-ups: change a name' + (ps.length > 1 ? ' or remove' : '') + '</button>', !opts.first);
+      '</div><button class="kqpf-lnk" id="kqpfManage">✏️ Grown-ups: change a name' + (rem ? ' or remove' : '') + '</button>' + (g && ps.length > 1 ? '<p style="margin:8px 0 0;font-size:12px">' + emo('🔒', 14) + ' ' + esc((ps.filter(isMain)[0] || {}).name || 'The first child') + ' belongs to this Google account and always stays. Added children can be removed.</p>' : ''), !opts.first);
     b.querySelectorAll('[data-id]').forEach(function (el) {
       el.onclick = function (e) {
         var xid = e.target && e.target.getAttribute && e.target.getAttribute('data-x');
@@ -234,7 +266,7 @@
     });
     var ad = b.querySelector('#kqpfAdd'); if (ad) ad.onclick = function () { childForm(opts); };
     var mg = b.querySelector('#kqpfManage'); if (mg) mg.onclick = function () {
-      var go = function () { b.classList.add('manage'); mg.textContent = ps.length > 1 ? 'Tap a child to change the name · × to remove' : 'Tap the child to change the name'; };
+      var go = function () { b.classList.add('manage'); mg.textContent = rem ? 'Tap a child to change the name · × to remove' : 'Tap a child to change the name'; };
       if (typeof window.kqParentGate === 'function') window.kqParentGate(go); else go();
     };
     // Google: bring in brothers/sisters added on another phone
@@ -254,10 +286,10 @@
     b.querySelector('#kqpfSave').onclick = function () {
       var v = String(b.querySelector('#kqpfName').value || '').replace(/\s+/g, ' ').trim(), err = b.querySelector('#kqpfErr');
       if (v.length < 2) { err.textContent = 'Please type at least 2 letters'; return; }
+      // a first name, last name or full name of a child already here is the same child
+      var twin = clash(v, p && p.id);
+      if (twin) { err.textContent = 'There is already a profile for “' + (twin.name || v) + '” on this ' + (isGoogle() ? 'Google account' : 'phone') + '. Pick it from the list, or use another name.'; return; }
       if (/[0-9@\s]/.test(v) || /[^\p{L}\p{M}'-]/u.test(v)) { err.textContent = 'Only a first name or nickname, letters only'; return; }
-      // one account (Google or this phone's guests): every child needs their own name
-      var key = v.slice(0, 12).toLowerCase(), twin = list().filter(function (q) { return (!p || q.id !== p.id) && String(q.name || '').trim().toLowerCase() === key; })[0];
-      if (twin) { err.textContent = '“' + v.slice(0, 12) + '” is already a child on this ' + (isGoogle() ? 'Google account' : 'phone') + '. Please use another name or a nickname.'; return; }
       if (p) {
         var sv = b.querySelector('#kqpfSave'); sv.disabled = true; sv.textContent = 'Saving…';
         var next = function () { if (next.done) return; next.done = true; if (opts.reload || p.id === activeId()) { close(); location.reload(); } else open(opts); };
@@ -282,7 +314,13 @@
   function askChildName() {
     if (!isGoogle() || acct() === null || get('kq_child_named', false)) return false;
     var p = active(); if (!p || p.sfx || String(p.name || '').toLowerCase() !== gName().toLowerCase()) return false;
-    set('kq_child_named', true); edit(p.id, true); return true;
+    // another phone may have named the child already: look at the cloud first
+    cloudSync(function (changed) {
+      var q = active();
+      if (q && !q.sfx && String(q.name || '').toLowerCase() === gName().toLowerCase()) { set('kq_child_named', true); edit(q.id, true); }
+      else { set('kq_child_named', true); if (changed) location.reload(); else askOnStart(); }   // show the name from the cloud
+    });
+    return true;
   }
-  window.KQProfiles = { list: list, active: active, ensure: ensure, switchTo: switchTo, open: open, edit: edit, rename: rename, askChildName: askChildName, askOnStart: askOnStart, isGoogle: isGoogle, sync: cloudSync };
+  window.KQProfiles = { clash: clash, isMain: isMain, list: list, active: active, ensure: ensure, switchTo: switchTo, open: open, edit: edit, rename: rename, askChildName: askChildName, askOnStart: askOnStart, isGoogle: isGoogle, sync: cloudSync };
 })();

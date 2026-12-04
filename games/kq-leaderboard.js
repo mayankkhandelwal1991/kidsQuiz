@@ -119,6 +119,8 @@
   if (!window.KQExplore) { loadScript(SELF_BASE + "../explore.js?v=eb294699").catch(function () {}); }
   // Festival events: visiting one of the season's picks ticks it (events.js)
   if (!window.KQFest) { loadScript(SELF_BASE + "../events.js?v=8b9740e2").catch(function () {}); }
+  // Google accounts: the same progress on every device (sync.js)
+  if (!window.KQSync) { loadScript(SELF_BASE + "../sync.js?v=82ebff8e").catch(function () {}); }
   function prettify(id) {
     if (GAME_NAMES[id]) return GAME_NAMES[id];
     if (/^maths-/.test(id)) return prettify(id.slice(6)) + " · online";   // multiplayer/maths-duel

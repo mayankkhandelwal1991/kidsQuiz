@@ -369,10 +369,11 @@ def main():
     settings = dict(DEFAULTS, **((db.get('social/settings') if db else None) or {}))
     if not settings.get('enabled') and not force and not dry:
         log('Auto-post is switched off (admin → Auto-post). Nothing to do.'); return
-    # two posts a day: a run before 1 PM India time is the morning post (log slot <day>),
-    # a later one the evening post (<day>-pm). A backup run retries only its own half of the day.
+    # two posts a day: a run before 5 PM India time is the morning post (log slot <day>; a late
+    # or catch-up morning run still counts), from 5 PM the evening post (<day>-pm, run at 5:30 PM).
+    # A backup run retries only its own half of the day.
     # A manual --force run when that post is done -> an extra post (<day>-2, -3 …)
-    pm = now.hour >= 13
+    pm = now.hour >= 17
     half = 'evening' if pm else 'morning'
     slots = [day + '-pm' if pm else day] + ['%s-%d' % (day, i) for i in range(2, 13)]
     for i, slot in enumerate(slots):

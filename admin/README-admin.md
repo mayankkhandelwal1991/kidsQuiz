@@ -264,7 +264,7 @@ Children's app (Play Families): keep messages friendly and useful — no ads or 
 Two posts a day, India time — **morning** (Mon–Fri 7:30 AM, Sat–Sun 10:30 AM) and **evening** (every day 5:30 PM).
 The server's crontab starts them (`tools/social/cron-dispatch.sh`, because GitHub's own schedule runs late);
 the GitHub Actions job `.github/workflows/social-daily.yml` runs `tools/social/daily_post.py`, which posts the
-morning video before 1 PM (log `social/log/<day>`) and the evening one after (`social/log/<day>-pm`).
+morning video before 5 PM (log `social/log/<day>`) and the evening one after (`social/log/<day>-pm`).
 The workflow's own `schedule` is a late backup; a run does nothing if that half of the day is already posted.
 
 1. serves this repo on localhost and opens Instagram Studio (`admin/index.html`) in headless

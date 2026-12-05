@@ -367,7 +367,7 @@ function registerQuiz(subject, level, questions) {
 window.KQ_NO_WIDGET = true;
 window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, isMuted: isSoundMuted };
 </script>
-<script src="../games/kq-leaderboard.js?v=bbaa4267"></script>
+<script src="../games/kq-leaderboard.js?v=70766547"></script>
 <script src="../web-ads.js?v=c2420f14"></script>
 <script>
 (function () {
@@ -1203,7 +1203,7 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     setTimeout(() => { KidSound.finish(); if (stars >= 2) confetti(70); }, 500 + stars * 450);
     document.getElementById('seeAns').onclick = () => review(P);
     document.getElementById('home').onclick = () => { location.href = t.preview ? '../teacher.html' : '../quiz-home.html'; };
-    try { if (window.KQ && KQ.adBreak) KQ.adBreak('complete'); } catch (e) {}
+    try { if (window.KQ && KQ.adBreak) KQ.adBreak('complete', correct >= total * 0.7); } catch (e) {}
   }
   // every question with the child's answer and the right one
   function review(P) {
@@ -1274,7 +1274,7 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     document.getElementById('topics').onclick = () => go('#/c/' + P.level);
     document.getElementById('board').onclick = () => { location.href = '../leaderboard.html?cat=quiz'; };
     try { if (window.KQWebAds) KQWebAds.slot(document.getElementById('adSlot')); } catch (e) {}
-    try { if (window.KQ && KQ.adBreak) KQ.adBreak('complete'); } catch (e) {}
+    try { if (window.KQ && KQ.adBreak) KQ.adBreak('complete', correct >= total * 0.7); } catch (e) {}
   }
 
   document.getElementById('stayBtn').onclick = () => document.getElementById('quitModal').classList.remove('on');

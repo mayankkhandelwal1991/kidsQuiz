@@ -53,7 +53,7 @@
 <script src="../emoji-images.js?v=9a1b29d8"></script>
 <script src="../activities/kq-act.js?v=a5691488"></script>
 <script src="syl.js?v=608f49d5"></script>
-<script src="learn.js?v=9ba76124"></script>
+<script src="learn.js?v=9de07f5c"></script>
 <script>
 (function () {
   'use strict';
@@ -237,7 +237,7 @@
         '<button class="kqa-btn o" id="again">' + L('↻ Play again', '↻ फिर से करो') + '</button><button class="kqa-btn l" id="back">' + (unit ? L('‹ All chapters', '‹ सभी पाठ') : '‹ ' + A.esc(ch.kind ? ch.t : chNo(ch.n))) + '</button></div>';
       A.bind($app, () => go(up));
       if (st) A.confetti(st * 15);
-      A.sfx.win(); A.finished('syllabus');
+      A.sfx.win(); SYL.finish();
       A.say(st === 3 ? L('Excellent!', 'बहुत बढ़िया!') : st ? L('Well done!', 'शाबाश!') : L('Good try!', 'अच्छी कोशिश!'), { lang: lang });
       if (nextEx) document.getElementById('nxt').onclick = () => go(nextEx);
       document.getElementById('again').onclick = () => play(sub, bk, ch, i);

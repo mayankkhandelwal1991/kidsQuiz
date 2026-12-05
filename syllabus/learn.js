@@ -67,7 +67,16 @@
     '.gb{border:none;border-radius:16px;background:#f5f3ff;box-shadow:0 4px 0 #ddd6fe;padding:10px 14px;font-weight:800;font-size:21px;color:#1e1b4b;min-width:64px}' +
     '.gb.ok{background:#bbf7d0;box-shadow:0 4px 0 #4ade80}.gb.no{background:#fecaca;box-shadow:0 4px 0 #f87171;animation:kqaShake .4s}.gb.sel{background:#fde68a;box-shadow:0 4px 0 #f59e0b}.gb.gone{visibility:hidden}' +
     '.gslots .gb{background:#dcfce7}.gslot{min-width:64px;min-height:50px;border:3px dashed #c4b5fd;border-radius:16px}' +
-    '.gmatch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gmatch .gb{width:100%;font-size:18px;min-height:56px}' +
+    '.gslot{display:grid;place-items:center;color:#c4b5fd;font-weight:800;font-size:18px}' +
+    '.gml{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:54px;row-gap:12px;margin:10px 0;touch-action:none;-webkit-user-select:none;user-select:none}' +
+    '.gml svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}' +
+    '.gml .gb{width:100%;font-size:17px;min-height:58px;position:relative;padding:8px 10px;line-height:1.2;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;transition:background .2s,box-shadow .2s}' +
+    '.gml .gb::after{content:"";position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#fff;border:3px solid #a78bfa;box-sizing:border-box}' +
+    '.gml .gb[data-s=l]::after{right:-10px}.gml .gb[data-s=r]::after{left:-10px}' +
+    '.gml .gb.sel::after{background:#f59e0b;border-color:#f59e0b;animation:kqaPulse .8s infinite alternate}' +
+    '.gml .gb.done{background:var(--pl);box-shadow:0 4px 0 var(--pc)}.gml .gb.done::after{background:var(--pc);border-color:var(--pc)}' +
+    '.gml line{stroke-linecap:round;stroke-width:6}.gml line.drawn{stroke-dasharray:400;stroke-dashoffset:400;animation:gDraw .45s ease-out forwards}.gml line.bad{stroke:#ef4444;stroke-dasharray:8 8;transition:opacity .4s}' +
+    '@keyframes gDraw{to{stroke-dashoffset:0}}@keyframes kqaPulse{from{transform:scale(1)}to{transform:scale(1.3)}}' +
     '.gitem{font-size:30px;font-weight:800;margin:10px 0;min-height:60px;display:flex;align-items:center;justify-content:center}' +
     '.gbins{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.gbins .gb{min-height:64px;font-size:18px;overflow-wrap:anywhere;padding:10px 6px}' +
     '.gdisp{font-size:34px;font-weight:800;background:#f8fafc;border:3px solid #c4b5fd;border-radius:16px;min-height:58px;display:grid;place-items:center;margin:8px auto;max-width:240px}' +
@@ -666,7 +675,7 @@
         '<button class="kqa-btn o" id="again">' + T('↻ Play again', '↻ फिर से खेलो') + '</button><button class="kqa-btn l" id="back">‹ ' + esc(ctx.ch.t) + '</button></div>';
       A.bind(ctx.$app, ctx.up);
       if (st) A.confetti(st * 15);
-      A.sfx.win(); A.finished('syllabus');
+      A.sfx.win(); SYL.finish();
       say(st === 3 ? T('Excellent!', 'बहुत बढ़िया!') : st ? T('Well done!', 'शाबाश!') : T('Good try!', 'अच्छी कोशिश!'));
       document.getElementById('again').onclick = function () { game(ctx, gi); };
       document.getElementById('back').onclick = ctx.up;
@@ -674,40 +683,103 @@
     play();
   }
   function plain(s) { return String(s).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(); }
+  /* A finished game / exercise / test: the same rule as every other quiz and game in the app
+     (KQ.adBreak in games/kq-leaderboard.js: admin -> App settings -> Ads, by default a full-screen
+     ad after every 2nd finish, at most one a minute; never in the middle of a lesson). */
+  SYL.finish = function () {
+    try { if (window.KQEvents) KQEvents.log('activity_done', 'syllabus'); } catch (e) {}
+    try { if (window.KQ && KQ.adBreak) { KQ.adBreak('complete'); return; } } catch (e) {}
+    A.finished('syllabus');
+  };
   var TY = {};
   /* order: tap the items in the right order. ROUND = { q, items: [..in the right order..], h: 1 if HTML } */
   TY.order = function (r, frame, finish) {
     var pool = A.shuffle(r.items.map(function (v, i) { return { v: v, i: i }; })), pos = 0, bad = false;
-    frame(r, '<div class="gslots" id="sl">' + r.items.map(function () { return '<span class="gslot"></span>'; }).join('') + '</div><div class="gpool">' +
+    frame(r, '<div class="gslots" id="sl">' + r.items.map(function (x, i) { return '<span class="gslot">' + (i + 1) + '</span>'; }).join('') + '</div><div class="gpool">' +
       pool.map(function (p) { return '<button class="gb" data-i="' + p.i + '">' + (r.h ? p.v : esc(p.v)) + '</button>'; }).join('') + '</div>');
     document.querySelectorAll('.gpool .gb').forEach(function (b) {
       b.onclick = function () {
         if (pos >= r.items.length) return;
         if (+b.dataset.i === pos || r.items[+b.dataset.i] === r.items[pos]) {
-          A.sfx.tap(); var slot = document.querySelectorAll('#sl .gslot')[pos];
+          A.sfx.tap(); var slot = document.querySelector('#sl .gslot');   // the first empty box (filled ones are no longer .gslot)
           slot.outerHTML = '<button class="gb ok kqa-pop">' + b.innerHTML + '</button>'; b.classList.add('gone'); pos++;
           if (pos === r.items.length) finish(!bad, r, bad ? r.items.map(function (x) { return r.h ? x : esc(x); }).join(', ') : null);
-        } else { bad = true; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); A.sfx.no(); }
+        } else { bad = true; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); A.sfx.no(); setTimeout(function () { b.classList.remove('no'); }, 700); }
       };
     });
   };
-  /* match: tap one on the left, then its partner. ROUND = { q, pairs: [[left, right]…], h: 1 if HTML } */
+  /* match: draw a line from one side to its partner (drag, or tap one then the other).
+     ROUND = { q, pairs: [[left, right]…], h: 1 if HTML } */
+  var PAIRC = [['#8b5cf6', '#ede9fe'], ['#0ea5e9', '#e0f2fe'], ['#65a30d', '#ecfccb'], ['#ec4899', '#fce7f3'], ['#22c55e', '#dcfce7'], ['#14b8a6', '#ccfbf1']];
   TY.match = function (r, frame, finish) {
-    var L = A.shuffle(r.pairs.map(function (p, i) { return { v: p[0], i: i }; })), R = A.shuffle(r.pairs.map(function (p, i) { return { v: p[1], i: i }; })), sel = null, got = 0, bad = false;
+    var Ls = A.shuffle(r.pairs.map(function (p, i) { return { v: p[0], i: i }; })), Rs = A.shuffle(r.pairs.map(function (p, i) { return { v: p[1], i: i }; }));
+    var got = 0, bad = false, sel = null, drag = null, made = [], NS = 'http://www.w3.org/2000/svg';
     var cell = function (x, side) { return '<button class="gb" data-s="' + side + '" data-i="' + x.i + '">' + (r.h ? x.v : esc(x.v)) + '</button>'; };
-    var h = '<div class="gmatch">'; for (var i = 0; i < L.length; i++) h += cell(L[i], 'l') + cell(R[i], 'r');
+    var h = '<p class="kqa-note" style="margin:0">' + T('✏️ Draw a line from each one to its partner', '✏️ हर एक से उसकी जोड़ी तक रेखा खींचो') + '</p><div class="gml" id="gml"><svg></svg>';
+    for (var i = 0; i < Ls.length; i++) h += cell(Ls[i], 'l') + cell(Rs[i], 'r');
     frame(r, h + '</div>');
-    document.querySelectorAll('.gmatch .gb').forEach(function (b) {
-      b.onclick = function () {
-        if (b.classList.contains('ok')) return;
-        if (b.dataset.s === 'l') { document.querySelectorAll('.gmatch .sel').forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); sel = b; A.sfx.tap(); return; }
-        if (!sel) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); return; }
-        if (sel.dataset.i === b.dataset.i) {
-          sel.classList.remove('sel'); sel.classList.add('ok'); b.classList.add('ok'); sel = null; got++; A.sfx.ok();
-          if (got === r.pairs.length) finish(!bad, r, bad ? 'All matched now' : null);
-        } else { bad = true; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); A.sfx.no(); }
-      };
+    var box = document.getElementById('gml'), svg = box.querySelector('svg');
+    function dot(b) { var q = b.getBoundingClientRect(), o = box.getBoundingClientRect(); return { x: (b.dataset.s === 'l' ? q.right + 2 : q.left - 2) - o.left, y: q.top + q.height / 2 - o.top }; }
+    function line(p, q, col, cls) {
+      var l = document.createElementNS(NS, 'line');
+      l.setAttribute('x1', p.x); l.setAttribute('y1', p.y); l.setAttribute('x2', q.x); l.setAttribute('y2', q.y);
+      if (col) l.setAttribute('stroke', col); if (cls) l.setAttribute('class', cls);
+      svg.appendChild(l); return l;
+    }
+    function redraw() {
+      if (!document.body.contains(box)) { window.removeEventListener('resize', redraw); return; }
+      made.forEach(function (m) { var p = dot(m[0]), q = dot(m[1]); m[3].setAttribute('x1', p.x); m[3].setAttribute('y1', p.y); m[3].setAttribute('x2', q.x); m[3].setAttribute('y2', q.y); });
+    }
+    window.addEventListener('resize', redraw);
+    function unsel() { if (sel) sel.classList.remove('sel'); sel = null; }
+    function join(a, b) {
+      unsel();
+      var l = a.dataset.s === 'l' ? a : b, rr = l === a ? b : a;
+      if (l.dataset.i === rr.dataset.i) {
+        var c = PAIRC[got % PAIRC.length];
+        [l, rr].forEach(function (x) { x.style.setProperty('--pc', c[0]); x.style.setProperty('--pl', c[1]); x.classList.add('done', 'kqa-pop'); });
+        made.push([l, rr, c, line(dot(l), dot(rr), c[0], 'drawn')]); got++; A.sfx.ok();
+        if (got === r.pairs.length) finish(!bad, r, bad ? T('All matched now', 'अब सब मिल गए') : null);
+      } else {
+        bad = true; A.sfx.no();
+        var x = line(dot(l), dot(rr), null, 'bad');
+        [l, rr].forEach(function (y) { y.classList.remove('no'); void y.offsetWidth; y.classList.add('no'); });
+        setTimeout(function () { x.style.opacity = 0; l.classList.remove('no'); rr.classList.remove('no'); }, 600);
+        setTimeout(function () { if (x.parentNode) x.parentNode.removeChild(x); }, 1000);
+      }
+    }
+    function at(e) { var t = document.elementFromPoint(e.clientX, e.clientY); t = t && t.closest ? t.closest('#gml .gb') : null; return t; }
+    box.addEventListener('pointerdown', function (e) {
+      var b = e.target.closest ? e.target.closest('.gb') : null;
+      if (!b || b.classList.contains('done') || got === r.pairs.length) return;
+      e.preventDefault();
+      try { box.setPointerCapture(e.pointerId); } catch (x) {}
+      var p = dot(b);
+      drag = { b: b, x: e.clientX, y: e.clientY, moved: false, l: line(p, p, '#f59e0b', '') };
+      drag.l.setAttribute('stroke-dasharray', '2 10');
+      b.classList.add('sel');
     });
+    box.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 8) drag.moved = true;
+      var o = box.getBoundingClientRect(), t = at(e), q = { x: e.clientX - o.left, y: e.clientY - o.top };
+      if (t && t.dataset.s !== drag.b.dataset.s && !t.classList.contains('done')) q = dot(t);   // snap onto a partner's dot
+      drag.l.setAttribute('x2', q.x); drag.l.setAttribute('y2', q.y);
+    });
+    function up(e) {
+      if (!drag) return;
+      var d = drag, t = e.type === 'pointerup' ? at(e) : null; drag = null;
+      if (d.l.parentNode) d.l.parentNode.removeChild(d.l);
+      if (t && t !== d.b && t.dataset.s !== d.b.dataset.s && !t.classList.contains('done')) { if (sel && sel !== d.b) unsel(); d.b.classList.remove('sel'); return join(d.b, t); }
+      if (d.moved || (t && t !== d.b)) { if (sel !== d.b) d.b.classList.remove('sel'); return; }
+      // a tap: first tap picks, a tap on the other side joins
+      if (sel && sel !== d.b && sel.dataset.s !== d.b.dataset.s) { d.b.classList.remove('sel'); return join(sel, d.b); }
+      if (sel && sel !== d.b) sel.classList.remove('sel');
+      if (sel === d.b) { unsel(); return; }
+      sel = d.b; A.sfx.tap();
+    }
+    box.addEventListener('pointerup', up);
+    box.addEventListener('pointercancel', up);
   };
   /* sort: which box does it go in? ROUND = { q, item (HTML), bins: [..], bin: index } */
   TY.sort = function (r, frame, finish) {

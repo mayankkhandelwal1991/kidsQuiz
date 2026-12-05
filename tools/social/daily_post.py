@@ -383,6 +383,12 @@ def main():
     now = dt.datetime.now(IST); day = now.strftime('%Y-%m-%d')
     db = None if dry and not os.environ.get('FIREBASE_SA_JSON') else DB()
     settings = dict(DEFAULTS, **((db.get('social/settings') if db else None) or {}))
+    pm = now.hour >= 17
+    try:   # 🔔 the class notifications go out with the same two runs a day (tools/social/daily_push.py)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import daily_push
+        log('🔔 Daily notifications:', daily_push.run(db, pm, log=log, dry=dry or not db))
+    except Exception as e:
+        log('⚠️ Daily notifications failed:', e)
     if not settings.get('enabled') and not force and not dry:
         log('Auto-post is switched off (admin → Auto-post). Nothing to do.'); return
     # two posts a day: a run before 5 PM India time is the morning post (log slot <day>; a late

@@ -738,6 +738,8 @@
      (push.js: all, class_lkg…class_5, teachers, google/guest, like_<interest>, friends)
      or the tokens of players ticked in 👥 Players (push/tokens/<player>). History: pushlog/. */
   const PUSH_TYPES = [['news', '📢', 'News & new things'], ['reminder', '⏰', 'Reminder to play'], ['homework', '🏫', 'Homework & teachers'], ['report', '📊', 'Parent report']];
+  const PUSH_PICS = [['', 'No picture'], ['story', '📖 Story time'], ['rhyme', '🎵 Rhymes'], ['abc', '🔤 ABC & 123'], ['maths', '🔢 Maths'], ['english', '📖 English'], ['hindi', '🌸 हिंदी'], ['evs', '🌍 EVS'], ['computer', '💻 Computer'], ['olympiad', '🏅 Olympiad'], ['games', '🎮 Games'], ['quiz', '🧠 Quiz'], ['streak', '🔥 Streak']];
+  const PUSH_PIC_URL = (k) => k ? 'https://mayankkhandelwal1991.github.io/kidsQuiz/images/push/' + k + '.jpg' : '';
   const PUSH_LINKS = [['', 'Home'], ['stories/index.html', 'Stories'], ['stories/index.html#/r/', 'Rhymes'], ['quiz/play.html', 'Quiz'], ['games/index.html', 'Games'], ['Olympiad/index.html', 'Olympiad'], ['multiplayer/index.html', 'Play with friends'], ['report', 'Weekly report (parents, grown-up question)'], ['teacher.html', 'Teacher mode'], ['games/word/tracing.html', 'Letter tracing'], ['games/brain/times_tables.html', 'Times tables']];
   const PUSH_CLASSES = [['lkg', 'LKG'], ['ukg', 'UKG'], ['1', 'Class 1'], ['2', 'Class 2'], ['3', 'Class 3'], ['4', 'Class 4'], ['5', 'Class 5']];
   const PUSH_LIKES = [['abc', 'ABC & Phonics'], ['maths', 'Numbers & Maths'], ['stories', 'Stories & Rhymes'], ['science', 'Science & Nature'], ['english', 'English & Words'], ['hindi', 'Hindi'], ['art', 'Drawing & Music'], ['brain', 'Puzzles']];
@@ -819,7 +821,7 @@
       '<div class="tool"><h3>🔌 Sending from this computer</h3><p>Notifications are sent with your Firebase key on the computer: straight away through <code>admin/api.php</code> when this page is opened from that computer, otherwise (GitHub Pages, a phone) through a queue that the computer sends within a minute (<code>admin/push-worker.php</code>). The admin password is only needed for the first way.</p>' +
       '<div class="row">API <input id="pApi" style="width:240px;' + inpStyle + '" value="' + esc(P.api) + '"> Admin password <input id="pKey" type="password" style="width:160px;' + inpStyle + '" value="' + esc(P.key) + '"><button id="pCheck">Check</button><span class="muted" id="pStat">' + (P.status ? esc(P.status) : '') + '</span></div></div>' +
       '<div class="tool"><h3>✍️ New notification</h3>' +
-      '<div class="row">Type <select id="pType" style="' + inpStyle + '">' + opt(PUSH_TYPES, d.type) + '</select> Opens <select id="pLink" style="' + inpStyle + '">' + opt(PUSH_LINKS, d.link) + '</select></div>' +
+      '<div class="row">Type <select id="pType" style="' + inpStyle + '">' + opt(PUSH_TYPES, d.type) + '</select> Opens <select id="pLink" style="' + inpStyle + '">' + opt(PUSH_LINKS, d.link) + '</select> Picture <select id="pPic" style="' + inpStyle + '">' + opt(PUSH_PICS, d.pic || '') + '</select></div>' +
       '<div class="row" style="margin-top:8px"><input id="pTitle" maxlength="65" placeholder="Title (max 65), e.g. New stories are here! 📖" style="flex:1;min-width:220px;' + inpStyle + '" value="' + esc(d.title) + '"></div>' +
       '<div class="row" style="margin-top:8px"><textarea id="pBody" maxlength="240" rows="3" placeholder="Message (max 240)" style="flex:1;min-width:220px;' + inpStyle + '">' + esc(d.body) + '</textarea></div>' +
       '<p class="muted" style="font-size:13px">For children: friendly and useful only. No ads or offers for other apps (Play Families policy). Parents can switch notifications off.</p>' +
@@ -833,14 +835,22 @@
       (d.aud === 'classes' ? '<div class="row" style="flex-wrap:wrap;gap:10px;margin-top:6px">' + PUSH_CLASSES.map((c) => '<label style="display:flex;gap:4px;align-items:center"><input type="checkbox" class="pCls" value="' + c[0] + '"' + (d.classes.indexOf(c[0]) >= 0 ? ' checked' : '') + '>' + c[1] + n(C && C.cls && C.cls[c[0]]) + '</label>').join('') + '</div>' : '') +
       (d.aud === 'like' ? '<div class="row" style="margin-top:6px"><select id="pLike" style="' + inpStyle + '">' + opt(PUSH_LIKES.map((x) => [x[0], x[1] + n(C && C.like && C.like[x[0]])]), d.like) + '</select></div>' : '') +
       (d.aud === 'sel' ? '<p class="muted">Tick players in 👥 Players first. Only players who opened the new app version (1.0.15+) can get it.</p>' : '') +
-      '<div style="margin-top:12px;max-width:380px;border-radius:16px;background:#0f172a;color:#e2e8f0;padding:10px 12px;font:14px/1.35 system-ui"><div style="font-size:12px;opacity:.7">Kids Quiz · ' + esc(ty[2]) + '</div><b style="display:block;color:#fff">' + esc(d.title || 'Title') + '</b><span>' + esc(d.body || 'Your message') + '</span></div>' +
+      '<div style="margin-top:12px;max-width:380px;border-radius:16px;background:#0f172a;color:#e2e8f0;padding:10px 12px;font:14px/1.35 system-ui"><div style="font-size:12px;opacity:.7">Kids Quiz · ' + esc(ty[2]) + '</div><b style="display:block;color:#fff">' + esc(d.title || 'Title') + '</b><span>' + esc(d.body || 'Your message') + '</span>' + (d.pic ? '<img src="' + PUSH_PIC_URL(d.pic) + '" alt="" style="display:block;width:100%;border-radius:10px;margin-top:8px">' : '') + '</div>' +
+      '<p class="muted" style="font-size:12px;margin:4px 0 0">Pictures show on app 1.0.17 and newer; older apps show the text only.</p>' +
       '<div class="row" style="margin-top:12px"><button class="primary" id="pSend">🔔 Send to ' + esc(aud.label) + (nAud != null ? ' · ' + nAud + ' phone' + (nAud === 1 ? '' : 's') : '') + '</button><span id="pRes" class="muted"></span></div></div>';
+    if (P.auto === undefined) { P.auto = null; Promise.all([db.ref('push/auto/cfg').once('value'), db.ref('push/auto/log').limitToLast(6).once('value')]).then(([c, l]) => { P.auto = { off: !!(c.val() || {}).off, log: l.val() || {} }; if (S.tab === 'push') renderPush(); }, (e) => { P.auto = { err: e.message, log: {} }; }); }
+    const AU = P.auto;
+    h += '<div class="tool"><h3>⏰ Daily automatic notifications</h3><p class="muted" style="font-size:13px;margin:0 0 6px">Two a day for every class, with a picture: morning = practice one subject of the child\'s class (a different subject each day), evening = something fun (story, rhyme, quiz, Olympiad, games, streak). Sent by the daily Reel run (tools/social/daily_push.py).</p>' +
+      (!AU ? '<p class="muted">Loading…</p>' : AU.err ? '<p class="muted">⚠️ ' + esc(AU.err) + '</p>' :
+        '<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pAuto"' + (AU.off ? '' : ' checked') + '> Send the daily notifications</label>' +
+        '<p class="muted" style="font-size:13px">Last runs: ' + (Object.keys(AU.log).sort().reverse().map((k) => esc(k) + ' → ' + (AU.log[k].busy ? 'sending…' : esc(AU.log[k].sent) + ' sent' + (AU.log[k].failed ? ', ' + esc(AU.log[k].failed) + ' failed' : ''))).join(' · ') || 'none yet') + '</p>') + '</div>';
     const log = P.log ? Object.keys(P.log).sort().reverse().map((k) => P.log[k]) : [];
     h += '<div class="tool"><h3>📜 Sent</h3>' + (log.length ? '<table><thead><tr><th>When</th><th>Notification</th><th>To</th><th class="num">Sent</th></tr></thead><tbody>' + log.map((x) =>
       '<tr><td class="muted" style="white-space:nowrap">' + esc(fmtDate(x.at)) + '</td><td><b>' + esc((PUSH_TYPES.find((t) => t[0] === x.type) || ['', ''])[1] + ' ' + x.title) + '</b><br><span class="muted">' + esc(x.body) + '</span></td><td>' + esc(x.aud) + '</td><td class="num">' + esc(x.sent) + (x.failed ? ' <span class="muted">(' + esc(x.failed) + ' failed)</span>' : '') + '</td></tr>').join('') + '</tbody></table>' : '<p class="muted">Nothing sent yet.</p>') + '</div>';
     $app.innerHTML = h; bindTabs();
-    const keep = () => { d.type = $('pType').value; d.link = $('pLink').value; d.title = $('pTitle').value; d.body = $('pBody').value; const l = document.getElementById('pLike'); if (l) d.like = l.value; d.classes = [...document.querySelectorAll('.pCls:checked')].map((x) => x.value); };
-    ['pType', 'pLink'].forEach((id) => { $(id).onchange = () => { keep(); renderPush(); }; });
+    const pa = document.getElementById('pAuto'); if (pa) pa.onchange = () => { db.ref('push/auto/cfg/off').set(!pa.checked).then(() => { P.auto.off = !pa.checked; }, (e) => alert('Not saved: ' + e.message)); };
+    const keep = () => { d.type = $('pType').value; d.link = $('pLink').value; d.pic = $('pPic').value; d.title = $('pTitle').value; d.body = $('pBody').value; const l = document.getElementById('pLike'); if (l) d.like = l.value; d.classes = [...document.querySelectorAll('.pCls:checked')].map((x) => x.value); };
+    ['pType', 'pLink', 'pPic'].forEach((id) => { $(id).onchange = () => { keep(); renderPush(); }; });
     ['pTitle', 'pBody'].forEach((id) => { $(id).onchange = keep; });
     document.querySelectorAll('[name=pAud]').forEach((r) => r.onchange = () => { keep(); d.aud = r.value; renderPush(); });
     document.querySelectorAll('.pCls').forEach((c) => c.onchange = () => { keep(); renderPush(); });
@@ -856,7 +866,7 @@
       if (d.aud === 'classes' && !d.classes.length) { res.textContent = 'Pick at least one class.'; return; }
       if (d.aud === 'sel' && !S.sel.size) { res.textContent = 'Tick players in 👥 Players first.'; return; }
       if (!confirm('Send "' + d.title + '" to ' + a.label + '?')) return;
-      const id = String(Date.now()), base = { type: d.type, title: d.title.trim(), body: d.body.trim(), link: d.link, id };
+      const id = String(Date.now()), base = { type: d.type, title: d.title.trim(), body: d.body.trim(), link: d.link, id, image: PUSH_PIC_URL(d.pic) };
       res.textContent = P.via === 'queue' ? 'Sending through the computer (up to a minute)…' : 'Sending…'; $('pSend').disabled = true;
       let jobs;
       if (d.aud === 'sel') {
@@ -877,7 +887,7 @@
         $('pSend').disabled = false;
         if (!sent) { res.textContent = '⚠️ ' + (err || 'Not sent.'); return; }
         res.textContent = '✅ Sent' + (d.aud === 'sel' ? ' to ' + sent + ' phone' + (sent === 1 ? '' : 's') : '') + (failed ? ' · ' + failed + ' failed' : '');
-        const row = { at: Date.now(), type: d.type, title: base.title, body: base.body, link: d.link, aud: a.label, sent: d.aud === 'sel' ? sent : 'topic', failed };
+        const row = { at: Date.now(), type: d.type, title: base.title, body: base.body, link: d.link, image: base.image, aud: a.label, sent: d.aud === 'sel' ? sent : 'topic', failed };
         db.ref('pushlog/' + id).set(row).then(() => { P.log = P.log || {}; P.log[id] = row; d.title = ''; d.body = ''; renderPush(); }, () => {});
       });
     };

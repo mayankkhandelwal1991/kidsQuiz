@@ -7,6 +7,8 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
@@ -18,7 +20,7 @@ import com.google.firebase.messaging.RemoteMessage
 
 /**
  * Notifications sent from the admin console (admin/users.html#push -> admin/api.php -> FCM).
- * They arrive as DATA messages {type, title, body, link, id}, so this code always builds
+ * They arrive as DATA messages {type, title, body, link, id, image?}, so this code always builds
  * the notification itself (also when the app is closed):
  *   type  -> channel (parents can mute each kind in Android settings):
  *            news (announcements, new things), reminder, homework (teachers), report (parents)
@@ -77,11 +79,25 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         if (body.isBlank()) return
         val type = d["type"]?.takeIf { CHANNEL_INFO.containsKey(it) } ?: "news"
         val link = d["link"] ?: ""
-        kqShowNotification(this, type, title, body, link, (d["id"] ?: System.currentTimeMillis().toString()).hashCode())
+        // picture (optional): only our own site's images/push/*.jpg, downloaded here (this runs off the main thread)
+        val pic = d["image"]?.let { kqLoadPicture(it) }
+        kqShowNotification(this, type, title, body, link, (d["id"] ?: System.currentTimeMillis().toString()).hashCode(), pic)
     }
 }
 
-private fun kqShowNotification(ctx: Context, type: String, title: String, body: String, link: String, id: Int) {
+private fun kqLoadPicture(url: String): Bitmap? {
+    if (!url.matches(Regex("^https://mayankkhandelwal1991\\.github\\.io/kidsQuiz/images/push/[a-z0-9_-]{1,40}\\.(jpg|png)$"))) return null
+    return try {
+        val c = java.net.URL(url).openConnection() as java.net.HttpURLConnection
+        c.connectTimeout = 8000; c.readTimeout = 8000
+        try {
+            if (c.responseCode != 200 || c.contentLength > 1_500_000) null
+            else c.inputStream.use { BitmapFactory.decodeStream(it) }
+        } finally { c.disconnect() }
+    } catch (e: Exception) { Log.w("FCMService", "picture: " + e.message); null }
+}
+
+private fun kqShowNotification(ctx: Context, type: String, title: String, body: String, link: String, id: Int, pic: Bitmap? = null) {
         val CHANNELS = MyFirebaseMessagingService.CHANNEL_INFO
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
@@ -108,9 +124,11 @@ private fun kqShowNotification(ctx: Context, type: String, title: String, body: 
             .setSmallIcon(R.drawable.ic_launcher_foreground)
             .setContentTitle(title)
             .setContentText(body)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setStyle(if (pic != null) NotificationCompat.BigPictureStyle().bigPicture(pic).bigLargeIcon(null as Bitmap?).setSummaryText(body)
+                      else NotificationCompat.BigTextStyle().bigText(body))
             .setAutoCancel(true)
             .setContentIntent(pi)
+            .apply { if (pic != null) setLargeIcon(pic) }
             .build()
         try { NotificationManagerCompat.from(ctx).notify(id, n) } catch (e: SecurityException) { Log.w("FCMService", "no permission") }
     }

@@ -62,6 +62,9 @@ function push_send(array $in): array {
     if ($title === '' || $body === '') return [['ok' => false, 'error' => 'Title and message are needed.'], 400];
     $id = preg_replace('/[^A-Za-z0-9_-]/', '', (string)($in['id'] ?? '')) ?: (string)time();
     $data = ['type' => $type, 'title' => $title, 'body' => $body, 'link' => $link, 'id' => $id];
+    // picture (app 1.0.17+): only the app's own images/push/*.jpg, the same check the app makes
+    $img = (string)($in['image'] ?? '');
+    if ($img !== '' && preg_match('~^https://mayankkhandelwal1991\.github\.io/kidsQuiz/images/push/[a-z0-9_-]{1,40}\.(jpg|png)$~', $img)) $data['image'] = $img;
     $to = (array)($in['to'] ?? []);
     $sa = fcm_sa(); $tok = fcm_token($sa);
     $sent = 0; $failed = 0; $errors = []; $dead = [];

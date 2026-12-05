@@ -164,6 +164,20 @@ class Chrome:
         shutil.rmtree(self.prof, ignore_errors=True)
 
 
+def pick_track(settings, n):
+    """Real music for the Reel: settings.music 'library' (the default) walks through
+    tools/social/music/tracks.json (CC BY tracks, credit added to the caption); 'pop',
+    'arcade', 'calm' or 'none' keep the music the Studio makes itself."""
+    if (settings.get('music') or 'library') not in ('library', 'pop'):
+        return None
+    try:
+        with open(os.path.join(ROOT, 'tools', 'social', 'music', 'tracks.json'), encoding='utf-8') as f:
+            tracks = json.load(f)['tracks']
+    except Exception as e:
+        log('⚠️ No music library:', e); return None
+    return tracks[n % len(tracks)] if tracks else None
+
+
 def make_video(opts):
     os.makedirs(OUT_DIR, exist_ok=True)
     raw, out, cover = os.path.join(OUT_DIR, 'raw.mp4'), os.path.join(OUT_DIR, 'out.mp4'), os.path.join(OUT_DIR, 'cover.jpg')
@@ -358,6 +372,8 @@ def yt_meta(info):
             lvl.lower() + ' quiz', lvl.lower() + ' gk', 'cbse ' + lvl.lower(), 'quiz with answers', 'kids game quiz', 'kids learning',
             'educational videos for kids', 'learning app for kids', 'brain teasers for kids', 'lkg ukg', 'class 1 to 5', 'quiz shorts', 'shorts']
     while len(','.join(tags)) > 480: tags.pop()   # YouTube allows 500 characters of tags
+    if info.get('credit'):
+        desc = desc[:4700] + '\n\n🎵 ' + info['credit']
     return {'title': title[:100], 'description': desc[:4900], 'tags': tags, 'cover': info.get('cover')}
 
 
@@ -394,13 +410,19 @@ def main():
     n = (now.date() - dt.date(2026, 1, 1)).days * 2 + (1 if pm else 0) + extra * 3   # morning and evening: another subject/class; extra posts too
     used = list(((db.get('social/used') if db else None) or {}).values())
     opts = {'cat': cats[n % len(cats)], 'level': levels[(n // len(cats) + n) % len(levels)], 'theme': THEMES[n % len(THEMES)],
-            'music': settings.get('music') or 'pop', 'cast': 'squad', 'games': True, 'voice': False,
+            'music': settings.get('music') or 'pop', 'cast': 'squad', 'games': True, 'voice': settings.get('voice', True) is not False,
             'used': [u.get('k', '') for u in used if isinstance(u, dict)][-400:]}
+    track = pick_track(settings, n)
+    if track:
+        opts['musicUrl'] = 'http://127.0.0.1:%d/tools/social/music/%s' % (PORT, track['file'])
     if done.get('video'):   # a run earlier today made a video but a platform failed: use a fresh one, same topic
         opts.update({k: done['video'][k] for k in ('cat', 'level') if k in done['video']})
 
     video, info = make_video(opts)
-    log('   question:', info['question'], '→', info['answer'])
+    log('   question:', info['question'], '→', info['answer'], '| music:', info.get('music'), '| voice:', info.get('voiced'))
+    if track and info.get('music') == track['file']:   # CC BY: the credit line must go with the video
+        info['caption'] = info['caption'].rstrip() + '\n\n🎵 ' + track['credit']
+        info['credit'] = track['credit']
     if dry:
         log('Dry run: nothing posted. Cover:', info.get('cover')); log('Caption:\n' + info['caption']); log('YouTube:', json.dumps(yt_meta(info), ensure_ascii=False, indent=1)); return
 

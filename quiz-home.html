@@ -465,7 +465,7 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
 <script src="parent-gate.js?v=168e286d" charset="utf-8"></script>
 <script src="profiles.js?v=178b6314" charset="utf-8"></script>
 <script src="guide-owl.js?v=2ea25e61" charset="utf-8"></script>
-<script src="onboard.js?v=f31f5104" charset="utf-8"></script>
+<script src="onboard.js?v=896acc31" charset="utf-8"></script>
 <script src="events.js?v=8b9740e2" charset="utf-8"></script>
 <script src="explore.js?v=6a1f669d" charset="utf-8"></script>
 <script src="app-tour.js?v=82da44ca" charset="utf-8"></script>
@@ -1491,15 +1491,46 @@ window.kqLaunchAction = function (a) {
 try { if (window.Android && Android.consumeLaunchAction) { const la = Android.consumeLaunchAction(); if (la) kqLaunchAction(la); } } catch (e) {}
 // Then (once per child) the 3 "getting to know you" questions, and home is built from the answers.
 function askPrefs() {
-  if (!window.KQOnboard || KQOnboard.prefs()) return;
+  if (!window.KQOnboard) return;
+  if (KQOnboard.prefs()) { if (KQOnboard.later) KQOnboard.later(); return; }   // 2nd visit on: promise to parents + app tour
   let calm = 0, n = 0;
   (function wait() {   // not on top of the name box / "Who is playing?"
     const busy = document.querySelector('.kqpf, #kqNameBox');
     calm = busy ? 0 : calm + 1;
     if (calm < 2 && n++ < 60) return setTimeout(wait, 500);
     if (document.querySelector('.kqpf')) return;
-    KQOnboard.ask().then(function () { renderPlan(); renderSkills(); renderHomeProfile(); try { KQTour.maybe(); } catch (e) {} });   // new family: then the app tour (app-tour.js)
+    KQOnboard.ask().then(function (v) { renderPlan(); renderSkills(); renderHomeProfile(); firstPlay(v); });   // new family: straight into a first quiz
   })();
+}
+/* A new family's first minute: right after the 2 questions, one big button into a short quiz
+   for their class (picked from what they like). Play stats: half of new families left within
+   30 s when home was the first thing they saw. "Look around" just closes it. */
+function firstPlay(v) {
+  const kqEsc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  try {
+    if (!v || localStorage.getItem('kq_first_play')) return;
+    localStorage.setItem('kq_first_play', String(Date.now()));
+    const lv = v.cls != null ? +v.cls : (parseInt(localStorage.getItem('kq_last_class'), 10) || 1);
+    const likes = v.likes || [], pre = lv <= 0;
+    const want = pre ? [['abc', 'k_abc'], ['maths', 'k_count'], ['stories', 'k_animals'], ['science', 'k_animals'], ['english', 'k_phonics'], ['art', 'k_colours'], ['brain', 'k_think'], ['hindi', 'k_animals']]
+      : [['maths', 'addsub'], ['english', 'english'], ['hindi', 'hindi'], ['science', 'science'], ['brain', 'riddles'], ['abc', 'english'], ['stories', 'gk'], ['art', 'gk']];
+    const have = (typeof quizCategoriesFor === 'function' ? quizCategoriesFor(lv) || [] : []).map((c) => c.id);
+    let cat = (want.find((w) => likes.indexOf(w[0]) >= 0 && have.indexOf(w[1]) >= 0) || [])[1];
+    if (!cat) cat = [pre ? 'k_animals' : 'gk', pre ? 'k_count' : 'addsub'].find((c) => have.indexOf(c) >= 0) || have[0];
+    if (!cat) return;
+    const c = (typeof quizCategoriesFor === 'function' ? quizCategoriesFor(lv) : []).find((x) => x.id === cat) || {};
+    const nm = (kqGetNick() || '').split(/\s+/)[0];
+    const box = document.createElement('div'); box.className = 'kqob'; box.setAttribute('role', 'dialog');
+    box.innerHTML = '<div class="kqob-c"><div style="font-size:64px;line-height:1">' + (typeof emojiImgHtml === 'function' ? emojiImgHtml(c.icon || '🎯', 76) : (c.icon || '🎯')) + '</div><h2>' + (nm && nm !== 'Guest' ? 'Ready, ' + kqEsc(nm) + '!' : 'Ready!') + ' Your first quiz is here</h2>' +
+      '<p>' + kqEsc(c.title || 'Quiz') + ' · ' + kqEsc(classLabel(lv)) + ' · 10 quick questions' + (pre ? ', read aloud' : '') + '</p>' +
+      '<button class="kqob-go" id="fpGo" style="font-size:24px;padding:18px">▶ Play now</button>' +
+      '<div class="kqob-row"><span></span><button class="kqob-l" id="fpLater">Look around first</button></div></div>';
+    document.body.appendChild(box);
+    try { speak((nm && nm !== 'Guest' ? 'Ready, ' + nm + '! ' : 'Ready! ') + 'Tap play for your first quiz!', { raw: true, rate: 0.95, pitch: 1.2 }); } catch (e) {}
+    try { if (window.KQEvents) KQEvents.log('first_play_offer', cat); } catch (e) {}
+    box.querySelector('#fpGo').onclick = () => { try { if (window.KQEvents) KQEvents.log('first_play_go', cat); } catch (e) {} location.href = 'quiz/play.html#/play/' + lv + '/' + encodeURIComponent(cat) + '/1'; };
+    box.querySelector('#fpLater').onclick = () => { try { if (window.KQEvents) KQEvents.log('first_play_later', cat); } catch (e) {} box.remove(); };
+  } catch (e) {}
 }
 function hmStartFlow() {
   if (window.isGuestUser && (!kqGetNick() || kqGetNick() === 'Guest')) {
@@ -1512,7 +1543,7 @@ function hmStartFlow() {
 if (window.KQRole && KQRole.needAsk()) setTimeout(function () { KQRole.ask().then(function (r) { if (r === 'student') hmStartFlow(); }); }, 300);
 else hmStartFlow();
 </script>
-<script src="games/kq-leaderboard.js?v=c9fa4461"></script>
+<script src="games/kq-leaderboard.js?v=bbaa4267"></script>
 <script>try { KQFollow.maybe(); } catch (e) {}</script>
 <script src="web-ads.js?v=c2420f14"></script>
 <script>try { KQWebAds.rails(); } catch (e) {}</script>

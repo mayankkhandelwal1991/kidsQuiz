@@ -692,10 +692,21 @@
      Website: nothing here (AdSense Auto ads shows its own page-change ads). */
   var AD_RULES = { everyNCompletions: 2, minGapMs: 60000, quitMinGapMs: 90000, completeDelayMs: 1500 };
   // Admin console -> App settings -> Ads can change these (config/app/ads).
+  /* New families get no full-screen ads for their first hours (admin: ads.graceHours, default 24):
+     Play stats showed most uninstalls on day 1. Phones that already played before this change
+     (an ad counter or saved answers) count as old. The bottom banner is not affected. */
+  var FIRST_SEEN = (function () {
+    try {
+      var f = +localStorage.getItem("kq_first_seen");
+      if (!f) { f = (localStorage.getItem("kq_adCounter") || localStorage.getItem("kq_prefs") || localStorage.getItem("kq_lastAdTime")) ? 1 : Date.now(); localStorage.setItem("kq_first_seen", String(f)); }
+      return f;
+    } catch (e) { return 1; }
+  })();
   function adRules() {
     var a = (APP_CFG && APP_CFG.ads) || {};
+    var grace = (a.graceHours != null ? Math.max(0, +a.graceHours) : 24) * 3600000;
     return {
-      on: a.interstitial !== false,
+      on: a.interstitial !== false && Date.now() - FIRST_SEEN >= grace,
       everyN: Math.max(1, +a.everyN || AD_RULES.everyNCompletions),
       minGapMs: Math.max(0, (a.minGapSec != null ? +a.minGapSec : AD_RULES.minGapMs / 1000) * 1000),
       quit: a.quit !== false,

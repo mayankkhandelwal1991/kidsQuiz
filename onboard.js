@@ -1,9 +1,12 @@
 /* ============================================================
-   GETTING TO KNOW YOU — 3 friendly questions before the first play, so home
+   GETTING TO KNOW YOU — 2 quick questions before the first play, so home
    can be built around the child:
-     1. What would you like to learn?   (pick any)
-     2. Which class are you in?
-     3. Play and learn with friends?
+     1. Which class are you in?
+     2. What would you like to learn?   (pick any)
+   then straight into a first quiz (quiz-home.html firstPlay). Play stats showed half of
+   new families leaving in the first 30 s, after 7 screens and no play: so the old 3rd
+   question (play with friends?) is gone (friends stays "not asked" = shown), and the
+   promise to parents and the app tour wait for the next visit (KQOnboard.later).
    Saved per child in kq_prefs = { likes: [...], cls, friends, at } (kq_last_class
    too). Each brother/sister answers for themselves (profiles.js swaps it).
    KQOnboard.ask()        -> Promise; asks once when this child has no answers
@@ -80,24 +83,18 @@
         close(); resolve(v);
       }
       function draw() {
-        var dots = '<div class="kqob-dots">' + [0, 1, 2].map(function (i) { return '<i class="' + (i <= step ? 'on' : '') + '"></i>'; }).join('') + '</div>';
+        var dots = '<div class="kqob-dots">' + [0, 1].map(function (i) { return '<i class="' + (i <= step ? 'on' : '') + '"></i>'; }).join('') + '</div>';
         var h = '', q = '';
         if (step === 0) {
-          q = (nm ? 'Hi ' + nm + '! ' : 'Hi! ') + 'What would you like to learn?';
-          h = '<h2>' + esc(q) + '</h2><p>Pick as many as you like</p><div class="kqob-g">' + LIKES.map(function (x) {
-            return '<button type="button" class="kqob-o' + (ans.likes.indexOf(x.id) >= 0 ? ' on' : '') + '" data-like="' + x.id + '">' + img(x.ic) + '<span>' + esc(x.t) + '</span></button>';
-          }).join('') + '</div><div class="kqob-hint" id="kqobHint"></div><button class="kqob-go" id="kqobNext"' + (ans.likes.length ? '' : ' disabled') + '>Next ›</button>';
-        } else if (step === 1) {
-          q = 'Which class are you in?';
-          h = '<h2>' + q + '</h2><p>I will pick the right questions for you</p><div class="kqob-cls">' + CLASSES.map(function (c) {
+          q = (nm ? 'Hi ' + nm + '! ' : 'Hi! ') + 'Which class are you in?';
+          h = '<h2>' + esc(q) + '</h2><p>I will pick the right questions for you</p><div class="kqob-cls">' + CLASSES.map(function (c) {
             return '<button type="button" class="kqob-o' + (ans.cls === c[0] ? ' on' : '') + '" data-cls="' + c[0] + '">' + c[1] + '</button>';
           }).join('') + '</div><button class="kqob-go" id="kqobNext"' + (ans.cls == null ? ' disabled' : '') + '>Next ›</button>';
         } else {
-          q = 'Would you like to play and learn with your friends?';
-          h = '<h2>' + q + '</h2><p>Quiz battles and games with friends</p><div class="kqob-yn">' +
-            '<button type="button" class="kqob-o' + (ans.friends === true ? ' on' : '') + '" data-fr="1">' + img('1f465') + 'Yes, with friends!</button>' +
-            '<button type="button" class="kqob-o' + (ans.friends === false ? ' on' : '') + '" data-fr="0">' + img('1f9d2') + 'Just me for now</button></div>' +
-            '<button class="kqob-go" id="kqobNext"' + (ans.friends == null ? ' disabled' : '') + '>Let’s play! 🚀</button>';
+          q = 'What would you like to learn?';
+          h = '<h2>' + esc(q) + '</h2><p>Pick as many as you like</p><div class="kqob-g">' + LIKES.map(function (x) {
+            return '<button type="button" class="kqob-o' + (ans.likes.indexOf(x.id) >= 0 ? ' on' : '') + '" data-like="' + x.id + '">' + img(x.ic) + '<span>' + esc(x.t) + '</span></button>';
+          }).join('') + '</div><div class="kqob-hint" id="kqobHint"></div><button class="kqob-go" id="kqobNext">' + (opts.edit ? 'Save ✓' : 'Let’s play! 🚀') + '</button>';
         }
         box.innerHTML = '<div class="kqob-c">' + dots + OWL + h + '<div class="kqob-row">' +
           (step ? '<button class="kqob-l" id="kqobBack">‹ Back</button>' : '<span></span>') +
@@ -108,17 +105,13 @@
             var id = b.getAttribute('data-like'), i = ans.likes.indexOf(id);
             if (i >= 0) ans.likes.splice(i, 1); else ans.likes.push(id);
             b.classList.toggle('on', i < 0);
-            box.querySelector('#kqobNext').disabled = !ans.likes.length;
             var hint = box.querySelector('#kqobHint'); if (hint) hint.textContent = ans.likes.length ? ans.likes.length + ' picked' : '';
           };
         });
         box.querySelectorAll('[data-cls]').forEach(function (b) {
           b.onclick = function () { ans.cls = +b.getAttribute('data-cls'); box.querySelectorAll('[data-cls]').forEach(function (x) { x.classList.toggle('on', x === b); }); box.querySelector('#kqobNext').disabled = false; };
         });
-        box.querySelectorAll('[data-fr]').forEach(function (b) {
-          b.onclick = function () { ans.friends = b.getAttribute('data-fr') === '1'; box.querySelectorAll('[data-fr]').forEach(function (x) { x.classList.toggle('on', x === b); }); box.querySelector('#kqobNext').disabled = false; };
-        });
-        box.querySelector('#kqobNext').onclick = function () { if (step < 2) { step++; draw(); } else finish(false); };
+        box.querySelector('#kqobNext').onclick = function () { if (step < 1) { step++; draw(); } else finish(false); };
         var bk = box.querySelector('#kqobBack'); if (bk) bk.onclick = function () { step--; draw(); };
         var sk = box.querySelector('#kqobSkip'); if (sk) sk.onclick = function () { finish(true); };
         var x = box.querySelector('#kqobX'); if (x) x.onclick = function () { close(); resolve(get()); };
@@ -151,8 +144,14 @@
       var sk = box.querySelector('#kqobSkip'); if (sk) sk.onclick = done;
     });
   }
-  /** Ask once, when this child has not answered yet (then the parent promise, once per phone). */
-  function ask() { return get() ? Promise.resolve(get()) : open().then(function (v) { return promise(false).then(function () { return v; }); }); }
+  /** Ask once, when this child has not answered yet. */
+  function ask() { return get() ? Promise.resolve(get()) : open(); }
+  /** Next visits: the promise to parents (once per phone), then the app tour (once). */
+  function later() {
+    var n = 0; try { n = (parseInt(localStorage.getItem('kq_home_visits'), 10) || 0) + 1; localStorage.setItem('kq_home_visits', String(n)); } catch (e) {}
+    if (n < 2 || !get()) return;
+    promise(false).then(function () { try { if (window.KQTour) KQTour.maybe(); } catch (e) {} });
+  }
 
-  window.KQOnboard = { ask: ask, open: function () { return open({ edit: true }); }, prefs: get, LIKES: LIKES, promise: promise };
+  window.KQOnboard = { ask: ask, open: function () { return open({ edit: true }); }, prefs: get, LIKES: LIKES, promise: promise, later: later };
 })();

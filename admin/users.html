@@ -530,7 +530,7 @@
     share: { enabled: true },
     app: { hideLeaderboardFab: true },
     multi: { botWaitSec: 10 },
-    ads: { banner: true, interstitial: true, everyN: 2, minGapSec: 60, quit: true, quitGapSec: 90 },
+    ads: { banner: true, interstitial: true, everyN: 2, minGapSec: 60, quit: true, quitGapSec: 90, graceHours: 24 },
     rating: { enabled: true, afterN: 3, repeatDays: 30 },
     update: { mandatory: false, minVersionCode: 0, message: 'A new version of Kids Quiz is ready with new games and fixes. Please update to keep playing.' }
   };
@@ -638,7 +638,8 @@
         chk('adInt', a.interstitial, 'Full-screen ad after finished games / quizzes') +
         '<div class="row" style="margin:4px 0 8px 28px">after every ' + num('adN', a.everyN, 1) + ' finished games/quizzes, at most once every ' + num('adGap', a.minGapSec, 0) + ' seconds</div>' +
         chk('adQuit', a.quit, 'Full-screen ad when leaving a game / quiz early') +
-        '<div class="row" style="margin:4px 0 0 28px">at most once every ' + num('adQGap', a.quitGapSec, 0) + ' seconds</div></div>';
+        '<div class="row" style="margin:4px 0 0 28px">at most once every ' + num('adQGap', a.quitGapSec, 0) + ' seconds</div>' +
+        '<div class="row" style="margin:8px 0 0 0">No full-screen ads for a new family\'s first ' + num('adGrace', a.graceHours, 0) + ' hours <span class="muted">(most uninstalls happen on day 1; the banner still shows)</span></div></div>';
       h += adNetworksHtml(a);
       h += '<div class="actions" style="justify-content:flex-start"><button class="primary" id="saveCfg">💾 Save settings</button><button id="resetCfg">Reset to defaults</button><span id="cfgMsg" class="muted"></span></div>';
       $app.innerHTML = h; bindTabs(); bindAdNetworks();
@@ -664,7 +665,7 @@
           multi: { botWaitSec: Math.min(120, n('mWait', 10, 3)) },
           update: { mandatory: v('upOn').checked, minVersionCode: n('upMin', 0, 0), message: v('upMsg').value.trim() || CFG_DEFAULT.update.message },
           rating: { enabled: v('rtOn').checked, afterN: n('rtN', 3, 1), repeatDays: n('rtDays', 30, 0) },
-          ads: { banner: v('adBanner').checked, interstitial: v('adInt').checked, everyN: n('adN', 2, 1), minGapSec: n('adGap', 60, 0), quit: v('adQuit').checked, quitGapSec: n('adQGap', 90, 0),
+          ads: { banner: v('adBanner').checked, interstitial: v('adInt').checked, everyN: n('adN', 2, 1), minGapSec: n('adGap', 60, 0), quit: v('adQuit').checked, quitGapSec: n('adQGap', 90, 0), graceHours: n('adGrace', 24, 0),
             testDevices: (v('adTest') ? v('adTest').value : '').split(/[\s,]+/).map((x) => x.trim().toUpperCase()).filter((x) => x.length >= 16).filter((x, i, arr) => arr.indexOf(x) === i) },
           updatedAt: Date.now()
         };

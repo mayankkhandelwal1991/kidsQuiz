@@ -1,0 +1,63 @@
+<?php
+/*
+ * Kids Quiz — push queue worker (run by cron every minute on this computer):
+ *   * * * * * /usr/bin/php /var/www/html/mayank/MK/kidsQuiz/admin/push-worker.php
+ *
+ * The admin console (👥 Players → 🔔 Notifications) sends through api.php when it is opened
+ * from this computer. Opened anywhere else (GitHub Pages, a phone), it puts the notification
+ * in Firebase push/queue/<id> = {in: {...}, at} instead — only the admin Google account may
+ * write there (rules: push). This worker sends each waiting one with the same service-account
+ * key and writes the result to push/queue/<id>/res, which the admin page is waiting for.
+ * push/worker = {at, project} tells the page the worker is running.
+ * Finished queue items are removed after a day (queue only — never player data).
+ */
+declare(strict_types=1);
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
+
+$CFG_FILE = __DIR__ . '/config.php';
+$CFG = is_file($CFG_FILE) ? (array)include $CFG_FILE : [];
+function cfg(string $k, $def = '') { global $CFG; return isset($CFG[$k]) && $CFG[$k] !== '' ? $CFG[$k] : $def; }
+require __DIR__ . '/push-lib.php';
+
+const DB_URL = 'https://kidsgames-3987c-default-rtdb.asia-southeast1.firebasedatabase.app';
+
+// one run at a time
+$lock = fopen(sys_get_temp_dir() . '/kq_push_worker.lock', 'c');
+if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) exit(0);
+
+function db(string $method, string $path, string $tok, $body = null) {
+    $ch = curl_init(DB_URL . '/' . $path . '.json');
+    $o = [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 30, CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $tok, 'Content-Type: application/json']];
+    if ($body !== null) $o[CURLOPT_POSTFIELDS] = json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    curl_setopt_array($ch, $o);
+    $raw = curl_exec($ch); $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+    if ($code < 200 || $code >= 300) throw new RuntimeException("Firebase $method $path: HTTP $code " . substr((string)$raw, 0, 200));
+    return json_decode((string)$raw, true);
+}
+function logl(string $s): void { echo date('Y-m-d H:i:s') . ' ' . $s . "\n"; }
+
+try {
+    $sa = fcm_sa();
+    $dbTok = fcm_token($sa, 'https://www.googleapis.com/auth/firebase.database https://www.googleapis.com/auth/userinfo.email');
+    db('PUT', 'push/worker', $dbTok, ['at' => ['.sv' => 'timestamp'], 'project' => $sa['project_id']]);
+    $q = db('GET', 'push/queue', $dbTok) ?: [];
+    $now = time() * 1000;
+    foreach ($q as $id => $job) {
+        if (!preg_match('/^[A-Za-z0-9_-]{1,40}$/', (string)$id) || !is_array($job)) continue;
+        if (isset($job['res'])) {   // done: tidy after a day
+            if (($job['at'] ?? 0) < $now - 86400000) db('DELETE', 'push/queue/' . $id, $dbTok);
+            continue;
+        }
+        if (($job['at'] ?? 0) < $now - 3600000) { db('PATCH', 'push/queue/' . $id, $dbTok, ['res' => ['ok' => false, 'error' => 'Too old (over an hour) - not sent.']]); continue; }
+        // claim it first, so a slow send is never sent twice
+        db('PATCH', 'push/queue/' . $id, $dbTok, ['res' => ['ok' => false, 'busy' => true]]);
+        try { [$res] = push_send((array)($job['in'] ?? [])); }
+        catch (Throwable $e) { $res = ['ok' => false, 'error' => $e->getMessage()]; }
+        db('PATCH', 'push/queue/' . $id, $dbTok, ['res' => $res + ['done' => ['.sv' => 'timestamp']]]);
+        logl("sent $id: " . json_encode($res, JSON_UNESCAPED_UNICODE));
+    }
+} catch (Throwable $e) {
+    logl('ERROR ' . $e->getMessage());
+    exit(1);
+}

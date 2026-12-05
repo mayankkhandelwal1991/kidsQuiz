@@ -741,9 +741,33 @@
   const PUSH_CLASSES = [['lkg', 'LKG'], ['ukg', 'UKG'], ['1', 'Class 1'], ['2', 'Class 2'], ['3', 'Class 3'], ['4', 'Class 4'], ['5', 'Class 5']];
   const PUSH_LIKES = [['abc', 'ABC & Phonics'], ['maths', 'Numbers & Maths'], ['stories', 'Stories & Rhymes'], ['science', 'Science & Nature'], ['english', 'English & Words'], ['hindi', 'Hindi'], ['art', 'Drawing & Music'], ['brain', 'Puzzles']];
   const P = { api: (() => { try { return localStorage.getItem('kq_admin_api') || 'api.php'; } catch (e) { return 'api.php'; } })(), key: (() => { try { return sessionStorage.getItem('kq_admin_key') || ''; } catch (e) { return ''; } })(), status: null, log: null, draft: { type: 'news', title: '', body: '', link: '', aud: 'all', classes: [], like: 'abc' } };
-  function pushApi(action, body) {
+  /* Sending: straight through api.php when this page is opened from the computer with the key
+     (Apache / start-public.sh). Anywhere else (GitHub Pages, a phone) api.php is not there, so the
+     notification goes into Firebase push/queue and admin/push-worker.php (cron, every minute on
+     that computer) sends it and writes the result back. */
+  function pushDirect(action, body) {
+    if (P.via === 'queue') return Promise.reject(new Error('queue'));
     return fetch(P.api + (P.api.indexOf('?') >= 0 ? '&' : '?') + 'action=' + action, { method: body ? 'POST' : 'GET', headers: { 'X-Admin-Key': P.key, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined })
-      .then((r) => r.json()).catch(() => ({ ok: false, error: 'Cannot reach ' + P.api + '. Open the admin console from your computer (Apache: http://localhost/…/admin/users.html#push) or run admin/start-public.sh.' }));
+      .then((r) => { if (!/json/.test(r.headers.get('content-type') || '')) throw new Error('no api'); return r.json(); })
+      .catch((e) => { P.via = 'queue'; throw e; });
+  }
+  function workerState() {
+    return db.ref('push/worker').once('value').then((s) => {
+      const w = s.val(), age = w && w.at ? Date.now() - w.at : Infinity;
+      return age < 3 * 60000 ? { ok: true, project: w.project, via: 'queue' }
+        : { ok: false, error: w && w.at ? 'The sender on the computer last ran ' + Math.round(age / 60000) + ' min ago — is the computer on? (cron: admin/push-worker.php)' : 'The sender on the computer is not running yet (cron: admin/push-worker.php).' };
+    }, (e) => ({ ok: false, error: 'Cannot read push/worker: ' + e.message }));
+  }
+  function pushQueue(body) {
+    const ref = db.ref('push/queue').push();
+    return ref.set({ in: body, at: firebase.database.ServerValue.TIMESTAMP }).then(() => new Promise((done) => {
+      let timer = null;
+      const h = ref.child('res').on('value', (s) => { const r = s.val(); if (r && !r.busy) { ref.child('res').off('value', h); clearTimeout(timer); done(r); } });
+      timer = setTimeout(() => { ref.child('res').off('value', h); done({ ok: false, error: 'Queued, but the computer has not sent it within 3 minutes. It will still go when the sender runs (within an hour) — check 📜 Sent later.' }); }, 180000);
+    }), (e) => ({ ok: false, error: 'Cannot queue it: ' + e.message }));
+  }
+  function pushApi(action, body) {
+    return pushDirect(action, body).catch(() => action === 'pushstatus' ? workerState() : action === 'push' ? pushQueue(body) : { ok: false, error: 'Not available here.' });
   }
   function audienceOf(d) {
     if (d.aud === 'sel') return { label: S.sel.size + ' selected players', sel: [...S.sel] };
@@ -791,7 +815,7 @@
     const C = P.counts, n = (v) => (C && !C.err ? ' (' + (v || 0) + ')' : ''), nAud = audCount(d);
     const opt = (arr, v) => arr.map((x) => '<option value="' + esc(x[0]) + '"' + (x[0] === v ? ' selected' : '') + '>' + esc(x.length > 2 ? x[1] + ' ' + x[2] : x[1]) + '</option>').join('');
     let h = tabsHtml() +
-      '<div class="tool"><h3>🔌 Sending from this computer</h3><p>Notifications are sent by <code>admin/api.php</code> with your Firebase key, so this tab works when the admin console is opened from your computer (or the start-public.sh link).</p>' +
+      '<div class="tool"><h3>🔌 Sending from this computer</h3><p>Notifications are sent with your Firebase key on the computer: straight away through <code>admin/api.php</code> when this page is opened from that computer, otherwise (GitHub Pages, a phone) through a queue that the computer sends within a minute (<code>admin/push-worker.php</code>). The admin password is only needed for the first way.</p>' +
       '<div class="row">API <input id="pApi" style="width:240px;' + inpStyle + '" value="' + esc(P.api) + '"> Admin password <input id="pKey" type="password" style="width:160px;' + inpStyle + '" value="' + esc(P.key) + '"><button id="pCheck">Check</button><span class="muted" id="pStat">' + (P.status ? esc(P.status) : '') + '</span></div></div>' +
       '<div class="tool"><h3>✍️ New notification</h3>' +
       '<div class="row">Type <select id="pType" style="' + inpStyle + '">' + opt(PUSH_TYPES, d.type) + '</select> Opens <select id="pLink" style="' + inpStyle + '">' + opt(PUSH_LINKS, d.link) + '</select></div>' +
@@ -824,7 +848,7 @@
     $('pApi').onchange = () => { P.api = $('pApi').value.trim() || 'api.php'; try { localStorage.setItem('kq_admin_api', P.api); } catch (e) {} };
     $('pKey').onchange = () => { P.key = $('pKey').value; try { sessionStorage.setItem('kq_admin_key', P.key); } catch (e) {} };
     $('pCheck').onclick = () => { P.api = $('pApi').value.trim() || 'api.php'; P.key = $('pKey').value; try { sessionStorage.setItem('kq_admin_key', P.key); localStorage.setItem('kq_admin_api', P.api); } catch (e) {}
-      $('pStat').textContent = 'Checking…'; pushApi('pushstatus').then((r) => { P.status = r.ok ? '✅ Ready · project ' + r.project : '⚠️ ' + (r.error || 'not ready'); $('pStat').textContent = P.status; }); };
+      $('pStat').textContent = 'Checking…'; P.via = null; pushApi('pushstatus').then((r) => { P.status = r.ok ? '✅ Ready · project ' + r.project + (r.via === 'queue' ? ' · sent by the computer within a minute' : '') : '⚠️ ' + (r.error || 'not ready'); $('pStat').textContent = P.status; }); };
     $('pSend').onclick = () => {
       keep(); const a = audienceOf(d), res = $('pRes');
       if (!d.title.trim() || !d.body.trim()) { res.textContent = 'Write a title and a message.'; return; }
@@ -832,7 +856,7 @@
       if (d.aud === 'sel' && !S.sel.size) { res.textContent = 'Tick players in 👥 Players first.'; return; }
       if (!confirm('Send "' + d.title + '" to ' + a.label + '?')) return;
       const id = String(Date.now()), base = { type: d.type, title: d.title.trim(), body: d.body.trim(), link: d.link, id };
-      res.textContent = 'Sending…'; $('pSend').disabled = true;
+      res.textContent = P.via === 'queue' ? 'Sending through the computer (up to a minute)…' : 'Sending…'; $('pSend').disabled = true;
       let jobs;
       if (d.aud === 'sel') {
         jobs = Promise.all(a.sel.map((k) => db.ref('push/tokens/' + k).once('value').then((s) => ({ k, v: s.val() || {} }), () => ({ k, v: {} })))).then((rows) => {

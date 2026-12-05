@@ -20,8 +20,8 @@ BASE = os.environ.get("BASE", "http://localhost/mayank/MK/kidsQuiz") + "/PlaySto
 OUT = {"en": "Default", "hi": "Hindi", "teach": "Change 1"}
 COUNT = {"en": 8, "hi": 8, "teach": 6}
 NAMES = {
-    "en": ["learn-and-play", "stories", "read-aloud-quiz", "activity-zone", "speak-english", "games", "olympiad", "weekly-report"],
-    "hi": ["learn-and-play", "stories", "read-aloud-quiz", "activity-zone", "speak-english", "games", "olympiad", "weekly-report"],
+    "en": ["syllabus", "read-aloud-quiz", "stories", "draw-and-match", "activity-zone", "games", "olympiad", "weekly-report"],
+    "hi": ["syllabus", "read-aloud-quiz", "stories", "draw-and-match", "activity-zone", "games", "olympiad", "weekly-report"],
     "teach": ["class-code", "subjects", "story-homework", "fast-maths", "olympiad", "parents-report"],
 }
 

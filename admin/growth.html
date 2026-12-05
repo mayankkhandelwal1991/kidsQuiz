@@ -68,6 +68,7 @@
 <body>
 <header><div class="bar"><h1>📈 Growth tracker</h1>
   <div class="range" id="range"><button data-r="7">7 days</button><button data-r="14">14 days</button><button data-r="30" class="on">30 days</button><button data-r="90">90 days</button></div>
+    <div class="range" id="plat"><button data-p="all" class="on">🌍 All</button><button data-p="app">📱 App</button><button data-p="web">🌐 Website</button></div>
   <button id="out" hidden>Sign out</button>
 </div></header>
 <main id="app"><div class="card center"><p class="muted">Loading…</p></div></main>
@@ -97,6 +98,8 @@
   const addDays = (k, n) => { const d = fromKey(k); d.setDate(d.getDate() + n); return key(d); };
   const label = (k) => fromKey(k).toLocaleDateString([], { day: 'numeric', month: 'short' });
   const isoDay = (k) => k.slice(0, 4) + '-' + k.slice(4, 6) + '-' + k.slice(6, 8);
+  let PLATG = (() => { try { return localStorage.getItem('kq_admin_plat') || 'all'; } catch (e) { return 'all'; } })();
+  if (PLATG === 'old') PLATG = 'all';
   let RANGE = 30, DEV = {}, MAN = {}, META = {}, PLAY = {}, denied = false;
 
   /* ---------- auth (same pattern as users.html: the rules are the lock) ---------- */
@@ -111,6 +114,8 @@
     db.ref('admin/check').once('value').then(load, () => { $app.innerHTML = '<div class="card center"><div style="font-size:42px">⛔</div><h2>Not an admin</h2><p class="muted">' + esc(u.email) + '</p></div>'; });
   });
   document.getElementById('out').onclick = () => auth.signOut();
+  document.getElementById('plat').onclick = (e) => { const b = e.target.closest('[data-p]'); if (!b) return; PLATG = b.dataset.p; try { localStorage.setItem('kq_admin_plat', PLATG); } catch (x) {} document.querySelectorAll('#plat button').forEach((x) => x.classList.toggle('on', x === b)); render(); };
+  document.querySelectorAll('#plat button').forEach((x) => x.classList.toggle('on', x.dataset.p === PLATG));
   document.getElementById('range').onclick = (e) => { const b = e.target.closest('[data-r]'); if (!b) return; RANGE = +b.dataset.r; document.querySelectorAll('#range button').forEach((x) => x.classList.toggle('on', x === b)); render(); };
 
   function load() {
@@ -134,7 +139,9 @@
     const newBy = {}, actBy = {}, cohorts = {};
     let total = 0, app = 0, web = 0;
     Object.values(DEV).forEach((v) => {
-      if (!v || !v.f) return; total++; if (v.s === 'app') app++; else web++;
+      if (!v || !v.f) return;
+      if (PLATG !== 'all' && (v.s === 'app' ? 'app' : 'web') !== PLATG) return;   // 📱 App / 🌐 Website switch (device numbers only)
+      total++; if (v.s === 'app') app++; else web++;
       newBy[v.f] = (newBy[v.f] || 0) + 1;
       const used = v.days || {};
       Object.keys(used).forEach((k) => { actBy[k] = (actBy[k] || 0) + 1; });

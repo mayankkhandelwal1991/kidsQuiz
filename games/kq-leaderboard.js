@@ -1581,3 +1581,38 @@
     if (document.body) { mount(); place(); } else document.addEventListener('DOMContentLoaded', function () { mount(); place(); });
   }
 })();
+
+/* ---- 📲 "Get the app" bar for the WEBSITE --------------------------------------
+   Browser visitors (never inside the Android app, never in a frame such as the store
+   screenshots) see a small bar on the main pages: Kids Quiz is free on Google Play.
+   ✕ hides it for 7 days. The link carries a referrer so Play Console shows where
+   installs came from (utm_source=website, utm_medium=bar, utm_campaign=<page>). */
+(function () {
+  try {
+    if (window.top !== window || window.KQ_NO_PLAYBAR) return;
+    if (typeof Android !== 'undefined' && Android) return;
+    if (/; wv\)|KidsQuizApp/i.test(navigator.userAgent || '')) return;
+    var p = (location.pathname || '').toLowerCase();
+    var page = /quiz-home\.html$|\/kidsquiz\/?$|\/index\.html$/.test(p) && !/\/(stories|syllabus|olympiad|games|class|admin|app)\//.test(p) ? 'home'
+      : /\/stories\//.test(p) ? 'stories' : /\/syllabus\//.test(p) ? 'syllabus' : /\/olympiad\/index\.html$|\/olympiad\/?$/.test(p) ? 'olympiad'
+      : /\/games\/index\.html$|\/games\/?$/.test(p) ? 'games' : /\/quiz\/play\.html$/.test(p) ? 'quiz' : '';
+    if (!page) return;
+    var until = +(localStorage.getItem('kq_playbar_off') || 0); if (until > Date.now()) return;
+    var url = 'https://play.google.com/store/apps/details?id=com.mk.kidsquiz&referrer=' + encodeURIComponent('utm_source=website&utm_medium=bar&utm_campaign=' + page);
+    var show = function () {
+      if (document.getElementById('kqPlayBar')) return;
+      var b = document.createElement('div'); b.id = 'kqPlayBar';
+      b.style.cssText = 'position:fixed;left:10px;right:10px;margin:0 auto;bottom:10px;z-index:9998;display:flex;align-items:center;gap:10px;max-width:520px;box-sizing:border-box;' +
+        'background:#111827;color:#fff;border-radius:999px;padding:7px 8px 7px 16px;box-shadow:0 8px 24px rgba(0,0,0,.3);font:700 14px/1.25 system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+      b.innerHTML = '<span style="flex:1">📲 Get the free Kids Quiz app</span>' +
+        '<a href="' + url + '" target="_blank" rel="noopener" style="background:#22c55e;color:#06210f;text-decoration:none;border-radius:999px;padding:8px 14px;white-space:nowrap">▶ Get the app</a>' +
+        '<button aria-label="Close" style="background:none;border:0;color:#9ca3af;font-size:18px;cursor:pointer;padding:4px 6px">✕</button>';
+      b.querySelector('button').onclick = function () { try { localStorage.setItem('kq_playbar_off', String(Date.now() + 7 * 864e5)); } catch (e) {} b.remove(); };
+      b.querySelector('a').onclick = function () { try { if (window.KQEvents && KQEvents.log) KQEvents.log('playbar_tap_' + page); } catch (e) {} };
+      document.body.appendChild(b);
+    };
+    // a moment after the page opens, so it never covers the first tap
+    var go = function () { setTimeout(show, 2500); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  } catch (e) {}
+})();

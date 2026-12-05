@@ -225,7 +225,13 @@
   });
 
   /* ---------- data ---------- */
-  let PLAYERS = [], BYKEY = new Map();
+  let PLAYERS = [], ALLP = [], BYKEY = new Map();
+  // 📱 App / 🌐 Web / All: one switch over the Dashboard, Players and Coins (remembered on this computer).
+  // A player counts as App when any visit came from the Android app (sessions keep the app version).
+  // Visits from before the app version was recorded (about Nov 2026) are 'old' (not known).
+  const platOf = (p) => (p.sessions.some((x) => x.app && x.app !== 'web') || (p.app && p.app !== 'web') ? 'app' : p.sessions.some((x) => x.app === 'web') || p.app === 'web' ? 'web' : 'old');
+  let PLAT = (() => { try { return localStorage.getItem('kq_admin_plat') || 'all'; } catch (e) { return 'all'; } })();
+  function applyPlat() { PLAYERS = PLAT === 'all' ? ALLP : ALLP.filter((p) => p.plat === PLAT); }
   // The section comes from the URL hash (#dash #players #coins #app #tools), so the
   // common admin header (admin-nav.js) switches it without reloading.
   const TAB_IDS = ['dash', 'players', 'coins', 'app', 'tools', 'push'];
@@ -308,7 +314,7 @@
         seen(p, v.at, v.name, '', undefined, v.cc);
       });
     });
-    PLAYERS = [...BYKEY.values()];
+    PLAYERS = ALLP = [...BYKEY.values()];
     PLAYERS.forEach((p) => { const w = (RAW.wal || {})[p.key]; p.coins = w ? (+w.coins || 0) : null; p.badges = w && w.ach ? Object.keys(w.ach).length : 0; });
     PLAYERS.forEach((p) => { if (!p.name) p.name = p.guest ? 'Guest' : 'Player'; p.attempts.sort((a, b) => b.at - a.at); p.sessions.sort((a, b) => b.start - a.start); p.boards.sort((a, b) => b.at - a.at); });
     S.sel = new Set([...S.sel].filter((k) => BYKEY.has(k)));
@@ -316,6 +322,8 @@
     PLAYERS.forEach((p) => { p.fam = famOf(p.key); p.kid = isKid(p.key); (by.get(p.fam) || by.set(p.fam, []).get(p.fam)).push(p); });
     FAMS = new Map();
     by.forEach((m, f) => { if (m.some((p) => p.kid)) { m.sort((a, b) => (a.kid - b.kid) || (a.first - b.first)); FAMS.set(f, m); } });
+    ALLP.forEach((p) => { p.plat = platOf(p); });
+    applyPlat();
   }
   const famLabel = (f) => { const m = FAMS.get(f) || []; const main = m.find((p) => !p.kid); return (main ? main.name + '’s family' : 'Family') + ' · ' + m.length + ' children'; };
 
@@ -356,12 +364,21 @@
     });
     return out;
   }
-  function tabsHtml() { return ''; }   // sections are in the common admin header (admin-nav.js)
+  function tabsHtml() {   // sections are in the common admin header (admin-nav.js); here only the App / Web switch
+    if (['dash', 'players'].indexOf(S.tab) < 0) return '';
+    const n = (v) => ALLP.filter((p) => p.plat === v).length;
+    return '<div class="tools" style="margin-bottom:8px"><span class="muted" style="font-size:13px">Show data of</span><div class="seg">' +
+      [['all', '🌍 All (' + ALLP.length + ')'], ['app', '📱 App (' + n('app') + ')'], ['web', '🌐 Website (' + n('web') + ')'], ['old', '🕰 Older, not known (' + n('old') + ')']].map(([v, l]) =>
+        '<button data-plat="' + v + '" class="' + (PLAT === v ? 'on' : '') + '">' + l + '</button>').join('') + '</div></div>';
+  }
   function oldTabsHtml() {
     return '<div class="tabs" role="tablist">' + [['dash', '📊 Dashboard'], ['players', '👥 Players'], ['coins', '🪙 Coins'], ['app', '📱 App settings'], ['tools', '🛠 Tools']].map(([v, l]) =>
       '<button role="tab" data-tab="' + v + '" class="' + (S.tab === v ? 'on' : '') + '">' + l + '</button>').join('') + '</div>';
   }
-  function bindTabs() { $app.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => { location.hash = b.dataset.tab; }); }
+  function bindTabs() {
+    $app.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => { location.hash = b.dataset.tab; });
+    $app.querySelectorAll('[data-plat]').forEach((b) => b.onclick = () => { PLAT = b.dataset.plat; try { localStorage.setItem('kq_admin_plat', PLAT); } catch (e) {} applyPlat(); render(); });
+  }
   function render() {
     if (S.tab === 'dash') return renderDash();
     if (S.tab === 'tools') return renderTools();
@@ -900,7 +917,7 @@
     const nAtt = Object.values(RAW.att || {}).reduce((s, x) => s + Object.keys(x || {}).length, 0), nSes = Object.values(RAW.ses || {}).reduce((s, x) => s + Object.keys(x || {}).length, 0);
     let h = tabsHtml() +
       '<div class="tool"><h3>💾 Backup</h3><p>Download everything (leaderboards, play history, visits) as one JSON file. Do this before big clean-ups.</p>' +
-        '<div class="row"><button class="primary" id="tBackup">Download backup</button><span class="muted">' + PLAYERS.length + ' players · ' + nAtt + ' plays · ' + nSes + ' visits</span></div></div>' +
+        '<div class="row"><button class="primary" id="tBackup">Download backup</button><span class="muted">' + ALLP.length + ' players · ' + nAtt + ' plays · ' + nSes + ' visits</span></div></div>' +
       '<div class="tool"><h3>🧹 Remove inactive guests</h3><p>Delete all data of guest players not seen for a number of days (Google players are never touched).</p>' +
         '<div class="row">Not seen for <input type="number" id="tDays" min="1" value="60"> days <button id="tPrev">Find</button><span id="tInfo" class="muted"></span></div></div>' +
       '<div class="tool"><h3>🗓 Trim old history</h3><p>Delete plays and visits older than a number of days for everyone. Best scores and leaderboards stay.</p>' +
@@ -914,7 +931,7 @@
     };
     document.getElementById('tPrev').onclick = () => {
       const d = Math.max(1, +document.getElementById('tDays').value || 60), cut = Date.now() - d * DAY;
-      const list = PLAYERS.filter((p) => p.guest && (p.last || 0) < cut);
+      const list = ALLP.filter((p) => p.guest && (p.last || 0) < cut);
       const info = document.getElementById('tInfo');
       if (!list.length) { info.textContent = 'No guests inactive for ' + d + ' days.'; return; }
       info.innerHTML = list.length + ' guests found. <button class="danger" id="tDel">Delete them…</button>';

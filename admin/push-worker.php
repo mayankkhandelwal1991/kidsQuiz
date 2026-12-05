@@ -55,6 +55,13 @@ try {
         try { [$res] = push_send((array)($job['in'] ?? [])); }
         catch (Throwable $e) { $res = ['ok' => false, 'error' => $e->getMessage()]; }
         db('PATCH', 'push/queue/' . $id, $dbTok, ['res' => $res + ['done' => ['.sv' => 'timestamp']]]);
+        // 📜 Sent list (the admin page writes a nicer label when it is still open; this keeps a record if it was closed)
+        $in = (array)($job['in'] ?? []); $to = (array)($in['to'] ?? []); $lid = preg_replace('/[^A-Za-z0-9_-]/', '', (string)($in['id'] ?? $id)) ?: $id;
+        if (!empty($res['sent']) && db('GET', 'pushlog/' . $lid, $dbTok) === null) {
+            $aud = !empty($to['topic']) ? 'topic: ' . $to['topic'] : (!empty($to['condition']) ? (string)$to['condition'] : count((array)($to['tokens'] ?? [])) . ' selected phones');
+            db('PUT', 'pushlog/' . $lid, $dbTok, ['at' => (int)($job['at'] ?? 0), 'type' => (string)($in['type'] ?? 'news'), 'title' => (string)($in['title'] ?? ''), 'body' => (string)($in['body'] ?? ''),
+                'link' => (string)($in['link'] ?? ''), 'aud' => $aud, 'sent' => !empty($to['tokens']) ? (int)$res['sent'] : 'topic', 'failed' => (int)($res['failed'] ?? 0)]);
+        }
         logl("sent $id: " . json_encode($res, JSON_UNESCAPED_UNICODE));
     }
 } catch (Throwable $e) {

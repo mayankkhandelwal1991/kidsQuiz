@@ -271,6 +271,8 @@ const EMOJI_IMG = {
   "🔊": "images/emoji/1f50a.svg",
   "🎉": "images/emoji/1f389.svg",
   "✅": "images/emoji/2705.svg",
+  "👍": "images/emoji/1f44d.svg",
+  "👎": "images/emoji/1f44e.svg",
   /* picture cues for pre-readers (play.html) */
   "🪽": "images/emoji/1fabd.svg",
   "📏": "images/emoji/1f4cf.svg",

@@ -265,6 +265,41 @@
   .loading { text-align: center; padding: 60px 0; font-size: 20px; font-weight: 800; }
   .ad-slot { margin: 18px auto 0; max-width: 728px; text-align: center; }
 
+  /* more ways to answer (LKG – Class 2): yes/no, keypad, spell, draw-line match, order */
+  .show .cand { display: inline-grid; place-items: center; min-width: 96px; min-height: 96px; padding: 8px 14px; border-radius: 22px; background: #fff; border: 4px dashed var(--accent); font-size: 30px; font-weight: 800; color: var(--ink); animation: popIn .4s both; }
+  .show .ynq { flex-basis: 100%; text-align: center; font-weight: 800; font-size: 20px; color: var(--ink); }
+  .show .yarr { font-size: 30px; }
+  .vtip { text-align: center; font-weight: 800; font-size: 17px; color: var(--ink); opacity: .8; margin: 0 0 8px; }
+  .kdisp { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 76px; background: #fff; border-radius: 22px; border: 4px solid var(--accent); font-size: 46px; font-weight: 800; color: var(--accent); margin: 0 auto 12px; max-width: 280px; }
+  .kdisp .cur { width: 4px; height: 44px; background: var(--accent); animation: blinkc 1s steps(1) infinite; }
+  @keyframes blinkc { 50% { opacity: 0; } }
+  .kpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 320px; margin: 0 auto; }
+  .kpad button { border: none; border-radius: 20px; background: #fff; box-shadow: 0 6px 0 rgba(0,0,0,.12); font-size: 32px; font-weight: 800; color: var(--ink); padding: 12px 0; }
+  .kpad button:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.12); }
+  .kpad .go { background: #22c55e; color: #fff; } .kpad .del { background: #fde68a; }
+  .sslots, .spool { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 6px 0 14px; }
+  .sslot { width: 52px; height: 60px; border-radius: 16px; border: 4px dashed rgba(0,0,0,.18); background: rgba(255,255,255,.6); display: grid; place-items: center; font-size: 30px; font-weight: 800; color: var(--ink); }
+  .sslot.on { border: 4px solid var(--accent); background: #fff; animation: popIn .25s both; }
+  .sslot.next { border-color: var(--accent); }
+  .tile { width: 56px; height: 62px; border: none; border-radius: 16px; background: #fff; box-shadow: 0 6px 0 rgba(0,0,0,.14); font-size: 30px; font-weight: 800; color: var(--accent); animation: popIn .35s both; }
+  .tile.used { visibility: hidden; }
+  .tile.wide { width: auto; min-width: 64px; padding: 0 12px; }
+  .tile.no { background: #ffe4e6; animation: shake .45s; }
+  .sslots.ok .sslot { border-color: #22c55e; background: #dcfce7; } .sslots.bad .sslot { border-color: #f43f5e; background: #ffe4e6; animation: shake .45s; }
+  .mline { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: 60px; row-gap: 14px; touch-action: none; -webkit-user-select: none; user-select: none; margin-bottom: 10px; }
+  .mline svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
+  .mline line { stroke-linecap: round; stroke-width: 7; }
+  .mline line.drawn { stroke-dasharray: 500; stroke-dashoffset: 500; animation: mdraw .45s ease-out forwards; }
+  .mline line.bad { stroke: #f43f5e; stroke-dasharray: 9 9; transition: opacity .4s; }
+  @keyframes mdraw { to { stroke-dashoffset: 0; } }
+  .mi { position: relative; border: 4px solid #fff; background: #fff; border-radius: 22px; min-height: 84px; padding: 8px 10px; box-shadow: 0 6px 0 rgba(0,0,0,.12); font-size: 19px; font-weight: 800; color: var(--ink); line-height: 1.2; overflow-wrap: anywhere; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; transition: background .2s, border-color .2s; }
+  .mi::after { content: ''; position: absolute; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: #fff; border: 4px solid var(--accent); box-sizing: border-box; }
+  .mi[data-s=l]::after { right: -13px; } .mi[data-s=r]::after { left: -13px; }
+  .mi.sel { border-color: #f59e0b; background: #fef3c7; } .mi.sel::after { background: #f59e0b; border-color: #f59e0b; }
+  .mi.done { border-color: var(--pc); background: var(--pl); } .mi.done::after { background: var(--pc); border-color: var(--pc); }
+  .mi.no { animation: shake .45s; }
+  .mi .shadow img, .mi .shadow { filter: brightness(0) opacity(.7); }
+  .mi.done .shadow img, .mi.done .shadow { filter: none; }
   @media (min-width: 700px) {
     .grid { grid-template-columns: repeat(3, 1fr); }
     .kgrid { grid-template-columns: repeat(4, 1fr) !important; }
@@ -306,7 +341,7 @@
 <script src="../parent-gate.js?v=168e286d"></script>
 <script src="../quiz-shared.js?v=c23ea914"></script>
 <script src="../role.js?v=18748a5e"></script>
-<script src="../emoji-images.js?v=9a1b29d8"></script>
+<script src="../emoji-images.js?v=b2004585"></script>
 <script src="kids-engine.js?v=a35642bd"></script>
 <script src="kids-sound.js?v=acf85708"></script>
 <script src="math-gen.js?v=438decdc"></script>
@@ -414,8 +449,8 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
 
   function buildPaper(cat, level, paper) {
     const k = catKind(cat);
-    if (k === 'kids') return KidsQuiz.makePaper(cat, level, paper);
     const r = KidsQuiz.makeRng(cat + '|' + level + '|' + paper);
+    if (k === 'kids') return vary(KidsQuiz.makePaper(cat, level, paper), +level, r, [], cat);
     const toQ = (q) => {
       const opts = q.options.slice();
       for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
@@ -437,8 +472,14 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
           if (seen.has(q.question)) continue;
           seen.add(q.question); out.push(toQ(q));
         }
+        // a few more for "match the pairs" (they are not asked on their own)
+        const extra = [];
+        for (let t = 0; t < 40 && extra.length < 4; t++) {
+          const q = { addsub: genAddSub, multiply: genMultiply, divide: genDivide, mixedmath: genMixedMath, patterns: genPatterns, reasoning: genReasoning }[cat](+level);
+          if (!seen.has(q.question)) { seen.add(q.question); extra.push(toQ(q)); }
+        }
+        return vary(out, +level, r, extra, cat);
       } finally { Math.random = orig; }
-      return out;
     }
     const pool = getPool(cat, level);
     const order = pool.map((_, i) => i);
@@ -446,6 +487,99 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r0() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
     const out = [];
     for (let i = 0; i < Math.min(Q_PER, pool.length); i++) out.push(toQ(pool[order[((paper - 1) * Q_PER + i) % order.length]]));
+    // a few more from other papers for "match the pairs"
+    const extra = [];
+    for (let i = 0; i < 6 && pool.length > Q_PER + i; i++) extra.push(toQ(pool[order[(paper * Q_PER + i) % order.length]]));
+    return vary(out, +level, r, extra, cat);
+  }
+
+  /* ---------------- more ways to answer (LKG – Class 2) ----------------
+     A paper keeps its questions, but a few of them are asked in another way:
+       yes / no  the question with one answer shown: "Is it this one?"      (every kind of question)
+       type      type the number on a keypad                               (Class 1–2, number answers)
+       spell     make the word from letter tiles                           (Class 1–2, one-word answers)
+       match     draw lines: question to answer, or picture to its shadow  (needs 3 short pairs)
+       order     tap the numbers from smallest to biggest                  (number options)
+     Seeded with the paper, so "Paper 3" stays the same for every child (and for a teacher's test). */
+  const VARY_MAX_LEVEL = 2;
+  const PAIRC = [['#8b5cf6', '#ede9fe'], ['#0ea5e9', '#e0f2fe'], ['#65a30d', '#ecfccb'], ['#ec4899', '#fce7f3']];
+  const plainT = (s) => String(s == null ? '' : s).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  const rightOf = (q) => (q.options || []).find((o) => String(o.id) === String(q.answer));
+  const isTextQ = (q) => q.type === 'pick' && q.options && q.options.length >= 2 && q.options.every((o) => o.text != null && !o.pic);
+  function vary(qs, level, r, extra, cat) {
+    if (level > VARY_MAX_LEVEL || qs.length < 5) return qs;
+    const pre = isPre(level), out = qs.slice(), used = {}, pool = (extra || []).slice();
+    const pickI = (n) => Math.floor(r() * n);
+    const B = {
+      yesno(q) {
+        if (q.type !== 'pick' || !q.options || q.options.length < 2 || q.vary) return null;
+        const right = rightOf(q); if (!right) return null;
+        if (q.options.some((o) => o.scale || o.group) || (q.cue && /^(tall|big|small|more|less|biggest|odd)$/.test(q.cue.kind))) return null;   // only makes sense side by side
+        const others = q.options.filter((o) => o !== right), yes = r() < 0.5, shown = yes ? right : others[pickI(others.length)];
+        const nm = (o) => plainT(o.say || o.text || '');
+        const yn = pre ? [{ id: 'yes', pic: '👍', say: 'Yes' }, { id: 'no', pic: '👎', say: 'No' }] : [{ id: 'yes', text: '👍 Yes', say: 'Yes' }, { id: 'no', text: '👎 No', say: 'No' }];
+        return Object.assign({}, q, { vary: 'yesno', options: yn, answer: yes ? 'yes' : 'no', cols: 2, big: false,
+          show: { base: q.show || null, cand: shown, big: q.big, ask: pre ? '' : 'Is this the right answer?' },
+          say: (q.say || q.prompt) + (nm(shown) ? '. Is it ' + nm(shown) + '?' : '. Is it this one?'),
+          rv: nm(shown) ? plainT(q.prompt) + ' — is it ' + nm(shown) + '?' : null,
+          okMsg: yes ? null : (nm(right) ? 'Yes! It’s ' + nm(right) + '!' : null),
+          wrongMsg: yes ? 'It was right! 👍' : (nm(right) ? 'No — it’s ' + nm(right) + '!' : 'No, that one is not right.') });
+      },
+      type(q) {
+        if (pre || !isTextQ(q) || !/^\d{1,5}$/.test(String(q.answer))) return null;
+        return { type: 'type', vary: 'type', prompt: q.prompt, say: q.say, show: q.show, cue: q.cue, size: q.size, answer: String(q.answer), options: [{ id: String(q.answer), text: String(q.answer) }] };
+      },
+      spell(q) {
+        if (pre || !isTextQ(q)) return null;
+        const a = String(q.answer);
+        if (!/^[A-Za-z]{3,8}$/.test(a) || plainT(q.prompt).toLowerCase().indexOf(a.toLowerCase()) >= 0) return null;
+        const A = a.toUpperCase(), tiles = A.split('');
+        if (level >= 2) { const ab = 'ABCDEFGHIJKLMNOPRSTUWY'.split('').filter((c) => A.indexOf(c) < 0); for (let k = 0; k < 2; k++) tiles.push(ab[pickI(ab.length)]); }
+        for (let i = tiles.length - 1; i > 0; i--) { const j = pickI(i + 1); [tiles[i], tiles[j]] = [tiles[j], tiles[i]]; }
+        if (tiles.join('').indexOf(A) === 0 && tiles.length === A.length) tiles.push(tiles.shift());   // never already spelt
+        return { type: 'spell', vary: 'spell', prompt: q.prompt, say: q.say + '. Spell the answer.', show: q.show, answer: A, tiles, options: [{ id: A, text: a }] };
+      },
+      order(q) {
+        if (q.type !== 'pick' || !q.options || q.options.length < 3 || !(MATH_CATS.indexOf(cat) >= 0 || /^k_(numbers|count|addsub)$/.test(cat))) return null;   // numbers only, not a GK answer
+        const ns = q.options.map((o) => String(o.text == null ? '' : o.text));
+        if (!ns.every((x) => /^\d{1,4}$/.test(x)) || new Set(ns).size !== ns.length) return null;
+        const items = ns.slice(0, 4), sorted = items.slice().sort((x, y) => x - y);
+        const ans = sorted.join(', ');
+        return { type: 'order', vary: 'order', cue: { kind: 'order' }, prompt: 'Tap the numbers from SMALLEST to BIGGEST', say: 'Tap the numbers from the smallest to the biggest!', items, sorted, answer: ans, options: [{ id: ans, text: ans }] };
+      },
+      match(q) {
+        if (q.type !== 'pick' || q.vary) return null;
+        // LKG / UKG: picture to its shadow
+        if (q.options && q.options.every((o) => o.pic && !o.scale && !o.text)) {
+          const pics = Array.from(new Set(q.options.map((o) => o.pic))).slice(0, 3);
+          if (pics.length < 3) return null;
+          return { type: 'match', vary: 'match', cue: { kind: 'match' }, prompt: 'Match each picture to its shadow', say: 'Draw a line from each picture to its shadow!',
+            pairs: pics.map((p) => ({ l: { pic: p }, r: { pic: p, shadow: 1 } })), answer: 'all', options: [{ id: 'all', text: 'All matched' }] };
+        }
+        // Class 1–2: short question to its answer (this one + 2 more)
+        const ok = (x) => isTextQ(x) && !x.vary && !x.listen && !x.show && plainT(x.prompt).length <= 42 && String(rightOf(x) ? rightOf(x).text : '').length <= 18;
+        if (pre || !ok(q)) return null;
+        const ans = (x) => String(rightOf(x).text), got = [q];
+        for (let i = 0; i < pool.length && got.length < 3; i++) if (ok(pool[i]) && got.every((g) => ans(g) !== ans(pool[i]) && g.prompt !== pool[i].prompt)) got.push(pool.splice(i--, 1)[0]);
+        if (got.length < 3) return null;
+        return { type: 'match', vary: 'match', prompt: 'Match each question to its answer', say: 'Draw a line from each question to its answer.',
+          pairs: got.map((x) => ({ l: { text: plainT(x.prompt) }, r: { text: ans(x) } })), answer: 'all', options: [{ id: 'all', text: 'All matched' }] };
+      },
+    };
+    const want = pre ? 3 : 4, idx = out.map((_, i) => i).filter((i) => i > 0);   // the first question stays the usual kind
+    for (let i = idx.length - 1; i > 0; i--) { const j = pickI(i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    let made = 0;
+    const kinds = ['match', 'order', 'spell', 'type', 'yesno'];
+    for (const i of idx) {
+      if (made >= want) break;
+      const start = pickI(kinds.length);
+      for (let k = 0; k < kinds.length; k++) {
+        const kind = kinds[(start + k) % kinds.length];
+        if ((used[kind] || 0) >= (kind === 'yesno' ? 2 : 1)) continue;
+        const nq = B[kind](out[i]);
+        if (nq) { out[i] = nq; used[kind] = (used[kind] || 0) + 1; made++; break; }
+      }
+    }
     return out;
   }
 
@@ -634,6 +768,7 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
 
   /* ---------------- playing a paper ---------------- */
   // Coins (admin setting): pay to start, or watch a video; free when coins are off.
+  window.KQPlay = { buildPaper, loadPool, catKind, jump: (i) => { if (playing) { playing.i = i; renderQ(); } } };   // for checks
   function startPaper(level, cat, paper) {
     if (window.KQ && KQ.gate) KQ.gate('quiz', cat, () => startPaperNow(level, cat, paper), () => { if (history.length > 1) history.back(); });
     else startPaperNow(level, cat, paper);
@@ -670,6 +805,7 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
   }
   function showHtml(s) {
     if (!s) return '';
+    if (s.cand) return (s.ask ? '<div class="ynq">🤔 ' + esc(s.ask) + '</div>' : '') + (s.base ? showHtml(s.base) + '<span class="yarr">' + img('➡️', 34) + '</span>' : '') + '<span class="cand">' + optHtml(s.cand, { big: s.big }) + '</span>';
     if (s.pic) return img(s.pic, 120);
     if (s.text) return '<span class="huge">' + esc(s.text) + '</span>';
     if (s.shape) return shapeSvg(s.shape, s.color, 130);
@@ -717,6 +853,8 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
       case 'odd': return img('🔵', 40) + img('🔵', 40) + img('🔵', 40) + '<span class="ring">' + img('🟥', 40) + '</span>' + hand;
       case 'same': return img('🔍', 44) + '<span class="glyph" style="font-size:52px">=</span>' + qm;
       case 'next': return arrow + arrow + qm;
+      case 'order': return '<span class="pair"><span class="glyph" style="font-size:30px">1</span><span class="glyph" style="font-size:44px">2</span><span class="glyph" style="font-size:60px">3</span></span>' + hand;
+      case 'match': return img('🐶', 46) + '<span class="arrow" style="letter-spacing:-4px">- - -</span><span style="filter:brightness(0) opacity(.7)">' + img('🐶', 46) + '</span>' + hand;
       case 'add': return img('➕', 46) + arrow + img('🔢', 46) + qm;
       case 'takeaway': return img('➖', 46) + arrow + img('🔢', 46) + qm;
       case 'sides': return shapeSvg('triangle', '#a855f7', 60) + arrow + img('🔢', 44) + qm;
@@ -751,6 +889,23 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
       const need = q.items.filter((i) => i.target).length;
       h += '<div class="found-count" id="fc">Found 0 of ' + need + '</div><div class="tgrid">' +
         q.items.map((it, i) => '<button class="ti" data-i="' + i + '">' + img(it.pic, pre ? 72 : 60) + '</button>').join('') + '</div>';
+    } else if (q.type === 'type') {
+      h += '<div class="show">' + showHtml(q.show) + '</div><div class="vtip">⌨️ Type the answer</div><div class="kdisp" id="kd"><span class="cur"></span></div><div class="kpad">' +
+        ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '✓'].map((k) => '<button data-k="' + k + '" class="' + (k === '✓' ? 'go' : k === '⌫' ? 'del' : '') + '">' + k + '</button>').join('') + '</div>';
+    } else if (q.type === 'spell') {
+      h += '<div class="show">' + showHtml(q.show) + '</div><div class="vtip">🔤 Make the answer with the letters</div><div class="sslots" id="ss">' + q.answer.split('').map(() => '<span class="sslot"></span>').join('') + '</div>' +
+        '<div class="spool">' + q.tiles.map((t, i) => '<button class="tile" data-i="' + i + '">' + esc(t) + '</button>').join('') + '</div>';
+    } else if (q.type === 'order') {
+      h += '<div class="vtip">🐜 smallest ➡️ ➡️ biggest 🐘</div><div class="sslots" id="ss">' + q.items.map(() => '<span class="sslot" style="width:auto;min-width:64px;padding:0 8px"></span>').join('') + '</div>' +
+        '<div class="spool">' + q.items.map((t, i) => '<button class="tile wide" data-i="' + i + '">' + esc(t) + '</button>').join('') + '</div>';
+    } else if (q.type === 'match') {
+      const L = q.pairs.map((p, i) => ({ v: p.l, i })), R = q.pairs.map((p, i) => ({ v: p.r, i }));
+      const mix = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+      let RR = mix(R); while (RR.every((x, k) => x.i === L[k].i)) RR = mix(R);   // never already lined up
+      const cell = (x, s) => '<button class="mi" data-s="' + s + '" data-i="' + x.i + '">' + (x.v.pic ? '<span class="' + (x.v.shadow ? 'shadow' : '') + '">' + img(x.v.pic, pre ? 66 : 56) + '</span>' : esc(x.v.text)) + '</button>';
+      h += '<div class="vtip">✏️ Draw a line to its partner</div><div class="mline" id="ml"><svg></svg>';
+      for (let i = 0; i < L.length; i++) h += cell(L[i], 'l') + cell(RR[i], 'r');
+      h += '</div>';
     } else {
       h += '<div class="show">' + showHtml(q.show) + '</div>';
       const n = q.options.length;
@@ -769,6 +924,9 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
 
     if (q.type === 'count') bindCount(q);
     else if (q.type === 'tapall') bindTapAll(q);
+    else if (q.type === 'type') bindType(q);
+    else if (q.type === 'spell' || q.type === 'order') bindTiles(q);
+    else if (q.type === 'match') bindMatch(q);
     $app.querySelectorAll('.opt').forEach((b) => b.onclick = () => answer(b.dataset.id, b));
   }
 
@@ -788,6 +946,113 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     });
   }
 
+
+  /* keypad: type the number, ✓ to check */
+  function bindType(q) {
+    let v = '';
+    const kd = document.getElementById('kd');
+    const draw = () => { kd.innerHTML = esc(v) + (playing.busy ? '' : '<span class="cur"></span>'); };
+    $app.querySelectorAll('.kpad button').forEach((b) => b.onclick = () => {
+      if (playing.busy) return;
+      KidSound.unlock();
+      const k = b.dataset.k;
+      if (k === '⌫') { v = v.slice(0, -1); KidSound.count && KidSound.count(1); }
+      else if (k === '✓') {
+        if (!v) { kd.classList.remove('wig'); void kd.offsetWidth; KidSound.wrong(); return; }
+        const ok = v === String(q.answer);
+        playing.picked[playing.i] = v; draw();
+        kd.style.borderColor = ok ? '#22c55e' : '#f43f5e'; kd.style.background = ok ? '#dcfce7' : '#ffe4e6';
+        if (!ok) { kd.innerHTML = '<s style="opacity:.55">' + esc(v) + '</s> ' + esc(q.answer); noteMistake(playing, q); }
+        finishQ(ok, ok ? null : 'It’s ' + q.answer + '!');
+        return;
+      } else if (v.length < 6) { v += k; speak(k, { raw: true, rate: 1 }); }
+      draw();
+    });
+  }
+  /* letter tiles (spell) and number tiles (order): tap them in turn; tap a filled box to take it back (spell) */
+  function bindTiles(q) {
+    const want = q.type === 'spell' ? q.answer.split('') : q.sorted, got = [];   // got: tile indexes
+    const slots = () => $app.querySelectorAll('#ss .sslot'), tiles = $app.querySelectorAll('.spool .tile');
+    let bad = false;
+    const paint = () => slots().forEach((s, k) => { s.textContent = got[k] != null ? tiles[got[k]].textContent : ''; s.classList.toggle('on', got[k] != null); s.classList.toggle('next', k === got.length); });
+    paint();
+    tiles.forEach((b) => b.onclick = () => {
+      if (playing.busy || b.classList.contains('used')) return;
+      KidSound.unlock();
+      const t = b.textContent;
+      if (q.type === 'order' && t !== want[got.length]) {   // order: a wrong tap shakes and counts as a slip
+        bad = true; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); KidSound.wrong(); return;
+      }
+      got.push(+b.dataset.i); b.classList.add('used'); KidSound.count(got.length); speak(t.toLowerCase(), { raw: true, rate: 1 }); paint();
+      if (got.length < want.length) return;
+      const word = got.map((i) => tiles[i].textContent).join(q.type === 'spell' ? '' : ', ');
+      const ok = q.type === 'spell' ? word === q.answer : !bad;
+      playing.picked[playing.i] = word;
+      document.getElementById('ss').classList.add(ok ? 'ok' : 'bad');
+      if (!ok && q.type === 'spell') setTimeout(() => { slots().forEach((s, k) => { s.textContent = want[k]; }); }, 600);
+      finishQ(ok, ok ? (q.type === 'spell' ? 'Yes! ' + q.answer + '!' : null) : (q.type === 'spell' ? 'It’s spelt ' + q.answer.split('').join(' ') + '!' : 'Smallest to biggest: ' + q.answer));
+    });
+    if (q.type === 'spell') $app.querySelector('#ss').onclick = (e) => {
+      const s = e.target.closest('.sslot'); if (!s || playing.busy) return;
+      const k = Array.prototype.indexOf.call(slots(), s); if (k < 0 || got[k] == null) return;
+      got.splice(k).forEach((i) => tiles[i].classList.remove('used')); KidSound.count(1); paint();
+    };
+  }
+  /* draw-line match: drag from one side to its partner, or tap one then the other */
+  function bindMatch(q) {
+    const box = document.getElementById('ml'), svg = box.querySelector('svg'), NS = 'http://www.w3.org/2000/svg';
+    let got = 0, slips = 0, sel = null, drag = null; const made = [];
+    const dot = (b) => { const a = b.getBoundingClientRect(), o = box.getBoundingClientRect(); return { x: (b.dataset.s === 'l' ? a.right + 3 : a.left - 3) - o.left, y: a.top + a.height / 2 - o.top }; };
+    const line = (p, t, col, cls) => { const l = document.createElementNS(NS, 'line'); l.setAttribute('x1', p.x); l.setAttribute('y1', p.y); l.setAttribute('x2', t.x); l.setAttribute('y2', t.y); if (col) l.setAttribute('stroke', col); if (cls) l.setAttribute('class', cls); svg.appendChild(l); return l; };
+    const redraw = () => { if (!document.body.contains(box)) { window.removeEventListener('resize', redraw); return; } made.forEach((m) => { const p = dot(m[0]), t = dot(m[1]); m[2].setAttribute('x1', p.x); m[2].setAttribute('y1', p.y); m[2].setAttribute('x2', t.x); m[2].setAttribute('y2', t.y); }); };
+    window.addEventListener('resize', redraw);
+    const unsel = () => { if (sel) sel.classList.remove('sel'); sel = null; };
+    const say1 = (b) => { const t = plainT(b.textContent); if (t) speak(t, { raw: true, rate: 1 }); };
+    function join(a, b) {
+      unsel();
+      const l = a.dataset.s === 'l' ? a : b, r = l === a ? b : a;
+      if (l.dataset.i === r.dataset.i) {
+        const c = PAIRC[got % PAIRC.length];
+        [l, r].forEach((x) => { x.style.setProperty('--pc', c[0]); x.style.setProperty('--pl', c[1]); x.classList.add('done'); });
+        made.push([l, r, line(dot(l), dot(r), c[0], 'drawn')]); got++; KidSound.count(got);
+        if (got === q.pairs.length) { playing.picked[playing.i] = slips ? 'slips: ' + slips : 'all'; finishQ(slips === 0, slips === 0 ? 'All matched! 🎉' : 'All matched now!'); }
+      } else {
+        slips++; KidSound.wrong();
+        const x = line(dot(l), dot(r), null, 'bad');
+        [l, r].forEach((y) => { y.classList.remove('no'); void y.offsetWidth; y.classList.add('no'); });
+        setTimeout(() => { x.style.opacity = 0; }, 600); setTimeout(() => x.remove(), 1000);
+      }
+    }
+    const at = (e) => { const t = document.elementFromPoint(e.clientX, e.clientY); return t && t.closest ? t.closest('#ml .mi') : null; };
+    box.addEventListener('pointerdown', (e) => {
+      const b = e.target.closest && e.target.closest('.mi');
+      if (!b || b.classList.contains('done') || playing.busy) return;
+      e.preventDefault(); KidSound.unlock();
+      try { box.setPointerCapture(e.pointerId); } catch (x) {}
+      const p = dot(b);
+      drag = { b, x: e.clientX, y: e.clientY, moved: false, l: line(p, p, '#f59e0b', '') };
+      drag.l.setAttribute('stroke-dasharray', '2 12'); b.classList.add('sel');
+    });
+    box.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 8) drag.moved = true;
+      const o = box.getBoundingClientRect(), t = at(e);
+      let p = { x: e.clientX - o.left, y: e.clientY - o.top };
+      if (t && t.dataset.s !== drag.b.dataset.s && !t.classList.contains('done')) p = dot(t);
+      drag.l.setAttribute('x2', p.x); drag.l.setAttribute('y2', p.y);
+    });
+    const up = (e) => {
+      if (!drag) return;
+      const d = drag, t = e.type === 'pointerup' ? at(e) : null; drag = null; d.l.remove();
+      if (t && t !== d.b && t.dataset.s !== d.b.dataset.s && !t.classList.contains('done')) { if (sel && sel !== d.b) unsel(); d.b.classList.remove('sel'); return join(d.b, t); }
+      if (d.moved || (t && t !== d.b)) { if (sel !== d.b) d.b.classList.remove('sel'); return; }
+      if (sel && sel !== d.b && sel.dataset.s !== d.b.dataset.s) { d.b.classList.remove('sel'); return join(sel, d.b); }
+      if (sel && sel !== d.b) sel.classList.remove('sel');
+      if (sel === d.b) { unsel(); return; }
+      sel = d.b; say1(d.b);
+    };
+    box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  }
   function bindTapAll(q) {
     const need = q.items.filter((i) => i.target).length;
     let found = 0, mistakes = 0;
@@ -821,12 +1086,13 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     });
     const right = q.options.find((o) => String(o.id) === String(q.answer));
     if (!ok) noteMistake(P, q);
+    if (q.vary) { finishQ(ok, ok ? q.okMsg || null : q.wrongMsg || 'Oops!'); return; }
     finishQ(ok, ok ? null : (right && (right.say || right.text) ? 'It’s ' + (right.say || right.text) + '!' : 'Oops!'));
   }
   // a wrong answer goes to the child's "Fix my mistakes" list (activities/mistakes.html)
   function noteMistake(P, q) {
     try {
-      if (q.type !== 'pick' || q.listen || !q.prompt || !q.options || q.options.length < 2) return;
+      if (q.type !== 'pick' || q.vary || q.listen || !q.prompt || !q.options || q.options.length < 2) return;
       const text = String(q.prompt).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
       if (!text || text.length > 160) return;
       const list = JSON.parse(localStorage.getItem('kq_mistakes') || '[]').filter((m) => m.q !== text);
@@ -941,11 +1207,11 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
   }
   // every question with the child's answer and the right one
   function review(P) {
-    const optText = (q, id) => { const o = (q.options || []).find((x) => String(x.id) === String(id)); return o ? (o.text != null ? img(o.text, 20) : o.pic ? img(o.pic, 26) : esc(o.say || '')) : ''; };
+    const optText = (q, id) => { const o = (q.options || []).find((x) => String(x.id) === String(id)); return o ? (o.text != null ? img(o.text, 20) : o.pic ? img(o.pic, 26) : esc(o.say || '')) : (id != null && /^(type|spell|order)$/.test(q.type) ? esc(id) : ''); };
     const w = document.createElement('div'); w.className = 'rv';
     w.innerHTML = '<div class="sh"><div class="hd"><b>📖 The answers</b><button class="x" aria-label="Close">✕</button></div>' + P.qs.map((q, i) => {
       const r = P.results[i], mine = P.picked[i], right = optText(q, q.answer);
-      return '<div class="it ' + (r === true ? 'ok' : 'no') + '"><div class="q">' + (i + 1) + '. ' + img(q.prompt, 20) + '</div><div class="a">' +
+      return '<div class="it ' + (r === true ? 'ok' : 'no') + '"><div class="q">' + (i + 1) + '. ' + img(q.rv || q.prompt, 20) + '</div><div class="a">' +
         (r === true ? '<span class="r">✓ ' + (right || 'Right!') + '</span>' : (mine != null && optText(q, mine) ? '<span class="y">✗ ' + optText(q, mine) + '</span> · ' : r == null ? '<span class="y">Not answered</span> · ' : '<span class="y">✗</span> ') + (right ? '<span class="r">✓ ' + right + '</span>' : '')) + '</div></div>';
     }).join('') + '</div>';
     document.body.appendChild(w);

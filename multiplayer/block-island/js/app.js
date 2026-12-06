@@ -145,6 +145,7 @@ function makeWorld(seed) {
   };
   editsRef.on('child_added', apply);
   editsRef.on('child_changed', apply);
+  Object.keys(lastSeen).forEach(drawPos);
 }
 const key = (x, y, z) => x + '_' + y + '_' + z;
 async function claim(x, y, z) {
@@ -236,7 +237,7 @@ function attachListeners() {
     handleMatchmakingCountdown(r);
   });
   posRef.on('child_added', onPos); posRef.on('child_changed', onPos);
-  posRef.on('child_removed', (s) => { if (avatars[s.key]) { avatars[s.key].remove(); delete avatars[s.key]; } });
+  posRef.on('child_removed', (s) => { delete lastSeen[s.key]; if (avatars[s.key]) { avatars[s.key].remove(); delete avatars[s.key]; } });
 
   playersRef.on('child_added', (snap) => {
     if (snap.key === playerId) return;
@@ -256,8 +257,10 @@ function attachListeners() {
     onLeave: handleLeave
   });
 }
-function onPos(snap) {
-  const seat = snap.key, v = snap.val();
+const lastSeen = {};   // latest position of each seat: a player standing still is drawn too once the island is ready
+function onPos(snap) { lastSeen[snap.key] = snap.val(); drawPos(snap.key); }
+function drawPos(seat) {
+  const v = lastSeen[seat];
   if (!v || seat === mySeat || !W) return;
   if (!avatars[seat]) {
     const p = Object.values(playersMap).find((q) => q.seat === seat);
@@ -341,7 +344,7 @@ async function handleLeave() {
   if (posRef && (mySeat === 'P1' || mySeat === 'P2')) { posRef.child(mySeat).onDisconnect().cancel(); await posRef.child(mySeat).remove(); if (room && room.mode === 'bot') await posRef.child('P2').remove(); }
   [roomRef, playersRef, editsRef, posRef].forEach((r) => r && r.off());
   if (W) { W.active = false; W.dispose(); W = null; }
-  $('world').innerHTML = ''; worldSeed = null; avatars = {}; playersMap = {}; lastStatus = null; room = null; finishedShown = false; quizOpen = false;
+  $('world').innerHTML = ''; worldSeed = null; avatars = {}; Object.keys(lastSeen).forEach((k) => delete lastSeen[k]); playersMap = {}; lastStatus = null; room = null; finishedShown = false; quizOpen = false;
   $('bi-end').classList.add('hidden');
   roomRef = null;
   shell.showLandingScreen();
@@ -399,3 +402,6 @@ function loop(t) {
 requestAnimationFrame(loop);
 
 shell.bindLandingActions({ onPlay: handlePlay, onJoinCode: handleJoinCode });
+
+// test hook (only with ?debug=1): lets an automated test dig a block like a player
+if (/[?&]debug=1/.test(location.search)) window.BI = { world: () => W, seat: () => mySeat, room: () => room, avatars: () => Object.keys(avatars), claim, addScore };

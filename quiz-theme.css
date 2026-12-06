@@ -746,6 +746,18 @@ button.mode-btn .mode-sub{font-size:12px;opacity:.95;font-weight:600;margin-top:
   align-items: center !important;
   justify-content: center !important;
 }
+/* A popup taller than the screen (small phones, landscape) scrolls instead of
+   being cut off: the dark backdrop scrolls, the card is centred with margin:auto
+   when it fits and starts at the top when it does not. */
+#gameModeModal:not(.hidden),
+#leaderboardHubModal:not(.hidden) {
+  align-items: flex-start !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+#gameModeModal > div,
+#leaderboardHubModal > div { margin: auto; flex-shrink: 0; }
 
 /* Round "X" close button, pinned to a popup's top-right corner — used
    instead of a plain text "Cancel" button on every dismissible popup. */

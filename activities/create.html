@@ -22,12 +22,21 @@
   .tab { border: none; border-radius: 16px; padding: 9px 4px; background: #fff; font-weight: 800; font-size: 15px; color: #1e1b4b; box-shadow: 0 4px 0 rgba(0,0,0,.08); }
   .tab.on { background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #fff; }
   .panel { background: #fff; border-radius: 24px; padding: 10px; box-shadow: 0 8px 22px rgba(30,27,75,.1); }
-  .pal { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0 4px; }
-  .pal button { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px #e5e7eb; }
+  .pal { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin: 8px 0 4px; }
+  .pal button { width: 27px; height: 27px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px #e5e7eb; }
   .pal button.on { box-shadow: 0 0 0 3px #1e1b4b; transform: scale(1.12); }
   .pics { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 8px; scrollbar-width: none; }
   .pics button { flex: 0 0 auto; border: 2px solid #e5e7eb; background: #fff; border-radius: 14px; padding: 4px 10px; font-weight: 800; font-size: 14px; }
   .pics button.on { border-color: #8b5cf6; background: #f5f3ff; }
+  .ptop { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px 8px; }
+  .ptop b { font-size: 17px; color: #1e1b4b; }
+  .ptop button { border: none; border-radius: 999px; padding: 8px 14px; font-weight: 800; font-size: 14px; color: #fff; background: linear-gradient(135deg, #ec4899, #8b5cf6); box-shadow: 0 3px 0 rgba(0,0,0,.15); }
+  .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .gal button { border: 3px solid #e5e7eb; background: #fff; border-radius: 16px; padding: 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .gal button.on { border-color: #8b5cf6; background: #f5f3ff; }
+  .gal svg { width: 100%; height: auto; display: block; pointer-events: none; }
+  .gal svg * { stroke-width: 6; }
+  .gal b { font-size: 12px; color: #1e1b4b; }
   .cv svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
   .cv svg .f { cursor: pointer; transition: fill .15s; }
   .tools { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
@@ -51,7 +60,8 @@
 <script>
 (function () {
   'use strict';
-  const COLOURS = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#14b8a6', '#3b82f6', '#8b5cf6', '#ec4899', '#a16207', '#111827', '#9ca3af', '#ffffff'];
+  const COLOURS = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#14b8a6', '#3b82f6', '#8b5cf6', '#ec4899', '#a16207', '#111827', '#9ca3af', '#ffffff',
+                   '#fecaca', '#fed7aa', '#fef08a', '#bbf7d0', '#bae6fd', '#ddd6fe', '#f9a8d4', '#fcd9b8', '#166534', '#1e3a8a'];
   const S = 'stroke="#1e1b4b" stroke-width="3" stroke-linejoin="round"';
   const F = (el) => el.replace(/^<(\w+)/, '<$1 class="f" fill="#fff" ' + S);
   const PICS = {
@@ -61,9 +71,29 @@
     'Flower 🌸': [ F('<rect x="190" y="170" width="20" height="110"/>'), F('<ellipse cx="150" cy="230" rx="40" ry="16" transform="rotate(-25 150 230)"/>'), F('<ellipse cx="250" cy="215" rx="40" ry="16" transform="rotate(25 250 215)"/>'), F('<polygon points="140,270 260,270 240,325 160,325"/>'), ...[0, 60, 120, 180, 240, 300].map((a) => F('<circle cx="' + (200 + 50 * Math.cos(a * Math.PI / 180)).toFixed(1) + '" cy="' + (115 + 50 * Math.sin(a * Math.PI / 180)).toFixed(1) + '" r="34"/>')), F('<circle cx="200" cy="115" r="30"/>') ],
     'Car 🚗': [ F('<path d="M40 220 L60 160 L120 150 L160 100 L270 100 L320 150 L360 165 L365 220Z"/>'), F('<path d="M170 115 L210 115 L210 150 L135 150Z"/>'), F('<path d="M222 115 L262 115 L300 150 L222 150Z"/>'), F('<circle cx="115" cy="225" r="38"/>'), F('<circle cx="290" cy="225" r="38"/>'), F('<circle cx="115" cy="225" r="14"/>'), F('<circle cx="290" cy="225" r="14"/>'), F('<rect x="335" y="175" width="25" height="15"/>') ],
     'Rocket 🚀': [ F('<path d="M200 20 Q260 80 260 200 L140 200 Q140 80 200 20Z"/>'), F('<path d="M140 150 L95 230 L140 210Z"/>'), F('<path d="M260 150 L305 230 L260 210Z"/>'), F('<circle cx="200" cy="110" r="28"/>'), F('<path d="M160 200 L240 200 L225 230 L175 230Z"/>'), F('<path d="M175 230 Q200 320 225 230Z"/>'), F('<circle cx="70" cy="70" r="10"/>'), F('<circle cx="330" cy="60" r="8"/>') ],
+
+    'Tree 🌳': [ F('<rect x="0" y="270" width="400" height="60"/>'), F('<circle cx="60" cy="60" r="32"/>'), F('<rect x="178" y="170" width="44" height="110"/>'), F('<circle cx="130" cy="145" r="58"/>'), F('<circle cx="270" cy="145" r="58"/>'), F('<circle cx="200" cy="100" r="78"/>'), F('<circle cx="165" cy="95" r="13"/>'), F('<circle cx="240" cy="125" r="13"/>'), F('<circle cx="195" cy="155" r="13"/>'), F('<circle cx="120" cy="160" r="13"/>') ],
+    'Cat 🐱': [ F('<path d="M282 255 Q365 235 345 165 Q335 145 322 162 Q338 205 282 228Z"/>'), F('<ellipse cx="200" cy="245" rx="92" ry="68"/>'), F('<polygon points="142,100 148,42 192,78"/>'), F('<polygon points="258,100 252,42 208,78"/>'), F('<circle cx="200" cy="138" r="70"/>'), F('<ellipse cx="200" cy="168" rx="34" ry="24"/>'), F('<circle cx="175" cy="125" r="13"/>'), F('<circle cx="225" cy="125" r="13"/>'), F('<polygon points="191,152 209,152 200,163"/>'), F('<ellipse cx="160" cy="305" rx="28" ry="15"/>'), F('<ellipse cx="240" cy="305" rx="28" ry="15"/>'), '<path d="M150 160 L105 150 M150 170 L105 175 M250 160 L295 150 M250 170 L295 175" fill="none" ' + S + '/>' ],
+    'Dog 🐶': [ F('<path d="M312 215 Q362 180 352 140 Q338 168 305 195Z"/>'), F('<rect x="150" y="262" width="32" height="55" rx="10"/>'), F('<rect x="262" y="262" width="32" height="55" rx="10"/>'), F('<ellipse cx="225" cy="235" rx="102" ry="58"/>'), F('<circle cx="130" cy="148" r="66"/>'), F('<ellipse cx="74" cy="160" rx="22" ry="50"/>'), F('<ellipse cx="186" cy="160" rx="22" ry="50"/>'), F('<ellipse cx="130" cy="182" rx="34" ry="25"/>'), F('<ellipse cx="130" cy="170" rx="11" ry="8"/>'), F('<circle cx="108" cy="133" r="10"/>'), F('<circle cx="152" cy="133" r="10"/>'), F('<path d="M150 205 Q225 225 300 200 L300 215 Q225 240 150 220Z"/>') ],
+    'Lion 🦁': [ ...[...Array(12)].map((_, i) => F('<circle cx="' + (200 + 100 * Math.cos(i * Math.PI / 6)).toFixed(1) + '" cy="' + (165 + 100 * Math.sin(i * Math.PI / 6)).toFixed(1) + '" r="36"/>')), F('<circle cx="200" cy="165" r="100"/>'), F('<circle cx="140" cy="100" r="22"/>'), F('<circle cx="260" cy="100" r="22"/>'), F('<circle cx="200" cy="170" r="78"/>'), F('<circle cx="170" cy="150" r="11"/>'), F('<circle cx="230" cy="150" r="11"/>'), F('<ellipse cx="200" cy="200" rx="38" ry="26"/>'), F('<polygon points="186,185 214,185 200,200"/>'), '<path d="M200 200 L200 212 M184 218 Q200 230 216 218" fill="none" ' + S + '/>' ],
+    'Elephant 🐘': [ F('<rect x="150" y="235" width="40" height="78" rx="12"/>'), F('<rect x="300" y="235" width="40" height="78" rx="12"/>'), F('<ellipse cx="240" cy="195" rx="120" ry="82"/>'), F('<rect x="205" y="250" width="40" height="66" rx="12"/>'), F('<rect x="262" y="250" width="40" height="66" rx="12"/>'), F('<path d="M358 180 Q385 200 375 235 L368 233 Q375 205 352 192Z"/>'), F('<circle cx="110" cy="145" r="62"/>'), F('<path d="M62 165 Q35 240 70 300 L92 292 Q66 240 92 185Z"/>'), F('<ellipse cx="152" cy="150" rx="48" ry="64"/>'), F('<circle cx="88" cy="128" r="9"/>'), F('<path d="M70 190 Q60 215 75 222 L82 205Z"/>') ],
+    'Owl 🦉': [ F('<polygon points="112,95 128,35 162,82"/>'), F('<polygon points="288,95 272,35 238,82"/>'), F('<ellipse cx="200" cy="190" rx="112" ry="125"/>'), F('<ellipse cx="102" cy="210" rx="28" ry="66"/>'), F('<ellipse cx="298" cy="210" rx="28" ry="66"/>'), F('<ellipse cx="200" cy="228" rx="70" ry="80"/>'), F('<circle cx="158" cy="140" r="38"/>'), F('<circle cx="242" cy="140" r="38"/>'), F('<circle cx="158" cy="140" r="15"/>'), F('<circle cx="242" cy="140" r="15"/>'), F('<polygon points="188,168 212,168 200,196"/>'), F('<ellipse cx="170" cy="314" rx="22" ry="11"/>'), F('<ellipse cx="230" cy="314" rx="22" ry="11"/>') ],
+    'Bird 🐦': [ F('<rect x="40" y="262" width="330" height="16" rx="8"/>'), F('<polygon points="285,175 360,130 360,215"/>'), F('<ellipse cx="200" cy="185" rx="100" ry="70"/>'), F('<path d="M165 175 Q220 110 275 180 Q220 205 165 175Z"/>'), F('<circle cx="112" cy="140" r="50"/>'), F('<polygon points="64,132 22,150 66,160"/>'), F('<circle cx="100" cy="128" r="9"/>'), '<path d="M180 250 L170 268 M220 250 L230 268" fill="none" ' + S + '/>' ],
+    'Turtle 🐢': [ F('<ellipse cx="120" cy="240" rx="30" ry="18"/>'), F('<ellipse cx="280" cy="240" rx="30" ry="18"/>'), F('<polygon points="80,212 40,226 80,232"/>'), F('<circle cx="345" cy="198" r="34"/>'), F('<path d="M78 222 Q88 88 200 88 Q312 88 322 222Z"/>'), F('<rect x="72" y="212" width="256" height="24" rx="12"/>'), F('<circle cx="200" cy="130" r="26"/>'), F('<circle cx="145" cy="175" r="26"/>'), F('<circle cx="255" cy="175" r="26"/>'), F('<circle cx="200" cy="190" r="18"/>'), F('<circle cx="356" cy="190" r="7"/>') ],
+    'Apple 🍎': [ F('<path d="M200 92 C120 40 38 120 80 222 C112 300 172 302 200 282 C228 302 288 300 320 222 C362 120 280 40 200 92Z"/>'), F('<rect x="194" y="38" width="12" height="58" rx="5"/>'), F('<path d="M206 62 Q262 18 292 56 Q252 88 206 62Z"/>'), F('<ellipse cx="138" cy="150" rx="15" ry="32"/>') ],
+    'Ice cream 🍦': [ F('<polygon points="138,178 262,178 200,322"/>'), F('<circle cx="200" cy="152" r="62"/>'), F('<circle cx="200" cy="88" r="50"/>'), F('<path d="M150 180 Q175 205 200 180 Q225 205 250 180 L250 170 L150 170Z"/>'), F('<circle cx="200" cy="32" r="15"/>'), '<path d="M160 205 L230 250 M180 250 L240 205 M170 230 L215 285 M232 228 L190 290" fill="none" ' + S + '/>' ],
+    'Cupcake 🧁': [ F('<polygon points="118,200 282,200 256,312 144,312"/>'), F('<path d="M108 206 Q96 150 148 146 Q158 92 200 96 Q242 92 252 146 Q304 150 292 206Z"/>'), F('<circle cx="200" cy="80" r="17"/>'), F('<rect x="150" y="150" width="18" height="8" rx="4" transform="rotate(-30 159 154)"/>'), F('<rect x="225" y="160" width="18" height="8" rx="4" transform="rotate(25 234 164)"/>'), F('<rect x="190" y="130" width="18" height="8" rx="4"/>'), '<path d="M160 205 L168 310 M200 205 L200 310 M240 205 L232 310" fill="none" ' + S + '/>' ],
+    'Train 🚂': [ F('<rect x="0" y="296" width="400" height="14"/>'), F('<circle cx="98" cy="70" r="18"/>'), F('<circle cx="128" cy="40" r="24"/>'), F('<rect x="80" y="100" width="34" height="55"/>'), F('<rect x="40" y="150" width="150" height="110" rx="8"/>'), F('<rect x="170" y="88" width="90" height="172" rx="8"/>'), F('<rect x="186" y="108" width="58" height="46" rx="6"/>'), F('<rect x="275" y="160" width="115" height="100" rx="8"/>'), F('<circle cx="85" cy="268" r="28"/>'), F('<circle cx="160" cy="268" r="28"/>'), F('<circle cx="225" cy="268" r="28"/>'), F('<circle cx="305" cy="272" r="22"/>'), F('<circle cx="360" cy="272" r="22"/>') ],
+    'Boat ⛵': [ F('<circle cx="345" cy="58" r="30"/>'), F('<rect x="195" y="48" width="10" height="172"/>'), F('<polygon points="190,62 190,210 88,210"/>'), F('<polygon points="210,82 210,210 302,210"/>'), F('<polygon points="205,48 248,62 205,76"/>'), F('<polygon points="70,220 330,220 285,272 115,272"/>'), F('<path d="M0 262 Q50 242 100 262 T200 262 T300 262 T400 262 L400 330 L0 330Z"/>') ],
+    'Balloons 🎈': [ '<path d="M130 190 Q150 260 200 320 M270 180 Q250 260 200 320 M200 230 Q190 280 200 320" fill="none" ' + S + '/>', F('<ellipse cx="130" cy="118" rx="55" ry="70"/>'), F('<ellipse cx="270" cy="108" rx="55" ry="70"/>'), F('<ellipse cx="200" cy="160" rx="55" ry="70"/>'), F('<polygon points="124,186 136,186 130,196"/>'), F('<polygon points="264,176 276,176 270,186"/>'), F('<polygon points="194,228 206,228 200,238"/>'), F('<ellipse cx="110" cy="95" rx="10" ry="20"/>'), F('<ellipse cx="250" cy="85" rx="10" ry="20"/>'), F('<ellipse cx="180" cy="137" rx="10" ry="20"/>') ],
+    'Kite 🪁': [ F('<polygon points="200,28 300,140 200,140"/>'), F('<polygon points="200,28 100,140 200,140"/>'), F('<polygon points="100,140 200,252 200,140"/>'), F('<polygon points="300,140 200,252 200,140"/>'), '<path d="M200 252 Q160 285 205 300 Q250 315 215 330" fill="none" ' + S + '/>', F('<polygon points="170,282 190,272 190,292"/>'), F('<polygon points="232,305 252,295 252,315"/>'), F('<circle cx="60" cy="60" r="28"/>') ],
+    'Rainbow 🌈': [ ...[0, 1, 2, 3, 4, 5, 6].map((i) => { const R = 180 - i * 20, r = R - 20; return F('<path d="M' + (200 - R) + ' 280 A' + R + ' ' + R + ' 0 0 1 ' + (200 + R) + ' 280 L' + (200 + r) + ' 280 A' + r + ' ' + r + ' 0 0 0 ' + (200 - r) + ' 280Z"/>'); }), F('<circle cx="30" cy="280" r="30"/>'), F('<circle cx="70" cy="290" r="32"/>'), F('<circle cx="330" cy="290" r="32"/>'), F('<circle cx="370" cy="280" r="30"/>') ],
+    'Umbrella ☂️': [ F('<path d="M60 170 Q100 80 200 62 Q140 110 130 170Z"/>'), F('<path d="M130 170 Q140 110 200 62 L200 170Z"/>'), F('<path d="M200 170 L200 62 Q260 110 270 170Z"/>'), F('<path d="M270 170 Q260 110 200 62 Q300 80 340 170Z"/>'), F('<rect x="195" y="170" width="10" height="105"/>'), F('<path d="M195 270 Q195 310 165 305 L165 295 Q185 298 185 270Z"/>'), F('<circle cx="200" cy="56" r="9"/>'), ...[[70, 230], [320, 230], [110, 290], [290, 300], [60, 110], [345, 100]].map((d) => F('<ellipse cx="' + d[0] + '" cy="' + d[1] + '" rx="7" ry="12"/>')) ],
+    'Star & Moon ⭐': [ F('<rect x="0" y="0" width="400" height="330"/>'), F('<path d="M300 40 A70 70 0 1 0 360 150 A55 55 0 1 1 300 40Z"/>'), F('<polygon points="' + [...Array(10)].map((_, i) => { const rr = i % 2 ? 48 : 115, a = -Math.PI / 2 + i * Math.PI / 5; return (165 + rr * Math.cos(a)).toFixed(1) + ',' + (185 + rr * Math.sin(a)).toFixed(1); }).join(' ') + '"/>'), ...[[50, 50], [330, 260], [60, 280], [240, 40]].map((c) => F('<polygon points="' + [...Array(10)].map((_, i) => { const rr = i % 2 ? 7 : 17, a = -Math.PI / 2 + i * Math.PI / 5; return (c[0] + rr * Math.cos(a)).toFixed(1) + ',' + (c[1] + rr * Math.sin(a)).toFixed(1); }).join(' ') + '"/>')) ],
   };
   const $out = document.getElementById('out');
-  let colour = COLOURS[0], pic = Object.keys(PICS)[0];
+  let colour = COLOURS[0], pic = Object.keys(PICS)[0], gallery = false;
+  try { const lp = localStorage.getItem('kq_colour_last'); if (lp && PICS[lp]) pic = lp; } catch (e) {}
   const ac = () => { if (!window.__ac) { try { window.__ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (window.__ac && window.__ac.state === 'suspended') window.__ac.resume(); return window.__ac; };
   const muted = () => { try { return localStorage.getItem('kq_muted') === '1'; } catch (e) { return false; } };
   function tone(f, dur, type, vol) {
@@ -77,16 +107,40 @@
   function bindPal(after) { $out.querySelectorAll('[data-c]').forEach((b) => b.onclick = () => { colour = b.dataset.c; $out.querySelectorAll('[data-c]').forEach((x) => x.classList.toggle('on', x === b)); pop(); if (after) after(); }); }
 
   /* ---------- colouring ---------- */
+  function savedOf(k) { try { return JSON.parse(localStorage.getItem('kq_colour_' + k) || '[]'); } catch (e) { return []; } }
+  // a small copy of a picture with the child's colours (for the picture list)
+  function thumb(k) {
+    const sv = savedOf(k); let i = 0;
+    return '<svg viewBox="0 0 400 330">' + PICS[k].join('').replace(/class="f" fill="#fff"/g, () => { const c = sv[i++]; return 'class="f" fill="' + (c || '#fff') + '"'; }) + '</svg>';
+  }
   function colourTab() {
-    const saved = (() => { try { return JSON.parse(localStorage.getItem('kq_colour_' + pic) || '[]'); } catch (e) { return []; } })();
-    $out.innerHTML = '<div class="panel"><div class="pics">' + Object.keys(PICS).map((k) => '<button data-p="' + k + '" class="' + (k === pic ? 'on' : '') + '">' + k + '</button>').join('') + '</div>' +
+    if (gallery) {
+      $out.innerHTML = '<div class="panel"><p class="note" style="margin:2px 0 8px;font-size:16px;color:#1e1b4b">🖼️ Pick a picture to colour</p><div class="gal">' +
+        Object.keys(PICS).map((k) => { const sv = savedOf(k), done = sv.length && sv.every((c) => c && c !== '#fff'); return '<button data-p="' + k + '" class="' + (k === pic ? 'on' : '') + '">' + thumb(k) + '<b>' + k + (done ? ' ✅' : '') + '</b></button>'; }).join('') + '</div></div>';
+      $out.querySelectorAll('[data-p]').forEach((b) => b.onclick = () => { pic = b.dataset.p; gallery = false; try { localStorage.setItem('kq_colour_last', pic); } catch (e) {} pop(); colourTab(); window.scrollTo(0, 0); });
+      return;
+    }
+    const saved = savedOf(pic);
+    $out.innerHTML = '<div class="panel"><div class="ptop"><b>' + pic + '</b><button id="gal">🖼️ Pictures (' + Object.keys(PICS).length + ')</button></div>' +
       '<div class="cv"><svg viewBox="0 0 400 330">' + PICS[pic].join('') + '</svg></div>' + palette() +
-      '<div class="tools"><button id="clr">↺ Start again</button></div><p class="note">Pick a colour, then tap a part of the picture</p></div>';
+      '<div class="tools"><button id="clr">↺ Start again</button><button id="nxt">Next picture ➡️</button></div><p class="note" id="cnote">Pick a colour, then tap a part of the picture</p></div>';
     const parts = [...$out.querySelectorAll('svg .f')];
-    parts.forEach((el, i) => { if (saved[i]) el.setAttribute('fill', saved[i]); el.onclick = () => { el.setAttribute('fill', colour); pop(); save(); }; });
+    const full = () => parts.every((p) => p.getAttribute('fill') !== '#fff');
+    let wasFull = full();
+    parts.forEach((el, i) => { if (saved[i]) el.setAttribute('fill', saved[i]); el.onclick = () => { el.setAttribute('fill', colour); pop(); save(); cheer(); }; });
+    wasFull = full();
     function save() { try { localStorage.setItem('kq_colour_' + pic, JSON.stringify(parts.map((p) => p.getAttribute('fill')))); } catch (e) {} }
-    $out.querySelectorAll('[data-p]').forEach((b) => b.onclick = () => { pic = b.dataset.p; colourTab(); });
-    document.getElementById('clr').onclick = () => { parts.forEach((p) => p.setAttribute('fill', '#fff')); save(); };
+    function cheer() {
+      const f = full(); if (f && !wasFull) {
+        [523, 659, 784, 1047].forEach((n, i) => setTimeout(() => tone(n, 0.25, 'triangle', 0.25), i * 120));
+        try { if (window.KQFX && KQFX.celebrate) KQFX.celebrate({ power: 0.6 }); } catch (e) {}
+        const n = document.getElementById('cnote'); if (n) { n.textContent = '🎉 Beautiful! Try the next picture ➡️'; n.style.color = '#16a34a'; }
+      }
+      wasFull = f;
+    }
+    document.getElementById('gal').onclick = () => { gallery = true; pop(); colourTab(); };
+    document.getElementById('nxt').onclick = () => { const ks = Object.keys(PICS); pic = ks[(ks.indexOf(pic) + 1) % ks.length]; try { localStorage.setItem('kq_colour_last', pic); } catch (e) {} pop(); colourTab(); };
+    document.getElementById('clr').onclick = () => { parts.forEach((p) => p.setAttribute('fill', '#fff')); save(); wasFull = false; };
     bindPal();
   }
 

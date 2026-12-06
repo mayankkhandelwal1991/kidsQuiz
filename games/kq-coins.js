@@ -240,6 +240,7 @@
   /* Not enough coins: offer a short full-screen (interstitial) ad, then play.
      No rewarded video. If no ad is ready, or we're not in the app, the child
      simply plays — never blocked. */
+  function adLog(k) { try { if (window.KQ && KQ.adLog) KQ.adLog(k); } catch (e) {} }   // admin -> 📺 Ads & coins
   function canShowAd() { try { return typeof Android !== 'undefined' && Android && typeof Android.showAd === 'function'; } catch (e) { return false; } }
   function watchAdThenPlay(start) {
     var done = false, appeared = false, wait = null;
@@ -260,7 +261,8 @@
     document.addEventListener('visibilitychange', onVis);
     window.addEventListener('blur', onBlur); window.addEventListener('focus', onFocus);
     var shown;
-    try { shown = Android.showAd('interstitial'); } catch (e) { shown = false; }
+    try { shown = (window.KQ && KQ.showAd) ? KQ.showAd('interstitial') : Android.showAd('interstitial'); } catch (e) { shown = false; }
+    adLog(shown === false ? 'none' : 'got');
     if (shown === false) { finish(); return; }            // no ad ready: play now
     try { localStorage.setItem('kq_lastAdTime', Date.now()); } catch (e) {}
     // The ad is opening: keep the page quiet and wait for it to close (the app
@@ -287,9 +289,10 @@
       '<button class="kqc-go" data-a="ad">📺 Watch an ad &amp; play</button>' +
       '<button class="kqc-alt" data-a="back">Not now</button></div>';
     document.body.appendChild(box);
+    adLog('ask');
     var close = function () { box.remove(); };
-    box.querySelector('[data-a=back]').onclick = function () { close(); if (onCancel) onCancel(); };
-    box.querySelector('[data-a=ad]').onclick = function () { close(); watchAdThenPlay(start); };
+    box.querySelector('[data-a=back]').onclick = function () { close(); adLog('no'); if (onCancel) onCancel(); };
+    box.querySelector('[data-a=ad]').onclick = function () { close(); adLog('click'); watchAdThenPlay(start); };
   }
 
   /* ---------- UI: coin chip, price tags, toasts, badges ---------- */

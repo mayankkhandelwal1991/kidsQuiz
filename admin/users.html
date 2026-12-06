@@ -234,9 +234,10 @@
   function applyPlat() { PLAYERS = PLAT === 'all' ? ALLP : ALLP.filter((p) => p.plat === PLAT); }
   // The section comes from the URL hash (#dash #players #coins #app #tools), so the
   // common admin header (admin-nav.js) switches it without reloading.
-  const TAB_IDS = ['dash', 'players', 'coins', 'app', 'tools', 'push'];
+  const TAB_IDS = ['dash', 'players', 'ads', 'ret', 'coins', 'app', 'tools', 'push'];
   const tabFromHash = () => { const h = (location.hash || '').slice(1); return TAB_IDS.indexOf(h) !== -1 ? h : 'dash'; };
-  const S = { q: '', type: 'all', sort: 'last', sel: new Set(), tab: tabFromHash(), range: 30, cc: 'all', app: 'all', fam: true, dBy: 'last', dFrom: '', dTo: '' };
+  const S = { q: '', type: 'all', sort: 'last', sel: new Set(), tab: tabFromHash(), range: 30, cc: 'all', app: 'all', fam: true, dBy: 'last', dFrom: '', dTo: '',
+    aQ: '', aType: 'all', aCoin: 'all', aSort: 'req', aOnly: true, rSrc: 'players', rType: 'all', rGroup: 'day', rMode: 'p', rMax: 30 };
   // Children added on one Google account play as "<uid>_c<code>" (profiles.js); the
   // child who first used the account keeps the plain uid. famOf() gives the account uid.
   const KID_RE = /^(.+)_(c[a-z0-9]{3,8})$/;
@@ -315,7 +316,7 @@
       });
     });
     PLAYERS = ALLP = [...BYKEY.values()];
-    PLAYERS.forEach((p) => { const w = (RAW.wal || {})[p.key]; p.coins = w ? (+w.coins || 0) : null; p.badges = w && w.ach ? Object.keys(w.ach).length : 0; });
+    PLAYERS.forEach((p) => { const w = (RAW.wal || {})[p.key]; p.coins = w ? (+w.coins || 0) : null; p.earned = w ? (+w.earned || 0) : 0; p.spent = w ? (+w.spent || 0) : 0; p.ads = (w && w.ads && typeof w.ads === 'object') ? w.ads : {}; p.badges = w && w.ach ? Object.keys(w.ach).length : 0; });
     PLAYERS.forEach((p) => { if (!p.name) p.name = p.guest ? 'Guest' : 'Player'; p.attempts.sort((a, b) => b.at - a.at); p.sessions.sort((a, b) => b.start - a.start); p.boards.sort((a, b) => b.at - a.at); });
     S.sel = new Set([...S.sel].filter((k) => BYKEY.has(k)));
     const by = new Map();
@@ -365,7 +366,7 @@
     return out;
   }
   function tabsHtml() {   // sections are in the common admin header (admin-nav.js); here only the App / Web switch
-    if (['dash', 'players'].indexOf(S.tab) < 0) return '';
+    if (['dash', 'players', 'ads', 'ret'].indexOf(S.tab) < 0) return '';
     const n = (v) => ALLP.filter((p) => p.plat === v).length;
     return '<div class="tools" style="margin-bottom:8px"><span class="muted" style="font-size:13px">Show data of</span><div class="seg">' +
       [['all', '🌍 All (' + ALLP.length + ')'], ['app', '📱 App (' + n('app') + ')'], ['web', '🌐 Website (' + n('web') + ')'], ['old', '🕰 Older, not known (' + n('old') + ')']].map(([v, l]) =>
@@ -385,6 +386,8 @@
     if (S.tab === 'push') return renderPush();
     if (S.tab === 'app') return renderAppSettings();
     if (S.tab === 'coins') return renderCoins();
+    if (S.tab === 'ads') return renderAds();
+    if (S.tab === 'ret') return renderRet();
     return renderPlayers();
   }
 
@@ -746,6 +749,217 @@
           (e) => { btn.disabled = false; document.getElementById('coinMsg').innerHTML = '<span class="err">' + esc(/permission/i.test(e.message || '') ? 'Permission denied — check the "config" rule in Firebase.' : e.message) + '</span>'; });
       };
     });
+  }
+
+  /* ---------- 📺 Ads & coins: per player and per day ----------
+     From wallets/<player>/ads/<YYYYMMDD>/{req,shown,ask,click,got,none,no}
+     (games/kq-leaderboard.js adLog, counted from Dec 2026). */
+  const AK = [['req', 'Ad requests', 'An ad was asked from the app (after games, on quit, or for coins)'], ['shown', 'Ads shown', 'The app had an ad ready and showed it'],
+    ['ask', 'Coin popup seen', '“You need coins” popup appeared'], ['click', 'Watch-ad taps', '“📺 Watch an ad & play” tapped'],
+    ['got', 'Got the ad', 'After the tap an ad was shown'], ['none', 'No ad ready', 'After the tap no ad was ready, so the child played free'], ['no', 'Not now', '“Not now” tapped on the coin popup']];
+  const ymd = (iso) => String(iso || '').replace(/-/g, '');
+  const ymdIso = (k) => k.slice(0, 4) + '-' + k.slice(4, 6) + '-' + k.slice(6, 8);
+  const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 + '%' : '—';
+  const csvDown = (name, rows) => { const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map((r) => r.map(q).join(',')).join('\n')], { type: 'text/csv' })); a.download = name; a.click(); };
+  function datePicker(pre, from, to) {
+    return '<span class="drange" title="Date range"><input type="date" id="' + pre + 'From" aria-label="From" value="' + esc(from) + '"><span class="muted">to</span><input type="date" id="' + pre + 'To" aria-label="To" value="' + esc(to) + '">' +
+      '<select id="' + pre + 'Pre" aria-label="Quick range"><option value="">Quick…</option><option value="0">Today</option><option value="1">Yesterday</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="60">Last 60 days</option><option value="90">Last 90 days</option><option value="m">This month</option><option value="all">All dates</option></select></span>';
+  }
+  function bindDates(pre, set) {
+    document.getElementById(pre + 'From').onchange = (e) => set(e.target.value, null);
+    document.getElementById(pre + 'To').onchange = (e) => set(null, e.target.value);
+    document.getElementById(pre + 'Pre').onchange = (e) => {
+      const v = e.target.value, now = new Date(), t = isoDay(now);
+      if (v === 'all') set('', '');
+      else if (v === 'm') set(isoDay(new Date(now.getFullYear(), now.getMonth(), 1)), t);
+      else if (v === '1') { const y = isoDay(Date.now() - 864e5); set(y, y); }
+      else if (v !== '') set(isoDay(Date.now() - Math.max(0, +v - 1) * 864e5), t);
+    };
+  }
+  function adSum(p, from, to) {
+    const o = { days: 0, last: '' }; AK.forEach(([k]) => { o[k] = 0; });
+    Object.keys(p.ads || {}).forEach((d) => { const v = p.ads[d]; if (!v || typeof v !== 'object' || (from && d < from) || (to && d > to)) return; o.days++; if (d > o.last) o.last = d; AK.forEach(([k]) => { o[k] += +v[k] || 0; }); });
+    o.any = AK.some(([k]) => o[k] > 0);
+    return o;
+  }
+  function renderAds() {
+    if (!S.aInit) { S.aInit = true; S.aFrom = isoDay(Date.now() - 29 * 864e5); S.aTo = isoDay(Date.now()); }
+    const from = ymd(S.aFrom), to = ymd(S.aTo), q = S.aQ.trim().toLowerCase();
+    let rows = PLAYERS.filter((p) => (S.aType === 'all' || (S.aType === 'guest') === p.guest) && (!q || p.name.toLowerCase().includes(q) || p.key.toLowerCase().includes(q)) &&
+      (S.aCoin === 'all' || (S.aCoin === 'zero' ? (p.coins || 0) === 0 : S.aCoin === 'low' ? (p.coins || 0) < 10 : (p.coins || 0) >= 100)))
+      .map((p) => ({ p, s: adSum(p, from, to) }));
+    if (S.aOnly) rows = rows.filter((r) => r.s.any);
+    const sorters = { req: (a, b) => b.s.req - a.s.req, shown: (a, b) => b.s.shown - a.s.shown, click: (a, b) => b.s.click - a.s.click, ask: (a, b) => b.s.ask - a.s.ask,
+      coins: (a, b) => (b.p.coins || 0) - (a.p.coins || 0), coinsLow: (a, b) => (a.p.coins || 0) - (b.p.coins || 0), last: (a, b) => b.p.last - a.p.last, name: (a, b) => a.p.name.localeCompare(b.p.name) };
+    rows.sort((a, b) => sorters[S.aSort](a, b) || b.p.last - a.p.last);
+    const T = { users: 0 }; AK.forEach(([k]) => { T[k] = 0; });
+    rows.forEach((r) => { if (r.s.any) T.users++; AK.forEach(([k]) => { T[k] += r.s[k]; }); });
+    const withReq = rows.filter((r) => r.s.req > 0).length, withShown = rows.filter((r) => r.s.shown > 0).length, withClick = rows.filter((r) => r.s.click > 0).length;
+    // per day (over the players shown)
+    const dayList = [];
+    const a0 = S.aFrom ? new Date(S.aFrom + 'T00:00:00') : (() => { let m = ''; rows.forEach((r) => Object.keys(r.p.ads || {}).forEach((d) => { if (!m || d < m) m = d; })); return m ? new Date(ymdIso(m) + 'T00:00:00') : new Date(); })();
+    const a1 = S.aTo ? new Date(S.aTo + 'T00:00:00') : new Date();
+    for (let d = new Date(a0); d <= a1 && dayList.length < 400; d.setDate(d.getDate() + 1)) dayList.push(ymd(isoDay(d)));
+    const byDay = {}; dayList.forEach((d) => { byDay[d] = { users: 0 }; AK.forEach(([k]) => { byDay[d][k] = 0; }); });
+    rows.forEach((r) => Object.keys(r.p.ads || {}).forEach((d) => { const v = r.p.ads[d], o = byDay[d]; if (!o || !v) return; o.users++; AK.forEach(([k]) => { o[k] += +v[k] || 0; }); }));
+    const k = (v, l, s2) => '<div class="kpi"><b>' + v + '</b><span>' + l + '</span>' + (s2 ? '<div class="muted" style="font-size:12px;margin-top:2px">' + s2 + '</div>' : '') + '</div>';
+    const coinsOf = rows.filter((r) => r.p.coins != null);
+    let h = tabsHtml() +
+      '<p class="muted" style="margin:0 0 10px">Counted per player and day from 7 Dec 2026 (earlier days have no ad numbers). Ads only run in the Android app; the website never shows ads.</p>' +
+      '<div class="tools"><input type="search" id="aQ" placeholder="Search name or ID…" value="' + esc(S.aQ) + '">' +
+      '<div class="seg">' + [['all', 'All'], ['google', 'Google'], ['guest', 'Guests']].map(([v, l]) => '<button data-at="' + v + '" class="' + (S.aType === v ? 'on' : '') + '">' + l + '</button>').join('') + '</div>' +
+      datePicker('a', S.aFrom, S.aTo) +
+      '<select id="aCoin" aria-label="Coins"><option value="all">🪙 Any balance</option><option value="zero"' + (S.aCoin === 'zero' ? ' selected' : '') + '>🪙 0 coins</option><option value="low"' + (S.aCoin === 'low' ? ' selected' : '') + '>🪙 Under 10</option><option value="rich"' + (S.aCoin === 'rich' ? ' selected' : '') + '>🪙 100 or more</option></select>' +
+      '<select id="aSort">' + [['req', 'Ad requests'], ['shown', 'Ads shown'], ['ask', 'Coin popup seen'], ['click', 'Watch-ad taps'], ['coins', 'Coins (most)'], ['coinsLow', 'Coins (least)'], ['last', 'Last active'], ['name', 'Name']].map(([v, l]) => '<option value="' + v + '"' + (S.aSort === v ? ' selected' : '') + '>Sort: ' + l + '</option>').join('') + '</select>' +
+      '<label class="muted" style="display:inline-flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" id="aOnly"' + (S.aOnly ? ' checked' : '') + '> Only players with ad activity</label>' +
+      '<button id="aCsv">⬇ CSV</button><button id="reload">↻ Refresh</button></div>' +
+      '<div class="kpis">' +
+        k(fmtNum(withReq), 'Players with ad requests', T.users + ' with any ad activity') +
+        k(fmtNum(T.req), 'Ad requests', withReq ? (Math.round(T.req / withReq * 10) / 10) + ' per player' : '') +
+        k(fmtNum(T.shown), 'Ads shown', pct(T.shown, T.req) + ' of requests · ' + withShown + ' players') +
+        k(withShown ? Math.round(T.shown / withShown * 10) / 10 : '—', 'Ads per player', 'players who saw one') +
+        k(fmtNum(T.ask), 'Coin popup seen', '“You need coins”') +
+        k(fmtNum(T.click), 'Watch-ad taps', pct(T.click, T.ask) + ' of popups · ' + withClick + ' players') +
+        k(fmtNum(T.got), 'Got the ad', pct(T.got, T.click) + ' of taps') +
+        k(fmtNum(T.none), 'No ad ready', 'played free') +
+        k(fmtNum(T.no), 'Not now', pct(T.no, T.ask) + ' of popups') +
+        k(coinsOf.length ? fmtNum(Math.round(coinsOf.reduce((s, r) => s + r.p.coins, 0) / coinsOf.length)) : '—', 'Average coins', coinsOf.filter((r) => !r.p.coins).length + ' players at 0') +
+      '</div>';
+    const lab = dayList.map((d) => dayLabel(new Date(ymdIso(d) + 'T00:00:00'))), full = dayList.map((d) => new Date(ymdIso(d) + 'T00:00:00').toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' }));
+    const cAds = { title: 'Ads per day', sub: 'Requests split into shown and not filled (no ad ready)', labels: lab, full,
+      series: [{ name: 'Shown', color: '--s-multi', values: dayList.map((d) => byDay[d].shown) }, { name: 'Not filled', color: '--s-olympiad', values: dayList.map((d) => Math.max(0, byDay[d].req - byDay[d].shown)) }] };
+    const cPop = { title: '“You need coins” popup per day', sub: 'What the child did', labels: lab, full,
+      series: [{ name: 'Got the ad', color: '--s-multi', values: dayList.map((d) => byDay[d].got) }, { name: 'No ad ready', color: '--s-olympiad', values: dayList.map((d) => byDay[d].none) },
+        { name: 'Not now', color: '--s-single', values: dayList.map((d) => byDay[d].no) }, { name: 'Closed / left', color: '--s-quiz', values: dayList.map((d) => Math.max(0, byDay[d].ask - byDay[d].click - byDay[d].no)) }] };
+    h += dayList.length ? '<div class="charts" style="margin-bottom:14px">' + barChart('cAds', cAds) + barChart('cPop', cPop) + '</div>' : '';
+    // daily table
+    h += '<div class="chart" style="margin-bottom:14px"><h3>Day by day</h3><div class="sub">All players shown above, newest first</div><div style="overflow-x:auto;max-height:420px"><table><thead><tr><th>Day</th><th class="num">Players</th>' +
+      AK.map(([k2, l, t]) => '<th class="num" title="' + esc(t) + '">' + esc(l) + '</th>').join('') + '<th class="num">Fill rate</th></tr></thead><tbody>' +
+      dayList.slice().reverse().map((d) => { const o = byDay[d]; return '<tr><td>' + esc(new Date(ymdIso(d) + 'T00:00:00').toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })) + '</td><td class="num">' + o.users + '</td>' +
+        AK.map(([k2]) => '<td class="num">' + (o[k2] || '<span class="muted">0</span>') + '</td>').join('') + '<td class="num">' + pct(o.shown, o.req) + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+    // per player
+    h += '<h3 style="margin:6px 0 8px">Players (' + rows.length + ')</h3>';
+    if (!rows.length) h += '<div class="card empty">' + (S.aOnly ? 'No ad activity for these filters yet. Untick “Only players with ad activity” to see every player\'s coins.' : 'No players match.') + '</div>';
+    else h += '<div style="overflow-x:auto"><table><thead><tr><th>Player</th><th class="num">🪙 Coins now</th><th class="num hide-sm">Earned</th><th class="num hide-sm">Spent</th>' +
+      AK.map(([k2, l, t]) => '<th class="num" title="' + esc(t) + '">' + esc(l) + '</th>').join('') + '<th class="num">Days</th><th class="num">Last active</th></tr></thead><tbody>' +
+      rows.slice(0, 500).map((r) => '<tr class="row" data-ak="' + esc(r.p.key) + '"><td><div class="nm">' + avatar(r.p) + '<div style="min-width:0"><div><b>' + esc(r.p.name) + '</b> <span class="tag ' + (r.p.guest ? 'u">Guest' : 'g">Google') + '</span></div><div class="key">' + esc(r.p.key) + '</div></div></div></td>' +
+        '<td class="num"><b>' + (r.p.coins == null ? '—' : fmtNum(r.p.coins)) + '</b></td><td class="num hide-sm">' + fmtNum(r.p.earned || 0) + '</td><td class="num hide-sm">' + fmtNum(r.p.spent || 0) + '</td>' +
+        AK.map(([k2]) => '<td class="num">' + (r.s[k2] || '<span class="muted">0</span>') + '</td>').join('') + '<td class="num">' + r.s.days + '</td><td class="num" title="' + esc(fmtDate(r.p.last)) + '">' + ago(r.p.last) + '</td></tr>').join('') +
+      '</tbody></table></div>' + (rows.length > 500 ? '<p class="muted">Showing 500 of ' + rows.length + ' — use search or filters to narrow down.</p>' : '');
+    $app.innerHTML = h; bindTabs();
+    [['cAds', cAds], ['cPop', cPop]].forEach(([id, c]) => bindChart(id, c));
+    const qi = document.getElementById('aQ');
+    qi.oninput = () => { S.aQ = qi.value; const pos = qi.selectionStart; render(); const n = document.getElementById('aQ'); n.focus(); n.setSelectionRange(pos, pos); };
+    $app.querySelectorAll('[data-at]').forEach((b) => b.onclick = () => { S.aType = b.dataset.at; render(); });
+    bindDates('a', (f, t) => { if (f != null) S.aFrom = f; if (t != null) S.aTo = t; render(); });
+    document.getElementById('aCoin').onchange = (e) => { S.aCoin = e.target.value; render(); };
+    document.getElementById('aSort').onchange = (e) => { S.aSort = e.target.value; render(); };
+    document.getElementById('aOnly').onchange = (e) => { S.aOnly = e.target.checked; render(); };
+    document.getElementById('reload').onclick = load;
+    document.getElementById('aCsv').onclick = () => csvDown('kidsquiz-ads-' + (S.aFrom || 'start') + '-to-' + (S.aTo || 'today') + '.csv',
+      [['id', 'name', 'type', 'coins_now', 'earned', 'spent'].concat(AK.map(([k2]) => k2), ['days_with_ads', 'last_active'])].concat(rows.map((r) =>
+        [r.p.key, r.p.name, r.p.guest ? 'guest' : 'google', r.p.coins == null ? '' : r.p.coins, r.p.earned || 0, r.p.spent || 0].concat(AK.map(([k2]) => r.s[k2]), [r.s.days, r.p.last ? new Date(r.p.last).toISOString() : '']))));
+    $app.querySelectorAll('tr[data-ak]').forEach((tr) => tr.onclick = () => adDetail(BYKEY.get(tr.dataset.ak)));
+  }
+  function adDetail(p) {
+    if (!p) return;
+    const days = Object.keys(p.ads || {}).filter((d) => p.ads[d] && typeof p.ads[d] === 'object').sort().reverse(), s = adSum(p, '', '');
+    $modal.innerHTML = '<h3>' + esc(p.name) + ' · ads by day</h3><p class="muted" style="margin:0">' + esc(p.key) + ' · 🪙 ' + (p.coins == null ? 'no wallet' : fmtNum(p.coins) + ' coins now') + ' · earned ' + fmtNum(p.earned || 0) + ' · spent ' + fmtNum(p.spent || 0) + '</p>' +
+      '<h4>All days</h4><p style="margin:0">' + AK.map(([k, l]) => esc(l) + ': <b>' + s[k] + '</b>').join(' · ') + '</p>' +
+      '<h4>Day by day</h4>' + (days.length ? '<div style="overflow-x:auto"><table><thead><tr><th>Day</th>' + AK.map(([, l, t]) => '<th class="num" title="' + esc(t) + '">' + esc(l) + '</th>').join('') + '</tr></thead><tbody>' +
+        days.map((d) => '<tr><td>' + esc(new Date(ymdIso(d) + 'T00:00:00').toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' })) + '</td>' + AK.map(([k]) => '<td class="num">' + (+p.ads[d][k] || 0) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>'
+        : '<p class="muted">No ad activity recorded for this player yet.</p>') +
+      '<div class="actions"><button id="adP">👤 Open player</button><button class="primary" id="adC">Close</button></div>';
+    $ov.classList.add('on');
+    document.getElementById('adC').onclick = closeModal;
+    document.getElementById('adP').onclick = () => detail(p);
+  }
+
+  /* ---------- 📅 Retention: of the players who started on a day, how many came back
+     on day 1 (the next day), day 2 … day 30. Players: from their visits and plays
+     (sessions + attempts, all history). Devices: from growth/d (one random id per
+     device). A day only counts once it is over. ---------- */
+  let GROWTH = null;
+  const dnumT = (t) => { const d = new Date(t); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY); };
+  const dnumK = (k) => Math.round(Date.UTC(+k.slice(0, 4), +k.slice(4, 6) - 1, +k.slice(6, 8)) / DAY);
+  const dnumIso = (iso) => dnumK(ymd(iso));
+  const dnLabel = (n, opt) => new Date(n * DAY).toLocaleDateString([], Object.assign({ timeZone: 'UTC', day: 'numeric', month: 'short' }, opt || {}));
+  function renderRet() {
+    if (!S.rInit) { S.rInit = true; S.rFrom = isoDay(Date.now() - 59 * 864e5); S.rTo = isoDay(Date.now() - 864e5); }
+    if (S.rSrc === 'devices' && GROWTH === null) {
+      $app.innerHTML = tabsHtml() + '<div class="card center"><p class="muted">Loading devices…</p></div>'; bindTabs();
+      db.ref('growth/d').once('value').then((s) => { GROWTH = s.val() || {}; }, () => { GROWTH = false; }).then(() => { if (S.tab === 'ret') render(); });
+      return;
+    }
+    const today = dnumT(Date.now()), MAX = S.rMax, from = S.rFrom ? dnumIso(S.rFrom) : -Infinity, to = S.rTo ? dnumIso(S.rTo) : today;
+    // units: { first, used:Set(day numbers) }
+    let units = [];
+    if (S.rSrc === 'devices') {
+      if (GROWTH) Object.values(GROWTH).forEach((v) => {
+        if (!v || !v.f || !/^\d{8}$/.test(v.f)) return;
+        if (PLAT === 'app' && v.s !== 'app') return; if (PLAT === 'web' && v.s === 'app') return;
+        units.push({ first: dnumK(v.f), used: new Set(Object.keys(v.days || {}).filter((k) => /^\d{8}$/.test(k)).map(dnumK)) });
+      });
+    } else {
+      PLAYERS.forEach((p) => {
+        if (S.rType !== 'all' && (S.rType === 'guest') !== p.guest) return;
+        const used = new Set();
+        p.sessions.forEach((x) => { if (x.start) used.add(dnumT(x.start)); if (x.last) used.add(dnumT(x.last)); });
+        p.attempts.forEach((a) => { if (a.at) used.add(dnumT(a.at)); });
+        if (!used.size) return;
+        units.push({ first: Math.min(...used), used });
+      });
+    }
+    units = units.filter((u) => u.first >= from && u.first <= to);
+    const week = S.rGroup === 'week', gKey = (n) => week ? n - ((n + 3) % 7) : n;
+    const C = new Map(), tot = { n: 0, ret: new Array(MAX + 1).fill(0), el: new Array(MAX + 1).fill(0) };
+    units.forEach((u) => {
+      const g = gKey(u.first); let c = C.get(g); if (!c) { c = { g, n: 0, ret: new Array(MAX + 1).fill(0), el: new Array(MAX + 1).fill(0) }; C.set(g, c); }
+      c.n++; tot.n++;
+      for (let i = 1; i <= MAX; i++) { if (u.first + i >= today) break; c.el[i]++; tot.el[i]++; if (u.used.has(u.first + i)) { c.ret[i]++; tot.ret[i]++; } }
+    });
+    const cohorts = [...C.values()].sort((a, b) => b.g - a.g);
+    const r = (i) => tot.el[i] ? tot.ret[i] / tot.el[i] * 100 : null;
+    const k = (v, l, s2) => '<div class="kpi"><b>' + v + '</b><span>' + l + '</span>' + (s2 ? '<div class="muted" style="font-size:12px;margin-top:2px">' + s2 + '</div>' : '') + '</div>';
+    const word = S.rSrc === 'devices' ? 'devices' : 'players';
+    let h = tabsHtml() +
+      '<p class="muted" style="margin:0 0 10px">Start day = the first day a ' + (S.rSrc === 'devices' ? 'device' : 'player') + ' was seen (your “day 1”). <b>D1</b> = came back the next day (your “day 2”), <b>D2</b> = the day after, … <b>D30</b>. A day is counted only when it is over; cells for days that haven\'t come yet are empty.</p>' +
+      '<div class="tools"><div class="seg">' + [['players', '👥 Players'], ['devices', '📱 Devices']].map(([v, l]) => '<button data-rs="' + v + '" class="' + (S.rSrc === v ? 'on' : '') + '">' + l + '</button>').join('') + '</div>' +
+      (S.rSrc === 'players' ? '<div class="seg">' + [['all', 'All'], ['google', 'Google'], ['guest', 'Guests']].map(([v, l]) => '<button data-rt="' + v + '" class="' + (S.rType === v ? 'on' : '') + '">' + l + '</button>').join('') + '</div>' : '') +
+      '<span class="muted" style="font-size:13px">Started</span>' + datePicker('r', S.rFrom, S.rTo) +
+      '<div class="seg">' + [['day', 'By day'], ['week', 'By week']].map(([v, l]) => '<button data-rg="' + v + '" class="' + (S.rGroup === v ? 'on' : '') + '">' + l + '</button>').join('') + '</div>' +
+      '<div class="seg">' + [['p', '%'], ['n', 'Count']].map(([v, l]) => '<button data-rm="' + v + '" class="' + (S.rMode === v ? 'on' : '') + '">' + l + '</button>').join('') + '</div>' +
+      '<select id="rMax" aria-label="Days">' + [7, 14, 30].map((v) => '<option value="' + v + '"' + (S.rMax === v ? ' selected' : '') + '>Up to D' + v + '</option>').join('') + '</select>' +
+      '<button id="rCsv">⬇ CSV</button><button id="reload">↻ Refresh</button></div>';
+    if (S.rSrc === 'devices' && GROWTH === false) h += '<div class="card"><p class="err">Can\'t read growth/d — publish the growth rule (admin/README-admin.md → Growth tracker).</p></div>';
+    if (S.rSrc === 'devices' && PLAT === 'old') h += '<p class="muted">Devices are only App or Website; “Older, not known” shows none.</p>';
+    const fp = (v) => v == null ? '—' : (Math.round(v * 10) / 10) + '%';
+    h += '<div class="kpis">' + k(fmtNum(tot.n), 'New ' + word, 'started in this range') + [1, 2, 3, 7, 14, 30].filter((i) => i <= MAX).map((i) => k(fp(r(i)), 'Day ' + i, tot.el[i] ? tot.ret[i] + ' of ' + tot.el[i] : 'not reached yet')).join('') + '</div>';
+    const curve = { title: 'Came back on day N', sub: '% of new ' + word + ' active on that day after their start (all start days in the range together)', xName: 'Day', labels: Array.from({ length: MAX }, (_, i) => 'D' + (i + 1)),
+      full: Array.from({ length: MAX }, (_, i) => 'Day ' + (i + 1) + ' · ' + tot.ret[i + 1] + ' of ' + tot.el[i + 1]), series: [{ name: '% came back', color: '--s-one', values: Array.from({ length: MAX }, (_, i) => Math.round((r(i + 1) || 0) * 10) / 10) }], wide: true };
+    h += '<div class="charts" style="margin-bottom:14px">' + barChart('cRet', curve) + '</div>';
+    const cell = (c, i) => {
+      if (!c.el[i]) return '<td></td>';
+      const p = c.ret[i] / c.el[i] * 100, part = !c.all && c.el[i] < c.n;
+      return '<td class="num" title="' + c.ret[i] + ' of ' + c.el[i] + (part ? ' (rest of this week not reached day ' + i + ' yet)' : '') + '" style="background:color-mix(in srgb, var(--s-one) ' + Math.min(85, Math.round(p * 1.2)) + '%, transparent)' + (p > 45 ? ';color:#fff' : '') + '">' +
+        (S.rMode === 'p' ? (Math.round(p) + '%') : c.ret[i]) + (part ? '*' : '') + '</td>';
+    };
+    h += '<div class="chart"><h3>Start day groups</h3><div class="sub">Each row: ' + word + ' who started that ' + (week ? 'week (Mon–Sun)' : 'day') + '. * = part of the group hasn\'t reached that day yet.</div>' +
+      (cohorts.length ? '<div style="overflow:auto;max-height:560px"><table style="font-size:12.5px"><thead><tr><th style="position:sticky;left:0;background:var(--card)">Started</th><th class="num">New</th>' +
+        Array.from({ length: MAX }, (_, i) => '<th class="num">D' + (i + 1) + '</th>').join('') + '</tr></thead><tbody>' +
+        '<tr style="font-weight:700"><td style="position:sticky;left:0;background:var(--card)">All</td><td class="num">' + tot.n + '</td>' + Array.from({ length: MAX }, (_, i) => cell(Object.assign({ all: true }, tot), i + 1)).join('') + '</tr>' +
+        cohorts.map((c) => '<tr><td style="position:sticky;left:0;background:var(--card);white-space:nowrap">' + esc(week ? dnLabel(c.g) + ' – ' + dnLabel(c.g + 6) : dnLabel(c.g, { weekday: 'short' })) + '</td><td class="num">' + c.n + '</td>' +
+          Array.from({ length: MAX }, (_, i) => cell(c, i + 1)).join('') + '</tr>').join('') + '</tbody></table></div>' : '<p class="muted">No new ' + word + ' in this range.</p>') + '</div>';
+    $app.innerHTML = h; bindTabs(); bindChart('cRet', curve);
+    $app.querySelectorAll('[data-rs]').forEach((b) => b.onclick = () => { S.rSrc = b.dataset.rs; render(); });
+    $app.querySelectorAll('[data-rt]').forEach((b) => b.onclick = () => { S.rType = b.dataset.rt; render(); });
+    $app.querySelectorAll('[data-rg]').forEach((b) => b.onclick = () => { S.rGroup = b.dataset.rg; render(); });
+    $app.querySelectorAll('[data-rm]').forEach((b) => b.onclick = () => { S.rMode = b.dataset.rm; render(); });
+    document.getElementById('rMax').onchange = (e) => { S.rMax = +e.target.value; render(); };
+    bindDates('r', (f, t) => { if (f != null) S.rFrom = f; if (t != null) S.rTo = t; render(); });
+    document.getElementById('reload').onclick = () => { GROWTH = null; load(); };
+    document.getElementById('rCsv').onclick = () => csvDown('kidsquiz-retention-' + word + '.csv', [['started', 'new'].concat(Array.from({ length: MAX }, (_, i) => 'D' + (i + 1) + '_back'), Array.from({ length: MAX }, (_, i) => 'D' + (i + 1) + '_reached'))]
+      .concat(cohorts.map((c) => [isoDay(c.g * DAY + new Date(c.g * DAY).getTimezoneOffset() * 60000), c.n].concat(c.ret.slice(1), c.el.slice(1)))));
   }
 
   /* ---------- tools ---------- */

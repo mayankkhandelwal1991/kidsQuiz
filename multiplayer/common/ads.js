@@ -25,7 +25,7 @@ function onMultiplayerGameComplete() {
     if (enoughTime && enoughGames && typeof Android !== 'undefined' && Android.showAd) {
       setTimeout(function () {
         if (typeof Android !== 'undefined' && Android.showAd) {
-          var shown = Android.showAd('interstitial');
+          var shown = (window.KQ && KQ.showAd) ? KQ.showAd('interstitial') : Android.showAd('interstitial');
           if (shown !== false) { localStorage.setItem('kq_lastAdTime', Date.now()); try { if (window.KQ && KQ.adQuiet) KQ.adQuiet(true); } catch (e) {} }   // no ad ready: try again next time
           else localStorage.setItem('kq_adCounter', n - 1);
         }

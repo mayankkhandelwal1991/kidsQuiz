@@ -112,7 +112,7 @@
   // End-of-game animations (win / game over / lose) — on every page, even ones with their own sounds.
   if (!window.KQEnd) { loadScript(SELF_BASE + "kq-endfx.js?v=3d8b50aa").catch(function () {}); }
   // Coins + achievements (switched on/off in the admin console)
-  if (!window.KQCoins) { loadScript(SELF_BASE + "kq-coins.js?v=a544c753").catch(function () {}); }
+  if (!window.KQCoins) { loadScript(SELF_BASE + "kq-coins.js?v=ad401c28").catch(function () {}); }
   // Fun zone: owl shop, daily gift, question of the day, learning path, leagues, weekly report
   if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=d86aafbe").catch(function () {}); }
   // Explorer passport: the first visit to each place in the app collects a stamp (explore.js)
@@ -817,6 +817,33 @@
   // the page coming back after being hidden also means the ad is gone
   document.addEventListener("visibilitychange", function () { if (!document.hidden && adQuiet) setTimeout(function () { setAdQuiet(false); }, 400); });
 
+  /* ---- ad counts per player and day (admin -> 📺 Ads & coins) ----------
+     wallets/<player>/ads/<YYYYMMDD>/<kind> += 1  (inside the coin wallet, so
+     the existing wallet rule covers it; numbers only, nothing about the child).
+       req    an ad was asked from the app        shown  one was ready and shown
+       ask    "You need coins" popup seen         click  "Watch an ad & play" tapped
+       got    ...and an ad came                   none   ...no ad ready, played free
+       no     "Not now" tapped                                                   */
+  var AD_KINDS = { req: 1, shown: 1, ask: 1, click: 1, got: 1, none: 1, no: 1 };
+  function adLog(kind) {
+    try {
+      if (!AD_KINDS[kind] || !db || !firebase.database.ServerValue) return;
+      if (localStorage.getItem("kq_role") === "teacher") return;
+      var u = currentUser(); if (!u || !u.key) return;
+      var d = new Date(), day = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+      db.ref("wallets/" + u.key + "/ads/" + day + "/" + kind).set(firebase.database.ServerValue.increment(1)).catch(function () {});
+    } catch (e) {}
+  }
+  /* Ask the app for an ad and count it. Returns what the app answered
+     (false = no ad was ready; older apps answer nothing = shown). */
+  function showAdCounted(type) {
+    var shown;
+    adLog("req");
+    try { shown = Android.showAd(type || "interstitial"); } catch (e) { shown = false; }
+    if (shown !== false) adLog("shown");
+    return shown;
+  }
+
   function adBreakAd(reason, after) {
     var done = function (v) { if (after) { try { after(v); } catch (e) {} after = null; } };
     try {
@@ -833,7 +860,7 @@
       localStorage.setItem("kq_lastAdTime", now);
       setTimeout(function () {
         var shown;
-        try { shown = Android.showAd("interstitial"); } catch (e) { shown = false; }
+        shown = showAdCounted("interstitial");
         if (shown !== false) setAdQuiet(true);
         done(shown !== false);
         // The app answers false when no ad was ready (it starts loading one).
@@ -1198,6 +1225,8 @@
     country: countryCode,
     gate: gate,
     adBreak: adBreak,
+    showAd: showAdCounted,
+    adLog: adLog,
     adQuiet: function (on) { if (on === undefined) return adQuiet; setAdQuiet(!!on); },
     finished: finished,
     appConfig: function () { return APP_CFG; },

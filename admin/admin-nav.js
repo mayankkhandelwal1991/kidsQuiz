@@ -4,7 +4,7 @@
      Mobile: a top bar showing the current section with a ☰ button that opens
              the same menu as a slide-in drawer (tap outside, ✕ or Esc closes it).
    Sections:
-     users.html#dash|players|coins|app|tools   (Admin console sections)
+     users.html#dash|players|ads|ret|coins|app|tools   (Admin console sections)
      growth.html                               (Growth tracker)
      plan.html                                 (Growth plan checklist)
      index.html                                (Instagram Studio)
@@ -18,6 +18,8 @@
     ['Admin console', [
       ['users.html#dash', '📊', 'Dashboard'],
       ['users.html#players', '👥', 'Players'],
+      ['users.html#ads', '📺', 'Ads & coins'],
+      ['users.html#ret', '📅', 'Retention'],
       ['users.html#coins', '🪙', 'Coins'],
       ['users.html#app', '📱', 'App settings'],
       ['users.html#tools', '🛠', 'Tools'],

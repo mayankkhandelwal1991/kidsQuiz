@@ -45,7 +45,7 @@ function showGameAd(type) {
   type = type || "interstitial";
   try {
     if (typeof Android !== "undefined" && Android.showAd) {
-      var shown = Android.showAd(type);
+      var shown = (window.KQ && KQ.showAd) ? KQ.showAd(type) : Android.showAd(type);
       if (shown === false) return false;   // no ad was ready: don't count it
       try { if (window.KQ && KQ.adQuiet) KQ.adQuiet(true); } catch (e) {}   // quiet until the ad closes
       try { localStorage.setItem('kq_lastAdTime', Date.now()); } catch (e) {}
@@ -89,7 +89,7 @@ function onGameComplete() {
   // Load the shared leaderboard module (sits next to ads.js in /Game).
   if (!window.KQ) {
     var s = document.createElement('script');
-    s.src = ADS_BASE + 'kq-leaderboard.js?v=d00817b0';
+    s.src = ADS_BASE + 'kq-leaderboard.js?v=9cc3bcb9';
     s.async = false;
     document.head.appendChild(s);
   }

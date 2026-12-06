@@ -308,3 +308,25 @@ One-time setup (also on the page under **One-time setup**):
    free *YouTube API Services audit* form once; until it is approved, make each Short public in
    YouTube Studio (the page marks them "(private)").
 6. Switch **On**. Test now: Actions → *Daily Reel* → Run workflow (tick *dry run* to only make the video).
+
+## 📺 Ads & coins and 📅 Retention (Admin console)
+
+**Ads & coins** (`users.html#ads`): per player and per day, from `wallets/<player>/ads/<YYYYMMDD>`
+(written by `games/kq-leaderboard.js` → `adLog`, counted from 7 Dec 2026; no new Firebase rule needed,
+it sits inside the wallet):
+
+| Field | Meaning |
+|---|---|
+| `req` | an ad was asked from the app (after games, on quit, or for coins) |
+| `shown` | the app had an ad ready and showed it (fill rate = shown ÷ req) |
+| `ask` | "You need coins" popup seen |
+| `click` | "📺 Watch an ad & play" tapped |
+| `got` / `none` | after the tap: an ad came / no ad was ready (the child played free) |
+| `no` | "Not now" tapped |
+
+Filters: date range, Google / guests, coin balance (0, under 10, 100+), App / Website, search, sort,
+"only players with ad activity". Click a player for their day-by-day numbers. CSV export.
+
+**Retention** (`users.html#ret`): of the players (or devices, from `growth/d`) who started on a day,
+the share who came back on day 1 (the next day) … day 30. By day or by week, % or count, start-date
+range, App / Website, Google / guests. A day counts only once it is over. CSV export.

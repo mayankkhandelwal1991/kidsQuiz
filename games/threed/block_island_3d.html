@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<link rel="icon" href="../../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../../images/favicon/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../images/favicon/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Block Island 3D</title>
+<meta name="description" content="Block Island 3D: a blocky island to explore. Dig, build with 19 kinds of blocks, open quiz boxes for your class and find gems. Free learning game for kids.">
+</head><body>
+<script src="lib/three.min.js"></script>
+<script src="kq3d.js?v=6283544d"></script>
+<script src="../ads.js?v=df381d73"></script>
+<script src="blockworld.js?v=c08a5a54"></script>
+<script src="block_island_q.js?v=eed01ced"></script>
+<script>
+/* Block Island 3D — our own blocky island (engine: blockworld.js).
+   Treasure Hunt: 4 minutes to open the quiz boxes (a question for your class: right = +5 gems)
+   and dig gem rocks (+2) and gold rocks (+1). Open every box = +10 and the game ends.
+   Free Build: no clock. Your own island, kept on this phone; build anything. Score = blocks placed.
+   Move: joystick (left side) or WASD · look: drag · tap a block: dig / build · ⬆ jump. */
+const MODES = [
+  { icon: '🏝️', name: 'Treasure Hunt', value: 'hunt' },
+  { icon: '🏗️', name: 'Free Build', value: 'build' }
+];
+const HUNT_SECONDS = 240;
+const G = KQ3D.init({
+  id: 'block_island_3d', title: 'Block Island 3D', bestKey: 'blockIslandBest', music: true, musicStyle: 'adventure',
+  hero: ['🏝️', '🔨', '💎'], colors: ['#22c55e', '#0ea5e9'],
+  how: [['🕹️', 'Move with the joystick (left side) and drag to look around'], ['🔨', 'Tap a block to dig it · pick a block below to build'],
+        ['❓', 'Open the quiz boxes: answer right for 5 gems'], ['💎', 'Dig the shiny gem rocks and gold rocks too']],
+  scoreIcon: '💎', stars: [15, 35, 60],
+  hud: [{ id: 'box', icon: '❓' }, { id: 'time', icon: '⏱️' }],
+  picks: [KQ3D.classPick(), { key: 'm', label: 'Game', ask: 'What do you want to do?', options: MODES }], stepPicks: true,
+  onReset: (c, ch) => reset(ch),
+  onPause: (p) => { if (W) W.active = !p && !quizOpen; }
+});
+
+let W = null, cls = 1, mode = 'hunt', score = 0, opened = 0, totalBoxes = 0, timeLeft = HUNT_SECONDS, quizOpen = false, placed = 0, ended = false;
+const host = document.createElement('div');
+host.style.cssText = 'position:absolute;inset:0';
+G.scene.appendChild(host);
+
+/* Free Build: one island per phone, the changes kept in localStorage */
+const SAVE = 'bi_build_v1';
+function loadSave() { try { return JSON.parse(localStorage.getItem(SAVE) || 'null'); } catch (e) { return null; } }
+let save = null, saveT = 0;
+function keep(x, y, z, id) {
+  if (!save) return;
+  save.e[x + ',' + y + ',' + z] = id;
+  clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(SAVE, JSON.stringify(save)); } catch (e) {} }, 400);
+}
+
+function reset(ch) {
+  cls = ch.cls ? ch.cls.value : 1; mode = ch.m ? ch.m.value : 'hunt';
+  score = 0; opened = 0; placed = 0; ended = false; quizOpen = false; timeLeft = HUNT_SECONDS;
+  if (W) { W.active = false; W.dispose(); }
+  host.innerHTML = '';
+  let seed;
+  if (mode === 'build') {
+    save = loadSave();
+    if (!save || !save.seed) save = { seed: Math.floor(Math.random() * 1e9), e: {} };
+    seed = save.seed;
+  } else { save = null; seed = Math.floor(Math.random() * 1e9); }
+  W = BW.create({
+    el: host, seed, root: '../../', boxes: mode === 'hunt' ? 8 : 5, gems: mode === 'hunt' ? 16 : 10,
+    sfx: (n) => KQ3D.sfx({ dig: 'pop', place: 'drop', gem: 'coin', gold: 'coin', jump: 'boing', pop: 'pop', bump: 'tap' }[n] || 'pop'),
+    onDig: (h) => {
+      if (h.id === W.B.GEM) gain(2, h, '#67e8f9');
+      else if (h.id === W.B.GOLD) gain(1, h, '#fde047');
+      if (save) keep(h.x, h.y, h.z, 0);
+      return true;
+    },
+    onPlace: (x, y, z, id) => { placed++; if (mode === 'build') { G.score(placed); } keep(x, y, z, id); },
+    onBox: (h) => openBox(h)
+  });
+  if (!W) return;
+  if (save) for (const k in save.e) { const p = k.split(','); W.setBlock(+p[0], +p[1], +p[2], save.e[k]); }
+  totalBoxes = W.boxesLeft();
+  G.hudSet('box', mode === 'hunt' ? '0/' + totalBoxes : opened);
+  G.hudSet('time', mode === 'hunt' ? fmt(timeLeft) : '∞');
+  G.score(0);
+}
+const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+function gain(n, h, colour) {
+  score += n;
+  if (mode === 'hunt') G.score(score);
+  W.popText('+' + n + ' 💎', h.x, h.y, h.z, colour);
+}
+
+function openBox(h) {
+  if (quizOpen || ended) return;
+  quizOpen = true; W.active = false;
+  const q = BW.question(cls);
+  BW.quiz(G.root, q, (ok) => {
+    quizOpen = false;
+    if (G.state !== 'play' && G.state !== 'pause') return;
+    W.active = G.state === 'play';
+    W.breakFx(h.x, h.y, h.z, W.B.BOX);
+    W.setBlock(h.x, h.y, h.z, 0);
+    if (save) keep(h.x, h.y, h.z, 0);
+    opened++;
+    if (ok) { gain(5, h, '#a7f3d0'); KQ3D.sfx('success'); } else { gain(1, h, '#fecaca'); }
+    if (mode === 'hunt') {
+      G.hudSet('box', opened + '/' + totalBoxes);
+      if (W.boxesLeft() === 0) { score += 10; G.score(score); finish('You found all the treasure!'); }
+    } else { G.hudSet('box', opened); if (ok) { placed += 3; G.score(placed); } }
+  }, { title: '🎁 Quiz box! ' + (q.maths ? 'Maths' : 'Question') + ' for ' + (KQ3D.CLASSES.find((c) => c.value === cls) || {}).name, read: cls <= 0 });
+}
+
+function finish(title) {
+  if (ended) return; ended = true;
+  W.active = false;
+  if (mode === 'hunt') G.over({ score, title: title || 'Time’s up!', lines: ['❓ ' + opened + ' of ' + totalBoxes + ' quiz boxes'] });
+  else G.over({ score: placed, title: 'What a build!', lines: ['🧱 ' + placed + ' blocks placed', '💾 Your island is saved'] });
+}
+
+// Free Build has no clock: a ✅ button to finish
+const doneBtn = document.createElement('button');
+doneBtn.className = 'k3b'; doneBtn.textContent = '✅'; doneBtn.title = 'Finish';
+doneBtn.style.cssText = 'position:absolute;right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 54px);z-index:6;display:none';
+doneBtn.onclick = () => { if (G.state === 'play') finish(); };
+G.root.appendChild(doneBtn);
+
+let lastT = performance.now();
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+  if (!W) return;
+  const playing = G.state === 'play';
+  if (playing && !quizOpen && !W.active && !ended) W.active = true;
+  if (!playing) W.active = false;
+  doneBtn.style.display = playing && mode === 'build' ? 'grid' : 'none';
+  if (playing && mode === 'hunt' && !quizOpen && !ended) {
+    const before = Math.ceil(timeLeft);
+    timeLeft -= dt;
+    if (Math.ceil(timeLeft) !== before) G.hudSet('time', fmt(Math.max(0, timeLeft)));
+    if (timeLeft <= 10 && Math.ceil(timeLeft) !== before && timeLeft > 0) KQ3D.sfx('tick');
+    if (timeLeft <= 0) finish();
+  }
+  W.step(playing ? dt : 0);
+  W.render();
+}
+requestAnimationFrame(loop);
+</script>
+</body></html>

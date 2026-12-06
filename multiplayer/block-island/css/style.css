@@ -1,0 +1,58 @@
+@import url('../common/theme.css');
+
+.select-input {
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  color: var(--text-main);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+}
+.select-input option { background: #0b0e1f; color: var(--text-main); }
+
+#game-screen { background: #8fd3ff; }
+#world { position: absolute; inset: 0; z-index: 0; }
+#game-screen .topbar { z-index: 12; pointer-events: none; }
+#game-screen .topbar > * { pointer-events: auto; }
+
+.bi-hud {
+  position: absolute; z-index: 11; left: 50%; transform: translateX(-50%);
+  top: calc(max(14px, env(safe-area-inset-top)) + 46px);
+  display: flex; align-items: center; gap: 6px; pointer-events: none;
+}
+.bi-card {
+  display: flex; flex-direction: column; align-items: center; min-width: 86px;
+  padding: 4px 10px; border-radius: 16px; border: 3px solid #fff; color: #fff;
+  box-shadow: 0 4px 0 rgba(0,0,0,.2); font-family: inherit;
+}
+.bi-card.p1 { background: #f97316; }
+.bi-card.p2 { background: #3b82f6; }
+.bi-card .bi-name { font-size: 11px; font-weight: 800; max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-card b { font-size: 22px; line-height: 1.05; }
+.bi-card.me { outline: 3px solid #fde047; }
+.bi-mid { display: flex; flex-direction: column; align-items: center; background: rgba(15,23,42,.7); color: #fff; border-radius: 14px; padding: 4px 10px; font-weight: 800; }
+.bi-mid span { font-size: 20px; }
+.bi-mid small { font-size: 10px; opacity: .85; }
+.bi-mid.low span { color: #fca5a5; }
+
+.bi-status {
+  position: absolute; z-index: 11; left: 50%; transform: translateX(-50%);
+  top: calc(max(14px, env(safe-area-inset-top)) + 112px);
+  background: rgba(15,23,42,.62); color: #fff; font-weight: 800; font-size: 13px;
+  padding: 5px 14px; border-radius: 999px; pointer-events: none; white-space: nowrap; max-width: 94vw; overflow: hidden; text-overflow: ellipsis;
+}
+.bi-status:empty { display: none; }
+#game-screen .waiting-bar { position: absolute; z-index: 11; left: 10px; right: 10px; top: calc(max(14px, env(safe-area-inset-top)) + 148px); }
+#game-screen .spectator-count { position: absolute; z-index: 11; right: 12px; bottom: 150px; color: #fff; font-weight: 800; text-shadow: 0 2px 3px rgba(0,0,0,.5); }
+
+.bi-end { position: absolute; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(15,23,42,.55); overflow-y: auto; }
+.bi-end.hidden { display: none; }
+.bi-end-card { margin: auto; background: linear-gradient(180deg,#fff,#f0f9ff); color: #1e1b4b; border-radius: 26px; border: 5px solid #fde047; padding: 20px 22px; text-align: center; width: 100%; max-width: 360px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.bi-end-face { font-size: 64px; line-height: 1; }
+.bi-end-card h2 { margin: 6px 0 4px; font-size: 28px; color: #1e1b4b; }
+.bi-end-card p { margin: 0 0 14px; font-weight: 700; color: #475569; }
+.bi-end-card .btn { width: 100%; }

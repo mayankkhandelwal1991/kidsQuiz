@@ -25,6 +25,7 @@ window.KQ_NO_WIDGET = true;
 // hub has its own sounds + mute button: don't load the global click-sound module
 window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, isMuted: function () { try { return localStorage.getItem('kq_muted') === '1'; } catch (e) { return false; } } };
 const GAMES=[
+ {f:'block-island/index.html',id:'block-island',ic:'🏝️',nm:'Block Island Race',how:'Enter your name, pick your class and tap Play. You and a friend (or the Computer) land on the same blocky island: dig gem rocks, open quiz boxes and build. Most gems in 3 minutes wins!',isNew:true},
  {f:'tic-tack-toe/index.html',id:'tic-tac-toe',ic:'❌⭕',nm:'Tic Tac Toe',how:'Enter your name and tap Play. You\'ll be matched with whoever\'s waiting, or the Computer after 10 seconds. First to get 3 in a row wins!'},
  {f:'connect-four/index.html',id:'connect-four',ic:'🔴',nm:'Four in a Row',how:'Enter your name and tap Play to get matched instantly. Drop discs into columns — first to connect 4 in a row (any direction) wins!'},
  {f:'rock-paper-scissors/index.html',id:'rps',ic:'✊',nm:'Rock Paper Scissors',how:'Enter your name and tap Play. Pick rock, paper, or scissors each round — first to win 3 rounds takes the duel!'},
@@ -109,7 +110,7 @@ KQHub.render({
   };
 })();
 </script>
-<script src="../games/kq-leaderboard.js?v=593049c9"></script>
+<script src="../games/kq-leaderboard.js?v=d00817b0"></script>
 <script src="../web-ads.js?v=c2420f14"></script>
 </body>
 </html>

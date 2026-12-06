@@ -81,7 +81,7 @@
     space_shooter:"Space Shooter", doodle_jump:"Sky Hopper", water_sort:"Juice Sort",
     slingshot:"Sling Blast", connect_four:"Four in a Row", sudoku_mini:"Sudoku Mini",
     reaction_test:"Reaction Test", typing_speed:"Typing Speed", endless_runner_3d:"Jungle Runner 3D",
-    crossy_road_3d:"Lane Hopper 3D", basketball_3d:"Hoops 3D", ball_maze_3d:"Gravity Maze 3D",
+    block_island_3d:"Block Island 3D", crossy_road_3d:"Lane Hopper 3D", basketball_3d:"Hoops 3D", ball_maze_3d:"Gravity Maze 3D",
     drift_racer_3d:"Neon Drift 3D", platform_runner:"Platform Runner", neon_lane_dash:"Neon Lane Dash",
     target_gallery:"Target Gallery", feed_monster:"Feed the Monster", ant_attack:"Ant Attack", cricket_superover:"Super Over Cricket",
     word_search:"Word Search", spelling_bee:"Spelling Bee", hangman:"Balloon Rescue",
@@ -1593,7 +1593,7 @@
     if (typeof Android !== 'undefined' && Android) return;
     if (/; wv\)|KidsQuizApp/i.test(navigator.userAgent || '')) return;
     var p = (location.pathname || '').toLowerCase();
-    var page = /quiz-home\.html$|\/kidsquiz\/?$|\/index\.html$/.test(p) && !/\/(stories|syllabus|olympiad|games|class|admin|app)\//.test(p) ? 'home'
+    var page = /quiz-home\.html$|\/kidsquiz\/?$|\/kidsquiz\/index\.html$/.test(p) ? 'home'
       : /\/stories\//.test(p) ? 'stories' : /\/syllabus\//.test(p) ? 'syllabus' : /\/olympiad\/index\.html$|\/olympiad\/?$/.test(p) ? 'olympiad'
       : /\/games\/index\.html$|\/games\/?$/.test(p) ? 'games' : /\/quiz\/play\.html$/.test(p) ? 'quiz' : '';
     if (!page) return;

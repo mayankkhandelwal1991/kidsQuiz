@@ -141,7 +141,7 @@ for (const C of CLASSES) {
 
 // sitemap for the main site (https://mayankkhandelwal1991.github.io/sitemap.xml)
 const today = new Date().toISOString().slice(0, 10);
-const more = ['', 'kidsQuiz/quiz-home.html', 'kidsQuiz/stories/index.html', 'kidsQuiz/Olympiad/index.html', 'kidsQuiz/games/index.html', 'kidsQuiz/privacy_policy.html'].map((p) => SITE + '/' + p);
+const more = ['', 'kidsQuiz/quiz-home.html', 'kidsQuiz/stories/index.html', 'kidsQuiz/Olympiad/index.html', 'kidsQuiz/games/index.html', 'kidsQuiz/games/threed/block_island_3d.html', 'kidsQuiz/activities/create.html', 'kidsQuiz/privacy_policy.html'].map((p) => SITE + '/' + p);
 const sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   [...more.slice(0, 1), ...urls, ...more.slice(1)].map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n';
 fs.writeFileSync(path.join(ROOT, 'tools', 'seo', 'sitemap.xml'), sm);

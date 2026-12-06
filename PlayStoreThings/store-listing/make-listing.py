@@ -8,7 +8,8 @@
 
 Pages: src/store.html?set=en|hi|teach&n=N and src/fg.html?set=...  (real app pages
 in a phone frame). Needs the local web server and google-chrome:
-  python3 PlayStoreThings/store-listing/make-listing.py [en,hi,teach,tv]
+  python3 PlayStoreThings/store-listing/make-listing.py [en,hi,teach,tv,tab]
+  PlayStoreThings/Tablet/    10-inch tablet screenshots 1920x1080 (tab)
 Firebase is blocked while rendering, so nothing is written to the real app data.
 Chrome runs with its own profile folder and is closed properly (hb.py)."""
 import base64, os, sys
@@ -65,6 +66,29 @@ def tv_screens(b, out):
     except Exception: pass
 
 
+# 10-inch tablet screenshots (1920x1080, landscape): real app pages at a tablet width
+TAB_SHOTS = [("01-home", "quiz-home.html"), ("02-syllabus", "syllabus/index.html"), ("03-stories", "stories/index.html"),
+             ("04-games", "games/index.html"), ("05-olympiad", "Olympiad/index.html"), ("06-activity-zone", "activities/index.html")]
+
+
+def tab_screens(b, out):
+    os.makedirs(out, exist_ok=True)
+    app = BASE.replace("PlayStoreThings/store-listing/src/", "")
+    b.c("Emulation.setDeviceMetricsOverride", width=1280, height=720, deviceScaleFactor=1.5, mobile=False)
+    b.c("Page.navigate", url=app + "quiz2.html"); b.drain(2)
+    b.ev_js("localStorage.setItem('kq_guest_session','1');localStorage.setItem('kq_nick','Aarav');localStorage.setItem('kq_last_class','2');"
+            "localStorage.setItem('kq_tour_done','1');localStorage.setItem('kq_playbar_off',String(Date.now()+864e5));localStorage.setItem('kq_prefs',JSON.stringify({likes:['maths'],lv:2,cls:2}))")
+    for name, page in TAB_SHOTS:
+        b.c("Page.navigate", url=app + page); b.drain(6)
+        # no daily-gift sheet or scrollbars in a store picture
+        b.ev_js("document.querySelectorAll('.kqp-ov').forEach(function(e){e.remove()});var s=document.createElement('style');"
+                "s.textContent='::-webkit-scrollbar{display:none!important}*{scrollbar-width:none!important}';document.head.appendChild(s)")
+        b.drain(0.6)
+        path = os.path.join(out, name + ".png")
+        open(path, "wb").write(base64.b64decode(b.c("Page.captureScreenshot", format="png")["data"]))
+        print(os.path.relpath(path, os.path.dirname(HERE)))
+
+
 def main():
     sets = (sys.argv[1] if len(sys.argv) > 1 else "en,hi,teach").split(",")
     b = B()
@@ -78,6 +102,9 @@ def main():
             os.makedirs(os.path.join(os.path.dirname(HERE), "TV"), exist_ok=True)
             shot(b, f"{BASE}tvbanner.html?w=1280", 1280, 720, os.path.join(os.path.dirname(HERE), "TV", "tv-banner-1280x720.png"), 3)
             tv_screens(b, os.path.join(os.path.dirname(HERE), "TV", "screenshots"))
+        if "tab" in sets:
+            sets = [x for x in sets if x != "tab"]
+            tab_screens(b, os.path.join(os.path.dirname(HERE), "Tablet", "screenshots"))
         for s in sets:
             d = os.path.join(os.path.dirname(HERE), OUT[s])
             os.makedirs(os.path.join(d, "screenshots"), exist_ok=True)

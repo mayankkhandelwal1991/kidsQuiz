@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Maths Lab: Tables, Squares, Square Roots, Powers for LKG to Class 5</title>
+<meta name="description" content="Maths Lab for kids: learn and practise tables, squares, square roots, cubes, powers, fractions, place value, Roman numerals and more. Topics change with the class, LKG to Class 5.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<!--
+  MATHS LAB: one place for maths topics, chosen by the child's class
+  (rank: LKG 0, UKG 1, Class n = n + 1).
+  Every topic has 📖 Learn (an explanation + a chart or examples, read aloud)
+  and ✏️ Practice (10 questions, 4 answers, a "why" after each, stars).
+  🏁 Class test: 10 mixed questions from the class's topics.
+  Topics: counting, bigger/smaller, adding, taking away, skip counting, even/odd,
+  place value, tables, multiplying, dividing, squares, square roots, cubes and cube
+  roots, powers, fractions, factors & multiples (HCF/LCM), Roman numerals,
+  decimals & percent. Best stars: kq_act_best (ml_<topic>_<class>).
+  Open a topic straight away: maths.html#t=<topic id> (e.g. #t=tables).
+-->
+<style>
+  body { --bg: linear-gradient(180deg, #dcfce7, #e0f2fe 50%, #fef3c7); }
+  .q { font-size: 40px; font-weight: 800; line-height: 1.15; margin: 10px 0 4px; }
+  .q.sm { font-size: 26px; }
+  .q sup { font-size: .55em; }
+  .hud { display: flex; justify-content: space-between; font-weight: 800; font-size: 16px; margin-top: 10px; }
+  .hud span { background: #fff; border-radius: 999px; padding: 2px 12px; box-shadow: 0 3px 0 rgba(0,0,0,.06); }
+  .why { background: #f0fdf4; color: #166534; border-radius: 16px; padding: 8px 12px; font-weight: 700; margin-top: 10px; min-height: 22px; font-size: 16px; }
+  .why:empty { visibility: hidden; }
+  .kqa-opt { font-size: 24px; }
+  .kqa-opt sup { font-size: .6em; }
+  .learn { text-align: left; font-size: 17px; line-height: 1.45; }
+  .learn h3 { margin: 12px 0 4px; font-size: 19px; color: #0f766e; }
+  .learn p { margin: 4px 0; }
+  .learn .ex { background: #fef9c3; border-radius: 14px; padding: 8px 12px; margin: 6px 0; font-weight: 800; font-size: 19px; }
+  .chart { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; }
+  .chart.c3 { grid-template-columns: repeat(3, 1fr); }
+  .chart button { border: none; border-radius: 14px; background: #ecfeff; padding: 8px 6px; font-size: 19px; font-weight: 800; color: #134e4a; box-shadow: 0 3px 0 #a5f3fc; }
+  .chart button:active { transform: translateY(2px); box-shadow: 0 1px 0 #a5f3fc; }
+  .chart button sup { font-size: .6em; }
+  .pick { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0; }
+  .pick button { border: none; border-radius: 999px; min-width: 44px; padding: 6px 10px; font-weight: 800; font-size: 17px; background: #f1f5f9; color: #334155; }
+  .pick button.on { background: #0d9488; color: #fff; }
+  .pics { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; max-width: 330px; margin: 6px auto; }
+  .tl-st { position: absolute; right: 10px; top: 8px; font-size: 12px; }
+  .grid10 { display: inline-grid; gap: 3px; margin: 6px auto; }
+  .grid10 i { width: 14px; height: 14px; border-radius: 3px; background: #14b8a6; display: block; }
+</style>
+</head>
+<body>
+<div class="kqa" id="app"></div>
+<script src="../quiz-shared.js?v=c23ea914"></script>
+<script src="../emoji-images.js?v=b2004585"></script>
+<script src="kq-act.js?v=a5691488"></script>
+<script>
+(function () {
+  'use strict';
+  const A = KQA, $app = document.getElementById('app'), R = A.rnd, esc = A.esc;
+  const PICS = ['🍎', '⭐', '🐟', '🎈', '🍌', '🐥', '🌸', '⚽', '🚗', '🐞'];
+  const sup = (n) => '<sup>' + n + '</sup>';
+  const fmt = (n) => Number(n).toLocaleString('en-IN');
+  const pics = (n, e) => '<div class="pics">' + A.emo(e, n > 12 ? 26 : 34).repeat(n) + '</div>';
+  const ROMAN = [[100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+  const roman = (n) => { let s = ''; ROMAN.forEach(([v, r]) => { while (n >= v) { s += r; n -= v; } }); return s; };
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const isPrime = (n) => { if (n < 2) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
+  const factors = (n) => { const f = []; for (let i = 1; i <= n; i++) if (n % i === 0) f.push(i); return f; };
+  const PLACES = ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'lakhs'];
+  // biggest table / square for each class rank
+  const TMAX = [0, 0, 5, 10, 12, 15, 20], SQMAX = [0, 0, 0, 0, 10, 15, 20];
+  // numbers up to (adding / taking away) for each class rank
+  const NMAX = [5, 10, 20, 100, 1000, 10000, 100000];
+
+  /* Wrong answers near the right one (numbers), or the topic gives its own. */
+  function numOpts(a, extra) {
+    const s = new Set([a]), c = (extra || []).concat([a + 1, a - 1, a + 2, a - 2, a + 10, a - 10, a * 2, Math.round(a / 2), a + 5, a - 5, a + 3]);
+    A.shuffle(c).forEach((x) => { if (s.size < 4 && x >= 0 && Number.isFinite(x) && x !== a) s.add(x); });
+    let k = 4; while (s.size < 4) s.add(a + k++);
+    return A.shuffle([...s]);
+  }
+
+  /* ---------- the topics ----------
+     r: [from, to] class rank · learn(r) -> HTML · gen(r) -> { q (HTML), a, o (options), why, say } */
+  const T = [];
+  const add = (t) => T.push(t);
+
+  add({ id: 'count', t: 'Counting', s: 'How many?', ic: '1f522', a: '#f97316', b: '#fb923c', r: [0, 2],
+    learn: (r) => { const m = r === 0 ? 10 : 20; return '<p>We count one by one. Touch each thing and say the next number.</p><h3>Numbers 1 to ' + m + '</h3><div class="chart c3">' +
+      Array.from({ length: m }, (_, i) => '<button data-say="' + (i + 1) + '">' + (i + 1) + '</button>').join('') + '</div>'; },
+    gen: (r) => { const n = R(1, r === 0 ? 9 : 15), e = A.pick(PICS); return { q: '<div class="q sm">How many?</div>' + pics(n, e), a: n, why: 'Count them one by one: there are ' + n + '.', say: 'How many are there?' }; } });
+
+  add({ id: 'compare', t: 'Big & small', s: 'Before, after, bigger', ic: '1f4cf', a: '#0ea5e9', b: '#6366f1', r: [0, 3],
+    learn: () => '<p><b>Before</b> a number is one less. <b>After</b> is one more.</p><div class="ex">4 is before 5 · 6 is after 5</div><p>The <b>bigger</b> number is the one we reach later when we count.</p><div class="ex">9 is bigger than 3 · 3 is smaller than 9</div><p>Big numbers: look at the tens first.</p><div class="ex">45 is bigger than 39 (4 tens is more than 3 tens)</div>',
+    gen: (r) => { const m = [9, 20, 50, 100][r], k = R(0, 3), n = R(2, m - 1);
+      if (k === 0) return { q: '<div class="q sm">What comes after</div><div class="q">' + n + '</div>', a: n + 1, why: 'One more than ' + n + ' is ' + (n + 1) + '.', say: 'What comes after ' + n };
+      if (k === 1) return { q: '<div class="q sm">What comes before</div><div class="q">' + n + '</div>', a: n - 1, why: 'One less than ' + n + ' is ' + (n - 1) + '.', say: 'What comes before ' + n };
+      const xs = A.shuffle(Array.from(new Set([R(1, m), R(1, m), R(1, m), R(1, m)]))); while (xs.length < 4) { const v = R(1, m + 9); if (xs.indexOf(v) < 0) xs.push(v); }
+      const big = k === 2, a = big ? Math.max(...xs) : Math.min(...xs);
+      return { q: '<div class="q sm">Which is the ' + (big ? 'biggest' : 'smallest') + '?</div>', a, o: xs, why: a + ' is the ' + (big ? 'biggest' : 'smallest') + '.', say: 'Which is the ' + (big ? 'biggest' : 'smallest') + ' number?' }; } });
+
+  add({ id: 'add', t: 'Adding', s: 'Put together +', ic: '2795', a: '#22c55e', b: '#16a34a', r: [1, 6],
+    learn: (r) => r <= 2 ? '<p>Adding means putting things together.</p>' + pics(3, '🍎') + '<p style="text-align:center;font-size:26px;font-weight:800">+</p>' + pics(2, '🍎') + '<div class="ex">3 + 2 = 5</div><p>Trick: start from the bigger number and count on. 2 + 7 → 7, 8, 9 → 9.</p>'
+      : '<p>Write the numbers one under the other. Add the <b>ones</b> first, then the <b>tens</b>, then the <b>hundreds</b>.</p><div class="ex">&nbsp;&nbsp;47<br>+ 38<br>—————<br>&nbsp;&nbsp;85</div><p>7 + 8 = 15: write 5, <b>carry 1</b> to the tens. 4 + 3 + 1 = 8.</p><p>Trick: +9 is +10 then −1. 46 + 9 = 56 − 1 = 55.</p>',
+    gen: (r) => { const m = NMAX[r], x = R(1, Math.floor(m * 0.6)), y = R(1, m - x); return { q: '<div class="q">' + fmt(x) + ' + ' + fmt(y) + '</div>', a: x + y, why: fmt(x) + ' + ' + fmt(y) + ' = ' + fmt(x + y) + '.', say: x + ' plus ' + y }; } });
+
+  add({ id: 'sub', t: 'Taking away', s: 'Subtract −', ic: '2796', a: '#ef4444', b: '#f97316', r: [1, 6],
+    learn: (r) => r <= 2 ? '<p>Taking away means some go away. How many are left?</p>' + pics(5, '🎈') + '<div class="ex">5 balloons, 2 fly away: 5 − 2 = 3</div><p>Trick: count back. 9 − 3 → 8, 7, 6 → 6.</p>'
+      : '<p>Take away the <b>ones</b> first. If the top digit is smaller, <b>borrow</b> 1 ten (10 ones) from the next place.</p><div class="ex">&nbsp;&nbsp;52<br>− 27<br>—————<br>&nbsp;&nbsp;25</div><p>2 − 7 can\'t: borrow → 12 − 7 = 5. Tens: 4 − 2 = 2.</p><p>Check: 25 + 27 = 52 ✔</p>',
+    gen: (r) => { const m = NMAX[r], x = R(2, m), y = R(1, x); return { q: '<div class="q">' + fmt(x) + ' − ' + fmt(y) + '</div>', a: x - y, why: fmt(x) + ' − ' + fmt(y) + ' = ' + fmt(x - y) + '. Check: ' + fmt(x - y) + ' + ' + fmt(y) + ' = ' + fmt(x) + '.', say: x + ' minus ' + y }; } });
+
+  add({ id: 'skip', t: 'Skip counting', s: '2s, 5s, 10s', ic: '1f407', a: '#a855f7', b: '#ec4899', r: [1, 4],
+    learn: () => '<p>Skip counting means jumping by the same number each time, like a rabbit 🐇.</p><div class="ex">By 2s: 2, 4, 6, 8, 10</div><div class="ex">By 5s: 5, 10, 15, 20, 25</div><div class="ex">By 10s: 10, 20, 30, 40, 50</div><p>Find the jump: take one number from the next one.</p>',
+    gen: (r) => { const st = A.pick(r <= 1 ? [1, 2, 10] : r === 2 ? [2, 5, 10] : [2, 3, 4, 5, 10, 25]), s0 = st * R(0, 5), seq = [0, 1, 2, 3].map((i) => s0 + st * i), miss = R(1, 3), a = seq[miss];
+      return { q: '<div class="q sm">What is missing?</div><div class="q" style="font-size:32px">' + seq.map((v, i) => i === miss ? '__' : v).join(', ') + ', ' + (s0 + st * 4) + '</div>', a, o: numOpts(a, [a + st, a - st, a + 1]), why: 'It jumps by ' + st + ' each time, so ' + a + '.', say: 'What number is missing?' }; } });
+
+  add({ id: 'evenodd', t: 'Even & odd', s: 'Pairs or one left', ic: '1f9e6', a: '#14b8a6', b: '#0ea5e9', r: [2, 4],
+    learn: () => '<p><b>Even</b> numbers make pairs with nothing left over. <b>Odd</b> numbers have one left over.</p><div class="ex">Even: 0, 2, 4, 6, 8 · Odd: 1, 3, 5, 7, 9</div><p>Big number? Only look at the <b>last digit</b>.</p><div class="ex">346 → 6 is even → 346 is even</div>',
+    gen: (r) => { const n = R(1, r === 2 ? 20 : r === 3 ? 200 : 9999), ev = n % 2 === 0; return { q: '<div class="q">' + fmt(n) + '</div><div class="q sm">is…</div>', a: ev ? 'Even' : 'Odd', o: ['Even', 'Odd'], why: 'The last digit is ' + (n % 10) + ', so it is ' + (ev ? 'even' : 'odd') + '.', say: 'Is ' + n + ' even or odd?' }; } });
+
+  add({ id: 'place', t: 'Place value', s: 'Ones, tens, hundreds', ic: '1f3e0', a: '#f59e0b', b: '#ef4444', r: [2, 6],
+    learn: (r) => '<p>Each digit has a <b>place</b>. From the right: ones, tens, hundreds, thousands' + (r >= 5 ? ', ten thousands, lakhs' : '') + '.</p><div class="ex">' + (r >= 4 ? '4,725 = 4000 + 700 + 20 + 5' : '58 = 50 + 8') + '</div><p>The <b>place value</b> of a digit is the digit × its place.</p><div class="ex">' + (r >= 4 ? 'In 4,725 the value of 7 is 700' : 'In 58 the value of 5 is 50') + '</div>',
+    gen: (r) => { const dg = Math.min(6, r), n = R(Math.pow(10, dg - 1), Math.pow(10, dg) - 1), s = String(n), i = R(0, s.length - 1), d = +s[i], pl = s.length - 1 - i;
+      if (d === 0 || R(0, 1)) { const j = s.length - 1 - R(0, s.length - 1), dd = +s[j], p2 = s.length - 1 - j; return { q: '<div class="q">' + fmt(n) + '</div><div class="q sm">Which digit is in the <b>' + PLACES[p2] + '</b> place?</div>', a: dd, o: numOpts(dd, s.split('').map(Number)), why: 'Counting places from the right, the ' + PLACES[p2] + ' digit is ' + dd + '.', say: 'Which digit is in the ' + PLACES[p2] + ' place of ' + n }; }
+      const a = d * Math.pow(10, pl); return { q: '<div class="q">' + fmt(n) + '</div><div class="q sm">Value of the digit <b>' + d + '</b> ' + (s.split(String(d)).length > 2 ? '(' + PLACES[pl] + ' place)' : '') + '</div>', a, o: numOpts(a, [d, d * 10, d * 100, d * 1000].filter((x) => x !== a)), why: d + ' is in the ' + PLACES[pl] + ' place, so its value is ' + fmt(a) + '.', say: 'What is the value of ' + d + ' in ' + n }; } });
+
+  add({ id: 'tables', t: 'Tables', s: 'Learn & say', ic: '2716', a: '#ea580c', b: '#facc15', r: [2, 6], pickN: true,
+    learn: (r, n) => '<p>A table is skip counting written down. ' + n + ' × 3 means three ' + n + 's: ' + [n, n, n].join(' + ') + ' = ' + n * 3 + '.</p><div class="chart">' +
+      Array.from({ length: 10 }, (_, i) => '<button data-say="' + n + ' times ' + (i + 1) + ' is ' + n * (i + 1) + '">' + n + ' × ' + (i + 1) + ' = ' + n * (i + 1) + '</button>').join('') + '</div><p style="margin-top:8px">Tap a line to hear it. ▶ Say all reads the whole table.</p>',
+    gen: (r, n) => { const t = n || R(2, TMAX[r]), k = R(1, 10), a = t * k;
+      if (R(0, 3) === 0) return { q: '<div class="q">' + t + ' × __ = ' + a + '</div>', a: k, o: numOpts(k, [k + 1, k - 1, t]), why: t + ' × ' + k + ' = ' + a + ', so the missing number is ' + k + '.', say: t + ' times what is ' + a };
+      return { q: '<div class="q">' + t + ' × ' + k + '</div>', a, o: numOpts(a, [a + t, a - t, t * (k + 1), (t + 1) * k]), why: t + ' × ' + k + ' = ' + a + '.', say: t + ' times ' + k }; } });
+
+  add({ id: 'mul', t: 'Multiplying', s: 'Big × small', ic: '2716', a: '#7c3aed', b: '#2563eb', r: [3, 6],
+    learn: (r) => '<p>Multiply each digit by the number, starting from the <b>ones</b>. Carry like in adding.</p><div class="ex">&nbsp;&nbsp;34<br>×&nbsp;&nbsp;6<br>—————<br>&nbsp;204</div><p>4 × 6 = 24: write 4, carry 2. 3 × 6 = 18, + 2 = 20.</p><p>Tricks: × 10 → put a 0 at the end. × 5 → × 10 then half. × 11 for 2 digits: 23 × 11 → 2 (2+3) 3 = 253.</p>' + (r >= 5 ? '<p>Two-digit × two-digit: 24 × 13 = 24 × 10 + 24 × 3 = 240 + 72 = 312.</p>' : ''),
+    gen: (r) => { const x = r === 3 ? R(11, 50) : r === 4 ? R(12, 999) : R(12, 999), y = r <= 4 ? R(2, 9) : R(2, r === 5 ? 20 : 99), a = x * y; return { q: '<div class="q">' + x + ' × ' + y + '</div>', a, o: numOpts(a, [a + x, a - x, a + 10, x * (y + 1)]), why: x + ' × ' + y + ' = ' + fmt(a) + '.', say: x + ' times ' + y }; } });
+
+  add({ id: 'div', t: 'Dividing', s: 'Share equally ÷', ic: '2797', a: '#0891b2', b: '#22c55e', r: [4, 6],
+    learn: () => '<p>Dividing means sharing equally. 12 ÷ 3: share 12 sweets between 3 children → 4 each.</p><div class="ex">12 ÷ 3 = 4 because 3 × 4 = 12</div><p>Use your tables backwards! For 56 ÷ 8 think: 8 × ? = 56 → 7.</p><p>What is left over is the <b>remainder</b>: 17 ÷ 5 = 3, remainder 2.</p>',
+    gen: (r) => { const d = R(2, r === 4 ? 10 : 12), k = R(2, r === 4 ? 10 : r === 5 ? 25 : 99), n = d * k; return { q: '<div class="q">' + fmt(n) + ' ÷ ' + d + '</div>', a: k, o: numOpts(k, [k + 1, k - 1, d]), why: d + ' × ' + k + ' = ' + fmt(n) + ', so ' + fmt(n) + ' ÷ ' + d + ' = ' + k + '.', say: n + ' divided by ' + d }; } });
+
+  add({ id: 'squares', t: 'Squares', s: 'n × n = n²', ic: '1f7e9', a: '#0d9488', b: '#14b8a6', r: [4, 6],
+    learn: (r) => { const m = SQMAX[r]; return '<p>The <b>square</b> of a number is the number times itself. We write a small 2: 4' + sup(2) + ' = 4 × 4 = 16.</p><p>It is called a square because 4 rows of 4 dots make a square:</p><div style="text-align:center"><span class="grid10" style="grid-template-columns:repeat(4,14px)">' + '<i></i>'.repeat(16) + '</span></div>' +
+      '<div class="chart c3">' + Array.from({ length: m }, (_, i) => '<button data-say="' + (i + 1) + ' squared is ' + (i + 1) * (i + 1) + '">' + (i + 1) + sup(2) + ' = ' + (i + 1) * (i + 1) + '</button>').join('') + '</div><p>Numbers like 1, 4, 9, 16, 25 are <b>perfect squares</b>.</p>'; },
+    gen: (r) => { const m = SQMAX[r], n = R(2, m), a = n * n;
+      if (R(0, 3) === 0) { const sq = n * n, o = A.shuffle([sq, sq + R(1, 3), sq - R(1, 2), (n + 1) * (n + 1) - 1]); return { q: '<div class="q sm">Which is a perfect square?</div>', a: sq, o, why: sq + ' = ' + n + ' × ' + n + '.', say: 'Which number is a perfect square?' }; }
+      return { q: '<div class="q">' + n + sup(2) + '</div>', a, o: numOpts(a, [n * 2, a + n, a - n, (n + 1) * (n + 1)]), why: n + sup(2) + ' = ' + n + ' × ' + n + ' = ' + a + ' (not ' + n + ' × 2).', say: n + ' squared' }; } });
+
+  add({ id: 'sqrt', t: 'Square roots', s: '√ the opposite of square', ic: '1f331', a: '#16a34a', b: '#65a30d', r: [4, 6],
+    learn: (r) => { const m = SQMAX[r]; return '<p>The <b>square root</b> (√) goes backwards from a square: which number times itself gives this?</p><div class="ex">√49 = 7 because 7 × 7 = 49</div><p>Trick: look at the last digit. A square ending in 6 comes from a number ending in 4 or 6 (√196 = 14).</p>' +
+      '<div class="chart c3">' + Array.from({ length: m }, (_, i) => '<button data-say="square root of ' + (i + 1) * (i + 1) + ' is ' + (i + 1) + '">√' + (i + 1) * (i + 1) + ' = ' + (i + 1) + '</button>').join('') + '</div>'; },
+    gen: (r) => { const n = R(2, SQMAX[r]), sq = n * n; return { q: '<div class="q">√' + sq + '</div>', a: n, o: numOpts(n, [n + 1, n - 1, n + 2, Math.round(sq / 2)].filter((x) => x !== n)), why: n + ' × ' + n + ' = ' + sq + ', so √' + sq + ' = ' + n + '.', say: 'square root of ' + sq }; } });
+
+  add({ id: 'cubes', t: 'Cubes & cube roots', s: 'n × n × n = n³', ic: '1f9ca', a: '#2563eb', b: '#7c3aed', r: [6, 6],
+    learn: () => '<p>The <b>cube</b> of a number is the number times itself three times: 3' + sup(3) + ' = 3 × 3 × 3 = 27. Like a box of 3 × 3 × 3 small blocks.</p><p>The <b>cube root</b> (∛) goes back: ∛27 = 3.</p><div class="chart c3">' +
+      Array.from({ length: 10 }, (_, i) => '<button data-say="' + (i + 1) + ' cubed is ' + Math.pow(i + 1, 3) + '">' + (i + 1) + sup(3) + ' = ' + Math.pow(i + 1, 3) + '</button>').join('') + '</div>',
+    gen: () => { const n = R(2, 10), c = n * n * n;
+      if (R(0, 1)) return { q: '<div class="q">∛' + c + '</div>', a: n, o: numOpts(n, [n + 1, n - 1, n * 3]), why: n + ' × ' + n + ' × ' + n + ' = ' + c + ', so ∛' + c + ' = ' + n + '.', say: 'cube root of ' + c };
+      return { q: '<div class="q">' + n + sup(3) + '</div>', a: c, o: numOpts(c, [n * 3, n * n, c + n, Math.pow(n + 1, 3)]), why: n + ' × ' + n + ' × ' + n + ' = ' + c + ' (not ' + n + ' × 3).', say: n + ' cubed' }; } });
+
+  add({ id: 'powers', t: 'Powers', s: '2³, 10⁴ …', ic: '26a1', a: '#db2777', b: '#f59e0b', r: [5, 6],
+    learn: () => '<p>A <b>power</b> is a short way to write the same number multiplied again and again.</p><div class="ex">2' + sup(5) + ' = 2 × 2 × 2 × 2 × 2 = 32</div><p>The big number (2) is the <b>base</b>. The small number up (5) is the <b>power</b> (exponent): how many times we multiply.</p><h3>Powers of 10</h3><p>10' + sup(1) + ' = 10, 10' + sup(2) + ' = 100, 10' + sup(3) + ' = 1,000, 10' + sup(5) + ' = 1,00,000: the power tells how many zeros.</p><p>Any number to the power 1 is itself: 7' + sup(1) + ' = 7.</p><h3>Powers of 2</h3><div class="chart c3">' +
+      Array.from({ length: 10 }, (_, i) => '<button data-say="2 to the power ' + (i + 1) + ' is ' + Math.pow(2, i + 1) + '">2' + sup(i + 1) + ' = ' + Math.pow(2, i + 1) + '</button>').join('') + '</div>',
+    gen: (r) => { const k = R(0, 3);
+      if (k === 0) { const p = R(1, r === 6 ? 6 : 4), a = Math.pow(10, p); return { q: '<div class="q">10' + sup(p) + '</div>', a, o: numOpts(a, [a * 10, a / 10, 10 * p].filter((x) => x !== a && x >= 1)), why: '10' + sup(p) + ' is 1 with ' + p + ' zero' + (p > 1 ? 's' : '') + ': ' + fmt(a) + '.', say: '10 to the power ' + p }; }
+      if (k === 1) { const bb = R(2, 9), pp = (function (x) { return x === bb ? x + 1 : x; })(R(2, 5)), s = Array(pp).fill(bb).join(' × '); return { q: '<div class="q sm">Write as a power</div><div class="q" style="font-size:30px">' + s + '</div>', a: bb + sup(pp), o: A.shuffle([bb + sup(pp), pp + sup(bb), bb + sup(pp + 1), (bb * pp) + sup(1)]), why: bb + ' is multiplied ' + pp + ' times, so ' + bb + sup(pp) + '.', say: 'Write ' + s.replace(/×/g, 'times') + ' as a power' }; }
+      const b = R(2, r === 6 ? 9 : 5), p = b <= 3 ? R(2, 5) : R(2, 3), a = Math.pow(b, p);
+      return { q: '<div class="q">' + b + sup(p) + '</div>', a, o: numOpts(a, [b * p, a + b, Math.pow(b, p - 1), Math.pow(b + 1, p)]), why: b + sup(p) + ' = ' + Array(p).fill(b).join(' × ') + ' = ' + fmt(a) + ' (not ' + b + ' × ' + p + ').', say: b + ' to the power ' + p }; } });
+
+  function pie(n, d) {
+    let s = '<svg viewBox="-52 -52 104 104" width="120" height="120" style="display:block;margin:6px auto">';
+    for (let i = 0; i < d; i++) {
+      const a0 = i / d * 2 * Math.PI - Math.PI / 2, a1 = (i + 1) / d * 2 * Math.PI - Math.PI / 2;
+      s += d === 1 ? '<circle r="48" fill="#f59e0b"/>' : '<path d="M0,0 L' + (48 * Math.cos(a0)).toFixed(2) + ',' + (48 * Math.sin(a0)).toFixed(2) + ' A48,48 0 0,1 ' + (48 * Math.cos(a1)).toFixed(2) + ',' + (48 * Math.sin(a1)).toFixed(2) + ' Z" fill="' + (i < n ? '#f59e0b' : '#fef3c7') + '" stroke="#92400e" stroke-width="2"/>';
+    }
+    return s + '</svg>';
+  }
+  add({ id: 'fractions', t: 'Fractions', s: 'Half, quarter, ¾', ic: '1f355', a: '#f59e0b', b: '#db2777', r: [3, 6],
+    learn: (r) => '<p>A <b>fraction</b> is a part of a whole. The bottom number (<b>denominator</b>) says how many equal parts. The top (<b>numerator</b>) says how many we take.</p>' + pie(3, 4) + '<div class="ex">3 of 4 parts coloured = 3/4</div><p>Half of 10 = 10 ÷ 2 = 5. A quarter of 20 = 20 ÷ 4 = 5.</p>' +
+      (r >= 5 ? '<p>Same bottom: the bigger top is bigger (3/7 > 2/7). <b>Equal fractions</b>: multiply top and bottom by the same number: 1/2 = 2/4 = 3/6.</p>' : ''),
+    gen: (r) => { const k = R(0, r >= 5 ? 3 : 1);
+      if (k === 0) { const d = A.pick([2, 3, 4, 5, 6, 8]), n = R(1, d - 1), a = n + '/' + d; return { q: '<div class="q sm">What part is coloured?</div>' + pie(n, d), a, o: A.shuffle([a, (d - n) + '/' + d, n + '/' + (d + 1), d + '/' + n].filter((v, i, s) => s.indexOf(v) === i)).slice(0, 4), why: n + ' of ' + d + ' equal parts are coloured: ' + a + '.', say: 'What part of the circle is coloured?' }; }
+      if (k === 1) { const d = A.pick([2, 3, 4, 5, 10]), w = d * R(2, r >= 5 ? 20 : 10), n = r >= 5 ? R(1, d - 1) : 1, a = w / d * n, nm = n === 1 ? (d === 2 ? 'half' : d === 4 ? 'a quarter' : '1/' + d) : n + '/' + d;
+        return { q: '<div class="q sm">What is ' + nm + ' of</div><div class="q">' + w + '</div>', a, o: numOpts(a, [w / d, w - a, a * 2]), why: w + ' ÷ ' + d + ' = ' + w / d + (n > 1 ? ', × ' + n + ' = ' + a : '') + '.', say: 'What is ' + nm + ' of ' + w }; }
+      if (k === 2) { const d = R(3, 9), x = R(1, d - 1); let y = R(1, d - 1); if (y === x) y = x === 1 ? 2 : x - 1; const a = Math.max(x, y) + '/' + d; return { q: '<div class="q sm">Which is bigger?</div>', a, o: [x + '/' + d, y + '/' + d], why: 'Same bottom number, so the bigger top wins: ' + a + '.', say: 'Which fraction is bigger?' }; }
+      const n = R(1, 3), d = n + R(1, 4), m = R(2, 4), a = (n * m) + '/' + (d * m); return { q: '<div class="q sm">Which is equal to</div><div class="q">' + n + '/' + d + '</div>', a, o: A.shuffle([a, (n * m) + '/' + (d + m), (n + m) + '/' + (d + m), (n * m + 1) + '/' + (d * m)]), why: 'Multiply top and bottom by ' + m + ': ' + n + '/' + d + ' = ' + a + '.', say: 'Which fraction is equal to ' + n + ' over ' + d }; } });
+
+  add({ id: 'factors', t: 'Factors & multiples', s: 'Primes, HCF, LCM', ic: '1f50d', a: '#4f46e5', b: '#0ea5e9', r: [5, 6],
+    learn: (r) => '<p><b>Factors</b> of a number divide it exactly. Factors of 12: 1, 2, 3, 4, 6, 12.</p><p><b>Multiples</b> are in its table: multiples of 4: 4, 8, 12, 16…</p><p>A <b>prime</b> number has only 2 factors, 1 and itself: 2, 3, 5, 7, 11, 13… 1 is not prime.</p>' +
+      (r >= 6 ? '<h3>HCF and LCM</h3><p><b>HCF</b> = the biggest factor both numbers share. HCF of 12 and 18 = 6.</p><p><b>LCM</b> = the smallest multiple both share. LCM of 4 and 6 = 12.</p>' : ''),
+    gen: (r) => { const k = R(0, r >= 6 ? 4 : 2);
+      if (k === 0) { const n = A.pick([12, 18, 20, 24, 30, 36, 40, 42, 48]), f = factors(n), a = A.pick(f.slice(1, -1)), o = [a]; while (o.length < 4) { const x = R(2, n - 1); if (n % x && o.indexOf(x) < 0) o.push(x); } return { q: '<div class="q sm">Which is a factor of</div><div class="q">' + n + '</div>', a, o: A.shuffle(o), why: n + ' ÷ ' + a + ' = ' + n / a + ' exactly.', say: 'Which number is a factor of ' + n }; }
+      if (k === 1) { const p = A.pick([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]), o = [p]; while (o.length < 4) { const x = R(4, 40); if (!isPrime(x) && o.indexOf(x) < 0) o.push(x); } return { q: '<div class="q sm">Which is a prime number?</div>', a: p, o: A.shuffle(o), why: p + ' has only two factors: 1 and ' + p + '.', say: 'Which is a prime number?' }; }
+      if (k === 2) { const t = R(3, 9), a = t * R(3, 12), o = [a]; while (o.length < 4) { const x = a + R(-9, 9); if (x > 0 && x % t && o.indexOf(x) < 0) o.push(x); } return { q: '<div class="q sm">Which is a multiple of</div><div class="q">' + t + '</div>', a, o: A.shuffle(o), why: a + ' = ' + t + ' × ' + a / t + '.', say: 'Which is a multiple of ' + t }; }
+      const g = R(2, 6), x = g * R(2, 5); let y = g * R(2, 6); if (y === x) y += g;
+      if (k === 3) { const h = gcd(x, y); return { q: '<div class="q sm">HCF of</div><div class="q">' + x + ' and ' + y + '</div>', a: h, o: numOpts(h, [g, h * 2, 1].filter((v) => v !== h)), why: 'The biggest number that divides both ' + x + ' and ' + y + ' is ' + h + '.', say: 'H C F of ' + x + ' and ' + y }; }
+      const a2 = R(2, 9), b2 = R(2, 9) + (a2 === 5 ? 1 : 0), l = a2 * b2 / gcd(a2, b2); return { q: '<div class="q sm">LCM of</div><div class="q">' + a2 + ' and ' + b2 + '</div>', a: l, o: numOpts(l, [a2 * b2, l * 2, a2 + b2].filter((v) => v !== l)), why: l + ' is the smallest number in both the ' + a2 + ' and ' + b2 + ' tables.', say: 'L C M of ' + a2 + ' and ' + b2 }; } });
+
+  add({ id: 'roman', t: 'Roman numerals', s: 'I, V, X, L, C', ic: '1f3db', a: '#92400e', b: '#d97706', r: [4, 6],
+    learn: () => '<p>Romans wrote numbers with letters:</p><div class="ex">I = 1 · V = 5 · X = 10 · L = 50 · C = 100</div><p>Small after big → add: VI = 5 + 1 = 6. Small before big → take away: IV = 5 − 1 = 4, IX = 9, XL = 40, XC = 90.</p><p>Never more than three of the same in a row: 3 = III, but 4 = IV.</p><div class="chart c3">' +
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 40, 50, 90, 100].map((n) => '<button data-say="' + n + '">' + roman(n) + ' = ' + n + '</button>').join('') + '</div>',
+    gen: (r) => { const n = R(1, r === 4 ? 20 : r === 5 ? 50 : 100), rn = roman(n);
+      if (R(0, 1)) return { q: '<div class="q">' + rn + '</div><div class="q sm">= ?</div>', a: n, o: numOpts(n, [n + 1, n - 1, n + 10, n + 5]), why: rn + ' = ' + n + '.', say: 'What number is this Roman numeral?' };
+      const o = [rn]; [n + 1, n - 1, n + 10, n + 5, n - 5, n + 2].forEach((v) => { if (o.length < 4 && v >= 1 && v <= 110 && o.indexOf(roman(v)) < 0) o.push(roman(v)); });
+      return { q: '<div class="q">' + n + '</div><div class="q sm">in Roman numerals</div>', a: rn, o: A.shuffle(o), why: n + ' = ' + rn + '.', say: 'Write ' + n + ' in Roman numerals' }; } });
+
+  add({ id: 'decimals', t: 'Decimals & percent', s: '0.5 and 50%', ic: '1f4af', a: '#0f766e', b: '#4f46e5', r: [6, 6],
+    learn: () => '<p>A <b>decimal</b> point splits wholes and parts. 0.5 = 5 tenths = a half. 0.25 = 25 hundredths = a quarter.</p><div class="ex">2.5 + 1.25 = 3.75</div><p>Line up the points when you add.</p><h3>Percent (%)</h3><p>Percent means “out of 100”. 50% = half, 25% = a quarter, 10% = one tenth.</p><div class="ex">25% of 80 = 80 ÷ 4 = 20</div><div class="ex">10% of 350 = 35</div>',
+    gen: () => { const k = R(0, 2);
+      if (k === 0) { const x = R(1, 40) / 10, y = R(1, 40) / 10, a = Math.round((x + y) * 10) / 10; return { q: '<div class="q">' + x + ' + ' + y + '</div>', a, o: A.shuffle([a, Math.round((a + 1) * 10) / 10, Math.round((a + 0.1) * 10) / 10, Math.round(Math.abs(a - 1) * 10) / 10].filter((v, i, s) => s.indexOf(v) === i)), why: 'Line up the points: ' + x + ' + ' + y + ' = ' + a + '.', say: x + ' plus ' + y }; }
+      if (k === 1) { const p = A.pick([10, 20, 25, 50, 75]), w = A.pick([20, 40, 60, 80, 100, 120, 200, 400]), a = w * p / 100; return { q: '<div class="q">' + p + '% of ' + w + '</div>', a, o: numOpts(a, [w / 2, w - a, a * 2, p]), why: p + '% of ' + w + ' = ' + w + ' × ' + p + ' ÷ 100 = ' + a + '.', say: p + ' percent of ' + w }; }
+      const f = A.pick([['1/2', 0.5, 50], ['1/4', 0.25, 25], ['3/4', 0.75, 75], ['1/10', 0.1, 10], ['1/5', 0.2, 20]]); return { q: '<div class="q">' + f[0] + '</div><div class="q sm">as a decimal</div>', a: f[1], o: A.shuffle([0.5, 0.25, 0.75, 0.1, 0.2].filter((v) => v !== f[1]).slice(0, 3).concat([f[1]])), why: f[0] + ' = ' + f[1] + ' = ' + f[2] + '%.', say: f[0].replace('/', ' over ') + ' as a decimal' }; } });
+
+  /* ---------- screens ---------- */
+  const forClass = (lv) => { const r = A.rank(lv); return T.filter((t) => r >= t.r[0] && r <= t.r[1]); };
+  const bestKey = (t, lv) => 'ml_' + t + '_' + lv;
+  const stars = (n) => n == null ? '' : '⭐'.repeat(n) + '☆'.repeat(3 - n);
+
+  function menu() {
+    A.stopSay(); history.replaceState(null, '', '#');
+    const lv = A.level(), list = forClass(lv);
+    $app.innerHTML = A.bar('🧮 Maths Lab') + A.classChips() +
+      '<div class="kqa-card kqa-pop">' + A.emo('🧮', 56) + '<h2>Maths for ' + A.label(lv) + '</h2><p class="kqa-note">' + list.length + ' topics · 📖 learn it, then ✏️ practise</p>' +
+      '<button class="kqa-btn o" id="test">🏁 ' + A.label(lv) + ' maths test (10 mixed)</button></div>' +
+      '<div class="kqa-tiles">' + list.map((t) => { const b = A.getBest(bestKey(t.id, lv)); return '<button class="kqa-tile" data-t="' + t.id + '" style="--a:' + t.a + ';--b:' + t.b + '">' + (b != null ? '<span class="st tl-st">' + stars(b) + '</span>' : '') + '<img src="../images/emoji/' + t.ic + '.svg" alt="" width="38" height="38"><b>' + esc(t.t) + '</b><small>' + esc(t.s) + '</small></button>'; }).join('') + '</div>';
+    A.bind($app, null, menu);
+    $app.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { A.sfx.tap(); topic(T.find((t) => t.id === b.dataset.t)); });
+    document.getElementById('test').onclick = () => { A.sfx.tap(); practice(null, null); };
+  }
+
+  function topic(t, n) {
+    const lv = A.level(), r = A.rank(lv);
+    history.replaceState(null, '', '#t=' + t.id);
+    const tmax = TMAX[r] || 10; if (t.pickN && !n) n = Math.min(2, tmax);
+    $app.innerHTML = A.bar('<img src="../images/emoji/' + t.ic + '.svg" alt="" width="28" height="28" style="vertical-align:-5px"> ' + esc(t.t), menu) +
+      (t.pickN ? '<div class="pick">' + Array.from({ length: tmax - 1 }, (_, i) => '<button data-n="' + (i + 2) + '" class="' + (n === i + 2 ? 'on' : '') + '">' + (i + 2) + '</button>').join('') + '</div>' : '') +
+      '<div class="kqa-card kqa-pop learn"><h2 style="text-align:center">📖 ' + esc(t.pickN ? 'Table of ' + n : t.t) + '</h2>' + t.learn(r, n) +
+      '<div class="kqa-row" style="margin-top:8px"><button class="kqa-btn l" id="sayall" style="width:auto;padding:8px 16px;font-size:16px">▶ Say all</button></div></div>' +
+      '<button class="kqa-btn g" id="go">✏️ Practise' + (t.pickN ? ' the ' + n + ' table' : '') + ' (10)</button>' +
+      (t.pickN ? '<button class="kqa-btn o" id="goAll">✏️ Practise mixed tables (2 to ' + tmax + ')</button>' : '');
+    A.bind($app, menu);
+    $app.querySelectorAll('[data-say]').forEach((b) => b.onclick = () => { A.sfx.tap(); A.say(b.dataset.say); });
+    $app.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => { A.sfx.tap(); topic(t, +b.dataset.n); });
+    document.getElementById('sayall').onclick = () => {
+      const lines = [...$app.querySelectorAll('[data-say]')].map((b) => b.dataset.say);
+      A.say(lines.length ? lines.join('. ') : $app.querySelector('.learn').innerText.replace(/▶ Say all/, ''));
+    };
+    document.getElementById('go').onclick = () => practice(t, n);
+    const ga = document.getElementById('goAll'); if (ga) ga.onclick = () => practice(t, null);
+  }
+
+  function practice(t, n) {
+    const lv = A.level(), r = A.rank(lv), total = 10, pool = t ? [t] : forClass(lv);
+    let i = 0, ok = 0, busy = false, cur = null;
+    const seen = new Set();
+    function next() {
+      busy = false;
+      let g, tries = 0, tp;
+      do { tp = pool[R(0, pool.length - 1)]; g = tp.gen(r, n); tries++; } while (seen.has(tp.id + g.q) && tries < 12);
+      seen.add(tp.id + g.q); cur = g; cur.tp = tp;
+      const opts = g.o ? g.o.filter((v, j, xs) => xs.map(String).indexOf(String(v)) === j) : numOpts(g.a);   // no answer twice
+      $app.innerHTML = A.bar(t ? esc(t.t) : '🏁 ' + A.label(lv) + ' test', () => (t ? topic(t, n) : menu())) +
+        '<div class="hud"><span>' + (i + 1) + ' / ' + total + '</span><span>✅ ' + ok + '</span></div><div class="kqa-pbar"><i style="width:' + (i / total * 100) + '%"></i></div>' +
+        '<div class="kqa-card kqa-pop">' + (t ? '' : '<p class="kqa-note">' + esc(tp.t) + '</p>') + g.q +
+        '<div class="kqa-opts">' + opts.map((v) => '<button class="kqa-opt" data-v="' + esc(String(v)) + '">' + (typeof v === 'number' ? fmt(v) : v) + '</button>').join('') + '</div><div class="why" id="why"></div>' +
+        '<button class="kqa-btn l" id="hear" style="width:auto;padding:6px 14px;font-size:15px;margin-top:8px">🔊 Hear it</button></div>';
+      A.bind($app, () => (t ? topic(t, n) : menu()));
+      if (r <= 1) A.say(g.say || '');
+      document.getElementById('hear').onclick = () => A.say(g.say || '');
+      $app.querySelectorAll('.kqa-opt').forEach((b) => b.onclick = () => answer(b));
+    }
+    function answer(b) {
+      if (busy) return; busy = true;
+      const right = b.dataset.v === String(cur.a);
+      $app.querySelectorAll('.kqa-opt').forEach((x) => { if (x.dataset.v === String(cur.a)) x.classList.add('ok'); });
+      if (right) { ok++; A.sfx.ok(); } else { b.classList.add('no'); A.sfx.no(); }
+      document.getElementById('why').innerHTML = (right ? '✅ ' : '💡 ') + cur.why;
+      if (!right && r >= 2) A.say(cur.why.replace(/<[^>]+>/g, '').replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/√/g, 'square root of '));
+      i++;
+      setTimeout(() => { if (i >= total) end(); else next(); }, right ? 1100 : 2600);
+    }
+    function end() {
+      const st = A.starsFor(ok, total), key = t ? bestKey(t.id + (n ? n : ''), lv) : 'ml_test_' + lv;
+      const rec = A.best(key, st); if (t && n) A.best(bestKey(t.id, lv), st);
+      A.finished('maths_' + (t ? t.id : 'test'));
+      $app.innerHTML = A.bar(t ? esc(t.t) : '🏁 Test', menu) + '<div class="kqa-card kqa-pop">' + A.emo(st >= 2 ? '🏆' : '💪', 72) + '<h2>' + (st === 3 ? 'Maths superstar!' : st === 2 ? 'Great work!' : st === 1 ? 'Good try!' : 'Keep practising!') + '</h2>' +
+        A.starsHtml(st) + '<div class="kqa-big">' + ok + ' / ' + total + '</div>' + (rec === true && st > 0 ? '<p class="kqa-note">🎉 New best!</p>' : '') +
+        '<button class="kqa-btn o" id="again">↻ Again</button>' + (t ? '<button class="kqa-btn l" id="learn">📖 Learn ' + esc(t.t) + '</button>' : '') + '<button class="kqa-btn l" id="menu">🧮 All maths topics</button></div>';
+      A.bind($app, menu);
+      if (st >= 2) { A.sfx.win(); A.confetti(); }
+      A.say('You got ' + ok + ' out of ' + total + '!');
+      document.getElementById('again').onclick = () => practice(t, n);
+      const ln = document.getElementById('learn'); if (ln) ln.onclick = () => topic(t, n);
+      document.getElementById('menu').onclick = menu;
+    }
+    next();
+  }
+
+  // open a topic from the address (#t=tables); if it isn't for this class, the menu
+  const m = /#t=([a-z]+)/.exec(location.hash), start = m && forClass(A.level()).find((t) => t.id === m[1]);
+  if (start) topic(start); else menu();
+  window.KQMathsLab = { T, forClass };   // tests
+})();
+</script>
+<script>window.KQ_NO_WIDGET = true; window.KQFX_NO_MUTE = true;</script>
+<script src="../games/kq-leaderboard.js?v=9cc3bcb9"></script>
+</body>
+</html>

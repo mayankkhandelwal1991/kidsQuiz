@@ -95,6 +95,7 @@ body.pg-home { background: linear-gradient(180deg, #e0f2fe 0%, #f5f3ff 45%, #fdf
 .t-syl { background: linear-gradient(140deg, #f472b6, #f59e0b); --sh: #c2410c; }
 .t-games { background: linear-gradient(140deg, #fb923c, #f43f5e); --sh: #be123c; }
 .t-maths { background: linear-gradient(140deg, #22c55e, #0ea5e9); --sh: #0369a1; }
+.t-mlab { background: linear-gradient(140deg, #f59e0b, #7c3aed); --sh: #5b21b6; }
 .t-multi { background: linear-gradient(140deg, #38bdf8, #0284c7); --sh: #075985; }
 .t-olym { background: linear-gradient(140deg, #34d399, #0d9488); --sh: #0f766e; }
 .t-story { background: linear-gradient(140deg, #fb7185, #c026d3); --sh: #a21caf; }
@@ -280,6 +281,11 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
         <button type="button" class="hm-tile t-maths wide" onclick="location.href='games/index.html#tab=maths'">
           <span class="hm-art"><img src="images/emoji/2795.svg" alt=""><i class="a2"><img src="images/emoji/1f4aa.svg" alt=""></i></span>
           <span class="hm-tt">Maths Learning Games</span><span class="hm-ts">Learn maths by playing · tug of war, bubbles &amp; more</span><span class="hm-go">Play ›</span>
+        </button>
+        <!-- Maths Lab: tables, squares, square roots, powers … by class (activities/maths.html) -->
+        <button type="button" class="hm-tile t-mlab wide" onclick="location.href='activities/maths.html'">
+          <span class="hm-art"><img src="images/emoji/1f9ee.svg" alt=""><i class="a2"><img src="images/emoji/2716.svg" alt=""></i></span>
+          <span class="hm-tt">Maths Lab</span><span class="hm-ts" id="hmMlabS">Tables, squares, √ roots, powers · for your class</span><span class="hm-go">Learn ›</span>
         </button>
         <!-- My School Syllabus: only for classes whose books are in syllabus/syl.js (SYL_CLASSES) -->
         <button type="button" class="hm-tile t-syl wide" id="hmSyl" style="display:none" onclick="location.href='syllabus/index.html'">
@@ -469,7 +475,7 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
 <script src="events.js?v=8b9740e2" charset="utf-8"></script>
 <script src="explore.js?v=6a1f669d" charset="utf-8"></script>
 <script src="app-tour.js?v=82da44ca" charset="utf-8"></script>
-<script src="skills.js?v=00ff4e10" charset="utf-8"></script>
+<script src="skills.js?v=ce95e49e" charset="utf-8"></script>
 <script src="parent-report.js?v=727a2fa9" charset="utf-8"></script>
 <script src="referral.js?v=df47b1cb" charset="utf-8"></script>
 <script src="push.js?v=fe0050fe" charset="utf-8"></script>
@@ -943,6 +949,11 @@ function renderSylTile() {
   const on = SYL_CLASSES.indexOf(l) >= 0;
   t.style.display = on ? '' : 'none';
   if (on) document.getElementById('hmSylS').textContent = (l === 0 ? 'LKG' : l === -1 ? 'UKG' : 'Class ' + l) + (l === 3 ? ' books' : ' syllabus') + ' · every chapter with lessons and exercises';
+  // Maths Lab tile: what is in it for this class (activities/maths.html)
+  const ml = document.getElementById('hmMlabS');
+  if (ml) ml.textContent = l === 0 ? 'Counting, bigger & smaller' : l === -1 ? 'Counting, adding, taking away' : l === 1 ? 'Tables, place value, adding & more'
+    : l === 2 ? 'Tables, multiplying, fractions & more' : l === 3 ? 'Tables, squares, √ roots, Roman numerals' : l === 4 ? 'Squares, √ roots, powers, factors'
+    : l === 5 ? 'Powers, cubes, √ roots, HCF/LCM, %' : 'Tables, squares, √ roots, powers · for your class';
 }
 document.addEventListener('DOMContentLoaded', renderSylTile);
 window.addEventListener('pageshow', renderSylTile);

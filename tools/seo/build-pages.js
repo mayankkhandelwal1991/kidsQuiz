@@ -71,7 +71,7 @@ function page({ title, desc, canon, h1, sub, body, crumbs, ld }) {
 <meta name="google-play-app" content="app-id=com.mk.kidsquiz">
 <link rel="icon" href="../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml">
 <style>${CSS}</style>
-${ld ? '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>' : ''}
+${ld ? [].concat(ld).map((x) => '<script type="application/ld+json">' + JSON.stringify(x) + '</script>').join('\n') : ''}
 </head>
 <body>
 <header class="top"><nav class="crumb">${crumbs}</nav><h1>${esc(h1)}</h1><p>${sub}</p>
@@ -110,6 +110,14 @@ for (const C of CLASSES) {
         `</ol><a href="../syllabus/index.html#${C.lv}/${s.id}/${encodeURIComponent(ch.n)}">Practise “${esc(plain(ch.t))}” with games and more questions ›</a></div>`;
     }
   }
+  // Questions parents ask (also given to Google as FAQPage data). Only facts that are true of the app.
+  const faq = [
+    [`What does my child learn in ${C.name} here?`, `${names.join(', ')}, chapter by chapter, for ${C.long} (age ${C.age}). Each chapter has a simple lesson, games and practice questions with answers.`],
+    [`Is Kids Quiz free?`, `Yes. The app and this website are free to use. Some screens show ads; there is no chat with strangers.`],
+    [`How long should my child practise each day?`, `About 10 to 15 minutes a day is enough: one chapter, one game and a few questions. Short, regular practice works better than long sessions.`],
+    [`Can we practise without signing up?`, `Yes. Children can start as a guest. Signing in with Google keeps scores and progress safe across phones.`]
+  ];
+  body += `<h2>Questions parents ask</h2>` + faq.map(([q, a]) => `<div class="card"><h3 style="margin:0 0 4px;font-size:17px">${esc(q)}</h3><p style="margin:0">${esc(a)}</p></div>`).join('');
   body += `<h2>Other classes</h2>${allLinks(C.slug)}`;
   const title = `${C.name} Syllabus Practice: ${names.slice(0, 4).join(', ')} Questions with Answers | Kids Quiz`;
   const desc = `Free ${C.name} practice for every chapter of ${names.join(', ')}: ${nQ} sample questions with answers, plus lessons, games and tests in the Kids Quiz app (age ${C.age}).`;
@@ -118,9 +126,10 @@ for (const C of CLASSES) {
     { '@type': 'ListItem', position: 1, name: 'Kids Quiz', item: SITE + '/' },
     { '@type': 'ListItem', position: 2, name: 'Syllabus by class', item: BASE + 'class/' },
     { '@type': 'ListItem', position: 3, name: C.name + ' syllabus', item: canon }] };
+  const ldFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
   fs.mkdirSync(path.join(ROOT, 'class'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'class', C.slug + '.html'), page({ title, desc, canon, h1: `${C.name} syllabus practice with answers`,
-    sub: `${esc(names.join(' · '))} — chapter by chapter, free`, body, ld,
+    sub: `${esc(names.join(' · '))} — chapter by chapter, free`, body, ld: [ld, ldFaq],
     crumbs: `<a href="${SITE}/">Kids Quiz</a> › <a href="./">Syllabus by class</a> › ${esc(C.name)}` }));
   urls.push(canon);
   console.log(C.slug, got.length, 'subjects', nCh, 'chapters', nQ, 'questions');

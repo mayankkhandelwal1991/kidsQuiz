@@ -201,6 +201,18 @@ def make_video(opts):
                 js = ('window.__reelBlob.slice(%d,%d).arrayBuffer().then(b=>{let s="";const u=new Uint8Array(b);'
                       'for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)})') % (a, a + 2 * 1024 * 1024)
                 f.write(base64.b64decode(c.js(js, wait=True)))
+        # 🔊 the sound, rendered offline in the page (clean: no crackles from live recording)
+        wav = os.path.join(OUT_DIR, 'sound.wav')
+        wn = c.js('window.__reelWav ? window.__reelWav.size : 0') or 0
+        if os.path.exists(wav):
+            os.remove(wav)
+        if wn:
+            with open(wav, 'wb') as f:
+                for a in range(0, wn, 2 * 1024 * 1024):
+                    js = ('window.__reelWav.slice(%d,%d).arrayBuffer().then(b=>{let s="";const u=new Uint8Array(b);'
+                          'for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)})') % (a, a + 2 * 1024 * 1024)
+                    f.write(base64.b64decode(c.js(js, wait=True)))
+            info['sound'] = 'offline'
         # 🖼 cover image (branded first scene) for the YouTube thumbnail
         n = c.js('(window.__coverJpeg || "").length') or 0
         if n:
@@ -215,8 +227,12 @@ def make_video(opts):
     log('   recorded %.1f MB (%s)' % (size / 1e6, info.get('mime')))
     if shutil.which('ffmpeg'):
         # H.264 + AAC, 30 fps, faststart: what Instagram Reels and YouTube Shorts both want
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p',
-                        '-r', '30', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', out], check=True)
+        # Sound: the offline WAV when the page made one (else the recorded track), set to the loudness
+        # Instagram and YouTube use (-14 LUFS, peaks under -1.5 dB) so it is clear and never distorts.
+        wav = os.path.join(OUT_DIR, 'sound.wav')
+        src = ['-i', raw, '-i', wav, '-map', '0:v:0', '-map', '1:a:0'] if info.get('sound') == 'offline' and os.path.exists(wav) else ['-i', raw]
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error'] + src + ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p',
+                        '-r', '30', '-af', 'aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,aformat=channel_layouts=stereo', '-ac', '2', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out], check=True)
     else:
         log('   ⚠️ ffmpeg not installed: keeping the raw recording'); shutil.copy(raw, out)
     log('   video ready: %s (%.1f MB)' % (out, os.path.getsize(out) / 1e6))

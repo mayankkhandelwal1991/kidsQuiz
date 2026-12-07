@@ -891,7 +891,7 @@ $('musicPv').onclick = async () => {
 async function addMusic(ac, out, t0, SC, total, ducks) {
   if (MUSIC_STYLE === 'none') return;
   // ducks: [{at, d}] seconds when a character talks -> the music goes quieter
-  const bus = ac.createGain(), LV = 0.55, DUCK = 0.16; bus.gain.setValueAtTime(0.0001, t0); bus.gain.exponentialRampToValueAtTime(LV, t0 + 0.3);
+  const bus = ac.createGain(), LV = 0.8, DUCK = 0.3; bus.gain.setValueAtTime(0.0001, t0); bus.gain.exponentialRampToValueAtTime(LV, t0 + 0.3);
   (ducks || []).forEach((k) => { const a = t0 + Math.max(0.35, k.at - 0.08), b = Math.min(t0 + total - 1.3, t0 + k.at + k.d); if (b <= a) return; bus.gain.setTargetAtTime(DUCK, a, 0.05); bus.gain.setTargetAtTime(LV, b, 0.2); });
   bus.gain.setTargetAtTime(0.0001, t0 + total - 1.2, 0.3); bus.connect(out);
   if (MUSIC_STYLE === 'own') {
@@ -940,10 +940,10 @@ setMusic(MUSIC_STYLE);
    Kokoro-82M, an open text-to-speech model, runs inside this browser (WebAssembly):
    free, no key, nothing sent anywhere. ~90 MB is downloaded once and then cached.
    Each character has a voice; Ollie and Dino are pitched up (cartoon), Robo gets a robot buzz. */
-const VOICE = {
-  ollie: { v: 'af_heart', rate: 1.1, name: '🦉 Ollie' },
-  robo: { v: 'am_puck', rate: 1.0, robot: true, name: '🤖 Robo' },
-  dino: { v: 'af_bella', rate: 1.17, name: '🦖 Dino' }
+const VOICE = {   // speed: Kokoro speaks faster itself (natural pitch); rate stays 1 (faster playback made voices squeaky)
+  ollie: { v: 'af_heart', speed: 1.08, rate: 1, name: '🦉 Ollie' },
+  robo: { v: 'am_puck', speed: 1.02, rate: 1, robot: true, name: '🤖 Robo' },
+  dino: { v: 'af_bella', speed: 1.12, rate: 1, name: '🦖 Dino' }
 };
 const CASTS = { squad: '🦉🤖🦖 Ollie + Robo + Dino', ollie: '🦉 Only Ollie', none: '🚫 No characters' };
 let CAST = 'squad';
@@ -960,7 +960,7 @@ async function loadTTS() {
 const sayable = (t) => String(t).replace(/[\p{Extended_Pictographic}‍️]/gu, '').replace(/50\+/g, 'fifty plus').replace(/&/g, ' and ').replace(/\s+/g, ' ').trim();
 /* text -> { buf, rate, robot, dur (seconds, after the pitch change), env (mouth opening, 60 per second of buffer) } */
 async function speak(text, who) {
-  const V = VOICE[who] || VOICE.ollie, r = await (await loadTTS()).generate(sayable(text), { voice: V.v });
+  const V = VOICE[who] || VOICE.ollie, r = await (await loadTTS()).generate(sayable(text), { voice: V.v, speed: V.speed || 1 });
   const data = r.audio, sr = r.sampling_rate;
   const buf = new AudioBuffer({ length: data.length, sampleRate: sr, numberOfChannels: 1 }); buf.copyToChannel(data, 0);
   const step = Math.round(sr / 60), env = []; let mx = 1e-4;
@@ -968,12 +968,21 @@ async function speak(text, who) {
   for (let i = 0; i < env.length; i++) env[i] = Math.min(1, env[i] / mx * 1.4);
   return { buf, rate: V.rate, robot: !!V.robot, dur: buf.duration / V.rate, env };
 }
+/* AudioBuffer -> 16-bit WAV blob (the daily auto-post adds it to the video with ffmpeg) */
+function wavBlob(b) {
+  const ch = b.numberOfChannels, n = b.length, buf = new ArrayBuffer(44 + n * ch * 2), v = new DataView(buf), w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * ch * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, ch, true);
+  v.setUint32(24, b.sampleRate, true); v.setUint32(28, b.sampleRate * ch * 2, true); v.setUint16(32, ch * 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * ch * 2, true);
+  const d = []; for (let c = 0; c < ch; c++) d.push(b.getChannelData(c));
+  let o = 44; for (let i = 0; i < n; i++) for (let c = 0; c < ch; c++) { const x = Math.max(-1, Math.min(1, d[c][i])); v.setInt16(o, x < 0 ? x * 0x8000 : x * 0x7fff, true); o += 2; }
+  return new Blob([buf], { type: 'audio/wav' });
+}
 function playVoice(ac, out, vo, at) {   // schedule a spoken line (robot buzz for Robo)
   const src = ac.createBufferSource(); src.buffer = vo.buf; src.playbackRate.value = vo.rate;
-  const g = ac.createGain(); g.gain.value = 1.6; g.connect(out);
+  const g = ac.createGain(); g.gain.value = 1.15; g.connect(out);
   if (vo.robot) {
-    const dry = ac.createGain(); dry.gain.value = 0.55; src.connect(dry); dry.connect(g);
-    const ring = ac.createGain(); ring.gain.value = 0; const osc = ac.createOscillator(); osc.frequency.value = 55; const depth = ac.createGain(); depth.gain.value = 0.7;
+    const dry = ac.createGain(); dry.gain.value = 0.7; src.connect(dry); dry.connect(g);
+    const ring = ac.createGain(); ring.gain.value = 0; const osc = ac.createOscillator(); osc.frequency.value = 55; const depth = ac.createGain(); depth.gain.value = 0.4;
     osc.connect(depth); depth.connect(ring.gain); src.connect(ring); ring.connect(g); osc.start(at); osc.stop(at + vo.dur + 0.1);
   } else src.connect(g);
   src.start(at);
@@ -1244,30 +1253,58 @@ async function makeReel() {
       if (lt < 0.12 && sc.at > 0) { x.fillStyle = 'rgba(255,255,255,' + (0.6 * (1 - lt / 0.12)) + ')'; x.fillRect(0, 0, 1080, 1920); }
     }
 
-    // sound: effects (whooshes, ticks, dings) + voices + background music made for each scene
-    const withAudio = /mp4a|opus/.test(mime);
-    let ac = null, tracks = rc.captureStream(30).getVideoTracks();
-    if (withAudio) {
-      ac = new AudioContext(); try { await ac.resume(); } catch (e) {}
-      const out = ac.createMediaStreamDestination(); tracks = tracks.concat(out.stream.getAudioTracks());
-      const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(out);
-      const dest = ac.createGain(); dest.gain.value = 0.9; dest.connect(comp);              // effects bus
+    // sound: effects (whooshes, ticks, hits, risers, drum roll, crash) + voices + background music for each scene.
+    // One builder, used live (recorded with the video) or offline (the daily auto-post renders it
+    // sample-perfect in an OfflineAudioContext: no crackles from a busy server, see window.__reelWav).
+    async function buildSound(ac, out, t0) {
+      const lim = ac.createDynamicsCompressor(); lim.threshold.value = -4; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.12; lim.connect(out);   // final limiter: never clips
+      const comp = ac.createDynamicsCompressor(); comp.threshold.value = -20; comp.knee.value = 12; comp.ratio.value = 3; comp.attack.value = 0.01; comp.release.value = 0.2;
+      const master = ac.createGain(); master.gain.value = 0.85; comp.connect(master); master.connect(lim);
+      const dest = ac.createGain(); dest.gain.value = 0.8; dest.connect(comp);              // effects bus
       const beep = (at, f, d, v, type) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.type = type || 'sine'; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v, at + 0.01); g.gain.exponentialRampToValueAtTime(0.001, at + d); o.connect(g); g.connect(dest); o.start(at); o.stop(at + d + 0.05); };
-      const nz = ac.createBuffer(1, ac.sampleRate * 0.6, ac.sampleRate), nzd = nz.getChannelData(0); for (let i = 0; i < nzd.length; i++) nzd[i] = Math.random() * 2 - 1;
-      const whoosh = (at) => { const s = ac.createBufferSource(); s.buffer = nz; const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.2; f.frequency.setValueAtTime(400, at); f.frequency.exponentialRampToValueAtTime(3500, at + 0.3); const g = ac.createGain(); g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(0.25, at + 0.12); g.gain.exponentialRampToValueAtTime(0.001, at + 0.4); s.connect(f); f.connect(g); g.connect(dest); s.start(at); s.stop(at + 0.5); };
-      const t0 = ac.currentTime + 0.15, ducks = [];
+      const nz = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), nzd = nz.getChannelData(0); for (let i = 0; i < nzd.length; i++) nzd[i] = Math.random() * 2 - 1;
+      const noise = (at, d, type, f0, f1, v, q) => { const s = ac.createBufferSource(); s.buffer = nz; const f = ac.createBiquadFilter(); f.type = type; f.Q.value = q || 1; f.frequency.setValueAtTime(f0, at); if (f1 !== f0) f.frequency.exponentialRampToValueAtTime(f1, at + d); const g = ac.createGain(); g.gain.setValueAtTime(0.0001, at); s.connect(f); f.connect(g); g.connect(dest); s.start(at, Math.random()); s.stop(at + d + 0.05); return g.gain; };
+      const whoosh = (at) => { const g = noise(at, 0.4, 'bandpass', 400, 3500, 0, 1.2); g.linearRampToValueAtTime(0.22, at + 0.12); g.exponentialRampToValueAtTime(0.0001, at + 0.4); };
+      // 💥 "hit" (the boom Reels open with): sub drop + short noise burst
+      const hit = (at, v) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(120, at); o.frequency.exponentialRampToValueAtTime(38, at + 0.5); g.gain.setValueAtTime(v, at); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.7); o.connect(g); g.connect(dest); o.start(at); o.stop(at + 0.75);
+        const n = noise(at, 0.25, 'lowpass', 2500, 300, 0); n.setValueAtTime(v * 0.6, at); n.exponentialRampToValueAtTime(0.0001, at + 0.25); };
+      // ⬆ riser into the answer
+      const riser = (at, d) => { const g = noise(at, d, 'bandpass', 300, 6000, 0, 2); g.linearRampToValueAtTime(0.0001, at); g.exponentialRampToValueAtTime(0.2, at + d); g.linearRampToValueAtTime(0.0001, at + d + 0.03); };
+      // 🥁 drum roll: snare hits getting faster and louder
+      const roll = (at, d) => { for (let t = 0, step = 0.11; t < d; t += step, step = Math.max(0.035, step * 0.93)) { const v = 0.05 + 0.13 * (t / d), g = noise(at + t, 0.06, 'bandpass', 1900, 1900, 0, 0.8); g.setValueAtTime(v, at + t); g.exponentialRampToValueAtTime(0.0001, at + t + 0.06); } };
+      // 🔔 cymbal crash + 🎺 ta-da for the reveal
+      const crash = (at) => { const g = noise(at, 1.8, 'highpass', 5000, 5000, 0, 0.5); g.setValueAtTime(0.22, at); g.exponentialRampToValueAtTime(0.0001, at + 1.8); };
+      const tada = (at) => [[0, [60, 64, 67]], [0.16, [65, 69, 72, 77]]].forEach(([dt, ch]) => ch.forEach((m) => { const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = 440 * Math.pow(2, (m + 12 - 69) / 12); f.type = 'lowpass'; f.frequency.value = 2600; const a = at + dt, d = dt ? 0.9 : 0.14; g.gain.setValueAtTime(0.0001, a); g.gain.linearRampToValueAtTime(0.05, a + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, a + d); o.connect(f); f.connect(g); g.connect(dest); o.start(a); o.stop(a + d + 0.05); }));
+      const ducks = [];
       SC.forEach((sc) => {
         const at = t0 + sc.at;
-        if (sc.at > 0) whoosh(at - 0.12);
-        if (sc.kind === 'hook') { beep(at + 0.1, 660, 0.25, 0.22); beep(at + 0.3, 880, 0.3, 0.22); }
-        else if (sc.kind === 'post' && isQuiz) for (let k = 5; k >= 1; k--) beep(at + sc.d - k, k <= 3 ? 1100 : 900, 0.08, 0.2);
-        else if (sc.kind === 'answer') [784, 988, 1319].forEach((f, i) => beep(at + i * 0.12, f, 0.5, 0.25));
-        else if (sc.kind === 'game') { beep(at, 300, 0.18, 0.12, 'triangle'); for (let i = 0.5; i < sc.d; i += 0.5) beep(at + i, 1250, 0.04, 0.05); }
+        if (sc.at > 0 && sc.kind !== 'answer') whoosh(at - 0.12);
+        if (sc.kind === 'hook') { hit(at, 0.5); beep(at + 0.1, 660, 0.25, 0.16); beep(at + 0.3, 880, 0.3, 0.16); }
+        else if (sc.kind === 'post' && isQuiz) { for (let k = 5; k >= 1; k--) beep(at + sc.d - k, k <= 3 ? 1100 : 900, 0.08, 0.16); const rd = Math.min(1.6, sc.d * 0.4); roll(at + sc.d - rd, rd); riser(at + sc.d - rd, rd); }
+        else if (sc.kind === 'answer') { hit(at, 0.45); crash(at); tada(at + 0.05); [784, 988, 1319].forEach((f, i) => beep(at + 0.35 + i * 0.12, f, 0.5, 0.14)); }
+        else if (sc.kind === 'game') { beep(at, 300, 0.18, 0.1, 'triangle'); for (let i = 0.5; i < sc.d; i += 0.5) beep(at + i, 1250, 0.04, 0.04); }
+        else if (sc.kind === 'cta') hit(at, 0.3);
         if (sc.voice) { playVoice(ac, comp, sc.voice, at + sc.say.off); ducks.push({ at: sc.at + sc.say.off, d: sc.voice.dur }); }
       });
       await addMusic(ac, comp, t0, SC, total, ducks);
     }
-    const rec = new MediaRecorder(new MediaStream(tracks), { mimeType: mime, videoBitsPerSecond: 6000000 });
+    const withAudio = /mp4a|opus/.test(mime);
+    let ac = null, tracks = rc.captureStream(30).getVideoTracks();
+    window.__reelWav = null;
+    if (window.KQ_AUTO_RAW && window.OfflineAudioContext) {   // auto-post: render the sound offline, the video is recorded silent
+      try {
+        const SR = 48000, oac = new OfflineAudioContext(2, Math.ceil((total + 0.3) * SR), SR);
+        await buildSound(oac, oac.destination, 0.05);
+        window.__reelWav = wavBlob(await oac.startRendering());
+      } catch (e) { console.warn('offline sound failed, recording it live', e); window.__reelWav = null; }
+    }
+    if (withAudio && !window.__reelWav) {
+      ac = new AudioContext(); try { await ac.resume(); } catch (e) {}
+      const out = ac.createMediaStreamDestination(); tracks = tracks.concat(out.stream.getAudioTracks());
+      await buildSound(ac, out, ac.currentTime + 0.15);
+    }
+    const recMime = window.__reelWav ? (['video/mp4;codecs=avc1.640028', 'video/mp4;codecs=avc1', 'video/mp4'].find((m) => MediaRecorder.isTypeSupported(m)) || mime) : mime;   // sound comes from the WAV
+    const rec = new MediaRecorder(new MediaStream(tracks), { mimeType: recMime, videoBitsPerSecond: 6000000 });
     const chunks = []; rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
     const stopped = new Promise((r) => { rec.onstop = r; });
     frame(0); rec.start(500);

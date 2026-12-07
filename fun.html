@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="images/favicon/favicon.ico" sizes="any"><link rel="icon" href="images/favicon/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>My fun corner: stickers, pet and lucky wheel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<!--
+  MY FUN CORNER (fun.js): fun.html#album (sticker album + open packs),
+  #pet (learning pet: hatch, feed, hats), #wheel (one spin a day).
+  Packs and pet food come from finished quizzes / games / stories / activities.
+-->
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body { font-family: "Baloo 2", system-ui, sans-serif; color: #1e1b4b; background: linear-gradient(180deg, #fef3c7, #fce7f3 45%, #e0e7ff); min-height: 100dvh; }
+  button { font-family: inherit; cursor: pointer; }
+  .wrap { max-width: 620px; margin: 0 auto; padding: max(10px, env(safe-area-inset-top)) 14px 40px; }
+  .bar { display: flex; align-items: center; gap: 10px; }
+  .bar h1 { flex: 1; margin: 0; font-size: 22px; }
+  .rb { width: 48px; height: 48px; border: none; border-radius: 16px; background: #fff; font-size: 22px; box-shadow: 0 4px 0 rgba(0,0,0,.1); }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .tabs button { position: relative; border: none; border-radius: 18px; padding: 8px 4px; font-weight: 800; font-size: 16px; background: rgba(255,255,255,.75); color: #5b21b6; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .tabs button img { width: 26px; height: 26px; }
+  .tabs button.on { background: #7c3aed; color: #fff; box-shadow: 0 4px 0 #5b21b6; }
+  .tabs .dot { position: absolute; top: -6px; right: -2px; background: #ef4444; color: #fff; border-radius: 999px; font-size: 12px; min-width: 22px; height: 22px; line-height: 22px; padding: 0 5px; }
+  .card { background: #fff; border-radius: 28px; padding: 16px 14px; box-shadow: 0 8px 0 rgba(124,58,237,.14), 0 14px 30px rgba(0,0,0,.07); margin-top: 12px; text-align: center; }
+  .card h2 { margin: 2px 0; font-size: 24px; line-height: 1.2; }
+  .note { color: #64748b; font-weight: 700; font-size: 15px; margin: 4px 0; }
+  .btn { width: 100%; border: none; border-radius: 20px; padding: 13px; font-size: 20px; font-weight: 800; color: #fff; margin-top: 10px; box-shadow: 0 5px 0 rgba(0,0,0,.18); background: linear-gradient(135deg, #8b5cf6, #6366f1); }
+  .btn.g { background: linear-gradient(135deg, #22c55e, #16a34a); } .btn.o { background: linear-gradient(135deg, #f59e0b, #f97316); } .btn.y { background: linear-gradient(135deg, #facc15, #f59e0b); color: #713f12; }
+  .btn.l { background: #ede9fe; color: #5b21b6; box-shadow: 0 4px 0 #ddd6fe; }
+  .btn:disabled { opacity: .5; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.18); }
+  .pbar { height: 14px; background: #f1f5f9; border-radius: 8px; overflow: hidden; margin: 6px 0; }
+  .pbar i { display: block; height: 100%; background: linear-gradient(90deg, #22c55e, #facc15); border-radius: 8px; transition: width .5s; }
+  /* album */
+  .page { margin-top: 12px; background: #fff; border-radius: 24px; padding: 12px; box-shadow: 0 6px 0 rgba(0,0,0,.06); }
+  .page h3 { margin: 0 0 8px; font-size: 19px; display: flex; justify-content: space-between; align-items: center; }
+  .page h3 small { font-size: 14px; color: #64748b; }
+  .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .slot { position: relative; border: none; border-radius: 16px; aspect-ratio: 1; background: #f8fafc; border: 2px dashed #cbd5e1; display: flex; align-items: center; justify-content: center; padding: 6px; }
+  .slot img { width: 78%; height: 78%; }
+  .slot.no img { filter: brightness(0) opacity(.12); }
+  .slot.has { border: 3px solid var(--c); background: #fff; box-shadow: 0 3px 0 var(--c); }
+  .slot.r2.has { background: radial-gradient(circle, #fff, #e0f2fe); }
+  .slot.r3.has { background: radial-gradient(circle, #fffbeb, #fde68a); border-color: #f59e0b; animation: shine 2.4s infinite; }
+  @keyframes shine { 50% { box-shadow: 0 0 14px #facc15, 0 3px 0 #f59e0b; } }
+  .slot .x { position: absolute; right: 3px; bottom: 1px; font-size: 12px; font-weight: 800; color: #475569; }
+  .slot .rr { position: absolute; left: 3px; top: 0; font-size: 12px; }
+  .done { background: linear-gradient(135deg, #fef9c3, #fde68a); border-radius: 12px; padding: 4px 8px; font-weight: 800; color: #92400e; margin-top: 8px; font-size: 15px; }
+  /* pack opening */
+  .ov { position: fixed; inset: 0; z-index: 50; background: rgba(15,10,40,.72); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .ov .card { max-width: 380px; width: 100%; }
+  .gift { width: 150px; height: 150px; margin: 6px auto; animation: wob 1s infinite; cursor: pointer; }
+  @keyframes wob { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg) scale(1.04); } 75% { transform: rotate(8deg) scale(1.04); } }
+  .reveal { width: 160px; height: 160px; margin: 6px auto; animation: pop .6s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes pop { from { transform: scale(0) rotate(-30deg); } }
+  .tag { display: inline-block; border-radius: 999px; padding: 2px 12px; font-weight: 800; font-size: 15px; margin: 2px; }
+  .tag.new { background: #dcfce7; color: #166534; } .tag.r2 { background: #e0f2fe; color: #075985; } .tag.r3 { background: #fef3c7; color: #92400e; } .tag.dup { background: #f1f5f9; color: #475569; }
+  /* pet */
+  .stage { position: relative; height: 290px; display: flex; align-items: flex-end; justify-content: center; background: radial-gradient(ellipse at 50% 92%, #bbf7d0 0 38%, transparent 39%), linear-gradient(180deg, #e0f2fe, #f0fdf4); border-radius: 24px; overflow: hidden; }
+  .petw { position: relative; margin-bottom: 26px; cursor: pointer; transition: transform .2s; }
+  .petw.hop { animation: hop .5s; } @keyframes hop { 40% { transform: translateY(-36px) scale(1.06); } }
+  .petw.egg { animation: wob 1.6s infinite; }
+  .petw .hat { position: absolute; left: 50%; top: -24%; transform: translateX(-50%); width: 55%; }
+  .bubble { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: #fff; border-radius: 16px; padding: 6px 12px; font-weight: 800; font-size: 15px; box-shadow: 0 3px 0 rgba(0,0,0,.08); max-width: 86%; }
+  .heart { position: absolute; font-size: 26px; animation: up 1.2s ease-out forwards; pointer-events: none; }
+  @keyframes up { to { transform: translateY(-120px); opacity: 0; } }
+  .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .kinds button { border: none; border-radius: 20px; background: #f5f3ff; padding: 10px 4px; font-weight: 800; font-size: 16px; color: #4c1d95; box-shadow: 0 4px 0 #ddd6fe; }
+  .kinds button.on { background: #7c3aed; color: #fff; }
+  .kinds img { width: 56px; height: 56px; display: block; margin: 0 auto 2px; }
+  .hats { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+  .hats button { border: none; border-radius: 14px; width: 54px; height: 54px; background: #f1f5f9; font-size: 13px; font-weight: 800; position: relative; }
+  .hats button img { width: 34px; height: 34px; }
+  .hats button.on { background: #fde68a; box-shadow: 0 0 0 3px #f59e0b; }
+  .hats button.lock img { filter: grayscale(1) opacity(.35); }
+  .hats button.lock span { position: absolute; bottom: 1px; left: 0; right: 0; font-size: 11px; color: #64748b; }
+  .stat { display: flex; justify-content: space-around; font-weight: 800; margin-top: 8px; font-size: 17px; }
+  .namein { width: 100%; font: 800 20px "Baloo 2", system-ui; border: 3px solid #ddd6fe; border-radius: 16px; padding: 8px 12px; text-align: center; margin-top: 8px; color: #4c1d95; }
+  /* wheel */
+  .wheelbox { position: relative; width: min(84vw, 330px); height: min(84vw, 330px); margin: 14px auto 4px; }
+  .wheel { width: 100%; height: 100%; border-radius: 50%; border: 8px solid #fff; box-shadow: 0 8px 0 rgba(0,0,0,.12), 0 0 0 4px #7c3aed; transition: transform 4.2s cubic-bezier(.12,.8,.18,1); position: relative; }
+  .wheel .sl { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+  .wheel .sl img { position: absolute; width: 40px; height: 40px; left: -20px; top: calc(-1 * min(84vw, 330px) / 2 + 26px); }
+  .pin { position: absolute; left: 50%; top: -14px; transform: translateX(-50%); width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 34px solid #ef4444; filter: drop-shadow(0 3px 0 #991b1b); z-index: 2; }
+  .hub { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px; border-radius: 50%; background: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.15); display: flex; align-items: center; justify-content: center; z-index: 2; }
+  .hub img { width: 40px; height: 40px; }
+  .cf { position: fixed; top: -12px; width: 10px; height: 14px; border-radius: 2px; z-index: 99; animation: fall linear forwards; pointer-events: none; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+  @media (prefers-reduced-motion: reduce) { .gift, .petw.egg, .slot.r3.has, .cf { animation: none !important; } .wheel { transition-duration: .5s; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="quiz-shared.js?v=d7348b88"></script>
+<script src="fun.js?v=15ecedb5"></script>
+<script>
+(function () {
+  'use strict';
+  const F = KQFun, $app = document.getElementById('app'), img = F.img, esc = F.esc;
+  const log = (n, f) => { try { if (window.KQEvents) KQEvents.log(n, f); } catch (e) {} };
+  function confetti() {
+    const cs = ['#f43f5e', '#f59e0b', '#22c55e', '#0ea5e9', '#8b5cf6', '#facc15'];
+    for (let i = 0; i < 60; i++) { const d = document.createElement('i'); d.className = 'cf'; d.style.left = Math.random() * 100 + 'vw'; d.style.background = cs[i % 6]; d.style.animationDuration = (1.6 + Math.random() * 1.6) + 's'; d.style.animationDelay = Math.random() * 0.4 + 's'; document.body.appendChild(d); setTimeout(() => d.remove(), 3800); }
+  }
+  let view = (location.hash.slice(1) || 'album').replace(/[^a-z]/g, '');
+  if (['album', 'pet', 'wheel'].indexOf(view) < 0) view = 'album';
+
+  function shell(body) {
+    const f = F.fun(), p = F.pet(), ws = F.wheelState(f);
+    const dot = (n) => n ? '<span class="dot">' + n + '</span>' : '';
+    $app.innerHTML = '<div class="bar"><button class="rb" id="home" aria-label="Home">🏠</button><h1>' + img('1f381', 28) + ' My fun corner</h1></div>' +
+      '<div class="tabs">' +
+      '<button data-v="pet" class="' + (view === 'pet' ? 'on' : '') + '">' + dot(p && F.hungry(p) ? f.food || 0 : 0) + img(F.petCode(p), 26) + 'Pet</button>' +
+      '<button data-v="album" class="' + (view === 'album' ? 'on' : '') + '">' + dot((f.packs || 0) + (f.gold || 0)) + img('1f5bc', 26) + 'Stickers</button>' +
+      '<button data-v="wheel" class="' + (view === 'wheel' ? 'on' : '') + '">' + dot(ws === 'ready' ? 1 : 0) + img('1f3a1', 26) + 'Wheel</button></div>' + body;
+    document.getElementById('home').onclick = () => { location.href = 'quiz-home.html'; };
+    $app.querySelectorAll('[data-v]').forEach((b) => b.onclick = () => { F.tone(520, 0.06); go(b.dataset.v); });
+  }
+  function go(v) { view = v; history.replaceState(null, '', '#' + v); render(); }
+  function render() { window.scrollTo(0, 0); if (view === 'pet') petView(); else if (view === 'wheel') wheelView(); else albumView(); }
+  const playMore = '<button class="btn g" id="play">🎮 Play a quiz or game</button>';
+  const bindPlay = () => { const b = document.getElementById('play'); if (b) b.onclick = () => { location.href = 'quiz-home.html'; }; };
+
+  /* ---------------- sticker album ---------------- */
+  function albumView() {
+    const f = F.fun(), h = F.stickers(), have = F.owned(), packs = f.packs || 0, gold = f.gold || 0;
+    shell('<div class="card">' + img('1f5bc', 54) + '<h2>Sticker album</h2><div class="pbar"><i style="width:' + (have / F.ALL.length * 100) + '%"></i></div>' +
+      '<p class="note">' + have + ' of ' + F.ALL.length + ' stickers · finish a quiz, game, story or activity to get a pack (up to ' + F.DAILY_MAX + ' a day)</p>' +
+      (gold ? '<button class="btn y" id="openG">👑 Open golden pack' + (gold > 1 ? ' (' + gold + ')' : '') + '</button>' : '') +
+      (packs ? '<button class="btn o" id="open">🎁 Open a pack (' + packs + ')</button>' : (gold ? '' : '<p class="note" style="margin-top:8px">No packs right now.</p>' + playMore)) + '</div>' +
+      F.PAGES.map((p) => { const mine = p.s.filter((x) => h[p.id + '_' + x[0]]).length;
+        return '<div class="page"><h3><span>' + esc(p.t) + '</span><small>' + mine + ' / 12</small></h3><div class="slots">' + p.s.map((x, i) => { const id = p.id + '_' + x[0], n = h[id] || 0, r = i === 11 ? 3 : i >= 8 ? 2 : 1;
+          return '<button class="slot r' + r + ' ' + (n ? 'has' : 'no') + '" style="--c:' + p.c + '" data-s="' + id + '" aria-label="' + (n ? esc(x[1]) : 'Missing sticker') + '">' + (r === 3 ? '<span class="rr">👑</span>' : r === 2 ? '<span class="rr">⭐</span>' : '') + img(x[0], 60) + (n > 1 ? '<span class="x">×' + n + '</span>' : '') + '</button>'; }).join('') + '</div>' +
+          (mine === 12 ? '<div class="done">🏆 Page complete! Well done!</div>' : '') + '</div>'; }).join(''));
+    const o = document.getElementById('open'); if (o) o.onclick = () => openPack(false);
+    const og = document.getElementById('openG'); if (og) og.onclick = () => openPack(true);
+    bindPlay();
+    $app.querySelectorAll('[data-s]').forEach((b) => b.onclick = () => { const s = F.ALL.find((x) => x.id === b.dataset.s); if (h[s.id]) { F.say(s.name); b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], 350); } else F.say('Not yet! Keep learning to find it.'); });
+  }
+  function openPack(gold) {
+    const f = F.fun();
+    if (gold ? !(f.gold > 0) : !(f.packs > 0)) return;
+    const ov = document.createElement('div'); ov.className = 'ov';
+    ov.innerHTML = '<div class="card">' + '<h2>' + (gold ? '👑 Golden pack!' : 'Tap the gift!') + '</h2><div class="gift" id="gift">' + img(gold ? '1f451' : '1f381', 150) + '</div><p class="note">Tap to open</p></div>';
+    document.body.appendChild(ov); F.say(gold ? 'A golden pack! Tap to open it!' : 'Tap the gift to open it!');
+    ov.querySelector('#gift').onclick = () => {
+      const f2 = F.fun(); if (gold) f2.gold = Math.max(0, (f2.gold || 0) - 1); else f2.packs = Math.max(0, (f2.packs || 0) - 1);
+      const d = F.drawSticker(gold);
+      if (d.dup) f2.food = (f2.food || 0) + 1;            // a sticker you have already: +1 pet food
+      F.S('kq_fun', f2); log('fun_sticker', d.s.page.id);
+      const pageDone = d.s.page.s.every((x) => F.stickers()[d.s.page.id + '_' + x[0]]);
+      ov.innerHTML = '<div class="card">' + '<div class="reveal">' + img(d.s.code, 160) + '</div><h2>' + esc(d.s.name) + '</h2>' +
+        (d.dup ? '<span class="tag dup">You have this one · +1 pet food 🍎</span>' : '<span class="tag new">NEW!</span>') + (d.s.r === 3 ? '<span class="tag r3">👑 Golden</span>' : d.s.r === 2 ? '<span class="tag r2">⭐ Rare</span>' : '') +
+        '<p class="note">' + esc(d.s.page.t) + '</p>' + (pageDone && !d.dup ? '<div class="done">🏆 You finished the “' + esc(d.s.page.t) + '” page!</div>' : '') +
+        (F.fun().packs > 0 && !gold ? '<button class="btn o" id="again">🎁 Open another (' + F.fun().packs + ')</button>' : '') + '<button class="btn l" id="close">Put it in my album</button></div>';
+      if (d.s.r >= 2 || pageDone) { F.fanfare(); confetti(); } else F.ding();
+      F.say((d.dup ? 'Another ' : d.s.r === 3 ? 'Wow, a golden ' : d.s.r === 2 ? 'A rare ' : 'You got a ') + d.s.name + '!');
+      const a = ov.querySelector('#again'); if (a) a.onclick = () => { ov.remove(); openPack(false); };
+      ov.querySelector('#close').onclick = () => { ov.remove(); render(); };
+    };
+  }
+
+  /* ---------------- pet ---------------- */
+  let bubbleT = null;
+  function petView() {
+    const p = F.pet(), f = F.fun();
+    if (!p) return choosePet();
+    const L = F.level(p.xp || 0), egg = L < 2, base = 15 * L * (L - 1), next = F.nextAt(L), pct = Math.min(100, ((p.xp || 0) - base) / (next - base) * 100);
+    const size = egg ? 110 : Math.min(170, 100 + L * 6), hats = F.hatsFor(p), hat = p.hat && hats.indexOf(p.hat) >= 0 ? p.hat : '';
+    const food = f.food || 0, hungry = F.hungry(p);
+    shell('<div class="card"><div class="stage"><div class="bubble" id="bub">' + esc(egg ? 'Feed me ' + Math.ceil((30 - (p.xp || 0)) / 10) + ' more time' + (30 - (p.xp || 0) > 10 ? 's' : '') + ' to hatch! 🥚' : hungry ? 'I\'m hungry! 🍎' : 'I\'m happy! 💜') + '</div>' +
+      '<div class="petw' + (egg ? ' egg' : '') + '" id="pet" style="width:' + size + 'px">' + img(F.petCode(p), size) + (hat && !egg ? img(hat, size * 0.55, 'hat') : '') + '</div></div>' +
+      '<h2>' + esc(p.name || 'My pet') + ' <button class="rb" id="ren" style="width:36px;height:36px;font-size:16px;vertical-align:middle" aria-label="Rename">✏️</button></h2>' +
+      '<p class="note">' + (egg ? 'A ' + esc(petName(p.kind)) + ' egg' : esc(petName(p.kind)) + ' · Level ' + L) + '</p><div class="pbar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="stat"><span>🍎 Food: ' + food + '</span><span>⭐ ' + (p.xp || 0) + ' XP</span></div>' +
+      (food ? '<button class="btn g" id="feed">🍎 Feed ' + esc(p.name || 'my pet') + '</button>' : '<p class="note" style="margin-top:8px">No food. Every finished quiz, game, story or activity gives 1 🍎</p>' + playMore) +
+      (egg ? '' : '<h3 style="margin:14px 0 2px">Hats</h3><div class="hats"><button data-h="" class="' + (hat ? '' : 'on') + '" aria-label="No hat">none</button>' +
+        F.HATS.map((h) => { const has = hats.indexOf(h[1]) >= 0; return '<button data-h="' + h[1] + '" class="' + (has ? '' : 'lock') + (hat === h[1] ? ' on' : '') + '" aria-label="' + h[2] + '">' + img(h[1], 34) + (has ? '' : '<span>Lv ' + h[0] + '</span>') + '</button>'; }).join('') + '</div>') +
+      '</div><button class="btn l" id="swap">🔄 Choose another pet (keeps the level)</button>');
+    const $pet = document.getElementById('pet'), $bub = document.getElementById('bub');
+    const talk = (t, speakIt) => { $bub.textContent = t; if (speakIt) F.say(t); };
+    $pet.onclick = () => { $pet.classList.remove('hop'); void $pet.offsetWidth; $pet.classList.add('hop'); hearts(1); F.tone(880, 0.12); talk(egg ? 'Crack… crack… feed me!' : F.LINES[Math.floor(Math.random() * F.LINES.length)], true); };
+    const fd = document.getElementById('feed');
+    if (fd) fd.onclick = () => {
+      const f2 = F.fun(), p2 = F.pet(); if (!(f2.food > 0)) return;
+      const before = F.level(p2.xp || 0); f2.food--; p2.xp = (p2.xp || 0) + 10; p2.fed = F.day(); F.S('kq_fun', f2); F.S('kq_pet', p2); log('fun_feed');
+      const after = F.level(p2.xp);
+      $pet.classList.remove('hop'); void $pet.offsetWidth; $pet.classList.add('hop'); hearts(4); F.ding();
+      if (after > before) {
+        F.fanfare(); confetti();
+        const newHat = F.HATS.find((h) => h[0] === after);
+        const msg = before === 1 ? 'Hooray! Your ' + petName(p2.kind) + ' hatched!' : 'Level ' + after + '!' + (newHat ? ' New hat: ' + newHat[2] + '!' : '');
+        F.say(msg); setTimeout(() => { render(); document.getElementById('bub').textContent = msg + ' 🎉'; }, 700);
+      } else { talk(['Yum yum!', 'Delicious!', 'Thank you!', 'More please!'][Math.floor(Math.random() * 4)], true); setTimeout(render, 900); }
+    };
+    $app.querySelectorAll('[data-h]').forEach((b) => b.onclick = () => { if (b.classList.contains('lock')) { F.say('Reach level ' + b.querySelector('span').textContent.replace('Lv ', '') + ' to unlock it!'); return; } const p2 = F.pet(); p2.hat = b.dataset.h; F.S('kq_pet', p2); F.tone(660, 0.1); render(); });
+    document.getElementById('ren').onclick = () => nameIt(p.kind, p.name);
+    document.getElementById('swap').onclick = () => choosePet(p.kind);
+    bindPlay();
+    if (!bubbleT) { bubbleT = 1; F.say(egg ? 'Feed me to help me hatch!' : hungry && food ? 'I am hungry! Can I have some food?' : 'Hi ' + (localStorage.getItem('kq_nick') || 'friend').replace(/"/g, '') + '!'); }
+  }
+  function hearts(n) { const st = document.querySelector('.stage'); if (!st) return; for (let i = 0; i < n; i++) { const h = document.createElement('span'); h.className = 'heart'; h.textContent = ['💜', '❤️', '⭐', '✨'][i % 4]; h.style.left = (35 + Math.random() * 30) + '%'; h.style.bottom = '60px'; h.style.animationDelay = i * 0.12 + 's'; st.appendChild(h); setTimeout(() => h.remove(), 1600); } }
+  const petName = (k) => (F.PETS.find((x) => x[0] === k) || [0, 'pet'])[1];
+  function choosePet(cur) {
+    shell('<div class="card">' + img('1f95a', 64) + '<h2>' + (cur ? 'Choose another pet' : 'Choose your pet!') + '</h2><p class="note">It starts as an egg. Every quiz, game, story or activity you finish gives food. Feed it to make it grow!</p>' +
+      '<div class="kinds">' + F.PETS.map((k) => '<button data-k="' + k[0] + '" class="' + (cur === k[0] ? 'on' : '') + '">' + img(k[0], 56) + k[1] + '</button>').join('') + '</div>' +
+      (cur ? '<button class="btn l" id="back">Keep my pet</button>' : '') + '</div>');
+    $app.querySelectorAll('[data-k]').forEach((b) => b.onclick = () => { F.tone(660, 0.1); F.say(petName(b.dataset.k)); const p = F.pet(); if (p) { p.kind = b.dataset.k; F.S('kq_pet', p); render(); } else nameIt(b.dataset.k, ''); });
+    const bk = document.getElementById('back'); if (bk) bk.onclick = render;
+  }
+  function nameIt(kind, old) {
+    shell('<div class="card">' + img(kind, 80) + '<h2>Give your ' + esc(petName(kind)) + ' a name</h2><input class="namein" id="nm" maxlength="14" value="' + esc(old || '') + '" placeholder="' + esc(['Bubbles', 'Sparky', 'Coco', 'Mithu', 'Golu', 'Tiku'][Math.floor(Math.random() * 6)]) + '">' +
+      '<button class="btn g" id="ok">✔ Done</button></div>');
+    const nm = document.getElementById('nm'); setTimeout(() => nm.focus(), 50);
+    document.getElementById('ok').onclick = () => {
+      const name = (nm.value || nm.placeholder).replace(/[<>"]/g, '').trim().slice(0, 14) || 'Buddy';
+      const p = F.pet() || { kind, xp: 0, hats: [] }; p.kind = kind; p.name = name; F.S('kq_pet', p); log('fun_pet', kind);
+      F.fanfare(); F.say('Hello ' + name + '!'); render();
+    };
+  }
+
+  /* ---------------- daily wheel ---------------- */
+  const PRIZES = [
+    { ic: '1f381', t: '1 sticker pack', w: 3, give: (f) => { f.packs = (f.packs || 0) + 1; } },
+    { ic: '1f34e', t: '3 pet food', w: 3, give: (f) => { f.food = (f.food || 0) + 3; } },
+    { ic: '1f389', t: '2 sticker packs', w: 2, give: (f) => { f.packs = (f.packs || 0) + 2; } },
+    { ic: '1f451', t: 'Golden sticker pack!', w: 0.7, give: (f) => { f.gold = (f.gold || 0) + 1; } },
+    { ic: '1f36d', t: '5 pet food', w: 1.5, give: (f) => { f.food = (f.food || 0) + 5; } },
+    { ic: '1f3a9', t: 'A new hat for your pet', w: 1, give: (f) => { const p = F.pet(); const h = p && F.HATS.find((x) => F.hatsFor(p).indexOf(x[1]) < 0); if (h) { p.hats = (p.hats || []).concat([h[1]]); p.hat = h[1]; F.S('kq_pet', p); return 'You got the ' + h[2] + '!'; } f.packs = (f.packs || 0) + 2; return 'No hat to win, so you get 2 sticker packs!'; } },
+    { ic: '1f4a1', t: 'A fun fact + 1 pack', w: 2, give: (f) => { f.packs = (f.packs || 0) + 1; const l = F.FACTS_B.concat(F.FACTS_S); return l[Math.floor(Math.random() * l.length)][1]; } },
+    { ic: '2b50', t: '1 sticker pack', w: 3, give: (f) => { f.packs = (f.packs || 0) + 1; } }
+  ];
+  const COLS = ['#f43f5e', '#f59e0b', '#22c55e', '#0ea5e9', '#8b5cf6', '#ec4899', '#14b8a6', '#facc15'];
+  function wheelView() {
+    const ws = F.wheelState(), n = PRIZES.length, seg = 360 / n;
+    const grad = 'conic-gradient(' + PRIZES.map((p, i) => COLS[i] + ' ' + i * seg + 'deg ' + (i + 1) * seg + 'deg').join(',') + ')';
+    shell('<div class="card"><h2>' + img('1f3a1', 34) + ' Lucky wheel</h2><p class="note">' + (ws === 'ready' ? 'One free spin today!' : ws === 'done' ? 'You spun today. Come back tomorrow!' : 'Finish one quiz, game, story or activity today to spin.') + '</p>' +
+      '<div class="wheelbox"><div class="pin"></div><div class="wheel" id="wh" style="background:' + grad + '">' + PRIZES.map((p, i) => '<div class="sl" style="transform:rotate(' + (i * seg + seg / 2) + 'deg)">' + img(p.ic, 40) + '</div>').join('') + '</div><div class="hub">' + img('2b50', 40) + '</div></div>' +
+      (ws === 'ready' ? '<button class="btn o" id="spin">🎡 Spin!</button>' : ws === 'locked' ? playMore : '<button class="btn l" id="toAlb">🖼 Open my sticker album</button>') + '</div>');
+    bindPlay();
+    const ta = document.getElementById('toAlb'); if (ta) ta.onclick = () => go('album');
+    const sp = document.getElementById('spin');
+    if (sp) sp.onclick = () => {
+      const f = F.fun(); if (F.wheelState(f) !== 'ready') return;
+      f.spun = F.day(); F.S('kq_fun', f);                 // a spin is used as soon as it starts
+      sp.disabled = true;
+      let r = Math.random() * PRIZES.reduce((t, p) => t + p.w, 0), k = 0; while (r > PRIZES[k].w) { r -= PRIZES[k].w; k++; }
+      const end = 360 * 6 + (360 - (k * seg + seg / 2)) + (Math.random() - 0.5) * seg * 0.6;
+      const wh = document.getElementById('wh'); wh.style.transform = 'rotate(' + end + 'deg)';
+      let tk = 0; const tick = setInterval(() => { F.tone(1200 - tk * 18, 0.03); if (++tk > 40) clearInterval(tick); }, 95);
+      setTimeout(() => {
+        clearInterval(tick);
+        const f2 = F.fun(), extra = PRIZES[k].give(f2); F.S('kq_fun', f2); log('fun_wheel', String(k));
+        F.fanfare(); confetti(); F.say('You won ' + PRIZES[k].t + (extra ? '. ' + extra : ''));
+        const ov = document.createElement('div'); ov.className = 'ov';
+        ov.innerHTML = '<div class="card"><div class="reveal">' + img(PRIZES[k].ic, 140) + '</div><h2>' + esc(PRIZES[k].t) + '</h2>' + (extra ? '<p class="note" style="font-size:17px">' + esc(extra) + '</p>' : '') +
+          '<button class="btn o" id="ok">' + (f2.packs || f2.gold ? '🎁 Open my packs' : f2.food ? '🍎 Feed my pet' : 'Yay!') + '</button></div>';
+        document.body.appendChild(ov);
+        ov.querySelector('#ok').onclick = () => { ov.remove(); go(f2.packs || f2.gold ? 'album' : f2.food && F.pet() ? 'pet' : 'wheel'); };
+      }, 4400);
+    };
+  }
+
+  render();
+  window.addEventListener('pageshow', (e) => { if (e.persisted) render(); });
+})();
+</script>
+<script>window.KQ_NO_WIDGET = true;</script>
+<script src="games/kq-leaderboard.js?v=c2ccb8e3"></script>
+</body>
+</html>

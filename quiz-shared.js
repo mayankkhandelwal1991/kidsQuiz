@@ -498,6 +498,7 @@ function kqShowSharePanel(text, link) {
 }
 
 function rateApp() {
+  try { localStorage.setItem('kq_review_rated', String(Date.now())); } catch (e) {}   // no "Rate us" card after this (kq-leaderboard.js)
   if (typeof Android !== "undefined" && Android.rateApp) {
     Android.rateApp();
     return;

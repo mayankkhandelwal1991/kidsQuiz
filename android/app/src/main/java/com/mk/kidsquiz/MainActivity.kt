@@ -1053,6 +1053,8 @@ class MainActivity : ComponentActivity() {
             } else {
                 reviewInProgress = false
                 Log.w("KidsQuizReview", "requestReviewFlow failed", req.exception)
+                // the page then shows its own "Rate us" card (kq-leaderboard.js rateCard)
+                sendToPage("window.onReviewDone && window.onReviewDone('failed')")
             }
         }
     }

@@ -715,7 +715,36 @@
   }
   // A finished quiz/game/paper/match ('complete') or leaving early ('quit').
   // finished quizzes / games / papers since the owl last spoke (guide-owl.js on home)
-  function countFinish() { try { localStorage.setItem("kq_owl_done", String((parseInt(localStorage.getItem("kq_owl_done"), 10) || 0) + 1)); } catch (e) {} }
+  function countFinish() { try { localStorage.setItem("kq_owl_done", String((parseInt(localStorage.getItem("kq_owl_done"), 10) || 0) + 1)); } catch (e) {} funEarn(); }
+  /* My fun corner (fun.js / fun.html): every finished quiz, game, story or activity gives
+     1 sticker pack + 1 pet food, at most 8 a day; the first one of the day opens the wheel.
+     Several calls for one finish (a page that reports twice) within 20 s count once. */
+  var funLast = 0, KQ_ROOT = ((document.currentScript && document.currentScript.src) || "").replace(/games\/kq-leaderboard\.js.*$/, "");
+  function funEarn() {
+    try {
+      if (Date.now() - funLast < 20000) return;
+      funLast = Date.now();
+      var f = JSON.parse(localStorage.getItem("kq_fun") || "{}") || {}, d = statDay();
+      if (f.day !== d) { f.day = d; f.today = 0; }
+      if ((f.today || 0) >= 8) return;
+      f.today = (f.today || 0) + 1; f.packs = (f.packs || 0) + 1; f.food = (f.food || 0) + 1; f.got = (f.got || 0) + 1;
+      localStorage.setItem("kq_fun", JSON.stringify(f));
+      funToast(f.today === 1 && f.spun !== d);
+    } catch (e) {}
+  }
+  function funToast(wheel) {
+    if (window.KQFun && KQFun.earned) { KQFun.earned({ wheel: wheel }); return; }
+    setTimeout(function () {
+      try {
+        var t = document.createElement("div"), em = function (c) { return '<img src="' + KQ_ROOT + 'images/emoji/' + c + '.svg" alt="" style="width:24px;height:24px;vertical-align:-6px">'; };
+        t.style.cssText = 'position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(30px);opacity:0;z-index:2147483000;background:#1e1b4b;color:#fff;border-radius:999px;padding:9px 16px;font:800 16px "Baloo 2",system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:all .35s;white-space:nowrap;pointer-events:none';
+        t.innerHTML = em("1f381") + " +1 sticker pack &nbsp;" + em("1f34e") + " +1 pet food" + (wheel ? " &nbsp;" + em("1f3a1") + " wheel ready!" : "");
+        document.body.appendChild(t);
+        requestAnimationFrame(function () { t.style.opacity = "1"; t.style.transform = "translateX(-50%) translateY(0)"; });
+        setTimeout(function () { t.style.opacity = "0"; setTimeout(function () { t.remove(); }, 400); }, 3400);
+      } catch (e) {}
+    }, 900);
+  }
   // good: false when the child did poorly (quiz/test score under 70%): no rating question then -
   // a parent asked right after a bad score rates lower. Unknown (games) counts as fine.
   function adBreak(reason, good) {
@@ -731,10 +760,45 @@
      the app shows Google's star-rating sheet inside the app. Not on top of a
      full-screen ad (waits for the next finish), then waits repeatDays before
      asking again. Google also limits how often a person actually sees it. */
-  var reviewPending = false;
+  var reviewPending = false, reviewAskedAt = 0;
   // the app calls this when Google's review flow ends. Google never says whether the
-  // sheet was really shown (it isn't for people who already rated, or over its quota).
-  window.onReviewDone = function () { logEvent("review_flow_done"); };
+  // sheet was really shown (it isn't for people who already rated, over its quota, or in
+  // an install that is not from Play). A flow that ends within 1.5 s never showed it
+  // (a person needs longer than that to tap stars); then our own small card asks instead.
+  // App 1.0.18+ also calls it with "failed" when Google could not start the flow.
+  window.onReviewDone = function (how) {
+    var quick = reviewAskedAt && Date.now() - reviewAskedAt < 1500;
+    logEvent(how === "failed" ? "review_flow_failed" : quick ? "review_sheet_skipped" : "review_flow_done");
+    if ((quick || how === "failed") && reviewAskedAt) rateCard();
+    reviewAskedAt = 0;
+  };
+  /* Our own "Rate us" card when Google's sheet did not show: a plain request (no "do you
+     like us?" question first, as Google's rules ask), the Play Store behind the grown-up
+     question. Never again after "Rate now"; at most 3 times in all. */
+  function rateCard() {
+    try {
+      if (localStorage.getItem("kq_review_rated") || (+localStorage.getItem("kq_review_cards") || 0) >= 3 || document.getElementById("kqRateCard")) return;
+      localStorage.setItem("kq_review_cards", String((+localStorage.getItem("kq_review_cards") || 0) + 1));
+      var w = document.createElement("div"); w.id = "kqRateCard";
+      w.style.cssText = 'position:fixed;inset:0;z-index:2147483640;background:rgba(15,10,40,.6);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Baloo 2",system-ui,sans-serif';
+      w.innerHTML = '<div style="background:#fff;color:#1e1b4b;border-radius:26px;padding:18px;width:100%;max-width:340px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)">' +
+        '<div style="font-size:38px;letter-spacing:2px">⭐⭐⭐⭐⭐</div><h3 style="margin:6px 0 2px;font-size:22px">Rate Kids Quiz on Google Play</h3>' +
+        '<p style="margin:4px 0 12px;color:#6b7280;font-weight:700">Your stars help other families find free learning for their children.</p>' +
+        '<button type="button" data-r="go" style="width:100%;border:none;border-radius:18px;padding:12px;font:800 19px inherit;font-family:inherit;color:#fff;background:linear-gradient(135deg,#f59e0b,#f97316);box-shadow:0 5px 0 #c2410c;cursor:pointer">⭐ Rate now</button>' +
+        '<button type="button" data-r="later" style="margin-top:10px;border:none;background:none;color:#6b7280;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;padding:8px">Maybe later</button></div>';
+      w.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-r]"); if (!b && e.target !== w) return;
+        w.remove();
+        if (!b || b.getAttribute("data-r") !== "go") { logEvent("review_card_later"); return; }
+        logEvent("review_card_rate");
+        var open = function () { try { localStorage.setItem("kq_review_rated", String(Date.now())); } catch (x) {} openStore(); };
+        if (typeof window.kqParentGate === "function") window.kqParentGate(open); else open();
+      });
+      document.body.appendChild(w);
+      logEvent("review_card_shown");
+    } catch (e) {}
+  }
+  window.kqRateCard = rateCard;
   function maybeAskReview(adShown) {
     if (typeof Android === "undefined" || !Android || typeof Android.requestReview !== "function") return;
     var r = (APP_CFG && APP_CFG.rating) || {};
@@ -754,6 +818,7 @@
       localStorage.setItem("kq_review_n", 0);
       localStorage.setItem("kq_review_last", Date.now());
       logEvent("review_asked");
+      reviewAskedAt = Date.now();
       try { Android.requestReview(); } catch (e) {}
     }, 2500);
   }

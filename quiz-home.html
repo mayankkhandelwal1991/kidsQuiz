@@ -274,6 +274,8 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
       <div class="hm-plan hm-tasks" id="hmTasks" style="margin-top:12px"></div>
       <!-- Explorer passport: something this child has not tried yet (explore.js) -->
       <div id="hmExplore"></div>
+      <!-- My fun corner: learning pet, sticker album, daily wheel, fact & word of the day (fun.js, fun.html) -->
+      <div id="hmFun"></div>
 
       <!-- The five main places (everything else is under "More") -->
       <div class="hm-h"><img src="images/emoji/1f3ae.svg" alt=""> Learn &amp; Play</div>
@@ -474,13 +476,14 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
 <script src="onboard.js?v=896acc31" charset="utf-8"></script>
 <script src="events.js?v=8b9740e2" charset="utf-8"></script>
 <script src="explore.js?v=6a1f669d" charset="utf-8"></script>
+<script src="fun.js?v=15ecedb5" charset="utf-8"></script>
 <script src="app-tour.js?v=82da44ca" charset="utf-8"></script>
 <script src="skills.js?v=33482214" charset="utf-8"></script>
 <script src="parent-report.js?v=727a2fa9" charset="utf-8"></script>
 <script src="referral.js?v=df47b1cb" charset="utf-8"></script>
 <script src="push.js?v=fe0050fe" charset="utf-8"></script>
 <script src="class.js?v=365c96fb" charset="utf-8"></script>
-<script src="quiz-shared.js?v=c23ea914" charset="utf-8"></script>
+<script src="quiz-shared.js?v=d7348b88" charset="utf-8"></script>
 <script src="follow-us.js?v=4e76412c" charset="utf-8"></script>
 <script src="emoji-images.js?v=b2004585" charset="utf-8"></script>
 <script src="quiz/kids-engine.js?v=a35642bd" charset="utf-8"></script>
@@ -1484,6 +1487,8 @@ renderDailyCard();
 renderSkills(); renderGameGroups();
 renderPlan();
 try { KQExplore.mountCard(document.getElementById('hmExplore')); KQFest.mountBanner(document.getElementById('hmEvent')); } catch (e) {}
+try { KQFun.mountHome(document.getElementById('hmFun')); } catch (e) {}
+window.addEventListener('pageshow', function () { try { KQFun.mountHome(document.getElementById('hmFun')); } catch (e) {} });   // packs / food / wheel after playing
 window.addEventListener('pageshow', function () { try { KQExplore.mountCard(document.getElementById('hmExplore')); KQFest.mountBanner(document.getElementById('hmEvent')); } catch (e) {} });   // back from a new place: next idea
 loadPlanStories();
 owlTalk();
@@ -1554,7 +1559,7 @@ function hmStartFlow() {
 if (window.KQRole && KQRole.needAsk()) setTimeout(function () { KQRole.ask().then(function (r) { if (r === 'student') hmStartFlow(); }); }, 300);
 else hmStartFlow();
 </script>
-<script src="games/kq-leaderboard.js?v=9cc3bcb9"></script>
+<script src="games/kq-leaderboard.js?v=c2ccb8e3"></script>
 <script>try { KQFollow.maybe(); } catch (e) {}</script>
 <script src="web-ads.js?v=c2420f14"></script>
 <script>try { KQWebAds.rails(); } catch (e) {}</script>

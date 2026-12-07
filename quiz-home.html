@@ -475,7 +475,7 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
 <script src="events.js?v=8b9740e2" charset="utf-8"></script>
 <script src="explore.js?v=6a1f669d" charset="utf-8"></script>
 <script src="app-tour.js?v=82da44ca" charset="utf-8"></script>
-<script src="skills.js?v=ce95e49e" charset="utf-8"></script>
+<script src="skills.js?v=33482214" charset="utf-8"></script>
 <script src="parent-report.js?v=727a2fa9" charset="utf-8"></script>
 <script src="referral.js?v=df47b1cb" charset="utf-8"></script>
 <script src="push.js?v=fe0050fe" charset="utf-8"></script>
@@ -951,9 +951,9 @@ function renderSylTile() {
   if (on) document.getElementById('hmSylS').textContent = (l === 0 ? 'LKG' : l === -1 ? 'UKG' : 'Class ' + l) + (l === 3 ? ' books' : ' syllabus') + ' · every chapter with lessons and exercises';
   // Maths Lab tile: what is in it for this class (activities/maths.html)
   const ml = document.getElementById('hmMlabS');
-  if (ml) ml.textContent = l === 0 ? 'Counting, bigger & smaller' : l === -1 ? 'Counting, adding, taking away' : l === 1 ? 'Tables, place value, adding & more'
-    : l === 2 ? 'Tables, multiplying, fractions & more' : l === 3 ? 'Tables, squares, √ roots, Roman numerals' : l === 4 ? 'Squares, √ roots, powers, factors'
-    : l === 5 ? 'Powers, cubes, √ roots, HCF/LCM, %' : 'Tables, squares, √ roots, powers · for your class';
+  if (ml) ml.textContent = l === 0 ? 'Counting, bigger & smaller · +1 tricks' : l === -1 ? 'Counting, adding, taking away · quick tricks' : l === 1 ? 'Tables, place value · speed tricks'
+    : l === 2 ? 'Tables, fractions · speed tricks like × 5' : l === 3 ? 'Squares, √ roots · × 11 & × 9 tricks' : l === 4 ? 'Squares, √ roots, powers · × 25, 35² tricks'
+    : l === 5 ? 'Cubes, √ roots, HCF/LCM, % · 97 × 94 tricks' : 'Tables, squares, √ roots, speed tricks · for your class';
 }
 document.addEventListener('DOMContentLoaded', renderSylTile);
 window.addEventListener('pageshow', renderSylTile);

@@ -13,7 +13,7 @@
     // new (Dec 2026)
     { t: 'Explorer passport', s: 'Collect a stamp everywhere', ic: '1f6c2', go: 'activities/explore.html', a: '#f59e0b', b: '#16a34a', r: [0, 6], grp: 'brain', isNew: 1 },
     { t: 'Fix my mistakes', s: 'Fix wrong answers, win coins', ic: '1fa79', go: 'activities/mistakes.html', a: '#16a34a', b: '#0ea5e9', r: [0, 6], grp: 'brain', isNew: 1 },
-    { t: 'Maths Lab', s: 'Tables, √, powers', ic: '1f9ee', go: 'activities/maths.html', a: '#f59e0b', b: '#7c3aed', r: [0, 6], grp: 'learn', isNew: 1 },
+    { t: 'Maths Lab', s: 'Tables, √, speed tricks', ic: '1f9ee', go: 'activities/maths.html', a: '#f59e0b', b: '#7c3aed', r: [0, 6], grp: 'learn', isNew: 1 },
     { t: 'Fast Maths', s: 'Quick mental maths', ic: '26a1', go: 'activities/fastmath.html', a: '#f97316', b: '#ef4444', r: [0, 6], grp: 'brain', isNew: 1 },
     { t: 'Speak English', s: 'Listen & talk', ic: '1f5e3', go: 'activities/speak.html', a: '#0ea5e9', b: '#6366f1', r: [0, 6], grp: 'speak', isNew: 1 },
     { t: 'Memory', s: 'Remember more', ic: '1f9e0', go: 'activities/brain.html#memory', a: '#ec4899', b: '#a855f7', r: [0, 6], grp: 'brain', isNew: 1 },

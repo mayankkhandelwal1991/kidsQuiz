@@ -21,5 +21,10 @@ registerQuiz("science", 0, [
   { question: "🐟 Fish live in?", answer: "Water", options: ["Water", "Trees", "Sand", "Sky"] },
   { question: "🐦 Birds fly in the?", answer: "Sky", options: ["Sky", "Water", "Sand", "Grass"] },
   { question: "🍯 Which taste is sweet?", answer: "Honey", options: ["Honey", "Lemon", "Chilli", "Salt"] },
-  { question: "🍋 Which taste is sour?", answer: "Lemon", options: ["Lemon", "Honey", "Sugar", "Milk"] }
+  { question: "🍋 Which taste is sour?", answer: "Lemon", options: ["Lemon", "Honey", "Sugar", "Milk"] },
+  { question: "🧲 What pulls iron things to it?", answer: "Magnet", options: ["Magnet", "Paper", "Cloth", "Stone"] },
+  { question: "💧 Water from a tap is a?", answer: "Liquid", options: ["Liquid", "Stone", "Toy", "Plant"] },
+  { question: "🧊 When ice gets warm, it turns into?", answer: "Water", options: ["Water", "Sand", "Wood", "Paper"] },
+  { question: "🌈 How many colours does a rainbow have?", answer: "7", options: ["7", "2", "3", "10"] },
+  { question: "🌱 A seed grows into a?", answer: "Plant", options: ["Plant", "Stone", "Car", "Shoe"] }
 ]);

@@ -18,5 +18,12 @@ registerQuiz("plants", 0, [
   { question: "🌱 What does a plant need to grow?", answer: "Water", options: ["Water", "Toys", "Books", "Shoes"] },
   { question: "🌸 What grows on plants and smells nice?", answer: "Flowers", options: ["Flowers", "Stones", "Cars", "Chairs"] },
   { question: "🍃 What color are leaves?", answer: "Green", options: ["Green", "Blue", "Purple", "Black"] },
-  { question: "🌴 Where does a coconut grow?", answer: "Tree", options: ["Tree", "Ground", "Water", "Sky"] }
+  { question: "🌴 Where does a coconut grow?", answer: "Tree", options: ["Tree", "Ground", "Water", "Sky"] },
+  { question: "🍊 What is this fruit called?", answer: "Orange", options: ["Orange", "Apple", "Banana", "Grapes"] },
+  { question: "🍉 What is this fruit called?", answer: "Watermelon", options: ["Watermelon", "Mango", "Apple", "Lemon"] },
+  { question: "🍓 What is this fruit called?", answer: "Strawberry", options: ["Strawberry", "Banana", "Mango", "Orange"] },
+  { question: "🥦 What is this vegetable called?", answer: "Broccoli", options: ["Broccoli", "Carrot", "Potato", "Tomato"] },
+  { question: "🧅 What is this vegetable called?", answer: "Onion", options: ["Onion", "Apple", "Mango", "Banana"] },
+  { question: "🌵 Which plant grows in the hot desert?", answer: "Cactus", options: ["Cactus", "Rose", "Lotus", "Grass"] },
+  { question: "🌹 What is this flower called?", answer: "Rose", options: ["Rose", "Sunflower", "Lotus", "Tulip"] }
 ]);

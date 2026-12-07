@@ -17,5 +17,13 @@ registerQuiz("geography", 0, [
   { question: "🌈 What do we see in the sky after rain?", answer: "Rainbow", options: ["Rainbow", "Sun", "Moon", "Star"] },
   { question: "🗺️ What do we use to find places?", answer: "Map", options: ["Map", "Book", "Ball", "Clock"] },
   { question: "🌍 What do we call the place we all live on?", answer: "Earth", options: ["Earth", "Moon", "Sun", "Star"] },
-  { question: "🏠 A small group of houses together is called a?", answer: "Village", options: ["Village", "Ocean", "Desert", "Forest"] }
+  { question: "🏠 A small group of houses together is called a?", answer: "Village", options: ["Village", "Ocean", "Desert", "Forest"] },
+  { question: "🌋 A mountain that throws out hot fire and rock is a?", answer: "Volcano", options: ["Volcano", "River", "Island", "Pond"] },
+  { question: "🏢 A big place with many tall buildings is a?", answer: "City", options: ["City", "Forest", "Desert", "Ocean"] },
+  { question: "🌧️ We use this to stay dry in the rain. ☂️", answer: "Umbrella", options: ["Umbrella", "Fan", "Ball", "Kite"] },
+  { question: "🌬️ Moving air is called?", answer: "Wind", options: ["Wind", "Rain", "Snow", "Sand"] },
+  { question: "🧭 What helps us find north?", answer: "Compass", options: ["Compass", "Spoon", "Clock", "Ball"] },
+  { question: "🌴 Sand and sea are found at the?", answer: "Beach", options: ["Beach", "Kitchen", "School", "Bedroom"] },
+  { question: "🗺️ What is the name of our country?", answer: "India", options: ["India", "Moon", "Sun", "Ocean"] },
+  { question: "❄️ In which season is it very cold?", answer: "Winter", options: ["Winter", "Summer", "Spring", "Day"] }
 ]);

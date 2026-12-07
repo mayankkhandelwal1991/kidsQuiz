@@ -17,5 +17,13 @@ registerQuiz("humanbody", 0, [
   { question: "🦷 We use these to chew food?", answer: "Teeth", options: ["Teeth", "Hair", "Nails", "Eyes"] },
   { question: "❤️ Which body part pumps blood?", answer: "Heart", options: ["Heart", "Brain", "Eyes", "Ears"] },
   { question: "🧠 Which body part helps us think?", answer: "Brain", options: ["Brain", "Heart", "Feet", "Ears"] },
-  { question: "How many eyes do we have?", answer: "2", options: ["2", "1", "3", "4"] }
+  { question: "How many eyes do we have?", answer: "2", options: ["2", "1", "3", "4"] },
+  { question: "💪 This part of the body is the?", answer: "Arm", options: ["Arm", "Leg", "Ear", "Nose"] },
+  { question: "🦶 How many toes on one foot?", answer: "5", options: ["5", "2", "3", "10"] },
+  { question: "👅 We taste food with our?", answer: "Tongue", options: ["Tongue", "Ears", "Hair", "Feet"] },
+  { question: "🫁 We breathe air into our?", answer: "Lungs", options: ["Lungs", "Feet", "Hair", "Nails"] },
+  { question: "🪥 We brush our teeth with a?", answer: "Toothbrush", options: ["Toothbrush", "Comb", "Spoon", "Pencil"] },
+  { question: "🧼 Before eating we wash our hands with?", answer: "Soap", options: ["Soap", "Mud", "Sand", "Ink"] },
+  { question: "✋ How many hands do we have?", answer: "2", options: ["2", "1", "3", "4"] },
+  { question: "😴 At night our body needs?", answer: "Sleep", options: ["Sleep", "Toys", "TV", "Sweets"] }
 ]);

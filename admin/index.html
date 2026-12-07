@@ -939,10 +939,10 @@ setMusic(MUSIC_STYLE);
 /* ------------------------------------------------------------------ 🗣 AI voice + 🎭 cast
    Kokoro-82M, an open text-to-speech model, runs inside this browser (WebAssembly):
    free, no key, nothing sent anywhere. ~90 MB is downloaded once and then cached.
-   Each character has a voice; Ollie and Dino are pitched up (cartoon), Robo gets a robot buzz. */
+   Each character has its own natural voice (no robot buzz on Robo since 2026-12-07: it sounded harsh in the Reels). */
 const VOICE = {   // speed: Kokoro speaks faster itself (natural pitch); rate stays 1 (faster playback made voices squeaky)
   ollie: { v: 'af_heart', speed: 1.08, rate: 1, name: '🦉 Ollie' },
-  robo: { v: 'am_puck', speed: 1.02, rate: 1, robot: true, name: '🤖 Robo' },
+  robo: { v: 'am_puck', speed: 1.02, rate: 1, name: '🤖 Robo' },
   dino: { v: 'af_bella', speed: 1.12, rate: 1, name: '🦖 Dino' }
 };
 const CASTS = { squad: '🦉🤖🦖 Ollie + Robo + Dino', ollie: '🦉 Only Ollie', none: '🚫 No characters' };

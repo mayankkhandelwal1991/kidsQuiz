@@ -150,6 +150,13 @@
   var authUser = null;                 // firebase user, or null
   var authCbs = [];
   var readyResolve, ready = new Promise(function (r) { readyResolve = r; });
+  /* Phone clocks can be wrong (a child's tablet set to 25 Dec showed in admin -> Players
+     as "active 25 Dec"). Firebase tells how far this phone's clock is from the server's;
+     times we save ourselves (sessions, the day of play time and stats) use server time.
+     SRV_OFF stays null until Firebase has answered. */
+  var SRV_OFF = null;
+  function srvNow() { return Date.now() + (SRV_OFF || 0); }
+  ready.then(function () { try { if (db) db.ref(".info/serverTimeOffset").on("value", function (sn) { SRV_OFF = +sn.val() || 0; }); } catch (e) {} });
 
   /* Child profiles on a Google account (profiles.js): the child who first used the
      account plays as the uid; brothers/sisters as "<uid>_<sfx>", with their own name. */
@@ -379,7 +386,7 @@
   /* ---- Anonymous usage counters (admin "How the app is used") ----
      stats/<YYYYMMDD>/e/<event> and stats/<YYYYMMDD>/f/<feature> are plain daily totals:
      no player key, no name, no device id. Each write adds exactly 1 (Firebase rules check it). */
-  function statDay() { var d = new Date(); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0"); }
+  function statDay() { var d = new Date(srvNow()); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0"); }
   function logEvent(name, feature) {
     if (!/^[a-z_]{3,30}$/.test(String(name))) return;
     ready.then(function () {
@@ -542,20 +549,21 @@
   function sesPush(s) {
     try {
       if (!db || !s || window.KQ_NO_SESSION) return;
+      if (SRV_OFF === null) return;   // not yet known: the next tick saves it, with the right dates
       var u = currentUser(), t = {};
       Object.keys(s.t || {}).forEach(function (k) { t[k] = Math.round(s.t[k] / 1000); });
       sesPushed = Date.now();
       // full session detail: admin only (Firebase rules)
       db.ref("sessions/" + u.key + "/" + s.id).set({
-        start: s.start, last: s.last, dur: Math.round(s.act / 1000), pages: s.pages || 1, t: t,
+        start: s.start + SRV_OFF, last: s.last + SRV_OFF, dur: Math.round(s.act / 1000), pages: s.pages || 1, t: t,
         name: u.name, guest: !!u.isGuest, cc: CC || null, app: appDev().app, dev: appDev().dev
       }).catch(function () {});
       // public: only today's total seconds (no times, names or country) for the
       // leaderboard's "time played" — playtime/<player>/<YYYYMMDD> = seconds
       try {
-        var td = JSON.parse(localStorage.getItem("kq_today") || "null"), d = new Date();
+        var td = JSON.parse(localStorage.getItem("kq_today") || "null"), d = new Date(srvNow());
         var day = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
-        if (td && td.day === d.toDateString()) db.ref("playtime/" + u.key + "/" + day).set(Math.min(86400, Math.round(td.ms / 1000))).catch(function () {});
+        if (td && td.day === new Date().toDateString()) db.ref("playtime/" + u.key + "/" + day).set(Math.min(86400, Math.round(td.ms / 1000))).catch(function () {});
       } catch (e) {}
     } catch (e) {}
   }

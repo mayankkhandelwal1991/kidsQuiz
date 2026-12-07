@@ -297,14 +297,19 @@
         });
       });
     });
+    // Visit times come from the phone's own clock in apps/pages before 2026-12-07 (now server time):
+    // a phone set to a later date made "active 25 Dec". Such visits still count, but their date is not used.
+    const FUT = Date.now() + 6 * 3600000;
     Object.keys(ses).forEach((key) => {
       const p = player(key);
       Object.keys(ses[key] || {}).forEach((id) => {
         const v = ses[key][id]; if (!v || typeof v !== 'object') return;
-        p.sessions.push({ id, start: v.start || 0, last: v.last || v.start || 0, dur: v.dur || 0, pages: v.pages || 0, app: v.app || '', dev: v.dev || '' });
+        const clock = Math.max(v.start || 0, v.last || 0) > FUT;
+        if (clock) p.badClock = true;
+        p.sessions.push({ id, start: v.start || 0, last: v.last || v.start || 0, dur: v.dur || 0, pages: v.pages || 0, app: v.app || '', dev: v.dev || '', clock });
         if (v.app && (v.last || v.start || 0) >= p.appAt) { p.app = String(v.app); p.dev = String(v.dev || ''); p.appAt = v.last || v.start || 0; }   // latest app version + device
         p.time += v.dur || 0;
-        seen(p, v.last || v.start, v.name, '', v.guest, v.cc);
+        seen(p, clock ? 0 : v.last || v.start, v.name, '', v.guest, v.cc);
       });
     });
     Object.keys(att).forEach((key) => {
@@ -1291,7 +1296,7 @@
     h += '<h4>Recent plays (' + p.attempts.length + ')</h4>' + (p.attempts.length ? '<div class="list">' + p.attempts.slice(0, 50).map((a) =>
       li(esc(CAT[a.cat] || a.cat || '') + ' · ' + esc(a.title || String(a.game || '').replace(/__/g, ' · ')), 'score ' + esc(fmtNum(a.score)) + (a.dur ? ' · ' + fmtDur(a.dur) : '') + ' · ' + esc(fmtDate(a.at)))).join('') + '</div>' : '<p class="muted">None</p>');
     h += '<h4>Visits (' + p.sessions.length + ')</h4>' + (p.sessions.length ? '<div class="list">' + p.sessions.slice(0, 30).map((s) =>
-      li(esc(fmtDate(s.start)), fmtDur(s.dur) + ' · ' + s.pages + ' page' + (s.pages === 1 ? '' : 's'))).join('') + '</div>' : '<p class="muted">None</p>');
+      li(esc(fmtDate(s.start)) + (s.clock ? ' <span class="muted" title="This phone\'s clock was set to a later date, so this date is wrong">⏰ phone clock wrong</span>' : ''), fmtDur(s.dur) + ' · ' + s.pages + ' page' + (s.pages === 1 ? '' : 's'))).join('') + '</div>' : '<p class="muted">None</p>');
     h += '<h4>Coins</h4><div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">🪙 <b>' + (p.coins == null ? 'no wallet yet' : fmtNum(p.coins)) + '</b>' +
       (p.coins == null ? '' : ' · ' + p.badges + ' badges') + '</div>' +
       '<div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><input type="number" id="addCoins" placeholder="+50 or -20" style="width:110px;' + inpStyle + '">' +

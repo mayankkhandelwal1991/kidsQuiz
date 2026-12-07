@@ -31,7 +31,22 @@
     return t;
   }
   function inApp() { try { return typeof Android !== 'undefined' && Android && typeof Android.pushRegister === 'function'; } catch (e) { return false; } }
-  function sync() { if (!inApp()) return; try { Android.pushRegister(JSON.stringify(topics()), !off()); } catch (e) {} }
+  function sync() {
+    if (!inApp()) return;
+    try {
+      // Once a day, subscribe to every topic afresh. Apps up to 1.0.17 saved a topic as
+      // subscribed even when subscribing failed (no network at that moment) and never tried
+      // again, so such a phone was "registered" but got no class notifications. Switching
+      // off (forgets every topic) and straight back on makes the app subscribe to all of them
+      // again; Firebase runs the two steps in order. Not needed from app 1.0.18 on, harmless there.
+      var today = new Date().toDateString();
+      if (!off() && ls('kq_push_resub') !== today) {
+        Android.pushRegister('[]', false);
+        try { localStorage.setItem('kq_push_resub', today); } catch (e) {}
+      }
+      Android.pushRegister(JSON.stringify(topics()), !off());
+    } catch (e) {}
+  }
   function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
   // the app hands us this phone's token: keep it under the child playing now (once a day is enough)
   window.onPushToken = function (tok) {

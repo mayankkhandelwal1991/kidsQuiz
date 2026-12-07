@@ -58,9 +58,22 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             val want = if (enabled) topics.filter { it.matches(Regex("^[a-z0-9_-]{2,60}$")) }.toSet() else emptySet()
             val had = p.getStringSet("topics", emptySet()) ?: emptySet()
             val fm = FirebaseMessaging.getInstance()
+            // A topic counts as subscribed only when Firebase says so: before, a subscribe that failed
+            // (no network at that moment) was saved as done and never tried again, so that phone was
+            // "registered" but never got its class's notifications. A failed one is tried again at
+            // the next pushRegister (every time home opens).
+            p.edit().putStringSet("topics", had.intersect(want)).putBoolean("off", !enabled).apply()
             (had - want).forEach { t -> fm.unsubscribeFromTopic(t) }
-            (want - had).forEach { t -> fm.subscribeToTopic(t) }
-            p.edit().putStringSet("topics", want).putBoolean("off", !enabled).apply()
+            (want - had).forEach { t ->
+                fm.subscribeToTopic(t).addOnCompleteListener { task ->
+                    if (task.isSuccessful) {
+                        synchronized(this) {
+                            val now = (p.getStringSet("topics", emptySet()) ?: emptySet()).toMutableSet()
+                            now.add(t); p.edit().putStringSet("topics", now).apply()
+                        }
+                    } else Log.w(TAG, "subscribe $t failed: " + task.exception?.message)
+                }
+            }
         }
     }
 

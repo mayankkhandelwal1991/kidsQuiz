@@ -69,7 +69,7 @@
   const factors = (n) => { const f = []; for (let i = 1; i <= n; i++) if (n % i === 0) f.push(i); return f; };
   const PLACES = ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'lakhs'];
   // biggest table / square for each class rank
-  const TMAX = [0, 0, 5, 10, 12, 15, 20], SQMAX = [0, 0, 0, 0, 10, 15, 20];
+  const TMAX = [0, 0, 10, 20, 30, 40, 40], TABLES_TO = 40, SQMAX = [0, 0, 0, 0, 10, 15, 20];
   // numbers up to (adding / taking away) for each class rank
   const NMAX = [5, 10, 20, 100, 1000, 10000, 100000];
 
@@ -125,9 +125,9 @@
       if (d === 0 || R(0, 1)) { const j = s.length - 1 - R(0, s.length - 1), dd = +s[j], p2 = s.length - 1 - j; return { q: '<div class="q">' + fmt(n) + '</div><div class="q sm">Which digit is in the <b>' + PLACES[p2] + '</b> place?</div>', a: dd, o: numOpts(dd, s.split('').map(Number)), why: 'Counting places from the right, the ' + PLACES[p2] + ' digit is ' + dd + '.', say: 'Which digit is in the ' + PLACES[p2] + ' place of ' + n }; }
       const a = d * Math.pow(10, pl); return { q: '<div class="q">' + fmt(n) + '</div><div class="q sm">Value of the digit <b>' + d + '</b> ' + (s.split(String(d)).length > 2 ? '(' + PLACES[pl] + ' place)' : '') + '</div>', a, o: numOpts(a, [d, d * 10, d * 100, d * 1000].filter((x) => x !== a)), why: d + ' is in the ' + PLACES[pl] + ' place, so its value is ' + fmt(a) + '.', say: 'What is the value of ' + d + ' in ' + n }; } });
 
-  add({ id: 'tables', t: 'Tables', s: 'Learn & say', ic: '2716', a: '#ea580c', b: '#facc15', r: [2, 6], pickN: true,
+  add({ id: 'tables', t: 'Tables', s: '2 to 40 · learn & say', ic: '2716', a: '#ea580c', b: '#facc15', r: [2, 6], pickN: true,
     learn: (r, n) => '<p>A table is skip counting written down. ' + n + ' × 3 means three ' + n + 's: ' + [n, n, n].join(' + ') + ' = ' + n * 3 + '.</p><div class="chart">' +
-      Array.from({ length: 10 }, (_, i) => '<button data-say="' + n + ' times ' + (i + 1) + ' is ' + n * (i + 1) + '">' + n + ' × ' + (i + 1) + ' = ' + n * (i + 1) + '</button>').join('') + '</div><p style="margin-top:8px">Tap a line to hear it. ▶ Say all reads the whole table.</p>',
+      Array.from({ length: 10 }, (_, i) => '<button data-say="' + n + ' times ' + (i + 1) + ' is ' + n * (i + 1) + '">' + n + ' × ' + (i + 1) + ' = ' + n * (i + 1) + '</button>').join('') + '</div>' + (n > 10 && n % 10 ? '<p style="margin-top:8px"><b>Trick for big tables:</b> split the number into tens and ones. ' + n + ' × 7 = ' + (n - n % 10) + ' × 7 + ' + (n % 10) + ' × 7 = ' + (n - n % 10) * 7 + ' + ' + (n % 10) * 7 + ' = ' + n * 7 + '.</p>' : '') + '<p style="margin-top:8px">Tap a line to hear it. ▶ Say all reads the whole table.</p>',
     gen: (r, n) => { const t = n || R(2, TMAX[r]), k = R(1, 10), a = t * k;
       if (R(0, 3) === 0) return { q: '<div class="q">' + t + ' × __ = ' + a + '</div>', a: k, o: numOpts(k, [k + 1, k - 1, t]), why: t + ' × ' + k + ' = ' + a + ', so the missing number is ' + k + '.', say: t + ' times what is ' + a };
       return { q: '<div class="q">' + t + ' × ' + k + '</div>', a, o: numOpts(a, [a + t, a - t, t * (k + 1), (t + 1) * k]), why: t + ' × ' + k + ' = ' + a + '.', say: t + ' times ' + k }; } });
@@ -234,7 +234,7 @@
     history.replaceState(null, '', '#t=' + t.id);
     const tmax = TMAX[r] || 10; if (t.pickN && !n) n = Math.min(2, tmax);
     $app.innerHTML = A.bar('<img src="../images/emoji/' + t.ic + '.svg" alt="" width="28" height="28" style="vertical-align:-5px"> ' + esc(t.t), menu) +
-      (t.pickN ? '<div class="pick">' + Array.from({ length: tmax - 1 }, (_, i) => '<button data-n="' + (i + 2) + '" class="' + (n === i + 2 ? 'on' : '') + '">' + (i + 2) + '</button>').join('') + '</div>' : '') +
+      (t.pickN ? '<div class="pick">' + Array.from({ length: TABLES_TO - 1 }, (_, i) => '<button data-n="' + (i + 2) + '" class="' + (n === i + 2 ? 'on' : '') + '">' + (i + 2) + '</button>').join('') + '</div>' : '') +
       '<div class="kqa-card kqa-pop learn"><h2 style="text-align:center">📖 ' + esc(t.pickN ? 'Table of ' + n : t.t) + '</h2>' + t.learn(r, n) +
       '<div class="kqa-row" style="margin-top:8px"><button class="kqa-btn l" id="sayall" style="width:auto;padding:8px 16px;font-size:16px">▶ Say all</button></div></div>' +
       '<button class="kqa-btn g" id="go">✏️ Practise' + (t.pickN ? ' the ' + n + ' table' : '') + ' (10)</button>' +

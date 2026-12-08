@@ -464,8 +464,8 @@
     const W = cfg.wide && innerWidth >= 980 ? 1300 : 640, H = 230, L = 46, B = 24, T = 8, Rr = 6, n = cfg.labels.length;
     const tot = cfg.labels.map((_, i) => cfg.series.reduce((s, se) => s + (se.values[i] || 0), 0));
     // "nice" whole-number ticks (counts: 1/2/5 x 10^k; durations: whole minutes/hours)
-    const raw = Math.max(1, ...tot);
-    const cands = cfg.fmt ? [60, 120, 300, 600, 900, 1800, 3600, 7200, 10800, 21600, 43200, 86400]
+    const raw = cfg.max || Math.max(1, ...tot);
+    const cands = cfg.fmt && !cfg.max ? [60, 120, 300, 600, 900, 1800, 3600, 7200, 10800, 21600, 43200, 86400]
       : [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000];
     const tstep = cands.find((c) => raw / c <= 4) || cands[cands.length - 1];
     const ticks = Math.max(1, Math.ceil(raw / tstep)), max = ticks * tstep;
@@ -830,7 +830,11 @@
     return o;
   }
   function renderAds() {
-    if (!S.aInit) { S.aInit = true; S.aFrom = isoDay(Date.now() - 29 * 864e5); S.aTo = isoDay(Date.now()); }
+    if (!S.aInit) {
+      S.aInit = true; S.aTo = isoDay(Date.now());
+      let first = ''; PLAYERS.forEach((p) => Object.keys(p.ads || {}).forEach((d) => { if (/^\d{8}$/.test(d) && (!first || d < first)) first = d; }));
+      const back30 = isoDay(Date.now() - 29 * 864e5); S.aFrom = first && ymdIso(first) > back30 ? ymdIso(first) : back30;
+    }
     const from = ymd(S.aFrom), to = ymd(S.aTo), q = S.aQ.trim().toLowerCase();
     let rows = PLAYERS.filter((p) => (S.aType === 'all' || (S.aType === 'guest') === p.guest) && (!q || p.name.toLowerCase().includes(q) || p.key.toLowerCase().includes(q)) &&
       (S.aCoin === 'all' || (S.aCoin === 'zero' ? (p.coins || 0) === 0 : S.aCoin === 'low' ? (p.coins || 0) < 10 : (p.coins || 0) >= 100)))
@@ -878,12 +882,16 @@
     const cPop = { title: '“You need coins” popup per day', sub: 'What the child did', labels: lab, full,
       series: [{ name: 'Got the ad', color: '--s-multi', values: dayList.map((d) => byDay[d].got) }, { name: 'No ad ready', color: '--s-olympiad', values: dayList.map((d) => byDay[d].none) },
         { name: 'Not now', color: '--s-single', values: dayList.map((d) => byDay[d].no) }, { name: 'Closed / left', color: '--s-quiz', values: dayList.map((d) => Math.max(0, byDay[d].ask - byDay[d].click - byDay[d].no)) }] };
-    h += dayList.length ? '<div class="charts" style="margin-bottom:14px">' + barChart('cAds', cAds) + barChart('cPop', cPop) + '</div>' : '';
+    const cFill = { title: 'Fill rate per day', sub: 'Ads shown out of ad requests (higher is better)', labels: lab, full, max: 100, fmt: (v) => Math.round(v) + '%',
+      series: [{ name: 'Fill rate', color: '--s-multi', values: dayList.map((d) => byDay[d].req ? byDay[d].shown / byDay[d].req * 100 : 0) }] };
+    const cUsers = { title: 'Players with ad activity per day', sub: 'Players who asked for, saw or were offered an ad', labels: lab, full,
+      series: [{ name: 'Players', color: '--s-quiz', values: dayList.map((d) => byDay[d].users) }] };
+    h += dayList.length ? '<div class="charts" style="margin-bottom:14px">' + barChart('cAds', cAds) + barChart('cFill', cFill) + barChart('cPop', cPop) + barChart('cUsers', cUsers) + '</div>' : '';
     // daily table
-    h += '<div class="chart" style="margin-bottom:14px"><h3>Day by day</h3><div class="sub">All players shown above, newest first</div><div style="overflow-x:auto;max-height:420px"><table><thead><tr><th>Day</th><th class="num">Players</th>' +
+    h += '<div class="chart" style="margin-bottom:14px"><details><summary style="font-weight:700;color:var(--ink)">Day by day table</summary><div class="sub">All players shown above, newest first</div><div style="overflow-x:auto;max-height:420px"><table><thead><tr><th>Day</th><th class="num">Players</th>' +
       AK.map(([k2, l, t]) => '<th class="num" title="' + esc(t) + '">' + esc(l) + '</th>').join('') + '<th class="num">Fill rate</th></tr></thead><tbody>' +
       dayList.slice().reverse().map((d) => { const o = byDay[d]; return '<tr><td>' + esc(new Date(ymdIso(d) + 'T00:00:00').toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })) + '</td><td class="num">' + o.users + '</td>' +
-        AK.map(([k2]) => '<td class="num">' + (o[k2] || '<span class="muted">0</span>') + '</td>').join('') + '<td class="num">' + pct(o.shown, o.req) + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+        AK.map(([k2]) => '<td class="num">' + (o[k2] || '<span class="muted">0</span>') + '</td>').join('') + '<td class="num">' + pct(o.shown, o.req) + '</td></tr>'; }).join('') + '</tbody></table></div></details></div>';
     // per player
     h += '<h3 style="margin:6px 0 8px">Players (' + rows.length + ')</h3>';
     if (!rows.length) h += '<div class="card empty">' + (S.aOnly ? 'No ad activity for these filters yet. Untick “Only players with ad activity” to see every player\'s coins.' : 'No players match.') + '</div>';
@@ -894,7 +902,7 @@
         AK.map(([k2]) => '<td class="num">' + (r.s[k2] || '<span class="muted">0</span>') + '</td>').join('') + '<td class="num">' + r.s.days + '</td><td class="num" title="' + esc(fmtDate(r.p.last)) + '">' + ago(r.p.last) + '</td></tr>').join('') +
       '</tbody></table></div>' + (rows.length > 500 ? '<p class="muted">Showing 500 of ' + rows.length + ' — use search or filters to narrow down.</p>' : '');
     $app.innerHTML = h; bindTabs();
-    [['cAds', cAds], ['cPop', cPop]].forEach(([id, c]) => bindChart(id, c));
+    [['cAds', cAds], ['cFill', cFill], ['cPop', cPop], ['cUsers', cUsers]].forEach(([id, c]) => bindChart(id, c));
     const qi = document.getElementById('aQ');
     qi.oninput = () => { S.aQ = qi.value; const pos = qi.selectionStart; render(); const n = document.getElementById('aQ'); n.focus(); n.setSelectionRange(pos, pos); };
     $app.querySelectorAll('[data-at]').forEach((b) => b.onclick = () => { S.aType = b.dataset.at; render(); });

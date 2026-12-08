@@ -576,11 +576,17 @@
     return a || sh || r ? { a: a, s: sh, r: r } : null;
   }
   function sesPushedSoon() { try { sesPushed = 0; } catch (e) {} }
+  function isBot() { return !!navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent || ""); }
   function sesPush(s) {
     try {
       if (!db || !s || window.KQ_NO_SESSION) return;
       if (SRV_OFF === null) return;   // not yet known: the next tick saves it, with the right dates
+      if (isBot()) return;            // search engines run the page too: not a player
       var u = currentUser(), t = {};
+      // A guest without a name who leaves within seconds (a search visitor on one page, or the app
+      // closed before the name question) is not saved: admin Players showed them as "Guest".
+      // Saved once they have a name, or after 30 s of use (the next tick).
+      if (u.isGuest && !guestNick() && (s.act || 0) < 30000) return;
       Object.keys(s.t || {}).forEach(function (k) { t[k] = Math.round(s.t[k] / 1000); });
       sesPushed = Date.now();
       // full session detail: admin only (Firebase rules)

@@ -242,7 +242,7 @@
   // common admin header (admin-nav.js) switches it without reloading.
   const TAB_IDS = ['dash', 'players', 'ads', 'ret', 'coins', 'app', 'tools', 'push'];
   const tabFromHash = () => { const h = (location.hash || '').slice(1); return TAB_IDS.indexOf(h) !== -1 ? h : 'dash'; };
-  const S = { q: '', type: 'all', sort: 'last', sel: new Set(), tab: tabFromHash(), range: 30, back: 0, cc: 'all', app: 'all', fam: true, dBy: 'last', dFrom: '', dTo: '',
+  const S = { q: '', type: 'all', sort: 'last', sel: new Set(), tab: tabFromHash(), range: 30, back: 0, cMin: '', cMax: '', cc: 'all', app: 'all', fam: true, dBy: 'last', dFrom: '', dTo: '',
     aQ: '', aType: 'all', aCoin: 'all', aSort: 'req', aOnly: true, rSrc: 'players', rType: 'all', rGroup: 'day', rMode: 'p', rMax: 30 };
   // Children added on one Google account play as "<uid>_c<code>" (profiles.js); the
   // child who first used the account keeps the plain uid. famOf() gives the account uid.
@@ -356,9 +356,15 @@
     if (a == null && b == null) return true;
     return !!v && (a == null || v >= a) && (b == null || v <= b);
   }
+  // 🪙 balance filter (Players): from S.cMin to S.cMax, both included; no wallet = 0 coins
+  const COIN_PRE = [['', 'Any', '', ''], ['0', '0 coins', 0, 0], ['1-49', '1 – 49', 1, 49], ['lt50', 'Under 50', 0, 49], ['50-99', '50 – 99', 50, 99], ['lt100', 'Under 100', 0, 99], ['100+', '100 or more', 100, ''], ['100-499', '100 – 499', 100, 499], ['500+', '500 or more', 500, '']];
+  function coinOk(p) {
+    const c = p.coins || 0, lo = S.cMin === '' ? null : +S.cMin, hi = S.cMax === '' ? null : +S.cMax;
+    return (lo == null || c >= lo) && (hi == null || c <= hi);
+  }
   function filtered() {
     const q = S.q.trim().toLowerCase();
-    let list = PLAYERS.filter((p) => (S.type === 'all' || (S.type === 'guest') === p.guest) && (S.cc === 'all' || (p.cc || '') === S.cc) && (S.app === 'all' || appKey(p) === S.app) && inRange(p) &&
+    let list = PLAYERS.filter((p) => (S.type === 'all' || (S.type === 'guest') === p.guest) && (S.cc === 'all' || (p.cc || '') === S.cc) && (S.app === 'all' || appKey(p) === S.app) && inRange(p) && coinOk(p) &&
       (!q || p.name.toLowerCase().includes(q) || p.key.toLowerCase().includes(q)));
     const by = { last: (a, b) => b.last - a.last, points: (a, b) => b.points - a.points, plays: (a, b) => b.attempts.length - a.attempts.length,
       time: (a, b) => b.time - a.time, name: (a, b) => a.name.localeCompare(b.name), first: (a, b) => b.first - a.first,
@@ -1295,12 +1301,16 @@
         '<input type="date" id="dFrom" aria-label="From" value="' + esc(S.dFrom) + '"' + (S.dTo ? ' max="' + esc(S.dTo) + '"' : '') + '><span class="muted">to</span><input type="date" id="dTo" aria-label="To" value="' + esc(S.dTo) + '"' + (S.dFrom ? ' min="' + esc(S.dFrom) + '"' : '') + '>' +
         '<select id="dPre" aria-label="Quick range"><option value="">Quick…</option><option value="0">Today</option><option value="1">Yesterday</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="m">This month</option><option value="all">All dates</option></select>' +
         ((S.dFrom || S.dTo) ? '<button id="dClr" title="Clear dates">✕</button>' : '') + '</span>' +
+      (() => { const pre = COIN_PRE.find((x) => String(x[2]) === String(S.cMin) && String(x[3]) === String(S.cMax));
+        return '<span class="drange" title="Coin balance"><select id="cPre" aria-label="Coin balance">' + COIN_PRE.map((x) => '<option value="' + x[0] + '"' + (pre && pre[0] === x[0] ? ' selected' : '') + '>🪙 ' + x[1] + (x[0] ? ' (' + PLAYERS.filter((p) => { const c = p.coins || 0; return (x[2] === '' || c >= x[2]) && (x[3] === '' || c <= x[3]); }).length + ')' : '') + '</option>').join('') + (pre ? '' : '<option selected>🪙 Custom</option>') + '</select>' +
+          '<input type="number" id="cMin" min="0" placeholder="from" value="' + esc(S.cMin) + '" style="width:76px" aria-label="Coins from"><span class="muted">to</span><input type="number" id="cMax" min="0" placeholder="to" value="' + esc(S.cMax) + '" style="width:76px" aria-label="Coins to"></span>'; })() +
       '<select id="sort">' + [['last', 'Last active'], ['first', 'Newest'], ['points', 'Points'], ['plays', 'Plays'], ['time', 'Time played'], ['coins', 'Coins'], ['name', 'Name'], ['country', 'Country']].map(([v, l]) => '<option value="' + v + '"' + (S.sort === v ? ' selected' : '') + '>Sort: ' + l + '</option>').join('') + '</select>' +
       '<button id="famT" class="' + (S.fam ? 'on' : '') + '" title="Show children of one Google account together">👨‍👩‍👧 ' + (S.fam ? 'Families: grouped' : 'Families: off') + '</button>' +
       '<button id="csv">⬇ CSV</button><button id="reload">↻ Refresh</button>' +
       '<button id="notifysel"' + (S.sel.size ? '' : ' disabled') + '>🔔 Notify selected (' + S.sel.size + ')</button>' +
+      '<button id="coinsel"' + (S.sel.size ? '' : ' disabled') + ' title="Add or remove coins for the ticked players">🪙 Coins for selected (' + S.sel.size + ')</button>' +
       '<button class="danger" id="delsel"' + (S.sel.size ? '' : ' disabled') + '>🗑 Delete selected (' + S.sel.size + ')</button></div>';
-    if (S.dFrom || S.dTo || S.q || S.type !== 'all' || S.cc !== 'all' || S.app !== 'all') h += '<p class="muted" style="margin:6px 0">' + list.length + ' of ' + PLAYERS.length + ' players match' + ((S.dFrom || S.dTo) ? ' · ' + (S.dBy === 'first' ? 'joined' : 'active') + ' ' + (S.dFrom ? 'from ' + esc(S.dFrom) : '') + (S.dTo ? ' to ' + esc(S.dTo) : ' to today') : '') + '</p>';
+    if (S.dFrom || S.dTo || S.q || S.type !== 'all' || S.cc !== 'all' || S.app !== 'all' || S.cMin !== '' || S.cMax !== '') h += '<p class="muted" style="margin:6px 0">' + list.length + ' of ' + PLAYERS.length + ' players match' + ((S.dFrom || S.dTo) ? ' · ' + (S.dBy === 'first' ? 'joined' : 'active') + ' ' + (S.dFrom ? 'from ' + esc(S.dFrom) : '') + (S.dTo ? ' to ' + esc(S.dTo) : ' to today') : '') + '</p>';
     if (!list.length) h += '<div class="card empty">No players match.</div>';
     else {
       const allSel = list.every((p) => S.sel.has(p.key));
@@ -1347,6 +1357,10 @@
     document.getElementById('csv').onclick = () => csv(list);
     document.getElementById('notifysel').onclick = () => { P.draft.aud = 'sel'; location.hash = 'push'; };
     document.getElementById('delsel').onclick = () => confirmDelete([...S.sel].map((k2) => BYKEY.get(k2)).filter(Boolean));
+    document.getElementById('coinsel').onclick = () => coinsDialog([...S.sel].map((k2) => BYKEY.get(k2)).filter(Boolean));
+    const cPre = document.getElementById('cPre');
+    cPre.onchange = () => { const x = COIN_PRE.find((y) => y[0] === cPre.value); if (!x) return; S.cMin = String(x[2]); S.cMax = String(x[3]); render(); };
+    ['cMin', 'cMax'].forEach((id) => { document.getElementById(id).onchange = (e) => { const v = e.target.value.trim(); S[id] = v === '' || isNaN(+v) ? '' : String(Math.max(0, Math.round(+v))); render(); }; });
     const sa = document.getElementById('selall');
     if (sa) sa.onchange = () => { list.forEach((p) => sa.checked ? S.sel.add(p.key) : S.sel.delete(p.key)); render(); };
     $app.querySelectorAll('.sel').forEach((c) => { c.onclick = (e) => e.stopPropagation(); c.onchange = () => { c.checked ? S.sel.add(c.dataset.key) : S.sel.delete(c.dataset.key); render(); }; });
@@ -1396,18 +1410,48 @@
     document.getElementById('saveCoins').onclick = () => {
       const d = Math.round(+document.getElementById('addCoins').value); if (!d || !isFinite(d)) { toast('Enter coins to add (+) or remove (−)'); return; }
       const why = document.getElementById('addWhy').value.trim() || (d > 0 ? 'Gift from Kids Quiz' : 'Coins removed');
-      let applied = 0;
-      db.ref('wallets/' + p.key).transaction((cur) => {
-        const w = cur || { coins: 0, earned: 0, spent: 0, ach: {}, created: Date.now() }, before = Math.max(0, +w.coins || 0);
-        w.coins = Math.max(0, before + d); applied = w.coins - before;
-        let lg = !w.log ? [] : (Array.isArray(w.log) ? w.log : Object.keys(w.log).sort((a, b) => a - b).map((k) => w.log[k])).filter(Boolean);
-        if (applied) lg.push({ t: Date.now(), d: applied, n: (applied > 0 ? '🎁 ' : '') + why.slice(0, 55) });
-        w.log = lg.slice(-40); w.updatedAt = Date.now(); return w;
-      }).then(() => { toast((applied >= 0 ? '+' : '') + applied + ' coins for ' + p.name); closeModal(); load(); }, (e) => toast(/permission/i.test(e.message || '') ? 'Permission denied — add the "wallets" rule (README-admin.md).' : e.message));
+      addCoins(p, d, why).then((applied) => { toast((applied >= 0 ? '+' : '') + applied + ' coins for ' + p.name); closeModal(); load(); }, (e) => toast(/permission/i.test(e.message || '') ? 'Permission denied — add the "wallets" rule (README-admin.md).' : e.message));
     };
     document.getElementById('cl').onclick = closeModal;
     $modal.querySelectorAll('[data-sib]').forEach((d) => { if (d.dataset.sib !== p.key) d.onclick = () => detail(BYKEY.get(d.dataset.sib)); });
     document.getElementById('del').onclick = () => confirmDelete([p]);
+  }
+
+  /* ---------- coins: add (+) or remove (−) ---------- */
+  function addCoins(p, d, why) {
+    let applied = 0;
+    return db.ref('wallets/' + p.key).transaction((cur) => {
+      const w = cur || { coins: 0, earned: 0, spent: 0, ach: {}, created: Date.now() }, before = Math.max(0, +w.coins || 0);
+      w.coins = Math.max(0, before + d); applied = w.coins - before;
+      let lg = !w.log ? [] : (Array.isArray(w.log) ? w.log : Object.keys(w.log).sort((a, b) => a - b).map((k) => w.log[k])).filter(Boolean);
+      if (applied) lg.push({ t: Date.now(), d: applied, n: (applied > 0 ? '🎁 ' : '') + why.slice(0, 55) });
+      w.log = lg.slice(-40); w.updatedAt = Date.now(); return w;
+    }).then(() => applied);
+  }
+  function coinsDialog(players) {
+    if (!players.length) return;
+    const who = players.length === 1 ? '<b>' + esc(players[0].name) + '</b> (🪙 ' + fmtNum(players[0].coins || 0) + ')' : '<b>' + players.length + ' players</b>';
+    $modal.innerHTML = '<h3>🪙 Coins for ' + who + '</h3><p class="muted" style="margin:0">Adds to (or removes from) each player\'s own balance. The child sees it in their coin history with your reason.</p>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 8px">' + [10, 25, 50, 100, 200].map((v) => '<button data-amt="' + v + '">+' + v + '</button>').join('') + '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><input type="number" class="confirm-in" id="bAmt" placeholder="+50 or -20" style="width:130px;margin:0"><input class="confirm-in" id="bWhy" maxlength="40" placeholder="Reason (kid sees it), e.g. Diwali gift" style="flex:1;min-width:180px;margin:0"></div>' +
+      (players.length > 1 ? '<details style="margin-top:8px"><summary class="muted" style="cursor:pointer">Players (' + players.length + ')</summary><p class="muted" style="font-size:13px">' + players.map((x) => esc(x.name) + ' (🪙 ' + fmtNum(x.coins || 0) + ')').join(', ') + '</p></details>' : '') +
+      '<p id="bRes" class="muted" style="min-height:18px"></p><div class="actions"><button id="bCn">Cancel</button><button class="primary" id="bGo">Save</button></div>';
+    $ov.classList.add('on');
+    const amt = document.getElementById('bAmt');
+    $modal.querySelectorAll('[data-amt]').forEach((b) => b.onclick = () => { amt.value = b.dataset.amt; });
+    document.getElementById('bCn').onclick = closeModal;
+    document.getElementById('bGo').onclick = () => {
+      const d = Math.round(+amt.value); if (!d || !isFinite(d) || Math.abs(d) > 100000) { document.getElementById('bRes').textContent = 'Enter coins to add (+) or remove (−).'; return; }
+      const why = document.getElementById('bWhy').value.trim() || (d > 0 ? 'Gift from Kids Quiz' : 'Coins removed');
+      if (players.length > 1 && !confirm((d > 0 ? 'Add ' + d : 'Remove ' + -d) + ' coins for ' + players.length + ' players?')) return;
+      const go = document.getElementById('bGo'); go.disabled = true; go.textContent = 'Saving…';
+      let ok = 0, fail = 0, total = 0;
+      Promise.all(players.map((x) => addCoins(x, d, why).then((a) => { ok++; total += a; }, () => { fail++; }))).then(() => {
+        toast((total >= 0 ? '+' : '') + fmtNum(total) + ' coins for ' + ok + ' player' + (ok === 1 ? '' : 's') + (fail ? ' · ' + fail + ' failed' : ''));
+        closeModal(); load();
+      });
+    };
+    amt.focus();
   }
 
   /* ---------- delete ---------- */

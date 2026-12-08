@@ -54,7 +54,19 @@ function fcm_action(string $link): string {
     if ($link === 'report') return 'report';
     return preg_match('~^[A-Za-z0-9_\-/.]+(\.html)?(#[A-Za-z0-9_\-/.]*)?$~', $link) ? 'open:' . $link : '';
 }
+/** Notification id as the app counts opens (stats/<day>/f/push-<nid>): lower case, a-z 0-9 _ -. */
+function fcm_nid(string $id): string { return substr(preg_replace('/[^a-z0-9_-]/', '', strtolower($id)), 0, 35); }
 function fcm_send(array $sa, string $tok, array $to, array $data): array {
+    // opens: a link without its own #part goes through home as quiz-home.html#kqn.<nid>/<page>; home
+    // counts the open and moves on to the page (games/kq-leaderboard.js; works with every app version).
+    // kq_nid goes along for app 1.0.18+, which reports the tap for any link.
+    $nid = fcm_nid((string)($data['id'] ?? ''));
+    if ($nid !== '') {
+        $data['kq_nid'] = $nid;
+        $l = (string)($data['link'] ?? '');
+        if ($l === '' || $l === 'quiz-home.html') $data['link'] = 'quiz-home.html#kqn.' . $nid;
+        elseif ($l !== 'report' && strpos($l, '#') === false) $data['link'] = 'quiz-home.html#kqn.' . $nid . '/' . $l;
+    }
     $act = fcm_action((string)($data['link'] ?? ''));
     if ($act !== '') $data['kq_action'] = $act;
     $msg = array_merge($to, ['notification' => ['title' => (string)($data['title'] ?? 'Kids Quiz'), 'body' => (string)($data['body'] ?? '')],

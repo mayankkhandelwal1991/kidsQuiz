@@ -114,6 +114,15 @@ def send(sa_raw, target, data):
     sa = json.loads(sa_raw)
     tok = _cred(sa_raw, ['https://www.googleapis.com/auth/firebase.messaging']).token
     data = dict(data)
+    # opens: same as admin/push-lib.php fcm_send (quiz-home.html#kqn.<nid>/<page> + kq_nid)
+    nid = re.sub(r'[^a-z0-9_-]', '', str(data.get('id') or '').lower())[:35]
+    if nid:
+        data['kq_nid'] = nid
+        l = str(data.get('link') or '')
+        if l in ('', 'quiz-home.html'):
+            data['link'] = 'quiz-home.html#kqn.' + nid
+        elif l != 'report' and '#' not in l:
+            data['link'] = 'quiz-home.html#kqn.' + nid + '/' + l
     link = str(data.get('link') or '')
     if link == 'report' or re.match(r'^[A-Za-z0-9_\-/.]+(\.html)?(#[A-Za-z0-9_\-/.]*)?$', link):
         data['kq_action'] = link if link == 'report' else 'open:' + link

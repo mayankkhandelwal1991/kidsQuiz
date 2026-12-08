@@ -1095,10 +1095,26 @@
     if (d.aud === 'like') return C.like[d.like] || 0;
     return { all: C.all, teachers: C.teachers, google: C.google, guest: C.guest, friends: C.friends }[d.aud] || 0;
   }
+  /* Opens: the app counts a tapped notification in stats/<day>/f/push-<nid> (games/kq-leaderboard.js),
+     counted from 8 Dec 2026. Android shows notifications itself, so how many were seen is not known. */
+  const OPEN_FROM = Date.UTC(2026, 11, 8, 4, 0);
+  const pushNid = (id) => String(id || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 35);
+  function loadPushOpens() {
+    const d0 = new Date(Date.now() - 40 * 864e5), k0 = d0.getFullYear() + String(d0.getMonth() + 1).padStart(2, '0') + String(d0.getDate()).padStart(2, '0');
+    db.ref('stats').orderByKey().startAt(k0).once('value').then((sn) => {
+      const o = {}, days = {};
+      Object.entries(sn.val() || {}).forEach(([day, v]) => {
+        days[day] = +((v.e || {}).push_open) || 0;
+        Object.entries(v.f || {}).forEach(([f, n]) => { if (f.indexOf('push-') === 0) o[f.slice(5)] = (o[f.slice(5)] || 0) + (+n || 0); });
+      });
+      P.opens = { by: o, days }; if (S.tab === 'push') renderPush();
+    }, (e) => { P.opens = { err: e.message, by: {}, days: {} }; if (S.tab === 'push') renderPush(); });
+  }
   function loadPushLog() { db.ref('pushlog').limitToLast(25).once('value').then((s) => { P.log = s.val() || {}; if (S.tab === 'push') renderPush(); }, () => { P.log = {}; }); }
   function renderPush() {
     const d = P.draft, aud = audienceOf(d), ty = PUSH_TYPES.find((t) => t[0] === d.type) || PUSH_TYPES[0];
     if (P.log === null) loadPushLog();
+    if (P.opens === undefined) { P.opens = null; loadPushOpens(); }
     if (P.counts === undefined) { P.counts = null; loadPushTokens(); }
     const C = P.counts, n = (v) => (C && !C.err ? ' (' + (v || 0) + ')' : ''), nAud = audCount(d);
     const opt = (arr, v) => arr.map((x) => '<option value="' + esc(x[0]) + '"' + (x[0] === v ? ' selected' : '') + '>' + esc(x.length > 2 ? x[1] + ' ' + x[2] : x[1]) + '</option>').join('');
@@ -1128,11 +1144,29 @@
     h += '<div class="tool"><h3>⏰ Daily automatic notifications</h3><p class="muted" style="font-size:13px;margin:0 0 6px">Two a day for every class, with a picture: morning = practice one subject of the child\'s class (a different subject each day), evening = something fun (story, rhyme, quiz, Olympiad, games, streak). Sent by the daily Reel run (tools/social/daily_push.py).</p>' +
       (!AU ? '<p class="muted">Loading…</p>' : AU.err ? '<p class="muted">⚠️ ' + esc(AU.err) + '</p>' :
         '<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pAuto"' + (AU.off ? '' : ' checked') + '> Send the daily notifications</label>' +
-        '<p class="muted" style="font-size:13px">Last runs: ' + (Object.keys(AU.log).sort().reverse().map((k) => esc(k) + ' → ' + (AU.log[k].busy ? 'sending…' : esc(AU.log[k].sent) + ' sent' + (AU.log[k].failed ? ', ' + esc(AU.log[k].failed) + ' failed' : ''))).join(' · ') || 'none yet') + '</p>') + '</div>';
-    const log = P.log ? Object.keys(P.log).sort().reverse().map((k) => P.log[k]) : [];
-    h += '<div class="tool"><h3>📜 Sent</h3>' + (log.length ? '<table><thead><tr><th>When</th><th>Notification</th><th>To</th><th class="num">Sent</th></tr></thead><tbody>' + log.map((x) =>
-      '<tr><td class="muted" style="white-space:nowrap">' + esc(fmtDate(x.at)) + '</td><td><b>' + esc((PUSH_TYPES.find((t) => t[0] === x.type) || ['', ''])[1] + ' ' + x.title) + '</b><br><span class="muted">' + esc(x.body) + '</span></td><td>' + esc(x.aud) + '</td><td class="num">' + esc(x.sent) + (x.failed ? ' <span class="muted">(' + esc(x.failed) + ' failed)</span>' : '') + '</td></tr>').join('') + '</tbody></table>' : '<p class="muted">Nothing sent yet.</p>') + '</div>';
+        '<p class="muted" style="font-size:13px">Last runs: ' + (Object.keys(AU.log).sort().reverse().map((k) => { const pre = 'auto-' + k.slice(0, 10).replace(/-/g, '') + '-' + k.slice(11) + '-', op = P.opens && P.opens.by ? Object.keys(P.opens.by).filter((x) => x.indexOf(pre) === 0).reduce((t, x) => t + P.opens.by[x], 0) : 0;
+          return esc(k) + ' → ' + (AU.log[k].busy ? 'sending…' : esc(AU.log[k].sent) + ' sent' + (AU.log[k].failed ? ', ' + esc(AU.log[k].failed) + ' failed' : '') + (Date.parse(k.slice(0, 10)) >= OPEN_FROM - 864e5 ? ' · <b>' + op + ' opened</b>' : '')); }).join(' · ') || 'none yet') + '</p>') + '</div>';
+    const log = P.log ? Object.keys(P.log).sort().reverse().map((k) => Object.assign({ id: k }, P.log[k])) : [];
+    const OP = P.opens || { by: {}, days: {} }, opensOf = (x) => x.at >= OPEN_FROM ? (OP.by[x.nid || pushNid(x.id)] || 0) : null;
+    const reachOf = (x) => typeof x.reach === 'number' ? x.reach : (typeof x.sent === 'number' ? x.sent : null);
+    const recent = log.filter((x) => x.at >= Math.max(OPEN_FROM, Date.now() - 30 * 864e5));
+    const rSent = recent.reduce((t, x) => t + (reachOf(x) || 0), 0), rOpen = recent.reduce((t, x) => t + (opensOf(x) || 0), 0);
+    const autoOpen = Object.keys(OP.by).filter((x) => x.indexOf('auto-') === 0).reduce((t, x) => t + OP.by[x], 0);
+    const kp = (v, l, s2) => '<div class="kpi"><b>' + v + '</b><span>' + l + '</span>' + (s2 ? '<div class="muted" style="font-size:12px;margin-top:2px">' + s2 + '</div>' : '') + '</div>';
+    const odays = []; for (let i = 13; i >= 0; i--) { const t = new Date(Date.now() - i * 864e5); odays.push(t); }
+    const okey = (t) => t.getFullYear() + String(t.getMonth() + 1).padStart(2, '0') + String(t.getDate()).padStart(2, '0');
+    const cOpen = { wide: true, title: 'Notifications opened per day', sub: 'Taps on any notification (yours and the daily automatic ones)', labels: odays.map((t) => dayLabel(t)), full: odays.map((t) => t.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })),
+      series: [{ name: 'Opened', color: '--s-multi', values: odays.map((t) => OP.days[okey(t)] || 0) }] };
+    h += '<div class="tool"><h3>📊 How notifications do (last 30 days)</h3>' + (P.opens === null ? '<p class="muted">Loading…</p>' : OP.err ? '<p class="muted">⚠️ ' + esc(OP.err) + '</p>' :
+      '<div class="kpis">' + kp(fmtNum(recent.length), 'Sent by you', 'from the admin') + kp(fmtNum(rSent), 'Phones reached', 'phones registered for them') +
+        kp(fmtNum(rOpen), 'Opened', 'children who tapped') + kp(rSent ? pct(rOpen, rSent) : '—', 'Open rate', 'opened ÷ phones · good: 5–10%+') + kp(fmtNum(autoOpen), 'Daily automatic opened', 'last 40 days') + '</div>' +
+      '<div class="charts" style="grid-template-columns:1fr">' + barChart('cOpen', cOpen) + '</div>' +
+      '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Opens are counted from 8 Dec 2026, once per phone. How many saw a notification is not known: Android shows it and Google does not tell the app.</p>') + '</div>';
+    h += '<div class="tool"><h3>📜 Sent</h3>' + (log.length ? '<div style="overflow-x:auto"><table><thead><tr><th>When</th><th>Notification</th><th>To</th><th class="num">Phones</th><th class="num">Opened</th><th class="num">Open rate</th></tr></thead><tbody>' + log.map((x) => { const o = opensOf(x), r = reachOf(x);
+      return '<tr><td class="muted" style="white-space:nowrap">' + esc(fmtDate(x.at)) + '</td><td>' + (x.image ? '🖼 ' : '') + '<b>' + esc((PUSH_TYPES.find((t) => t[0] === x.type) || ['', ''])[1] + ' ' + x.title) + '</b><br><span class="muted">' + esc(x.body) + '</span>' + (x.link ? '<br><span class="muted" style="font-size:12px">→ ' + esc(x.link) + '</span>' : '') + '</td><td>' + esc(x.aud) + '</td>' +
+        '<td class="num">' + (r == null ? '<span class="muted">topic</span>' : fmtNum(r)) + (x.failed ? ' <span class="muted">(' + esc(x.failed) + ' failed)</span>' : '') + '</td><td class="num">' + (o == null ? '<span class="muted" title="Opens are counted from 8 Dec 2026">—</span>' : '<b>' + o + '</b>') + '</td><td class="num">' + (o != null && r ? pct(o, r) : '—') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="muted">Nothing sent yet.</p>') + '</div>';
     $app.innerHTML = h; bindTabs();
+    if (P.opens && !P.opens.err) bindChart('cOpen', cOpen);
     const pa = document.getElementById('pAuto'); if (pa) pa.onchange = () => { db.ref('push/auto/cfg/off').set(!pa.checked).then(() => { P.auto.off = !pa.checked; }, (e) => alert('Not saved: ' + e.message)); };
     const keep = () => { d.type = $('pType').value; d.link = $('pLink').value; d.pic = $('pPic').value; d.title = $('pTitle').value; d.body = $('pBody').value; const l = document.getElementById('pLike'); if (l) d.like = l.value; d.classes = [...document.querySelectorAll('.pCls:checked')].map((x) => x.value); };
     ['pType', 'pLink', 'pPic'].forEach((id) => { $(id).onchange = () => { keep(); renderPush(); }; });
@@ -1172,7 +1206,9 @@
         $('pSend').disabled = false;
         if (!sent) { res.textContent = '⚠️ ' + (err || 'Not sent.'); return; }
         res.textContent = '✅ Sent' + (d.aud === 'sel' ? ' to ' + sent + ' phone' + (sent === 1 ? '' : 's') : '') + (failed ? ' · ' + failed + ' failed' : '');
-        const row = { at: Date.now(), type: d.type, title: base.title, body: base.body, link: d.link, image: base.image, aud: a.label, sent: d.aud === 'sel' ? sent : 'topic', failed };
+        const reach = d.aud === 'sel' ? sent : audCount(d);
+        const row = { at: Date.now(), type: d.type, title: base.title, body: base.body, link: d.link, image: base.image, aud: a.label, sent: d.aud === 'sel' ? sent : 'topic', failed, nid: pushNid(id) };
+        if (typeof reach === 'number') row.reach = reach;
         db.ref('pushlog/' + id).set(row).then(() => { P.log = P.log || {}; P.log[id] = row; d.title = ''; d.body = ''; renderPush(); }, () => {});
       });
     };

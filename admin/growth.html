@@ -187,7 +187,7 @@
   }
   function usage(days) {
     const ev = {}, ft = {};
-    days.forEach((k) => { const d = STATS[k] || {}; Object.keys(d.e || {}).forEach((n) => { ev[n] = (ev[n] || 0) + (+d.e[n] || 0); }); Object.keys(d.f || {}).forEach((n) => { if (/^(open|share|homework)-/.test(n)) return; ft[n] = (ft[n] || 0) + (+d.f[n] || 0); }); });
+    days.forEach((k) => { const d = STATS[k] || {}; Object.keys(d.e || {}).forEach((n) => { ev[n] = (ev[n] || 0) + (+d.e[n] || 0); }); Object.keys(d.f || {}).forEach((n) => { if (/^(open|share|homework|push)-/.test(n)) return; ft[n] = (ft[n] || 0) + (+d.f[n] || 0); }); });
     return { ev, ft, top: Object.keys(ft).sort((a, b) => ft[b] - ft[a]).slice(0, 8) };
   }
   function teacherCard(days, ev) {

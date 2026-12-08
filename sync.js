@@ -19,10 +19,10 @@
   'use strict';
   if (window.KQSync) return;
   // same list as profiles.js: keys kept for the whole device, never per child
-  var DEVICE = /^(kq_muted|kq_adCounter|kq_lastAdTime|kq_guest_session|kq_cached_auth|kq_dev.*|kq_app_config|kq_manifest_.*|kq_rating.*|kq_review_.*|kq_session|kq_profiles|kq_profile_active|kq_profile_data_.*|kq_story_autoplay|kq_lb_range|kq_lb_guests|kq_child_named|kq_profiles_hidden|kq_promise_seen|kq_ref_code|kq_ref_used|kq_push_off|kq_role|kq_role_asked|kq_teacher_codes|kq_teacher_name|kq_teacher_guide)$/;
+  var DEVICE = /^(kq_muted|kq_adCounter|kq_lastAdTime|kq_guest_session|kq_cached_auth|kq_dev.*|kq_app_config|kq_manifest_.*|kq_rating.*|kq_review_.*|kq_session|kq_profiles|kq_profile_active|kq_profile_data_.*|kq_story_autoplay|kq_lb_range|kq_lb_guests|kq_child_named|kq_profiles_hidden|kq_promise_seen|kq_ref_code|kq_ref_used|kq_push_off|kq_nid_.*|kq_role|kq_role_asked|kq_teacher_codes|kq_teacher_name|kq_teacher_guide)$/;
   // per child but not copied: the sync's own record, coins (own cloud copy), the name
   // (profiles.js), today's minutes, pictures, one-off flags of this device
-  var SKIP = /^(kq_sync_base|kq_wallet_.*|kq_nick|kq_today|kq_drawing.*|kq_colour_.*|kq_signing_out|kq_redirect.*|kq_task_active|kq_admin.*|kq_push_.*|kq_parent_ok|kq_force_gate)$/;
+  var SKIP = /^(kq_sync_base|kq_wallet_.*|kq_nick|kq_today|kq_drawing.*|kq_colour_.*|kq_signing_out|kq_redirect.*|kq_task_active|kq_admin.*|kq_push_.*|kq_nid_.*|kq_parent_ok|kq_force_gate)$/;
   var PREF = /^(kq_last_class|kq_mk_lvl_.*|kq_prefs|kq_time_limit|kq_piano_speed|kq_friends_off)$/;   // a choice, not a count
   var BASE = 'kq_sync_base', MAXV = 30000, MAXALL = 600000;
 

@@ -120,7 +120,7 @@
   // Festival events: visiting one of the season's picks ticks it (events.js)
   if (!window.KQFest) { loadScript(SELF_BASE + "../events.js?v=8b9740e2").catch(function () {}); }
   // Google accounts: the same progress on every device (sync.js)
-  if (!window.KQSync) { loadScript(SELF_BASE + "../sync.js?v=82ebff8e").catch(function () {}); }
+  if (!window.KQSync) { loadScript(SELF_BASE + "../sync.js?v=882a7485").catch(function () {}); }
   function prettify(id) {
     if (GAME_NAMES[id]) return GAME_NAMES[id];
     if (/^maths-/.test(id)) return prettify(id.slice(6)) + " · online";   // multiplayer/maths-duel
@@ -388,16 +388,35 @@
      no player key, no name, no device id. Each write adds exactly 1 (Firebase rules check it). */
   function statDay() { var d = new Date(srvNow()); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0"); }
   function logEvent(name, feature) {
-    if (!/^[a-z_]{3,30}$/.test(String(name))) return;
-    ready.then(function () {
+    if (!/^[a-z_]{3,30}$/.test(String(name))) return Promise.resolve();
+    return ready.then(function () {
       if (!db) return;
-      var day = statDay(), bump = function (path) { db.ref(path).transaction(function (v) { return (+v || 0) + 1; }).catch(function () {}); };
-      bump("stats/" + day + "/e/" + name);
+      var day = statDay(), bump = function (path) { return db.ref(path).transaction(function (v) { return (+v || 0) + 1; }).catch(function () {}); };
       var f = String(feature || "").toLowerCase().replace(/[^a-z0-9_-]+/g, "-").slice(0, 40);
-      if (f.length >= 2) bump("stats/" + day + "/f/" + f);
+      return Promise.all([bump("stats/" + day + "/e/" + name), f.length >= 2 ? bump("stats/" + day + "/f/" + f) : null]);
     }).catch(function () {});
   }
   window.KQEvents = { log: logEvent };
+  /* A tapped notification: its link carries #kqn.<id> (admin/push-lib.php), or app 1.0.18+ hands the id
+     over (Android.consumePushOpen / window.kqPushOpened). Counted once: stats/<day>/e/push_open and
+     stats/<day>/f/push-<id> (admin -> Notifications -> Sent shows the opens). */
+  function pushOpened(id) {
+    id = String(id || "").toLowerCase();
+    if (!/^[a-z0-9_-]{1,35}$/.test(id)) return Promise.resolve();
+    try { if (localStorage.getItem("kq_nid_" + id)) return Promise.resolve(); localStorage.setItem("kq_nid_" + id, "1"); } catch (e) {}
+    return logEvent("push_open", "push-" + id);
+  }
+  window.kqPushOpened = pushOpened;
+  // quiz-home.html#kqn.<id>[/<page>]: count, then go on to the page (after the count is saved, at most 2 s)
+  function pushHash() {
+    var m = /^#kqn\.([A-Za-z0-9_-]{1,35})(?:\/([A-Za-z0-9_\-\/.]+(?:\.html)?))?$/.exec(location.hash || "");
+    if (!m) return;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    var to = m[2] && !/\.\./.test(m[2]) ? m[2] : "", went = false, go = function () { if (!went && to) { went = true; location.replace((window.KQ_ROOT || "") + to); } };
+    pushOpened(m[1]).then(go, go); setTimeout(go, 2000);
+  }
+  pushHash(); window.addEventListener("hashchange", pushHash);
+  try { if (typeof Android !== "undefined" && Android && typeof Android.consumePushOpen === "function") { var po = Android.consumePushOpen(); if (po) pushOpened(po); } } catch (e) {}
   // one app_open per app session
   try { if (!sessionStorage.getItem("kq_open_logged")) { sessionStorage.setItem("kq_open_logged", "1"); logEvent("app_open", inAndroidApp() ? "open-app" : "open-web"); } } catch (e) {}
 

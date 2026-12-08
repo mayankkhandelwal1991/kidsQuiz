@@ -1072,7 +1072,10 @@
      that computer) sends it and writes the result back. */
   function pushDirect(action, body) {
     if (P.via === 'queue') return Promise.reject(new Error('queue'));
-    return fetch(P.api + (P.api.indexOf('?') >= 0 ? '&' : '?') + 'action=' + action, { method: body ? 'POST' : 'GET', headers: { 'X-Admin-Key': P.key, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined })
+    // give up after 10 s (an API address that no longer answers made Send hang on "Sending…" for minutes), then use the queue
+    const ac = typeof AbortController === 'function' ? new AbortController() : null, tm = ac ? setTimeout(() => ac.abort(), 10000) : 0;
+    return fetch(P.api + (P.api.indexOf('?') >= 0 ? '&' : '?') + 'action=' + action, { method: body ? 'POST' : 'GET', headers: { 'X-Admin-Key': P.key, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined, signal: ac ? ac.signal : undefined })
+      .finally(() => clearTimeout(tm))
       .then((r) => { if (!/json/.test(r.headers.get('content-type') || '')) throw new Error('no api'); return r.json(); })
       .catch((e) => { P.via = 'queue'; throw e; });
   }

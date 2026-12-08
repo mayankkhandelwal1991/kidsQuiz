@@ -760,7 +760,45 @@
   }
   // A finished quiz/game/paper/match ('complete') or leaving early ('quit').
   // finished quizzes / games / papers since the owl last spoke (guide-owl.js on home)
-  function countFinish() { try { localStorage.setItem("kq_owl_done", String((parseInt(localStorage.getItem("kq_owl_done"), 10) || 0) + 1)); } catch (e) {} funEarn(); }
+  function countFinish() { try { localStorage.setItem("kq_owl_done", String((parseInt(localStorage.getItem("kq_owl_done"), 10) || 0) + 1)); } catch (e) {} funEarn(); setTimeout(function () { askNameHere("finish"); }, 1800); }
+
+  /* A guest who has not given a name yet is asked on any page, not only home (which asks at
+     once): at the first finished quiz / game / story (on the result screen, never during play),
+     or after 25 s on a page that is not a game. "Later" asks again on a page 2 min on. Same
+     rules as home (quiz-shared.js kqAskName): one word, letters only. */
+  function askNameHere(why) {
+    try {
+      var u = currentUser();
+      if (!u || !u.isGuest || guestNick() || isBot() || window.top !== window || document.getElementById("kqNameBox")) return;
+      try { var ca = JSON.parse(localStorage.getItem("kq_cached_auth") || "null"); if (ca && ca.name && localStorage.getItem("kq_guest_session") !== "1") return; } catch (e) {}   // Google sign-in still loading
+      if (/(^|\/)(quiz-home|index)\.html$|\/$/.test(location.pathname) && typeof window.kqAskName === "function") return;   // home asks itself
+      if (/\/admin\//.test(location.pathname) || adQuiet) return;
+      if (why !== "finish" && /\/games\//.test(location.pathname)) return;   // games: only at the result screen
+      if (Date.now() - (+localStorage.getItem("kq_name_later") || 0) < 120000) return;
+    } catch (e) { return; }
+    var box = document.createElement("div"); box.id = "kqNameBox";
+    box.style.cssText = 'position:fixed;inset:0;z-index:2147483646;background:rgba(15,10,40,.6);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Baloo 2",system-ui,sans-serif';
+    box.innerHTML = '<form style="background:#fff;color:#1e1b4b;border-radius:26px;padding:22px 18px 18px;width:100%;max-width:360px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center">' +
+      '<div style="font-size:42px;line-height:1">🧒</div><div style="font-size:20px;font-weight:900;margin:8px 0 2px">' + (why === "finish" ? "Well done! What’s your name?" : "What’s your name?") + '</div>' +
+      '<div style="font-size:13px;color:#6b7280;font-weight:700;margin-bottom:14px">Just your first name or a nickname. It shows on the leaderboard 🏆</div>' +
+      '<input name="nm" maxlength="12" autocomplete="nickname" placeholder="Type your name" style="width:100%;box-sizing:border-box;border:2px solid #ddd6fe;border-radius:14px;padding:12px 14px;font-size:17px;font-weight:800;color:#1e1b4b;outline:none;text-align:center;font-family:inherit">' +
+      '<div data-err style="color:#dc2626;font-size:12px;font-weight:800;min-height:16px;margin-top:6px"></div>' +
+      '<div style="display:flex;gap:8px;margin-top:4px"><button type="button" data-later style="flex:1;border:none;border-radius:14px;padding:12px;font-size:15px;font-weight:900;background:#f1f0fb;color:#4c1d95;cursor:pointer;font-family:inherit">Later</button>' +
+      '<button type="submit" style="flex:2;border:none;border-radius:14px;padding:12px;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(135deg,#7c3aed,#4f46e5);box-shadow:0 4px 0 #3730a3;cursor:pointer;font-family:inherit">Let’s go! 🚀</button></div></form>';
+    document.body.appendChild(box);
+    var form = box.querySelector("form"), input = box.querySelector("input"), err = box.querySelector("[data-err]");
+    setTimeout(function () { try { input.focus(); } catch (e) {} }, 50);
+    box.querySelector("[data-later]").onclick = function () { try { localStorage.setItem("kq_name_later", String(Date.now())); } catch (e) {} box.remove(); logEvent("name_later"); };
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = input.value.replace(/\s+/g, " ").trim();
+      if (v.length < 2) { err.textContent = "Please type at least 2 letters"; input.focus(); return; }
+      if (/[0-9@]/.test(v) || /\s/.test(v) || /[^\p{L}\p{M}'-]/u.test(v)) { err.textContent = "Only your first name or a nickname, letters only"; input.focus(); return; }
+      window.KQ.setNick(v.slice(0, 12)); box.remove(); logEvent("name_given", "name-" + (why === "finish" ? "finish" : "page"));
+      sesPushedSoon();
+    });
+  }
+  setTimeout(function () { askNameHere("page"); }, 25000);
   /* My fun corner (fun.js / fun.html): every finished quiz, game, story or activity gives
      1 sticker pack + 1 pet food, at most 8 a day; the first one of the day opens the wheel.
      Several calls for one finish (a page that reports twice) within 20 s count once. */

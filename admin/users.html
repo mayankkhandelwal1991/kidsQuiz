@@ -236,12 +236,13 @@
   // Visits from before the app version was recorded (about Nov 2026) are 'old' (not known).
   const platOf = (p) => (p.sessions.some((x) => x.app && x.app !== 'web') || (p.app && p.app !== 'web') ? 'app' : p.sessions.some((x) => x.app === 'web') || p.app === 'web' ? 'web' : 'old');
   let PLAT = (() => { try { return localStorage.getItem('kq_admin_plat') || 'all'; } catch (e) { return 'all'; } })();
+  if (PLAT === 'old') PLAT = 'all';   // "Older, not known" was removed (those players were deleted on 2026-12-08)
   function applyPlat() { PLAYERS = PLAT === 'all' ? ALLP : ALLP.filter((p) => p.plat === PLAT); }
   // The section comes from the URL hash (#dash #players #coins #app #tools), so the
   // common admin header (admin-nav.js) switches it without reloading.
   const TAB_IDS = ['dash', 'players', 'ads', 'ret', 'coins', 'app', 'tools', 'push'];
   const tabFromHash = () => { const h = (location.hash || '').slice(1); return TAB_IDS.indexOf(h) !== -1 ? h : 'dash'; };
-  const S = { q: '', type: 'all', sort: 'last', sel: new Set(), tab: tabFromHash(), range: 30, cc: 'all', app: 'all', fam: true, dBy: 'last', dFrom: '', dTo: '',
+  const S = { q: '', type: 'all', sort: 'last', sel: new Set(), tab: tabFromHash(), range: 30, back: 0, cc: 'all', app: 'all', fam: true, dBy: 'last', dFrom: '', dTo: '',
     aQ: '', aType: 'all', aCoin: 'all', aSort: 'req', aOnly: true, rSrc: 'players', rType: 'all', rGroup: 'day', rMode: 'p', rMax: 30 };
   // Children added on one Google account play as "<uid>_c<code>" (profiles.js); the
   // child who first used the account keeps the plain uid. famOf() gives the account uid.
@@ -379,7 +380,7 @@
     if (['dash', 'players', 'ads', 'ret'].indexOf(S.tab) < 0) return '';
     const n = (v) => ALLP.filter((p) => p.plat === v).length;
     return '<div class="tools" style="margin-bottom:8px"><span class="muted" style="font-size:13px">Show data of</span><div class="seg">' +
-      [['all', '🌍 All (' + ALLP.length + ')'], ['app', '📱 App (' + n('app') + ')'], ['web', '🌐 Website (' + n('web') + ')'], ['old', '🕰 Older, not known (' + n('old') + ')']].map(([v, l]) =>
+      [['all', '🌍 All (' + ALLP.length + ')'], ['app', '📱 App (' + n('app') + ')'], ['web', '🌐 Website (' + n('web') + ')']].map(([v, l]) =>
         '<button data-plat="' + v + '" class="' + (PLAT === v ? 'on' : '') + '">' + l + '</button>').join('') + '</div></div>';
   }
   function oldTabsHtml() {
@@ -409,19 +410,23 @@
   const prettyGame = (id) => String(id || '').replace(/__p(\d+)$/, ' · paper $1').replace(/__/g, ' · ').replace(/_/g, ' ');
 
   function dashData() {
+    // S.range days ending S.back days ago (Today = 1/0, Yesterday = 1/1); one day is shown by hour
     const n = S.range, today0 = new Date(); today0.setHours(0, 0, 0, 0);
-    const start = today0.getTime() - (n - 1) * DAY, pStart = start - n * DAY;
+    const start = today0.getTime() - (n - 1 + S.back) * DAY, end = start + n * DAY, pStart = start - n * DAY, byHour = n === 1;
     const days = [], idx = {};
-    for (let i = 0; i < n; i++) { const t = start + i * DAY; idx[dayKey(t)] = i; days.push({ t, active: new Set(), fresh: new Set(), plays: { quiz: 0, single: 0, multi: 0, olympiad: 0 }, secs: 0 }); }
-    const at = (t) => (t >= start ? idx[dayKey(t)] : undefined);
+    const mk = (t) => ({ t, active: new Set(), fresh: new Set(), plays: { quiz: 0, single: 0, multi: 0, olympiad: 0 }, secs: 0 });
+    if (byHour) for (let i = 0; i < 24; i++) days.push(mk(start + i * 3600000));
+    else for (let i = 0; i < n; i++) { const t = start + i * DAY; idx[dayKey(t)] = i; days.push(mk(t)); }
+    const at = (t) => (t >= start && t < end ? (byHour ? new Date(t).getHours() : idx[dayKey(t)]) : undefined);
     const hours = new Array(24).fill(0), games = new Map(), activeAll = new Set(), sections = { quiz: 0, single: 0, multi: 0, olympiad: 0 };
     // the same numbers for the period just before (for ▲ / ▼)
     const prev = { active: new Set(), fresh: 0, plays: 0, secs: 0 };
     const inPrev = (t) => t >= pStart && t < start;
     let plays = 0, secs = 0, fresh = 0;
     PLAYERS.forEach((p) => {
-      if (p.first >= start) fresh++; else if (inPrev(p.first)) prev.fresh++;
-      const mark = (i) => { days[i].active.add(p.key); activeAll.add(p.key); if (p.first && dayKey(p.first) === dayKey(days[i].t)) days[i].fresh.add(p.key); };
+      if (p.first >= start && p.first < end) fresh++; else if (inPrev(p.first)) prev.fresh++;
+      const fi = p.first ? at(p.first) : undefined;
+      const mark = (i) => { days[i].active.add(p.key); activeAll.add(p.key); if (fi === i) days[i].fresh.add(p.key); };
       p.sessions.forEach((x) => {
         if (x.clock) return;
         if (inPrev(x.start)) { prev.active.add(p.key); prev.secs += x.dur || 0; return; }
@@ -441,9 +446,9 @@
     let back = 0, backOf = 0;
     activeAll.forEach((key) => {
       const ds = days.map((d, i) => d.active.has(key) ? i : -1).filter((i) => i >= 0);
-      if (ds[0] < n - 1) { backOf++; if (ds.length > 1) back++; }
+      if (!byHour && ds[0] < n - 1) { backOf++; if (ds.length > 1) back++; }
     });
-    return { days, hours, plays, secs, fresh, activeAll, start, prev, sections, back, backOf, top: [...games.values()].sort((a, b) => b.n - a.n).slice(0, 8) };
+    return { byHour, days, hours, plays, secs, fresh, activeAll, start, prev, sections, back, backOf, top: [...games.values()].sort((a, b) => b.n - a.n).slice(0, 8) };
   }
 
   const tip = (() => { let el = null; return {
@@ -500,10 +505,12 @@
 
   function renderDash() {
     const D = dashData(), n = S.range;
-    const lab = D.days.map((d) => dayLabel(d.t)), full = D.days.map((d) => new Date(d.t).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' }));
+    const hr12 = (x) => ((x % 12) || 12) + (x < 12 ? 'a' : 'p');
+    const lab = D.days.map((d, i) => D.byHour ? hr12(i) : dayLabel(d.t)), full = D.days.map((d, i) => D.byHour ? String(i).padStart(2, '0') + ':00–' + String(i).padStart(2, '0') + ':59' : new Date(d.t).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' }));
     const google = PLAYERS.filter((p) => !p.guest).length;
     const today = D.days[D.days.length - 1];
-    const rangeTxt = 'last ' + n + ' days', prevTxt = 'the ' + n + ' days before';
+    const RANGES = [['Today', 1, 0], ['Yesterday', 1, 1], ['7 days', 7, 0], ['15 days', 15, 0], ['30 days', 30, 0], ['90 days', 90, 0]];
+    const rangeTxt = n === 1 ? (S.back ? 'yesterday' : 'today') : 'last ' + n + ' days', prevTxt = n === 1 ? (S.back ? 'the day before' : 'yesterday') : 'the ' + n + ' days before';
     const perAct = (s2, a) => a ? s2 / a : 0;
     // change against the period before: ▲ green / ▼ red, "new" when there was nothing before
     const chg = (now, before, fmt) => {
@@ -515,14 +522,14 @@
     const act = D.activeAll.size, avg = perAct(D.secs, act), pAvg = perAct(D.prev.secs, D.prev.active.size);
     const returning = act - D.days.reduce((s2, d) => s2 + d.fresh.size, 0);
     let h = tabsHtml() +
-      '<div class="tools"><div class="seg">' + [7, 30, 90].map((r) => '<button data-range="' + r + '" class="' + (n === r ? 'on' : '') + '">' + r + ' days</button>').join('') + '</div>' +
+      '<div class="tools"><div class="seg">' + RANGES.map(([l, r, b]) => '<button data-range="' + r + '" data-back="' + b + '" class="' + (n === r && S.back === b ? 'on' : '') + '">' + l + '</button>').join('') + '</div>' +
       '<button id="reload">↻ Refresh</button><span class="muted" style="font-size:13px">Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' · ▲▼ = compared with ' + esc(prevTxt) + '</span></div>' +
       '<div class="kpis">' +
-        k(fmtNum(act), 'Active players', chg(act, D.prev.active.size), fmtNum(today.active.size) + ' today · ' + fmtNum(Math.max(0, returning)) + ' came before') +
+        k(fmtNum(act), 'Active players', chg(act, D.prev.active.size), (n > 1 && !S.back ? fmtNum(today.active.size) + ' today · ' : '') + fmtNum(Math.max(0, returning)) + ' came before') +
         k(fmtNum(D.fresh), 'New players', chg(D.fresh, D.prev.fresh), fmtNum(PLAYERS.length) + ' players in all (' + google + ' Google)') +
         k(fmtNum(D.plays), 'Plays finished', chg(D.plays, D.prev.plays), act ? (D.plays / act).toFixed(1) + ' per player' : '') +
         k(avg ? fmtDur(avg) : '—', 'Time per player', chg(Math.round(avg), Math.round(pAvg), fmtDur), fmtDur(D.secs) + ' in all') +
-        k(D.backOf ? Math.round(D.back / D.backOf * 100) + '%' : '—', 'Came back', '', D.backOf ? D.back + ' of ' + D.backOf + ' played again on a later day' : '') +
+        (D.byHour ? '' : k(D.backOf ? Math.round(D.back / D.backOf * 100) + '%' : '—', 'Came back', '', D.backOf ? D.back + ' of ' + D.backOf + ' played again on a later day' : '')) +
       '</div>';
 
     // in plain words: the few things worth knowing
@@ -530,32 +537,34 @@
     const topSec = SEC.slice().sort((a, b) => D.sections[b[0]] - D.sections[a[0]])[0];
     const bestDay = D.days.reduce((m, d) => d.active.size > m.active.size ? d : m, D.days[0]);
     const say = [];
-    if (D.prev.active.size) { const pc = Math.round((act - D.prev.active.size) / D.prev.active.size * 100); say.push((pc >= 0 ? '📈 ' : '📉 ') + fmtNum(act) + ' children played in the ' + rangeTxt + ', ' + (pc >= 0 ? pc + '% more' : -pc + '% fewer') + ' than ' + prevTxt + '.'); }
-    else say.push('👦 ' + fmtNum(act) + ' children played in the ' + rangeTxt + '.');
+    const inTxt = n === 1 ? rangeTxt : 'in the ' + rangeTxt;
+    if (D.prev.active.size) { const pc = Math.round((act - D.prev.active.size) / D.prev.active.size * 100); say.push((pc >= 0 ? '📈 ' : '📉 ') + fmtNum(act) + ' children played ' + inTxt + ', ' + (pc >= 0 ? pc + '% more' : -pc + '% fewer') + ' than ' + prevTxt + '.'); }
+    else say.push('👦 ' + fmtNum(act) + ' children played ' + inTxt + '.');
     if (D.top[0]) say.push('🏆 Most played: <b>' + esc(D.top[0].name) + '</b> (' + D.top[0].n + ' plays by ' + D.top[0].players.size + ' players). Most plays are in <b>' + esc(topSec[1]) + '</b>.');
-    if (D.hours.some((x) => x)) say.push('⏰ Busiest time: <b>' + hr(busiest) + '–' + hr((busiest + 1) % 24) + '</b>. Best day: <b>' + esc(new Date(bestDay.t).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })) + '</b> (' + bestDay.active.size + ' players).');
+    if (D.hours.some((x) => x)) say.push('⏰ Busiest time: <b>' + hr(busiest) + '–' + hr((busiest + 1) % 24) + '</b>' + (D.byHour ? '.' : '. Best day: <b>' + esc(new Date(bestDay.t).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })) + '</b> (' + bestDay.active.size + ' players).'));
     if (D.backOf) say.push('🔁 ' + Math.round(D.back / D.backOf * 100) + '% of players came back on another day' + (D.back / D.backOf < 0.3 ? ' — low: reminders and the daily streak help here.' : '.'));
     h += '<div class="chart" style="margin-bottom:14px"><h3>In short</h3><ul class="say">' + say.map((x) => '<li>' + x + '</li>').join('') + '</ul></div>';
 
-    const cActive = { title: 'Players per day', sub: 'New players and players who came before', labels: lab, full, wide: true,
+    const per = D.byHour ? 'per hour' : 'per day', xName = D.byHour ? 'Hour' : 'Day';
+    const cActive = { xName, title: 'Players ' + per, sub: 'New players and players who came before', labels: lab, full, wide: true,
       series: [{ name: 'Came before', color: '--s-quiz', values: D.days.map((d) => d.active.size - d.fresh.size) }, { name: 'New', color: '--s-multi', values: D.days.map((d) => d.fresh.size) }] };
-    const cPlays = { title: 'Plays per day', sub: 'Finished quizzes, games, papers and matches, by section', labels: lab, full, wide: true,
+    const cPlays = { xName, title: 'Plays ' + per, sub: 'Finished quizzes, games, papers and matches, by section', labels: lab, full, wide: true,
       series: SEC.map(([c, nme]) => ({ name: nme, color: '--s-' + c, values: D.days.map((d) => d.plays[c]) })) };
     const cHour = { title: 'When kids play', sub: 'Visits by hour of day (your time), ' + rangeTxt, xName: 'Hour',
       labels: D.hours.map((_, i) => (i % 12 || 12) + (i < 12 ? 'a' : 'p')), full: D.hours.map((_, i) => String(i).padStart(2, '0') + ':00–' + String(i).padStart(2, '0') + ':59'),
       series: [{ name: 'Visits', color: '--s-one', values: D.hours }] };
-    const cTime = { title: 'Time played per day', sub: 'Active minutes in the app / website', labels: lab, full, fmt: (v) => fmtDur(v), series: [{ name: 'Time played', color: '--s-one', values: D.days.map((d) => d.secs) }] };
+    const cTime = { xName, title: 'Time played ' + per, sub: 'Active minutes in the app / website', labels: lab, full, fmt: (v) => fmtDur(v), series: [{ name: 'Time played', color: '--s-one', values: D.days.map((d) => d.secs) }] };
 
     const hbars = (rows, max, color) => rows.map((r) => '<div class="hbar" title="' + esc(r.tip || '') + '"><span class="lab">' + r.label + '</span>' +
       '<span><span class="tr" style="display:block;width:' + Math.max(1, r.v / max * 100) + '%;background:var(' + (r.color || color || '--s-one') + ')"></span></span><span class="v">' + r.v + '</span></div>').join('');
     const catName = Object.fromEntries(SEC);
-    const topCard = '<div class="chart"><h3>Most played</h3><div class="sub">Top ' + D.top.length + ', ' + rangeTxt + '</div>' +
+    const topCard = '<div class="chart' + (D.byHour ? ' wide' : '') + '"><h3>Most played</h3><div class="sub">Top ' + D.top.length + ', ' + rangeTxt + '</div>' +
       '<div class="legend">' + SEC.map(([c, nme]) => '<span><i style="background:var(--s-' + c + ')"></i>' + nme + '</span>').join('') + '</div>' +
       (D.top.length ? hbars(D.top.map((g) => ({ label: esc(g.name), v: g.n, tip: g.name + ' — ' + g.n + ' plays by ' + g.players.size + ' players', color: '--s-' + (catName[g.cat] ? g.cat : 'one') })), D.top[0].n) : '<p class="muted">No plays in this range yet.</p>') +
       '<details><summary>Show table</summary><table><thead><tr><th>Game / quiz</th><th>Section</th><th class="num">Plays</th><th class="num">Players</th></tr></thead><tbody>' +
       D.top.map((g) => '<tr><td>' + esc(g.name) + '</td><td>' + esc(catName[g.cat] || g.cat) + '</td><td class="num">' + g.n + '</td><td class="num">' + g.players.size + '</td></tr>').join('') + '</tbody></table></details></div>';
 
-    h += '<div class="charts">' + barChart('cA', cActive) + barChart('cP', cPlays) + topCard + barChart('cH', cHour) + '</div>';
+    h += '<div class="charts">' + barChart('cA', cActive) + barChart('cP', cPlays) + topCard + (D.byHour ? '' : barChart('cH', cHour)) + '</div>';
 
     // less often needed: folded away
     const byCc = new Map(); PLAYERS.forEach((p) => { const o = byCc.get(p.cc || '') || { all: 0, act: 0 }; o.all++; if (D.activeAll.has(p.key)) o.act++; byCc.set(p.cc || '', o); });
@@ -574,7 +583,7 @@
       box('Phones', 'Active players by phone brand', bRows.map((r) => ({ label: esc(r[0]), v: r[1] }))) +
       '</div></details>';
     $app.innerHTML = h; bindTabs();
-    $app.querySelectorAll('[data-range]').forEach((b) => b.onclick = () => { S.range = +b.dataset.range; render(); });
+    $app.querySelectorAll('[data-range]').forEach((b) => b.onclick = () => { S.range = +b.dataset.range; S.back = +b.dataset.back; render(); });
     document.getElementById('reload').onclick = load;
     document.getElementById('dMore').ontoggle = (e) => { S.dashMore = e.target.open; };
     [['cA', cActive], ['cP', cPlays], ['cH', cHour], ['cT', cTime]].forEach(([i, c]) => bindChart(i, c));
@@ -970,7 +979,6 @@
       '<select id="rMax" aria-label="Days">' + [7, 14, 30].map((v) => '<option value="' + v + '"' + (S.rMax === v ? ' selected' : '') + '>Up to D' + v + '</option>').join('') + '</select>' +
       '<button id="rCsv">⬇ CSV</button><button id="reload">↻ Refresh</button></div>';
     if (S.rSrc === 'devices' && GROWTH === false) h += '<div class="card"><p class="err">Can\'t read growth/d — publish the growth rule (admin/README-admin.md → Growth tracker).</p></div>';
-    if (S.rSrc === 'devices' && PLAT === 'old') h += '<p class="muted">Devices are only App or Website; “Older, not known” shows none.</p>';
     const fp = (v) => v == null ? '—' : (Math.round(v * 10) / 10) + '%';
     h += '<div class="kpis">' + k(fmtNum(tot.n), 'New ' + word, 'started in this range') + [1, 2, 3, 7, 14, 30].filter((i) => i <= MAX).map((i) => k(fp(r(i)), 'Day ' + i, tot.el[i] ? tot.ret[i] + ' of ' + tot.el[i] : 'not reached yet')).join('') + '</div>';
     const curve = { title: 'Came back on day N', sub: '% of new ' + word + ' active on that day after their start (all start days in the range together)', xName: 'Day', labels: Array.from({ length: MAX }, (_, i) => 'D' + (i + 1)),

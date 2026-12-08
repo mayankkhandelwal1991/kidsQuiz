@@ -1,0 +1,30 @@
+# Send the notifications the admin console queued (Admin -> Notifications, opened from GitHub Pages
+# or a phone). Runs admin/push-worker.php every 5 minutes with the FIREBASE_SA_JSON secret, so
+# queued notifications go out even when the home computer is off. GitHub often starts scheduled
+# runs late, so expect 5-15 minutes. Queued notifications older than an hour are never sent.
+name: Send queued notifications
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:          # Actions tab -> "Run workflow": send the queue now
+
+permissions:
+  contents: read
+
+concurrency:
+  group: push-queue
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: admin
+      - name: Send the queue
+        env:
+          FIREBASE_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: php admin/push-worker.php

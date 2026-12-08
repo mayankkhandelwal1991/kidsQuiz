@@ -351,5 +351,6 @@ crontab -e
 ```
 
 (`mkdir -p ~/logs` once.) Admin → Notifications shows "⏳ Not sent yet" when something waits,
-and refuses to queue while the sender is not running. Queued notifications older than an hour
-are never sent.
+and refuses to queue only if no sender has ever run (once GitHub or the computer has run it, it
+always queues, because GitHub's schedule can be an hour late). Queued notifications older than
+2 hours are never sent.

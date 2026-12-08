@@ -1054,7 +1054,7 @@
       // the sender: cron on the computer (every minute) or GitHub Actions push-queue.yml (every ~5 min, often later)
       const w = s.val(), age = w && w.at ? Date.now() - w.at : Infinity, gh = w && w.via === 'github';
       return age < (gh ? 40 : 3) * 60000 ? { ok: true, project: w.project, via: 'queue', gh }
-        : { ok: false, error: w && w.at ? 'The sender last ran ' + Math.round(age / 60000) + ' min ago (' + (gh ? 'GitHub Actions: is “Send queued notifications” switched on?' : 'is the computer on?') + ')' : 'The sender is not running yet (GitHub Actions push-queue.yml, or cron: admin/push-worker.php).' };
+        : { ok: false, seen: !!(w && w.at), gh, error: w && w.at ? 'The sender last ran ' + Math.round(age / 60000) + ' min ago (' + (gh ? 'GitHub Actions: is “Send queued notifications” switched on?' : 'is the computer on?') + ')' : 'The sender is not running yet (GitHub Actions push-queue.yml, or cron: admin/push-worker.php).' };
     }, (e) => ({ ok: false, error: 'Cannot read push/worker: ' + e.message }));
   }
   function pushQueue(body) {
@@ -1062,12 +1062,14 @@
     return ref.set({ in: body, at: firebase.database.ServerValue.TIMESTAMP }).then(() => new Promise((done) => {
       let timer = null;
       const h = ref.child('res').on('value', (s) => { const r = s.val(); if (r && !r.busy) { ref.child('res').off('value', h); clearTimeout(timer); done(r); } });
-      timer = setTimeout(() => { ref.child('res').off('value', h); done({ ok: false, error: '⏳ Queued. ' + (P.worker && P.worker.gh ? 'GitHub sends the queue every 5–15 minutes' : 'The sender has not taken it yet') + ', so it will show in 📜 Sent when it has gone (not after an hour).' }); }, 90000);
+      timer = setTimeout(() => { ref.child('res').off('value', h); done({ ok: false, error: '⏳ Queued. ' + (P.worker && P.worker.gh ? 'GitHub sends the queue every 5–15 minutes (sometimes later; Actions → “Send queued notifications” → Run workflow sends it now)' : 'The sender has not taken it yet') + ', so it will show in 📜 Sent when it has gone (not after 2 hours).' }); }, 90000);
     }), (e) => ({ ok: false, error: 'Cannot queue it: ' + e.message }));
   }
   function pushApi(action, body) {
     return pushDirect(action, body).catch(() => action === 'pushstatus' ? workerState() : action === 'push'
-      ? workerState().then((w) => { P.worker = w; return w.ok ? pushQueue(body) : { ok: false, error: 'Not sent. This page is not on your computer, so it sends through the computer, but ' + w.error.charAt(0).toLowerCase() + w.error.slice(1) + ' Open the admin on the computer (http://localhost/…/admin/users.html) or start the sender: see admin/README-admin.md → push queue.' }; })
+      // queue it whenever a sender has ever run: GitHub's every-5-minutes schedule is often late
+      // (sometimes an hour, especially in its first hours), and refusing lost the notification
+      ? workerState().then((w) => { P.worker = w; return w.ok || w.seen ? pushQueue(body) : { ok: false, error: 'Not sent. This page is not on your computer, so it sends through the computer, but ' + w.error.charAt(0).toLowerCase() + w.error.slice(1) + ' Open the admin on the computer (http://localhost/…/admin/users.html) or start the sender: see admin/README-admin.md → push queue.' }; })
       : { ok: false, error: 'Not available here.' });
   }
   function audienceOf(d) {
@@ -1165,9 +1167,9 @@
           return esc(k) + ' → ' + (AU.log[k].busy ? 'sending…' : esc(AU.log[k].sent) + ' sent' + (AU.log[k].failed ? ', ' + esc(AU.log[k].failed) + ' failed' : '') + (Date.parse(k.slice(0, 10)) >= OPEN_FROM - 864e5 ? ' · <b>' + op + ' opened</b>' : '')); }).join(' · ') || 'none yet') + '</p>') + '</div>';
     const logAll = P.log ? Object.keys(P.log).map((k) => Object.assign({ id: k }, P.log[k])).sort((a, b) => (b.at || 0) - (a.at || 0)) : [];
     const log = logAll.filter((x) => !/^auto-/.test(x.id)).slice(0, 40);   // yours; the daily automatic ones are in ⏰ above
-    const waiting = Object.entries(P.queue || {}).filter(([, q]) => q && !q.res && q.in).map(([k, q]) => ({ k, at: q.at || 0, t: q.in.title || '', old: Date.now() - (q.at || 0) > 3600000 })).sort((a, b) => b.at - a.at);
+    const waiting = Object.entries(P.queue || {}).filter(([, q]) => q && !q.res && q.in).map(([k, q]) => ({ k, at: q.at || 0, t: q.in.title || '', old: Date.now() - (q.at || 0) > 7200000 })).sort((a, b) => b.at - a.at);
     if (waiting.length) h += '<div class="tool" style="border-color:#f59e0b"><h3>⏳ Not sent yet (' + waiting.length + ')</h3><p class="muted" style="font-size:13px;margin:0 0 6px">These are waiting for the sender on your computer (admin/push-worker.php), which ' + (P.worker && P.worker.ok ? 'is running' : 'is <b>not running</b>') + '. ' +
-      'Notifications waiting more than an hour are not sent any more.</p>' + waiting.map((w) => '<div>' + (w.old ? '❌' : '⏳') + ' <span class="muted">' + esc(fmtDate(w.at)) + '</span> ' + esc(w.t) + (w.old ? ' <span class="muted">(too old, will not be sent)</span>' : '') + '</div>').join('') +
+      'Notifications waiting more than 2 hours are not sent any more.</p>' + waiting.map((w) => '<div>' + (w.old ? '❌' : '⏳') + ' <span class="muted">' + esc(fmtDate(w.at)) + '</span> ' + esc(w.t) + (w.old ? ' <span class="muted">(too old, will not be sent)</span>' : '') + '</div>').join('') +
       '<button class="mini" id="qClear" style="margin-top:8px">Remove the old ones</button></div>';
     const OP = P.opens || { by: {}, days: {} }, opensOf = (x) => x.at >= OPEN_FROM ? (OP.by[x.nid || pushNid(x.id)] || 0) : null;
     const reachOf = (x) => typeof x.reach === 'number' ? x.reach : (typeof x.sent === 'number' ? x.sent : null);
@@ -1190,7 +1192,7 @@
     $app.innerHTML = h; bindTabs();
     if (P.opens && !P.opens.err) bindChart('cOpen', cOpen);
     if (P.worker === undefined) { P.worker = null; workerState().then((w) => { P.worker = w; }); }
-    const qc = document.getElementById('qClear'); if (qc) qc.onclick = () => { const up = {}; Object.entries(P.queue || {}).forEach(([k, q]) => { if (q && !q.res && Date.now() - (q.at || 0) > 3600000) up['push/queue/' + k] = null; }); db.ref().update(up).then(() => { loadPushLog(); toast('Removed'); }, (e) => toast(e.message)); };
+    const qc = document.getElementById('qClear'); if (qc) qc.onclick = () => { const up = {}; Object.entries(P.queue || {}).forEach(([k, q]) => { if (q && !q.res && Date.now() - (q.at || 0) > 7200000) up['push/queue/' + k] = null; }); db.ref().update(up).then(() => { loadPushLog(); toast('Removed'); }, (e) => toast(e.message)); };
     const pa = document.getElementById('pAuto'); if (pa) pa.onchange = () => { db.ref('push/auto/cfg/off').set(!pa.checked).then(() => { P.auto.off = !pa.checked; }, (e) => alert('Not saved: ' + e.message)); };
     const keep = () => { d.type = $('pType').value; d.link = $('pLink').value; d.pic = $('pPic').value; d.title = $('pTitle').value; d.body = $('pBody').value; const l = document.getElementById('pLike'); if (l) d.like = l.value; d.classes = [...document.querySelectorAll('.pCls:checked')].map((x) => x.value); };
     ['pType', 'pLink', 'pPic'].forEach((id) => { $(id).onchange = () => { keep(); renderPush(); }; });

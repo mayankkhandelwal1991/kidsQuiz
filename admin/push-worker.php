@@ -51,7 +51,7 @@ try {
             if (($job['at'] ?? 0) < $now - 86400000) db('DELETE', 'push/queue/' . $id, $dbTok);
             continue;
         }
-        if (($job['at'] ?? 0) < $now - 3600000) { db('PATCH', 'push/queue/' . $id, $dbTok, ['res' => ['ok' => false, 'error' => 'Too old (over an hour) - not sent.']]); continue; }
+        if (($job['at'] ?? 0) < $now - 7200000) { db('PATCH', 'push/queue/' . $id, $dbTok, ['res' => ['ok' => false, 'error' => 'Too old (over 2 hours) - not sent.']]); continue; }
         // claim it first, so a slow send is never sent twice
         db('PATCH', 'push/queue/' . $id, $dbTok, ['res' => ['ok' => false, 'busy' => true]]);
         try { [$res] = push_send((array)($job['in'] ?? [])); }

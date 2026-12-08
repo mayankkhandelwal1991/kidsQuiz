@@ -373,7 +373,10 @@
     const by = { last: (a, b) => b.last - a.last, points: (a, b) => b.points - a.points, plays: (a, b) => b.attempts.length - a.attempts.length,
       time: (a, b) => b.time - a.time, name: (a, b) => a.name.localeCompare(b.name), first: (a, b) => b.first - a.first,
       country: (a, b) => ccName(a.cc).localeCompare(ccName(b.cc)) || b.last - a.last,
-      coins: (a, b) => (b.coins || 0) - (a.coins || 0) }[S.sort];
+      coins: (a, b) => (b.coins || 0) - (a.coins || 0),
+      nsent: (a, b) => pushCounts(b).sent - pushCounts(a).sent || pushCounts(b).opened - pushCounts(a).opened || b.last - a.last,
+      nopen: (a, b) => pushCounts(b).opened - pushCounts(a).opened || pushCounts(b).sent - pushCounts(a).sent || b.last - a.last,
+      nrate: (a, b) => { const r = (x) => { const c = pushCounts(x); return c.sent ? c.opened / c.sent : -1; }; return r(b) - r(a) || pushCounts(b).sent - pushCounts(a).sent; } }[S.sort] || ((a, b) => b.last - a.last);
     list.sort(by);
     if (!S.fam) return list;
     // keep each family together, placed where its best-ranked child is
@@ -1254,11 +1257,14 @@
         kp(fmtNum(rOpen), 'Opened', 'children who tapped') + kp(rSent ? pct(rOpen, rSent) : '—', 'Open rate', 'opened ÷ phones · good: 5–10%+') + kp(fmtNum(autoOpen), 'Daily automatic opened', 'last 40 days') + '</div>' +
       '<div class="charts" style="grid-template-columns:1fr">' + barChart('cOpen', cOpen) + '</div>' +
       '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Opens are counted from 8 Dec 2026, once per phone. How many saw a notification is not known: Android shows it and Google does not tell the app.</p>') + '</div>';
-    h += '<div class="tool"><h3>📜 Sent</h3>' + (log.length ? '<div style="overflow-x:auto"><table><thead><tr><th>When</th><th>Notification</th><th>To</th><th class="num" title="Phones it was sent to">Sent to (phones)</th><th class="num">Opened</th><th class="num">Open rate</th></tr></thead><tbody>' + log.map((x) => { const o = opensOf(x), r = reachOf(x);
+    h += '<div class="tool"><h3>📜 Sent</h3>' + (log.length ? '<div style="overflow-x:auto"><table><thead><tr><th>When</th><th>Notification</th><th>To</th><th class="num" title="Phones it was sent to">Sent to (phones)</th><th class="num">Opened</th><th class="num">Open rate</th><th></th></tr></thead><tbody>' + log.map((x) => { const o = opensOf(x), r = reachOf(x);
       return '<tr><td class="muted" style="white-space:nowrap">' + esc(fmtDate(x.at)) + '</td><td>' + (x.image ? '🖼 ' : '') + '<b>' + esc((PUSH_TYPES.find((t) => t[0] === x.type) || ['', ''])[1] + ' ' + x.title) + '</b><br><span class="muted">' + esc(x.body) + '</span>' + (x.link ? '<br><span class="muted" style="font-size:12px">→ ' + esc(x.link) + '</span>' : '') + '</td><td>' + esc(x.aud) + '</td>' +
-        '<td class="num">' + (r == null ? '<span class="muted">topic</span>' : fmtNum(r)) + (x.failed ? ' <span class="muted">(' + esc(x.failed) + ' failed)</span>' : '') + '</td><td class="num">' + (o == null ? '<span class="muted" title="Opens are counted from 8 Dec 2026">—</span>' : '<b>' + o + '</b>') + '</td><td class="num">' + (o != null && r ? pct(o, r) : '—') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="muted">Nothing sent yet.</p>') + '</div>';
+        '<td class="num">' + (r == null ? '<span class="muted">topic</span>' : fmtNum(r)) + (x.failed ? ' <span class="muted">(' + esc(x.failed) + ' failed)</span>' : '') + '</td><td class="num">' + (o == null ? '<span class="muted" title="Opens are counted from 8 Dec 2026">—</span>' : '<b>' + o + '</b>') + '</td><td class="num">' + (o != null && r ? pct(o, r) : '—') + '</td>' +
+        '<td>' + (x.at >= OPEN_FROM ? '<button class="mini" data-who="' + esc(x.id) + '" title="Players who opened it and who did not">' + (P.who === x.id ? '▾' : '▸') + ' Who</button>' : '') + '</td></tr>' +
+        (P.who === x.id ? whoHtml(x) : ''); }).join('') + '</tbody></table></div>' : '<p class="muted">Nothing sent yet.</p>') + '</div>';
     $app.innerHTML = h; bindTabs();
     if (P.opens && !P.opens.err) bindChart('cOpen', cOpen);
+    $app.querySelectorAll('[data-who]').forEach((b) => b.onclick = () => { P.who = P.who === b.dataset.who ? null : b.dataset.who; renderPush(); });
     if (P.worker === undefined) { P.worker = null; workerState().then((w) => { P.worker = w; if (S.tab === 'push') renderPush(); }); }
     const qc = document.getElementById('qClear') || document.getElementById('qClear2'); if (qc) qc.onclick = () => { const up = {}; Object.entries(P.queue || {}).forEach(([k, q]) => { if (q && ((!q.res && Date.now() - (q.at || 0) > 7200000) || (q.res && !q.res.busy))) up['push/queue/' + k] = null; }); db.ref().update(up).then(() => { loadPushLog(); toast('Removed'); }, (e) => toast(e.message)); };
     const pa = document.getElementById('pAuto'); if (pa) pa.onchange = () => { db.ref('push/auto/cfg/off').set(!pa.checked).then(() => { P.auto.off = !pa.checked; }, (e) => alert('Not saved: ' + e.message)); };
@@ -1407,7 +1413,7 @@
       (() => { const pre = COIN_PRE.find((x) => String(x[2]) === String(S.cMin) && String(x[3]) === String(S.cMax));
         return '<span class="drange" title="Coin balance"><select id="cPre" aria-label="Coin balance">' + COIN_PRE.map((x) => '<option value="' + x[0] + '"' + (pre && pre[0] === x[0] ? ' selected' : '') + '>' + (x[0] ? 'Coins ' + x[1] : 'Any coin balance') + (x[0] ? ' (' + PLAYERS.filter((p) => { const c = p.coins || 0; return (x[2] === '' || c >= x[2]) && (x[3] === '' || c <= x[3]); }).length + ')' : '') + '</option>').join('') + (pre ? '' : '<option selected>Coins: custom</option>') + '</select>' +
           '<input type="number" id="cMin" min="0" placeholder="from" value="' + esc(S.cMin) + '" style="width:76px" aria-label="Coins from"><span class="muted">to</span><input type="number" id="cMax" min="0" placeholder="to" value="' + esc(S.cMax) + '" style="width:76px" aria-label="Coins to"></span>'; })() +
-      '<select id="sort">' + [['last', 'Last active'], ['first', 'Newest'], ['points', 'Points'], ['plays', 'Plays'], ['time', 'Time played'], ['coins', 'Coins'], ['name', 'Name'], ['country', 'Country']].map(([v, l]) => '<option value="' + v + '"' + (S.sort === v ? ' selected' : '') + '>Sort: ' + l + '</option>').join('') + '</select>' +
+      '<select id="sort">' + [['last', 'Last active'], ['first', 'Newest'], ['points', 'Points'], ['plays', 'Plays'], ['time', 'Time played'], ['coins', 'Coins'], ['nsent', '🔔 Notifications sent'], ['nopen', '🔔 Notifications opened'], ['nrate', '🔔 Open rate'], ['name', 'Name'], ['country', 'Country']].map(([v, l]) => '<option value="' + v + '"' + (S.sort === v ? ' selected' : '') + '>Sort: ' + l + '</option>').join('') + '</select>' +
       '<button id="famT" class="' + (S.fam ? 'on' : '') + '" title="Show children of one Google account together">👨‍👩‍👧 ' + (S.fam ? 'Families: grouped' : 'Families: off') + '</button>' +
       '<button id="csv">⬇ CSV</button><button id="reload">↻ Refresh</button>' +
       '<button id="notifysel"' + (S.sel.size ? '' : ' disabled') + '>🔔 Notify selected (' + S.sel.size + ')</button>' +
@@ -1418,10 +1424,10 @@
     else {
       const allSel = list.every((p) => S.sel.has(p.key));
       h += '<table><thead><tr><th style="width:34px"><input type="checkbox" id="selall"' + (allSel ? ' checked' : '') + ' aria-label="Select all shown"></th><th>Player</th><th class="hide-sm">Type</th><th>Country</th><th class="hide-sm">App · Device</th>' +
-        '<th class="num">Points</th><th class="num hide-sm">🪙</th><th class="num hide-sm">Plays</th><th class="num hide-sm">Time</th><th class="num">Last active</th><th><button class="mini" id="moreAll" title="Open or close the details of all players shown">' + (S.open.size ? '▾ all' : '▸ all') + '</button></th></tr></thead><tbody>' +
+        '<th class="num">Points</th><th class="num hide-sm">🪙</th><th class="num hide-sm" title="Notifications opened / sent to this player">🔔 Opened/Sent</th><th class="num hide-sm">Plays</th><th class="num hide-sm">Time</th><th class="num">Last active</th><th><button class="mini" id="moreAll" title="Open or close the details of all players shown">' + (S.open.size ? '▾ all' : '▸ all') + '</button></th></tr></thead><tbody>' +
         (() => { let prev = null; return list.slice(0, 500).map((p) => { const inFam = S.fam && FAMS.has(p.fam);
           const head = inFam && p.fam !== prev ? (() => { const m = FAMS.get(p.fam);
-            return '<tr class="fam"><td></td><td colspan="10">👨‍👩‍👧 ' + esc(famLabel(p.fam)) + ' <span class="muted">· ' + fmtNum(m.reduce((s, x) => s + x.points, 0)) + ' points · ' +
+            return '<tr class="fam"><td></td><td colspan="11">👨‍👩‍👧 ' + esc(famLabel(p.fam)) + ' <span class="muted">· ' + fmtNum(m.reduce((s, x) => s + x.points, 0)) + ' points · ' +
               m.reduce((s, x) => s + x.attempts.length, 0) + ' plays · last ' + esc(ago(Math.max(...m.map((x) => x.last)))) + '</span></td></tr>'; })() : '';
           prev = inFam ? p.fam : null;
           return head + rowHtml(p, inFam); }).join(''); })() + '</tbody></table>' +
@@ -1433,7 +1439,7 @@
           '<td class="hide-sm"><span class="tag ' + (p.guest ? 'u">Guest' : 'g">Google') + '</span>' + (FAMS.has(p.fam) ? ' <span class="tag f">' + (p.kid ? 'Sibling' : 'Main') + '</span>' : '') + '</td>' +
           '<td title="' + esc(ccName(p.cc)) + '">' + flag(p.cc) + ' <span class="hide-sm">' + esc(p.cc ? ccName(p.cc) : '') + '</span></td>' +
           '<td class="hide-sm" title="' + esc(p.dev) + '"><b style="font-weight:600">' + esc(p.app ? appKey(p) : '—') + '</b>' + (p.dev ? '<div class="key">' + esc(p.dev) + '</div>' : '') + '</td>' +
-          '<td class="num">' + fmtNum(p.points) + '</td><td class="num hide-sm">' + (p.coins == null ? '—' : fmtNum(p.coins)) + '</td><td class="num hide-sm">' + p.attempts.length + '</td><td class="num hide-sm">' + fmtDur(p.time) + '</td>' +
+          '<td class="num">' + fmtNum(p.points) + '</td><td class="num hide-sm">' + (p.coins == null ? '—' : fmtNum(p.coins)) + '</td><td class="num hide-sm">' + (() => { const c = pushCounts(p); return c.sent || c.opened ? '<b>' + c.opened + '</b><span class="muted"> / ' + c.sent + '</span>' : '<span class="muted">—</span>'; })() + '</td><td class="num hide-sm">' + p.attempts.length + '</td><td class="num hide-sm">' + fmtDur(p.time) + '</td>' +
           '<td class="num" title="' + esc(fmtDate(p.last)) + '">' + ago(p.last) + '</td>' +
           '<td style="white-space:nowrap"><button class="mini" data-more="' + esc(p.key) + '" title="Notifications, ads and rating">' + (S.open.has(p.key) ? '▾' : '▸') + '</button> <button class="mini" data-bell="' + esc(p.key) + '" title="Send a notification to ' + esc(p.name) + '">🔔</button></td></tr>' +
           (S.open.has(p.key) ? moreHtml(p) : '');
@@ -1555,6 +1561,36 @@
     const extra = [...p.po].filter((x) => !got.some((g) => g.id === x)).length;   // opened, but not in the list above (e.g. sent from another computer's queue)
     return { T, got, opened: got.filter((g) => g.open).length + extra };
   }
+  // cached: sent / opened counts for sorting and the 🔔 column (cleared when data or the Sent log changes)
+  let NP_CACHE = new Map(), NP_VER = '';
+  function pushCounts(p) {
+    const ver = Object.keys(RAW.plog || {}).length + '|' + Object.keys(RAW.alog || {}).length + '|' + ALLP.length;
+    if (ver !== NP_VER) { NP_CACHE = new Map(); NP_VER = ver; }
+    let c = NP_CACHE.get(p.key);
+    if (!c) { const N = playerPush(p); c = { sent: N.got.length, opened: N.opened }; NP_CACHE.set(p.key, c); }
+    return c;
+  }
+  /* Who got one notification of the 📜 Sent list, and who opened it: players with a phone that
+     subscribed to its topics (or the players it was sent to), opened = the app saved its id (po). */
+  function whoHtml(x) {
+    if (!ALLP.length) return '<tr class="more"><td colspan="7" class="muted">Players are still loading…</td></tr>';
+    const W = pushWho(x, x.id), nm = (p) => '<span class="tag" style="margin:2px;display:inline-block" title="' + esc(p.key) + '">' + esc(p.name) + (p.cc ? ' ' + flag(p.cc) : '') + '</span>';
+    const list = (arr) => arr.length ? arr.slice(0, 300).map(nm).join('') + (arr.length > 300 ? ' <span class="muted">+' + (arr.length - 300) + ' more</span>' : '') : '<span class="muted">nobody</span>';
+    return '<tr class="more"><td colspan="7"><div style="padding:4px 0 8px"><div><b>✅ Opened (' + W.opened.length + ')</b></div><div>' + list(W.opened) + '</div>' +
+      '<div style="margin-top:8px"><b>⏳ Not opened (' + W.not.length + ')</b> <span class="muted" style="font-size:12px">players with a phone registered for it; a player with two phones counts once</span></div><div>' + list(W.not) + '</div></div></td></tr>';
+  }
+  function pushWho(x, id) {
+    const nid = x.nid || pushNid(id), to = x.to || null, opened = [], not = [];
+    ALLP.forEach((p) => {
+      const isOpen = p.po.has(nid);
+      let got = false;
+      if (to && to.keys) got = to.keys.indexOf(p.key) >= 0;
+      else { const T = playerTopics(p); got = T.on && (p.first || 0) - 864e5 <= (x.at || 0) && (to && to.topics ? to.topics.some((t) => T.t.has(t)) : /^everyone/i.test(String(x.aud || ''))); }
+      if (isOpen) opened.push(p); else if (got) not.push(p);
+    });
+    const by = (a, b) => b.last - a.last;
+    return { opened: opened.sort(by), not: not.sort(by) };
+  }
   function playerAds(p) { const t = { req: 0, shown: 0, ask: 0, click: 0, got: 0, none: 0, no: 0 }; Object.values(p.ads || {}).forEach((v) => { Object.keys(t).forEach((k) => { t[k] += +((v || {})[k]) || 0; }); }); return t; }
   function moreHtml(p) {
     const N = playerPush(p), A = playerAds(p), R = p.rv || {}, d = (t) => t ? esc(new Date(t).toLocaleDateString([], { day: 'numeric', month: 'short' })) : '';
@@ -1566,7 +1602,7 @@
     const ab = A.req || A.ask ? 'Ad requests <b>' + A.req + '</b> · shown <b>' + A.shown + '</b>' + (A.req ? ' (' + Math.round(A.shown / A.req * 100) + '%)' : '') + '<br>“You need coins” <b>' + A.ask + '</b> · watch-ad taps <b>' + A.click + '</b> · got the ad <b>' + A.got + '</b> · not now <b>' + A.no + '</b>' +
       '<div class="muted" style="font-size:12px">Taps on the ad itself are in AdMob, not here</div>' : '<span class="muted">No ad activity (counted from 7 Dec 2026)</span>';
     const rb = R.r ? '⭐ Tapped “Rate on Google Play” on ' + d(R.r) : R.s ? '⭐ Google’s rating sheet shown on ' + d(R.s) + ' (Google does not say if they rated)' : R.a ? 'Asked on ' + d(R.a) + ', Google did not show its sheet' : '<span class="muted">Not asked yet</span>';
-    return '<tr class="more"><td></td><td colspan="10"><div style="display:flex;gap:10px;flex-wrap:wrap;padding:4px 0 8px">' + box('🔔 Notifications', nb) + box('📺 Ads', ab) + box('⭐ Google Play rating', rb + (R.a && R.r ? '<br><span class="muted">First asked ' + d(R.a) + '</span>' : '')) + '</div></td></tr>';
+    return '<tr class="more"><td></td><td colspan="11"><div style="display:flex;gap:10px;flex-wrap:wrap;padding:4px 0 8px">' + box('🔔 Notifications', nb) + box('📺 Ads', ab) + box('⭐ Google Play rating', rb + (R.a && R.r ? '<br><span class="muted">First asked ' + d(R.a) + '</span>' : '')) + '</div></td></tr>';
   }
   // 🔔 one player: their phones only
   // fill a draft {title, body, link, pic, tpl} from a ready-made one (by key, or the n-th of that type)

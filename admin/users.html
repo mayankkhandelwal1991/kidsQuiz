@@ -1084,12 +1084,41 @@
         : { ok: false, seen: !!(w && w.at), gh, at: w && w.at, error: w && w.at ? 'The sender last ran ' + Math.round(age / 60000) + ' min ago (' + (gh ? 'GitHub Actions: is “Send queued notifications” switched on?' : 'is the computer on?') + ')' : 'The sender is not running yet (GitHub Actions push-queue.yml, or cron: admin/push-worker.php).' };
     }, (e) => ({ ok: false, error: 'Cannot read push/worker: ' + e.message }));
   }
+  /* Start GitHub's sender at once (Actions → "Send queued notifications" → Run workflow), so a queued
+     notification goes out in about a minute instead of waiting for GitHub's every-5-minutes schedule,
+     which GitHub often starts late or skips. Needs a fine-grained GitHub token (only repository kidsQuiz,
+     permission Actions: Read and write), kept only in this browser (localStorage kq_gh_token). */
+  const GH_WF = 'https://api.github.com/repos/mayankkhandelwal1991/kidsQuiz/actions/workflows/push-queue.yml';
+  const ghTok = () => { try { return localStorage.getItem('kq_gh_token') || ''; } catch (e) { return ''; } };
+  const ghHead = (t) => ({ Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' });
+  let ghLast = 0, ghBusy = null;
+  function ghKick() {
+    const t = ghTok(); if (!t) return Promise.resolve({ ok: false, none: true });
+    // one run is enough for everything queued in the next few seconds (several class groups)
+    if (ghBusy && Date.now() - ghLast < 20000) return ghBusy;
+    ghLast = Date.now();
+    ghBusy = new Promise((ok) => setTimeout(ok, 1500)).then(() => fetch(GH_WF + '/dispatches', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, ghHead(t)), body: JSON.stringify({ ref: 'main' }) }))
+      .then((r) => r.status === 204 ? { ok: true } : r.text().then((x) => ({ ok: false, error: 'GitHub said ' + r.status + (r.status === 401 ? ' (token wrong or expired)' : r.status === 403 || r.status === 404 ? ' (token needs repository kidsQuiz with Actions: Read and write)' : '') + ': ' + x.slice(0, 120) })))
+      .catch((e) => ({ ok: false, error: 'Cannot reach GitHub: ' + e.message }));
+    return ghBusy;
+  }
+  function ghCheck() {
+    const t = ghTok(); if (!t) return Promise.resolve('No token: queued notifications wait for GitHub’s own schedule (often late).');
+    return fetch(GH_WF + '/runs?per_page=1', { headers: ghHead(t) }).then((r) => r.ok ? r.json().then((j) => {
+      const run = (j.workflow_runs || [])[0];
+      return '✅ Token works. Send starts GitHub’s sender at once' + (run ? ' · last run ' + fmtDate(Date.parse(run.created_at)) + ' (' + (run.conclusion || run.status) + ')' : '') + '.';
+    }) : '⚠️ GitHub said ' + r.status + (r.status === 401 ? ': the token is wrong or expired.' : ': give the token repository kidsQuiz with Actions: Read and write.'), (e) => '⚠️ Cannot reach GitHub: ' + e.message);
+  }
   function pushQueue(body) {
     const ref = db.ref('push/queue').push();
-    return ref.set({ in: body, at: firebase.database.ServerValue.TIMESTAMP }).then(() => new Promise((done) => {
+    return ref.set({ in: body, at: firebase.database.ServerValue.TIMESTAMP }).then(() => ghKick()).then((gk) => new Promise((done) => {
       let timer = null;
+      const kicked = gk && gk.ok, kickErr = gk && !gk.ok && !gk.none ? ' ⚠️ Could not start GitHub’s sender: ' + gk.error + '.' : '';
+      // say what is happening while we wait for the sender's answer
+      const say = document.getElementById('nRes') || document.getElementById('pRes');
+      if (say) say.textContent = kicked ? '⏳ Queued · GitHub’s sender is starting, it usually sends within 1–2 minutes…' : '⏳ Queued · waiting for the sender…' + kickErr;
       const h = ref.child('res').on('value', (s) => { const r = s.val(); if (r && !r.busy) { ref.child('res').off('value', h); clearTimeout(timer); done(r); } });
-      timer = setTimeout(() => { ref.child('res').off('value', h); done({ ok: false, error: '⏳ Queued. ' + (P.worker && P.worker.gh ? 'GitHub sends the queue every 5–15 minutes (sometimes later; Actions → “Send queued notifications” → Run workflow sends it now)' : 'The sender has not taken it yet') + ', so it will show in 📜 Sent when it has gone (not after 2 hours).' }); }, 90000);
+      timer = setTimeout(() => { ref.child('res').off('value', h); done({ ok: false, error: '⏳ Queued. ' + (kicked ? 'GitHub’s sender was started and should send it within a few minutes' : P.worker && P.worker.gh ? 'GitHub sends the queue every 5–15 minutes (sometimes later; Actions → “Send queued notifications” → Run workflow sends it now)' : 'The sender has not taken it yet') + ', so it will show in 📜 Sent when it has gone (not after 2 hours).' + kickErr }); }, kicked ? 180000 : 90000);
     }), (e) => ({ ok: false, error: 'Cannot queue it: ' + e.message }));
   }
   function pushApi(action, body) {
@@ -1167,7 +1196,9 @@
     const opt = (arr, v) => arr.map((x) => '<option value="' + esc(x[0]) + '"' + (x[0] === v ? ' selected' : '') + '>' + esc(x.length > 2 ? x[1] + ' ' + x[2] : x[1]) + '</option>').join('');
     let h = tabsHtml() +
       '<div class="tool"><h3>🔌 Sending from this computer</h3><p>Notifications are sent with your Firebase key on the computer: straight away through <code>admin/api.php</code> when this page is opened from that computer, otherwise (GitHub Pages, a phone) through a queue that GitHub Actions (“Send queued notifications”, every 5–15 minutes) or the computer’s cron sends (<code>admin/push-worker.php</code>). The admin password is only needed for the first way.</p>' +
-      '<div class="row">API <input id="pApi" style="width:240px;' + inpStyle + '" value="' + esc(P.api) + '"> Admin password <input id="pKey" type="password" style="width:160px;' + inpStyle + '" value="' + esc(P.key) + '"><button id="pCheck">Check</button><span class="muted" id="pStat">' + (P.status ? esc(P.status) : '') + '</span></div></div>' +
+      '<div class="row">API <input id="pApi" style="width:240px;' + inpStyle + '" value="' + esc(P.api) + '"> Admin password <input id="pKey" type="password" style="width:160px;' + inpStyle + '" value="' + esc(P.key) + '"><button id="pCheck">Check</button><span class="muted" id="pStat">' + (P.status ? esc(P.status) : '') + '</span></div>' +
+      '<div class="row" style="margin-top:8px;flex-wrap:wrap">GitHub token <input id="pGh" type="password" autocomplete="off" placeholder="github_pat_… (Actions: Read and write, kidsQuiz only)" style="width:340px;' + inpStyle + '" value="' + esc(ghTok()) + '"><button id="pGhSave">Save &amp; test</button><span class="muted" id="pGhStat">' + esc(P.ghStat || (ghTok() ? 'Saved in this browser: Send starts GitHub’s sender at once.' : 'Optional: lets Send start GitHub’s sender at once (about 1 minute).')) + '</span></div>' +
+      '<p class="muted" style="font-size:12px;margin:4px 0 0">Kept only in this browser. Make it on GitHub: photo → Settings → Developer settings → Fine-grained tokens → Generate: repository <b>kidsQuiz</b> only, permission <b>Actions: Read and write</b>, nothing else.</p></div>' +
       '<div class="tool"><h3>✍️ New notification</h3>' +
       '<div class="row">Type <select id="pType" style="' + inpStyle + '">' + opt(PUSH_TYPES, d.type) + '</select> Opens <select id="pLink" style="' + inpStyle + '">' + opt(PUSH_LINKS, d.link) + '</select> Picture <select id="pPic" style="' + inpStyle + '">' + opt(PUSH_PICS, d.pic || '') + '</select></div>' +
       '<div class="row" style="margin-top:8px">Ready-made <select id="pTpl" style="flex:1;min-width:220px;' + inpStyle + '">' + pushTplOpts(d.type).replace('value="' + esc(d.tpl || '') + '"', 'value="' + esc(d.tpl || '') + '" selected') + '</select></div>' +
@@ -1241,6 +1272,12 @@
     $('pKey').onchange = () => { P.key = $('pKey').value; try { sessionStorage.setItem('kq_admin_key', P.key); } catch (e) {} };
     $('pCheck').onclick = () => { P.api = $('pApi').value.trim() || 'api.php'; P.key = $('pKey').value; try { sessionStorage.setItem('kq_admin_key', P.key); localStorage.setItem('kq_admin_api', P.api); } catch (e) {}
       $('pStat').textContent = 'Checking…'; P.via = null; pushApi('pushstatus').then((r) => { P.status = r.ok ? '✅ Ready · project ' + r.project + (r.via === 'queue' ? (r.gh ? ' · sent from GitHub within 5–15 minutes' : ' · sent by the computer within a minute') : '') : '⚠️ ' + (r.error || 'not ready'); $('pStat').textContent = P.status; }); };
+    $('pGhSave').onclick = () => {
+      const v = $('pGh').value.trim();
+      if (v && !/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(v)) { $('pGhStat').textContent = '⚠️ That does not look like a GitHub token (github_pat_…).'; return; }
+      try { if (v) localStorage.setItem('kq_gh_token', v); else localStorage.removeItem('kq_gh_token'); } catch (e) {}
+      $('pGhStat').textContent = 'Testing…'; ghCheck().then((m) => { P.ghStat = m; $('pGhStat').textContent = m; });
+    };
     $('pSend').onclick = () => {
       keep(); const a = audienceOf(d), res = $('pRes');
       if (!d.title.trim() || !d.body.trim()) { res.textContent = 'Write a title and a message.'; return; }

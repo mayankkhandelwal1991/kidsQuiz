@@ -354,3 +354,10 @@ crontab -e
 and refuses to queue only if no sender has ever run (once GitHub or the computer has run it, it
 always queues, because GitHub's schedule can be an hour late). Queued notifications older than
 2 hours are never sent.
+
+**Send at once (recommended):** GitHub often starts the every-5-minutes schedule late or skips it.
+Admin → Notifications → "GitHub token": paste a fine-grained token (github.com → Settings →
+Developer settings → Fine-grained tokens; repository kidsQuiz only, permission Actions: Read and
+write, nothing else) and press Save & test. Then every Send starts the "Send queued notifications"
+workflow straight away (about 1–2 minutes). The token stays in that browser only (localStorage
+kq_gh_token); do it once in each browser you send from.

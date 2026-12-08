@@ -330,3 +330,18 @@ Filters: date range, Google / guests, coin balance (0, under 10, 100+), App / We
 **Retention** (`users.html#ret`): of the players (or devices, from `growth/d`) who started on a day,
 the share who came back on day 1 (the next day) … day 30. By day or by week, % or count, start-date
 range, App / Website, Google / guests. A day counts only once it is over. CSV export.
+
+## Push queue (notifications sent from the admin away from this computer)
+
+The admin sends notifications straight away through `admin/api.php` when it is opened on this
+computer. Opened anywhere else (GitHub Pages, a phone) it puts them in Firebase `push/queue`, and
+`admin/push-worker.php` on this computer sends them within a minute. It must run every minute:
+
+```
+crontab -e
+* * * * * /usr/bin/php /var/www/html/mayank/MK/kidsQuiz/admin/push-worker.php >> $HOME/logs/kq-push.log 2>&1
+```
+
+(`mkdir -p ~/logs` once.) Admin → Notifications shows "⏳ Not sent yet" when something waits,
+and refuses to queue while the sender is not running. Queued notifications older than an hour
+are never sent.

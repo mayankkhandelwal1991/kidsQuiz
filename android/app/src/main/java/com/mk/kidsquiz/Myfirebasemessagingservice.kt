@@ -94,7 +94,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         val link = d["link"] ?: ""
         // picture (optional): only our own site's images/push/*.jpg, downloaded here (this runs off the main thread)
         val pic = d["image"]?.let { kqLoadPicture(it) }
-        kqShowNotification(this, type, title, body, link, (d["id"] ?: System.currentTimeMillis().toString()).hashCode(), pic)
+        kqShowNotification(this, type, title, body, link, (d["id"] ?: System.currentTimeMillis().toString()).hashCode(), pic, d["kq_nid"] ?: "")
     }
 }
 
@@ -110,7 +110,12 @@ private fun kqLoadPicture(url: String): Bitmap? {
     } catch (e: Exception) { Log.w("FCMService", "picture: " + e.message); null }
 }
 
-private fun kqShowNotification(ctx: Context, type: String, title: String, body: String, link: String, id: Int, pic: Bitmap? = null) {
+/** The app logo for the notification's large icon (small enough for a notification). */
+internal fun kqLogo(ctx: Context): Bitmap? = try {
+    BitmapFactory.decodeResource(ctx.resources, R.drawable.app_logo)?.let { Bitmap.createScaledBitmap(it, 192, 192, true) }
+} catch (e: Exception) { null }
+
+private fun kqShowNotification(ctx: Context, type: String, title: String, body: String, link: String, id: Int, pic: Bitmap? = null, nid: String = "") {
         val CHANNELS = MyFirebaseMessagingService.CHANNEL_INFO
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
@@ -131,17 +136,19 @@ private fun kqShowNotification(ctx: Context, type: String, title: String, body: 
         val intent = Intent(ctx, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             if (action.isNotEmpty()) putExtra(Reminders.EXTRA_ACTION, action)
+            if (nid.isNotEmpty()) putExtra("kq_nid", nid)
         }
         val pi = PendingIntent.getActivity(ctx, id, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val n = NotificationCompat.Builder(ctx, ch.first)
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
+            .setSmallIcon(R.drawable.ic_stat_kq)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(if (pic != null) NotificationCompat.BigPictureStyle().bigPicture(pic).bigLargeIcon(null as Bitmap?).setSummaryText(body)
                       else NotificationCompat.BigTextStyle().bigText(body))
             .setAutoCancel(true)
             .setContentIntent(pi)
-            .apply { if (pic != null) setLargeIcon(pic) }
+            .setColor(ContextCompat.getColor(ctx, R.color.purple_500))
+            .setLargeIcon(pic ?: kqLogo(ctx))   // the picture, else the colourful app logo
             .build()
         try { NotificationManagerCompat.from(ctx).notify(id, n) } catch (e: SecurityException) { Log.w("FCMService", "no permission") }
     }

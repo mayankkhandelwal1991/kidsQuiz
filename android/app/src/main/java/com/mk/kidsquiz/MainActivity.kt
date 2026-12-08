@@ -467,9 +467,20 @@ class MainActivity : ComponentActivity() {
     // What the page should open after a notification tap ("report" = weekly parent report).
     // The home page asks once with Android.consumeLaunchAction().
     @Volatile private var launchAction: String = ""
+    // Id of the tapped notification (data kq_nid), handed to the page once to count the open
+    // (Android.consumePushOpen / window.kqPushOpened in games/kq-leaderboard.js).
+    @Volatile private var pushOpen: String = ""
+    private fun takePushOpen(i: Intent?) {
+        val n = i?.getStringExtra("kq_nid") ?: return
+        if (!n.matches(Regex("^[a-z0-9_-]{1,35}$"))) return
+        pushOpen = n
+        i.removeExtra("kq_nid")
+    }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        takePushOpen(intent)
+        if (pushOpen.isNotEmpty()) { val n = pushOpen; pushOpen = ""; sendToPage("window.kqPushOpened && window.kqPushOpened('$n')") }
         val a = intent.getStringExtra(Reminders.EXTRA_ACTION) ?: ""
         if (a.startsWith("open:")) {
             // a notification for a page of the app: go there now
@@ -486,6 +497,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         launchAction = intent?.getStringExtra(Reminders.EXTRA_ACTION) ?: ""
+        takePushOpen(intent)
 
         // Debug builds only: allow Chrome DevTools to inspect the WebView (never in release).
         if (0 != (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE)) {
@@ -1595,6 +1607,10 @@ class MainActivity : ComponentActivity() {
         // What to open after a notification tap, once ("report" or ""). Usage: Android.consumeLaunchAction()
         @JavascriptInterface
         fun consumeLaunchAction(): String { val a = launchAction; launchAction = ""; return a }
+
+        // The tapped notification's id, once ("" if none). Usage: Android.consumePushOpen()
+        @JavascriptInterface
+        fun consumePushOpen(): String { val n = pushOpen; pushOpen = ""; return n }
 
         // Stop the read-aloud voice now (stories, ads).
         // Usage in JS:  Android.stopSpeaking();

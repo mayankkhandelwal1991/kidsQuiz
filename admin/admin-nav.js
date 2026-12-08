@@ -143,4 +143,33 @@
     window.matchMedia('(max-width: 899.98px)').addEventListener('change', close);
   }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+
+  /* 🪙 (and other newer emoji) are missing from many desktop emoji fonts (older Windows, Linux)
+     and show as an empty box. Swap them for the app's own Twemoji pictures (images/emoji/) in
+     every admin page, also in content drawn later. Drop-down options can only hold text, so the
+     pages use words there. */
+  var EMO = { '🪙': '1fa99' };   // 🪙
+  var EMO_RE = /🪙/;
+  var root = ((document.currentScript && document.currentScript.src) || '').replace(/admin\/admin-nav\.js.*$/, '');
+  function emoFix(node) {
+    var w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, { acceptNode: function (t) {
+      var p = t.parentNode; if (!p || /^(OPTION|SELECT|TEXTAREA|SCRIPT|STYLE|TITLE|INPUT)$/.test(p.nodeName)) return NodeFilter.FILTER_REJECT;
+      return EMO_RE.test(t.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP; } });
+    var list = []; while (w.nextNode()) list.push(w.currentNode);
+    list.forEach(function (t) {
+      var f = document.createDocumentFragment();
+      t.nodeValue.split(/(🪙)/).forEach(function (part) {
+        if (EMO[part]) { var im = document.createElement('img'); im.src = root + 'images/emoji/' + EMO[part] + '.svg'; im.alt = part; im.className = 'kq-emo';
+          im.style.cssText = 'height:1.1em;width:1.1em;vertical-align:-0.18em;display:inline-block'; f.appendChild(im); }
+        else if (part) f.appendChild(document.createTextNode(part));
+      });
+      t.parentNode.replaceChild(f, t);
+    });
+  }
+  function emoStart() {
+    emoFix(document.body);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) emoFix(n); else if (n.nodeType === 3 && EMO_RE.test(n.nodeValue) && n.parentNode) emoFix(n.parentNode); }); if (m.type === 'characterData' && m.target.parentNode && EMO_RE.test(m.target.nodeValue)) emoFix(m.target.parentNode); }); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.body) emoStart(); else document.addEventListener('DOMContentLoaded', emoStart);
 })();

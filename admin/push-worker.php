@@ -61,8 +61,17 @@ try {
         $in = (array)($job['in'] ?? []); $to = (array)($in['to'] ?? []); $lid = preg_replace('/[^A-Za-z0-9_-]/', '', (string)($in['id'] ?? $id)) ?: $id;
         if (!empty($res['sent']) && db('GET', 'pushlog/' . $lid, $dbTok) === null) {
             $aud = !empty($to['topic']) ? 'topic: ' . $to['topic'] : (!empty($to['condition']) ? (string)$to['condition'] : count((array)($to['tokens'] ?? [])) . ' selected phones');
-            db('PUT', 'pushlog/' . $lid, $dbTok, ['at' => (int)($job['at'] ?? 0), 'type' => (string)($in['type'] ?? 'news'), 'title' => (string)($in['title'] ?? ''), 'body' => (string)($in['body'] ?? ''),
-                'link' => (string)($in['link'] ?? ''), 'aud' => $aud, 'sent' => !empty($to['tokens']) ? (int)$res['sent'] : 'topic', 'failed' => (int)($res['failed'] ?? 0)]);
+            $row = ['at' => (int)($job['at'] ?? 0), 'type' => (string)($in['type'] ?? 'news'), 'title' => (string)($in['title'] ?? ''), 'body' => (string)($in['body'] ?? ''),
+                'link' => (string)($in['link'] ?? ''), 'aud' => $aud, 'sent' => !empty($to['tokens']) ? (int)$res['sent'] : 'topic', 'failed' => (int)($res['failed'] ?? 0)];
+            if (!empty($in['image'])) $row['image'] = (string)$in['image'];
+            // what the admin page knew when it queued it: audience name, phones it reaches, open-count id
+            $lg = (array)($in['log'] ?? []);
+            if (!empty($lg['aud']) && is_string($lg['aud'])) $row['aud'] = mb_substr($lg['aud'], 0, 120);
+            if (isset($lg['reach']) && is_numeric($lg['reach'])) $row['reach'] = (int)$lg['reach'];
+            elseif (!empty($to['tokens'])) $row['reach'] = (int)$res['sent'];
+            if (!empty($lg['nid']) && is_string($lg['nid'])) $row['nid'] = preg_replace('/[^A-Za-z0-9_-]/', '', $lg['nid']);
+            if (!empty($lg['to']) && is_array($lg['to'])) $row['to'] = $lg['to'];
+            db('PUT', 'pushlog/' . $lid, $dbTok, $row);
         }
         logl("sent $id: " . json_encode($res, JSON_UNESCAPED_UNICODE));
     }

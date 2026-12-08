@@ -404,6 +404,8 @@
     id = String(id || "").toLowerCase();
     if (!/^[a-z0-9_-]{1,35}$/.test(id)) return Promise.resolve();
     try { if (localStorage.getItem("kq_nid_" + id)) return Promise.resolve(); localStorage.setItem("kq_nid_" + id, "1"); } catch (e) {}
+    // this child's own list (saved with the visit: admin -> Players -> ▸ shows which ones were opened)
+    try { var po = (localStorage.getItem("kq_po") || "").split(",").filter(Boolean).filter(function (x) { return x !== id; }); po.push(id); localStorage.setItem("kq_po", po.slice(-30).join(",")); sesPushedSoon(); } catch (e) {}
     return logEvent("push_open", "push-" + id);
   }
   window.kqPushOpened = pushOpened;
@@ -565,6 +567,15 @@
     appDevCache = { app: app.slice(0, 40), dev: dev.slice(0, 80) };
     return appDevCache;
   }
+  /* With each visit (admin only): notifications this child opened (kq_po) and the rating
+     state of this phone: a = Google's sheet asked, s = it was likely shown (flow over 1.5 s),
+     r = tapped "Rate now" -> Play Store (times; Google never says whether a review was written). */
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function reviewState() {
+    var a = +lsGet("kq_review_last") || 0, sh = +lsGet("kq_review_sheet") || 0, r = +lsGet("kq_review_rated") || 0;
+    return a || sh || r ? { a: a, s: sh, r: r } : null;
+  }
+  function sesPushedSoon() { try { sesPushed = 0; } catch (e) {} }
   function sesPush(s) {
     try {
       if (!db || !s || window.KQ_NO_SESSION) return;
@@ -575,7 +586,8 @@
       // full session detail: admin only (Firebase rules)
       db.ref("sessions/" + u.key + "/" + s.id).set({
         start: s.start + SRV_OFF, last: s.last + SRV_OFF, dur: Math.round(s.act / 1000), pages: s.pages || 1, t: t,
-        name: u.name, guest: !!u.isGuest, cc: CC || null, app: appDev().app, dev: appDev().dev
+        name: u.name, guest: !!u.isGuest, cc: CC || null, app: appDev().app, dev: appDev().dev,
+        po: lsGet("kq_po") || null, rv: reviewState()
       }).catch(function () {});
       // public: only today's total seconds (no times, names or country) for the
       // leaderboard's "time played" — playtime/<player>/<YYYYMMDD> = seconds
@@ -796,6 +808,7 @@
   window.onReviewDone = function (how) {
     var quick = reviewAskedAt && Date.now() - reviewAskedAt < 1500;
     logEvent(how === "failed" ? "review_flow_failed" : quick ? "review_sheet_skipped" : "review_flow_done");
+    if (!quick && how !== "failed" && reviewAskedAt) try { localStorage.setItem("kq_review_sheet", String(Date.now())); } catch (e) {}
     if ((quick || how === "failed") && reviewAskedAt) rateCard();
     reviewAskedAt = 0;
   };

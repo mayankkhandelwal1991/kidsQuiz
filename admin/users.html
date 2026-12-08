@@ -1053,8 +1053,8 @@
     return db.ref('push/worker').once('value').then((s) => {
       // the sender: cron on the computer (every minute) or GitHub Actions push-queue.yml (every ~5 min, often later)
       const w = s.val(), age = w && w.at ? Date.now() - w.at : Infinity, gh = w && w.via === 'github';
-      return age < (gh ? 40 : 3) * 60000 ? { ok: true, project: w.project, via: 'queue', gh }
-        : { ok: false, seen: !!(w && w.at), gh, error: w && w.at ? 'The sender last ran ' + Math.round(age / 60000) + ' min ago (' + (gh ? 'GitHub Actions: is “Send queued notifications” switched on?' : 'is the computer on?') + ')' : 'The sender is not running yet (GitHub Actions push-queue.yml, or cron: admin/push-worker.php).' };
+      return age < (gh ? 40 : 3) * 60000 ? { ok: true, project: w.project, via: 'queue', gh, at: w.at }
+        : { ok: false, seen: !!(w && w.at), gh, at: w && w.at, error: w && w.at ? 'The sender last ran ' + Math.round(age / 60000) + ' min ago (' + (gh ? 'GitHub Actions: is “Send queued notifications” switched on?' : 'is the computer on?') + ')' : 'The sender is not running yet (GitHub Actions push-queue.yml, or cron: admin/push-worker.php).' };
     }, (e) => ({ ok: false, error: 'Cannot read push/worker: ' + e.message }));
   }
   function pushQueue(body) {
@@ -1138,7 +1138,7 @@
     const C = P.counts, n = (v) => (C && !C.err ? ' (' + (v || 0) + ')' : ''), nAud = audCount(d);
     const opt = (arr, v) => arr.map((x) => '<option value="' + esc(x[0]) + '"' + (x[0] === v ? ' selected' : '') + '>' + esc(x.length > 2 ? x[1] + ' ' + x[2] : x[1]) + '</option>').join('');
     let h = tabsHtml() +
-      '<div class="tool"><h3>🔌 Sending from this computer</h3><p>Notifications are sent with your Firebase key on the computer: straight away through <code>admin/api.php</code> when this page is opened from that computer, otherwise (GitHub Pages, a phone) through a queue that the computer sends within a minute (<code>admin/push-worker.php</code>). The admin password is only needed for the first way.</p>' +
+      '<div class="tool"><h3>🔌 Sending from this computer</h3><p>Notifications are sent with your Firebase key on the computer: straight away through <code>admin/api.php</code> when this page is opened from that computer, otherwise (GitHub Pages, a phone) through a queue that GitHub Actions (“Send queued notifications”, every 5–15 minutes) or the computer’s cron sends (<code>admin/push-worker.php</code>). The admin password is only needed for the first way.</p>' +
       '<div class="row">API <input id="pApi" style="width:240px;' + inpStyle + '" value="' + esc(P.api) + '"> Admin password <input id="pKey" type="password" style="width:160px;' + inpStyle + '" value="' + esc(P.key) + '"><button id="pCheck">Check</button><span class="muted" id="pStat">' + (P.status ? esc(P.status) : '') + '</span></div></div>' +
       '<div class="tool"><h3>✍️ New notification</h3>' +
       '<div class="row">Type <select id="pType" style="' + inpStyle + '">' + opt(PUSH_TYPES, d.type) + '</select> Opens <select id="pLink" style="' + inpStyle + '">' + opt(PUSH_LINKS, d.link) + '</select> Picture <select id="pPic" style="' + inpStyle + '">' + opt(PUSH_PICS, d.pic || '') + '</select></div>' +
@@ -1168,9 +1168,13 @@
     const logAll = P.log ? Object.keys(P.log).map((k) => Object.assign({ id: k }, P.log[k])).sort((a, b) => (b.at || 0) - (a.at || 0)) : [];
     const log = logAll.filter((x) => !/^auto-/.test(x.id)).slice(0, 40);   // yours; the daily automatic ones are in ⏰ above
     const waiting = Object.entries(P.queue || {}).filter(([, q]) => q && !q.res && q.in).map(([k, q]) => ({ k, at: q.at || 0, t: q.in.title || '', old: Date.now() - (q.at || 0) > 7200000 })).sort((a, b) => b.at - a.at);
-    if (waiting.length) h += '<div class="tool" style="border-color:#f59e0b"><h3>⏳ Not sent yet (' + waiting.length + ')</h3><p class="muted" style="font-size:13px;margin:0 0 6px">These are waiting for the sender on your computer (admin/push-worker.php), which ' + (P.worker && P.worker.ok ? 'is running' : 'is <b>not running</b>') + '. ' +
-      'Notifications waiting more than 2 hours are not sent any more.</p>' + waiting.map((w) => '<div>' + (w.old ? '❌' : '⏳') + ' <span class="muted">' + esc(fmtDate(w.at)) + '</span> ' + esc(w.t) + (w.old ? ' <span class="muted">(too old, will not be sent)</span>' : '') + '</div>').join('') +
+    const wAge = P.worker && P.worker.at ? Math.round((Date.now() - P.worker.at) / 60000) : null;
+    if (waiting.length) h += '<div class="tool" style="border-color:#f59e0b"><h3>⏳ Not sent yet (' + waiting.length + ')</h3><p class="muted" style="font-size:13px;margin:0 0 6px">These wait for the sender (' + (P.worker && P.worker.gh ? 'GitHub Actions “Send queued notifications”' : 'GitHub Actions or the computer') + '), which last ran ' + (wAge == null ? '<b>never</b>' : (wAge > 15 ? '<b>' + wAge + ' min ago</b>' : wAge + ' min ago')) + '. ' +
+      'To send now: GitHub → Actions → Send queued notifications → Run workflow. Notifications waiting more than 2 hours are not sent any more.</p>' + waiting.map((w) => '<div>' + (w.old ? '❌' : '⏳') + ' <span class="muted">' + esc(fmtDate(w.at)) + '</span> ' + esc(w.t) + (w.old ? ' <span class="muted">(too old, will not be sent)</span>' : '') + '</div>').join('') +
       '<button class="mini" id="qClear" style="margin-top:8px">Remove the old ones</button></div>';
+    // queued ones that never went out (too old, or an error): they are not in 📜 Sent, so show them here
+    const failedQ = Object.entries(P.queue || {}).filter(([, q]) => q && q.in && q.res && !q.res.busy && !q.res.sent && q.res.ok === false).map(([k, q]) => ({ at: q.at || 0, t: q.in.title || '', why: q.res.error || 'not sent' })).sort((a, b) => b.at - a.at);
+    if (failedQ.length) h += '<details class="tool" style="border-color:#ef4444"><summary><b>❌ Queued but not sent (' + failedQ.length + ', last 24 h)</b></summary>' + failedQ.map((f) => '<div>❌ <span class="muted">' + esc(fmtDate(f.at)) + '</span> ' + esc(f.t) + ' <span class="muted">— ' + esc(f.why) + '</span></div>').join('') + '</details>';
     const OP = P.opens || { by: {}, days: {} }, opensOf = (x) => x.at >= OPEN_FROM ? (OP.by[x.nid || pushNid(x.id)] || 0) : null;
     const reachOf = (x) => typeof x.reach === 'number' ? x.reach : (typeof x.sent === 'number' ? x.sent : null);
     const recent = log.filter((x) => x.at >= Math.max(OPEN_FROM, Date.now() - 30 * 864e5));
@@ -1191,7 +1195,7 @@
         '<td class="num">' + (r == null ? '<span class="muted">topic</span>' : fmtNum(r)) + (x.failed ? ' <span class="muted">(' + esc(x.failed) + ' failed)</span>' : '') + '</td><td class="num">' + (o == null ? '<span class="muted" title="Opens are counted from 8 Dec 2026">—</span>' : '<b>' + o + '</b>') + '</td><td class="num">' + (o != null && r ? pct(o, r) : '—') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="muted">Nothing sent yet.</p>') + '</div>';
     $app.innerHTML = h; bindTabs();
     if (P.opens && !P.opens.err) bindChart('cOpen', cOpen);
-    if (P.worker === undefined) { P.worker = null; workerState().then((w) => { P.worker = w; }); }
+    if (P.worker === undefined) { P.worker = null; workerState().then((w) => { P.worker = w; if (S.tab === 'push') renderPush(); }); }
     const qc = document.getElementById('qClear'); if (qc) qc.onclick = () => { const up = {}; Object.entries(P.queue || {}).forEach(([k, q]) => { if (q && !q.res && Date.now() - (q.at || 0) > 7200000) up['push/queue/' + k] = null; }); db.ref().update(up).then(() => { loadPushLog(); toast('Removed'); }, (e) => toast(e.message)); };
     const pa = document.getElementById('pAuto'); if (pa) pa.onchange = () => { db.ref('push/auto/cfg/off').set(!pa.checked).then(() => { P.auto.off = !pa.checked; }, (e) => alert('Not saved: ' + e.message)); };
     const keep = () => { d.type = $('pType').value; d.link = $('pLink').value; d.pic = $('pPic').value; d.title = $('pTitle').value; d.body = $('pBody').value; const l = document.getElementById('pLike'); if (l) d.like = l.value; d.classes = [...document.querySelectorAll('.pCls:checked')].map((x) => x.value); };

@@ -102,7 +102,9 @@ function push_send(array $in): array {
     $id = preg_replace('/[^A-Za-z0-9_-]/', '', (string)($in['id'] ?? '')) ?: (string)time();
     $data = ['type' => $type, 'title' => $title, 'body' => $body, 'link' => $link, 'id' => $id];
     // picture (app 1.0.17+): only the app's own images/push/*.jpg, the same check the app makes
-    $img = (string)($in['image'] ?? '');
+    // no picture chosen: the app logo, so the colourful logo always shows beside the title
+    // (Android shows a notification's picture as a small square there while it is closed)
+    $img = (string)($in['image'] ?? '') ?: 'https://mayankkhandelwal1991.github.io/kidsQuiz/images/push/logo.jpg';
     if ($img !== '' && preg_match('~^https://mayankkhandelwal1991\.github\.io/kidsQuiz/images/push/[a-z0-9_-]{1,40}\.(jpg|png)$~', $img)) $data['image'] = $img;
     $to = (array)($in['to'] ?? []);
     $sa = fcm_sa(); $tok = fcm_token($sa);

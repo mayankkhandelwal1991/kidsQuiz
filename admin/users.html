@@ -1156,7 +1156,7 @@
       let jobs;
       if (d.aud === 'sel') {
         jobs = Promise.all(a.sel.map((k) => db.ref('push/tokens/' + k).once('value').then((s) => ({ k, v: s.val() || {} }), () => ({ k, v: {} })))).then((rows) => {
-          const map = {}; rows.forEach((r) => Object.keys(r.v).forEach((h) => { if (r.v[h] && r.v[h].t) map[r.v[h].t] = r.k + '/' + h; }));
+          const map = {}; rows.forEach((r) => Object.keys(r.v).forEach((h) => { if (r.v[h] && r.v[h].t && !r.v[h].off) map[r.v[h].t] = r.k + '/' + h;   // skip phones whose parent switched notifications off }));
           const toks = Object.keys(map);
           if (!toks.length) return [{ ok: false, sent: 0, failed: 0, error: 'None of these players has the new app with notifications yet.' }];
           return pushApi('push', Object.assign({}, base, { to: { tokens: toks } })).then((r) => {

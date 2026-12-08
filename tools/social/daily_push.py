@@ -20,7 +20,7 @@ Firebase:  push/auto/cfg = {off: true}  -> switched off (admin -> Notifications 
            push/auto/log/<day>-<am|pm> = {at, sent, failed}  (never sent twice)
            pushlog/<id>                 -> the admin's Sent list shows them too
 """
-import datetime as dt, json, os, random, sys
+import datetime as dt, json, os, random, re, sys
 
 import requests
 
@@ -103,11 +103,25 @@ def _cred(raw, scopes):
     return c
 
 
+CHANNEL = {'news': 'kq_news', 'reminder': 'kq_remind', 'homework': 'kq_homework', 'report': 'kq_report'}
+
+
 def send(sa_raw, target, data):
-    """FCM HTTP v1, data message (the app draws the notification itself, picture included)."""
+    """FCM HTTP v1 with a notification block: Android shows it itself (with the picture) when the app
+    is in the background or closed. Data-only messages never appeared on phones that stop background
+    apps (OnePlus, tested 2026-12-08). The data still goes along for when the app is open, and
+    kq_action is what the app opens on tap (same rules as admin/push-lib.php fcm_action)."""
     sa = json.loads(sa_raw)
     tok = _cred(sa_raw, ['https://www.googleapis.com/auth/firebase.messaging']).token
-    msg = dict(target, data={k: str(v) for k, v in data.items()}, android={'priority': 'high', 'ttl': '21600s'})
+    data = dict(data)
+    link = str(data.get('link') or '')
+    if link == 'report' or re.match(r'^[A-Za-z0-9_\-/.]+(\.html)?(#[A-Za-z0-9_\-/.]*)?$', link):
+        data['kq_action'] = link if link == 'report' else 'open:' + link
+    note = {'channel_id': CHANNEL.get(data.get('type'), 'kq_news'), 'default_sound': True}
+    if data.get('image'):
+        note['image'] = str(data['image'])
+    msg = dict(target, notification={'title': str(data.get('title') or 'Kids Quiz'), 'body': str(data.get('body') or '')},
+               data={k: str(v) for k, v in data.items()}, android={'priority': 'high', 'ttl': '21600s', 'notification': note})
     r = requests.post('https://fcm.googleapis.com/v1/projects/%s/messages:send' % sa['project_id'],
                       headers={'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json'}, data=json.dumps({'message': msg}), timeout=30)
     return r.status_code == 200, r.text[:200]

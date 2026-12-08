@@ -37,8 +37,28 @@ function fcm_token(array $sa, string $scope = 'https://www.googleapis.com/auth/f
     return (string)$r['access_token'];
 }
 /** One FCM message. $to = ['topic'=>..] | ['condition'=>..] | ['token'=>..]. Returns [ok, error, code]. */
+/**
+ * The message carries a notification block, so Android itself shows it when the app is in the
+ * background or closed. Data-only messages (the app drawing the notification) never appeared on
+ * phones that stop background apps, such as OnePlus/OxygenOS (tested 2026-12-08). The data part
+ * still goes along: the app draws it itself when it is open (onMessageReceived), and kq_action is
+ * what MainActivity opens when the notification is tapped (Reminders.EXTRA_ACTION).
+ */
+function fcm_android(array $data, string $ttl): array {
+    $ch = ['news' => 'kq_news', 'reminder' => 'kq_remind', 'homework' => 'kq_homework', 'report' => 'kq_report'];
+    $n = ['channel_id' => $ch[$data['type'] ?? ''] ?? 'kq_news', 'default_sound' => true];
+    if (!empty($data['image'])) $n['image'] = (string)$data['image'];
+    return ['priority' => 'high', 'ttl' => $ttl, 'notification' => $n];
+}
+function fcm_action(string $link): string {
+    if ($link === 'report') return 'report';
+    return preg_match('~^[A-Za-z0-9_\-/.]+(\.html)?(#[A-Za-z0-9_\-/.]*)?$~', $link) ? 'open:' . $link : '';
+}
 function fcm_send(array $sa, string $tok, array $to, array $data): array {
-    $msg = array_merge($to, ['data' => array_map('strval', $data), 'android' => ['priority' => 'high', 'ttl' => '172800s']]);
+    $act = fcm_action((string)($data['link'] ?? ''));
+    if ($act !== '') $data['kq_action'] = $act;
+    $msg = array_merge($to, ['notification' => ['title' => (string)($data['title'] ?? 'Kids Quiz'), 'body' => (string)($data['body'] ?? '')],
+        'data' => array_map('strval', $data), 'android' => fcm_android($data, '172800s')]);
     $ch = curl_init('https://fcm.googleapis.com/v1/projects/' . rawurlencode($sa['project_id']) . '/messages:send');
     curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 30, CURLOPT_POST => true,
         CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $tok, 'Content-Type: application/json'],

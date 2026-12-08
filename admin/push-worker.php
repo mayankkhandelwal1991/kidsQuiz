@@ -13,6 +13,8 @@
  */
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
+// Runs every minute from cron on the computer, or every ~5 min on GitHub Actions
+// (.github/workflows/push-queue.yml, key from the FIREBASE_SA_JSON secret).
 
 $CFG_FILE = __DIR__ . '/config.php';
 $CFG = is_file($CFG_FILE) ? (array)include $CFG_FILE : [];
@@ -40,7 +42,7 @@ function logl(string $s): void { echo date('Y-m-d H:i:s') . ' ' . $s . "\n"; }
 try {
     $sa = fcm_sa();
     $dbTok = fcm_token($sa, 'https://www.googleapis.com/auth/firebase.database https://www.googleapis.com/auth/userinfo.email');
-    db('PUT', 'push/worker', $dbTok, ['at' => ['.sv' => 'timestamp'], 'project' => $sa['project_id']]);
+    db('PUT', 'push/worker', $dbTok, ['at' => ['.sv' => 'timestamp'], 'project' => $sa['project_id'], 'via' => getenv('GITHUB_ACTIONS') ? 'github' : 'computer']);
     $q = db('GET', 'push/queue', $dbTok) ?: [];
     $now = time() * 1000;
     foreach ($q as $id => $job) {

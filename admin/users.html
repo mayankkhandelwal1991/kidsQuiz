@@ -1051,9 +1051,10 @@
   }
   function workerState() {
     return db.ref('push/worker').once('value').then((s) => {
-      const w = s.val(), age = w && w.at ? Date.now() - w.at : Infinity;
-      return age < 3 * 60000 ? { ok: true, project: w.project, via: 'queue' }
-        : { ok: false, error: w && w.at ? 'The sender on the computer last ran ' + Math.round(age / 60000) + ' min ago — is the computer on? (cron: admin/push-worker.php)' : 'The sender on the computer is not running yet (cron: admin/push-worker.php).' };
+      // the sender: cron on the computer (every minute) or GitHub Actions push-queue.yml (every ~5 min, often later)
+      const w = s.val(), age = w && w.at ? Date.now() - w.at : Infinity, gh = w && w.via === 'github';
+      return age < (gh ? 40 : 3) * 60000 ? { ok: true, project: w.project, via: 'queue', gh }
+        : { ok: false, error: w && w.at ? 'The sender last ran ' + Math.round(age / 60000) + ' min ago (' + (gh ? 'GitHub Actions: is “Send queued notifications” switched on?' : 'is the computer on?') + ')' : 'The sender is not running yet (GitHub Actions push-queue.yml, or cron: admin/push-worker.php).' };
     }, (e) => ({ ok: false, error: 'Cannot read push/worker: ' + e.message }));
   }
   function pushQueue(body) {
@@ -1061,7 +1062,7 @@
     return ref.set({ in: body, at: firebase.database.ServerValue.TIMESTAMP }).then(() => new Promise((done) => {
       let timer = null;
       const h = ref.child('res').on('value', (s) => { const r = s.val(); if (r && !r.busy) { ref.child('res').off('value', h); clearTimeout(timer); done(r); } });
-      timer = setTimeout(() => { ref.child('res').off('value', h); done({ ok: false, error: 'Queued, but the computer has not sent it within 3 minutes. It will still go when the sender runs (within an hour) — check 📜 Sent later.' }); }, 180000);
+      timer = setTimeout(() => { ref.child('res').off('value', h); done({ ok: false, error: '⏳ Queued. ' + (P.worker && P.worker.gh ? 'GitHub sends the queue every 5–15 minutes' : 'The sender has not taken it yet') + ', so it will show in 📜 Sent when it has gone (not after an hour).' }); }, 90000);
     }), (e) => ({ ok: false, error: 'Cannot queue it: ' + e.message }));
   }
   function pushApi(action, body) {
@@ -1201,7 +1202,7 @@
     $('pApi').onchange = () => { P.api = $('pApi').value.trim() || 'api.php'; try { localStorage.setItem('kq_admin_api', P.api); } catch (e) {} };
     $('pKey').onchange = () => { P.key = $('pKey').value; try { sessionStorage.setItem('kq_admin_key', P.key); } catch (e) {} };
     $('pCheck').onclick = () => { P.api = $('pApi').value.trim() || 'api.php'; P.key = $('pKey').value; try { sessionStorage.setItem('kq_admin_key', P.key); localStorage.setItem('kq_admin_api', P.api); } catch (e) {}
-      $('pStat').textContent = 'Checking…'; P.via = null; pushApi('pushstatus').then((r) => { P.status = r.ok ? '✅ Ready · project ' + r.project + (r.via === 'queue' ? ' · sent by the computer within a minute' : '') : '⚠️ ' + (r.error || 'not ready'); $('pStat').textContent = P.status; }); };
+      $('pStat').textContent = 'Checking…'; P.via = null; pushApi('pushstatus').then((r) => { P.status = r.ok ? '✅ Ready · project ' + r.project + (r.via === 'queue' ? (r.gh ? ' · sent from GitHub within 5–15 minutes' : ' · sent by the computer within a minute') : '') : '⚠️ ' + (r.error || 'not ready'); $('pStat').textContent = P.status; }); };
     $('pSend').onclick = () => {
       keep(); const a = audienceOf(d), res = $('pRes');
       if (!d.title.trim() || !d.body.trim()) { res.textContent = 'Write a title and a message.'; return; }

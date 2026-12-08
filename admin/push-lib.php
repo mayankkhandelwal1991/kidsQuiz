@@ -7,8 +7,15 @@ declare(strict_types=1);
 
 /* ---------- Push notifications (Firebase Cloud Messaging, HTTP v1) ----------
    The service-account key stays on this computer: config "fcm_service_account" (path),
-   or the *firebase-adminsdk*.json in PlayStoreThings/ (git-ignored). */
+   or the *firebase-adminsdk*.json in PlayStoreThings/ (git-ignored). On GitHub Actions
+   (.github/workflows/push-queue.yml) it comes from the FIREBASE_SA_JSON secret instead. */
 function fcm_sa(): array {
+    $env = (string)getenv('FIREBASE_SA_JSON');
+    if ($env !== '') {
+        $j = json_decode($env, true);
+        if (!is_array($j) || empty($j['private_key']) || empty($j['client_email']) || empty($j['project_id'])) throw new RuntimeException('FIREBASE_SA_JSON is not a valid service-account key.');
+        return $j;
+    }
     $p = (string)cfg('fcm_service_account');
     if ($p === '') { $g = glob(dirname(__DIR__) . '/PlayStoreThings/*firebase-adminsdk*.json') ?: []; $p = $g[0] ?? ''; }
     if ($p === '' || !is_file($p)) throw new RuntimeException('No Firebase service-account key. Put its path in admin/config.php as fcm_service_account.');

@@ -333,6 +333,14 @@ range, App / Website, Google / guests. A day counts only once it is over. CSV ex
 
 ## Push queue (notifications sent from the admin away from this computer)
 
+**Easiest: GitHub Actions** (works when the computer is off). Copy `tools/push-queue/push-queue.yml`
+to `.github/workflows/push-queue.yml` on github.com (Add file → Create new file, paste, Commit).
+It uses the `FIREBASE_SA_JSON` secret that the daily Reel already uses, and sends the queue every
+5 minutes (GitHub often starts it later: expect 5–15 minutes). Actions → "Send queued
+notifications" → Run workflow sends it at once.
+
+**Or cron on this computer** (within a minute):
+
 The admin sends notifications straight away through `admin/api.php` when it is opened on this
 computer. Opened anywhere else (GitHub Pages, a phone) it puts them in Firebase `push/queue`, and
 `admin/push-worker.php` on this computer sends them within a minute. It must run every minute:

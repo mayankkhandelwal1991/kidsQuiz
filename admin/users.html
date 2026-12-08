@@ -1200,10 +1200,10 @@
     const wAge = P.worker && P.worker.at ? Math.round((Date.now() - P.worker.at) / 60000) : null;
     if (waiting.length) h += '<div class="tool" style="border-color:#f59e0b"><h3>⏳ Not sent yet (' + waiting.length + ')</h3><p class="muted" style="font-size:13px;margin:0 0 6px">These wait for the sender (' + (P.worker && P.worker.gh ? 'GitHub Actions “Send queued notifications”' : 'GitHub Actions or the computer') + '), which last ran ' + (wAge == null ? '<b>never</b>' : (wAge > 15 ? '<b>' + wAge + ' min ago</b>' : wAge + ' min ago')) + '. ' +
       'To send now: GitHub → Actions → Send queued notifications → Run workflow. Notifications waiting more than 2 hours are not sent any more.</p>' + waiting.map((w) => '<div>' + (w.old ? '❌' : '⏳') + ' <span class="muted">' + esc(fmtDate(w.at)) + '</span> ' + esc(w.t) + (w.old ? ' <span class="muted">(too old, will not be sent)</span>' : '') + '</div>').join('') +
-      '<button class="mini" id="qClear" style="margin-top:8px">Remove the old ones</button></div>';
+      '<button class="mini" id="qClear" style="margin-top:8px">Remove the old and finished ones</button></div>';
     // queued ones that never went out (too old, or an error): they are not in 📜 Sent, so show them here
     const failedQ = Object.entries(P.queue || {}).filter(([, q]) => q && q.in && q.res && !q.res.busy && !q.res.sent && q.res.ok === false).map(([k, q]) => ({ at: q.at || 0, t: q.in.title || '', why: q.res.error || 'not sent' })).sort((a, b) => b.at - a.at);
-    if (failedQ.length) h += '<details class="tool" style="border-color:#ef4444"><summary><b>❌ Queued but not sent (' + failedQ.length + ', last 24 h)</b></summary>' + failedQ.map((f) => '<div>❌ <span class="muted">' + esc(fmtDate(f.at)) + '</span> ' + esc(f.t) + ' <span class="muted">— ' + esc(f.why) + '</span></div>').join('') + '</details>';
+    if (failedQ.length) h += '<details class="tool" style="border-color:#ef4444"><summary><b>❌ Queued but not sent (' + failedQ.length + ', last 24 h)</b></summary>' + failedQ.map((f) => '<div>❌ <span class="muted">' + esc(fmtDate(f.at)) + '</span> ' + esc(f.t) + ' <span class="muted">— ' + esc(f.why) + '</span></div>').join('') + (waiting.length ? '' : '<button class="mini" id="qClear2" style="margin-top:8px">Clear these</button>') + '</details>';
     const OP = P.opens || { by: {}, days: {} }, opensOf = (x) => x.at >= OPEN_FROM ? (OP.by[x.nid || pushNid(x.id)] || 0) : null;
     const reachOf = (x) => typeof x.reach === 'number' ? x.reach : (typeof x.sent === 'number' ? x.sent : null);
     const recent = log.filter((x) => x.at >= Math.max(OPEN_FROM, Date.now() - 30 * 864e5));
@@ -1225,7 +1225,7 @@
     $app.innerHTML = h; bindTabs();
     if (P.opens && !P.opens.err) bindChart('cOpen', cOpen);
     if (P.worker === undefined) { P.worker = null; workerState().then((w) => { P.worker = w; if (S.tab === 'push') renderPush(); }); }
-    const qc = document.getElementById('qClear'); if (qc) qc.onclick = () => { const up = {}; Object.entries(P.queue || {}).forEach(([k, q]) => { if (q && !q.res && Date.now() - (q.at || 0) > 7200000) up['push/queue/' + k] = null; }); db.ref().update(up).then(() => { loadPushLog(); toast('Removed'); }, (e) => toast(e.message)); };
+    const qc = document.getElementById('qClear') || document.getElementById('qClear2'); if (qc) qc.onclick = () => { const up = {}; Object.entries(P.queue || {}).forEach(([k, q]) => { if (q && ((!q.res && Date.now() - (q.at || 0) > 7200000) || (q.res && !q.res.busy))) up['push/queue/' + k] = null; }); db.ref().update(up).then(() => { loadPushLog(); toast('Removed'); }, (e) => toast(e.message)); };
     const pa = document.getElementById('pAuto'); if (pa) pa.onchange = () => { db.ref('push/auto/cfg/off').set(!pa.checked).then(() => { P.auto.off = !pa.checked; }, (e) => alert('Not saved: ' + e.message)); };
     const keep = () => { d.type = $('pType').value; d.link = $('pLink').value; d.pic = $('pPic').value; d.title = $('pTitle').value; d.body = $('pBody').value; const l = document.getElementById('pLike'); if (l) d.like = l.value; d.classes = [...document.querySelectorAll('.pCls:checked')].map((x) => x.value); };
     ['pLink', 'pPic'].forEach((id) => { $(id).onchange = () => { keep(); renderPush(); }; });

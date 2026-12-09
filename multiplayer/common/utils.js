@@ -210,7 +210,7 @@ export class SoundManager {
     let ctx;
     try { ctx = this._ensureContext(); } catch (e) { this._buffers[name] = 'broken'; return; }
     this._buffers[name] = 'loading';
-    fetch(this._soundBase + name + '.mp3')
+    fetch(this._soundBase + name + '.mp3?v=2')
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .then((ab) => new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)))
       .then((buf) => { this._buffers[name] = buf; })
@@ -220,7 +220,7 @@ export class SoundManager {
   _makePool(name, size = 2) {
     const items = [];
     for (let i = 0; i < size; i++) {
-      const a = new Audio(this._soundBase + name + '.mp3');
+      const a = new Audio(this._soundBase + name + '.mp3?v=2');
       a.preload = 'auto';
       a.volume = 0.85;
       items.push(a);
@@ -283,7 +283,7 @@ export class SoundManager {
     if (toneFallback) toneFallback();
   }
 
-  playClick() { this._play('click', () => this._tone({ freq: 300, slideTo: 600, duration: 0.08, type: 'square', gain: 0.1 })); }
+  playClick() { this._play('click', () => { this._tone({ freq: 520, slideTo: 980, duration: 0.07, type: 'sine', gain: 0.16 }); this._tone({ freq: 1180, slideTo: 1320, duration: 0.05, type: 'sine', gain: 0.08, delay: 0.055 }); }); }   // happy "bloop-pip" (sounds/click.mp3)
   playJoin() { this._play('join', () => this._tone({ freq: 440, slideTo: 660, duration: 0.18, type: 'triangle', gain: 0.15 })); }
   playLeave() { this._play('leave', () => this._tone({ freq: 440, slideTo: 220, duration: 0.2, type: 'triangle', gain: 0.12 })); }
   playSuccess() { this._play('success', () => this._tone({ freq: 520, slideTo: 780, duration: 0.16, type: 'triangle', gain: 0.18 })); }

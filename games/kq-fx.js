@@ -68,7 +68,7 @@
   }
 
   var TONE_FALLBACK = {
-    click:    function () { tone(880, 0, 0.05, "triangle", 0.10); },
+    click:    function () { tone(520, 0, 0.07, "sine", 0.14, 980); tone(1180, 0.055, 0.05, "sine", 0.07, 1320); },   // happy "bloop-pip", like sounds/click.mp3
     tap:      function () { tone(1200, 0, 0.04, "sine", 0.08); },
     pop:      function () { tone(700, 0, 0.09, "sine", 0.16, 1050); },
     coin:     function () { tone(988, 0, 0.06, "square", 0.10); tone(1319, 0.06, 0.10, "square", 0.10); },
@@ -120,7 +120,7 @@
     if (buffers[name]) return;
     var c = ac(); if (!c || !window.fetch) { buffers[name] = "broken"; return; }
     buffers[name] = "loading";
-    fetch(SOUND_BASE + name + ".mp3").then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    fetch(SOUND_BASE + name + ".mp3?v=2").then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .then(function (ab) { return new Promise(function (res, rej) { c.decodeAudioData(ab, res, rej); }); })
       .then(function (b) { buffers[name] = b; })
       .catch(function () { buffers[name] = "broken"; });
@@ -133,7 +133,7 @@
   var pools = {};
   function htmlPlay(name) {
     var pool = pools[name];
-    if (!pool) { pool = pools[name] = { items: [], i: 0, broken: false }; for (var i = 0; i < 2; i++) { var a = new Audio(SOUND_BASE + name + ".mp3"); a.preload = "auto"; a.volume = 0.85; pool.items.push(a); } pool.items[0].addEventListener("error", function () { pool.broken = true; }, { once: true }); }
+    if (!pool) { pool = pools[name] = { items: [], i: 0, broken: false }; for (var i = 0; i < 2; i++) { var a = new Audio(SOUND_BASE + name + ".mp3?v=2"); a.preload = "auto"; a.volume = 0.85; pool.items.push(a); } pool.items[0].addEventListener("error", function () { pool.broken = true; }, { once: true }); }
     if (pool.broken) return false;
     var el = pool.items[pool.i++ % pool.items.length];
     try { el.currentTime = 0; var p = el.play(); if (p && p.catch) p.catch(function () {}); return true; } catch (e) { return false; }

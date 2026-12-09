@@ -108,7 +108,7 @@
   }
 
   // Load the shared sounds + animations module (sits next to this file).
-  if (!window.KQFX) { loadScript(SELF_BASE + "kq-fx.js?v=ea89c3be").catch(function () {}); }
+  if (!window.KQFX) { loadScript(SELF_BASE + "kq-fx.js?v=4c065da5").catch(function () {}); }
   // End-of-game animations (win / game over / lose) — on every page, even ones with their own sounds.
   if (!window.KQEnd) { loadScript(SELF_BASE + "kq-endfx.js?v=3d8b50aa").catch(function () {}); }
   // Coins + achievements (switched on/off in the admin console)

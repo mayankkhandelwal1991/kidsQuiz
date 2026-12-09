@@ -70,7 +70,7 @@
   function words(c) {
     var g = c.pick(W), three = c.shuffle(g[1]).slice(0, 3), odd = c.pick(g[2]);
     var opts = c.shuffle(three.concat([odd]));
-    return { show: '🕵️', ask: 'Three words go together. Which word does not belong?', options: opts, answer: odd,
+    return { show: c.typed ? '<span class="sm">' + opts.join(' · ') + '</span>' : '🕵️', ask: c.typed ? 'Three words go together. Type the one that does not belong.' : 'Three words go together. Which word does not belong?', options: opts, answer: odd,
       why: three.join(', ') + ' are ' + g[0] + '. ' + odd + ' is not.' };
   }
   function nums(c, hard) {
@@ -78,7 +78,7 @@
     for (var n = r[3]; n <= r[4]; n++) (r[0](n) ? yes : no).push(n);
     var three = c.shuffle(yes).slice(0, 3), odd = c.pick(no);
     var opts = c.shuffle(three.concat([odd]).map(String));
-    return { show: '🕵️', ask: 'Three numbers go together. Which number does not belong?', options: opts, answer: String(odd),
+    return { show: c.typed ? opts.join(', ') : '🕵️', ask: c.typed ? 'Three numbers go together. Type the one that does not belong.' : 'Three numbers go together. Which number does not belong?', options: opts, answer: String(odd),
       why: three.join(', ') + ' are ' + r[1] + '. ' + odd + ' is not.' };
   }
 

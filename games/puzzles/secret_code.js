@@ -22,7 +22,7 @@
   }
   function keyRow(pairs) { return '<div class="sm" style="flex-basis:100%;display:flex;gap:4px 12px;flex-wrap:wrap;justify-content:center">' + pairs.map(function (p) { return '<span>' + p[0] + ' = ' + p[1] + '</span>'; }).join('') + '</div>'; }
 
-  PZ.start({
+  var cfg = {
     id: 'secret_code', title: 'Secret Code', icon: '🔐', levels: 15, perLevel: 5,
     how: 'Use the key to crack the secret word. LKG–UKG use a picture key; then A = 1, B = 2 …; then shifting letters; Class 5 cracks mirror codes.',
     make: function (c) {
@@ -78,5 +78,8 @@
       return { show: '<div style="flex-basis:100%">' + code2 + '</div>', ask: 'Two tricks: the word was moved ' + sh + ' step' + (sh > 1 ? 's' : '') + ' forward and then written backwards. Crack it!',
         options: PZ.choices(c, w, wrongs(list, w, c), 4), answer: w, why: 'Backwards: ' + code2.split('').reverse().join('') + ', then ' + sh + ' back: ' + w + '.' };
     }
-  });
+  };
+  var make = cfg.make;   // every answer here is an exact word: no allowance for typos
+  cfg.make = function (c) { var p = make(c); p.exact = true; return p; };
+  PZ.start(cfg);
 })();

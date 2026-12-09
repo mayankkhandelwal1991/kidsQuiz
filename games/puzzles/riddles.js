@@ -73,6 +73,16 @@
     [5, 'What occurs once in every year, twice in every week, but never in a day?', 'The letter E', ['Sunday', 'A holiday', 'Rain'], 'yEar has one E, wEEk has two, day has none.'],
     [5, 'I speak without a mouth and hear without ears. I come alive with the wind.', 'An echo', ['A ghost', 'A radio', 'A tree'], 'An echo repeats sounds.']
   ];
+  // other answers that count when Class 3 up type the answer
+  var ACCEPT = {
+    'Your age': ['age', 'my age'], 'The letter M': ['M'], 'The letter E': ['E'], 'A deck of cards': ['cards', 'deck', 'pack of cards'],
+    'His mother': ['mother', 'mom', 'mum', 'mummy', 'his mom'], 'Seven': ['7'], '11': ['eleven'], 'Nine': ['9'], 'All of them': ['all', 'every month', 'all months'],
+    'Roosters do not lay eggs': ['roosters dont lay eggs', 'rooster dont lay eggs', 'none', 'no side', 'no egg', 'roosters cant lay eggs', 'neither'],
+    'Your word': ['word', 'promise', 'a promise'], 'Your breath': ['breath'], 'Your name': ['name', 'my name'], 'Darkness': ['dark'],
+    'The future': ['future', 'tomorrow'], 'An egg': ['egg'], 'Light': ['sunlight'], 'A coin': ['coin', 'rupee coin'],
+    'A towel': ['towel'], 'A candle': ['candle'], 'A glove': ['gloves'], 'A cold': ['cold', 'fever'], 'Ton': ['TON'], 'Short': ['short'],
+    'A battery': ['battery', 'cell'], 'A hole': ['hole', 'pit'], 'A table': ['table', 'desk'], 'A road': ['road', 'path'], 'A piano': ['piano', 'keyboard']
+  };
   var items = R.map(function (r) { return { t: r[0], q: r[1], a: r[2], w: r[3], why: r[4] }; });
 
   PZ.start({
@@ -80,8 +90,8 @@
     how: 'Read the riddle and think: what am I? Little ones pick a picture; older children get trick riddles that need careful reading.',
     make: function (c) {
       var it = c.bank(items, [[1], [1, 2], [1, 2, 3], [2, 3], [3, 4], [3, 4, 5], [4, 5]]);
-      return { show: '<span class="xs">' + PZ.esc(it.q) + '</span>', ask: it.t <= 2 ? 'What am I?' : 'Choose the answer.', say: it.q,
-        options: PZ.choices(c, it.a, it.w, 4), answer: it.a, why: it.why };
+      return { show: '<span class="xs">' + PZ.esc(it.q) + '</span>', ask: it.t <= 2 ? 'What am I?' : c.typed ? 'Type the answer.' : 'Choose the answer.', say: it.q,
+        options: PZ.choices(c, it.a, it.w, 4), answer: it.a, accept: ACCEPT[it.a], why: it.why };
     }
   });
 })();

@@ -47,6 +47,7 @@
     clues = c.shuffle(clues);
     var most = c.rnd() < 0.5, ans, ask;
     if (askPos && n >= 4 && c.rnd() < 0.5) { var p = c.int(1, n - 2); ans = names[p]; ask = 'Who is number ' + (p + 1) + ' from the ' + a[2] + '?'; }
+    // typed answers need the names in view: they are all in the clues
     else { ans = most ? names[0] : names[n - 1]; ask = 'Who is the ' + (most ? a[2] : a[3]) + '?'; }
     q = '<span class="xs">' + clues.map(PZ.esc).join('<br>') + '</span>';
     return { show: q, ask: ask, say: clues.join(' ') + ' ' + ask, options: PZ.choices(c, ans, names, 4),

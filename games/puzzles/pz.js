@@ -25,6 +25,8 @@
 (function () {
   'use strict';
   var CLASSES = ['LKG', 'UKG', 'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5'];
+  var TYPE_FROM = 4;   // from Class 3 the answer is typed, not picked (Hint shows the choices)
+  var MAX_TRIES = 3;   // wrong typed answers before the answer is shown
   var EMO_BASE = (function () {
     var s = document.currentScript && document.currentScript.src || '';
     return s ? s.replace(/games\/puzzles\/pz\.js.*$/, 'images/emoji/') : '../../images/emoji/';
@@ -70,11 +72,12 @@
       shuffle: function (arr) { arr = arr.slice(); for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
     };
     c.bank = function (items, tiers) { return PZ.bank(cfg, c, items, tiers); };
+    c.typed = cls >= TYPE_FROM;   // Class 3 up type the answer (a game may show more in the puzzle then)
     return c;
   }
 
   /* ------------------------------------------------------------ state */
-  var CFG = null, cls = 0, level = 1, list = [], idx = 0, mistakes = 0, wrongNow = 0, hinted = false, built = '';
+  var CFG = null, cls = 0, level = 1, list = [], idx = 0, mistakes = 0, wrongNow = 0, hinted = false, built = '', typing = false;
   var $ = function (id) { return document.getElementById(id); };
   function progKey() { return 'kq_pz_' + CFG.id + '_' + cls; }
   function prog() { return J(progKey(), {}); }
@@ -97,6 +100,7 @@
 
   /* ------------------------------------------------------------ screens */
   function home() {
+    document.body.classList.remove('pz-sheet');
     var p = prog(), total = 0, open = 1;
     for (var l = 1; l <= CFG.levels; l++) { if (p[l]) { total += p[l]; open = l + 1; } }
     var h = '<div class="pz-top"><a class="pz-back" href="../index.html" aria-label="Back to games">‹</a><div class="pz-tt">' + emo(CFG.icon) + ' ' + esc(CFG.title) + '</div><div class="pz-star">⭐ ' + total + '</div></div>' +
@@ -130,6 +134,7 @@
 
   function show() {
     var p = list[idx]; wrongNow = 0; hinted = false; built = '';
+    typing = cls >= TYPE_FROM && !p.tiles && !p.choose && !isEmoji(p.answer);
     var dots = list.map(function (_, i) { return '<i class="' + (i < idx ? 'ok' : i === idx ? 'now' : '') + '"></i>'; }).join('');
     var h = '<div class="pz-top"><button class="pz-back" id="pzHome" aria-label="Levels">‹</button><div class="pz-tt">' + esc(CFG.title) + ' · Level ' + level + '</div><div class="pz-star">' + esc(CLASSES[cls]) + '</div></div>' +
       '<div class="pz-dots">' + dots + '</div>' +
@@ -142,6 +147,13 @@
       h += '<div class="pz-slots" id="pzSlots">' + letters.map(function () { return '<span></span>'; }).join('') + '</div>' +
         '<div class="pz-tiles">' + mixed.map(function (x, i) { return '<button class="pz-tile" data-t="' + i + '" data-l="' + esc(x.l) + '">' + esc(x.l) + '</button>'; }).join('') + '</div>' +
         '<div class="pz-row"><button class="pz-btn ghost" id="pzUndo">↩ Undo</button><button class="pz-btn ghost" id="pzHint">💡 Hint</button></div>';
+    } else if (typing) {
+      var num = /^-?\d+$/.test(String(p.answer));
+      h += '<form class="pz-type" id="pzForm" autocomplete="off" novalidate><input id="pzIn" ' + (num ? 'inputmode="numeric" ' : '') +
+        'autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' + (num ? 'Type the number' : 'Type your answer') + '" aria-label="Your answer">' +
+        '<button class="pz-btn" type="submit">Check</button></form><div class="pz-msg" id="pzMsg"></div>' +
+        '<div class="pz-opts hidden" id="pzOpts">' + p.options.map(function (o, i) { return '<button class="pz-opt" data-o="' + i + '">' + emo(esc(o)) + '</button>'; }).join('') + '</div>' +
+        '<div class="pz-row"><button class="pz-btn ghost" id="pzHint">💡 Hint: show choices</button></div>';
     } else {
       h += '<div class="pz-opts' + (p.options.length > 2 && p.options.every(function (o) { return String(o).length <= 3 || isEmoji(o); }) ? ' grid' : '') + '">' +
         p.options.map(function (o, i) { return '<button class="pz-opt" data-o="' + i + '">' + emo(esc(o)) + '</button>'; }).join('') + '</div>' +
@@ -158,7 +170,47 @@
       $('pzUndo').onclick = undoTile;
     } else {
       $('pz').querySelectorAll('.pz-opt').forEach(function (b) { b.onclick = function () { choose(b); }; });
+      if (typing) {
+        $('pzForm').onsubmit = function (e) { e.preventDefault(); check(); };
+        try { $('pzIn').focus({ preventScroll: true }); } catch (e) {}
+      }
     }
+  }
+
+  /* typed answers: forgiving about capitals, spaces, a/an/the and one small typo */
+  function norm(t) {
+    return String(t).toLowerCase().replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ')
+      .replace(/\b(a|an|the|your|its)\b/g, ' ').replace(/\bo ?clock\b/g, ' ').replace(/\s+/g, '');
+  }
+  function dist(a, b) {
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) { d[i] = [i]; }
+    for (j = 1; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[m][n];
+  }
+  function matches(input, p) {
+    var t = norm(input); if (!t) return false;
+    return [p.answer].concat(p.accept || []).some(function (a) {
+      var w = norm(a);
+      if (t === w) return true;
+      if (/^\d+$/.test(w) || p.exact) return false;           // numbers and codes must be exact
+      var max = w.length >= 10 ? 2 : 1;
+      if (w.length < 5 || dist(t, w) > max) return false;
+      // a small typo is fine, unless what was typed is (nearly) one of the wrong choices
+      return !(p.options || []).some(function (o) { return o !== p.answer && dist(t, norm(o)) <= max; });
+    });
+  }
+  function check() {
+    var p = list[idx], inp = $('pzIn'), v = inp.value;
+    if (inp.disabled) return;
+    if (!v.trim()) { inp.focus(); return; }
+    if (matches(v, p)) { inp.classList.add('ok'); inp.blur(); right(); return; }
+    mistake();
+    inp.classList.remove('bad'); void inp.offsetWidth; inp.classList.add('bad');
+    if (wrongNow >= MAX_TRIES) { inp.blur(); right(true); return; }
+    $('pzMsg').textContent = 'Not quite! Try again (' + (MAX_TRIES - wrongNow) + (MAX_TRIES - wrongNow === 1 ? ' try' : ' tries') + ' left)';
+    inp.select();
   }
 
   function tapTile(b) {
@@ -198,6 +250,7 @@
     var p = list[idx]; if (hinted) return; hinted = true; sfx('pop');
     $('pzHint').disabled = true;
     if (p.tiles) { clearTiles(); return; }
+    if (typing) { $('pzOpts').classList.remove('hidden'); try { $('pzOpts').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} return; }   // tap one, or still type
     // take away wrong answers so two are left
     var wrong = [].slice.call($('pz').querySelectorAll('.pz-opt')).filter(function (b) { return p.options[+b.dataset.o] !== p.answer && !b.disabled; });
     wrong.slice(0, Math.max(0, wrong.length - 1)).forEach(function (b) { b.disabled = true; b.classList.add('gone'); });
@@ -213,18 +266,22 @@
     mistakes++; wrongNow++; sfx('wrong');
     try { if (window.KQFX && KQFX.shake) KQFX.shake($('pz').querySelector('.pz-card')); } catch (e) {}
   }
-  function right() {
-    var p = list[idx]; sfx('success');
-    $('pz').querySelectorAll('.pz-opt, .pz-tile, #pzHint, #pzUndo').forEach(function (b) { b.disabled = true; });
+  function right(gaveUp) {
+    var p = list[idx]; sfx(gaveUp ? 'pop' : 'success');
+    $('pz').querySelectorAll('.pz-opt, .pz-tile, #pzHint, #pzUndo, #pzForm button, #pzIn').forEach(function (b) { b.disabled = true; });
+    if ($('pzMsg')) $('pzMsg').textContent = '';
     var w = $('pzWhy');
-    w.innerHTML = '<b>' + (wrongNow ? '👍 Got it!' : ['🎉 Super!', '🌟 Brilliant!', '✅ Correct!', '🧠 Smart!'][idx % 4]) + '</b>' + (p.why ? '<span>' + emo(esc(p.why)) + '</span>' : '') +
+    w.classList.toggle('miss', !!gaveUp);
+    w.innerHTML = '<b>' + (gaveUp ? 'The answer is: ' + emo(esc(p.answer)) : wrongNow ? '👍 Got it!' : ['🎉 Super!', '🌟 Brilliant!', '✅ Correct!', '🧠 Smart!'][idx % 4]) + '</b>' + (p.why ? '<span>' + emo(esc(p.why)) + '</span>' : '') +
       '<button class="pz-btn" id="pzNext">' + (idx + 1 < list.length ? 'Next ›' : 'Finish ›') + '</button>';
     w.classList.remove('hidden');
+    document.body.classList.add('pz-sheet');      // the sheet sits at the bottom of the screen, Next always in view
     if (cls <= 1 && p.why) say(p.why);
-    $('pzNext').onclick = function () { sfx('click'); idx++; if (idx < list.length) show(); else finish(); };
+    $('pzNext').onclick = function () { sfx('click'); document.body.classList.remove('pz-sheet'); idx++; if (idx < list.length) { show(); window.scrollTo(0, 0); } else finish(); };
   }
 
   function finish() {
+    document.body.classList.remove('pz-sheet');
     var stars = mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1;
     var p = prog(); if (!p[level] || p[level] < stars) p[level] = stars; S(progKey(), p);
     var total = 0; for (var k in p) total += +p[k] || 0;

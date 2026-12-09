@@ -56,6 +56,12 @@
     [5, 'Cat', 'Act', 'Tea', 'Eat', ['Tie', 'Toe', 'Ten'], 'The same letters in a new order.'],
     [5, '12', '3', '20', '5', ['4', '10', '15'], 'Divide by 4.']
   ];
+  var ACCEPT = {
+    'Pumping blood': ['pumps blood', 'pumping', 'pump blood', 'blood'], 'Farthest from the Sun': ['farthest', 'furthest from the sun', 'last planet', 'far from the sun'],
+    'Graphite': ['lead'], 'Music': ['song', 'songs'], 'Ship': ['boat'], 'Steam': ['vapour', 'water vapour', 'vapor', 'gas'], 'Toe': ['toes'],
+    'Sweat': ['sweating'], 'Bird': ['chick', 'hen'], 'Hangar': ['hanger'], 'Meat': ['animals', 'flesh'], 'Body': ['human body', 'us'],
+    'Swim': ['swims'], 'Fly': ['flies'], 'Cut': ['cutting'], 'Smell': ['smelling'], 'Stable': ['shed']
+  };
   var items = A.map(function (a) { return { t: a[0], a: a[1], b: a[2], c: a[3], ans: a[4], w: a[5], why: a[6] }; });
   function cell(x) { return /^[A-Za-z0-9]/.test(x) ? '<span class="sm">' + PZ.esc(x) + '</span>' : x; }
 
@@ -67,7 +73,7 @@
       return {
         show: cell(it.a) + ' <span class="op">→</span> ' + cell(it.b) + '<br style="flex-basis:100%">' + cell(it.c) + ' <span class="op">→</span> <span class="q">?</span>',
         ask: 'The first two go together. What goes with the third in the same way?',
-        options: PZ.choices(c, it.ans, it.w, 4), answer: it.ans, why: it.why
+        options: PZ.choices(c, it.ans, it.w, 4), answer: it.ans, accept: ACCEPT[it.ans], why: it.why
       };
     }
   });

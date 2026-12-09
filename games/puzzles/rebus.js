@@ -57,6 +57,14 @@
     [5, '<span class="rb-big">FISH</span>', 'Big fish', ['Goldfish', 'Fish fry', 'Swordfish'], 'A big FISH!'],
     [5, '<span class="rb-upside">MAKE</span>', 'Make up', ['Make over', 'Makeup kit', 'Made it'], 'MAKE is turned up (upside down).']
   ];
+  // other answers that count when Class 3 up type the answer
+  var ACCEPT = {
+    'Water': ['H2O'], 'Tea for two': ['tea for 2', 't for 2', 't for two'], 'Good for you': ['good 4 you', 'good 4 u'], 'See you later': ['c u later', 'see u later'],
+    'Backward glance': ['backwards glance', 'glance backwards', 'glance backward'], 'Touchdown': ['touch down'], 'I understand': ['understand'],
+    'Misunderstood': ['mis understood'], 'You\'re under arrest': ['you are under arrest', 'under arrest'], 'Make up': ['makeup'], 'Side by side': ['side side'],
+    'Once upon a time': ['once upon time'], 'Feeling under the weather': ['under the weather'], 'Travel overseas': ['travel over seas', 'travel over sea', 'overseas travel'],
+    'History repeats itself': ['history repeats', 'history repeat itself'], 'All over the world': ['all over world', 'around the world'], 'Banana split': ['banana splits']
+  };
   var ITEMS = [];
   PIC.forEach(function (p) { ITEMS.push({ t: 1, show: p[0] + ' <span class="op">+</span> ' + p[1], ans: p[2], pool: 'pic', word: p[3] }); });
   PIC.forEach(function (p) { ITEMS.push({ t: 2, show: p[0] + ' <span class="op">+</span> ' + p[1], ans: p[3], pool: 'w2' }); });
@@ -73,7 +81,7 @@
       return {
         show: it.show,
         ask: it.t === 1 ? 'Put the two pictures together. What do they make?' : it.t <= 3 ? 'Which word do the pictures make?' : 'What does this rebus mean?',
-        options: PZ.choices(c, it.ans, wrongs, 4), answer: it.ans,
+        options: PZ.choices(c, it.ans, wrongs, 4), answer: it.ans, accept: ACCEPT[it.ans],
         why: it.why || (it.t === 1 ? it.show.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ') + ' = ' + it.ans + ' ' + it.word : it.show.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ') + ' = ' + it.ans)
       };
     }

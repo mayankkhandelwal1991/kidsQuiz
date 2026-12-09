@@ -36,6 +36,11 @@ const STROKE_SEND_INTERVAL_MS = 90;
 const COLORS = ['#111111', '#e53935', '#1e88e5', '#2e7d32', '#fdd835', '#8e24aa'];
 
 const db = firebase.database();
+// One clock for both phones: Firebase's server time. Each phone's own clock can be off by
+// seconds or minutes, which made the round timer jump and could end a round at once.
+let serverOffset = 0;
+try { db.ref('.info/serverTimeOffset').on('value', (s) => { serverOffset = +s.val() || 0; }); } catch (e) {}
+const serverNow = () => Date.now() + serverOffset;
 const quickMatch = new QuickMatch(db, GAME_ID);
 const shell = new GameShell({ gameTitle: 'Doodle Guess' });
 const sounds = new SoundManager();
@@ -111,7 +116,7 @@ function buildInitialRoom() {
     totalRounds: TOTAL_ROUNDS,
     wordIndex,
     usedIndices: String(wordIndex),
-    roundStartAt: Date.now(),
+    roundStartAt: serverNow(),
     duration: ROUND_DURATION_MS,
     solvedBy: null,
     guesses: [],
@@ -163,7 +168,7 @@ async function enterRoom(roomCode, nickname) {
 
   if (mySeat === 'P2') {
     await roomRef.transaction((room) => {
-      if (room && room.status === 'waiting') room.status = 'playing';
+      if (room && room.status === 'waiting') { room.status = 'playing'; room.roundStartAt = serverNow(); }   // the clock starts when both are here
       return room;
     });
     await quickMatch.clearIfMatches(roomCode);
@@ -267,7 +272,7 @@ function attachListeners() {
       room.scores = { P1: 0, P2: 0 };
       room.wordIndex = wordIndex;
       room.usedIndices = String(wordIndex);
-      room.roundStartAt = Date.now();
+      room.roundStartAt = serverNow();
       room.solvedBy = null;
       room.guesses = [];
       room.winner = null;
@@ -286,7 +291,7 @@ async function resetRoomForDisconnect() {
     room.scores = { P1: 0, P2: 0 };
     room.wordIndex = wordIndex;
     room.usedIndices = String(wordIndex);
-    room.roundStartAt = Date.now();
+    room.roundStartAt = serverNow();
     room.solvedBy = null;
     room.guesses = [];
     room.winner = null;
@@ -371,7 +376,7 @@ async function advanceRound(prevRound) {
 
     room.usedIndices = newUsed.join(',');
     room.wordIndex = nextIndex;
-    room.roundStartAt = Date.now();
+    room.roundStartAt = serverNow();
     room.solvedBy = null;
     room.guesses = [];
     room.round = prevRound + 1;
@@ -403,7 +408,7 @@ async function activateBot() {
     if (room.status !== 'waiting') return;
     room.mode = 'bot';
     room.status = 'playing';
-    room.roundStartAt = Date.now();
+    room.roundStartAt = serverNow();
     room.players = room.players || {};
     room.players['bot'] = { nickname: 'Computer', seat: 'P2', joinedAt: Date.now() };
     return room;
@@ -433,15 +438,22 @@ function stopMatchmakingCountdown() {
   shell.hideWaitingCountdown();
 }
 
+let roundTimerKey = '';
 function manageRoundTimer(room) {
-  if (roundTimerInterval) clearInterval(roundTimerInterval);
+  // The room changes about 10 times a second while someone draws (strokes live in the room).
+  // Restart the clock only when the round itself changes, not on every drawing update.
+  const key = room.status === 'playing' ? [room.round, room.roundStartAt, room.duration].join('|') : '';
+  if (key && key === roundTimerKey && roundTimerInterval) return;
+  roundTimerKey = key;
+  if (roundTimerInterval) { clearInterval(roundTimerInterval); roundTimerInterval = null; }
   if (room.status !== 'playing') {
     setText(drawTimerEl, '');
     return;
   }
+  const startAt = room.roundStartAt || serverNow(), total = (room.duration || ROUND_DURATION_MS) / 1000;
   const tick = () => {
-    const elapsed = (Date.now() - (room.roundStartAt || Date.now())) / 1000;
-    const remaining = Math.max(0, Math.ceil((room.duration || ROUND_DURATION_MS) / 1000 - elapsed));
+    const elapsed = Math.max(0, (serverNow() - startAt) / 1000);
+    const remaining = Math.max(0, Math.min(total, Math.ceil(total - elapsed)));
     setText(drawTimerEl, `⏱ ${remaining}s`);
     if (remaining <= 0 && roundTimeoutFired !== room.round) {
       roundTimeoutFired = room.round;
@@ -479,6 +491,7 @@ async function handleLeave() {
   clearTimeout(botTimeout);
   botPendingRound = null;
   if (roundTimerInterval) clearInterval(roundTimerInterval);
+  roundTimerInterval = null; roundTimerKey = '';
   roundTimeoutFired = null;
   if (selfRef) { selfRef.onDisconnect().cancel(); await selfRef.remove(); }
   if (roomRef) roomRef.off();
@@ -587,14 +600,15 @@ function renderRoom(room) {
   const iAmGuesser = room.status === 'playing' && mySeat === drawerGuesserSeat(room);
 
   promptBanner.classList.toggle('hidden', !iAmDrawer);
-  if (iAmDrawer) secretWordDisplay.textContent = WORDS[room.wordIndex];
+  if (iAmDrawer) setText(secretWordDisplay, WORDS[room.wordIndex]);
 
   toolRow.classList.toggle('hidden', !iAmDrawer);
   guessRowEl.classList.toggle('hidden', !iAmGuesser || !!room.solvedBy);
   guessInput.disabled = !iAmGuesser || !!room.solvedBy;
   guessSubmitBtn.disabled = !iAmGuesser || !!room.solvedBy;
 
-  guessLog.innerHTML = '';
+  const gl = JSON.stringify([(room.guesses || []).slice(-6), mySeat]);
+  if (guessLog.dataset.sig !== gl) { guessLog.dataset.sig = gl; guessLog.innerHTML = '';
   (room.guesses || []).slice(-6).forEach((g) => {
     const div = document.createElement('div');
     setClass(div, 'entry' + (g.correct ? ' correct' : ''));
@@ -603,7 +617,7 @@ function renderRoom(room) {
     const safe = g.seat === mySeat || WORDS.indexOf(String(g.text || '').toUpperCase()) >= 0;
     setText(div, g.correct ? `${label} guessed it: ${g.text}! 🎉` : `${label}: ${safe ? g.text : '❌ Not quite'}`);
     guessLog.appendChild(div);
-  });
+  }); }
 
   let text = '';
   if (room.status === 'waiting') text = 'Waiting for an opponent to join…';

@@ -31,7 +31,7 @@
   justify-content: center;
 }
 #secret-word-display { letter-spacing: 2px; color: var(--success); }
-.draw-timer { color: var(--text-dim); font-size: 12px; }
+.draw-timer { color: var(--text-dim); font-size: 12px; font-variant-numeric: tabular-nums; display: inline-block; min-width: 4.5em; text-align: left; }   /* digits keep one width: no jumping */
 
 .canvas-wrap {
   border-radius: var(--radius-lg);

@@ -434,6 +434,22 @@ def main():
     opts = {'cat': cats[n % len(cats)], 'level': levels[(n // len(cats) + n) % len(levels)], 'theme': THEMES[n % len(THEMES)],
             'music': settings.get('music') or 'pop', 'cast': 'squad', 'games': True, 'voice': settings.get('voice', True) is not False,
             'used': [u.get('k', '') for u in used if isinstance(u, dict)][-400:]}
+    # some subjects have no questions for some classes (brain teasers only from level 6): then take the
+    # next subject in the list that has questions for this class, else the nearest class it has.
+    # Before, such a day stopped with "No question for brainteasers / …" and nothing was posted.
+    try:
+        quiz = json.load(open(os.path.join(ROOT, 'data', 'quizzes.json'), encoding='utf-8'))
+        has = lambda c, l: bool((quiz.get(c) or {}).get(str(l)))
+        if not has(opts['cat'], opts['level']):
+            alt = [cats[(n + i) % len(cats)] for i in range(1, len(cats))]
+            nxt = next((c for c in alt if has(c, opts['level'])), None)
+            if nxt:
+                log('   (%s has no class-%s questions: %s instead)' % (opts['cat'], opts['level'], nxt)); opts['cat'] = nxt
+            else:
+                lv = sorted((int(k) for k in (quiz.get(opts['cat']) or {}) if str(k).lstrip('-').isdigit()), key=lambda x: abs(x - opts['level']))
+                if lv: opts['level'] = lv[0]
+    except (OSError, ValueError) as e:
+        log('   ⚠️ could not check data/quizzes.json:', e)
     track = pick_track(settings, n)
     if track:
         opts['musicUrl'] = 'http://127.0.0.1:%d/tools/social/music/%s' % (PORT, track['file'])

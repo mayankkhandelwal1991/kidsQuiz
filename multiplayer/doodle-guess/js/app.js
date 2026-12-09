@@ -91,9 +91,66 @@ let isDrawing = false;
 let currentStrokeId = null;
 let currentStrokePoints = [];
 
+// Turns alternate: P1 draws odd rounds, P2 even rounds, also against the Computer (it "draws"
+// the word's picture bit by bit, see botDraw). Before, against the Computer the player drew
+// every round.
 function drawerOf(round, mode) {
-  if (mode === 'bot') return 'P1';
   return (round % 2 === 1) ? 'P1' : 'P2';
+}
+
+// ---------------------------------------------------------------------
+// The Computer's turn to draw (bot mode, even rounds): only on P1's own phone, nothing is sent.
+// It reveals the word's picture (Twemoji, images/emoji) in small squares over about 14 s.
+// ---------------------------------------------------------------------
+const BOT_PICS = {
+  CAT: '1f431', DOG: '1f436', FISH: '1f41f', BIRD: '1f426', FROG: '1f438', SNAKE: '1f40d', RABBIT: '1f430', MOUSE: '1f42d',
+  SUN: '2600', MOON: '1f319', STAR: '2b50', CLOUD: '2601', RAINBOW: '1f308', TREE: '1f333', FLOWER: '1f338', LEAF: '1f343',
+  HOUSE: '1f3e0', CASTLE: '1f3f0', TENT: '26fa', BRIDGE: '1f309', BOAT: '26f5', CAR: '1f697', BIKE: '1f6b2', ROCKET: '1f680',
+  PLANE: '2708', TRAIN: '1f682', BALL: '26bd', KITE: '1fa81', BALLOON: '1f388', DRUM: '1f941', GUITAR: '1f3b8', CROWN: '1f451',
+  HAT: '1f3a9', SHOE: '1f45f', UMBRELLA: '2602', CLOCK: '23f0', BOOK: '1f4d6', PENCIL: '270f', CAMERA: '1f4f7', PHONE: '1f4f1',
+  CAKE: '1f382', PIZZA: '1f355', ICECREAM: '1f366', APPLE: '1f34e', BANANA: '1f34c', CARROT: '1f955', DONUT: '1f369', COOKIE: '1f36a',
+  ROBOT: '1f916', GHOST: '1f47b', DRAGON: '1f409', DINOSAUR: '1f995', UNICORN: '1f984', MERMAID: '1f9dc', PIRATE: '1f3f4-200d-2620-fe0f', ALIEN: '1f47d',
+  SNOWMAN: '26c4', VOLCANO: '1f30b', MOUNTAIN: '26f0', ISLAND: '1f3dd', ANCHOR: '2693', COMPASS: '1f9ed', LADDER: '1fa9c', KEY: '1f511',
+};
+const BOT_DRAW_MS = 14000, BOT_TILES = 8;
+let botDrawRound = null, botDrawTimer = null;
+function isBotDrawing(room) {
+  return !!room && room.mode === 'bot' && room.status === 'playing' && drawerOf(room.round, room.mode) === 'P2';
+}
+function stopBotDraw() { if (botDrawTimer) clearInterval(botDrawTimer); botDrawTimer = null; botDrawRound = null; }
+function maybeStartBotDraw(room) {
+  if (!isBotDrawing(room) || mySeat !== 'P1') { if (botDrawRound !== null && !isBotDrawing(room)) stopBotDraw(); return; }
+  if (botDrawRound === room.round) return;
+  stopBotDraw();
+  botDrawRound = room.round;
+  const round = room.round, word = WORDS[room.wordIndex];
+  const img = new Image();
+  const order = [];
+  for (let i = 0; i < BOT_TILES * BOT_TILES; i++) order.push(i);
+  // centre first, so the picture is guessable before it is all there
+  const c = (BOT_TILES - 1) / 2;
+  order.sort((a, b) => (Math.hypot(a % BOT_TILES - c, Math.floor(a / BOT_TILES) - c) + Math.random() * 2.5) - (Math.hypot(b % BOT_TILES - c, Math.floor(b / BOT_TILES) - c) + Math.random() * 2.5));
+  let shown = 0;
+  const step = () => {
+    if (botDrawRound !== round || !img.complete || !img.naturalWidth) return;
+    const pad = canvas.width * 0.1, size = canvas.width - pad * 2, t = size / BOT_TILES;
+    const add = Math.max(1, Math.ceil(order.length / (BOT_DRAW_MS / 250)));
+    for (let k = 0; k < add && shown < order.length; k++, shown++) {
+      const i = order[shown], x = i % BOT_TILES, y = Math.floor(i / BOT_TILES);
+      ctx.save(); ctx.beginPath(); ctx.rect(pad + x * t, pad + y * t, t + 0.5, t + 0.5); ctx.clip();
+      ctx.drawImage(img, pad, pad, size, size); ctx.restore();
+    }
+    if (shown >= order.length) { clearInterval(botDrawTimer); botDrawTimer = null; }
+  };
+  clearMyCanvas();
+  img.onload = () => { if (botDrawRound === round) { botDrawTimer = setInterval(step, 250); step(); } };
+  img.onerror = () => {   // no picture: write the first letter big, then more letters
+    if (botDrawRound !== round) return;
+    let n = 1;
+    const show = () => { if (botDrawRound !== round) return; clearMyCanvas(); ctx.fillStyle = '#1e88e5'; ctx.font = 'bold 54px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(word.slice(0, n) + '_'.repeat(Math.max(0, word.length - n)), canvas.width / 2, canvas.height / 2 + 18); };
+    show(); botDrawTimer = setInterval(() => { if (n < word.length - 1) { n++; show(); } }, BOT_DRAW_MS / word.length);
+  };
+  img.src = '../../images/emoji/' + (BOT_PICS[word] || 'x') + '.svg';
 }
 
 function pickWordIndex(usedIndices) {
@@ -212,12 +269,14 @@ function attachListeners() {
     handleMatchmakingCountdown(room);
     manageRoundTimer(room);
     maybeTriggerBotGuess(room);
+    maybeStartBotDraw(room);
   });
 
   strokesRef.on('value', (snap) => {
     if (!latestRoom) return;
     const myTurn = mySeat === drawerOf(latestRoom.round, latestRoom.mode);
     if (myTurn && isDrawing) return; // I'm actively drawing — my own canvas is already up to date
+    if (isBotDrawing(latestRoom)) return; // the Computer's picture is drawn locally (maybeStartBotDraw)
     redrawFromStrokes(snap.val());
   });
 
@@ -490,6 +549,7 @@ async function handleLeave() {
   stopMatchmakingCountdown();
   clearTimeout(botTimeout);
   botPendingRound = null;
+  stopBotDraw();
   if (roundTimerInterval) clearInterval(roundTimerInterval);
   roundTimerInterval = null; roundTimerKey = '';
   roundTimeoutFired = null;
@@ -624,7 +684,7 @@ function renderRoom(room) {
   else if (room.status === 'playing') {
     if (room.solvedBy) text = `${room.solvedBy === mySeat ? 'You' : room.solvedBy} guessed it! Next round…`;
     else if (iAmDrawer) text = 'Draw your word — the clock is ticking!';
-    else if (iAmGuesser) text = 'Watch and guess the doodle!';
+    else if (iAmGuesser) text = isBotDrawing(room) ? 'The Computer is drawing — guess it!' : 'Watch and guess the doodle!';
     else text = 'Watching the doodle…';
   } else if (room.status === 'finished') {
     if (room.winner === null) text = "It's a tie!";

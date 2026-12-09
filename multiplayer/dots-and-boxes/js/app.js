@@ -1,7 +1,8 @@
 /**
  * dots-and-boxes/js/app.js
  * -----------------------------------------------------------------------
- * Classic Dots and Boxes on a 4x4 box grid (5x5 dots). Drawing a line
+ * Classic Dots and Boxes on a 4x4, 5x5, 6x6 or 7x7 box grid (chosen on the
+ * start screen; the room keeps it as room.n). Drawing a line
  * that completes one or more boxes scores a point per box and grants
  * another turn; otherwise the turn passes. Most boxes when the board
  * fills up wins.
@@ -15,13 +16,31 @@ import { generateRoomCode, generatePlayerId, sanitizeNickname, SoundManager } fr
 const GAME_ID = 'dots-and-boxes';
 const MATCH_WAIT_SECONDS = 10;
 const SEATS = ['P1', 'P2'];
-const BOX_ROWS = 4;
-const BOX_COLS = 4;
-const TOTAL_BOXES = BOX_ROWS * BOX_COLS;
+// grid size: boxes per side. The room stores it (room.n); old rooms without it are 4.
+const SIZES = [4, 5, 6, 7];
+const SIZE_KEY = 'kq_dab_size';
+let BOX_ROWS = 4;
+let BOX_COLS = 4;
+let TOTAL_BOXES = 16;
+let ALL_LINE_KEYS = [];
+function setGridSize(n) {
+  n = SIZES.includes(+n) ? +n : 4;
+  BOX_ROWS = BOX_COLS = n;
+  TOTAL_BOXES = n * n;
+  ALL_LINE_KEYS = allLineKeys();
+}
+function chosenSize() {
+  const sel = document.getElementById('size-select');
+  const v = sel ? +sel.value : 5;
+  return SIZES.includes(v) ? v : 5;
+}
 const BOT_MOVE_DELAY_MS = 600;
 
 const db = firebase.database();
 const quickMatch = new QuickMatch(db, GAME_ID);
+// one waiting line per grid size, so players are paired with someone who chose the same size
+// (4x4 keeps the old line, so older copies of the page still find each other)
+function useLobbyFor(n) { quickMatch.lobbyRef = db.ref(`games/${GAME_ID}/lobby/` + (n === 4 ? 'waitingRoom' : 'waitingRoom' + n)); }
 const shell = new GameShell({ gameTitle: 'Dots and Boxes' });
 const sounds = new SoundManager();
 
@@ -65,7 +84,7 @@ function allLineKeys() {
   for (let r = 0; r < BOX_ROWS; r++) for (let c = 0; c < BOX_COLS + 1; c++) keys.push(vKey(r, c));
   return keys;
 }
-const ALL_LINE_KEYS = allLineKeys();
+setGridSize(4);
 
 function countSides(lines, r, c) {
   return boxSides(r, c).filter((k) => lines[k]).length;
@@ -123,6 +142,7 @@ let botMovePendingKey = null;
 function buildInitialRoom() {
   return {
     createdAt: firebase.database.ServerValue.TIMESTAMP,
+    n: chosenSize(),
     mode: 'human',
     status: 'waiting',
     lines: {},
@@ -137,6 +157,9 @@ async function handlePlay(rawNickname) {
   const nickname = sanitizeNickname(rawNickname);
   shell.setBusy(true);
   try {
+    const n = chosenSize();
+    try { localStorage.setItem(SIZE_KEY, String(n)); } catch (e) {}
+    useLobbyFor(n);
     const { roomCode } = await quickMatch.findOrCreateMatch(buildInitialRoom, generateRoomCode);
     await enterRoom(roomCode, nickname);
   } catch (err) {
@@ -181,6 +204,8 @@ async function enterRoom(roomCode, nickname) {
     await quickMatch.clearIfMatches(roomCode);
   }
 
+  const first = (await roomRef.once('value')).val() || {};
+  setGridSize(first.n || 4);
   buildBoardDom();
   attachListeners();
   playersMap = (await playersRef.once('value')).val() || {};
@@ -192,8 +217,23 @@ async function enterRoom(roomCode, nickname) {
   shell.toast(mySeat === 'spectator' ? "Both seats are taken — you're spectating." : `You're ${mySeat}`, 'info');
 }
 
+// the board fills the screen width (up to 600 px), whatever the grid size
+function sizeBoard() {
+  const n = BOX_COLS;
+  const avail = Math.max(260, Math.min(window.innerWidth - 40, 600, window.innerHeight - 260));
+  const dot = Math.round(Math.max(10, Math.min(16, avail / (n * 6))));
+  const cell = Math.floor((avail - 16 - dot * (n + 1)) / n);
+  const tpl = Array.from({ length: 2 * n + 1 }, (_, i) => (i % 2 ? cell : dot) + 'px').join(' ');
+  boardEl.style.gridTemplateColumns = tpl;
+  boardEl.style.gridTemplateRows = tpl;
+  boardEl.style.setProperty('--dab-cell', cell + 'px');
+}
+window.addEventListener('resize', () => { if (boardEl.childElementCount) sizeBoard(); });
+
+let boardClickBound = false;
 function buildBoardDom() {
   boardEl.innerHTML = '';
+  sizeBoard();
   const dotRows = BOX_ROWS + 1;
   const dotCols = BOX_COLS + 1;
   const rowsCount = 2 * dotRows - 1;
@@ -218,6 +258,8 @@ function buildBoardDom() {
     }
   }
 
+  if (boardClickBound) return;
+  boardClickBound = true;
   boardEl.addEventListener('click', (e) => {
     const el = e.target.closest('.dab-hline, .dab-vline');
     if (!el || el.classList.contains('drawn')) return;
@@ -229,6 +271,7 @@ function attachListeners() {
   roomRef.on('value', (snap) => {
     const room = snap.val();
     if (!room) return;
+    if ((room.n || 4) !== BOX_ROWS) { setGridSize(room.n || 4); buildBoardDom(); }
     handleStatusTransition(room);
     renderRoom(room);
     handleMatchmakingCountdown(room);
@@ -486,4 +529,10 @@ function renderPlayers() {
 // Boot
 // ---------------------------------------------------------------------
 
+(function () {
+  const sel = document.getElementById('size-select');
+  if (!sel) return;
+  try { const v = localStorage.getItem(SIZE_KEY); if (v && SIZES.includes(+v)) sel.value = v; } catch (e) {}
+  sel.addEventListener('change', () => { try { localStorage.setItem(SIZE_KEY, sel.value); } catch (e) {} });
+})();
 shell.bindLandingActions({ onPlay: handlePlay, onJoinCode: handleJoinCode });

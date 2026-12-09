@@ -324,6 +324,11 @@ const EMOJI_IMG = {
   "👥": "images/emoji/1f465.svg",
   "❌": "images/emoji/274c.svg",
   "🔫": "images/emoji/1f52b.svg",
+  /* brain puzzles */
+  "🤔": "images/emoji/1f914.svg",
+  "🕵️": "images/emoji/1f575.svg",
+  "🔗": "images/emoji/1f517.svg",
+  "🔐": "images/emoji/1f510.svg",
 };
 
 /* Several entries (family, astronaut, flags) are multi-codepoint

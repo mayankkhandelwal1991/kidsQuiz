@@ -80,6 +80,14 @@
       "bg": "#16A34A",
       "shadow": "#0E7A36",
       "order": 0
+    },
+    {
+      "id": "brainpuzzles",
+      "icon": "💡",
+      "title": "Brain Puzzles",
+      "bg": "#F97316",
+      "shadow": "#C2410C",
+      "order": 0.5
     }
   ],
   "games": [
@@ -962,6 +970,116 @@
       "badge": "NEW",
       "featured": false,
       "order": 90
+    },
+    {
+      "id": "rebus",
+      "file": "puzzles/rebus.html",
+      "icon": "🧩",
+      "title": "Rebus Puzzles",
+      "how": "Pictures and letters hide a word! Add the pictures together (☀️ + 🌸 = 🌻) or look at where the words are written. Levels for every class from LKG to Class 5.",
+      "category": "brainpuzzles",
+      "badge": "NEW",
+      "featured": true,
+      "order": 1
+    },
+    {
+      "id": "riddles",
+      "file": "puzzles/riddles.html",
+      "icon": "🤔",
+      "title": "Riddles",
+      "how": "Read the riddle and think: what am I? Little ones pick a picture; older children get trick riddles.",
+      "category": "brainpuzzles",
+      "badge": "NEW",
+      "featured": false,
+      "order": 2
+    },
+    {
+      "id": "number_patterns",
+      "file": "puzzles/number_patterns.html",
+      "icon": "🔢",
+      "title": "Number Patterns",
+      "how": "Find the rule and fill the gap: picture patterns for LKG, skip counting, then squares, primes and two-step rules.",
+      "category": "brainpuzzles",
+      "badge": "NEW",
+      "featured": false,
+      "order": 3
+    },
+    {
+      "id": "fruit_maths",
+      "file": "puzzles/fruit_maths.html",
+      "icon": "🍎",
+      "title": "Fruit Maths",
+      "how": "Each fruit stands for a number. Count, add, then crack the 3-line fruit puzzles with + and ×.",
+      "category": "brainpuzzles",
+      "badge": "NEW",
+      "featured": false,
+      "order": 4
+    },
+    {
+      "id": "magic_squares",
+      "file": "puzzles/magic_squares.html",
+      "icon": "✨",
+      "title": "Number Bonds & Magic Squares",
+      "how": "Find the missing part of a number bond, then fill magic squares where every line adds up the same.",
+      "category": "brainpuzzles",
+      "badge": "NEW",
+      "featured": false,
+      "order": 5
+    },
+    {
+      "id": "odd_one",
+      "file": "puzzles/odd_one.html",
+      "icon": "🕵️",
+      "title": "Which One Doesn't Belong?",
+      "how": "Three go together, one is different. Pictures, then words and numbers.",
+      "category": "brainpuzzles",
+      "badge": "NEW",
+      "featured": false,
+      "order": 6
+    },
+    {
+      "id": "analogies",
+      "file": "puzzles/analogies.html",
+      "icon": "🔗",
+      "title": "Picture Pairs",
+      "how": "Cow gives milk, hen gives …? Find how the first pair goes together and finish the second pair.",
+      "category": "brainpuzzles",
+      "badge": "NEW",
+      "featured": false,
+      "order": 7
+    },
+    {
+      "id": "word_jumble",
+      "file": "puzzles/word_jumble.html",
+      "icon": "🔤",
+      "title": "Word Jumble",
+      "how": "Tap the mixed-up letters in the right order. A picture helps; older children get long words and a clue.",
+      "category": "brainpuzzles",
+      "badge": "NEW",
+      "featured": false,
+      "order": 8
+    },
+    {
+      "id": "secret_code",
+      "file": "puzzles/secret_code.html",
+      "icon": "🔐",
+      "title": "Secret Code",
+      "how": "Crack the code! Picture keys, A = 1, B = 2, moved letters and mirror codes.",
+      "category": "brainpuzzles",
+      "badge": "NEW",
+      "featured": false,
+      "order": 9
+    },
+    {
+      "id": "logic",
+      "file": "puzzles/logic.html",
+      "icon": "🧠",
+      "title": "Brain Logic",
+      "how": "Who is the tallest? What day is it in 5 days? Think step by step to solve each puzzle.",
+      "category": "brainpuzzles",
+      "badge": "NEW",
+      "featured": false,
+      "order": 10
     }
   ]
 }

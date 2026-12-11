@@ -319,7 +319,7 @@ function handleStatusTransition(r) {
   if (r.status === 'finished') {
     try { onMultiplayerGameComplete(); } catch (e) {}
     if (mySeat === r.winner) sounds.playWin(); else if (mySeat !== 'spectator') sounds.playLose();
-    try { if (window.KQ && KQ.addWin && mySeat === r.winner) KQ.addWin('multi', GAME_ID); } catch (e) {}
+    try { if (window.KQ && KQ.addResult) KQ.addResult('multi', GAME_ID, mySeat, r.winner); } catch (e) {}
   }
 }
 async function handleLeave() {

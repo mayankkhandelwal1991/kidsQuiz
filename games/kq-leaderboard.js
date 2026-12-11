@@ -21,6 +21,7 @@
                                    -> keep this player's BEST score for a level
                                       opts = { lowerIsBetter:false, meta:{} }
      KQ.addWin(cat, gameId, opts)  -> +1 win (atomic) — for win/lose games
+     KQ.addResult(cat, gameId, seat, winner) -> a finished game: win, loss or tie
      KQ.open(cat, gameId, title)   -> go to the full leaderboard PAGE
                                       (leaderboard.html, not a popup)
      KQ.openModal(cat, gameId, title) -> old popup viewer (kept, unused)
@@ -334,7 +335,7 @@
       if (ctx && ctx.gameId === gameId && ctx.title) row.title = String(ctx.title).slice(0, 80);
       if (CC) row.cc = CC;
       // Coins for finishing (multiplayer is paid at match end in multiplayer/common/ads.js)
-      if (cat !== "multi" && !(extra && extra.result === "win")) { try { if (window.KQCoins) KQCoins.earn(cat, gameId); } catch (e) {} }
+      if (cat !== "multi" && !(extra && extra.result)) { try { if (window.KQCoins) KQCoins.earn(cat, gameId); } catch (e) {} }
       if (extra) for (var k in extra) if (extra[k] != null) row[k] = extra[k];
       db.ref("attempts/" + u.key).push(row).catch(function () {});
     } catch (e) {}
@@ -466,23 +467,41 @@
     });
   }
 
-  function addWin(cat, gameId, opts) {
-    opts = opts || {};
+  /* One finished win/lose game: "win", "loss" or "draw". The board row keeps
+       score  = wins (all time),  played = games finished (win, loss or tie),
+       day / dayWon / dayPlayed = the same for the last day played ("Today" on the leaderboard).
+     Rows from before losses were saved have no "played": their wins are the games we know of. */
+  function saveResult(cat, gameId, result) {
     return ready.then(function () {
       if (!db) return false;
-      var u = currentUser();
-      logAttempt(cat, gameId, 1, { result: "win" });
-      var ref = playerRef(cat, gameId);
-      return ref.transaction(function (cur) {
+      var u = currentUser(), won = result === "win" ? 1 : 0, day = statDay();
+      logAttempt(cat, gameId, won, { result: result });
+      return playerRef(cat, gameId).transaction(function (cur) {
         cur = cur || { name: u.name, photo: "", uid: u.uid || null, guest: u.isGuest, score: 0 };
         cur.name = u.name; cur.photo = ""; if (CC) cur.cc = CC;
-        cur.score = (Number(cur.score) || 0) + 1;
+        var wins = Number(cur.score) || 0;
+        cur.played = Math.max(Number(cur.played) || 0, wins) + 1;
+        cur.score = wins + won;
+        if (cur.day !== day) { cur.day = day; cur.dayWon = 0; cur.dayPlayed = 0; }
+        cur.dayWon = (Number(cur.dayWon) || 0) + won;
+        cur.dayPlayed = (Number(cur.dayPlayed) || 0) + 1;
         cur.updatedAt = firebase.database.ServerValue.TIMESTAMP;
         return cur;
       }).then(function () { return true; }).catch(function (e) {
-        console.warn("[KQ] addWin failed:", e); return false;
+        console.warn("[KQ] save result failed:", e); return false;
       });
     });
+  }
+  function addWin(cat, gameId) { return saveResult(cat, gameId, "win"); }
+  /* End of a multiplayer game, called on every player's phone. seat = this player's
+     seat, winner = the winning seat (none or "draw" = tie). Spectators are skipped.
+     winner may be a function, for games whose winner arrives just after the status. */
+  function addResult(cat, gameId, seat, winner) {
+    if (!seat || seat === "spectator") return Promise.resolve(false);
+    if (typeof winner === "function") {
+      return new Promise(function (ok) { setTimeout(function () { ok(addResult(cat, gameId, seat, winner())); }, 500); });
+    }
+    return saveResult(cat, gameId, winner === seat ? "win" : (!winner || winner === "draw" || winner === "tie") ? "draw" : "loss");
   }
 
   function fetchBoard(cat, gameId, limit) {
@@ -1388,6 +1407,7 @@
     },
     submit: submit,
     addWin: addWin,
+    addResult: addResult,
     fetchBoard: fetchBoard,
     fetchAll: fetchAll,
     fetchAttempts: fetchAttempts,

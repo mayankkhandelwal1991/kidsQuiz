@@ -381,11 +381,12 @@ function handleStatusTransition(room) {
   if (room.status === 'won') {
     try { onMultiplayerGameComplete(); } catch (e) {}
     sounds.playWin();
-    try { if (window.KQ && KQ.addWin && mySeat === room.winner) KQ.addWin('multi', GAME_ID); } catch (e) {}
+    try { if (window.KQ && KQ.addResult) KQ.addResult('multi', GAME_ID, mySeat, room.winner); } catch (e) {}
   }
   else if (room.status === 'draw') {
     try { onMultiplayerGameComplete(); } catch (e) {}
     sounds.playDraw();
+    try { if (window.KQ && KQ.addResult) KQ.addResult('multi', GAME_ID, mySeat, null); } catch (e) {}
   }
 }
 

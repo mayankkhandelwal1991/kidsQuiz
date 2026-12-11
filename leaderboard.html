@@ -267,7 +267,7 @@
 <script src="quiz-shared.js?v=d7348b88" charset="utf-8"></script>
 <script>window.KQ_NO_WIDGET = true;</script>
 <script src="quiz/kids-engine.js?v=a35642bd"></script>
-<script src="games/kq-leaderboard.js?v=2ea3c84d"></script>
+<script src="games/kq-leaderboard.js?v=c64ab4c7"></script>
 <script src="web-ads.js?v=c2420f14"></script>
 <script>
 (function () {
@@ -449,6 +449,7 @@
             const row = {
               cat, gameId, key, name: v.name || 'Player', photo: v.photo || '', guest: !!v.guest, cc: v.cc || '',
               score: v.score, lower: !!v.lowerIsBetter, at: v.updatedAt || 0, meta: v.meta || null,
+              played: cat === 'multi' ? Math.max(+v.played || 0, v.score) : 0, day: v.day || '', dayWon: +v.dayWon || 0, dayPlayed: +v.dayPlayed || 0,
             };
             row.d = describe(cat, gameId, row.meta);
             if (row.guest) GUEST_KEYS.add(key);
@@ -483,6 +484,11 @@
     }
   }
   function inRange(ts) { const [a, b] = rangeBounds(); return S.range === 'all' || (ts >= a && ts <= b); }
+  // Multiplayer "Today" counts only today's games; every other view shows the all-time row.
+  function todayKey() { const d = new Date(); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
+  const dayOnly = (r) => r.cat === 'multi' && S.range === 'today' && r.day === todayKey();
+  const scoreOf = (r) => (dayOnly(r) ? r.dayWon : r.score);
+  const playedOf = (r) => (dayOnly(r) ? r.dayPlayed : r.played || 0);
   function matchesBoard(r) {
     if (S.sec !== 'all' && r.cat !== S.sec) return false;
     if (S.sec === 'quiz') {
@@ -511,7 +517,7 @@
   }
 
   function ranking() {
-    const rows = ROWS.filter((r) => matchesBoard(r) && inRange(r.at) && guestOk(r));
+    const rows = ROWS.filter((r) => matchesBoard(r) && inRange(r.at) && guestOk(r)).map((r) => Object.assign({}, r, { score: scoreOf(r), played: playedOf(r) }));
     if (singleBoard()) {
       const lower = rows.length && rows[0].lower;
       return { mode: 'board', lower, list: rows.filter((r) => nameOk(r.name)).sort((a, b) => (lower ? a.score - b.score : b.score - a.score) || a.at - b.at) };
@@ -520,8 +526,8 @@
     rows.forEach((r) => {
       if (r.lower) return; // time-based boards (lower = better) can't be added up
       let a = agg.get(r.key);
-      if (!a) { a = { key: r.key, name: r.name, photo: r.photo, guest: r.guest, score: 0, n: 0, at: 0 }; agg.set(r.key, a); }
-      a.score += r.score; a.n++;
+      if (!a) { a = { key: r.key, name: r.name, photo: r.photo, guest: r.guest, score: 0, n: 0, at: 0, played: 0 }; agg.set(r.key, a); }
+      a.score += r.score; a.n++; a.played += r.played;
       if (r.at > a.at) { a.at = r.at; a.name = r.name; if (r.photo) a.photo = r.photo; }
     });
     return { mode: 'total', list: [...agg.values()].filter((a) => nameOk(a.name)).sort((a, b) => b.score - a.score || b.n - a.n) };
@@ -615,14 +621,14 @@
     const me = KQ.user ? KQ.user().key : '';
     const res = ranking();
     const board = singleBoard();
-    const unit = res.mode === 'total' ? 'pts' : (S.sec === 'multi' ? 'wins' : '');
+    const unit = S.sec === 'multi' ? 'wins' : (res.mode === 'total' ? 'pts' : '');
     let title = '🏆 Leaderboard', sub = 'Top players across Kids Quiz';
     if (board) {
       const parts = board.split('/');
       const d = describe(parts[0], parts[1]);
       title = '🏆 ' + esc(d.title);
       sub = esc(SEC_NAME[parts[0]] + (d.sub ? ' • ' + d.sub : ''));
-    } else if (S.sec !== 'all') sub = esc(SECTIONS.find((s) => s.id === S.sec).label.replace(/^\S+\s/, '')) + ' • total points';
+    } else if (S.sec !== 'all') sub = esc(SECTIONS.find((s) => s.id === S.sec).label.replace(/^\S+\s/, '')) + (S.sec === 'multi' ? ' • games won' : ' • total points');
 
     let h = heroHtml(title, sub) + tabsHtml();
     h += '<div class="panel">' + boardFilterHtml() + dateFilterHtml() + sortHtml(S.rSort, S.rDir, 'rsort') + searchHtml('Search player name…') + '</div>';
@@ -634,10 +640,10 @@
     } else {
       if (!S.q && natural) h += podiumHtml(list, unit);
       h += '<div class="summary"><span>' + list.length + ' player' + (list.length === 1 ? '' : 's') + '</span><span>' +
-        SORT_NOTE[S.rSort] + ' • ' + (res.mode === 'total' ? 'total of best scores' : (res.lower ? 'lower is better' : 'best score')) + '</span></div>';
+        SORT_NOTE[S.rSort] + ' • ' + (S.sec === 'multi' ? 'games won' : res.mode === 'total' ? 'total of best scores' : (res.lower ? 'lower is better' : 'best score')) + '</span></div>';
       h += '<div class="list">' + list.slice(0, 200).map((r, i) => {
         const rank = r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : r.rank === 3 ? '🥉' : r.rank;
-        const meta = (res.mode === 'total' ? r.n + ' board' + (r.n === 1 ? '' : 's') + ' • ' : '') + (r.time ? '⏱ ' + fmtDur(r.time) + ' • ' : '') + 'Last active ' + fmtDate(r.at);
+        const meta = (S.sec === 'multi' ? '🎮 ' + r.played + ' played • ' : res.mode === 'total' ? r.n + ' board' + (r.n === 1 ? '' : 's') + ' • ' : '') + (r.time ? '⏱ ' + fmtDur(r.time) + ' • ' : '') + 'Last active ' + fmtDate(r.at);
         return '<div class="item' + (r.key === me ? ' me' : '') + '" data-user="' + esc(r.key) + '" style="animation-delay:' + Math.min(i, 15) * 25 + 'ms">' +
           '<div class="rk">' + rank + '</div>' + avatar(r) +
           '<div class="info"><div class="nm">' + esc(r.name) + flagHtml(ccOf(r)) + (isGuest(r.key) ? '<span class="tag">guest</span>' : '') + (r.key === me ? '<span class="tag">you</span>' : '') + '</div>' +
@@ -657,7 +663,7 @@
       let p = per.get(r.key);
       if (!p) { const u = USERS.get(r.key) || r; p = { key: r.key, name: u.name, photo: u.photo, guest: u.guest, quiz: 0, single: 0, multi: 0, olympiad: 0, last: 0, points: 0 }; per.set(r.key, p); }
       p[r.cat] = (p[r.cat] || 0) + 1;
-      if (!r.lower) p.points += r.score;
+      if (!r.lower) p.points += scoreOf(r);
       if (r.at > p.last) p.last = r.at;
     });
     // players with sessions but no scores yet still count as players
@@ -730,8 +736,9 @@
       else h += '<div class="list">' + rows.slice(0, S.attAll ? 100 : 12).map((a) => {
         const d = describe(a.cat, a.gameId, a.meta);
         if (a.title && a.cat !== 'quiz' && a.cat !== 'olympiad') d.title = a.title;
-        const sc = a.result === 'win' ? '🏆' : fmtScore(a.score);
-        const small = a.result === 'win' ? 'win' : (a.meta && a.meta.totalMarks ? '/ ' + a.meta.totalMarks : 'score');
+        const RES = { win: ['🏆', 'win'], loss: ['💪', 'lost'], draw: ['🤝', 'tie'] }[a.result];
+        const sc = RES ? RES[0] : fmtScore(a.score);
+        const small = RES ? RES[1] : (a.meta && a.meta.totalMarks ? '/ ' + a.meta.totalMarks : 'score');
         if (a.dur) d.sub = (d.sub ? d.sub + ' • ' : '') + '⏱ ' + fmtDur(a.dur);
         return histItem(a.cat, d, sc, a.at, small);
       }).join('') + '</div>' + (rows.length > 12 && !S.attAll ? '<div style="text-align:center;margin-top:8px"><button type="button" class="chip" id="attMore">Show all ' + Math.min(rows.length, 100) + ' plays ▾</button></div>' : '');
@@ -765,7 +772,7 @@
     }
     h += '<div class="sec-title">⭐ Best scores</div>';
     if (!best.length) h += '<div class="empty" style="padding:18px 16px">Nothing here for these filters.</div>';
-    else h += '<div class="list">' + best.map((r) => histItem(r.cat, r.d, fmtScore(r.score), r.at, r.cat === 'multi' ? 'wins' : (r.lower ? 'best (low)' : 'best'))).join('') + '</div>';
+    else h += '<div class="list">' + best.map((r) => histItem(r.cat, r.d, fmtScore(r.score), r.at, r.cat === 'multi' ? 'won of ' + r.played : (r.lower ? 'best (low)' : 'best'))).join('') + '</div>';
     $app.innerHTML = h;
 
     if (att === undefined) {

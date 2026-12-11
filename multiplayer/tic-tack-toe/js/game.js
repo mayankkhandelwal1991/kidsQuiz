@@ -247,16 +247,13 @@ export class Game {
       try { onMultiplayerGameComplete(); } catch (e) {}
       this.sounds.playWin();
       try { if (window.KQEnd) KQEnd.show(room.winner === this.network.mySymbol ? 'win' : 'lose'); } catch (e) {}
-      // Leaderboard: credit a win only to the player who actually won.
-      try {
-        if (window.KQ && KQ.addWin && room.winner && room.winner === this.network.mySymbol) {
-          KQ.addWin('multi', 'tic-tac-toe');
-        }
-      } catch (e) {}
+      // Leaderboard: both players' results are saved (a win for one, a loss for the other).
+      try { if (window.KQ && KQ.addResult) KQ.addResult('multi', 'tic-tac-toe', ['X', 'O'].includes(this.network.mySymbol) ? this.network.mySymbol : 'spectator', room.winner); } catch (e) {}
     } else if (room.status === 'draw') {
       try { onMultiplayerGameComplete(); } catch (e) {}
       this.sounds.playDraw();
       try { if (window.KQEnd) KQEnd.show('over'); } catch (e) {}
+      try { if (window.KQ && KQ.addResult) KQ.addResult('multi', 'tic-tac-toe', ['X', 'O'].includes(this.network.mySymbol) ? this.network.mySymbol : 'spectator', null); } catch (e) {}
     }
   }
 

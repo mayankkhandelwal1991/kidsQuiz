@@ -534,7 +534,7 @@ function handleStatusTransition(room) {
     else if (room.winner === null) sounds.playDraw();
     else if (mySeat === room.winner) sounds.playWin();
     else sounds.playLose();
-    try { if (window.KQ && KQ.addWin && mySeat === room.winner) KQ.addWin('multi', GAME_ID); } catch (e) {}
+    try { if (window.KQ && KQ.addResult) KQ.addResult('multi', GAME_ID, mySeat, room.winner); } catch (e) {}
   }
 }
 

@@ -285,7 +285,7 @@ function handleStatus(r) {
     const s = r.scores || {}, mine = s[mySeat] || 0, other = s[mySeat === 'P1' ? 'P2' : 'P1'] || 0;
     if (prev !== null) {
       try { onMultiplayerGameComplete(); } catch (e) {}
-      try { if (window.KQ && KQ.addWin && mySeat === r.winner) KQ.addWin('multi', GAME_ID); } catch (e) {}
+      try { if (window.KQ && KQ.addResult) KQ.addResult('multi', GAME_ID, mySeat, r.winner); } catch (e) {}
     }
     if (mySeat === 'spectator') showEnd('🏁', r.winner === 'draw' ? 'It’s a draw!' : nameOf(r.winner) + ' wins!', `💎 ${s.P1 || 0} – ${s.P2 || 0}`, 'Watch again', null);
     else if (r.winner === mySeat) { sounds.playWin(); showEnd('🏆', 'You win!', `💎 ${mine} vs ${other}`, 'Play Again', playAgain); }

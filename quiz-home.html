@@ -101,7 +101,8 @@ body.pg-home { background: linear-gradient(180deg, #e0f2fe 0%, #f5f3ff 45%, #fdf
 .t-story { background: linear-gradient(140deg, #fb7185, #c026d3); --sh: #a21caf; }
 .t-skill { background: linear-gradient(140deg, #a78bfa, #7c3aed); --sh: #5b21b6; }
 .t-lead { background: linear-gradient(140deg, #fbbf24, #f59e0b); --sh: #b45309; }
-.hm-tile.wide { grid-column: 1 / -1; min-height: 96px; }
+/* two cards in every row; without the syllabus card there are 9, so the last one (Friends) fills its row */
+#hmSyl[style*="none"] ~ .t-multi { grid-column: 1 / -1; min-height: 96px; }
 .hm-morebtn { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 14px; border: none; border-radius: 22px; padding: 12px 14px; background: #fff; color: #4c1d95; font-family: inherit; text-align: left; cursor: pointer; box-shadow: 0 5px 0 #ddd6fe, 0 10px 20px rgba(76,29,149,.08); }
 .hm-morebtn img { width: 40px; height: 40px; flex: 0 0 auto; }
 .hm-morebtn span { flex: 1; min-width: 0; } .hm-morebtn b { display: block; font-size: 19px; line-height: 1.1; } .hm-morebtn small { display: block; font-size: 12.5px; font-weight: 700; color: #6b7280; }
@@ -138,7 +139,6 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
   .hm-sky { border-radius: 0 0 44px 44px; padding: 18px 40px 80px; }
   .hm-sky > * { max-width: 1040px; margin-left: auto; margin-right: auto; }
   .hm-owl { width: 130px; } .hm-owl svg { width: 130px; height: 130px; } .hm-bubble { right: 120px; top: 0; width: 200px; font-size: 14px; }
-  .hm-grid { grid-template-columns: repeat(4, 1fr); }
   .hm-row2 { grid-template-columns: 1fr 1fr; align-items: stretch; }
   .hm-stats .pf-stat b { font-size: 24px; }
 }
@@ -274,23 +274,21 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
       <div class="hm-plan hm-tasks" id="hmTasks" style="margin-top:12px"></div>
       <!-- Explorer passport: something this child has not tried yet (explore.js) -->
       <div id="hmExplore"></div>
-      <!-- My fun corner: learning pet, sticker album, daily wheel, fact & word of the day (fun.js, fun.html) -->
-      <div id="hmFun"></div>
 
       <!-- The five main places (everything else is under "More") -->
       <div class="hm-h"><img src="images/emoji/1f3ae.svg" alt=""> Learn &amp; Play</div>
       <div class="hm-grid">
-        <button type="button" class="hm-tile t-maths wide" onclick="location.href='games/index.html#tab=maths'">
+        <button type="button" class="hm-tile t-maths" onclick="location.href='games/index.html#tab=maths'">
           <span class="hm-art"><img src="images/emoji/2795.svg" alt=""><i class="a2"><img src="images/emoji/1f4aa.svg" alt=""></i></span>
-          <span class="hm-tt">Maths Learning Games</span><span class="hm-ts">Learn maths by playing · tug of war, bubbles &amp; more</span><span class="hm-go">Play ›</span>
+          <span class="hm-tt">Maths Learning Games</span><span class="hm-ts">Learn maths by playing</span><span class="hm-go">Play ›</span>
         </button>
         <!-- Maths Lab: tables, squares, square roots, powers … by class (activities/maths.html) -->
-        <button type="button" class="hm-tile t-mlab wide" onclick="location.href='activities/maths.html'">
+        <button type="button" class="hm-tile t-mlab" onclick="location.href='activities/maths.html'">
           <span class="hm-art"><img src="images/emoji/1f9ee.svg" alt=""><i class="a2"><img src="images/emoji/2716.svg" alt=""></i></span>
           <span class="hm-tt">Maths Lab</span><span class="hm-ts" id="hmMlabS">Tables, squares, √ roots, powers · for your class</span><span class="hm-go">Learn ›</span>
         </button>
         <!-- My School Syllabus: only for classes whose books are in syllabus/syl.js (SYL_CLASSES) -->
-        <button type="button" class="hm-tile t-syl wide" id="hmSyl" style="display:none" onclick="location.href='syllabus/index.html'">
+        <button type="button" class="hm-tile t-syl" id="hmSyl" style="display:none" onclick="location.href='syllabus/index.html'">
           <span class="hm-art"><img src="images/emoji/1f4da.svg" alt=""><i class="a2"><img src="images/emoji/270f.svg" alt=""></i></span>
           <span class="hm-tt">My School Syllabus</span><span class="hm-ts" id="hmSylS">Your school books · chapter exercises</span><span class="hm-go">Open ›</span>
         </button>
@@ -318,12 +316,14 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
           <span class="hm-art"><img src="images/emoji/1f3c6.svg" alt=""><i class="a2"><img src="images/emoji/1f947.svg" alt=""></i></span>
           <span class="hm-tt">Leaderboard</span><span class="hm-ts">Top players</span><span class="hm-go">See ›</span>
         </button>
-        <button type="button" class="hm-tile t-multi wide" onclick="openMultiplayer()">
+        <button type="button" class="hm-tile t-multi" onclick="openMultiplayer()">
           <span class="hm-art"><img src="images/emoji/1f465.svg" alt=""><i class="a2"><img src="images/emoji/1f3b2.svg" alt=""></i></span>
           <span class="hm-tt">Friends</span><span class="hm-ts">Play online</span><span class="hm-go">Join ›</span>
         </button>
       </div>
 
+      <!-- My fun corner: learning pet, sticker album, daily wheel, fact & word of the day (fun.js, fun.html) -->
+      <div id="hmFun"></div>
 
       <button type="button" class="hm-morebtn" onclick="hmOpenMore()"><img src="images/emoji/2728.svg" alt=""><span><b>More</b><small>Skills, maths brain, word games, fun zone &amp; leaderboard</small></span><i>›</i></button>
 
@@ -951,7 +951,7 @@ function renderSylTile() {
   let l = null; try { l = parseInt(localStorage.getItem('kq_last_class'), 10); } catch (e) {}
   const on = SYL_CLASSES.indexOf(l) >= 0;
   t.style.display = on ? '' : 'none';
-  if (on) document.getElementById('hmSylS').textContent = (l === 0 ? 'LKG' : l === -1 ? 'UKG' : 'Class ' + l) + (l === 3 ? ' books' : ' syllabus') + ' · every chapter with lessons and exercises';
+  if (on) document.getElementById('hmSylS').textContent = (l === 0 ? 'LKG' : l === -1 ? 'UKG' : 'Class ' + l) + (l === 3 ? ' books' : ' syllabus') + ' · every chapter';
   // Maths Lab tile: what is in it for this class (activities/maths.html)
   const ml = document.getElementById('hmMlabS');
   if (ml) ml.textContent = l === 0 ? 'Counting, bigger & smaller · +1 tricks' : l === -1 ? 'Counting, adding, taking away · quick tricks' : l === 1 ? 'Tables, place value · speed tricks'

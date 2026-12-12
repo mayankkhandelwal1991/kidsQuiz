@@ -101,8 +101,8 @@ body.pg-home { background: linear-gradient(180deg, #e0f2fe 0%, #f5f3ff 45%, #fdf
 .t-story { background: linear-gradient(140deg, #fb7185, #c026d3); --sh: #a21caf; }
 .t-skill { background: linear-gradient(140deg, #a78bfa, #7c3aed); --sh: #5b21b6; }
 .t-lead { background: linear-gradient(140deg, #fbbf24, #f59e0b); --sh: #b45309; }
-/* two cards in every row; without the syllabus card there are 9, so the last one (Friends) fills its row */
-#hmSyl[style*="none"] ~ .t-multi { grid-column: 1 / -1; min-height: 96px; }
+/* two cards in every row; without the syllabus card there are 9, so the last one (Leaderboard) fills its row */
+#hmSyl[style*="none"] ~ .hm-tile:last-child { grid-column: 1 / -1; min-height: 96px; }
 .hm-morebtn { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 14px; border: none; border-radius: 22px; padding: 12px 14px; background: #fff; color: #4c1d95; font-family: inherit; text-align: left; cursor: pointer; box-shadow: 0 5px 0 #ddd6fe, 0 10px 20px rgba(76,29,149,.08); }
 .hm-morebtn img { width: 40px; height: 40px; flex: 0 0 auto; }
 .hm-morebtn span { flex: 1; min-width: 0; } .hm-morebtn b { display: block; font-size: 19px; line-height: 1.1; } .hm-morebtn small { display: block; font-size: 12.5px; font-weight: 700; color: #6b7280; }
@@ -275,50 +275,50 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
       <!-- Explorer passport: something this child has not tried yet (explore.js) -->
       <div id="hmExplore"></div>
 
-      <!-- The five main places (everything else is under "More") -->
+      <!-- Main places, in order: Quiz, Olympiad · school (Syllabus, Maths Lab) · learning games · Stories, Skills · Friends, Leaderboard. Everything else is under "More" -->
       <div class="hm-h"><img src="images/emoji/1f3ae.svg" alt=""> Learn &amp; Play</div>
       <div class="hm-grid">
-        <button type="button" class="hm-tile t-maths" onclick="location.href='games/index.html#tab=maths'">
-          <span class="hm-art"><img src="images/emoji/2795.svg" alt=""><i class="a2"><img src="images/emoji/1f4aa.svg" alt=""></i></span>
-          <span class="hm-tt">Maths Learning Games</span><span class="hm-ts">Learn maths by playing</span><span class="hm-go">Play ›</span>
+        <button type="button" class="hm-tile t-quiz" onclick="openQuizFlow()">
+          <span class="hm-art"><img src="images/emoji/1f3af.svg" alt=""><i class="a2"><img src="images/emoji/1f4da.svg" alt=""></i></span>
+          <span class="hm-tt">Quiz</span><span class="hm-ts">20 subjects</span><span class="hm-go">Start ›</span>
         </button>
-        <!-- Maths Lab: tables, squares, square roots, powers … by class (activities/maths.html) -->
-        <button type="button" class="hm-tile t-mlab" onclick="location.href='activities/maths.html'">
-          <span class="hm-art"><img src="images/emoji/1f9ee.svg" alt=""><i class="a2"><img src="images/emoji/2716.svg" alt=""></i></span>
-          <span class="hm-tt">Maths Lab</span><span class="hm-ts" id="hmMlabS">Tables, squares, √ roots, powers · for your class</span><span class="hm-go">Learn ›</span>
+        <button type="button" class="hm-tile t-olym" onclick="window.location.href='Olympiad/index.html'">
+          <span class="hm-art"><img src="images/emoji/1f3c5.svg" alt=""><i class="a2"><img src="images/emoji/1f9e0.svg" alt=""></i></span>
+          <span class="hm-tt">Olympiad</span><span class="hm-ts">Test papers</span><span class="hm-go">Try ›</span>
         </button>
         <!-- My School Syllabus: only for classes whose books are in syllabus/syl.js (SYL_CLASSES) -->
         <button type="button" class="hm-tile t-syl" id="hmSyl" style="display:none" onclick="location.href='syllabus/index.html'">
           <span class="hm-art"><img src="images/emoji/1f4da.svg" alt=""><i class="a2"><img src="images/emoji/270f.svg" alt=""></i></span>
           <span class="hm-tt">My School Syllabus</span><span class="hm-ts" id="hmSylS">Your school books · chapter exercises</span><span class="hm-go">Open ›</span>
         </button>
-        <button type="button" class="hm-tile t-quiz" onclick="openQuizFlow()">
-          <span class="hm-art"><img src="images/emoji/1f3af.svg" alt=""><i class="a2"><img src="images/emoji/1f4da.svg" alt=""></i></span>
-          <span class="hm-tt">Quiz</span><span class="hm-ts">20 subjects</span><span class="hm-go">Start ›</span>
+        <!-- Maths Lab: tables, squares, square roots, powers … by class (activities/maths.html) -->
+        <button type="button" class="hm-tile t-mlab" onclick="location.href='activities/maths.html'">
+          <span class="hm-art"><img src="images/emoji/1f9ee.svg" alt=""><i class="a2"><img src="images/emoji/2716.svg" alt=""></i></span>
+          <span class="hm-tt">Maths Lab</span><span class="hm-ts" id="hmMlabS">Tables, squares, √ roots, powers · for your class</span><span class="hm-go">Learn ›</span>
         </button>
-        <button type="button" class="hm-tile t-story" onclick="location.href='stories/index.html'">
-          <span class="hm-art"><img src="images/emoji/1f4d6.svg" alt=""><i class="a2"><img src="images/emoji/1f3b5.svg" alt=""></i></span>
-          <span class="hm-tt">Stories</span><span class="hm-ts">&amp; Rhymes</span><span class="hm-go">Listen ›</span>
+        <button type="button" class="hm-tile t-maths" onclick="location.href='games/index.html#tab=maths'">
+          <span class="hm-art"><img src="images/emoji/2795.svg" alt=""><i class="a2"><img src="images/emoji/1f4aa.svg" alt=""></i></span>
+          <span class="hm-tt">Maths Learning Games</span><span class="hm-ts">Learn maths by playing</span><span class="hm-go">Play ›</span>
         </button>
         <button type="button" class="hm-tile t-games" onclick="openSinglePlayer()">
           <span class="hm-art"><img src="images/emoji/1f3ae.svg" alt=""><i class="a2"><img src="images/emoji/1f680.svg" alt=""></i></span>
           <span class="hm-tt">Learning Games</span><span class="hm-ts">50+ games to learn &amp; play</span><span class="hm-go">Play ›</span>
         </button>
-        <button type="button" class="hm-tile t-olym" onclick="window.location.href='Olympiad/index.html'">
-          <span class="hm-art"><img src="images/emoji/1f3c5.svg" alt=""><i class="a2"><img src="images/emoji/1f9e0.svg" alt=""></i></span>
-          <span class="hm-tt">Olympiad</span><span class="hm-ts">Test papers</span><span class="hm-go">Try ›</span>
+        <button type="button" class="hm-tile t-story" onclick="location.href='stories/index.html'">
+          <span class="hm-art"><img src="images/emoji/1f4d6.svg" alt=""><i class="a2"><img src="images/emoji/1f3b5.svg" alt=""></i></span>
+          <span class="hm-tt">Stories</span><span class="hm-ts">&amp; Rhymes</span><span class="hm-go">Listen ›</span>
         </button>
         <button type="button" class="hm-tile t-skill" onclick="location.href='activities/index.html'">
           <span class="hm-art"><img src="images/emoji/1f9e0.svg" alt=""><i class="a2"><img src="images/emoji/1f5e3.svg" alt=""></i></span>
           <span class="hm-tt">Skills</span><span class="hm-ts">Maths, speak, brain</span><span class="hm-go">Learn ›</span>
         </button>
-        <button type="button" class="hm-tile t-lead" onclick="openLeaderboardHub()">
-          <span class="hm-art"><img src="images/emoji/1f3c6.svg" alt=""><i class="a2"><img src="images/emoji/1f947.svg" alt=""></i></span>
-          <span class="hm-tt">Leaderboard</span><span class="hm-ts">Top players</span><span class="hm-go">See ›</span>
-        </button>
         <button type="button" class="hm-tile t-multi" onclick="openMultiplayer()">
           <span class="hm-art"><img src="images/emoji/1f465.svg" alt=""><i class="a2"><img src="images/emoji/1f3b2.svg" alt=""></i></span>
           <span class="hm-tt">Friends</span><span class="hm-ts">Play online</span><span class="hm-go">Join ›</span>
+        </button>
+        <button type="button" class="hm-tile t-lead" onclick="openLeaderboardHub()">
+          <span class="hm-art"><img src="images/emoji/1f3c6.svg" alt=""><i class="a2"><img src="images/emoji/1f947.svg" alt=""></i></span>
+          <span class="hm-tt">Leaderboard</span><span class="hm-ts">Top players</span><span class="hm-go">See ›</span>
         </button>
       </div>
 
@@ -477,7 +477,7 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
 <script src="events.js?v=8b9740e2" charset="utf-8"></script>
 <script src="explore.js?v=6a1f669d" charset="utf-8"></script>
 <script src="fun.js?v=15ecedb5" charset="utf-8"></script>
-<script src="app-tour.js?v=82da44ca" charset="utf-8"></script>
+<script src="app-tour.js?v=9865159b" charset="utf-8"></script>
 <script src="skills.js?v=33482214" charset="utf-8"></script>
 <script src="parent-report.js?v=727a2fa9" charset="utf-8"></script>
 <script src="referral.js?v=df47b1cb" charset="utf-8"></script>

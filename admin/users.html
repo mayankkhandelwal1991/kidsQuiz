@@ -1189,7 +1189,13 @@
     }, (e) => { P.opens = { err: e.message, by: {}, days: {} }; if (S.tab === 'push') renderPush(); });
   }
   function loadPushLog() {
-    db.ref('pushlog').orderByChild('at').limitToLast(120).once('value').then((s) => { P.log = s.val() || {}; if (S.tab === 'push') renderPush(); }, () => { P.log = {}; });
+    /* Two lists read by id, so neither needs a database index: yours (ids are send times or queue ids, all
+       before 'auto-') and the daily automatic ones (auto-YYYYMMDD-am|pm-<class>, 14 a day). Read together with
+       one limit, the automatic ones pushed yours out of the newest 120. */
+    const ref = db.ref('pushlog').orderByKey(), got = (s) => s.val() || {};
+    Promise.all([ref.endBefore('auto-').limitToLast(150).once('value').then(got), ref.startAt('auto-').endAt('auto-\uf8ff').limitToLast(14 * 30).once('value').then(got)])
+      .then(([mine, auto]) => { P.log = Object.assign({}, mine, auto); P.logErr = null; if (S.tab === 'push') renderPush(); },
+        (e) => { P.log = {}; P.logErr = e.message; if (S.tab === 'push') renderPush(); });
     // waiting in the queue (admin opened away from the computer and the sender has not run)
     db.ref('push/queue').once('value').then((s) => { P.queue = s.val() || {}; if (S.tab === 'push') renderPush(); }, () => { P.queue = {}; });
   }
@@ -1233,7 +1239,10 @@
         '<p class="muted" style="font-size:13px">Last runs: ' + (Object.keys(AU.log).sort().reverse().map((k) => { const pre = 'auto-' + k.slice(0, 10).replace(/-/g, '') + '-' + k.slice(11) + '-', op = P.opens && P.opens.by ? Object.keys(P.opens.by).filter((x) => x.indexOf(pre) === 0).reduce((t, x) => t + P.opens.by[x], 0) : 0;
           return esc(k) + ' → ' + (AU.log[k].busy ? 'sending…' : esc(AU.log[k].sent) + ' sent' + (AU.log[k].failed ? ', ' + esc(AU.log[k].failed) + ' failed' : '') + (Date.parse(k.slice(0, 10)) >= OPEN_FROM - 864e5 ? ' · <b>' + op + ' opened</b>' : '')); }).join(' · ') || 'none yet') + '</p>') + '</div>';
     const logAll = P.log ? Object.keys(P.log).map((k) => Object.assign({ id: k }, P.log[k])).sort((a, b) => (b.at || 0) - (a.at || 0)) : [];
-    const log = logAll.filter((x) => !/^auto-/.test(x.id)).slice(0, 40);   // yours; the daily automatic ones are in ⏰ above
+    logAll.forEach((x) => { x.isAuto = /^auto-/.test(x.id); if (x.isAuto && !x.to && /^topic: /.test(x.aud || '')) x.to = { topics: [x.aud.slice(7)] }; });
+    const log = logAll.filter((x) => !x.isAuto);   // yours (the 📊 numbers); 📜 Sent shows both, with a filter
+    const SF = P.sentF || 'all', shownLog = logAll.filter((x) => SF === 'all' || (SF === 'auto') === x.isAuto).slice(0, SF === 'mine' ? 60 : 100);
+    const audTxt = (x) => x.isAuto ? '⏰ Auto · ' + String(x.aud || '').replace(/^topic: class_/, 'Class ').replace(/^Class (lkg|ukg)$/, (m, c) => c.toUpperCase()) : x.aud;
     const waiting = Object.entries(P.queue || {}).filter(([, q]) => q && !q.res && q.in).map(([k, q]) => ({ k, at: q.at || 0, t: q.in.title || '', old: Date.now() - (q.at || 0) > 7200000 })).sort((a, b) => b.at - a.at);
     const wAge = P.worker && P.worker.at ? Math.round((Date.now() - P.worker.at) / 60000) : null;
     if (waiting.length) h += '<div class="tool" style="border-color:#f59e0b"><h3>⏳ Not sent yet (' + waiting.length + ')</h3><p class="muted" style="font-size:13px;margin:0 0 6px">These wait for the sender (' + (P.worker && P.worker.gh ? 'GitHub Actions “Send queued notifications”' : 'GitHub Actions or the computer') + '), which last ran ' + (wAge == null ? '<b>never</b>' : (wAge > 15 ? '<b>' + wAge + ' min ago</b>' : wAge + ' min ago')) + '. ' +
@@ -1257,13 +1266,16 @@
         kp(fmtNum(rOpen), 'Opened', 'children who tapped') + kp(rSent ? pct(rOpen, rSent) : '—', 'Open rate', 'opened ÷ phones · good: 5–10%+') + kp(fmtNum(autoOpen), 'Daily automatic opened', 'last 40 days') + '</div>' +
       '<div class="charts" style="grid-template-columns:1fr">' + barChart('cOpen', cOpen) + '</div>' +
       '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Opens are counted from 8 Dec 2026, once per phone. How many saw a notification is not known: Android shows it and Google does not tell the app.</p>') + '</div>';
-    h += '<div class="tool"><h3>📜 Sent</h3>' + (log.length ? '<div style="overflow-x:auto"><table><thead><tr><th>When</th><th>Notification</th><th>To</th><th class="num" title="Phones it was sent to">Sent to (phones)</th><th class="num">Opened</th><th class="num">Open rate</th><th></th></tr></thead><tbody>' + log.map((x) => { const o = opensOf(x), r = reachOf(x);
-      return '<tr><td class="muted" style="white-space:nowrap">' + esc(fmtDate(x.at)) + '</td><td>' + (x.image ? '🖼 ' : '') + '<b>' + esc((PUSH_TYPES.find((t) => t[0] === x.type) || ['', ''])[1] + ' ' + x.title) + '</b><br><span class="muted">' + esc(x.body) + '</span>' + (x.link ? '<br><span class="muted" style="font-size:12px">→ ' + esc(x.link) + '</span>' : '') + '</td><td>' + esc(x.aud) + '</td>' +
+    const fb = (k, l, n) => '<button class="mini" data-sf="' + k + '"' + (SF === k ? ' style="background:var(--accent,#6d28d9);color:#fff"' : '') + '>' + l + ' (' + n + ')</button>';
+    h += '<div class="tool"><h3>📜 Sent</h3><div class="row" style="gap:6px;margin-bottom:8px">' + fb('all', 'All', logAll.length) + fb('mine', '✍️ Sent by you', log.length) + fb('auto', '⏰ Automatic', logAll.length - log.length) + '</div>' +
+      (P.logErr ? '<p class="muted">⚠️ Cannot read the history: ' + esc(P.logErr) + '</p>' : '') + (shownLog.length ? '<div style="overflow-x:auto"><table><thead><tr><th>When</th><th>Notification</th><th>To</th><th class="num" title="Phones it was sent to">Sent to (phones)</th><th class="num">Opened</th><th class="num">Open rate</th><th></th></tr></thead><tbody>' + shownLog.map((x) => { const o = opensOf(x), r = reachOf(x);
+      return '<tr><td class="muted" style="white-space:nowrap">' + esc(fmtDate(x.at)) + '</td><td>' + (x.image ? '🖼 ' : '') + '<b>' + esc((PUSH_TYPES.find((t) => t[0] === x.type) || ['', ''])[1] + ' ' + x.title) + '</b><br><span class="muted">' + esc(x.body) + '</span>' + (x.link ? '<br><span class="muted" style="font-size:12px">→ ' + esc(x.link) + '</span>' : '') + '</td><td>' + esc(audTxt(x)) + '</td>' +
         '<td class="num">' + (r == null ? '<span class="muted">topic</span>' : fmtNum(r)) + (x.failed ? ' <span class="muted">(' + esc(x.failed) + ' failed)</span>' : '') + '</td><td class="num">' + (o == null ? '<span class="muted" title="Opens are counted from 8 Dec 2026">—</span>' : '<b>' + o + '</b>') + '</td><td class="num">' + (o != null && r ? pct(o, r) : '—') + '</td>' +
         '<td>' + (x.at >= OPEN_FROM ? '<button class="mini" data-who="' + esc(x.id) + '" title="Players who opened it and who did not">' + (P.who === x.id ? '▾' : '▸') + ' Who</button>' : '') + '</td></tr>' +
-        (P.who === x.id ? whoHtml(x) : ''); }).join('') + '</tbody></table></div>' : '<p class="muted">Nothing sent yet.</p>') + '</div>';
+        (P.who === x.id ? whoHtml(x) : ''); }).join('') + '</tbody></table></div>' : '<p class="muted">' + (P.log === null ? 'Loading…' : 'Nothing sent yet.') + '</p>') + '</div>';
     $app.innerHTML = h; bindTabs();
     if (P.opens && !P.opens.err) bindChart('cOpen', cOpen);
+    $app.querySelectorAll('[data-sf]').forEach((b) => b.onclick = () => { P.sentF = b.dataset.sf; renderPush(); });
     $app.querySelectorAll('[data-who]').forEach((b) => b.onclick = () => { P.who = P.who === b.dataset.who ? null : b.dataset.who; renderPush(); });
     if (P.worker === undefined) { P.worker = null; workerState().then((w) => { P.worker = w; if (S.tab === 'push') renderPush(); }); }
     const qc = document.getElementById('qClear') || document.getElementById('qClear2'); if (qc) qc.onclick = () => { const up = {}; Object.entries(P.queue || {}).forEach(([k, q]) => { if (q && ((!q.res && Date.now() - (q.at || 0) > 7200000) || (q.res && !q.res.busy))) up['push/queue/' + k] = null; }); db.ref().update(up).then(() => { loadPushLog(); toast('Removed'); }, (e) => toast(e.message)); };

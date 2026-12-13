@@ -31,12 +31,13 @@
     { sel: '.hm-tile.t-maths', ic: '1f9ee', t: 'Maths Learning Games', s: '21 maths games. They get harder as you get better, so they are always just right.' },
     { sel: '.hm-tile.t-story', ic: '1f4d6', t: 'Stories & Rhymes', s: 'Picture stories that are read out loud, and rhymes to sing along.' },
     { sel: '.hm-tile.t-games', ic: '1f3ae', t: 'Learning Games', s: 'Word games, puzzles, brain games and 3D games. Learn while you play!' },
-    { sel: '.kh-tab[data-tab="skills"]', ic: '1f9e0', t: 'Skills', s: 'Speak English, fast maths, brain gym, drawing and music.' },
-    { sel: '.kh-tab[data-tab="ranks"]', ic: '1f3c6', t: 'Leaderboard', s: 'Win stars and see your name with the top players.' },
-    { sel: '.kh-tab[data-tab="more"]', ic: '2728', t: 'More: the Fun zone', s: 'A free gift every day, a question of the day, a shop for Ollie’s hats, and play with friends.' },
+    { sel: '.hm-tile.t-skill,.kh-tab[data-tab="skills"]', ic: '1f9e0', t: 'Skills', s: 'Speak English, fast maths, brain gym, drawing and music.' },
+    { sel: '.hm-tile.t-lead,.kh-tab[data-tab="ranks"]', ic: '1f3c6', t: 'Leaderboard', s: 'Win stars and see your name with the top players.' },
+    { sel: '.hm-tile.t-fun', ic: '1f381', t: 'Fun Corner', s: 'Your learning pet, the sticker album, and a lucky wheel to spin.' },
+    { sel: '.hm-tile.t-more,.kh-tab[data-tab="more"]', ic: '2728', t: 'More', s: 'Brain puzzles, word games, and the Fun zone with a free gift every day and a shop for Ollie’s hats.' },
     { sel: '#pfAvatar', ic: '1f46a', t: 'Brother or sister?', s: 'Grown-ups: tap the picture to switch child or add a child. Each child keeps their own class and stars.', grown: true },
     { sel: '#hmRole', ic: '1f9d1-200d-1f3eb', t: 'Teacher mode', s: 'Teachers can make a class, give tests with a timer and see every answer. Children join with the class code under More.', grown: true },
-    { sel: '.hm-parent', ic: '1f46a', t: 'For parents', s: 'Weekly report, a daily time limit, sound and this tour. A grown-up question keeps children out.', grown: true },
+    { sel: '#hmMenuBtn,.hm-parent', ic: '1f46a', t: 'For parents', s: 'Tap ☰ for grown-up things. Weekly report, a daily time limit, sound and this tour. A grown-up question keeps children out.', grown: true },
     { ic: '1f389', t: 'You did the tour!', s: 'You earned the Tour guide stamp. Now let’s play and learn!', last: true, mood: 'party' }
   ];
 

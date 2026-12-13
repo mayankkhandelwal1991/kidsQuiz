@@ -10,6 +10,7 @@
      crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Olympiad Test Portal — Class 1 to 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=12d22e3e">
 <style>
   /* Compact navigation is kept in the same position on every Olympiad screen. */
@@ -90,11 +91,26 @@
   .quit-actions { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
   .quit-actions button { padding: 9px 13px; font-size: 13px; }
   @media (max-width: 600px) { .selection-card { min-height: 126px; padding: 16px; } .selection-card h3 { font-size: 16px; } }
+  /* 🧒 Same friendly look as the rest of the app: light colours, round font, big buttons, a 🏠 Home button */
+  body { font-family: 'Baloo 2', 'Nunito', system-ui, sans-serif; background: linear-gradient(180deg, #e0f2fe, #fdf4ff 55%, #fef9c3); min-height: 100vh; color: #1e1b4b; }
+  .topbar { background: transparent; color: #1e1b4b; padding: max(10px, env(safe-area-inset-top)) 14px 6px; align-items: center !important; max-width: 1050px; margin: 0 auto; }
+  .topbar .brand { font-size: 26px !important; display: flex; align-items: center; gap: 10px; }
+  .topbar .tag { display: none; }
+  .ol-home, .topbar #historyBtn { height: 48px; min-width: 48px; border: none; border-radius: 16px; background: #fff; color: #4c1d95; font: 800 15px 'Baloo 2', sans-serif; box-shadow: 0 4px 0 rgba(3,105,161,.18); display: inline-grid; place-items: center; padding: 0 12px; text-decoration: none; }
+  .ol-home { font-size: 24px; padding: 0; }
+  .container { margin-top: 8px; }
+  h1 { color: #4c1d95; font-size: 30px; margin: 4px 0; }
+  .container .muted { font-weight: 700; }
+  .back { border: none !important; border-radius: 999px !important; background: #fff !important; color: #6d28d9 !important; font: 800 15px 'Baloo 2', sans-serif !important; padding: 8px 16px !important; box-shadow: 0 3px 0 #ddd6fe; text-decoration: none; display: inline-block; }
+  .selection-card { border-radius: 24px !important; border: none !important; }
+  .selection-card strong, .selection-card h3 { font-size: 21px !important; }
+  button { font-family: 'Baloo 2', system-ui, sans-serif; border-radius: 14px; }
+  .option { font-size: 17px; border-radius: 16px; }
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div><div class="brand">🏆 Olympiad Test Portal</div><div class="tag">Class 1–5 • Practice • History • Retakes</div></div>
+  <div class="brand"><a class="ol-home" href="../quiz-home.html" aria-label="Home">🏠</a>🏅 Olympiad<div class="tag">Class 1–5 • Practice • History • Retakes</div></div>
   <button id="historyBtn" class="ghost">📜 History</button>
 </header>
 <main class="container">

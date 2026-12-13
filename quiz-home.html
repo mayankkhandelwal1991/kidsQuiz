@@ -1542,7 +1542,8 @@ window.addEventListener('pageshow', function () { try { KQExplore.mountCard(docu
 loadPlanStories();
 owlTalk();
 // 🦉 Guide owl: home page only (never inside quizzes or games)
-try { KQGuide.start({ name: firstName }); } catch (e) {}
+// The owl helper (guide-owl.js) no longer pops up on home: the simple home is only the cards.
+// try { KQGuide.start({ name: firstName }); } catch (e) {}
 renderTeacherTasks();
 hmTaskFromHash();
 renderRoleToggle();

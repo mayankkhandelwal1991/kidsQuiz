@@ -10,7 +10,7 @@
 <!--
   ACTIVITY ZONE — every skill and extra activity for the chosen class (skills.js),
   in four groups: 📚 Learn · 🗣️ Speak & stories · 🧠 Brain & memory · 🎨 Make & move.
-  "Today's 3" picks one activity from three groups (same all day).
+  (The "Today's 3" box was removed: pages for small children show only the tiles.)
 -->
 <style>
   body { --bg: linear-gradient(180deg, #fef3c7, #fce7f3 50%, #e0e7ff); }
@@ -43,8 +43,6 @@
     const three = ['brain', 'speak', 'make'].map((g, i) => { const xs = list.filter((k) => k.grp === g); return xs[(day + i) % xs.length]; }).filter(Boolean);
     const href = (k) => '../' + KQSkills.href(k, lv);
     $app.innerHTML = A.bar('🎯 Activity Zone') + A.classChips() +
-      '<div class="kqa-card kqa-pop" style="text-align:left"><h2>⭐ Today’s 3 for ' + A.label(lv) + '</h2><p class="kqa-note">Do all three for a super-brain day!</p><div class="today">' +
-      three.map((k) => '<a href="' + href(k) + '" data-t="' + A.esc(k.t) + '" class="' + (td[k.t] ? 'done' : '') + '">' + img(k.ic, 40) + '<br>' + A.esc(k.t) + (td[k.t] ? ' ✅' : '') + '</a>').join('') + '</div></div>' +
       GROUPS.map((g) => { const xs = list.filter((k) => k.grp === g[0]); return xs.length ? '<h3 class="grp">' + g[1] + '</h3><div class="kqa-tiles">' + xs.map((k) => '<a class="kqa-tile" href="' + href(k) + '" data-t="' + A.esc(k.t) + '" style="--a:' + k.a + ';--b:' + k.b + '">' + (k.isNew ? '<span class="new">NEW</span>' : '') + img(k.ic, 38) + '<b>' + A.esc(k.t) + '</b><small>' + A.esc(k.s) + '</small></a>').join('') + '</div>' : ''; }).join('');
     A.bind($app, null, render);
     $app.querySelectorAll('a[data-t]').forEach((a) => a.addEventListener('click', () => { const o = A.lsJ('kq_zone_open', {}); if (o.d !== new Date().toDateString()) { o.d = new Date().toDateString(); o.k = {}; } o.k[a.dataset.t] = 1; A.setJ('kq_zone_open', o); }));

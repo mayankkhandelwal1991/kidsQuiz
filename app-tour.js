@@ -23,7 +23,7 @@
   // t: title, s: what Ollie says; sel: the button to light up (first one on screen wins)
   var STEPS = [
     { ic: '1f989', t: 'Hi {name}! I’m Ollie 🦉', s: 'Welcome to Kids Quiz! Let me show you around. It only takes a minute.', mood: 'wave' },
-    { sel: '#hmEvent .kqev', ic: '1f389', t: 'Festival fun', s: 'In festival seasons, five special games appear here. Play all five to win a badge and coins!' },
+    { sel: '#hmFestT,#hmEvent .kqev', ic: '1f389', t: 'Festival fun', s: 'In festival seasons, a festival card with five special games appears here. Play all five to win a badge and coins!' },
     { sel: '#hmPlan', ic: '1f31f', t: 'Today for you', s: 'Every day I make a little plan just for you: three fun things. Do all three to fill your day!' },
     { sel: '#hmExplore', ic: '1f6c2', t: 'Try something new', s: 'Each new place you visit gives you a stamp in your Explorer Passport, and coins too!' },
     { sel: '.hm-tile.t-quiz', ic: '1f3af', t: 'Quiz', s: 'Questions for your class in 20 subjects. Wrong answers go to Fix my mistakes, so you can try again.' },

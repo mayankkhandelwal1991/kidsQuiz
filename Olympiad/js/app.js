@@ -112,11 +112,19 @@ function init() {
           .filter((s) => !Array.isArray(s.classes) || s.classes.includes(state.classId))
           .map(
             (s) =>
-              `<button type="button" class="card selection-card subject-card subject-${s.id}" data-subject="${s.id}" data-kq-cost="olympiad/${s.id}" data-name="${s.name}"><strong>${s.name}</strong><span>${s.short || s.name}</span></button>`
+              `<button type="button" class="card selection-card subject-card subject-${s.id}" data-subject="${s.id}" data-kq-cost="olympiad/${s.id}" data-name="${s.name}"><strong>${s.name}</strong>${s.short && s.short !== s.name ? `<span>${s.short}</span>` : ""}</button>`
           )
           .join("");
         show("screenSubject");
       };
+      // The child's class is known (profile, kq_last_class): open its subjects straight away.
+      // The class list stays one tap away ("← Change class"); classes asked only once (LKG/UKG: none here).
+      try {
+        const l = parseInt(localStorage.getItem("kq_last_class"), 10);
+        const card = l >= 1 && $("classGrid").querySelector(`[data-class="class${l}"]`);
+        const back = document.querySelector('#screenSubject [data-back="screenClass"]');
+        if (card) { card.click(); if (back) back.textContent = "← Change class"; }
+      } catch (e) {}
       $("subjectGrid").onclick = (e) => {
         const btn = e.target.closest("[data-subject]");
         if (!btn) return;

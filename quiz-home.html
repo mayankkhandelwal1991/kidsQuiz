@@ -101,8 +101,8 @@ body.pg-home { background: linear-gradient(180deg, #e0f2fe 0%, #f5f3ff 45%, #fdf
 .t-story { background: linear-gradient(140deg, #fb7185, #c026d3); --sh: #a21caf; }
 .t-skill { background: linear-gradient(140deg, #a78bfa, #7c3aed); --sh: #5b21b6; }
 .t-lead { background: linear-gradient(140deg, #fbbf24, #f59e0b); --sh: #b45309; }
-/* two cards in every row; without the syllabus card there are 9, so the last one (Leaderboard) fills its row */
-#hmSyl[style*="none"] ~ .hm-tile:last-child { grid-column: 1 / -1; min-height: 96px; }
+/* two cards in every row; with an odd number of cards (hmGridOdd) the last one fills its row */
+.hm-grid > .hm-tile.hm-wide { grid-column: 1 / -1; min-height: 96px; }
 .hm-morebtn { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 14px; border: none; border-radius: 22px; padding: 12px 14px; background: #fff; color: #4c1d95; font-family: inherit; text-align: left; cursor: pointer; box-shadow: 0 5px 0 #ddd6fe, 0 10px 20px rgba(76,29,149,.08); }
 .hm-morebtn img { width: 40px; height: 40px; flex: 0 0 auto; }
 .hm-morebtn span { flex: 1; min-width: 0; } .hm-morebtn b { display: block; font-size: 19px; line-height: 1.1; } .hm-morebtn small { display: block; font-size: 12.5px; font-weight: 700; color: #6b7280; }
@@ -180,17 +180,22 @@ body.pg-home .container { max-width: none !important; width: 100% !important; pa
 .hm-tile .hm-art > img { width: 66px; height: 66px; }
 .hm-tile .hm-art i { width: 40px; height: 40px; right: -12px; bottom: -8px; border-radius: 14px; }
 .hm-tile .hm-art i img { width: 26px; height: 26px; }
-.hm-tile .hm-tt { margin-top: 12px; padding-top: 0; font-size: 23px; }
+.hm-tile .hm-tt { margin-top: 12px; padding-top: 0; font-size: clamp(16px, 5.4vw, 23px); max-width: 100%; overflow-wrap: anywhere; }
 .hm-tile .hm-ts, .hm-tile .hm-go { display: none; }
-#hmSyl[style*="none"] ~ .hm-tile:last-child { min-height: 130px; flex-direction: row; gap: 16px; }
-#hmSyl[style*="none"] ~ .hm-tile:last-child .hm-tt { margin-top: 0; }
+.hm-grid > .hm-tile.hm-wide { min-height: 130px; flex-direction: row; gap: 16px; }
+.hm-grid > .hm-tile.hm-wide .hm-tt { margin-top: 0; }
 .t-fun { background: linear-gradient(140deg, #f9a8d4, #ec4899); --sh: #be185d; }
 .t-more { background: linear-gradient(140deg, #5eead4, #8b5cf6); --sh: #6d28d9; }
 body.pg-home:has(#menuScreen:not(.hidden)) .container { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; }
 .hm-actions .kqr-tg { margin: 0; width: 100%; } .hm-actions .kqr-tg button { flex: 1; padding: 7px 6px; font-size: 13px; }
-@media (min-width: 760px) { .hm-grid { grid-template-columns: repeat(3, 1fr); } .hm-tile { min-height: 190px; } #hmSyl[style*="none"] ~ .hm-tile:last-child { grid-column: auto; min-height: 190px; flex-direction: column; } #hmSyl[style*="none"] ~ .hm-tile:last-child .hm-tt { margin-top: 12px; } }
+.t-fest { --sh: rgba(0,0,0,.25); }
+.hm-festsheet { position: fixed; inset: 0; z-index: 60; background: rgba(30,16,70,.6); display: none; align-items: center; justify-content: center; padding: 16px; }
+.hm-festsheet.open { display: flex; }
+.hm-festbox { position: relative; width: 100%; max-width: 560px; }
+.hm-festbox .hm-mx { position: absolute; right: 8px; top: -54px; z-index: 2; }
+@media (min-width: 760px) { .hm-grid { grid-template-columns: repeat(3, 1fr); } .hm-tile { min-height: 190px; } .hm-grid > .hm-tile.hm-wide { grid-column: auto; min-height: 190px; flex-direction: column; } .hm-grid > .hm-tile.hm-wide .hm-tt { margin-top: 12px; } }
 @media (min-width: 1000px) { .hm-grid { grid-template-columns: repeat(4, 1fr); } }
-@media (max-width: 380px) { .hm-tile { min-height: 148px; } .hm-tile .hm-art { width: 80px; height: 80px; border-radius: 24px; } .hm-tile .hm-art > img { width: 54px; height: 54px; } .hm-tile .hm-tt { font-size: 20px; } .hm-bar .hm-name { font-size: 19px !important; } }
+@media (max-width: 380px) { .hm-tile { min-height: 148px; } .hm-tile .hm-art { width: 80px; height: 80px; border-radius: 24px; } .hm-tile .hm-art > img { width: 54px; height: 54px; } .hm-bar .hm-name { font-size: 19px !important; } }
 @media (prefers-reduced-motion: reduce) { .hm *, .hm *::before, .hm *::after { animation: none !important; } }
 </style>
 
@@ -303,6 +308,11 @@ body.pg-home:has(#menuScreen:not(.hidden)) .container { border: 0 !important; bo
 
       <!-- Main places, in order: Quiz, Olympiad · school (Syllabus, Maths Lab) · learning games · Stories, Skills · Friends, Leaderboard. Everything else is under "More" -->
       <div class="hm-grid">
+        <!-- Festival season (events.js): shown only while a festival is on; opens its 5 special games -->
+        <button type="button" class="hm-tile t-fest" id="hmFestT" style="display:none" onclick="hmOpenFest()">
+          <span class="hm-art"><img id="hmFestI" src="images/emoji/2744.svg" alt=""><i class="a2"><img src="images/emoji/1f389.svg" alt=""></i></span>
+          <span class="hm-tt" id="hmFestN">Festival</span><span class="hm-ts">5 special games</span><span class="hm-go">Play ›</span>
+        </button>
         <button type="button" class="hm-tile t-quiz" onclick="openQuizFlow()">
           <span class="hm-art"><img src="images/emoji/1f3af.svg" alt=""><i class="a2"><img src="images/emoji/1f4da.svg" alt=""></i></span>
           <span class="hm-tt">Quiz</span><span class="hm-ts">20 subjects</span><span class="hm-go">Start ›</span>
@@ -357,6 +367,9 @@ body.pg-home:has(#menuScreen:not(.hidden)) .container { border: 0 !important; bo
 
     </main>
 
+    <div class="hm-festsheet" id="hmFestSheet" role="dialog" aria-label="Festival games" aria-hidden="true" onclick="if(event.target===this)hmCloseFest()">
+      <div class="hm-festbox"><button type="button" class="hm-mx" onclick="hmCloseFest()" aria-label="Close">✕</button><div id="hmFestBody"></div></div>
+    </div>
     <!-- MORE: everything that is not one of the five main places -->
     <div class="hm-moresheet" id="hmMore" role="dialog" aria-label="More" aria-hidden="true">
       <div class="hm-mhead"><b>✨ More to explore</b><button type="button" class="hm-mx" onclick="hmCloseMore()" aria-label="Close">✕</button></div>
@@ -485,7 +498,7 @@ body.pg-home:has(#menuScreen:not(.hidden)) .container { border: 0 !important; bo
 <script src="events.js?v=8b9740e2" charset="utf-8"></script>
 <script src="explore.js?v=6a1f669d" charset="utf-8"></script>
 <script src="fun.js?v=15ecedb5" charset="utf-8"></script>
-<script src="app-tour.js?v=77c3912f" charset="utf-8"></script>
+<script src="app-tour.js?v=8d71cef5" charset="utf-8"></script>
 <script src="skills.js?v=33482214" charset="utf-8"></script>
 <script src="parent-report.js?v=727a2fa9" charset="utf-8"></script>
 <script src="referral.js?v=df47b1cb" charset="utf-8"></script>
@@ -955,7 +968,7 @@ function editGuestName() {
 /* The Syllabus tile shows for the classes that have their school books (syllabus/syl.js SUBJECTS) */
 const SYL_CLASSES = [0, -1, 1, 2, 3, 4, 5];
 function renderSylTile() {
-  const t = document.getElementById('hmSyl'); if (!t) return;
+  const t = document.getElementById('hmSyl'); if (!t) return; setTimeout(hmGridOdd, 0);
   let l = null; try { l = parseInt(localStorage.getItem('kq_last_class'), 10); } catch (e) {}
   const on = SYL_CLASSES.indexOf(l) >= 0;
   t.style.display = on ? '' : 'none';
@@ -967,6 +980,33 @@ function renderSylTile() {
     : l === 5 ? 'Cubes, √ roots, HCF/LCM, % · 97 × 94 tricks' : 'Tables, squares, √ roots, speed tricks · for your class';
 }
 document.addEventListener('DOMContentLoaded', renderSylTile);
+/* odd number of cards: the last one fills its row (phones) */
+function hmGridOdd() {
+  const g = document.querySelector('.hm-grid'); if (!g) return;
+  const n = [...g.querySelectorAll('.hm-tile')].filter((t) => t.style.display !== 'none').length;
+  const last = [...g.querySelectorAll('.hm-tile')].reverse().find((t) => t.style.display !== 'none');
+  g.querySelectorAll('.hm-tile').forEach((t) => t.classList.toggle('hm-wide', n % 2 === 1 && t === last));
+}
+/* 🎉 Festival card (events.js): only while a season is on; tap = its 5 games and the badge */
+function renderFestTile() {
+  const t = document.getElementById('hmFestT'); if (!t) return;
+  const e = window.KQFest && KQFest.current ? KQFest.current() : null;
+  t.style.display = e ? '' : 'none';
+  if (e) {
+    t.style.background = 'linear-gradient(140deg,' + e.c[1] + ',' + e.c[0] + ')';
+    document.getElementById('hmFestI').src = 'images/emoji/' + e.ic + '.svg';
+    document.getElementById('hmFestN').textContent = e.name;
+  }
+  hmGridOdd();
+}
+function hmOpenFest() {
+  const m = document.getElementById('hmFestSheet'); if (!m || !window.KQFest) return;
+  KQFest.mountBanner(document.getElementById('hmFestBody'));
+  m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
+}
+function hmCloseFest() { const m = document.getElementById('hmFestSheet'); if (m) { m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); } }
+document.addEventListener('DOMContentLoaded', renderFestTile);
+window.addEventListener('pageshow', renderFestTile);
 window.addEventListener('pageshow', renderSylTile);
 
 function renderHomeProfile() {

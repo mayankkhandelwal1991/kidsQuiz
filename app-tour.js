@@ -24,20 +24,15 @@
   var STEPS = [
     { ic: '1f989', t: 'Hi {name}! I’m Ollie 🦉', s: 'Welcome to Kids Quiz! Let me show you around. It only takes a minute.', mood: 'wave' },
     { sel: '#hmFestT,#hmEvent .kqev', ic: '1f389', t: 'Festival fun', s: 'In festival seasons, a festival card with five special games appears here. Play all five to win a badge and coins!' },
-    { sel: '#hmPlan', ic: '1f31f', t: 'Today for you', s: 'Every day I make a little plan just for you: three fun things. Do all three to fill your day!' },
-    { sel: '#hmExplore', ic: '1f6c2', t: 'Try something new', s: 'Each new place you visit gives you a stamp in your Explorer Passport, and coins too!' },
     { sel: '.hm-tile.t-quiz', ic: '1f3af', t: 'Quiz', s: 'Questions for your class in 20 subjects. Wrong answers go to Fix my mistakes, so you can try again.' },
-    { sel: '.hm-tile.t-olym', ic: '1f3c5', t: 'Olympiad', s: 'Practice test papers for your class, just like a real Olympiad. See your marks at the end.' },
-    { sel: '.hm-tile.t-maths', ic: '1f9ee', t: 'Maths Learning Games', s: '21 maths games. They get harder as you get better, so they are always just right.' },
+    { sel: '.hm-tile.t-games', ic: '1f3ae', t: 'Games', s: 'Maths games, brain puzzles, word games and skills. Learn while you play!' },
     { sel: '.hm-tile.t-story', ic: '1f4d6', t: 'Stories & Rhymes', s: 'Picture stories that are read out loud, and rhymes to sing along.' },
-    { sel: '.hm-tile.t-games', ic: '1f3ae', t: 'Learning Games', s: 'Word games, puzzles, brain games and 3D games. Learn while you play!' },
-    { sel: '.hm-tile.t-skill,.kh-tab[data-tab="skills"]', ic: '1f9e0', t: 'Skills', s: 'Speak English, fast maths, brain gym, drawing and music.' },
-    { sel: '.hm-tile.t-lead,.kh-tab[data-tab="ranks"]', ic: '1f3c6', t: 'Leaderboard', s: 'Win stars and see your name with the top players.' },
+    { sel: '.hm-tile.t-school', ic: '1f392', t: 'My School', s: 'Your school books, the Maths Lab and Olympiad practice papers for your class.' },
+    { sel: '.hm-tile.t-multi', ic: '1f465', t: 'Play with Friends', s: 'Play a friend online, or the Computer.' },
     { sel: '.hm-tile.t-fun', ic: '1f381', t: 'Fun Corner', s: 'Your learning pet, the sticker album, and a lucky wheel to spin.' },
-    { sel: '.hm-tile.t-more,.kh-tab[data-tab="more"]', ic: '2728', t: 'More', s: 'Brain puzzles, word games, and the Fun zone with a free gift every day and a shop for Ollie’s hats.' },
-    { sel: '#pfAvatar', ic: '1f46a', t: 'Brother or sister?', s: 'Grown-ups: tap the picture to switch child or add a child. Each child keeps their own class and stars.', grown: true },
-    { sel: '#hmRole', ic: '1f9d1-200d-1f3eb', t: 'Teacher mode', s: 'Teachers can make a class, give tests with a timer and see every answer. Children join with the class code under More.', grown: true },
-    { sel: '#hmMenuBtn,.hm-parent', ic: '1f46a', t: 'For parents', s: 'Tap ☰ for grown-up things. Weekly report, a daily time limit, sound and this tour. A grown-up question keeps children out.', grown: true },
+    { sel: '#skStarsBtn,.sk-nav', ic: '2b50', t: 'My stars', s: 'See your scores, the top players and your badges.' },
+    { sel: '#hmMe,#pfAvatar', ic: '1f46a', t: 'Brother or sister?', s: 'Grown-ups: tap the picture to switch child or add a child. Each child keeps their own class and stars.', grown: true },
+    { sel: '#hmGrown', ic: '1f46a', t: 'For grown-ups', s: 'Weekly report, a daily time limit, sound, teacher mode and this tour. A grown-up question keeps children out.', grown: true },
     { ic: '1f389', t: 'You did the tour!', s: 'You earned the Tour guide stamp. Now let’s play and learn!', last: true, mood: 'party' }
   ];
 

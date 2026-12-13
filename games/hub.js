@@ -107,7 +107,8 @@
   @media (min-width:900px) { .h-grid { grid-template-columns:repeat(5,1fr); } .h-card .top { height:110px; } .h-owl { width:110px; height:110px; } .h-bar h1 { font-size:32px; } }
   @media (prefers-reduced-motion: reduce) { .hub *, .hub *::before, .hub *::after { animation:none !important; transition:none !important; } }
   `;
-  const COLORS = [['#fb7185', '#f43f5e'], ['#a78bfa', '#7c3aed'], ['#4ade80', '#16a34a'], ['#60a5fa', '#2563eb'], ['#fbbf24', '#f59e0b'], ['#f472b6', '#db2777'], ['#2dd4bf', '#0d9488'], ['#fb923c', '#ea580c'], ['#c084fc', '#9333ea'], ['#38bdf8', '#0284c7']];
+  // Sticker look: flat bright colours (sticker.css)
+  const COLORS = [['#FF7A6B', '#FF7A6B'], ['#B28DFF', '#B28DFF'], ['#7ED957', '#7ED957'], ['#5CC8FF', '#5CC8FF'], ['#FFC93C', '#FFC93C'], ['#FF9FD2', '#FF9FD2']];
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   function owl() {
@@ -134,7 +135,7 @@
     // a link can open one section: games/index.html#tab=maths
     let tab = (/[#&]tab=([^&]+)/.exec(location.hash || '') || [])[1] || 'all';
     if (tab !== 'all' && !(cfg.tabs || []).some((t) => t.id === tab)) tab = 'all';
-    const tabColor = {}; (cfg.tabs || []).forEach((t, i) => { tabColor[t.id] = t.color || COLORS[i % COLORS.length]; });
+    const tabColor = {}; (cfg.tabs || []).forEach((t, i) => { tabColor[t.id] = COLORS[i % COLORS.length]; });   // one flat sticker colour per kind
     const colorOf = (g, i) => (cfg.colorByTab !== false && tabColor[g.tab]) || COLORS[cfg.games.indexOf(g) % COLORS.length];
 
     function card(g, i) {
@@ -152,11 +153,11 @@
         '<button class="h-btn" id="hBoard" aria-label="Leaderboard">🏆</button><button class="h-btn" id="hMute" aria-label="Sound">' + (muted() ? '🔇' : '🔊') + '</button></div>' +
         '<div class="h-hello">' + owl() + '<div><h2>Let’s play, ' + esc(name) + '!</h2><p>' + esc(cfg.subtitle) + '</p></div></div>';
       if (cfg.tabs && cfg.tabs.length) {
-        h += '<div class="h-chips"><button class="h-chip' + (tab === 'all' ? ' on' : '') + '" data-tab="all" style="--chip:#6366f1">' + img('🕹️', 26) + 'All</button>' +
+        h += '<div class="h-chips"><button class="h-chip' + (tab === 'all' ? ' on' : '') + '" data-tab="all" style="--chip:#FFC93C">' + img('🕹️', 26) + 'All</button>' +
           cfg.tabs.map((t) => '<button class="h-chip' + (tab === t.id ? ' on' : '') + '" data-tab="' + esc(t.id) + '" style="--chip:' + tabColor[t.id][1] + '">' + img(t.icon, 26) + esc(t.label) + '</button>').join('') + '</div>';
       }
       if (tab === 'all' && rec.length) h += '<div class="h-sec">' + img('▶️', 24) + ' Play again</div><div class="h-row">' + rec.map(card).join('') + '</div>';
-      if (tab === 'all' && hot.length) h += '<div class="h-sec">' + img('🆕', 24) + ' New &amp; popular</div><div class="h-row">' + hot.map(card).join('') + '</div>';
+      // (no 'New & popular' row: fewer things on the screen; the new games carry their badge in the list)
       const tl = tab === 'all' ? 'All games' : (cfg.tabs.find((t) => t.id === tab) || {}).label;
       h += '<div class="h-sec">' + img('🎮', 24) + ' ' + esc(tl) + ' <span style="color:var(--muted);font-size:14px">(' + list.length + ')</span></div>';
       h += list.length ? '<div class="h-grid">' + list.map(card).join('') + '</div>' : '<div class="h-empty">No games here yet.</div>';

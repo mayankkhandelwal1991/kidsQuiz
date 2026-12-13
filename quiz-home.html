@@ -11,6 +11,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kids Quiz - Home</title>
 <link rel="stylesheet" href="quiz-theme.css?v=453b5092">
+<link rel="stylesheet" href="sticker.css?v=0a2f55fd">
+<script src="sticker.js?v=6f8c31d3"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <script>window.KQFX_NO_MUTE = true;   /* the header has its own sound button (no floating one over the buttons) */</script>
@@ -261,6 +263,50 @@ body.pg-home:has(#menuScreen:not(.hidden)) .container { border: 0 !important; bo
 </style>
 <script src="role.js?v=18748a5e" charset="utf-8"></script>
 <script>try { if (KQRole.isTeacher()) location.replace('teacher.html'); } catch (e) {}</script>
+<style id="skHomeCss">
+/* ===== 🎨 Sticker home (overrides the older home styles above) ===== */
+body.pg-home { background: var(--stk-butter) !important; }
+body.pg-home .bg-decor { display: none !important; }
+.hm { background: transparent !important; color: var(--stk-ink); padding-bottom: calc(118px + env(safe-area-inset-bottom)) !important; position: relative; z-index: 1; }
+.sk-top { display: flex; align-items: center; gap: 12px; max-width: 760px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 18px 6px; position: relative; }
+.sk-me { width: 62px; height: 62px; flex: none; padding: 0; border: var(--stk-line); border-radius: 50%; background: var(--stk-gum); box-shadow: var(--stk-shadow-s); cursor: pointer; overflow: hidden; }
+.sk-me:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--stk-ink); }
+.sk-me .hm-av, #menuScreen .sk-me #pfAvatar.kh-av { width: 100% !important; height: 100% !important; border: 0 !important; box-shadow: none !important; background: transparent !important; pointer-events: none; }
+.sk-me .pf-avph { font-size: 28px !important; font-weight: 700; color: var(--stk-ink) !important; }
+.sk-hi { flex: 1; min-width: 0; }
+.sk-hi b { display: block; font-size: 30px; font-weight: 700; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sk-hi .hm-name { font-size: inherit !important; color: inherit !important; display: inline; font-weight: 700; }
+.sk-hi .pf-edit { display: none !important; }
+.sk-hi small { display: block; font-size: 17px; font-weight: 500; margin-top: 3px; }
+.sk-coins { display: flex; align-items: center; gap: 6px; height: 46px; padding: 0 14px 0 8px; border: var(--stk-line); border-radius: 999px; background: #fff; box-shadow: var(--stk-shadow-s); font: 700 19px var(--stk-font); color: var(--stk-ink); cursor: pointer; }
+.sk-coins img { width: 28px; height: 28px; } .sk-coins:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--stk-ink); }
+.sk-top .hm-menu-btn { display: none !important; }
+.hm-body { max-width: 760px !important; margin: 0 auto !important; padding: 0 18px !important; }
+.hm-tasks { margin-top: 10px; }
+.hm-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; padding-top: 14px; }
+.hm-tile { min-height: 176px !important; border: var(--stk-line) !important; border-radius: 32px !important; background: var(--c, var(--stk-sky)) !important; box-shadow: var(--stk-shadow) !important;
+  color: var(--stk-ink) !important; align-items: center !important; justify-content: center !important; gap: 12px; padding: 14px 10px !important; text-align: center !important; overflow: visible !important; }
+.hm-tile::before, .hm-tile::after { display: none !important; }
+.hm-tile:active { transform: translateY(5px) !important; box-shadow: 0 1px 0 var(--stk-ink) !important; }
+.hm-tile .hm-art { width: 92px !important; height: 92px !important; border-radius: 50% !important; background: #fff !important; border: var(--stk-line); box-shadow: none !important; }
+.hm-tile .hm-art > img { width: 58px !important; height: 58px !important; animation: none !important; }
+.hm-tile .hm-tt { margin: 0 !important; padding: 0 !important; font-size: clamp(21px, 6.4vw, 27px) !important; font-weight: 700; text-shadow: none !important; color: var(--stk-ink) !important; }
+.hm-grid > .hm-tile.hm-wide { grid-column: 1 / -1; min-height: 120px !important; flex-direction: row !important; gap: 18px; }
+.t-fest { --c: #9EE0FF; }
+.sk-nav { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom)); width: min(724px, calc(100% - 36px)); box-sizing: border-box;
+  display: flex; gap: 6px; padding: 7px; background: #fff; border: var(--stk-line); border-radius: 30px; box-shadow: var(--stk-shadow-s); }
+.sk-nav button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 5px 0; border: 0; border-radius: 22px; background: none; cursor: pointer; color: var(--stk-ink); }
+.sk-nav button.on { background: #FFE69C; } .sk-nav img { width: 30px; height: 30px; } .sk-nav b { font: 700 15px var(--stk-font); }
+.sk-nav button:active img { transform: scale(.85); }
+/* Grown-ups: the menu opens as a sheet above the bottom bar */
+.hm-actions.open { top: auto !important; bottom: calc(96px + env(safe-area-inset-bottom)) !important; right: 50% !important; transform: translateX(50%); width: min(420px, calc(100vw - 28px)) !important;
+  background: var(--stk-butter) !important; border: var(--stk-line); border-radius: 28px !important; box-shadow: var(--stk-shadow) !important; max-height: calc(100vh - 140px); overflow: auto; }
+.hm-actions.open > button { background: #fff !important; border: 2px solid var(--stk-ink) !important; border-radius: 18px !important; }
+.hm-festbox .kqev { border: var(--stk-line); box-shadow: var(--stk-shadow); border-radius: 28px; }
+.hm-moresheet { background: var(--stk-butter) !important; }
+@media (min-width: 700px) { .hm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } .hm-grid > .hm-tile.hm-wide { grid-column: auto; flex-direction: column !important; min-height: 176px !important; } }
+@media (max-width: 360px) { .hm-tile { min-height: 156px !important; } .hm-tile .hm-art { width: 78px !important; height: 78px !important; } .hm-tile .hm-art > img { width: 48px !important; height: 48px !important; } .sk-hi b { font-size: 25px; } .sk-coins { padding: 0 10px 0 6px; font-size: 17px; } }
+</style>
 </head>
 <body class="pg-home">
 
@@ -270,14 +316,15 @@ body.pg-home:has(#menuScreen:not(.hidden)) .container { border: 0 !important; bo
 
   <!-- MAIN MENU -->
   <div id="menuScreen" class="hidden hm">
-    <!-- Simple home for small children: a slim bar (child + grown-ups' ☰ menu) and the cards. Nothing else.
-         The old parts (stats, today's plan, explorer, festival, fun corner, dock) stay in the page hidden,
-         because other scripts still fill them; their places are cards now (Fun Corner, More). -->
-    <header class="hm-bar">
-      <button type="button" class="hm-me" id="hmMe" aria-label="Switch child">
+    <!-- 🎨 Sticker look (sticker.css / sticker.js): a hello row, six big sticker cards, a bottom bar
+         (Home · My stars · Grown-ups). Each card opens one place, or a sheet of 2–4 big choices.
+         The old parts (stats, plan, explorer, fun corner …) stay hidden: other scripts still fill them. -->
+    <header class="sk-top">
+      <button type="button" class="sk-me" id="hmMe" aria-label="Switch child">
         <span id="pfAvatar" class="hm-av"><span class="pf-avph">🙂</span></span>
-        <span class="pf-name hm-name" id="currentUserDisplay">Guest</span>
       </button>
+      <div class="sk-hi"><b>Hi <span class="pf-name hm-name" id="currentUserDisplay">Guest</span></b><small id="skAsk">What shall we play?</small></div>
+      <button type="button" class="sk-coins" id="skCoins" onclick="skStars()" aria-label="My coins and stars"><img src="images/emoji/1fa99.svg" alt=""><b id="skCoinN">0</b></button>
       <button type="button" class="hm-ibtn hm-menu-btn" id="hmMenuBtn" aria-label="Menu for grown-ups" aria-haspopup="true" aria-expanded="false" aria-controls="hmActions">☰</button>
       <div class="hm-actions" id="hmActions">
         <button type="button" class="hm-ibtn hm-parent" onclick="kqOpenParents()" aria-label="For parents"><img src="images/emoji/1f46a.svg" alt=""><span class="hm-lbl">For parents</span></button>
@@ -302,70 +349,42 @@ body.pg-home:has(#menuScreen:not(.hidden)) .container { border: 0 !important; bo
       <div class="hm-hidden" aria-hidden="true">
         <div class="pf-stats hm-stats" id="pfStats"></div><div id="hmLevel"></div><div id="hmBubble"></div>
         <div id="hmEvent"></div><div class="hm-plan" id="hmPlan"></div><div id="hmExplore"></div><div id="hmFun"></div>
+        <button type="button" id="hmSyl" style="display:none"><span id="hmSylS"></span></button><span id="hmMlabS"></span>
       </div>
       <!-- a test from the child's teacher (class.js): empty unless the child is in a teacher's class -->
       <div class="hm-plan hm-tasks" id="hmTasks"></div>
 
-      <!-- Main places, in order: Quiz, Olympiad · school (Syllabus, Maths Lab) · learning games · Stories, Skills · Friends, Leaderboard. Everything else is under "More" -->
-      <div class="hm-grid">
+      <div class="hm-grid" id="hmGrid">
         <!-- Festival season (events.js): shown only while a festival is on; opens its 5 special games -->
         <button type="button" class="hm-tile t-fest" id="hmFestT" style="display:none" onclick="hmOpenFest()">
-          <span class="hm-art"><img id="hmFestI" src="images/emoji/2744.svg" alt=""><i class="a2"><img src="images/emoji/1f389.svg" alt=""></i></span>
-          <span class="hm-tt" id="hmFestN">Festival</span><span class="hm-ts">5 special games</span><span class="hm-go">Play ›</span>
+          <span class="hm-art stk-wig"><img id="hmFestI" src="images/emoji/2744.svg" alt=""></span><span class="hm-tt" id="hmFestN">Festival</span>
         </button>
-        <button type="button" class="hm-tile t-quiz" onclick="openQuizFlow()">
-          <span class="hm-art"><img src="images/emoji/1f3af.svg" alt=""><i class="a2"><img src="images/emoji/1f4da.svg" alt=""></i></span>
-          <span class="hm-tt">Quiz</span><span class="hm-ts">20 subjects</span><span class="hm-go">Start ›</span>
+        <button type="button" class="hm-tile t-quiz" onclick="openQuizFlow()" style="--c:#5CC8FF">
+          <span class="hm-art stk-wig"><img src="images/emoji/1f3af.svg" alt=""></span><span class="hm-tt">Quiz</span>
         </button>
-        <button type="button" class="hm-tile t-olym" onclick="window.location.href='Olympiad/index.html'">
-          <span class="hm-art"><img src="images/emoji/1f3c5.svg" alt=""><i class="a2"><img src="images/emoji/1f9e0.svg" alt=""></i></span>
-          <span class="hm-tt">Olympiad</span><span class="hm-ts">Test papers</span><span class="hm-go">Try ›</span>
+        <button type="button" class="hm-tile t-games" onclick="skGames()" style="--c:#FF7A6B">
+          <span class="hm-art stk-wig"><img src="images/emoji/1f3ae.svg" alt=""></span><span class="hm-tt">Games</span>
         </button>
-        <!-- My School Syllabus: only for classes whose books are in syllabus/syl.js (SYL_CLASSES) -->
-        <button type="button" class="hm-tile t-syl" id="hmSyl" style="display:none" onclick="location.href='syllabus/index.html'">
-          <span class="hm-art"><img src="images/emoji/1f4da.svg" alt=""><i class="a2"><img src="images/emoji/270f.svg" alt=""></i></span>
-          <span class="hm-tt">My School Syllabus</span><span class="hm-ts" id="hmSylS">Your school books · chapter exercises</span><span class="hm-go">Open ›</span>
+        <button type="button" class="hm-tile t-story" onclick="location.href='stories/index.html'" style="--c:#FFC93C">
+          <span class="hm-art stk-wig"><img src="images/emoji/1f4d6.svg" alt=""></span><span class="hm-tt">Stories</span>
         </button>
-        <!-- Maths Lab: tables, squares, square roots, powers … by class (activities/maths.html) -->
-        <button type="button" class="hm-tile t-mlab" onclick="location.href='activities/maths.html'">
-          <span class="hm-art"><img src="images/emoji/1f9ee.svg" alt=""><i class="a2"><img src="images/emoji/2716.svg" alt=""></i></span>
-          <span class="hm-tt">Maths Lab</span><span class="hm-ts" id="hmMlabS">Tables, squares, √ roots, powers · for your class</span><span class="hm-go">Learn ›</span>
+        <button type="button" class="hm-tile t-school" onclick="skSchool()" style="--c:#7ED957">
+          <span class="hm-art stk-wig"><img src="images/emoji/1f392.svg" alt=""></span><span class="hm-tt">My School</span>
         </button>
-        <button type="button" class="hm-tile t-maths" onclick="location.href='games/index.html#tab=maths'">
-          <span class="hm-art"><img src="images/emoji/2795.svg" alt=""><i class="a2"><img src="images/emoji/1f4aa.svg" alt=""></i></span>
-          <span class="hm-tt">Maths Learning Games</span><span class="hm-ts">Learn maths by playing</span><span class="hm-go">Play ›</span>
+        <button type="button" class="hm-tile t-multi" onclick="openMultiplayer()" style="--c:#B28DFF">
+          <span class="hm-art stk-wig"><img src="images/emoji/1f465.svg" alt=""></span><span class="hm-tt">Friends</span>
         </button>
-        <button type="button" class="hm-tile t-games" onclick="openSinglePlayer()">
-          <span class="hm-art"><img src="images/emoji/1f3ae.svg" alt=""><i class="a2"><img src="images/emoji/1f680.svg" alt=""></i></span>
-          <span class="hm-tt">Learning Games</span><span class="hm-ts">50+ games to learn &amp; play</span><span class="hm-go">Play ›</span>
-        </button>
-        <button type="button" class="hm-tile t-story" onclick="location.href='stories/index.html'">
-          <span class="hm-art"><img src="images/emoji/1f4d6.svg" alt=""><i class="a2"><img src="images/emoji/1f3b5.svg" alt=""></i></span>
-          <span class="hm-tt">Stories</span><span class="hm-ts">&amp; Rhymes</span><span class="hm-go">Listen ›</span>
-        </button>
-        <button type="button" class="hm-tile t-skill" onclick="location.href='activities/index.html'">
-          <span class="hm-art"><img src="images/emoji/1f9e0.svg" alt=""><i class="a2"><img src="images/emoji/1f5e3.svg" alt=""></i></span>
-          <span class="hm-tt">Skills</span><span class="hm-ts">Maths, speak, brain</span><span class="hm-go">Learn ›</span>
-        </button>
-        <button type="button" class="hm-tile t-multi" onclick="openMultiplayer()">
-          <span class="hm-art"><img src="images/emoji/1f465.svg" alt=""><i class="a2"><img src="images/emoji/1f3b2.svg" alt=""></i></span>
-          <span class="hm-tt">Friends</span><span class="hm-ts">Play online</span><span class="hm-go">Join ›</span>
-        </button>
-        <button type="button" class="hm-tile t-lead" onclick="openLeaderboardHub()">
-          <span class="hm-art"><img src="images/emoji/1f3c6.svg" alt=""><i class="a2"><img src="images/emoji/1f947.svg" alt=""></i></span>
-          <span class="hm-tt">Leaderboard</span><span class="hm-ts">Top players</span><span class="hm-go">See ›</span>
-        </button>
-        <button type="button" class="hm-tile t-fun" onclick="location.href='fun.html'">
-          <span class="hm-art"><img src="images/emoji/1f381.svg" alt=""><i class="a2"><img src="images/emoji/1f3a1.svg" alt=""></i></span>
-          <span class="hm-tt">Fun Corner</span><span class="hm-ts">Pet, stickers, lucky wheel</span><span class="hm-go">Open ›</span>
-        </button>
-        <button type="button" class="hm-tile t-more" onclick="hmOpenMore()">
-          <span class="hm-art"><img src="images/emoji/2728.svg" alt=""><i class="a2"><img src="images/emoji/1f9e9.svg" alt=""></i></span>
-          <span class="hm-tt">More</span><span class="hm-ts">Puzzles, word games, fun zone</span><span class="hm-go">Open ›</span>
+        <button type="button" class="hm-tile t-fun" onclick="skFun()" style="--c:#FF9FD2">
+          <span class="hm-art stk-wig"><img src="images/emoji/1f381.svg" alt=""></span><span class="hm-tt">Fun</span>
         </button>
       </div>
-
     </main>
+
+    <nav class="sk-nav" aria-label="Main">
+      <button type="button" class="on" aria-current="page" onclick="window.scrollTo({top:0,behavior:'smooth'})"><img src="images/emoji/1f3e0.svg" alt=""><b>Home</b></button>
+      <button type="button" id="skStarsBtn" onclick="skStars()"><img src="images/emoji/2b50.svg" alt=""><b>My stars</b></button>
+      <button type="button" id="hmGrown" onclick="skGrown(event)"><img src="images/emoji/1f512.svg" alt=""><b>Grown-ups</b></button>
+    </nav>
 
     <div class="hm-festsheet" id="hmFestSheet" role="dialog" aria-label="Festival games" aria-hidden="true" onclick="if(event.target===this)hmCloseFest()">
       <div class="hm-festbox"><button type="button" class="hm-mx" onclick="hmCloseFest()" aria-label="Close">✕</button><div id="hmFestBody"></div></div>
@@ -498,7 +517,7 @@ body.pg-home:has(#menuScreen:not(.hidden)) .container { border: 0 !important; bo
 <script src="events.js?v=8b9740e2" charset="utf-8"></script>
 <script src="explore.js?v=6a1f669d" charset="utf-8"></script>
 <script src="fun.js?v=15ecedb5" charset="utf-8"></script>
-<script src="app-tour.js?v=8d71cef5" charset="utf-8"></script>
+<script src="app-tour.js?v=517feb44" charset="utf-8"></script>
 <script src="skills.js?v=33482214" charset="utf-8"></script>
 <script src="parent-report.js?v=727a2fa9" charset="utf-8"></script>
 <script src="referral.js?v=df47b1cb" charset="utf-8"></script>
@@ -1661,7 +1680,7 @@ else hmStartFlow();
   btn.onclick = function (e) { e.stopPropagation(); isOpen() ? close() : open(); };
   // Tap outside closes it. (No dimming layer: the page's .container has its own
   // z-index, so a layer on <body> would sit ON TOP of the menu and eat the taps.)
-  document.addEventListener('pointerdown', function (e) { if (isOpen() && !box.contains(e.target) && e.target !== btn) close(); }, true);
+  document.addEventListener('pointerdown', function (e) { if (isOpen() && !box.contains(e.target) && e.target !== btn && !(e.target.closest && e.target.closest('#hmGrown'))) close(); }, true);
   box.addEventListener('click', function (e) { if (e.target.closest('button') && e.target.closest('button').id !== 'hmSound') setTimeout(close, 60); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { close(); btn.focus(); } });
   // A finger tap on a phone can nudge the page by a pixel, and the app's banner
@@ -1680,6 +1699,53 @@ else hmStartFlow();
   }
   snd.onclick = function () { if (window.KQFX && KQFX.toggleMute) { KQFX.toggleMute(); paint(); } };
   (function wait(n) { if (window.KQFX && KQFX.isMuted) paint(); else if (n < 40) setTimeout(function () { wait(n + 1); }, 250); })(0);
+})();
+</script>
+<script>
+/* 🎨 Sticker home: the cards that open a sheet of big choices, the coin pill, Grown-ups */
+const SK_E = (c) => 'images/emoji/' + c + '.svg';
+function skGames() {
+  Sticker.sheet({ title: 'Games', items: [
+    { t: 'All games', s: '90 games', ic: SK_E('1f3ae'), c: '#FF7A6B', go: 'games/index.html' },
+    { t: 'Maths games', ic: SK_E('2795'), c: '#7ED957', go: 'games/index.html#tab=maths' },
+    { t: 'Brain puzzles', ic: SK_E('1f4a1'), c: '#FFC93C', go: 'games/index.html#tab=brainpuzzles' },
+    { t: 'Word games', ic: SK_E('1f524'), c: '#FF9FD2', go: 'games/index.html#tab=word' },
+    { t: 'Skills', s: 'Speak, draw, music, brain gym', ic: SK_E('1f9e0'), c: '#B28DFF', go: 'activities/index.html' }] });
+}
+function skSchool() {
+  let l = null; try { l = parseInt(localStorage.getItem('kq_last_class'), 10); } catch (e) {}
+  const items = [];
+  if (typeof SYL_CLASSES !== 'undefined' && SYL_CLASSES.indexOf(l) >= 0) items.push({ t: 'My school books', s: 'Every chapter', ic: SK_E('1f4da'), c: '#FFC93C', go: 'syllabus/index.html' });
+  items.push({ t: 'Maths Lab', s: 'Tables & tricks', ic: SK_E('1f9ee'), c: '#5CC8FF', go: 'activities/maths.html' });
+  if (l !== 0 && l !== -1) items.push({ t: 'Olympiad', s: 'Test papers', ic: SK_E('1f3c5'), c: '#7ED957', go: 'Olympiad/index.html' });
+  Sticker.sheet({ title: 'My School', items, rows: [{ t: 'Join my teacher’s class', ic: SK_E('1f3eb'), fn: () => KQClass.openJoin(renderTeacherTasks) }] });
+}
+function skFun() {
+  Sticker.sheet({ title: 'Fun', items: [
+    { t: 'My pet', ic: SK_E('1f95a'), c: '#7ED957', go: 'fun.html#pet' },
+    { t: 'Stickers', ic: SK_E('1f5bc'), c: '#5CC8FF', go: 'fun.html#album' },
+    { t: 'Lucky wheel', ic: SK_E('1f3a1'), c: '#FFC93C', go: 'fun.html#wheel' },
+    { t: 'More fun', s: 'Gifts, shop, puzzles', ic: SK_E('2728'), c: '#B28DFF', fn: () => hmOpenMore() }] });
+}
+function skStars() {
+  const n = window.KQCoins && KQCoins.balance ? KQCoins.balance() : 0;
+  Sticker.sheet({ title: 'My stars', items: [
+    { t: 'My scores', ic: SK_E('1f4ca'), c: '#5CC8FF', fn: () => openMyStats() },
+    { t: 'Top players', ic: SK_E('1f3c6'), c: '#FFC93C', fn: () => openLeaderboardHub() },
+    { t: 'Badges', ic: SK_E('1f3c5'), c: '#FF9FD2', fn: () => { if (window.KQCoins && KQCoins.openBadges) KQCoins.openBadges(); } }],
+    rows: [{ t: 'My coins', ic: SK_E('1fa99'), right: String(n), fn: () => {} }] });
+}
+function skGrown(e) { if (e) e.stopPropagation(); const b = document.getElementById('hmMenuBtn'); if (b) b.click(); }
+function skCoins() { const el = document.getElementById('skCoinN'); if (el && window.KQCoins && KQCoins.balance) el.textContent = KQCoins.balance(); }
+(function skHome() {
+  const tick = () => { skCoins(); if (window.KQCoins && KQCoins.onChange && !skHome.on) { skHome.on = 1; KQCoins.onChange(skCoins); } };
+  tick(); setTimeout(tick, 1500); setTimeout(tick, 5000);
+  const asks = ['What shall we play?', 'Ready to learn?', 'Pick a card!', 'Let’s have fun!'];
+  const a = document.getElementById('skAsk'); if (a) a.textContent = asks[new Date().getDate() % asks.length];
+  const pop = () => { if (window.Sticker) Sticker.stagger(document.getElementById('hmGrid')); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pop); else pop();
+  window.addEventListener('pageshow', (ev) => { if (ev.persisted) pop(); });
+  if (window.Sticker) Sticker.bubbles();
 })();
 </script>
 </body>

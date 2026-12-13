@@ -68,7 +68,7 @@
 <div class="kqa" id="app"></div>
 <script src="../quiz-shared.js?v=d7348b88"></script>
 <script src="../emoji-images.js?v=f1418863"></script>
-<script src="kq-act.js?v=a5691488"></script>
+<script src="kq-act.js?v=38d07f0a"></script>
 <script>
 (function () {
   'use strict';
@@ -414,7 +414,7 @@
     $app.innerHTML = A.bar('🧮 Maths Lab') + A.classChips() +
       '<div class="kqa-card kqa-pop">' + A.emo('🧮', 56) + '<h2>Maths for ' + A.label(lv) + '</h2><p class="kqa-note">' + list.length + ' topics · 📖 learn it, then ✏️ practise</p>' +
       '<button class="kqa-btn o" id="test">🏁 ' + A.label(lv) + ' maths test (10 mixed)</button>' +
-      '<button class="kqa-btn" id="tricks" style="background:linear-gradient(135deg,#f97316,#db2777)">⚡ Speed tricks · ' + trFor(A.rank(lv)).length + ' ways to calculate fast</button></div>' +
+      '<button class="kqa-btn" id="tricks" style="background:var(--stk-coral,#f97316)">⚡ Speed tricks · ' + trFor(A.rank(lv)).length + ' ways to calculate fast</button></div>' +
       '<div class="kqa-tiles">' + list.map((t) => { const b = A.getBest(bestKey(t.id, lv)); return '<button class="kqa-tile" data-t="' + t.id + '" style="--a:' + t.a + ';--b:' + t.b + '">' + (b != null ? '<span class="st tl-st">' + stars(b) + '</span>' : '') + '<img src="../images/emoji/' + t.ic + '.svg" alt="" width="38" height="38"><b>' + esc(t.t) + '</b><small>' + esc(t.s) + '</small></button>'; }).join('') + '</div>';
     A.bind($app, null, menu);
     $app.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { A.sfx.tap(); topic(T.find((t) => t.id === b.dataset.t)); });

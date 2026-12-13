@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="UTF-8">
 <link rel="icon" href="../../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../../images/favicon/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../images/favicon/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Block Island 3D</title>
-<meta name="description" content="Block Island 3D: a blocky island to explore. Dig, build with 19 kinds of blocks, open quiz boxes for your class and find gems. Free learning game for kids.">
+<meta name="description" content="Block Island 3D: a blocky island to explore. Dig with a pickaxe, axe and shovel, pour water and lava, blow up TNT, pop slimes, make waterfalls, volcanoes and houses, open quiz boxes for your class and find gems. Free learning game for kids.">
 <script>(function(){var a=false;try{a=(typeof Android!=='undefined'&&!!Android)||/; wv\)/.test(navigator.userAgent||'');}catch(e){}if(a){window.adsbygoogle=window.adsbygoogle||[];window.adsbygoogle.pauseAdRequests=1;}})();</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6850862418034067"
      crossorigin="anonymous"></script>
@@ -10,14 +10,18 @@
 <script src="lib/three.min.js"></script>
 <script src="kq3d.js?v=6283544d"></script>
 <script src="../ads.js?v=86ac2d8e"></script>
-<script src="blockworld.js?v=c08a5a54"></script>
+<script src="blockworld.js?v=40b74632"></script>
 <script src="block_island_q.js?v=eed01ced"></script>
 <script>
 /* Block Island 3D — our own blocky island (engine: blockworld.js).
    Treasure Hunt: 4 minutes to open the quiz boxes (a question for your class: right = +5 gems)
    and dig gem rocks (+2) and gold rocks (+1). Open every box = +10 and the game ends.
    Free Build: no clock. Your own island, kept on this phone; build anything. Score = blocks placed.
-   Move: joystick (left side) or WASD · look: drag · tap a block: dig / build · ⬆ jump. */
+   Move: joystick (left side) or WASD · look: drag · tap a block: dig / build · ⬆ jump.
+   Extras (blockworld.js extras): tools (pickaxe, axe, shovel dig their blocks in one tap, sword pops slimes = +1 gem),
+   water and lava buckets (they flow; lava + water = obsidian), TNT, ✨ Create (house, castle tower, waterfall,
+   fountain, swimming pool, lava pool, volcano, big tree, igloo, rainbow). The island has its own waterfall and lava pool.
+   Free Build score: blocks placed, +5 a creation. */
 const MODES = [
   { icon: '🏝️', name: 'Treasure Hunt', value: 'hunt' },
   { icon: '🏗️', name: 'Free Build', value: 'build' }
@@ -26,8 +30,9 @@ const HUNT_SECONDS = 240;
 const G = KQ3D.init({
   id: 'block_island_3d', title: 'Block Island 3D', bestKey: 'blockIslandBest', music: true, musicStyle: 'adventure',
   hero: ['🏝️', '🔨', '💎'], colors: ['#22c55e', '#0ea5e9'],
-  how: [['🕹️', 'Move with the joystick (left side) and drag to look around'], ['🔨', 'Tap a block to dig it · pick a block below to build'],
-        ['❓', 'Open the quiz boxes: answer right for 5 gems'], ['💎', 'Dig the shiny gem rocks and gold rocks too']],
+  how: [['🕹️', 'Move with the joystick (left side) and drag to look around'], ['🪓', 'Pick a tool: pickaxe for rock, axe for wood, shovel for mud'],
+        ['🧱', 'Pick a block below and tap to build · 🪣 pour water or lava'], ['✨', 'Create: make a waterfall, volcano, house and more'],
+        ['❓', 'Open the quiz boxes: answer right for 5 gems'], ['💎', 'Dig gem rocks, pop green slimes with the sword']],
   scoreIcon: '💎', stars: [15, 35, 60],
   hud: [{ id: 'box', icon: '❓' }, { id: 'time', icon: '⏱️' }],
   picks: [KQ3D.classPick(), { key: 'm', label: 'Game', ask: 'What do you want to do?', options: MODES }], stepPicks: true,
@@ -41,7 +46,7 @@ host.style.cssText = 'position:absolute;inset:0';
 G.scene.appendChild(host);
 
 /* Free Build: one island per phone, the changes kept in localStorage */
-const SAVE = 'bi_build_v1';
+const SAVE = 'bi_build_v1';   // islands saved before the extras keep working: the seed makes the same island
 function loadSave() { try { return JSON.parse(localStorage.getItem(SAVE) || 'null'); } catch (e) { return null; } }
 let save = null, saveT = 0;
 function keep(x, y, z, id) {
@@ -63,14 +68,18 @@ function reset(ch) {
   } else { save = null; seed = Math.floor(Math.random() * 1e9); }
   W = BW.create({
     el: host, seed, root: '../../', boxes: mode === 'hunt' ? 8 : 5, gems: mode === 'hunt' ? 16 : 10,
-    sfx: (n) => KQ3D.sfx({ dig: 'pop', place: 'drop', gem: 'coin', gold: 'coin', jump: 'boing', pop: 'pop', bump: 'tap' }[n] || 'pop'),
+    extras: true,
+    sfx: (n) => KQ3D.sfx({ dig: 'pop', place: 'drop', gem: 'coin', gold: 'coin', jump: 'boing', pop: 'pop', bump: 'tap', crack: 'tap', splash: 'splash',
+      boom: 'blast', fuse: 'tick', hurt: 'wrong', hiss: 'whoosh', boing: 'boing', levelup: 'levelup' }[n] || 'pop'),
     onDig: (h) => {
       if (h.id === W.B.GEM) gain(2, h, '#67e8f9');
       else if (h.id === W.B.GOLD) gain(1, h, '#fde047');
-      if (save) keep(h.x, h.y, h.z, 0);
       return true;
     },
-    onPlace: (x, y, z, id) => { placed++; if (mode === 'build') { G.score(placed); } keep(x, y, z, id); },
+    onChange: (x, y, z, id) => keep(x, y, z, id),
+    onPlace: (x, y, z, id, auto) => { if (auto) return; placed++; if (mode === 'build') G.score(placed); },
+    onCreate: () => { if (mode === 'build') { placed += 5; G.score(placed); } },
+    onSlime: (at) => { if (mode === 'hunt') gain(1, at, '#86efac'); else W.popText('🟢 Pop!', at.x, at.y, at.z, '#86efac'); },
     onBox: (h) => openBox(h)
   });
   if (!W) return;
@@ -98,7 +107,7 @@ function openBox(h) {
     W.active = G.state === 'play';
     W.breakFx(h.x, h.y, h.z, W.B.BOX);
     W.setBlock(h.x, h.y, h.z, 0);
-    if (save) keep(h.x, h.y, h.z, 0);
+    keep(h.x, h.y, h.z, 0);
     opened++;
     if (ok) { gain(5, h, '#a7f3d0'); KQ3D.sfx('success'); } else { gain(1, h, '#fecaca'); }
     if (mode === 'hunt') {

@@ -251,10 +251,52 @@ window.KQFX_NO_MUTE = true;
 
   /* ---------- speech: one sentence at a time so it can be highlighted ---------- */
   let speechToken = 0;
-  function stopSpeech() { speechToken++; teller(false); lipsOff(); ttsWait = {}; try { if (sfxNow) sfxNow.pause(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} try { if (window.Android && Android.stopSpeaking) Android.stopSpeaking(); } catch (e) {} }
+  function stopSpeech() { speechToken++; teller(false); lipsOff(); ttsWait = {}; recStop(); try { if (sfxNow) sfxNow.pause(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} try { if (window.Android && Android.stopSpeaking) Android.stopSpeaking(); } catch (e) {} }
   let LANG = 'en-US', PITCH = 1.1;
   let ttsSeq = 0, ttsWait = {};
   window.kqTtsEv = (kind, id, at) => { const h = ttsWait[id]; if (!h) return; if (kind === 'start') { ttsWait[id + 's'] = 1; h.start(); } else if (kind === 'word') h.word(+at || 0); else if (kind === 'done') h.done(); };
+  /* ---------- 🎙️ recorded voices (tools/voice-stories.py, ElevenLabs) ----------
+     A recorded story has one mp3 per sentence and the time each word starts, so the
+     words light up and the mouths move exactly with the voice, the same on every phone.
+     Lines with the child's name, Hindi, and stories not recorded use the phone's voice;
+     so does a recording that cannot load (offline). */
+  let VOICED = {}, VOICE = null, recNow = null;
+  fetch('../audio/stories/voiced.json?v=' + Math.floor(Date.now() / 36e5)).then((r) => r.ok ? r.json() : {}).then((j) => { VOICED = j || {}; if (R && !R.rhyme) loadVoice(R.s); }).catch(() => {});
+  function loadVoice(s) {
+    if (!s || !VOICED[s.id]) return;
+    if (VOICE && VOICE.id === s.id) return;
+    fetch('../audio/stories/' + s.id + '/voice.json?v=' + VOICED[s.id]).then((r) => r.ok ? r.json() : null).then((m) => {
+      if (!m) return; VOICE = { id: s.id, m };
+      (m.intro ? [m.intro] : []).concat(m.pages[0] || []).forEach((x) => { const a = new Audio(); a.preload = 'auto'; a.src = recUrl(x); });   // first page ready at once
+    }).catch(() => {});
+  }
+  const recUrl = (x) => '../audio/stories/' + VOICE.id + '/' + x.a;
+  // the recording for sentence k of page p, or 'intro' / 'think' / 'end'
+  function recLine(p, k) {
+    if (!VOICE || !R || R.rhyme || VOICE.id !== R.s.id || /^hi/.test(LANG)) return null;
+    return typeof p === 'string' ? VOICE.m[p] || null : (VOICE.m.pages[p] || []).find((x) => x.k === k) || null;
+  }
+  function recStop() { if (recNow) { const a = recNow; recNow = null; a.onended = a.onerror = null; try { a.pause(); } catch (e) {} } }
+  // play a recorded line; onWord(i, seconds the word lasts). Falls back to the phone's voice.
+  function sayRec(rec, text, rate, done, onWord, pitch) {
+    if (muted()) return sayOne(text, rate, done, onWord, pitch);
+    recStop();
+    const a = new Audio(recUrl(rec)); recNow = a;
+    let finished = false, started = false, wi = -1, raf = 0;
+    const fin = () => { if (finished) return; finished = true; cancelAnimationFrame(raf); clearTimeout(guard); if (recNow === a) recNow = null; done(); };
+    const fallback = () => { if (finished || started) return fin(); finished = true; clearTimeout(guard); if (recNow === a) recNow = null; sayOne(text, rate, done, onWord, pitch); };
+    const tick = () => {
+      if (finished || recNow !== a) return;
+      const t = a.currentTime; let i = wi;
+      while (i + 1 < rec.w.length && rec.w[i + 1] <= t + 0.03) i++;
+      if (i !== wi && i >= 0) { wi = i; if (onWord) onWord(i, (rec.w[i + 1] != null ? rec.w[i + 1] : rec.d) - rec.w[i]); }
+      raf = requestAnimationFrame(tick);
+    };
+    a.onplaying = () => { started = true; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
+    a.onended = fin; a.onerror = fallback;
+    const guard = setTimeout(() => { if (!started) { recStop(); fallback(); } }, 4000);   // slow network: don't keep the child waiting
+    const pr = a.play(); if (pr && pr.catch) pr.catch(() => { if (recNow === a) recStop(); fallback(); });
+  }
   // onWord(i): called as word i starts (from the voice's word events, or timed by word length)
   function sayOne(text, rate, done, onWord, pitch) {
     const words = text.split(/\s+/).filter(Boolean), est = 700 + words.length * 430 / rate;
@@ -311,14 +353,15 @@ window.KQFX_NO_MUTE = true;
         if (my !== speechToken) return;
         if (chanting()) KQChant.duck(true);
         const story = R && !R.rhyme, v = story ? tellVoice(spans, k, rate) : { rate: rate, pitch: undefined, pause: 0 };
-        const speaker = story ? spotlight(spans, k) : null;
+        const rec = story ? recLine(R.page, k) : null;
+        const speaker = story ? spotlight(spans, k, rec && rec.who) : null;
         const lag = story ? sfx(spans[k].textContent) : 0;
         teller(true);
         lipsOn(speaker || document.getElementById('teller'));
         setTimeout(() => {
           if (my !== speechToken) return;
-          sayOne(spans[k].textContent.replace(/[“”"]/g, ''), v.rate, () => { teller(false); lipsOff(); if (chanting()) KQChant.duck(false); if (!story && R && R.rhyme) sfx(spans[k].textContent); k++; setTimeout(step, v.pause); },
-            (i) => { if (my !== speechToken) return; ws.forEach((w, j) => w.classList.toggle('now', j === i)); flap(ws[i] && ws[i].textContent, v.rate); }, v.pitch);
+          (rec && rec.w.length === ws.length ? sayRec.bind(null, rec) : sayOne)(spans[k].textContent.replace(/[“”"]/g, ''), v.rate, () => { teller(false); lipsOff(); if (chanting()) KQChant.duck(false); if (!story && R && R.rhyme) sfx(spans[k].textContent); k++; setTimeout(step, v.pause); },
+            (i, dur) => { if (my !== speechToken) return; ws.forEach((w, j) => w.classList.toggle('now', j === i)); flap(ws[i] && ws[i].textContent, v.rate, dur); }, v.pitch);
         }, lag);
       };
       // a rhyme with music: each line starts on the beat, like a song
@@ -373,7 +416,7 @@ window.KQFX_NO_MUTE = true;
     '🧑‍🚀': 'astronaut', '🤖': 'robot', '🌞': 'sun', '☀️': 'sun', '🌙': 'moon', '🌕': 'moon', '⭐': 'star', '🌳': 'tree', '🌧️': 'rain', '🌱': 'seed|plant', '🥚': 'egg', '🎈': 'balloon'
   };
   function whoRe(e) { const w = WHO[e]; return w ? new RegExp('\\b(' + w.replace('NAME', childName()) + ')s?\\b', 'i') : null; }
-  function spotlight(spans, k) {
+  function spotlight(spans, k, who) {
     const acts = [...$app.querySelectorAll('.reader .sc .ac')]; if (!acts.length) return;
     const t = spans[k].textContent, talk = isTalk(t), ctx = talk ? speakerCtx(spans, k) : [t];
     $app.querySelectorAll('.reader .sc .bub').forEach((b) => b.remove());
@@ -383,6 +426,9 @@ window.KQFX_NO_MUTE = true;
       a.classList.toggle('talk', on);
       if (on && talk && !speaker) speaker = a;
     });
+    // a recorded line says who speaks it
+    const rw = who && acts.find((a) => a.dataset.e === who);
+    if (rw && rw !== speaker) { if (speaker) speaker.classList.remove('talk'); speaker = rw; rw.classList.add('talk'); }
     // a quoted line with no name near it: when only one character is on the page, it is theirs
     if (talk && !speaker) {
       const NOT = /^(🌞|☀️|🌙|🌕|⭐|🌳|🌧️|🌱|🥚|🎈)$/, cast = acts.filter((a) => !NOT.test(a.dataset.e) && (whoRe(a.dataset.e) || MOUTH[a.dataset.e]));
@@ -448,10 +494,11 @@ window.KQFX_NO_MUTE = true;
     const v = w.replace(/[^a-z]/g, '').replace(/e$/, '').match(/[aeiouy]+/g);
     return Math.max(1, Math.min(4, v ? v.length : 1));
   }
-  function flap(word, rate) {
+  // dur: how long the word really lasts (recorded voice), so the syllables fill it
+  function flap(word, rate, dur) {
     const el = lipEl; if (!el) return;
     flapT.forEach(clearTimeout); flapT = [];
-    const n = sylls(word), d = Math.max(95, 175 / (rate || 1));
+    const n = sylls(word), d = dur > 0.05 ? Math.max(70, Math.min(260, dur * 1000 / n)) : Math.max(95, 175 / (rate || 1));
     for (let j = 0; j < n; j++) {
       flapT.push(setTimeout(() => el.classList.add('open'), j * d));
       flapT.push(setTimeout(() => el.classList.remove('open'), j * d + d * 0.62));
@@ -465,8 +512,8 @@ window.KQFX_NO_MUTE = true;
   function tellIntro(tok, go) {
     stopSpeech(); const my = speechToken;
     teller(true); if (chanting()) KQChant.duck(true);
-    const iw = introText().split(/\s+/).filter(Boolean); lipsOn(document.getElementById('teller'));
-    sayOne(introText(), 0.9, () => { teller(false); lipsOff(); if (chanting()) KQChant.duck(false); if (my !== speechToken || tok !== R.tok) return; setTimeout(go, 350); }, (i) => flap(iw[i], 0.9), 1.15);
+    const rec = recLine('intro'), it = rec ? rec.t : introText(), iw = it.split(/\s+/).filter(Boolean); lipsOn(document.getElementById('teller'));
+    (rec ? sayRec.bind(null, rec) : sayOne)(it, 0.9, () => { teller(false); lipsOff(); if (chanting()) KQChant.duck(false); if (my !== speechToken || tok !== R.tok) return; setTimeout(go, 350); }, (i, dur) => flap(iw[i], 0.9, dur), 1.15);
   }
   // halfway through a story: "What do you think will happen next?"
   function thinkMoment(tok, next) {
@@ -476,12 +523,12 @@ window.KQFX_NO_MUTE = true;
     const sc = $app.querySelector('.reader .sc'), hi = /^hi/.test(LANG), nm = childName();
     if (sc) { const b = document.createElement('div'); b.className = 'think'; b.innerHTML = emo('🤔', 26) + (hi ? ' आगे क्या होगा?' : ' What happens next?'); sc.appendChild(b); }
     stopSpeech(); const my = speechToken; teller(true);
-    const tq = hi ? 'अब आगे क्या होगा, ' + nm + '? सोचो!' : 'Hmm… what do you think will happen next, ' + nm + '?', tw = tq.split(/\s+/).filter(Boolean);
+    const trec = recLine('think'), tq = trec ? trec.t : hi ? 'अब आगे क्या होगा, ' + nm + '? सोचो!' : 'Hmm… what do you think will happen next, ' + nm + '?', tw = tq.split(/\s+/).filter(Boolean);
     lipsOn(document.getElementById('teller'));
-    sayOne(tq, 0.9, () => {
+    (trec ? sayRec.bind(null, trec) : sayOne)(tq, 0.9, () => {
       teller(false); lipsOff(); if (my !== speechToken || tok !== R.tok) return;
       setTimeout(() => { const b = $app.querySelector('.think'); if (b) b.remove(); if (tok === R.tok) next(); }, 1800);
-    }, (i) => flap(tw[i], 0.9), 1.2);
+    }, (i, dur) => flap(tw[i], 0.9, dur), 1.2);
   }
 
   /* ---------- scene ---------- */
@@ -580,6 +627,7 @@ window.KQFX_NO_MUTE = true;
     const rhyme = s.kind === 'rhyme';
     LANG = s.lang || 'en-US'; PITCH = rhyme ? 1.25 : 1.1;
     R = { s, rhyme, page: 0, auto: lsGet('kq_story_autoplay', true) !== false, tok: 0, rate: rhyme ? 0.85 : s.level <= 0 ? 0.82 : s.level <= 2 ? 0.9 : 0.97 };
+    if (!rhyme) loadVoice(s);
     renderPage();
   }
   function shell(inner) {
@@ -673,7 +721,8 @@ window.KQFX_NO_MUTE = true;
       '<button class="big go" id="quizGo">' + emo('🦉', 26) + ' Yes, ask me!</button><button class="big skip" id="quizSkip">Skip questions ›</button>' +
       '<button class="big alt" id="again">↺ ' + (R.rhyme ? 'Sing' : 'Read') + ' again</button></div>');
     bindShell();
-    sayOne((R.rhyme ? 'Well sung, ' : 'The end! Well done, ') + childName() + '! Can you answer some questions?', 0.95, () => {});
+    const erec = recLine('end');
+    if (erec) sayRec(erec, erec.t, 0.95, () => {}); else sayOne((R.rhyme ? 'Well sung, ' : 'The end! Well done, ') + childName() + '! Can you answer some questions?', 0.95, () => {});
     $app.querySelector('#quizGo').onclick = () => { tap(); startQuiz(); };
     $app.querySelector('#quizSkip').onclick = () => { tap(); finish(true); };
     $app.querySelector('#again').onclick = () => { tap(); R.page = 0; renderPage(); };

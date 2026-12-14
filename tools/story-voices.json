@@ -1,0 +1,16 @@
+{
+  "about": "Voices for tools/voice-stories.py. roles: voice = ElevenLabs voice names to try in order (python3 tools/voice-stories.py --voices lists yours); who = the picture whose mouth moves; pitch > 1 = higher (mouse), < 1 = lower; speed 0.7-1.2. stories.<id>.lines: 'page.sentence' (both from 0) -> role, for every line a character says. Lines not listed are the narrator's.",
+  "intro": "Hello, my friend! Come, sit close. Today's story is… {title}. Ready? Let's begin!",
+  "think": "Hmm… what do you think will happen next?",
+  "end": "The end! Well done! Can you answer some questions?",
+  "roles": {
+    "narrator": { "voice": ["Matilda", "Alice", "Sarah", "Lily"], "speed": 0.9, "stability": 0.5, "style": 0.35 },
+    "lion": { "voice": ["Bill", "Brian", "George", "Daniel"], "who": "🦁", "speed": 0.86, "stability": 0.4, "style": 0.5, "pitch": 0.94 },
+    "mouse": { "voice": ["Jessica", "Laura", "Lily"], "who": "🐭", "speed": 1.0, "stability": 0.35, "style": 0.55, "pitch": 1.22 }
+  },
+  "stories": {
+    "lion_mouse": {
+      "lines": { "2.0": "mouse", "5.1": "lion" }
+    }
+  }
+}

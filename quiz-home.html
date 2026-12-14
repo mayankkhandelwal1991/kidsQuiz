@@ -305,6 +305,34 @@ body.pg-home .bg-decor { display: none !important; }
 #menuScreen.hm-dim::before { content: ''; position: fixed; inset: 0; z-index: 2147483000; background: rgba(43,35,80,.5); animation: stkFade .2s ease-out; }
 .hm-actions.open { animation: stkSheet .28s cubic-bezier(.2,1.2,.4,1); }
 .hm-actions.open > button { background: #fff !important; border: 2px solid var(--stk-ink) !important; border-radius: 18px !important; }
+/* Grown-ups sheet: a title row with ✕; it scrolls inside itself and never closes on scroll */
+.hm-actions .hm-ah { display: none; }
+.hm-actions.open .hm-ah { display: flex; align-items: center; gap: 10px; padding: 2px 2px 6px; }
+.hm-ah b { flex: 1; display: flex; align-items: center; gap: 8px; font: 700 24px var(--stk-font); color: var(--stk-ink); }
+.hm-ah b img { width: 28px; height: 28px; }
+.hm-ax { width: 46px; height: 46px; flex: none; border-radius: 50%; border: var(--stk-line); background: #fff; box-shadow: var(--stk-shadow-s); font: 700 20px var(--stk-font); color: var(--stk-ink); cursor: pointer; }
+.hm-ax:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--stk-ink); }
+.hm-actions.open { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+html.hm-lock, html.hm-lock body { overflow: hidden; }
+/* Sign out: a clear coral sticker button at the end of the menu (Sign in: green) */
+.hm-actions.open > button.hm-out { margin-top: 6px; justify-content: center !important; height: 56px; background: var(--stk-coral) !important; color: #fff !important;
+  font: 700 20px var(--stk-font) !important; box-shadow: var(--stk-shadow-s) !important; border: var(--stk-line) !important; border-radius: 999px !important; }
+.hm-actions.open > button.hm-out.hm-in { background: var(--stk-leaf) !important; color: var(--stk-ink) !important; }
+.hm-actions.open > button.hm-out img { width: 28px; height: 28px; }
+.hm-actions.open > button.hm-out:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--stk-ink) !important; }
+/* "Sign out?" card */
+.hm-askbg { align-items: center; padding: 20px; box-sizing: border-box; z-index: 2147483600; }
+.hm-ask { width: min(380px, 100%); box-sizing: border-box; padding: 22px 20px 20px; background: var(--stk-butter); border: var(--stk-line); border-radius: 30px; box-shadow: var(--stk-shadow);
+  text-align: center; font-family: var(--stk-font); color: var(--stk-ink); animation: stkSheet .28s cubic-bezier(.2,1.2,.4,1); }
+.hm-ask-ic { width: 64px; height: 64px; display: block; margin: 0 auto 6px; }
+.hm-ask > b { display: block; font-size: 28px; font-weight: 700; }
+.hm-ask p { margin: 8px 0 4px; font-size: 17px; line-height: 1.35; color: #4b4470; }
+.hm-ask-who { display: block; font-size: 14px; color: #6b6590; word-break: break-all; }
+.hm-ask-b { display: flex; gap: 10px; margin-top: 18px; }
+.hm-ask-b .stk-btn { flex: 1; padding: 0 10px; font-size: 18px; }
+.hm-ask-b .hm-ask-yes { background: var(--stk-coral); color: #fff; }
+.t-lead { --c: #FFD23F; }
+.t-lead .hm-tt { font-size: clamp(18px, 5.4vw, 27px) !important; overflow-wrap: normal !important; white-space: nowrap; }
 .hm-festbox .kqev { border: var(--stk-line); box-shadow: var(--stk-shadow); border-radius: 28px; }
 .hm-moresheet { background: var(--stk-butter) !important; }
 @media (min-width: 700px) { .hm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } .hm-grid > .hm-tile.hm-wide { grid-column: auto; flex-direction: column !important; min-height: 176px !important; } }
@@ -330,6 +358,7 @@ body.pg-home .bg-decor { display: none !important; }
       <button type="button" class="sk-coins" id="skCoins" onclick="skStars()" aria-label="My coins and stars"><img src="images/emoji/1fa99.svg" alt=""><b id="skCoinN">0</b></button>
       <button type="button" class="hm-ibtn hm-menu-btn" id="hmMenuBtn" aria-label="Menu for grown-ups" aria-haspopup="true" aria-expanded="false" aria-controls="hmActions">☰</button>
       <div class="hm-actions" id="hmActions">
+        <div class="hm-ah"><b><img src="images/emoji/1f512.svg" alt=""> Grown-ups</b><button type="button" class="hm-ax" id="hmClose" aria-label="Close">✕</button></div>
         <button type="button" class="hm-ibtn hm-parent" onclick="kqOpenParents()" aria-label="For parents"><img src="images/emoji/1f46a.svg" alt=""><span class="hm-lbl">For parents</span></button>
         <button type="button" class="hm-ibtn" id="hmAdmin" style="display:none" onclick="location.href='admin/users.html'" aria-label="Admin console" title="Admin console"><img src="images/emoji/2699.svg" alt=""><span class="hm-lbl">Admin console</span></button>
         <button type="button" class="hm-ibtn" onclick="KQProfiles.open()" aria-label="Switch child" title="Switch child"><img src="images/emoji/1f9d2.svg" alt=""><span class="hm-lbl">Switch child</span></button>
@@ -344,7 +373,7 @@ body.pg-home .bg-decor { display: none !important; }
           <button type="button" onclick="kqParentGate(openInstagram)" aria-label="Instagram"><img src="images/emoji/1f4f7.svg" alt=""><small>Insta</small></button>
           <button type="button" onclick="kqParentGate(openYouTube)" aria-label="YouTube"><img src="images/emoji/25b6.svg" alt=""><small>YouTube</small></button>
         </div>
-        <button type="button" class="hm-ibtn hm-out" id="pfAuthBtn" onclick="authButton()">Out</button>
+        <button type="button" class="hm-ibtn hm-out" id="pfAuthBtn" onclick="authButton()"><img src="images/emoji/1f6aa.svg" alt=""><span class="hm-lbl">Sign out</span></button>
       </div>
     </header>
 
@@ -376,6 +405,9 @@ body.pg-home .bg-decor { display: none !important; }
         </button>
         <button type="button" class="hm-tile t-multi" onclick="openMultiplayer()" style="--c:#B28DFF">
           <span class="hm-art stk-wig"><img src="images/emoji/1f465.svg" alt=""></span><span class="hm-tt">Friends</span>
+        </button>
+        <button type="button" class="hm-tile t-lead" onclick="openLeaderboardHub()" style="--c:#FFD23F">
+          <span class="hm-art stk-wig"><img src="images/emoji/1f3c6.svg" alt=""></span><span class="hm-tt">Leaderboard</span>
         </button>
         <button type="button" class="hm-tile t-fun" onclick="skFun()" style="--c:#FF9FD2">
           <span class="hm-art stk-wig"><img src="images/emoji/1f381.svg" alt=""></span><span class="hm-tt">Fun</span>
@@ -564,19 +596,53 @@ function authButton() {
   if (window.isGuestUser && !window.__parentOk && typeof kqParentGate === 'function') { kqParentGate(function () { window.__parentOk = true; authButton(); window.__parentOk = false; }); return; }
   if (window.isGuestUser && kqIsAndroidApp() && kqHasNativeGoogle() && window.KQ && KQ.signIn) {
     const btn = document.getElementById('pfAuthBtn');
-    if (btn) { btn.disabled = true; btn.textContent = '…'; }
+    if (btn) { btn.disabled = true; hmAuthLabel('…'); }
     // re-enable if the chooser is closed or sign-in fails (the app calls this)
     window.onGoogleSignInCancelled = function () {
-      if (btn) { btn.disabled = false; btn.textContent = 'Sign in'; }
+      if (btn) { btn.disabled = false; hmAuthLabel('Sign in'); }
     };
-    setTimeout(function () { if (btn && window.isGuestUser) { btn.disabled = false; btn.textContent = 'Sign in'; } }, 20000);
+    setTimeout(function () { if (btn && window.isGuestUser) { btn.disabled = false; hmAuthLabel('Sign in'); } }, 20000);
     try { KQ.signIn(); } catch (e) { window.onGoogleSignInCancelled(); }
     return;
   }
   if (window.__signingOut) return;          // already on the way out
+  // Signed in: ask first, so a child's stray tap doesn't sign the family out.
+  if (!window.isGuestUser && !window.__outOk) { hmAskSignOut(); return; }
+  window.__outOk = false;
   const ob = document.getElementById('pfAuthBtn');
-  if (ob) { ob.disabled = true; ob.textContent = '…'; }
+  if (ob) { ob.disabled = true; hmAuthLabel('Signing out…'); }
   switchUser();
+}
+/* the Sign in / Sign out button keeps its door picture; only the words change */
+function hmAuthLabel(t) {
+  const b = document.getElementById('pfAuthBtn'); if (!b) return;
+  const l = b.querySelector('.hm-lbl'); if (l) l.textContent = t; else b.textContent = t;
+  b.classList.toggle('hm-in', t === 'Sign in');
+}
+/* "Sign out?" — a small sticker card with two big answers */
+function hmAskSignOut() {
+  const old = document.getElementById('hmOutAsk'); if (old) old.remove();
+  const bg = document.createElement('div'); bg.id = 'hmOutAsk'; bg.className = 'stk-sheetbg hm-askbg';
+  let who = ''; try { who = (window.KQ && KQ.user && (KQ.user().email || KQ.user().name)) || ''; } catch (e) {}
+  bg.innerHTML = '<div class="hm-ask" role="alertdialog" aria-modal="true" aria-labelledby="hmOutT">' +
+    '<img class="hm-ask-ic" src="images/emoji/1f6aa.svg" alt="">' +
+    '<b id="hmOutT">Sign out?</b>' +
+    '<p>Your stars and scores stay safe. Sign in again with the same Google account to get them back.</p>' +
+    (who ? '<small class="hm-ask-who"></small>' : '') +
+    '<div class="hm-ask-b"><button type="button" class="stk-btn white" data-a="no">No, stay</button>' +
+    '<button type="button" class="stk-btn hm-ask-yes" data-a="yes">Yes, sign out</button></div></div>';
+  if (who) bg.querySelector('.hm-ask-who').textContent = who;
+  function shut() { bg.remove(); document.removeEventListener('keydown', esc); }
+  function esc(e) { if (e.key === 'Escape') shut(); }
+  bg.addEventListener('click', function (e) {
+    const a = e.target.closest('[data-a]');
+    if (e.target === bg || (a && a.dataset.a === 'no')) { shut(); return; }
+    if (a && a.dataset.a === 'yes') { shut(); window.__outOk = true; authButton(); }
+  });
+  document.addEventListener('keydown', esc);
+  document.body.appendChild(bg);
+  if (window.kqPopSfx) kqPopSfx();
+  const no = bg.querySelector('[data-a="no"]'); if (no) no.focus();
 }
 
 function switchUser() {
@@ -1051,7 +1117,7 @@ function renderHomeProfile() {
     // Signed in: "Out". Guest on the website: "Sign in" (takes them to the
     // Google sign-in gate). Guest inside the Android app: hidden.
     const webGuest = window.isGuestUser && kqCanGoogleSignIn();
-    authBtn.textContent = window.isGuestUser ? 'Sign in' : 'Out';
+    hmAuthLabel(window.isGuestUser ? 'Sign in' : 'Sign out');
     authBtn.setAttribute('aria-label', window.isGuestUser ? 'Sign in with Google' : 'Sign out');
     authBtn.style.display = (!window.isGuestUser || webGuest) ? '' : 'none';
   }
@@ -1675,11 +1741,11 @@ else hmStartFlow();
   if (!btn || !box) return;
   function isOpen() { return box.classList.contains('open'); }
   function close() { box.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = '☰'; dim(false); }
-  function dim(on) { const ms = document.getElementById('menuScreen'); if (ms) ms.classList.toggle('hm-dim', on); }
+  function dim(on) { const ms = document.getElementById('menuScreen'); if (ms) ms.classList.toggle('hm-dim', on); document.documentElement.classList.toggle('hm-lock', on); }
   function open() {
     var r = btn.getBoundingClientRect();
     box.style.top = Math.round(r.bottom + 8) + 'px';
-    openY = window.scrollY;
+    var hd = box.querySelector('.hm-ah'); if (hd && box.firstElementChild !== hd) box.prepend(hd);   // title row stays on top (coins.js adds its chips first)
     box.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); btn.textContent = '✕'; dim(true); if (window.kqPopSfx) kqPopSfx();
   }
   btn.onclick = function (e) { e.stopPropagation(); isOpen() ? close() : open(); };
@@ -1687,14 +1753,13 @@ else hmStartFlow();
   // #menuScreen, under the menu: a layer on <body> would sit ON TOP of the menu, since
   // the home screen has its own z-index.
   document.addEventListener('pointerdown', function (e) { if (isOpen() && !box.contains(e.target) && e.target !== btn && !(e.target.closest && e.target.closest('#hmGrown'))) close(); }, true);
+  document.getElementById('hmClose').onclick = function (e) { e.stopPropagation(); close(); btn.focus(); };
   box.addEventListener('click', function (e) { if (e.target.closest('button') && e.target.closest('button').id !== 'hmSound') setTimeout(close, 60); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { close(); btn.focus(); } });
-  // A finger tap on a phone can nudge the page by a pixel, and the app's banner
-  // ad resizes the page: closing on those made the menu vanish under the finger,
-  // so the Out tap landed on nothing. Close only on a real scroll; on resize,
+  // Scrolling never closes the menu (a long menu on a small phone is scrolled
+  // to reach Sign out): only ✕, a tap outside, Esc or a choice close it. While it
+  // is open the page behind does not scroll. On resize (the app's banner ad),
   // just move the menu back under the ☰ button.
-  var openY = 0;
-  window.addEventListener('scroll', function () { if (isOpen() && Math.abs(window.scrollY - openY) > 40) close(); }, { passive: true });
   window.addEventListener('resize', function () { if (isOpen()) { var r = btn.getBoundingClientRect(); box.style.top = Math.round(r.bottom + 8) + 'px'; } });
   // sound on/off (kq-fx.js loads a moment later)
   var snd = document.getElementById('hmSound');

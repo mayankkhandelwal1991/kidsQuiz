@@ -422,6 +422,8 @@
   }
   function champClaim() {
     var u = user(), w = W(); if (!u || !u.key || !w || !db()) return;
+    var ac = {}; try { ac = (KQ.appConfig && KQ.appConfig()) || {}; } catch (e) {}
+    if (!ac.coins) return;                         // wait for the coin settings, or a winner could get no coins
     var ck = 'kq_champ_chk_' + u.key; try { if (localStorage.getItem(ck) === today()) return; localStorage.setItem(ck, today()); } catch (e) {}
     var now = Date.now(), checks = [];
     for (var i = 1; i <= 3; i++) checks.push({ kind: 'day', t: now - i * 86400000 });
@@ -651,6 +653,7 @@
     if (!c || !c.onEarn) { if ((n || 0) < 80) setTimeout(function () { init((n || 0) + 1); }, 250); return; }
     if (hooked) return; hooked = true;
     setTimeout(champClaim, 2500); c.onChange(function () { setTimeout(champClaim, 1500); });
+    try { if (window.KQ && KQ.onConfig) KQ.onConfig(function () { setTimeout(champClaim, 500); }); } catch (e) {}
     c.onEarn(function (sec, id) {
       leagueAdd(sec);
       setTimeout(pushWeekly, 1500);

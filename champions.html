@@ -100,7 +100,7 @@ body { margin: 0; background: var(--stk-butter, #FFF4D6); color: var(--stk-ink, 
 <script src="parent-gate.js?v=168e286d" charset="utf-8"></script>
 <script src="quiz-shared.js?v=d7348b88" charset="utf-8"></script>
 <script>window.KQ_NO_WIDGET = true;</script>
-<script src="games/kq-leaderboard.js?v=a4aec32d"></script>
+<script src="games/kq-leaderboard.js?v=b876aed9"></script>
 <script>
 (function () {
   'use strict';
@@ -134,9 +134,15 @@ body { margin: 0; background: var(--stk-butter, #FFF4D6); color: var(--stk-ink, 
   function paint() {
     document.querySelectorAll('.ch-tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === kind); });
     if (!P()) { $('board').innerHTML = '<div class="note">Loading…</div>'; return; }
-    var pr = P().prizes[kind], day = kind === 'day';
+    var day = kind === 'day';
     $('ends').innerHTML = E('23f0') + ' ' + (day ? 'Today’s contest ends in ' : 'This week’s contest ends in ') + left();
-    // prizes
+    paintPrize();
+    paintBoard();
+  }
+  // prizes: painted again when the app settings (coins on/off) arrive from Firebase
+  function paintPrize() {
+    if (!P()) return;
+    var pr = P().prizes[kind], day = kind === 'day';
     var coinsOn = window.KQCoins && KQCoins.enabled && KQCoins.enabled();
     $('prize').innerHTML = '<h2>' + E('1f381') + ' No.1 ' + (day ? 'of the day' : 'of the week') + ' wins</h2><div class="pz">' +
       (coinsOn ? '<div>' + E('1fa99') + ' ' + pr.coins + ' coins</div>' : '') +
@@ -145,6 +151,9 @@ body { margin: 0; background: var(--stk-butter, #FFF4D6); color: var(--stk-ink, 
         var cp = Array.from(x[0]).map(function (c) { return c.codePointAt(0).toString(16); }).filter(function (c) { return c !== 'fe0f'; }).join('-');
         return '<div>' + E(cp) + ' ' + esc(x[1]) + '</div>';
       }).join('') + '</div><small>Free gifts from Kids Quiz — they are never sold. A grown-up will be asked before any gift is sent.</small></div>';
+  }
+  function paintBoard() {
+    var day = kind === 'day';
     // the board
     $('board').innerHTML = '<div class="note">Loading…</div>'; $('me').style.display = 'none';
     var my = kind;
@@ -175,6 +184,8 @@ body { margin: 0; background: var(--stk-butter, #FFF4D6); color: var(--stk-ink, 
       el.innerHTML = r && r.p ? E('1f451') + flag(r.cc) + '<span><b>' + esc(r.n) + (r.k === me() ? ' (you!)' : '') + '</b> · ' + r.p + ' points</span>' : '<span>No champion yet — it could be you!</span>';
     }).catch(function () { $('last').querySelector('.last').textContent = '—'; });
   }
+  if (window.KQ && KQ.onConfig) KQ.onConfig(paintPrize);
+  setTimeout(paintPrize, 2500); setTimeout(paintPrize, 6000);   // the coins code can load after the settings
   (function wait(n) { if (P() && window.KQ) paint(); else if (n < 60) setTimeout(function () { wait(n + 1); }, 150); else paint(); })(0);
   setInterval(function () { if (P()) $('ends').innerHTML = E('23f0') + ' ' + (kind === 'day' ? 'Today’s contest ends in ' : 'This week’s contest ends in ') + left(); }, 30000);
   if (window.Sticker) Sticker.bubbles();

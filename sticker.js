@@ -16,7 +16,7 @@
 
   function addHead(tag, attrs) { var el = document.createElement(tag); for (var k in attrs) el.setAttribute(k, attrs[k]); document.head.appendChild(el); return el; }
   if (!document.querySelector('link[href*="family=Fredoka"]')) addHead('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap' });
-  if (!document.querySelector('link[href*="sticker.css"]')) addHead('link', { rel: 'stylesheet', href: BASE + 'sticker.css?v=3ee0fc5f' });
+  if (!document.querySelector('link[href*="sticker.css"]')) addHead('link', { rel: 'stylesheet', href: BASE + 'sticker.css?v=ca611c2a' });
 
   function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
   document.documentElement.classList.add('stk');   // on <html>: some pages set body.className themselves (games/hub.js)
@@ -105,6 +105,20 @@
     return bg;
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) closeSheet(); });
+
+  /* Material ripple: a circle grows from the finger on cards and buttons */
+  var RIP = '.hm-tile,.stk-choice,.stk-row,.stk-btn,.stk-round,.h-card,.h-chip,.kqa-tile,.sk-nav button,.selection-card,.k3go,#kqFab,.tabs button,.ch-tabs button,.plays button,.hm-actions > button';
+  document.addEventListener('pointerdown', function (e) {
+    var el = e.target.closest && e.target.closest(RIP); if (!el || el.disabled) return;
+    try {
+      var cs = getComputedStyle(el); if (cs.position === 'static') el.style.position = 'relative';
+      var r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, box = document.createElement('span'), dot = document.createElement('i');
+      box.className = 'stk-rip' + (/rgba?\((2[3-5]\d|1\d\d), ?(2[3-5]\d|1\d\d), ?(2[3-5]\d|1\d\d)/.test(cs.backgroundColor) || cs.backgroundColor === 'rgba(0, 0, 0, 0)' ? ' dark' : '');
+      dot.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+      box.appendChild(dot); el.appendChild(box);
+      setTimeout(function () { box.remove(); }, 600);
+    } catch (x) {}
+  }, { passive: true });
 
   window.Sticker = { sound: sound, stagger: stagger, bubbles: bubbles, confetti: confetti, sheet: sheet, closeSheet: closeSheet, base: BASE };
 })();

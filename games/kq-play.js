@@ -420,6 +420,11 @@
       return rows;
     });
   }
+  // this child's own row today / this week: { p: points } or null
+  function champMine(kind, t) {
+    var d = db(), u = user(); if (!d || !u || !u.key) return Promise.resolve(null);
+    return d.ref(champPath(kind, t || Date.now()) + '/' + u.key).once('value').then(function (sn) { return sn.val(); });
+  }
   function champClaim() {
     var u = user(), w = W(); if (!u || !u.key || !w || !db()) return;
     var ac = {}; try { ac = (KQ.appConfig && KQ.appConfig()) || {}; } catch (e) {}
@@ -646,6 +651,61 @@
   }
   function mountHome(el) { homeEl = el; renderHome(); applyLook(); setTimeout(autoGift, 300); }
 
+  /* ============================================== 🏆 CHAMPIONS BUTTON (FAB)
+     A round button at the bottom right of the main pages, like an Android app's
+     floating action button. Shows the child's place today ("No.3"), pulses with a
+     "New!" bubble until the child has opened Champions once, and opens champions.html. */
+  var FAB_PAGES = /\/(quiz-home\.html|games\/(index\.html)?|multiplayer\/(index\.html)?|activities\/(index\.html)?|syllabus\/(index\.html)?)$/;
+  function champFab() {
+    if (!FAB_PAGES.test(location.pathname) || document.getElementById('kqFab')) return;
+    var home = document.body.classList.contains('pg-home'), seen = false;
+    try { seen = !!localStorage.getItem('kq_champ_seen'); } catch (e) {}
+    var st = document.createElement('style'); st.textContent =
+      '#kqFab{position:fixed;z-index:40;right:max(16px,env(safe-area-inset-right));bottom:calc(' + (home ? '104px' : '22px') + ' + env(safe-area-inset-bottom));width:64px;height:64px;border:0;border-radius:50%;padding:0;cursor:pointer;' +
+      'background:radial-gradient(circle at 32% 28%,#FFE58A,#FFC21A 45%,#FF9A2E);box-shadow:0 6px 0 #D97A00,0 12px 22px -6px rgba(217,122,0,.7);display:grid;place-items:center;-webkit-tap-highlight-color:transparent;transition:transform .12s}' +
+      '#kqFab:active{transform:translateY(4px) scale(.96);box-shadow:0 2px 0 #D97A00}' +
+      '#kqFab img{width:38px;height:38px;animation:kqFabW 3.5s ease-in-out infinite}' +
+      '#kqFab .rk{position:absolute;top:-6px;right:-8px;min-width:26px;height:26px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#FF5D73;color:#fff;font:700 13px/26px Fredoka,"Baloo 2",sans-serif;text-align:center;box-shadow:0 2px 0 #C93A50}' +
+      '#kqFab.new::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:4px solid #FFC21A;animation:kqFabP 1.6s ease-out infinite}' +
+      '@keyframes kqFabP{from{transform:scale(.9);opacity:.9}to{transform:scale(1.45);opacity:0}}' +
+      '@keyframes kqFabW{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-12deg) scale(1.1)}90%{transform:rotate(10deg) scale(1.1)}95%{transform:rotate(-4deg)}}' +
+      '#kqFabTip{position:fixed;z-index:41;right:calc(max(16px,env(safe-area-inset-right)) + 76px);bottom:calc(' + (home ? '108px' : '26px') + ' + env(safe-area-inset-bottom));max-width:min(250px,calc(100vw - 110px));' +
+      'background:#fff;color:#23305C;border-radius:20px;padding:10px 32px 10px 14px;font:600 15px/1.3 Fredoka,"Baloo 2",sans-serif;box-shadow:0 8px 24px -6px rgba(35,48,92,.35);animation:kqFabIn .4s cubic-bezier(.2,1.5,.4,1)}' +
+      '#kqFabTip b{display:block;font-size:17px;color:#FF7A00}#kqFabTip::after{content:"";position:absolute;right:-8px;bottom:22px;border:9px solid transparent;border-left-color:#fff;border-right:0}' +
+      '#kqFabTip button{position:absolute;top:4px;right:6px;border:0;background:none;font-size:16px;color:#94a3b8;cursor:pointer;padding:4px}' +
+      '@keyframes kqFabIn{from{opacity:0;transform:translateX(12px) scale(.9)}}';
+    document.head.appendChild(st);
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'kqFab'; b.className = seen ? '' : 'new'; b.setAttribute('aria-label', 'Champions: who is No.1 today');
+    b.innerHTML = '<img src="' + ROOT + 'images/emoji/1f3c6.svg" alt="">';
+    b.onclick = function () { try { localStorage.setItem('kq_champ_seen', '1'); } catch (e) {} try { if (window.KQFX) KQFX.play('tap'); } catch (e) {} location.href = ROOT + 'champions.html'; };
+    document.body.appendChild(b);
+    setInterval(function () { if (!b.isConnected && document.body) document.body.appendChild(b); }, 1200);   // pages that redraw their body (games hub) would drop it
+    // the "New!" bubble: until the child has opened Champions once (at most once a visit)
+    var tipShown = false; try { tipShown = !!sessionStorage.getItem('kq_champ_tip'); } catch (e) {}
+    if (!seen && !tipShown) setTimeout(function () {
+      if (document.getElementById('kqFabTip')) return;
+      try { sessionStorage.setItem('kq_champ_tip', '1'); } catch (e) {}
+      var t = document.createElement('div'); t.id = 'kqFabTip'; t.setAttribute('role', 'status');
+      t.innerHTML = '<b>New! Champions 🏆</b>Play today, be No.1 and win coins and golden stickers!<button type="button" aria-label="Close">✕</button>';
+      t.onclick = function (e) { if (e.target.tagName === 'BUTTON') { t.remove(); return; } b.click(); };
+      document.body.appendChild(t);
+      setTimeout(function () { if (t.isConnected) t.remove(); }, 12000);
+    }, 2500);
+    // the child's place today, on the button
+    var u = user(); if (!u || !u.key) return;
+    var ck = 'kq_fab_rk'; try { var c = JSON.parse(sessionStorage.getItem(ck) || 'null'); if (c && c.k === u.key && Date.now() - c.at < 300000) return showRank(c.r); } catch (e) {}
+    (function go(n) {
+      if (!db()) { if (n < 30) setTimeout(function () { go(n + 1); }, 400); return; }
+      champList('day', Date.now(), 50).then(function (rows) {
+        var i = rows.findIndex(function (r) { return r.k === u.key; });
+        try { sessionStorage.setItem(ck, JSON.stringify({ k: u.key, at: Date.now(), r: i })); } catch (e) {}
+        showRank(i);
+      }).catch(function () {});
+    })(0);
+    function showRank(i) { if (i < 0 || !b.isConnected) return; var r = document.createElement('span'); r.className = 'rk'; r.textContent = 'No.' + (i + 1); b.appendChild(r); b.setAttribute('aria-label', 'Champions: you are No.' + (i + 1) + ' today'); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', champFab); else setTimeout(champFab, 0);
+
   /* ==================================================================== INIT */
   var hooked = false;
   (function init(n) {
@@ -666,6 +726,6 @@
 
   window.KQPlay = {
     mountHome: mountHome, openShop: openShop, openGift: openGift, openQotd: openQotd, openMap: openMap,
-    openLeague: openLeague, champ: { list: champList, prizes: CHAMP, weekKey: weekKey, dayKey: dayKey, nextMonday: nextMonday, flag: flag }, openReport: openReport, certificate: certificate, applyLook: applyLook, shop: SHOP
+    openLeague: openLeague, champ: { list: champList, mine: champMine, pts: PTS, prizes: CHAMP, weekKey: weekKey, dayKey: dayKey, nextMonday: nextMonday, flag: flag }, openReport: openReport, certificate: certificate, applyLook: applyLook, shop: SHOP
   };
 })();

@@ -11,8 +11,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kids Quiz - Home</title>
 <link rel="stylesheet" href="quiz-theme.css?v=453b5092">
-<link rel="stylesheet" href="sticker.css?v=3ee0fc5f">
-<script src="sticker.js?v=2d3e8952"></script>
+<link rel="stylesheet" href="sticker.css?v=ca611c2a">
+<script src="sticker.js?v=60594f17"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <script>window.KQFX_NO_MUTE = true;   /* the header has its own sound button (no floating one over the buttons) */</script>
@@ -284,12 +284,18 @@ body.pg-home .bg-decor { display: none !important; }
 .hm-body { max-width: 760px !important; margin: 0 auto !important; padding: 0 18px !important; }
 .hm-tasks { margin-top: 10px; }
 .hm-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; padding-top: 14px; }
-.hm-tile { min-height: 176px !important; border: var(--stk-line) !important; border-radius: 32px !important; background: var(--c, var(--stk-sky)) !important; box-shadow: var(--stk-shadow) !important;
+.hm-tile { min-height: 150px !important; border: var(--stk-line) !important; border-radius: 32px !important; background: var(--c, var(--stk-sky)) !important; box-shadow: var(--stk-shadow) !important;
   color: var(--stk-ink) !important; align-items: center !important; justify-content: center !important; gap: 12px; padding: 14px 10px !important; text-align: center !important; overflow: visible !important; }
 .hm-tile::before, .hm-tile::after { display: none !important; }
 .hm-tile:active { transform: translateY(5px) !important; box-shadow: var(--stk-shadow-p) !important; }
-.hm-tile .hm-art { width: 92px !important; height: 92px !important; border-radius: 50% !important; background: #fff !important; border: var(--stk-line); box-shadow: none !important; }
-.hm-tile .hm-art > img { width: 58px !important; height: 58px !important; animation: none !important; }
+.hm-tile .hm-art { width: 72px !important; height: 72px !important; border-radius: 50% !important; background: rgba(255,255,255,.95) !important; border: var(--stk-line); box-shadow: none !important; }
+.hm-tile .hm-art > img { width: 44px !important; height: 44px !important; animation: hmHop 3.6s ease-in-out infinite !important; animation-delay: calc(var(--i, 0) * .45s) !important; }
+/* the picture hops now and then (one card after another); a tap makes it spin */
+@keyframes hmHop { 0%, 70%, 100% { transform: none; } 76% { transform: translateY(-9px) scale(1.12) rotate(-6deg); } 82% { transform: translateY(0) scale(.94, 1.06); } 88% { transform: translateY(-3px) rotate(4deg); } }
+.hm-tile:active .hm-art > img { animation: hmSpin .45s ease-out !important; }
+@keyframes hmSpin { to { transform: rotate(360deg) scale(1.15); } }
+.hm-tile .hm-art::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; border: 3px dashed rgba(255,255,255,.55); animation: hmRing 14s linear infinite; }
+@keyframes hmRing { to { transform: rotate(360deg); } }
 .hm-tile .hm-tt { margin: 0 !important; padding: 0 !important; font-size: clamp(21px, 6.4vw, 27px) !important; font-weight: 700; text-shadow: 0 2px 0 rgba(0,0,0,.2) !important; color: #fff !important; }
 /* 🍭 candy cards: a glossy top, a deeper shade of the card's own colour underneath, the picture in a white bubble */
 .hm-tile { background: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,0) 50%), var(--c, var(--stk-sky)) !important;
@@ -341,7 +347,7 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
 .hm-festbox .kqev { border: var(--stk-line); box-shadow: var(--stk-shadow); border-radius: 28px; }
 .hm-moresheet { background: var(--stk-butter) !important; }
 @media (min-width: 700px) { .hm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } .hm-grid > .hm-tile.hm-wide { grid-column: auto; flex-direction: column !important; min-height: 176px !important; } }
-@media (max-width: 360px) { .hm-tile { min-height: 156px !important; } .hm-tile .hm-art { width: 78px !important; height: 78px !important; } .hm-tile .hm-art > img { width: 48px !important; height: 48px !important; } .sk-hi b { font-size: 25px; } .sk-coins { padding: 0 10px 0 6px; font-size: 17px; } }
+@media (max-width: 360px) { .hm-tile { min-height: 156px !important; } .hm-tile .hm-art { width: 64px !important; height: 64px !important; } .hm-tile .hm-art > img { width: 40px !important; height: 40px !important; } .sk-hi b { font-size: 25px; } .sk-coins { padding: 0 10px 0 6px; font-size: 17px; } }
 </style>
 </head>
 <body class="pg-home">
@@ -1703,7 +1709,7 @@ function hmStartFlow() {
 if (window.KQRole && KQRole.needAsk()) setTimeout(function () { KQRole.ask().then(function (r) { if (r === 'student') hmStartFlow(); }); }, 300);
 else hmStartFlow();
 </script>
-<script src="games/kq-leaderboard.js?v=b876aed9"></script>
+<script src="games/kq-leaderboard.js?v=8a2aa8c5"></script>
 <script>try { KQFollow.maybe(); } catch (e) {}</script>
 <script src="web-ads.js?v=c2420f14"></script>
 <script>try { KQWebAds.rails(); } catch (e) {}</script>
@@ -1822,6 +1828,8 @@ function skCoins() { const el = document.getElementById('skCoinN'); if (el && wi
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pop); else pop();
   window.addEventListener('pageshow', (ev) => { if (ev.persisted) pop(); });
   if (window.Sticker) Sticker.bubbles();
+  // quiz-home.html#quiz (Champions "Quiz +10"): open the quiz picker straight away
+  if (location.hash === '#quiz') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} setTimeout(() => { if (typeof openQuizFlow === 'function') openQuizFlow(); }, 600); }
 })();
 </script>
 </body>

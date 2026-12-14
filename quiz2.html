@@ -128,20 +128,20 @@
   #splashScreen { background: radial-gradient(circle at 50% 38%, #7fd6ff, #3aa9f0 70%) !important; flex-direction: column; font-family: 'Fredoka', 'Baloo 2', system-ui, sans-serif; }
   #splashScreen::after { display: none; }
   .sp-mid { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 16px; margin-top: -40px; }
-  .sp-logo { width: 150px; height: 150px; border-radius: 40px; background: #fff; border: 4px solid #2B2350; box-shadow: 0 9px 0 #2B2350; overflow: hidden;
+  .sp-logo { width: 150px; height: 150px; border-radius: 40px; background: #fff; border: 0 solid transparent; box-shadow: 0 9px 0 rgba(35,48,92,.12), 0 18px 22px -8px rgba(35,48,92,.3); overflow: hidden;
     display: flex; align-items: center; justify-content: center; animation: spPop .7s cubic-bezier(.2,1.6,.4,1) backwards, spBob 2.4s ease-in-out .8s infinite; }
   .sp-logo img { width: 100%; height: 100%; display: block; }
   .sp-emo { font-size: 84px; }
   .sp-name { margin: 26px 0 0; font-size: 44px; line-height: 1.05; font-weight: 700; color: #fff; letter-spacing: .5px; white-space: nowrap; }
-  .sp-name span { display: inline-block; color: var(--c); -webkit-text-stroke: 2px #2B2350; paint-order: stroke fill; text-shadow: 0 4px 0 #2B2350;
+  .sp-name span { display: inline-block; color: var(--c); -webkit-text-stroke: 0; text-shadow: 0 4px 0 rgba(35,48,92,.22);
     animation: spLetter .55s cubic-bezier(.2,1.7,.4,1) backwards, spWave 2.6s ease-in-out infinite; animation-delay: calc(.45s + var(--i) * 70ms), calc(1.6s + var(--i) * 90ms); }
-  .sp-tag { margin: 12px 0 0; color: #2B2350; background: #FFC93C; border: 3px solid #2B2350; border-radius: 999px; padding: 4px 16px; font-weight: 700; font-size: 17px;
-    box-shadow: 0 4px 0 #2B2350; animation: spPop .5s cubic-bezier(.2,1.6,.4,1) 1.35s backwards; }
-  .sp-bub { position: absolute; bottom: -60px; width: var(--s); height: var(--s); border-radius: 50%; border: 3px solid #2B2350; opacity: .85; z-index: 1;
+  .sp-tag { margin: 12px 0 0; color: #23305C; background: #FFB020; border: 0 solid transparent; border-radius: 999px; padding: 4px 16px; font-weight: 700; font-size: 17px;
+    box-shadow: 0 4px 0 rgba(35,48,92,.12), 0 8px 22px -8px rgba(35,48,92,.3); animation: spPop .5s cubic-bezier(.2,1.6,.4,1) 1.35s backwards; }
+  .sp-bub { position: absolute; bottom: -60px; width: var(--s); height: var(--s); border-radius: 50%; border: 0 solid transparent; opacity: .85; z-index: 1;
     animation: spRise var(--d) linear infinite; }
-  #splashScreen .splash-dots span { width: 14px; height: 14px; border: 2px solid #2B2350; box-shadow: none; }
-  #splashScreen .splash-dots span:nth-child(1) { background: #FFC93C; } #splashScreen .splash-dots span:nth-child(2) { background: #FF9FD2; } #splashScreen .splash-dots span:nth-child(3) { background: #7ED957; }
-  #splashStatus { color: #2B2350 !important; text-shadow: none !important; font-size: 14px !important; font-weight: 600; }
+  #splashScreen .splash-dots span { width: 14px; height: 14px; border: 0 solid transparent; box-shadow: none; }
+  #splashScreen .splash-dots span:nth-child(1) { background: #FFB020; } #splashScreen .splash-dots span:nth-child(2) { background: #FF6FB5; } #splashScreen .splash-dots span:nth-child(3) { background: #3DD47C; }
+  #splashStatus { color: #23305C !important; text-shadow: none !important; font-size: 14px !important; font-weight: 600; }
   @keyframes spPop { from { transform: scale(0) rotate(-12deg); opacity: 0; } }
   @keyframes spBob { 50% { transform: translateY(-10px) rotate(-3deg); } }
   @keyframes spLetter { from { transform: translateY(-60px) scale(.3); opacity: 0; } }
@@ -152,20 +152,20 @@
   /* 🎨 Sign-in page in the Sticker look */
   body.pg-gate { background: #FFF4D6 !important; font-family: 'Fredoka', 'Baloo 2', system-ui, sans-serif; }
   body.pg-gate .bg-decor { display: none; }
-  body.pg-gate .container, body.pg-gate #nameScreen { background: transparent !important; box-shadow: none !important; border: 0 !important; color: #2B2350; }
-  #nameScreen .gt-logo { width: 112px; height: 112px; margin: 6px auto 0; border-radius: 32px; overflow: hidden; border: 4px solid #2B2350; box-shadow: 0 7px 0 #2B2350; background: #fff;
+  body.pg-gate .container, body.pg-gate #nameScreen { background: transparent !important; box-shadow: none !important; border: 0 !important; color: #23305C; }
+  #nameScreen .gt-logo { width: 112px; height: 112px; margin: 6px auto 0; border-radius: 32px; overflow: hidden; border: 0 solid transparent; box-shadow: 0 7px 0 rgba(35,48,92,.12), 0 14px 22px -8px rgba(35,48,92,.3); background: #fff;
     animation: spPop .6s cubic-bezier(.2,1.6,.4,1) backwards, spBob 2.6s ease-in-out .7s infinite; }
   #nameScreen .gt-logo img { width: 100%; height: 100%; display: block; }
-  #nameScreen h1 { color: #2B2350 !important; font-size: 34px !important; font-weight: 700; margin: 16px 0 2px !important; -webkit-text-fill-color: #2B2350 !important; background: none !important; }
+  #nameScreen h1 { color: #23305C !important; font-size: 34px !important; font-weight: 700; margin: 16px 0 2px !important; -webkit-text-fill-color: #23305C !important; background: none !important; }
   #nameScreen .subtitle { color: #5a5280 !important; font-weight: 600; }
-  #nameScreen .google-btn { border: 3px solid #2B2350 !important; box-shadow: 0 5px 0 #2B2350 !important; color: #2B2350 !important; font-family: inherit; font-size: 17px; }
-  #nameScreen #guestGateBtn { background: #7ED957 !important; color: #2B2350 !important; border: 3px solid #2B2350 !important; border-radius: 999px !important; box-shadow: 0 5px 0 #2B2350 !important;
+  #nameScreen .google-btn { border: 0 solid transparent !important; box-shadow: 0 5px 0 rgba(35,48,92,.12), 0 10px 22px -8px rgba(35,48,92,.3) !important; color: #23305C !important; font-family: inherit; font-size: 17px; }
+  #nameScreen #guestGateBtn { background: #3DD47C !important; color: #fff !important; text-shadow: 0 2px 0 rgba(0,0,0,.18); border: 0 solid transparent !important; border-radius: 999px !important; box-shadow: 0 5px 0 rgba(35,48,92,.12), 0 10px 22px -8px rgba(35,48,92,.3) !important;
     font: 700 21px 'Fredoka', 'Baloo 2', sans-serif !important; padding: 13px 30px !important; min-width: 240px; }
-  #nameScreen #guestGateBtn:active, #nameScreen .google-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #2B2350 !important; }
+  #nameScreen #guestGateBtn:active, #nameScreen .google-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(35,48,92,.12), 0 2px 22px -8px rgba(35,48,92,.3) !important; }
   #nameScreen #gateMsg { color: #c0262d !important; }
-  #nameScreen .android-action-btn { background: #fff !important; border: 3px solid #2B2350 !important; border-radius: 22px !important; box-shadow: 0 4px 0 #2B2350 !important; }
-  #nameScreen .aa-title { color: #2B2350 !important; font-family: inherit; font-weight: 700; } #nameScreen .aa-sub { color: #5a5280 !important; }
-  #nameScreen .aa-icon { border: 2px solid #2B2350; }
+  #nameScreen .android-action-btn { background: #fff !important; border: 0 solid transparent !important; border-radius: 22px !important; box-shadow: 0 4px 0 rgba(35,48,92,.12), 0 8px 22px -8px rgba(35,48,92,.3) !important; }
+  #nameScreen .aa-title { color: #23305C !important; font-family: inherit; font-weight: 700; } #nameScreen .aa-sub { color: #5a5280 !important; }
+  #nameScreen .aa-icon { border: 0 solid transparent; }
   #nameScreen .gate-or { color: #5a5280; } #nameScreen .gate-or::before, #nameScreen .gate-or::after { background: rgba(43,35,80,.25); }
   .google-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -193,12 +193,12 @@
                        (Google + Guest). We never redirect a signed-out user
                        to a page that needs a session, so there is no bounce. -->
 <div id="splashScreen">
-  <div class="sp-bub" style="left:8%;--d:7s;--s:46px;background:#FFC93C"></div><div class="sp-bub" style="left:78%;--d:9s;--s:34px;background:#FF9FD2;animation-delay:-3s"></div>
-  <div class="sp-bub" style="left:40%;--d:11s;--s:26px;background:#7ED957;animation-delay:-6s"></div><div class="sp-bub" style="left:88%;--d:8s;--s:20px;background:#B28DFF;animation-delay:-1s"></div>
-  <div class="sp-bub" style="left:20%;--d:10s;--s:22px;background:#FF7A6B;animation-delay:-4s"></div>
+  <div class="sp-bub" style="left:8%;--d:7s;--s:46px;background:#FFB020"></div><div class="sp-bub" style="left:78%;--d:9s;--s:34px;background:#FF6FB5;animation-delay:-3s"></div>
+  <div class="sp-bub" style="left:40%;--d:11s;--s:26px;background:#3DD47C;animation-delay:-6s"></div><div class="sp-bub" style="left:88%;--d:8s;--s:20px;background:#9B6BFF;animation-delay:-1s"></div>
+  <div class="sp-bub" style="left:20%;--d:10s;--s:22px;background:#FF5D73;animation-delay:-4s"></div>
   <div class="sp-mid">
     <div class="sp-logo"><img src="images/splash-icon.webp" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🎯',className:'sp-emo'}))"></div>
-    <h1 class="sp-name" aria-label="Kids Game Quiz"><span style="--i:0;--c:#FFC93C">K</span><span style="--i:1;--c:#FF9FD2">i</span><span style="--i:2;--c:#7ED957">d</span><span style="--i:3;--c:#FF7A6B">s</span> <span style="--i:4;--c:#fff">G</span><span style="--i:5;--c:#fff">a</span><span style="--i:6;--c:#fff">m</span><span style="--i:7;--c:#fff">e</span> <span style="--i:8;--c:#FFC93C">Q</span><span style="--i:9;--c:#B28DFF">u</span><span style="--i:10;--c:#7ED957">i</span><span style="--i:11;--c:#FF9FD2">z</span></h1>
+    <h1 class="sp-name" aria-label="Kids Game Quiz"><span style="--i:0;--c:#FFB020">K</span><span style="--i:1;--c:#FF6FB5">i</span><span style="--i:2;--c:#3DD47C">d</span><span style="--i:3;--c:#FF5D73">s</span> <span style="--i:4;--c:#fff">G</span><span style="--i:5;--c:#fff">a</span><span style="--i:6;--c:#fff">m</span><span style="--i:7;--c:#fff">e</span> <span style="--i:8;--c:#FFB020">Q</span><span style="--i:9;--c:#9B6BFF">u</span><span style="--i:10;--c:#3DD47C">i</span><span style="--i:11;--c:#FF6FB5">z</span></h1>
     <p class="sp-tag">Play · Learn · Grow</p>
   </div>
   <div class="splash-foot">

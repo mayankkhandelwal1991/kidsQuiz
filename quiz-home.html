@@ -11,8 +11,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kids Quiz - Home</title>
 <link rel="stylesheet" href="quiz-theme.css?v=453b5092">
-<link rel="stylesheet" href="sticker.css?v=0a2f55fd">
-<script src="sticker.js?v=ab75532d"></script>
+<link rel="stylesheet" href="sticker.css?v=3ee0fc5f">
+<script src="sticker.js?v=2d3e8952"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <script>window.KQFX_NO_MUTE = true;   /* the header has its own sound button (no floating one over the buttons) */</script>
@@ -270,7 +270,7 @@ body.pg-home .bg-decor { display: none !important; }
 .hm { background: transparent !important; color: var(--stk-ink); padding-bottom: calc(118px + env(safe-area-inset-bottom)) !important; position: relative; z-index: 1; }
 .sk-top { display: flex; align-items: center; gap: 12px; max-width: 760px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 18px 6px; position: relative; }
 .sk-me { width: 62px; height: 62px; flex: none; padding: 0; border: var(--stk-line); border-radius: 50%; background: var(--stk-gum); box-shadow: var(--stk-shadow-s); cursor: pointer; overflow: hidden; }
-.sk-me:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--stk-ink); }
+.sk-me:active { transform: translateY(3px); box-shadow: var(--stk-shadow-p); }
 .sk-me .hm-av, #menuScreen .sk-me #pfAvatar.kh-av { width: 100% !important; height: 100% !important; border: 0 !important; box-shadow: none !important; background: transparent !important; pointer-events: none; }
 .sk-me .pf-avph { font-size: 28px !important; font-weight: 700; color: var(--stk-ink) !important; }
 .sk-hi { flex: 1; min-width: 0; }
@@ -279,7 +279,7 @@ body.pg-home .bg-decor { display: none !important; }
 .sk-hi .pf-edit { display: none !important; }
 .sk-hi small { display: block; font-size: 17px; font-weight: 500; margin-top: 3px; }
 .sk-coins { display: flex; align-items: center; gap: 6px; height: 46px; padding: 0 14px 0 8px; border: var(--stk-line); border-radius: 999px; background: #fff; box-shadow: var(--stk-shadow-s); font: 700 19px var(--stk-font); color: var(--stk-ink); cursor: pointer; }
-.sk-coins img { width: 28px; height: 28px; } .sk-coins:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--stk-ink); }
+.sk-coins img { width: 28px; height: 28px; } .sk-coins:active { transform: translateY(3px); box-shadow: var(--stk-shadow-p); }
 .sk-top .hm-menu-btn { display: none !important; }
 .hm-body { max-width: 760px !important; margin: 0 auto !important; padding: 0 18px !important; }
 .hm-tasks { margin-top: 10px; }
@@ -287,12 +287,17 @@ body.pg-home .bg-decor { display: none !important; }
 .hm-tile { min-height: 176px !important; border: var(--stk-line) !important; border-radius: 32px !important; background: var(--c, var(--stk-sky)) !important; box-shadow: var(--stk-shadow) !important;
   color: var(--stk-ink) !important; align-items: center !important; justify-content: center !important; gap: 12px; padding: 14px 10px !important; text-align: center !important; overflow: visible !important; }
 .hm-tile::before, .hm-tile::after { display: none !important; }
-.hm-tile:active { transform: translateY(5px) !important; box-shadow: 0 1px 0 var(--stk-ink) !important; }
+.hm-tile:active { transform: translateY(5px) !important; box-shadow: var(--stk-shadow-p) !important; }
 .hm-tile .hm-art { width: 92px !important; height: 92px !important; border-radius: 50% !important; background: #fff !important; border: var(--stk-line); box-shadow: none !important; }
 .hm-tile .hm-art > img { width: 58px !important; height: 58px !important; animation: none !important; }
-.hm-tile .hm-tt { margin: 0 !important; padding: 0 !important; font-size: clamp(21px, 6.4vw, 27px) !important; font-weight: 700; text-shadow: none !important; color: var(--stk-ink) !important; }
+.hm-tile .hm-tt { margin: 0 !important; padding: 0 !important; font-size: clamp(21px, 6.4vw, 27px) !important; font-weight: 700; text-shadow: 0 2px 0 rgba(0,0,0,.2) !important; color: #fff !important; }
+/* 🍭 candy cards: a glossy top, a deeper shade of the card's own colour underneath, the picture in a white bubble */
+.hm-tile { background: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,0) 50%), var(--c, var(--stk-sky)) !important;
+  box-shadow: 0 8px 0 var(--sh), 0 16px 26px -12px var(--sh) !important; }
+.hm-tile:active { box-shadow: 0 2px 0 var(--sh) !important; }
+.hm-tile .hm-art { box-shadow: 0 5px 0 rgba(0,0,0,.10) !important; }
 .hm-grid > .hm-tile.hm-wide { grid-column: 1 / -1; min-height: 120px !important; flex-direction: row !important; gap: 18px; }
-.t-fest { --c: #9EE0FF; }
+.t-fest { --c: #1CCFC0; }
 .sk-nav { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom)); width: min(724px, calc(100% - 36px)); box-sizing: border-box;
   display: flex; gap: 6px; padding: 7px; background: #fff; border: var(--stk-line); border-radius: 30px; box-shadow: var(--stk-shadow-s); }
 .sk-nav button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 5px 0; border: 0; border-radius: 22px; background: none; cursor: pointer; color: var(--stk-ink); }
@@ -304,14 +309,14 @@ body.pg-home .bg-decor { display: none !important; }
 /* the page behind every grown-ups / home popup fades, like the other popups */
 #menuScreen.hm-dim::before { content: ''; position: fixed; inset: 0; z-index: 2147483000; background: rgba(43,35,80,.5); animation: stkFade .2s ease-out; }
 .hm-actions.open { animation: stkSheet .28s cubic-bezier(.2,1.2,.4,1); }
-.hm-actions.open > button { background: #fff !important; border: 2px solid var(--stk-ink) !important; border-radius: 18px !important; }
+.hm-actions.open > button { background: #fff !important; border: var(--stk-line-s) !important; border-radius: 18px !important; }
 /* Grown-ups sheet: a title row with ✕; it scrolls inside itself and never closes on scroll */
 .hm-actions .hm-ah { display: none; }
 .hm-actions.open .hm-ah { display: flex; align-items: center; gap: 10px; padding: 2px 2px 6px; }
 .hm-ah b { flex: 1; display: flex; align-items: center; gap: 8px; font: 700 24px var(--stk-font); color: var(--stk-ink); }
 .hm-ah b img { width: 28px; height: 28px; }
 .hm-ax { width: 46px; height: 46px; flex: none; border-radius: 50%; border: var(--stk-line); background: #fff; box-shadow: var(--stk-shadow-s); font: 700 20px var(--stk-font); color: var(--stk-ink); cursor: pointer; }
-.hm-ax:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--stk-ink); }
+.hm-ax:active { transform: translateY(3px); box-shadow: var(--stk-shadow-p); }
 .hm-actions.open { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 html.hm-lock, html.hm-lock body { overflow: hidden; }
 /* Sign out: a clear coral sticker button at the end of the menu (Sign in: green) */
@@ -319,7 +324,7 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
   font: 700 20px var(--stk-font) !important; box-shadow: var(--stk-shadow-s) !important; border: var(--stk-line) !important; border-radius: 999px !important; }
 .hm-actions.open > button.hm-out.hm-in { background: var(--stk-leaf) !important; color: var(--stk-ink) !important; }
 .hm-actions.open > button.hm-out img { width: 28px; height: 28px; }
-.hm-actions.open > button.hm-out:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--stk-ink) !important; }
+.hm-actions.open > button.hm-out:active { transform: translateY(3px); box-shadow: var(--stk-shadow-p) !important; }
 /* "Sign out?" card */
 .hm-askbg { align-items: center; padding: 20px; box-sizing: border-box; z-index: 2147483600; }
 .hm-ask { width: min(380px, 100%); box-sizing: border-box; padding: 22px 20px 20px; background: var(--stk-butter); border: var(--stk-line); border-radius: 30px; box-shadow: var(--stk-shadow);
@@ -331,7 +336,7 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
 .hm-ask-b { display: flex; gap: 10px; margin-top: 18px; }
 .hm-ask-b .stk-btn { flex: 1; padding: 0 10px; font-size: 18px; }
 .hm-ask-b .hm-ask-yes { background: var(--stk-coral); color: #fff; }
-.t-lead { --c: #FFD23F; }
+.t-lead { --c: #FFB81C; }
 .t-lead .hm-tt { font-size: clamp(18px, 5.4vw, 27px) !important; overflow-wrap: normal !important; white-space: nowrap; }
 .hm-festbox .kqev { border: var(--stk-line); box-shadow: var(--stk-shadow); border-radius: 28px; }
 .hm-moresheet { background: var(--stk-butter) !important; }
@@ -391,25 +396,25 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
         <button type="button" class="hm-tile t-fest" id="hmFestT" style="display:none" onclick="hmOpenFest()">
           <span class="hm-art stk-wig"><img id="hmFestI" src="images/emoji/2744.svg" alt=""></span><span class="hm-tt" id="hmFestN">Festival</span>
         </button>
-        <button type="button" class="hm-tile t-quiz" onclick="openQuizFlow()" style="--c:#5CC8FF">
+        <button type="button" class="hm-tile t-quiz" onclick="openQuizFlow()" style="--c:#38B6FF">
           <span class="hm-art stk-wig"><img src="images/emoji/1f3af.svg" alt=""></span><span class="hm-tt">Quiz</span>
         </button>
-        <button type="button" class="hm-tile t-games" onclick="skGames()" style="--c:#FF7A6B">
+        <button type="button" class="hm-tile t-games" onclick="skGames()" style="--c:#FF5D73">
           <span class="hm-art stk-wig"><img src="images/emoji/1f3ae.svg" alt=""></span><span class="hm-tt">Games</span>
         </button>
-        <button type="button" class="hm-tile t-story" onclick="location.href='stories/index.html'" style="--c:#FFC93C">
+        <button type="button" class="hm-tile t-story" onclick="location.href='stories/index.html'" style="--c:#FF9A2E">
           <span class="hm-art stk-wig"><img src="images/emoji/1f4d6.svg" alt=""></span><span class="hm-tt">Stories</span>
         </button>
-        <button type="button" class="hm-tile t-school" onclick="skSchool()" style="--c:#7ED957">
+        <button type="button" class="hm-tile t-school" onclick="skSchool()" style="--c:#3DD47C">
           <span class="hm-art stk-wig"><img src="images/emoji/1f392.svg" alt=""></span><span class="hm-tt">My School</span>
         </button>
-        <button type="button" class="hm-tile t-multi" onclick="openMultiplayer()" style="--c:#B28DFF">
+        <button type="button" class="hm-tile t-multi" onclick="openMultiplayer()" style="--c:#9B6BFF">
           <span class="hm-art stk-wig"><img src="images/emoji/1f465.svg" alt=""></span><span class="hm-tt">Friends</span>
         </button>
-        <button type="button" class="hm-tile t-lead" onclick="location.href='champions.html'" style="--c:#FFD23F">
+        <button type="button" class="hm-tile t-lead" onclick="location.href='champions.html'" style="--c:#FFB81C">
           <span class="hm-art stk-wig"><img src="images/emoji/1f3c6.svg" alt=""></span><span class="hm-tt">Leaderboard</span>
         </button>
-        <button type="button" class="hm-tile t-fun" onclick="skFun()" style="--c:#FF9FD2">
+        <button type="button" class="hm-tile t-fun" onclick="skFun()" style="--c:#FF6FB5">
           <span class="hm-art stk-wig"><img src="images/emoji/1f381.svg" alt=""></span><span class="hm-tt">Fun</span>
         </button>
       </div>
@@ -1777,33 +1782,33 @@ else hmStartFlow();
 const SK_E = (c) => 'images/emoji/' + c + '.svg';
 function skGames() {
   Sticker.sheet({ title: 'Games', items: [
-    { t: 'All games', s: '90 games', ic: SK_E('1f3ae'), c: '#FF7A6B', go: 'games/index.html' },
-    { t: 'Maths games', ic: SK_E('2795'), c: '#7ED957', go: 'games/index.html#tab=maths' },
-    { t: 'Brain puzzles', ic: SK_E('1f4a1'), c: '#FFC93C', go: 'games/index.html#tab=brainpuzzles' },
-    { t: 'Word games', ic: SK_E('1f524'), c: '#FF9FD2', go: 'games/index.html#tab=word' },
-    { t: 'Skills', s: 'Speak, draw, music, brain gym', ic: SK_E('1f9e0'), c: '#B28DFF', go: 'activities/index.html' }] });
+    { t: 'All games', s: '90 games', ic: SK_E('1f3ae'), c: '#FF5D73', go: 'games/index.html' },
+    { t: 'Maths games', ic: SK_E('2795'), c: '#3DD47C', go: 'games/index.html#tab=maths' },
+    { t: 'Brain puzzles', ic: SK_E('1f4a1'), c: '#FFB020', go: 'games/index.html#tab=brainpuzzles' },
+    { t: 'Word games', ic: SK_E('1f524'), c: '#FF6FB5', go: 'games/index.html#tab=word' },
+    { t: 'Skills', s: 'Speak, draw, music, brain gym', ic: SK_E('1f9e0'), c: '#9B6BFF', go: 'activities/index.html' }] });
 }
 function skSchool() {
   let l = null; try { l = parseInt(localStorage.getItem('kq_last_class'), 10); } catch (e) {}
   const items = [];
-  if (typeof SYL_CLASSES !== 'undefined' && SYL_CLASSES.indexOf(l) >= 0) items.push({ t: 'My school books', s: 'Every chapter', ic: SK_E('1f4da'), c: '#FFC93C', go: 'syllabus/index.html' });
-  items.push({ t: 'Maths Lab', s: 'Tables & tricks', ic: SK_E('1f9ee'), c: '#5CC8FF', go: 'activities/maths.html' });
-  if (l !== 0 && l !== -1) items.push({ t: 'Olympiad', s: 'Test papers', ic: SK_E('1f3c5'), c: '#7ED957', go: 'Olympiad/index.html' });
+  if (typeof SYL_CLASSES !== 'undefined' && SYL_CLASSES.indexOf(l) >= 0) items.push({ t: 'My school books', s: 'Every chapter', ic: SK_E('1f4da'), c: '#FFB020', go: 'syllabus/index.html' });
+  items.push({ t: 'Maths Lab', s: 'Tables & tricks', ic: SK_E('1f9ee'), c: '#38B6FF', go: 'activities/maths.html' });
+  if (l !== 0 && l !== -1) items.push({ t: 'Olympiad', s: 'Test papers', ic: SK_E('1f3c5'), c: '#3DD47C', go: 'Olympiad/index.html' });
   Sticker.sheet({ title: 'My School', items, rows: [{ t: 'Join my teacher’s class', ic: SK_E('1f3eb'), fn: () => KQClass.openJoin(renderTeacherTasks) }] });
 }
 function skFun() {
   Sticker.sheet({ title: 'Fun', items: [
-    { t: 'My pet', ic: SK_E('1f95a'), c: '#7ED957', go: 'fun.html#pet' },
-    { t: 'Stickers', ic: SK_E('1f5bc'), c: '#5CC8FF', go: 'fun.html#album' },
-    { t: 'Lucky wheel', ic: SK_E('1f3a1'), c: '#FFC93C', go: 'fun.html#wheel' },
-    { t: 'More fun', s: 'Gifts, shop, puzzles', ic: SK_E('2728'), c: '#B28DFF', fn: () => hmOpenMore() }] });
+    { t: 'My pet', ic: SK_E('1f95a'), c: '#3DD47C', go: 'fun.html#pet' },
+    { t: 'Stickers', ic: SK_E('1f5bc'), c: '#38B6FF', go: 'fun.html#album' },
+    { t: 'Lucky wheel', ic: SK_E('1f3a1'), c: '#FFB020', go: 'fun.html#wheel' },
+    { t: 'More fun', s: 'Gifts, shop, puzzles', ic: SK_E('2728'), c: '#9B6BFF', fn: () => hmOpenMore() }] });
 }
 function skStars() {
   const n = window.KQCoins && KQCoins.balance ? KQCoins.balance() : 0;
   Sticker.sheet({ title: 'My stars', items: [
-    { t: 'My scores', ic: SK_E('1f4ca'), c: '#5CC8FF', fn: () => openMyStats() },
-    { t: 'Top players', ic: SK_E('1f3c6'), c: '#FFC93C', fn: () => openLeaderboardHub() },
-    { t: 'Badges', ic: SK_E('1f3c5'), c: '#FF9FD2', fn: () => { if (window.KQCoins && KQCoins.openBadges) KQCoins.openBadges(); } }],
+    { t: 'My scores', ic: SK_E('1f4ca'), c: '#38B6FF', fn: () => openMyStats() },
+    { t: 'Top players', ic: SK_E('1f3c6'), c: '#FFB020', fn: () => openLeaderboardHub() },
+    { t: 'Badges', ic: SK_E('1f3c5'), c: '#FF6FB5', fn: () => { if (window.KQCoins && KQCoins.openBadges) KQCoins.openBadges(); } }],
     rows: [{ t: 'My coins', ic: SK_E('1fa99'), right: String(n), fn: () => {} }] });
 }
 function skGrown(e) { if (e) e.stopPropagation(); const b = document.getElementById('hmMenuBtn'); if (b) b.click(); }

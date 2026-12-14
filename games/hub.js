@@ -108,7 +108,7 @@
   @media (prefers-reduced-motion: reduce) { .hub *, .hub *::before, .hub *::after { animation:none !important; transition:none !important; } }
   `;
   // Sticker look: flat bright colours (sticker.css)
-  const COLORS = [['#FF7A6B', '#FF7A6B'], ['#B28DFF', '#B28DFF'], ['#7ED957', '#7ED957'], ['#5CC8FF', '#5CC8FF'], ['#FFC93C', '#FFC93C'], ['#FF9FD2', '#FF9FD2']];
+  const COLORS = [['#FF5D73', '#FF5D73'], ['#9B6BFF', '#9B6BFF'], ['#3DD47C', '#3DD47C'], ['#38B6FF', '#38B6FF'], ['#FFB020', '#FFB020'], ['#FF6FB5', '#FF6FB5']];
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   function owl() {
@@ -153,7 +153,7 @@
         '<button class="h-btn" id="hBoard" aria-label="Leaderboard">🏆</button><button class="h-btn" id="hMute" aria-label="Sound">' + (muted() ? '🔇' : '🔊') + '</button></div>' +
         '<div class="h-hello">' + owl() + '<div><h2>Let’s play, ' + esc(name) + '!</h2><p>' + esc(cfg.subtitle) + '</p></div></div>';
       if (cfg.tabs && cfg.tabs.length) {
-        h += '<div class="h-chips"><button class="h-chip' + (tab === 'all' ? ' on' : '') + '" data-tab="all" style="--chip:#FFC93C">' + img('🕹️', 26) + 'All</button>' +
+        h += '<div class="h-chips"><button class="h-chip' + (tab === 'all' ? ' on' : '') + '" data-tab="all" style="--chip:#FFB020">' + img('🕹️', 26) + 'All</button>' +
           cfg.tabs.map((t) => '<button class="h-chip' + (tab === t.id ? ' on' : '') + '" data-tab="' + esc(t.id) + '" style="--chip:' + tabColor[t.id][1] + '">' + img(t.icon, 26) + esc(t.label) + '</button>').join('') + '</div>';
       }
       if (tab === 'all' && rec.length) h += '<div class="h-sec">' + img('▶️', 24) + ' Play again</div><div class="h-row">' + rec.map(card).join('') + '</div>';

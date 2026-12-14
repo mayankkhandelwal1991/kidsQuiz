@@ -16,7 +16,7 @@
 
   function addHead(tag, attrs) { var el = document.createElement(tag); for (var k in attrs) el.setAttribute(k, attrs[k]); document.head.appendChild(el); return el; }
   if (!document.querySelector('link[href*="family=Fredoka"]')) addHead('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap' });
-  if (!document.querySelector('link[href*="sticker.css"]')) addHead('link', { rel: 'stylesheet', href: BASE + 'sticker.css?v=0a2f55fd' });
+  if (!document.querySelector('link[href*="sticker.css"]')) addHead('link', { rel: 'stylesheet', href: BASE + 'sticker.css?v=3ee0fc5f' });
 
   function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
   document.documentElement.classList.add('stk');   // on <html>: some pages set body.className themselves (games/hub.js)
@@ -58,7 +58,7 @@
   function bubbles(colors) {
     if (document.querySelector('.stk-bg')) return;
     try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
-    var cs = colors || ['#5CC8FF', '#FFC93C', '#FF9FD2', '#7ED957', '#B28DFF'], bg = document.createElement('div');
+    var cs = colors || ['#38B6FF', '#FFC21A', '#FF6FB5', '#3DD47C', '#9B6BFF', '#FF9A2E'], bg = document.createElement('div');
     bg.className = 'stk-bg'; bg.setAttribute('aria-hidden', 'true');
     for (var i = 0; i < 9; i++) {
       var b = document.createElement('i'), s = 18 + Math.round(Math.random() * 46);
@@ -69,7 +69,7 @@
   }
   function confetti(n) {
     try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
-    var cs = ['#5CC8FF', '#FFC93C', '#FF9FD2', '#7ED957', '#B28DFF', '#FF7A6B'];
+    var cs = ['#38B6FF', '#FFB020', '#FF6FB5', '#3DD47C', '#9B6BFF', '#FF5D73'];
     for (var i = 0; i < (n || 40); i++) {
       var c = document.createElement('i'); c.className = 'stk-cf';
       c.style.cssText = 'left:' + Math.random() * 100 + 'vw;background:' + cs[i % cs.length] + ';--dx:' + (Math.random() * 120 - 60) + 'px;animation-duration:' + (1.6 + Math.random() * 1.6) + 's;animation-delay:' + Math.random() * 0.4 + 's;' + (i % 3 ? '' : 'border-radius:50%');
@@ -88,7 +88,7 @@
     var items = o.items || [], rows = o.rows || [];
     bg.innerHTML = '<div class="stk-sheet" role="dialog" aria-label="' + esc(o.title) + '"><div class="stk-sheet-h"><b>' + esc(o.title) + '</b><button type="button" class="stk-round" data-x aria-label="Close">✕</button></div>' +
       (items.length ? '<div class="stk-choices">' + items.map(function (it, i) {
-        return '<button type="button" class="stk-choice" data-i="' + i + '" style="--c:' + (it.c || '#5CC8FF') + '"><span class="ic">' + (it.ic ? '<img src="' + esc(it.ic) + '" alt="">' : '') + '</span><span>' + esc(it.t) + (it.s ? '<small>' + esc(it.s) + '</small>' : '') + '</span></button>';
+        return '<button type="button" class="stk-choice" data-i="' + i + '" style="--c:' + (it.c || '#38B6FF') + '"><span class="ic">' + (it.ic ? '<img src="' + esc(it.ic) + '" alt="">' : '') + '</span><span>' + esc(it.t) + (it.s ? '<small>' + esc(it.s) + '</small>' : '') + '</span></button>';
       }).join('') + '</div>' : '') +
       (rows.length ? '<div class="stk-list"' + (items.length ? ' style="margin-top:16px"' : '') + '>' + rows.map(function (r, i) {
         return '<button type="button" class="stk-row" data-r="' + i + '">' + (r.ic ? '<img src="' + esc(r.ic) + '" alt="">' : '') + '<span style="flex:1">' + esc(r.t) + '</span>' + (r.right ? '<b>' + esc(r.right) + '</b>' : '') + '</button>';

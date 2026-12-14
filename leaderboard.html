@@ -23,6 +23,7 @@
   Players other than the admin can't read sessions; that is intended, so the
   page only warns when attempts or playtime are blocked.
 -->
+<script src="sticker.js?v=2d3e8952"></script>
 <style>
   .flag { margin-left: 6px; font-size: 1.05em; line-height: 1; vertical-align: -1px; }
   .flag .ccb { font: 800 10px/1 system-ui, sans-serif; letter-spacing: .04em; padding: 2px 4px; border-radius: 4px; background: #eef2ff; color: #4338ca; vertical-align: 2px; }
@@ -256,6 +257,23 @@
   }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+
+  /* ===== 🧒 kid mode: candy colours, big and simple ===== */
+  html.lb-kid body { background: linear-gradient(180deg, #DDF1FF 0%, #F3F9FF 60%, #FFF6E8 100%) fixed; font-family: var(--stk-font, 'Fredoka', system-ui, sans-serif); color: #23305C; }
+  html.lb-kid .hero { background: linear-gradient(160deg, #8F6BFF, #4F7BFF) !important; border-radius: 0 0 34px 34px; box-shadow: 0 8px 0 #3B55C9; }
+  html.lb-kid .hero h1 { font-size: 28px; }
+  html.lb-kid .panel { background: #fff; border: 0; border-radius: 26px; box-shadow: 0 4px 0 rgba(35,48,92,.09), 0 8px 16px -8px rgba(35,48,92,.26); }
+  html.lb-kid .flabel { font-size: 14px; color: #7a86a8; }
+  html.lb-kid .chip { border: 0; background: #EEF3FB; color: #23305C; font-size: 16px; font-weight: 700; min-height: 42px; border-radius: 999px; box-shadow: none; }
+  html.lb-kid .chip.on { background: #FFC21A; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.15); box-shadow: 0 4px 0 #E29A00; }
+  html.lb-kid select { font-size: 17px; border-radius: 16px; border: 2px solid #E3ECF8; min-height: 46px; }
+  html.lb-kid .summary, html.lb-kid .item .meta, html.lb-kid .item .tag { display: none !important; }
+  html.lb-kid .item { border: 0; border-radius: 22px; background: #fff; min-height: 60px; box-shadow: 0 3px 0 rgba(35,48,92,.08); cursor: default; }
+  html.lb-kid .item.me { background: #E6F5FF; }
+  html.lb-kid .item .nm { font-size: 18px; font-weight: 700; }
+  html.lb-kid .item .sc b { color: #4F7BFF; font-size: 20px; }
+  html.lb-kid .podium .pod { cursor: default; }
+  html.lb-kid .empty { font-size: 19px; color: #6b7699; }
 </style>
 </head>
 <body>
@@ -291,7 +309,7 @@
     { id: 'all', label: '✨ All' },
     { id: 'quiz', label: '🎯 Quiz' },
     { id: 'single', label: '🎮 Games' },
-    { id: 'multi', label: '👥 Multiplayer' },
+    { id: 'multi', label: '👥 Friends' },
     { id: 'olympiad', label: '🏅 Olympiad' },
   ];
   const SEC_ICON = { quiz: '🎯', single: '🎮', multi: '👥', olympiad: '🏅' };
@@ -354,14 +372,19 @@
 
   /* ---------------- state (mirrors the URL) ---------------- */
   const P = new URLSearchParams(location.search);
+  /* 🧒 KID mode (default): only "who is best" — section + game, a podium and names with scores.
+     No date filters, sorting, search, other children's histories, players or stats tabs.
+     The full report stays for grown-ups at leaderboard.html?full=1 (admin). */
+  const KID = P.get('full') !== '1';
+  if (KID) document.documentElement.classList.add('lb-kid');
   const S = {
-    tab: ['players', 'stats'].includes(P.get('tab')) ? P.get('tab') : 'rank',
+    tab: P.get('full') === '1' && ['players', 'stats'].includes(P.get('tab')) ? P.get('tab') : 'rank',
     user: P.get('user') || '',
     sec: ['quiz', 'single', 'multi', 'olympiad'].includes(P.get('cat')) ? P.get('cat') : 'all',
     subject: '', level: 'all', game: '',
     range: 'all', from: '', to: '', q: '',
     profSec: 'all',
-    guests: false,   // "Show guest players" checkbox — off by default
+    guests: KID,     // "Show guest players": kids see everyone (most children play as guests)
     rSort: 'rank', rDir: 1,      // Rankings tab sort: rank | points | recent
     pSort: 'recent', pDir: 1,    // Players tab sort
   };
@@ -630,8 +653,8 @@
       sub = esc(SEC_NAME[parts[0]] + (d.sub ? ' • ' + d.sub : ''));
     } else if (S.sec !== 'all') sub = esc(SECTIONS.find((s) => s.id === S.sec).label.replace(/^\S+\s/, '')) + (S.sec === 'multi' ? ' • games won' : ' • total points');
 
-    let h = heroHtml(title, sub) + tabsHtml();
-    h += '<div class="panel">' + boardFilterHtml() + dateFilterHtml() + sortHtml(S.rSort, S.rDir, 'rsort') + searchHtml('Search player name…') + '</div>';
+    let h = heroHtml(title, sub) + (KID ? '' : tabsHtml());
+    h += '<div class="panel">' + boardFilterHtml() + (KID ? '' : dateFilterHtml() + sortHtml(S.rSort, S.rDir, 'rsort') + searchHtml('Search player name…')) + '</div>';
     res.list.forEach((r, i) => { r.rank = i + 1; const tm = timeOf(r.key); r.time = tm.t; r.sessions = tm.n; });
     const list = sortView(res.list, S.rSort, S.rDir, 'score', 'at');
     const natural = S.rSort === 'rank' && S.rDir === 1;
@@ -641,7 +664,7 @@
       if (!S.q && natural) h += podiumHtml(list, unit);
       h += '<div class="summary"><span>' + list.length + ' player' + (list.length === 1 ? '' : 's') + '</span><span>' +
         SORT_NOTE[S.rSort] + ' • ' + (S.sec === 'multi' ? 'games won' : res.mode === 'total' ? 'total of best scores' : (res.lower ? 'lower is better' : 'best score')) + '</span></div>';
-      h += '<div class="list">' + list.slice(0, 200).map((r, i) => {
+      h += '<div class="list">' + list.slice(0, KID ? 30 : 200).map((r, i) => {
         const rank = r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : r.rank === 3 ? '🥉' : r.rank;
         const meta = (S.sec === 'multi' ? '🎮 ' + r.played + ' played • ' : res.mode === 'total' ? r.n + ' board' + (r.n === 1 ? '' : 's') + ' • ' : '') + (r.time ? '⏱ ' + fmtDur(r.time) + ' • ' : '') + 'Last active ' + fmtDate(r.at);
         return '<div class="item' + (r.key === me ? ' me' : '') + '" data-user="' + esc(r.key) + '" style="animation-delay:' + Math.min(i, 15) * 25 + 'ms">' +
@@ -975,7 +998,7 @@
       try { localStorage.setItem('kq_lb_range', S.range); } catch (e) {}
       render();
     });
-    $app.querySelectorAll('[data-user]').forEach((el) => el.onclick = () => { S.user = el.dataset.user; S.profSec = 'all'; S.attAll = false; syncUrl(); render(); window.scrollTo(0, 0); });
+    if (!KID) $app.querySelectorAll('[data-user]').forEach((el) => el.onclick = () => { S.user = el.dataset.user; S.profSec = 'all'; S.attAll = false; syncUrl(); render(); window.scrollTo(0, 0); });
     const sub = document.getElementById('subjectSel'); if (sub) sub.onchange = () => { S.subject = sub.value; render(); };
     const gs = document.getElementById('gameSel'); if (gs) gs.onchange = () => { S.game = gs.value; render(); };
     const f = document.getElementById('fromDate'); if (f) f.onchange = () => { S.from = f.value; render(); };

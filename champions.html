@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="images/favicon/favicon.ico" sizes="any"><link rel="icon" href="images/favicon/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
+<script>(function(){var a=false;try{a=(typeof Android!=='undefined'&&!!Android)||/; wv\)/.test(navigator.userAgent||'');}catch(e){}if(a){window.adsbygoogle=window.adsbygoogle||[];window.adsbygoogle.pauseAdRequests=1;}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kids Quiz - Champions</title>
+<!--
+  🏆 Champions: a contest for everyone, every day and every week.
+  Points for every finished quiz / game / friends game / Olympiad paper (games/kq-play.js
+  leagueAdd: quiz 10 · game 5 · friends 8 · Olympiad 20), saved in
+     leagues/<week>/d<day>/<player>   today      leagues/<week>/all/<player>   this week
+  (the weekly-league Firebase rule already covers both). The No.1 of a finished day / week
+  gets coins + golden sticker packs the next time they open the app (kq-play.js champClaim).
+  Also: a link to the best scores in every game (leaderboard.html).
+-->
+<script src="sticker.js?v=ab75532d"></script>
+<style>
+body { margin: 0; background: var(--stk-butter, #FFF4D6); color: var(--stk-ink, #2B2350); font-family: var(--stk-font, 'Fredoka', system-ui, sans-serif); }
+.ch { max-width: 620px; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) 16px 40px; box-sizing: border-box; }
+.ch-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.ch-top h1 { flex: 1; margin: 0; font-size: 30px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.ch-top h1 img { width: 36px; height: 36px; }
+.ch-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.ch-tabs button { min-height: 54px; border: 3px solid var(--stk-ink); border-radius: 999px; background: #fff; font: 700 20px var(--stk-font); color: var(--stk-ink); box-shadow: 0 4px 0 var(--stk-ink); cursor: pointer; }
+.ch-tabs button.on { background: var(--stk-sun, #FFC93C); }
+.ch-tabs button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--stk-ink); }
+.card { background: #fff; border: 3px solid var(--stk-ink); border-radius: 26px; box-shadow: 0 5px 0 var(--stk-ink); padding: 14px; margin-bottom: 14px; }
+.ends { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 17px; margin: -2px 0 12px; color: #6b6590; }
+.ends img { width: 22px; height: 22px; }
+/* podium */
+.pod { display: grid; grid-template-columns: 1fr 1.15fr 1fr; align-items: end; gap: 8px; margin: 4px 0 2px; }
+.pod > div { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+.pod .av { width: 62px; height: 62px; border-radius: 50%; border: 3px solid var(--stk-ink); background: var(--c); display: grid; place-items: center; font: 700 28px var(--stk-font); color: var(--stk-ink); position: relative; }
+.pod .p1 .av { width: 78px; height: 78px; font-size: 34px; }
+.pod .p1 .crown { width: 40px; height: 40px; margin-bottom: -10px; position: relative; z-index: 1; animation: chBob 1.6s ease-in-out infinite; }
+.pod b { font-size: 18px; margin-top: 4px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pod small { font-size: 15px; color: #6b6590; font-weight: 600; }
+.pod .step { width: 100%; margin-top: 6px; border: 3px solid var(--stk-ink); border-bottom: 0; border-radius: 16px 16px 0 0; background: var(--c); display: grid; place-items: center; }
+.pod .step img { width: 34px; height: 34px; }
+.pod .p1 .step { height: 92px; } .pod .p2 .step { height: 66px; } .pod .p3 .step { height: 50px; }
+.pod .empty .av { background: #f1f5f9; color: #94a3b8; }
+@keyframes chBob { 50% { transform: translateY(-5px) rotate(-6deg); } }
+/* rows */
+.row { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 12px; border-radius: 16px; font-size: 18px; font-weight: 600; }
+.row:nth-child(odd) { background: #faf7ee; }
+.row .r { width: 30px; text-align: center; font-weight: 700; color: #6b6590; }
+.row .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .p { font-weight: 700; }
+.row img { width: 22px; height: 22px; }
+.row.me { background: #E3F4FF !important; border: 2px solid var(--stk-ink); }
+.me-card { display: flex; align-items: center; gap: 12px; background: var(--stk-sky, #5CC8FF); }
+.me-card .big { font: 700 34px var(--stk-font); min-width: 64px; text-align: center; }
+.me-card p { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.me-card p b { font-size: 19px; }
+/* prizes */
+.prize h2, .card h2 { margin: 0 0 10px; font-size: 22px; display: flex; align-items: center; gap: 8px; }
+.prize h2 img, .card h2 img { width: 28px; height: 28px; }
+.pz { display: flex; gap: 10px; flex-wrap: wrap; }
+.pz > div { flex: 1 1 120px; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 2px solid var(--stk-ink); border-radius: 18px; background: #FFF4D6; font-weight: 700; font-size: 17px; }
+.pz img { width: 30px; height: 30px; }
+.soon { margin-top: 12px; padding: 12px; border: 2px dashed var(--stk-ink); border-radius: 18px; background: #F1E9FF; }
+.soon b { display: block; font-size: 18px; margin-bottom: 8px; }
+.soon b img { width: 24px; height: 24px; vertical-align: -4px; }
+.me-card .big img { width: 52px; height: 52px; }
+.soon .pz > div { background: #fff; }
+.soon small { display: block; margin-top: 8px; color: #4b4470; font-size: 14px; line-height: 1.35; }
+.last { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; padding: 6px 0; }
+.last img { width: 28px; height: 28px; }
+.how { font-size: 16px; line-height: 1.5; color: #4b4470; margin: 0; }
+.go { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 0 16px; border: 3px solid var(--stk-ink); border-radius: 22px; background: #fff; box-shadow: 0 4px 0 var(--stk-ink);
+  font: 700 19px var(--stk-font); color: var(--stk-ink); cursor: pointer; text-align: left; }
+.go img { width: 34px; height: 34px; } .go span { flex: 1; } .go small { display: block; font-size: 14px; font-weight: 500; color: #6b6590; }
+.go:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--stk-ink); }
+.note { text-align: center; color: #6b6590; font-size: 17px; padding: 14px 6px; }
+.note img { width: 48px; height: 48px; display: block; margin: 0 auto 6px; }
+</style>
+</head>
+<body>
+<div class="ch">
+  <div class="ch-top">
+    <button type="button" class="stk-round" id="home" aria-label="Home"><img src="images/emoji/1f3e0.svg" alt=""></button>
+    <h1><img src="images/emoji/1f3c6.svg" alt=""> Champions</h1>
+  </div>
+  <div class="ch-tabs" role="tablist">
+    <button type="button" data-k="day" class="on" role="tab">Today</button>
+    <button type="button" data-k="week" role="tab">This week</button>
+  </div>
+  <div class="ends" id="ends"></div>
+  <div class="card" id="board"><div class="note">Loading…</div></div>
+  <div class="card me-card" id="me" style="display:none"></div>
+  <div class="card prize" id="prize"></div>
+  <div class="card" id="last"></div>
+  <div class="card"><h2><img src="images/emoji/2b50.svg" alt=""> How to get points</h2>
+    <p class="how">Every quiz you finish: <b>10</b> · every game: <b>5</b> · a game with friends: <b>8</b> · an Olympiad paper: <b>20</b>.<br>The more you learn and play, the higher you go!</p></div>
+  <button type="button" class="go" onclick="location.href='leaderboard.html'"><img src="images/emoji/1f3c5.svg" alt=""><span>Best scores in every game<small>Fruit Catch, Egg Jump, quizzes and more</small></span>›</button>
+</div>
+
+<script src="parent-gate.js?v=168e286d" charset="utf-8"></script>
+<script src="quiz-shared.js?v=d7348b88" charset="utf-8"></script>
+<script>window.KQ_NO_WIDGET = true;</script>
+<script src="games/kq-leaderboard.js?v=a4aec32d"></script>
+<script>
+(function () {
+  'use strict';
+  var kind = /week/.test(location.hash) ? 'week' : 'day';
+  var COLORS = ['#FFC93C', '#C9D6E8', '#F4B183'];
+  var $ = function (id) { return document.getElementById(id); };
+  var E = function (c, alt) { return '<img src="images/emoji/' + c + '.svg" alt="' + (alt || '') + '">'; };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  $('home').onclick = function () { location.href = 'quiz-home.html'; };
+  document.querySelectorAll('.ch-tabs button').forEach(function (b) {
+    b.onclick = function () { if (b.dataset.k === kind) return; kind = b.dataset.k; try { history.replaceState(null, '', '#' + kind); } catch (e) {} if (window.Sticker) Sticker.sound('pop'); paint(); };
+  });
+  function P() { return window.KQPlay && KQPlay.champ; }
+  function me() { try { return (window.KQ && KQ.user && KQ.user().key) || ''; } catch (e) { return ''; } }
+  function left() {
+    var now = new Date(), end;
+    if (kind === 'day') { end = new Date(now); end.setHours(24, 0, 0, 0); var m = Math.max(0, Math.round((end - now) / 60000)); return Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; }
+    var d = Math.ceil((P().nextMonday() - now) / 86400000); return d <= 1 ? 'today at midnight' : d + ' days';
+  }
+  function flag(cc) { try { return P().flag(cc); } catch (e) { return ''; } }
+  function podium(rows) {
+    var spot = function (r, i) {
+      var cls = 'p' + (i + 1);
+      if (!r) return '<div class="' + cls + ' empty"><div class="av">?</div><b>—</b><small>Your place?</small><div class="step" style="--c:#f1f5f9">' + E(['1f947', '1f948', '1f949'][i]) + '</div></div>';
+      return '<div class="' + cls + '">' + (i === 0 ? '<img class="crown" src="images/emoji/1f451.svg" alt="">' : '') +
+        '<div class="av" style="--c:' + COLORS[i] + '">' + esc(r.n.charAt(0).toUpperCase()) + '</div><b>' + esc(r.n) + (r.k === me() ? ' (you)' : '') + '</b><small>' + r.p + ' pts</small>' +
+        '<div class="step" style="--c:' + COLORS[i] + '">' + E(['1f947', '1f948', '1f949'][i]) + '</div></div>';
+    };
+    return '<div class="pod">' + spot(rows[1], 1) + spot(rows[0], 0) + spot(rows[2], 2) + '</div>';
+  }
+  function paint() {
+    document.querySelectorAll('.ch-tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === kind); });
+    if (!P()) { $('board').innerHTML = '<div class="note">Loading…</div>'; return; }
+    var pr = P().prizes[kind], day = kind === 'day';
+    $('ends').innerHTML = E('23f0') + ' ' + (day ? 'Today’s contest ends in ' : 'This week’s contest ends in ') + left();
+    // prizes
+    var coinsOn = window.KQCoins && KQCoins.enabled && KQCoins.enabled();
+    $('prize').innerHTML = '<h2>' + E('1f381') + ' No.1 ' + (day ? 'of the day' : 'of the week') + ' wins</h2><div class="pz">' +
+      (coinsOn ? '<div>' + E('1fa99') + ' ' + pr.coins + ' coins</div>' : '') +
+      '<div>' + E('1f451') + ' ' + pr.gold + ' golden sticker pack' + (pr.gold > 1 ? 's' : '') + '</div></div>' +
+      '<div class="soon"><b>' + E('2728') + ' Coming soon for our champions</b><div class="pz">' + P().prizes.soon.map(function (x) {
+        var cp = Array.from(x[0]).map(function (c) { return c.codePointAt(0).toString(16); }).filter(function (c) { return c !== 'fe0f'; }).join('-');
+        return '<div>' + E(cp) + ' ' + esc(x[1]) + '</div>';
+      }).join('') + '</div><small>Free gifts from Kids Quiz — they are never sold. A grown-up will be asked before any gift is sent.</small></div>';
+    // the board
+    $('board').innerHTML = '<div class="note">Loading…</div>'; $('me').style.display = 'none';
+    var my = kind;
+    KQ.ready.then(function () { return P().list(kind, Date.now(), 50); }).then(function (rows) {
+      if (my !== kind) return;
+      var k = me(), i = rows.findIndex(function (r) { return r.k === k; });
+      $('board').innerHTML = (rows.length ? podium(rows) : '<div class="note">' + E('1f331') + 'No one has played yet ' + (day ? 'today' : 'this week') + '.<br><b>Be the first champion!</b></div>') +
+        (rows.length > 3 ? '<div style="margin-top:10px">' + rows.slice(3, 20).map(function (r, j) {
+          return '<div class="row' + (r.k === k ? ' me' : '') + '"><span class="r">' + (j + 4) + '</span>' + flag(r.cc) + '<span class="n">' + esc(r.n) + (r.k === k ? ' (you)' : '') + '</span><span class="p">' + r.p + '</span></div>';
+        }).join('') + '</div>' : '');
+      // where am I, and what to do next
+      var m = $('me'), txt;
+      if (i === 0) txt = '<p><b>You are No.1!</b><br>Keep playing so no one passes you.</p>';
+      else if (i > 0) { var gap = rows[i - 1].p - rows[i].p + 1, top = rows[0].p - rows[i].p + 1; txt = '<p><b>You are No.' + (i + 1) + ' with ' + rows[i].p + ' points.</b><br>' + gap + ' more to pass ' + esc(rows[i - 1].n) + (i > 1 ? ', ' + top + ' more to be No.1' : '') + '. One quiz = 10!</p>'; }
+      else txt = '<p><b>You are not on the list yet.</b><br>Finish a quiz or a game to join' + (rows.length ? ' — No.1 has ' + rows[0].p + ' points.' : ' and be No.1!') + '</p>';
+      m.innerHTML = '<div class="big">' + (i >= 0 ? '#' + (i + 1) : E('1f3c3')) + '</div>' + txt;
+      m.style.display = '';
+      if (window.Sticker) Sticker.stagger($('board').querySelector('.pod'));
+    }).catch(function (e) {
+      $('board').innerHTML = '<div class="note">' + E('1f4f6') + (/permission/i.test((e && e.message) || '') ? 'The contest is not switched on yet.' : 'Could not load the list. Check the internet and try again.') + '</div>';
+    });
+    // the last champions
+    var lastT = Date.now() - (day ? 1 : 7) * 86400000;
+    $('last').innerHTML = '<h2>' + E('1f3c6') + (day ? ' Yesterday’s champion' : ' Last week’s champion') + '</h2><div class="last">…</div>';
+    KQ.ready.then(function () { return P().list(kind, lastT, 3); }).then(function (rows) {
+      if (my !== kind) return;
+      var r = rows[0], el = $('last').querySelector('.last');
+      el.innerHTML = r && r.p ? E('1f451') + flag(r.cc) + '<span><b>' + esc(r.n) + (r.k === me() ? ' (you!)' : '') + '</b> · ' + r.p + ' points</span>' : '<span>No champion yet — it could be you!</span>';
+    }).catch(function () { $('last').querySelector('.last').textContent = '—'; });
+  }
+  (function wait(n) { if (P() && window.KQ) paint(); else if (n < 60) setTimeout(function () { wait(n + 1); }, 150); else paint(); })(0);
+  setInterval(function () { if (P()) $('ends').innerHTML = E('23f0') + ' ' + (kind === 'day' ? 'Today’s contest ends in ' : 'This week’s contest ends in ') + left(); }, 30000);
+  if (window.Sticker) Sticker.bubbles();
+})();
+</script>
+</body>
+</html>

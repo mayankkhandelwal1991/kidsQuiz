@@ -406,7 +406,7 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
         <button type="button" class="hm-tile t-multi" onclick="openMultiplayer()" style="--c:#B28DFF">
           <span class="hm-art stk-wig"><img src="images/emoji/1f465.svg" alt=""></span><span class="hm-tt">Friends</span>
         </button>
-        <button type="button" class="hm-tile t-lead" onclick="openLeaderboardHub()" style="--c:#FFD23F">
+        <button type="button" class="hm-tile t-lead" onclick="location.href='champions.html'" style="--c:#FFD23F">
           <span class="hm-art stk-wig"><img src="images/emoji/1f3c6.svg" alt=""></span><span class="hm-tt">Leaderboard</span>
         </button>
         <button type="button" class="hm-tile t-fun" onclick="skFun()" style="--c:#FF9FD2">
@@ -1698,7 +1698,7 @@ function hmStartFlow() {
 if (window.KQRole && KQRole.needAsk()) setTimeout(function () { KQRole.ask().then(function (r) { if (r === 'student') hmStartFlow(); }); }, 300);
 else hmStartFlow();
 </script>
-<script src="games/kq-leaderboard.js?v=5e7d6d79"></script>
+<script src="games/kq-leaderboard.js?v=a4aec32d"></script>
 <script>try { KQFollow.maybe(); } catch (e) {}</script>
 <script src="web-ads.js?v=c2420f14"></script>
 <script>try { KQWebAds.rails(); } catch (e) {}</script>

@@ -115,7 +115,7 @@
   // Coins + achievements (switched on/off in the admin console)
   if (!window.KQCoins) { loadScript(SELF_BASE + "kq-coins.js?v=ad401c28").catch(function () {}); }
   // Fun zone: owl shop, daily gift, question of the day, learning path, leagues, weekly report
-  if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=d86aafbe").catch(function () {}); }
+  if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=830a51b2").catch(function () {}); }
   // Explorer passport: the first visit to each place in the app collects a stamp (explore.js)
   if (!window.KQExplore) { loadScript(SELF_BASE + "../explore.js?v=6a1f669d").catch(function () {}); }
   // Festival events: visiting one of the season's picks ticks it (events.js)
@@ -523,6 +523,23 @@
         return rows.slice(0, limit);
       });
     });
+  }
+
+  /* The top player of one game board (higher score = better): { key, name, score } or null.
+     Kept 10 minutes in this tab, so a game's start screen and game-over screen don't
+     read the board again. Games show it to motivate: "Riya: 340 — 85 more to beat!" */
+  function topScore(cat, gameId) {
+    var ck = "kq_top_" + cat + "_" + gameId;
+    try { var c = JSON.parse(sessionStorage.getItem(ck) || "null"); if (c && Date.now() - c.at < 600000) return Promise.resolve(c.top); } catch (e) {}
+    return ready.then(function () {
+      if (!db) return null;
+      return db.ref("leaderboards/" + cat + "/" + gameId).orderByChild("score").limitToLast(1).once("value").then(function (snap) {
+        var top = null;
+        snap.forEach(function (ch) { var v = ch.val() || {}; if (!v.lowerIsBetter && typeof v.score === "number") top = { key: ch.key, name: firstOnly(v.name) || "Player", score: v.score }; });
+        try { sessionStorage.setItem(ck, JSON.stringify({ at: Date.now(), top: top })); } catch (e) {}
+        return top;
+      });
+    }).catch(function () { return null; });
   }
 
   /* ---- sessions: one per visit (a new one after 30 min idle) ----------
@@ -1409,6 +1426,7 @@
     addWin: addWin,
     addResult: addResult,
     fetchBoard: fetchBoard,
+    topScore: topScore,
     fetchAll: fetchAll,
     fetchAttempts: fetchAttempts,
     denied: denied,

@@ -114,6 +114,10 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
 .k3stars .k3e{opacity:.18;filter:grayscale(1);transform:scale(.8)}\
 .k3stars .k3e.on{opacity:1;filter:none;animation:k3star .5s cubic-bezier(.34,1.56,.64,1) both}\
 @keyframes k3star{from{transform:scale(0) rotate(-90deg)}to{transform:scale(1)}}\
+.k3goal{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 10px}.k3goal .k3best{margin:0}\
+.k3top{display:inline-flex;align-items:center;gap:6px;background:#e0f2fe;color:#075985;font-weight:800;border-radius:999px;padding:3px 14px 3px 8px}\
+.k3top.me{background:linear-gradient(135deg,#fde68a,#fbbf24);color:#78350f}\
+.k3push{font-weight:800;color:#be123c;font-size:15px;margin:2px 0 4px}\
 .k3rec{display:inline-block;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;font-weight:800;border-radius:999px;padding:3px 14px;margin:4px 0;animation:k3pulse 1s infinite}\
 .k3lines{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0 4px}\
 .k3lines span{background:#f1f5f9;border-radius:999px;padding:3px 12px;font-weight:800;color:#334155}\
@@ -171,6 +175,19 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
       choices[pk.key] = pk.options[i];
     });
     var G = { state: 'menu', root: root, scene: $('k3scene'), best: best, choice: choice, choices: choices, _score: 0 };
+    /* 🌍 the world's top score for this game (KQ.topScore): shown with "My best" so the child
+       has two goals to beat; during play "New best!" and "You beat <name>!" pop up once each */
+    var top = null, said = {};
+    function myKey() { try { return (window.KQ && KQ.user && KQ.user().key) || ''; } catch (e) { return ''; } }
+    function topMine() { return !!(top && top.key === myKey()); }
+    (function loadTop(n) {
+      if (!window.KQ || !KQ.topScore) { if (n < 40) setTimeout(function () { loadTop(n + 1); }, 250); return; }
+      KQ.topScore('single', cfg.id).then(function (t) { top = t; if (G.state === 'menu' && $('k3start').querySelector('.k3goal')) $('k3start').querySelector('.k3goal').outerHTML = goalHtml(); }).catch(function () {});
+    })(0);
+    function goalHtml() {
+      return '<div class="k3goal">' + (best ? '<div class="k3best">' + pic('🏆', 22) + ' My best: ' + best + '</div>' : '<div class="k3best">' + pic('🌟', 22) + ' New game — have fun!</div>') +
+        (top ? (topMine() ? '<div class="k3top me">' + pic('👑', 22) + ' You are No.1!</div>' : '<div class="k3top">' + pic('🌍', 22) + ' Top: ' + top.score + ' · ' + esc(top.name) + '</div>') : '') + '</div>';
+    }
     try { window.KQ3D.game = G; } catch (e) {}   // current game (TV remote: kq-leaderboard.js)
     // Background music: each game gets its own generated tune (see SongMaker);
     // a game can still name an mp3 file instead (cfg.music = 'file.mp3').
@@ -189,7 +206,7 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
     function startScreen() {
       var h = '<div class="k3card"><div class="k3hero">' + (cfg.hero || []).slice(0, 3).map(function (e, i) { return pic(e, i === 0 ? 100 : 60); }).join('') + '</div>' +
         '<h1>' + esc(cfg.title) + '</h1>' +
-        (best ? '<div class="k3best">' + pic('🏆', 22) + ' Best: ' + best + '</div>' : '<div class="k3best">' + pic('🌟', 22) + ' New game — have fun!</div>') +
+        goalHtml() +
         '<ul class="k3how">' + (cfg.how || []).map(function (x) { return '<li>' + pic(x[0], 30) + '<span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ul>';
       var known = cfg.pick && sharedIdx(cfg.pick) >= 0;
       (cfg.stepPicks ? cfg.picks || [] : known ? [cfg.pick] : []).forEach(function (pk) {   // the child's class: shown, not asked
@@ -294,7 +311,7 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
       G.gen = (G.gen || 0) + 1; // new game: steps scheduled by the previous one are dropped
       sfx('click');
       try { if (window.KQ && KQ.markStart) KQ.markStart(); } catch (e) {}
-      G._score = 0; setText('k3score', 0);
+      G._score = 0; setText('k3score', 0); said = {};
       (cfg.hud || []).forEach(function (h) { G.hudSet(h.id, 0); });
       if (cfg.onReset) cfg.onReset(choice, choices);
       show(null);
@@ -364,7 +381,12 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
       var now = performance.now(); if (now - (bumpAt[id] || 0) < 350) return; bumpAt[id] = now;
       el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
     }
-    G.score = function (n) { if (n === G._score) return; G._score = n; setText('k3score', n); };
+    G.score = function (n) {
+      if (n === G._score) return; G._score = n; setText('k3score', n);
+      if (G.state !== 'play') return;
+      if (best > 0 && n > best && !said.best) { said.best = 1; G.pop('🎉 New best!', null, innerHeight * 0.3, '#fde047'); sfx('coin'); }
+      if (top && !topMine() && n > top.score && !said.top) { said.top = 1; setTimeout(function () { G.pop('👑 You beat ' + top.name + '! No.1!', null, innerHeight * 0.36, '#fbbf24'); sfx('win'); }, said.best ? 900 : 0); }
+    };
     G.hudSet = function (id, n) { setText('k3h_' + id, n); };
     G.pop = function (text, x, y, color) {
       var d = document.createElement('div'); d.className = 'k3pop'; d.textContent = text;
@@ -417,7 +439,9 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
       if (G.state === 'over') return;
       G.state = 'over'; G.music(false);
       var score = o.score != null ? o.score : G._score;
-      var rec = score > best && score > 0;
+      var rec = score > best && score > 0, prevBest = best;
+      var beatTop = !!(top && !topMine() && score > top.score), wasTop = top;
+      if (score > 0 && (!top || score > top.score)) { top = { key: myKey(), name: 'You', score: score }; try { sessionStorage.removeItem('kq_top_single_' + cfg.id); } catch (e) {} }
       if (rec) { best = G.best = score; try { localStorage.setItem(cfg.bestKey, best); } catch (e) {} }
       var th = cfg.stars || [1, 10, 25], stars = th.filter(function (t) { return score >= t; }).length;
       try { if (typeof onGameComplete === 'function') onGameComplete(score); } catch (e) {}
@@ -427,7 +451,11 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
           '<h1>' + esc(o.title || (rec ? 'New record!' : 'Great try!')) + '</h1>' +
           '<div class="k3stars">' + [0, 1, 2].map(function (i) { return pic('⭐', 48).replace('class="k3e"', 'class="k3e' + (i < stars ? ' on' : '') + '" style="animation-delay:' + (0.2 + i * 0.25) + 's;width:48px;height:48px"'); }).join('') + '</div>' +
           '<div class="k3big">' + score + '</div>' +
-          (rec ? '<div class="k3rec">🏆 NEW BEST!</div>' : '<div class="k3best">' + pic('🏆', 22) + ' Best: ' + best + '</div>') +
+          (rec ? '<div class="k3rec">🏆 NEW BEST!</div>' : '<div class="k3best">' + pic('🏆', 22) + ' My best: ' + best + '</div>') +
+          (beatTop ? '<div class="k3top me" style="margin:6px 0 2px">' + pic('👑', 22) + ' You beat ' + esc(wasTop.name) + '! You are No.1!</div>'
+            : topMine() ? '<div class="k3top me" style="margin:6px 0 2px">' + pic('👑', 22) + ' You hold the top score!</div>'
+            : top ? '<div class="k3top" style="margin:6px 0 2px">' + pic('🌍', 22) + ' Top: ' + esc(top.name) + ' · ' + top.score + '</div><div class="k3push">' + (top.score - score + 1) + ' more to be No.1!</div>' : '') +
+          (!rec && prevBest > score && !beatTop && !(top && !topMine()) ? '<div class="k3push">' + (prevBest - score + 1) + ' more to beat your best!</div>' : '') +
           (o.lines && o.lines.length ? '<div class="k3lines">' + o.lines.map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('') + '</div>' : '') +
           '<button class="k3go" id="k3again" style="margin-top:10px">' + pic('🔁', 28) + ' Play again</button>' +
           (cfg.stepPicks && cfg.picks ? '<button class="k3alt" id="k3change" style="width:100%;margin-top:8px">' + pic(cfg.picks[0].options[0].icon, 20) + ' Change ' + esc((cfg.picks[0].label || 'level').replace(/^Your /, '').toLowerCase()) + '</button>' : '') +

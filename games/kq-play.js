@@ -392,12 +392,62 @@
     var u = user(), d = db(), p = PTS[sec]; if (!u || !u.key || !d || !p) return;
     var wk = weekKey(Date.now()), w = W() || {}, cc = '';
     try { cc = (KQ.country && KQ.country()) || ''; } catch (e) {}
-    var groups = [grpClass(myClass())]; if (w.code) groups.push('k_' + w.code);
+    // + the Champions contest (champions.html): everyone together, today ('d<day>') and this week ('all')
+    var groups = [grpClass(myClass()), 'all', 'd' + today()]; if (w.code) groups.push('k_' + w.code);
     groups.forEach(function (g) {
       d.ref('leagues/' + wk + '/' + g + '/' + u.key).transaction(function (cur) {
         cur = cur || { p: 0 }; cur.p = (+cur.p || 0) + p; cur.n = nick(); cur.cc = cc; cur.t = Date.now(); return cur;
       }).catch(function () {});
     });
+  }
+  /* ======================================================= 🏆 CHAMPIONS
+     Daily and weekly contest for everyone (points as in the league). The No.1 of a
+     finished day / week gets the prize the next time they open the app (checked once
+     a day, from their own phone): coins + golden sticker packs (kq_fun.gold).
+     Real gifts (T-shirt, books) are only announced for now: CHAMP.soon. */
+  var CHAMP = {
+    day: { coins: 50, gold: 1 },
+    week: { coins: 250, gold: 3 },
+    soon: [['👕', 'Kids Quiz T-shirt'], ['📚', 'Study books'], ['🎒', 'School kit']]
+  };
+  function champPath(kind, t) { return 'leagues/' + weekKey(t) + '/' + (kind === 'day' ? 'd' + dayKey(t) : 'all'); }
+  // the list for a day / week, best first (ties: who got there first)
+  function champList(kind, t, n) {
+    var d = db(); if (!d) return Promise.resolve([]);
+    return d.ref(champPath(kind, t)).orderByChild('p').limitToLast(n || 30).once('value').then(function (snap) {
+      var rows = []; snap.forEach(function (c) { var v = c.val() || {}; rows.push({ k: c.key, n: v.n || 'Player', p: +v.p || 0, t: +v.t || 0, cc: v.cc || '' }); });
+      rows.sort(function (a, b) { return b.p - a.p || a.t - b.t; });
+      return rows;
+    });
+  }
+  function champClaim() {
+    var u = user(), w = W(); if (!u || !u.key || !w || !db()) return;
+    var ck = 'kq_champ_chk_' + u.key; try { if (localStorage.getItem(ck) === today()) return; localStorage.setItem(ck, today()); } catch (e) {}
+    var now = Date.now(), checks = [];
+    for (var i = 1; i <= 3; i++) checks.push({ kind: 'day', t: now - i * 86400000 });
+    checks.push({ kind: 'week', t: now - 7 * 86400000 });
+    checks.forEach(function (c) {
+      var id = c.kind === 'day' ? 'd' + dayKey(c.t) : 'w' + weekKey(c.t);
+      if ((W() || {}).cw && W().cw[id]) return;
+      champList(c.kind, c.t, 3).then(function (rows) {
+        if (!rows.length || rows[0].k !== u.key || !rows[0].p) return;
+        if ((W() || {}).cw && W().cw[id]) return;
+        var pr = CHAMP[c.kind], coins = coinsOn() ? pr.coins : 0;
+        save(coins, '🏆 Champion of the ' + c.kind, function (x) { x.cw = x.cw || {}; x.cw[id] = Date.now(); });
+        try { var f = JSON.parse(localStorage.getItem('kq_fun') || '{}') || {}; f.gold = (f.gold || 0) + pr.gold; localStorage.setItem('kq_fun', JSON.stringify(f)); } catch (e) {}
+        champWon(c.kind, rows[0], coins, pr.gold);
+      }).catch(function () {});
+    });
+  }
+  function champWon(kind, row, coins, gold) {
+    var s = sheet({ icon: '🏆', title: kind === 'day' ? 'You were the Champion of the day!' : 'You were the Champion of the week!', sub: row.p + ' points · well done, ' + esc(firstName()) + '!', c1: '#f59e0b', c2: '#ef4444' });
+    s.body.innerHTML = '<p class="kqp-note" style="font-size:17px;font-weight:800;color:#1e293b">Your prize:</p>' +
+      '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 12px">' +
+      (coins ? '<div class="kqp-row" style="flex:1;justify-content:center;font-weight:800">' + coin(26) + ' +' + coins + ' coins</div>' : '') +
+      '<div class="kqp-row" style="flex:1;justify-content:center;font-weight:800">' + emo('👑', 26) + ' ' + gold + ' golden sticker pack' + (gold > 1 ? 's' : '') + '</div></div>' +
+      '<button type="button" class="kqp-btn" id="kqpChampGo">' + emo('🎁', 22) + ' Open my stickers</button>';
+    document.getElementById('kqpChampGo').onclick = function () { s.close(); location.href = ROOT + 'fun.html#album'; };
+    celebrate();
   }
   function daysLeft() { var d = Math.ceil((nextMonday() - Date.now()) / 86400000); return d <= 1 ? 'Ends today!' : 'Ends in ' + d + ' days'; }
   function openLeague() {
@@ -600,6 +650,7 @@
     var c = C();
     if (!c || !c.onEarn) { if ((n || 0) < 80) setTimeout(function () { init((n || 0) + 1); }, 250); return; }
     if (hooked) return; hooked = true;
+    setTimeout(champClaim, 2500); c.onChange(function () { setTimeout(champClaim, 1500); });
     c.onEarn(function (sec, id) {
       leagueAdd(sec);
       setTimeout(pushWeekly, 1500);
@@ -612,6 +663,6 @@
 
   window.KQPlay = {
     mountHome: mountHome, openShop: openShop, openGift: openGift, openQotd: openQotd, openMap: openMap,
-    openLeague: openLeague, openReport: openReport, certificate: certificate, applyLook: applyLook, shop: SHOP
+    openLeague: openLeague, champ: { list: champList, prizes: CHAMP, weekKey: weekKey, dayKey: dayKey, nextMonday: nextMonday, flag: flag }, openReport: openReport, certificate: certificate, applyLook: applyLook, shop: SHOP
   };
 })();

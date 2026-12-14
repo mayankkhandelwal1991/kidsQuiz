@@ -81,7 +81,7 @@
       star: (i) => bell([1047, 1319, 1568][i] || 1568, 0),
     },
   };
-  function run(fn, arg) { if (muted()) return; try { THEMES[theme][fn](arg); } catch (e) {} }
+  function run(fn, arg) { if (muted()) return; window.__kqSfxAt = Date.now(); try { THEMES[theme][fn](arg); } catch (e) {} }
 
   window.KidSound = {
     themeForLevel(level) { level = parseInt(level, 10); return level === 0 ? 'toybox' : level === -1 ? 'jungle' : level <= 2 ? 'arcade' : 'space'; },

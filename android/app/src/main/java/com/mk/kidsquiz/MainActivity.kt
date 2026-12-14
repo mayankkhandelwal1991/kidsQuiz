@@ -22,6 +22,7 @@ import android.net.NetworkRequest
 import android.net.Uri
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.util.Log
 import android.webkit.JavascriptInterface
 import android.widget.Toast
@@ -538,6 +539,18 @@ class MainActivity : ComponentActivity() {
         tts = TextToSpeech(this) { status ->
             ttsReady = status == TextToSpeech.SUCCESS
             if (ttsReady) tts?.language = Locale.US
+            // Stories: tell the page when each word starts and when the line ends
+            // (Android.speakId), so the talking mouths and the word highlight follow
+            // the real voice instead of a guess.
+            tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                override fun onStart(utteranceId: String?) { ttsEvent("start", utteranceId, 0) }
+                override fun onDone(utteranceId: String?) { ttsEvent("done", utteranceId, 0) }
+                @Deprecated("Deprecated in Java")
+                override fun onError(utteranceId: String?) { ttsEvent("done", utteranceId, 0) }
+                override fun onError(utteranceId: String?, errorCode: Int) { ttsEvent("done", utteranceId, 0) }
+                override fun onStop(utteranceId: String?, interrupted: Boolean) { ttsEvent("done", utteranceId, 0) }
+                override fun onRangeStart(utteranceId: String?, start: Int, end: Int, frame: Int) { ttsEvent("word", utteranceId, start) }
+            })
         }
 
         if (!isTv) loadInterstitialAd()
@@ -939,7 +952,14 @@ class MainActivity : ComponentActivity() {
     // ==================================================
     // READ ALOUD (Android.speak)
     // ==================================================
-    private fun speakText(text: String?, lang: String?, rate: Float = 0.9f, pitch: Float = 1.0f) {
+    // Only lines spoken with an id from Android.speakId (it starts with "u") are reported.
+    private fun ttsEvent(kind: String, id: String?, at: Int) {
+        if (id == null || !id.startsWith("u")) return
+        val safe = id.filter { it.isLetterOrDigit() }.take(24)
+        sendToPage("window.kqTtsEv && window.kqTtsEv('$kind','$safe',$at)")
+    }
+
+    private fun speakText(text: String?, lang: String?, rate: Float = 0.9f, pitch: Float = 1.0f, utteranceId: String = "kq") {
         if (!ttsReady || text.isNullOrBlank() || adOnScreen) return
         val locale = when (lang?.lowercase()?.take(2)) {
             "hi" -> Locale("hi", "IN")
@@ -948,7 +968,7 @@ class MainActivity : ComponentActivity() {
         tts?.language = locale
         tts?.setSpeechRate(rate.coerceIn(0.5f, 1.6f))
         tts?.setPitch(pitch.coerceIn(0.5f, 2.0f))
-        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "kq")
+        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
     }
 
     override fun onDestroy() {
@@ -1577,6 +1597,17 @@ class MainActivity : ComponentActivity() {
             val r = rate?.toFloatOrNull() ?: 0.9f
             val p = pitch?.toFloatOrNull() ?: 1.0f
             runOnUiThread { speakText(text, lang, r, p) }
+        }
+
+        // Like speakEx, and the page hears back through window.kqTtsEv(kind, id, charIndex):
+        // 'start', 'word' (each word, Android 8+ voices that report it) and 'done'.
+        // Usage in JS:  Android.speakId("Hello!", "en-US", "0.9", "1.4", "u12");
+        @JavascriptInterface
+        fun speakId(text: String?, lang: String?, rate: String?, pitch: String?, id: String?) {
+            val r = rate?.toFloatOrNull() ?: 0.9f
+            val p = pitch?.toFloatOrNull() ?: 1.0f
+            val u = "u" + (id ?: "").filter { it.isLetterOrDigit() }.take(20)
+            runOnUiThread { speakText(text, lang, r, p, u) }
         }
 
         // Push notifications: subscribe to these topics (JSON array) and hand the page this

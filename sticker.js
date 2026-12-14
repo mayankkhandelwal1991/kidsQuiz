@@ -44,7 +44,7 @@
     boing: function () { note(220, 0, 0.25, 'sine', 0.14, 520); note(520, 0.12, 0.2, 'sine', 0.08, 260); },
     yay: function () { [523, 659, 784, 1047].forEach(function (f, i) { note(f, i * 0.09, 0.3, 'triangle', 0.12); }); note(1568, 0.4, 0.35, 'sine', 0.06); }
   };
-  function sound(name) { if (muted()) return; try { if (window.KQFX && KQFX.play) { KQFX.play(name === 'yay' ? 'win' : name); return; } (SOUNDS[name] || SOUNDS.pop)(); } catch (e) {} }
+  function sound(name) { if (muted()) return; window.__kqSfxAt = Date.now(); try { if (window.KQFX && KQFX.play) { KQFX.play(name === 'yay' ? 'win' : name); return; } (SOUNDS[name] || SOUNDS.pop)(); } catch (e) {} }
 
   // Taps already click: games/kq-fx.js (loaded on every page by kq-leaderboard.js) gives every button a sound
   // and a press bounce. Sticker.sound() uses its sounds when it is there, else the little ones above.

@@ -68,7 +68,7 @@
   }
 
   var TONE_FALLBACK = {
-    click:    function () { tone(520, 0, 0.07, "sine", 0.14, 980); tone(1180, 0.055, 0.05, "sine", 0.07, 1320); },   // happy "bloop-pip", like sounds/click.mp3
+    click:    function () { tone(330, 0, 0.14, "sine", 0.16, 760); },   // round bubbly "boop", like sounds/click.mp3
     tap:      function () { tone(1200, 0, 0.04, "sine", 0.08); },
     pop:      function () { tone(700, 0, 0.09, "sine", 0.16, 1050); },
     coin:     function () { tone(988, 0, 0.06, "square", 0.10); tone(1319, 0.06, 0.10, "square", 0.10); },
@@ -88,7 +88,7 @@
     splash:   function () { tone(700, 0, 0.14, "sine", 0.12, 300); },
     flip:     function () { tone(1400, 0, 0.05, "sine", 0.12); tone(900, 0.02, 0.05, "sine", 0.08); },
     blast:    function () { tone(90, 0, 0.3, "sawtooth", 0.18, 40); tone(220, 0, 0.12, "square", 0.1, 60); },
-    whoosh:   function () { tone(500, 0, 0.3, "sine", 0.1, 900); },
+    whoosh:   function () { tone(500, 0, 0.2, "sine", 0.06, 1400); tone(1318.5, 0.13, 0.4, "sine", 0.12); tone(1975.5, 0.21, 0.35, "sine", 0.09); },   // popup: swoosh + pling
     boing:    function () { tone(500, 0, 0.28, "sine", 0.16, 180); },
     drop:     function () { tone(220, 0, 0.08, "square", 0.14, 140); tone(120, 0.03, 0.1, "sine", 0.1); },
     ding:     function () { tone(1046, 0, 0.4, "sine", 0.16); tone(2093, 0, 0.3, "sine", 0.08); },
@@ -120,7 +120,7 @@
     if (buffers[name]) return;
     var c = ac(); if (!c || !window.fetch) { buffers[name] = "broken"; return; }
     buffers[name] = "loading";
-    fetch(SOUND_BASE + name + ".mp3?v=2").then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    fetch(SOUND_BASE + name + ".mp3?v=3").then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .then(function (ab) { return new Promise(function (res, rej) { c.decodeAudioData(ab, res, rej); }); })
       .then(function (b) { buffers[name] = b; })
       .catch(function () { buffers[name] = "broken"; });
@@ -133,14 +133,16 @@
   var pools = {};
   function htmlPlay(name) {
     var pool = pools[name];
-    if (!pool) { pool = pools[name] = { items: [], i: 0, broken: false }; for (var i = 0; i < 2; i++) { var a = new Audio(SOUND_BASE + name + ".mp3?v=2"); a.preload = "auto"; a.volume = 0.85; pool.items.push(a); } pool.items[0].addEventListener("error", function () { pool.broken = true; }, { once: true }); }
+    if (!pool) { pool = pools[name] = { items: [], i: 0, broken: false }; for (var i = 0; i < 2; i++) { var a = new Audio(SOUND_BASE + name + ".mp3?v=3"); a.preload = "auto"; a.volume = 0.85; pool.items.push(a); } pool.items[0].addEventListener("error", function () { pool.broken = true; }, { once: true }); }
     if (pool.broken) return false;
     var el = pool.items[pool.i++ % pool.items.length];
     try { el.currentTime = 0; var p = el.play(); if (p && p.catch) p.catch(function () {}); return true; } catch (e) { return false; }
   }
 
+  var lastSfx = 0;   // when a sound other than the button click last played (see the click sound below)
   function play(name) {
     if (isMuted()) return;
+    if (name !== "click") lastSfx = Date.now();
     var c = ac(), b = buffers[name];
     if (c && b && typeof b === "object") {
       try { var src = c.createBufferSource(); src.buffer = b; src.connect(out(c)); src.start(); return; } catch (e) {}
@@ -268,7 +270,13 @@
     var now = Date.now();
     if (now - lastClick < 40) return; // debounce bursts
     lastClick = now;
-    play("click");
+    // Wait a moment: if this tap already made its own sound (a right/wrong answer,
+    // a popup opening, the quiz's tap sound in KidSound), the click stays quiet,
+    // so two sounds never pile up into a noise.
+    setTimeout(function () {
+      if (Date.now() - Math.max(lastSfx, window.__kqSfxAt || 0) < 150) return;
+      play("click");
+    }, 30);
     // gentle press animation on real <button>s only (avoids clobbering cards)
     if (el.tagName === "BUTTON") {
       el.classList.remove("kqfx-boop"); void el.offsetWidth; el.classList.add("kqfx-boop");

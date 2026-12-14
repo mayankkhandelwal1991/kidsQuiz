@@ -10,7 +10,7 @@
   'use strict';
   if (window.KQA) return;
   // 🎨 Sticker look for every activity page (sticker.js loads sticker.css and the Fredoka font)
-  try { if (!window.Sticker && !document.querySelector('script[src*="sticker.js"]')) { var stk = document.createElement('script'); stk.src = (document.currentScript ? document.currentScript.src.replace(/activities\/kq-act\.js[^/]*$/, '') : '../') + 'sticker.js?v=6f8c31d3'; document.head.appendChild(stk); } } catch (e) {}
+  try { if (!window.Sticker && !document.querySelector('script[src*="sticker.js"]')) { var stk = document.createElement('script'); stk.src = (document.currentScript ? document.currentScript.src.replace(/activities\/kq-act\.js[^/]*$/, '') : '../') + 'sticker.js?v=ab75532d'; document.head.appendChild(stk); } } catch (e) {}
   var LEVELS = [0, -1, 1, 2, 3, 4, 5];
   function lsJ(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function setJ(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }

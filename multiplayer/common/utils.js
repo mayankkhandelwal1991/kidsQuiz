@@ -210,7 +210,7 @@ export class SoundManager {
     let ctx;
     try { ctx = this._ensureContext(); } catch (e) { this._buffers[name] = 'broken'; return; }
     this._buffers[name] = 'loading';
-    fetch(this._soundBase + name + '.mp3?v=2')
+    fetch(this._soundBase + name + '.mp3?v=3')
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .then((ab) => new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)))
       .then((buf) => { this._buffers[name] = buf; })
@@ -220,7 +220,7 @@ export class SoundManager {
   _makePool(name, size = 2) {
     const items = [];
     for (let i = 0; i < size; i++) {
-      const a = new Audio(this._soundBase + name + '.mp3?v=2');
+      const a = new Audio(this._soundBase + name + '.mp3?v=3');
       a.preload = 'auto';
       a.volume = 0.85;
       items.push(a);

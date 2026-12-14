@@ -89,7 +89,7 @@ function onGameComplete() {
   // Load the shared leaderboard module (sits next to ads.js in /Game).
   if (!window.KQ) {
     var s = document.createElement('script');
-    s.src = ADS_BASE + 'kq-leaderboard.js?v=c64ab4c7';
+    s.src = ADS_BASE + 'kq-leaderboard.js?v=5e7d6d79';
     s.async = false;
     document.head.appendChild(s);
   }
@@ -99,7 +99,7 @@ function onGameComplete() {
   // actually do something in every game, without editing any game file.
   if (!window.KQFX) {
     var fx = document.createElement('script');
-    fx.src = ADS_BASE + 'kq-fx.js?v=4c065da5';
+    fx.src = ADS_BASE + 'kq-fx.js?v=b8f4adcc';
     fx.async = false;
     document.head.appendChild(fx);
   }

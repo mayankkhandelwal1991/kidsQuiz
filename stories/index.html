@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="../sticker.js?v=6f8c31d3"></script>
+<script src="../sticker.js?v=ab75532d"></script>
 <meta charset="UTF-8">
 <link rel="icon" href="../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../images/favicon/apple-touch-icon.png">
 <!-- Google AdSense (website only). Inside the Android app ad requests are paused:
@@ -128,8 +128,19 @@
   .tell .txt { flex: 1; min-width: 0; }
   .teller { flex: 0 0 auto; width: 48px; margin-top: 4px; }
   .teller .owl { width: 48px; height: 48px; animation: none; }
-  .teller.on .owl { animation: tellTalk .32s ease-in-out infinite alternate; }
-  @keyframes tellTalk { to { transform: translateY(-4px) rotate(-4deg) scale(1.04); } }
+  .teller.on .owl { animation: tellTalk 1.4s ease-in-out infinite alternate; }
+  @keyframes tellTalk { to { transform: translateY(-3px) rotate(-3deg); } }
+  /* 👄 lip-sync: the mouth opens on every syllable the voice says (see flap()) */
+  .owl .om { opacity: 0; transition: opacity .05s; }
+  .owl .lb { transition: transform .06s ease-out; transform-box: fill-box; }
+  .lips.open .owl .om { opacity: 1; }
+  .lips.open .owl .lb { transform: translateY(4.5px); }
+  .sc .ac .mo { position: absolute; left: var(--mx); top: var(--my); width: var(--mw); aspect-ratio: 1.3; translate: -50% -50%; z-index: 2; pointer-events: none;
+    border-radius: 48% 48% 52% 52% / 38% 38% 62% 62%; background: radial-gradient(ellipse 60% 45% at 50% 88%, #f472b6 0 70%, transparent 72%), #4a0d12;
+    box-shadow: 0 0 0 1.5px rgba(43,10,18,.35); scale: 1 0; opacity: 0; transition: scale .06s ease-out, opacity .05s; }
+  .sc .ac.lips.open .mo { scale: 1 1; opacity: 1; }
+  .sc .ac.lips.nomo .fl { transition: scale .07s ease-out; transform-origin: 50% 100%; }
+  .sc .ac.lips.nomo.open .fl { scale: 1.05 .93; }
   .sc .think { position: absolute; left: 50%; top: 7%; transform: translateX(-50%); z-index: 6; background: #fff; border-radius: 22px; padding: 6px 14px; font-weight: 800; font-size: clamp(15px, 4.2vw, 20px); color: #4c1d95; box-shadow: 0 6px 16px rgba(0,0,0,.18); white-space: nowrap; animation: pop .35s cubic-bezier(.34,1.56,.64,1); display: flex; align-items: center; gap: 6px; }
   @media (prefers-reduced-motion: reduce) { .reader .sc .cam, .sc .amb { animation: none !important; } }
   /* ---------- reader ---------- */
@@ -240,8 +251,10 @@ window.KQFX_NO_MUTE = true;
 
   /* ---------- speech: one sentence at a time so it can be highlighted ---------- */
   let speechToken = 0;
-  function stopSpeech() { speechToken++; teller(false); try { if (sfxNow) sfxNow.pause(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} try { if (window.Android && Android.stopSpeaking) Android.stopSpeaking(); } catch (e) {} }
+  function stopSpeech() { speechToken++; teller(false); lipsOff(); ttsWait = {}; try { if (sfxNow) sfxNow.pause(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} try { if (window.Android && Android.stopSpeaking) Android.stopSpeaking(); } catch (e) {} }
   let LANG = 'en-US', PITCH = 1.1;
+  let ttsSeq = 0, ttsWait = {};
+  window.kqTtsEv = (kind, id, at) => { const h = ttsWait[id]; if (!h) return; if (kind === 'start') { ttsWait[id + 's'] = 1; h.start(); } else if (kind === 'word') h.word(+at || 0); else if (kind === 'done') h.done(); };
   // onWord(i): called as word i starts (from the voice's word events, or timed by word length)
   function sayOne(text, rate, done, onWord, pitch) {
     const words = text.split(/\s+/).filter(Boolean), est = 700 + words.length * 430 / rate;
@@ -253,6 +266,22 @@ window.KQFX_NO_MUTE = true;
       words.forEach((w, i) => { timers.push(setTimeout(() => { if (!finished) onWord(i); }, t)); t += span * (w.length + 2) / total; });
     };
     if (muted()) { timed(); return setTimeout(fin, est); }
+    // New app (1.0.19+): the phone's voice reports each word and the end of the line
+    try {
+      if (typeof Android !== 'undefined' && Android && typeof Android.speakId === 'function') {
+        const id = String(++ttsSeq), starts = []; text.replace(/\S+/g, (m, at) => { starts.push(at); return m; });
+        let gotWord = false;
+        ttsWait['u' + id] = {
+          start: () => { timers.push(setTimeout(() => { if (!gotWord && !finished) timed(); }, 450)); },
+          word: (at) => { if (!onWord || finished) return; gotWord = true; let i = 0; while (i + 1 < starts.length && starts[i + 1] <= at) i++; onWord(i); },
+          done: () => { delete ttsWait['u' + id]; fin(); }
+        };
+        Android.speakId(text, LANG, String(rate), String(pitch || PITCH), id);
+        timers.push(setTimeout(() => { if (!gotWord && !finished && !ttsWait['u' + id + 's']) timed(); }, 1500));   // the voice never said it started
+        timers.push(setTimeout(fin, est * 2.2 + 2500));                                                                  // nor that it ended
+        return;
+      }
+    } catch (e) {}
     try {
       if (typeof Android !== 'undefined' && Android && typeof Android.speakEx === 'function') { Android.speakEx(text, LANG, String(rate), String(pitch || PITCH)); timed(); return setTimeout(fin, est); }
       if (typeof Android !== 'undefined' && Android && typeof Android.speak === 'function') { Android.speak(text, LANG); timed(); return setTimeout(fin, est); }
@@ -282,12 +311,14 @@ window.KQFX_NO_MUTE = true;
         if (my !== speechToken) return;
         if (chanting()) KQChant.duck(true);
         const story = R && !R.rhyme, v = story ? tellVoice(spans, k, rate) : { rate: rate, pitch: undefined, pause: 0 };
-        const lag = story ? (spotlight(spans, k), sfx(spans[k].textContent)) : 0;
+        const speaker = story ? spotlight(spans, k) : null;
+        const lag = story ? sfx(spans[k].textContent) : 0;
         teller(true);
+        lipsOn(speaker || document.getElementById('teller'));
         setTimeout(() => {
           if (my !== speechToken) return;
-          sayOne(spans[k].textContent.replace(/[“”"]/g, ''), v.rate, () => { teller(false); if (chanting()) KQChant.duck(false); if (!story && R && R.rhyme) sfx(spans[k].textContent); k++; setTimeout(step, v.pause); },
-            (i) => { if (my !== speechToken) return; ws.forEach((w, j) => w.classList.toggle('now', j === i)); }, v.pitch);
+          sayOne(spans[k].textContent.replace(/[“”"]/g, ''), v.rate, () => { teller(false); lipsOff(); if (chanting()) KQChant.duck(false); if (!story && R && R.rhyme) sfx(spans[k].textContent); k++; setTimeout(step, v.pause); },
+            (i) => { if (my !== speechToken) return; ws.forEach((w, j) => w.classList.toggle('now', j === i)); flap(ws[i] && ws[i].textContent, v.rate); }, v.pitch);
         }, lag);
       };
       // a rhyme with music: each line starts on the beat, like a song
@@ -352,7 +383,14 @@ window.KQFX_NO_MUTE = true;
       a.classList.toggle('talk', on);
       if (on && talk && !speaker) speaker = a;
     });
+    // a quoted line with no name near it: when only one character is on the page, it is theirs
+    if (talk && !speaker) {
+      const NOT = /^(🌞|☀️|🌙|🌕|⭐|🌳|🌧️|🌱|🥚|🎈)$/, cast = acts.filter((a) => !NOT.test(a.dataset.e) && (whoRe(a.dataset.e) || MOUTH[a.dataset.e]));
+      const kinds = new Set(cast.map((a) => a.dataset.e));
+      if (kinds.size === 1) { speaker = cast[0]; speaker.classList.add('talk'); }
+    }
     if (speaker) { const b = document.createElement('span'); b.className = 'bub'; b.innerHTML = '<img src="../images/emoji/1f4ac.svg" alt="">'; speaker.appendChild(b); }
+    return speaker;
   }
   // sound effects: real animal sounds, water, wind, magic …  (one per sentence, each once a page)
   const SFX = [
@@ -377,6 +415,48 @@ window.KQFX_NO_MUTE = true;
     return 0;
   }
   function teller(on) { const t = document.getElementById('teller'); if (t) t.classList.toggle('on', !!on); }
+
+  /* ---------- 👄 lip-sync ----------
+     Whoever is talking (the owl for the narrator, or the character whose line it is)
+     opens and closes its mouth once per syllable, started by each word the voice
+     actually says (word events from the voice; timed only when the voice gives none).
+     MOUTH: where the mouth is on each picture: [left %, top %, width %]. Pictures
+     with no mouth to see (ant, bee, elephant …) do a little talking squash instead. */
+  const MOUTH = {
+    '🧒': [53, 79, 20], '👦': [49, 79, 22], '👧': [49, 73, 22], '🧑': [49, 70, 13], '🧔': [49, 69, 14], '👨': [49, 71, 14], '🤴': [49, 85, 20],
+    '👩': [49, 78, 18], '👴': [50, 77, 22], '👵': [49, 83, 18], '🧑‍🚀': [61, 66, 12], '🧑‍🌾': [61, 66, 12], '👨‍🌾': [61, 63, 12],
+    '🐭': [50, 91, 13], '🦁': [49, 77, 17], '🦊': [51, 91, 12], '🐰': [49, 88, 15], '🐶': [49, 82, 16], '🐱': [49, 80, 18], '🐸': [50, 64, 34],
+    '🐯': [49, 89, 14], '🐻': [49, 89, 14], '🐵': [49, 82, 24], '🐺': [49, 88, 12], '🦌': [49, 95, 10], '🦉': [49, 37, 12], '🐔': [49, 60, 22],
+    '🦆': [9, 30, 13], '🐦‍⬛': [7, 32, 12], '🐦': [8, 34, 12], '🐤': [12, 43, 12], '🪿': [16, 15, 10], '🐊': [8, 53, 14], '🐢': [7, 52, 8],
+    '🐟': [10, 71, 11], '🐴': [8, 81, 10], '🐒': [8, 40, 9], '🐕': [8, 30, 8], '🐈': [7, 39, 6]
+  };
+  let lipEl = null, flapT = [];
+  function lipsOff() { flapT.forEach(clearTimeout); flapT = []; if (lipEl) lipEl.classList.remove('lips', 'open', 'nomo'); lipEl = null; }
+  function lipsOn(el) {
+    lipsOff(); if (!el) return;
+    if (el.classList.contains('ac')) {
+      const m = MOUTH[el.dataset.e], fl = el.querySelector('.fl');
+      if (m && fl && !fl.querySelector('.mo')) { const mo = document.createElement('span'); mo.className = 'mo'; mo.style.cssText = '--mx:' + m[0] + '%;--my:' + m[1] + '%;--mw:' + m[2] + '%'; fl.appendChild(mo); }
+      if (!m) el.classList.add('nomo');
+    }
+    el.classList.add('lips'); lipEl = el;
+  }
+  // syllables in a word: vowel groups (English), about one per 2–3 letters (Hindi)
+  function sylls(w) {
+    w = String(w || '').toLowerCase();
+    if (/[\u0900-\u097f]/.test(w)) return Math.max(1, Math.min(4, Math.round(w.replace(/[^\u0900-\u097f]/g, '').length / 2.5)));
+    const v = w.replace(/[^a-z]/g, '').replace(/e$/, '').match(/[aeiouy]+/g);
+    return Math.max(1, Math.min(4, v ? v.length : 1));
+  }
+  function flap(word, rate) {
+    const el = lipEl; if (!el) return;
+    flapT.forEach(clearTimeout); flapT = [];
+    const n = sylls(word), d = Math.max(95, 175 / (rate || 1));
+    for (let j = 0; j < n; j++) {
+      flapT.push(setTimeout(() => el.classList.add('open'), j * d));
+      flapT.push(setTimeout(() => el.classList.remove('open'), j * d + d * 0.62));
+    }
+  }
   function introText() {
     const nm = childName(), t = fill(R.s.title), hi = /^hi/.test(LANG);
     if (R.rhyme) return hi ? 'नमस्ते ' + nm + '! चलो साथ में गाते हैं — ' + t + '! ताली बजाओ!' : 'Hello ' + nm + '! Let’s sing ' + t + ' together. Clap your hands with me!';
@@ -385,7 +465,8 @@ window.KQFX_NO_MUTE = true;
   function tellIntro(tok, go) {
     stopSpeech(); const my = speechToken;
     teller(true); if (chanting()) KQChant.duck(true);
-    sayOne(introText(), 0.9, () => { teller(false); if (chanting()) KQChant.duck(false); if (my !== speechToken || tok !== R.tok) return; setTimeout(go, 350); }, null, 1.15);
+    const iw = introText().split(/\s+/).filter(Boolean); lipsOn(document.getElementById('teller'));
+    sayOne(introText(), 0.9, () => { teller(false); lipsOff(); if (chanting()) KQChant.duck(false); if (my !== speechToken || tok !== R.tok) return; setTimeout(go, 350); }, (i) => flap(iw[i], 0.9), 1.15);
   }
   // halfway through a story: "What do you think will happen next?"
   function thinkMoment(tok, next) {
@@ -395,10 +476,12 @@ window.KQFX_NO_MUTE = true;
     const sc = $app.querySelector('.reader .sc'), hi = /^hi/.test(LANG), nm = childName();
     if (sc) { const b = document.createElement('div'); b.className = 'think'; b.innerHTML = emo('🤔', 26) + (hi ? ' आगे क्या होगा?' : ' What happens next?'); sc.appendChild(b); }
     stopSpeech(); const my = speechToken; teller(true);
-    sayOne(hi ? 'अब आगे क्या होगा, ' + nm + '? सोचो!' : 'Hmm… what do you think will happen next, ' + nm + '?', 0.9, () => {
-      teller(false); if (my !== speechToken || tok !== R.tok) return;
+    const tq = hi ? 'अब आगे क्या होगा, ' + nm + '? सोचो!' : 'Hmm… what do you think will happen next, ' + nm + '?', tw = tq.split(/\s+/).filter(Boolean);
+    lipsOn(document.getElementById('teller'));
+    sayOne(tq, 0.9, () => {
+      teller(false); lipsOff(); if (my !== speechToken || tok !== R.tok) return;
       setTimeout(() => { const b = $app.querySelector('.think'); if (b) b.remove(); if (tok === R.tok) next(); }, 1800);
-    }, null, 1.2);
+    }, (i) => flap(tw[i], 0.9), 1.2);
   }
 
   /* ---------- scene ---------- */
@@ -666,7 +749,7 @@ window.KQFX_NO_MUTE = true;
     } catch (e) {}
   }
   function owlSvg() {
-    return '<svg class="owl" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 30 L40 12 L50 30Z" fill="#7c3aed"/><path d="M70 30 L80 12 L90 30Z" fill="#7c3aed"/><ellipse cx="60" cy="70" rx="42" ry="44" fill="#8b5cf6"/><ellipse cx="60" cy="82" rx="26" ry="28" fill="#ede9fe"/><circle cx="44" cy="50" r="17" fill="#fff"/><circle cx="76" cy="50" r="17" fill="#fff"/><circle cx="46" cy="51" r="8" fill="#1e1b4b"/><circle cx="74" cy="51" r="8" fill="#1e1b4b"/><path d="M54 62 L66 62 L60 72Z" fill="#f59e0b"/><rect x="34" y="92" width="52" height="20" rx="4" fill="#f472b6"/><rect x="58" y="92" width="4" height="20" fill="#be185d"/></svg>';
+    return '<svg class="owl" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 30 L40 12 L50 30Z" fill="#7c3aed"/><path d="M70 30 L80 12 L90 30Z" fill="#7c3aed"/><ellipse cx="60" cy="70" rx="42" ry="44" fill="#8b5cf6"/><ellipse cx="60" cy="82" rx="26" ry="28" fill="#ede9fe"/><circle cx="44" cy="50" r="17" fill="#fff"/><circle cx="76" cy="50" r="17" fill="#fff"/><circle cx="46" cy="51" r="8" fill="#1e1b4b"/><circle cx="74" cy="51" r="8" fill="#1e1b4b"/><ellipse class="om" cx="60" cy="67.5" rx="5.5" ry="4.5" fill="#4a0d12"/><path d="M54 62 L66 62 L60 69Z" fill="#f59e0b"/><path class="lb" d="M55.5 66.5 L64.5 66.5 L60 72Z" fill="#d97706"/><rect x="34" y="92" width="52" height="20" rx="4" fill="#f472b6"/><rect x="58" y="92" width="4" height="20" fill="#be185d"/></svg>';
   }
 
   function route() {
@@ -688,7 +771,7 @@ window.KQFX_NO_MUTE = true;
   load().then(route).catch(() => { $app.innerHTML = '<div class="soon" style="margin-top:40px">' + emo('📡', 40) + '<br>Stories could not load. Check the internet and try again.</div>'; });
 })();
 </script>
-<script src="../games/kq-leaderboard.js?v=c64ab4c7"></script>
+<script src="../games/kq-leaderboard.js?v=5e7d6d79"></script>
 <script src="../web-ads.js?v=c2420f14"></script>
 </body>
 </html>

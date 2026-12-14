@@ -12,7 +12,7 @@
 <title>Kids Quiz - Home</title>
 <link rel="stylesheet" href="quiz-theme.css?v=453b5092">
 <link rel="stylesheet" href="sticker.css?v=0a2f55fd">
-<script src="sticker.js?v=6f8c31d3"></script>
+<script src="sticker.js?v=ab75532d"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <script>window.KQFX_NO_MUTE = true;   /* the header has its own sound button (no floating one over the buttons) */</script>
@@ -301,6 +301,9 @@ body.pg-home .bg-decor { display: none !important; }
 /* Grown-ups: the menu opens as a sheet above the bottom bar */
 .hm-actions.open { top: auto !important; bottom: calc(96px + env(safe-area-inset-bottom)) !important; right: 50% !important; transform: translateX(50%); width: min(420px, calc(100vw - 28px)) !important;
   background: var(--stk-butter) !important; border: var(--stk-line); border-radius: 28px !important; box-shadow: var(--stk-shadow) !important; max-height: calc(100vh - 140px); overflow: auto; }
+/* the page behind every grown-ups / home popup fades, like the other popups */
+#menuScreen.hm-dim::before { content: ''; position: fixed; inset: 0; z-index: 2147483000; background: rgba(43,35,80,.5); animation: stkFade .2s ease-out; }
+.hm-actions.open { animation: stkSheet .28s cubic-bezier(.2,1.2,.4,1); }
 .hm-actions.open > button { background: #fff !important; border: 2px solid var(--stk-ink) !important; border-radius: 18px !important; }
 .hm-festbox .kqev { border: var(--stk-line); box-shadow: var(--stk-shadow); border-radius: 28px; }
 .hm-moresheet { background: var(--stk-butter) !important; }
@@ -773,7 +776,7 @@ function showQuizCategoryModal() {
     attachRipple('#quizCategoryGrid .menu-card');
   }
   var m = document.getElementById('quizCategoryModal');
-  if (!m) return;
+  if (!m) return; kqPopSfx();
   m.classList.remove('hidden');
   m.style.display = 'flex';
 }
@@ -784,9 +787,10 @@ function closeQuizCategoryModal() {
   m.style.display = 'none';
 }
 
+function kqPopSfx() { try { if (window.Sticker) Sticker.sound('whoosh'); else if (window.KQFX) KQFX.play('whoosh'); } catch (e) {} }   // every popup opens with the same swoosh + pling
 function showGameOptions() {
   var m = document.getElementById('gameModeModal');
-  if (!m) return;
+  if (!m) return; kqPopSfx();
   m.classList.remove('hidden');
   m.style.display = 'flex';
 }
@@ -1021,7 +1025,7 @@ function renderFestTile() {
 function hmOpenFest() {
   const m = document.getElementById('hmFestSheet'); if (!m || !window.KQFest) return;
   KQFest.mountBanner(document.getElementById('hmFestBody'));
-  m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
+  m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); kqPopSfx();
 }
 function hmCloseFest() { const m = document.getElementById('hmFestSheet'); if (m) { m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); } }
 document.addEventListener('DOMContentLoaded', renderFestTile);
@@ -1277,7 +1281,7 @@ function renderRoleToggle() {
 function hmOpenMore(sectionId) {
   const m = document.getElementById('hmMore'); if (!m) return;
   document.querySelectorAll('.hm-dock .kh-tab').forEach((t) => t.classList.toggle('on', t.dataset.tab === (sectionId === 'hmSkillsH' ? 'skills' : 'more')));
-  if (!m.classList.contains('open')) { m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); try { history.pushState({ more: 1 }, '', '#more'); } catch (e) {} }
+  if (!m.classList.contains('open')) { kqPopSfx(); m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); try { history.pushState({ more: 1 }, '', '#more'); } catch (e) {} }
   const t = sectionId && document.getElementById(sectionId), body = m.querySelector('.hm-mbody');
   if (body) body.scrollTop = t ? t.offsetTop - 8 : 0;
 }
@@ -1445,7 +1449,7 @@ function openLeaderboardHubModal() {
       '<button type="button" class="lbhub-lv' + (n === 1 ? ' active' : '') + '" data-level="' + n + '" onclick="selectHubLevel(' + n + ')">' + classLabel(n) + '</button>').join('');
   }
   var m = document.getElementById('leaderboardHubModal');
-  if (!m) return;
+  if (!m) return; kqPopSfx();
   m.classList.remove('hidden');
   m.style.display = 'flex';
 }
@@ -1628,7 +1632,7 @@ function hmStartFlow() {
 if (window.KQRole && KQRole.needAsk()) setTimeout(function () { KQRole.ask().then(function (r) { if (r === 'student') hmStartFlow(); }); }, 300);
 else hmStartFlow();
 </script>
-<script src="games/kq-leaderboard.js?v=c64ab4c7"></script>
+<script src="games/kq-leaderboard.js?v=5e7d6d79"></script>
 <script>try { KQFollow.maybe(); } catch (e) {}</script>
 <script src="web-ads.js?v=c2420f14"></script>
 <script>try { KQWebAds.rails(); } catch (e) {}</script>
@@ -1670,16 +1674,18 @@ else hmStartFlow();
   var btn = document.getElementById('hmMenuBtn'), box = document.getElementById('hmActions');
   if (!btn || !box) return;
   function isOpen() { return box.classList.contains('open'); }
-  function close() { box.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = '☰'; }
+  function close() { box.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = '☰'; dim(false); }
+  function dim(on) { const ms = document.getElementById('menuScreen'); if (ms) ms.classList.toggle('hm-dim', on); }
   function open() {
     var r = btn.getBoundingClientRect();
     box.style.top = Math.round(r.bottom + 8) + 'px';
     openY = window.scrollY;
-    box.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); btn.textContent = '✕';
+    box.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); btn.textContent = '✕'; dim(true); if (window.kqPopSfx) kqPopSfx();
   }
   btn.onclick = function (e) { e.stopPropagation(); isOpen() ? close() : open(); };
-  // Tap outside closes it. (No dimming layer: the page's .container has its own
-  // z-index, so a layer on <body> would sit ON TOP of the menu and eat the taps.)
+  // Tap outside closes it. The fading layer (#menuScreen.hm-dim::before) sits inside
+  // #menuScreen, under the menu: a layer on <body> would sit ON TOP of the menu, since
+  // the home screen has its own z-index.
   document.addEventListener('pointerdown', function (e) { if (isOpen() && !box.contains(e.target) && e.target !== btn && !(e.target.closest && e.target.closest('#hmGrown'))) close(); }, true);
   box.addEventListener('click', function (e) { if (e.target.closest('button') && e.target.closest('button').id !== 'hmSound') setTimeout(close, 60); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { close(); btn.focus(); } });

@@ -202,7 +202,7 @@
             like.map((x) => { const cc = colorOf(x, cfg.games.indexOf(x)); return '<button class="h-mini" data-id="' + esc(x.id) + '" style="background:linear-gradient(135deg,' + cc[0] + ',' + cc[1] + ')">' + img(x.icon, 34) + '<span>' + esc(x.title) + '</span></button>'; }).join('') + '</div></div>' : '') +
         '</div>';
       sheet.scrollTop = 0;
-      sheet.classList.add('on'); bg.classList.add('on');
+      sheet.classList.add('on'); bg.classList.add('on'); try { if (window.KQFX) KQFX.play('whoosh'); } catch (e) {}
       document.getElementById('hClose').onclick = () => { snd.tap(); close(); };
       document.getElementById('hLb').onclick = () => { if (window.KQ && KQ.open) KQ.open(cfg.boardCat, g.boardId || g.id, g.title); else location.href = base + 'leaderboard.html?cat=' + cfg.boardCat; };
       document.getElementById('hRand').onclick = () => { snd.tap(); const o = cfg.games.filter((x) => x.id !== g.id); open(o[Math.floor(Math.random() * o.length)].id); };

@@ -49,6 +49,17 @@
   .h-row { display:flex; gap:12px; overflow-x:auto; padding:4px 2px 12px; scrollbar-width:none; }
   .h-row::-webkit-scrollbar { display:none; }
   .h-row .h-card { flex:0 0 132px; }
+  .h-exp { background:linear-gradient(135deg,#9B6BFF,#38B6FF); color:#fff; border-radius:26px; padding:14px 16px; margin:4px 0 6px; box-shadow:0 7px 0 color-mix(in srgb,#9B6BFF 72%,#1a1446); display:flex; gap:12px; align-items:center; }
+  .h-exp .lv { font-size:13px; font-weight:800; opacity:.9; } .h-exp h3 { margin:0; font-size:19px; line-height:1.15; }
+  .h-exp .bar { height:12px; border-radius:99px; background:rgba(255,255,255,.3); margin:8px 0 2px; overflow:hidden; } .h-exp .bar i { display:block; height:100%; background:#FFC21A; border-radius:99px; transition:width .8s; }
+  .h-exp .tx { flex:1; min-width:0; }
+  .h-dice { flex:0 0 auto; border:none; border-radius:20px; background:#FFC21A; color:#23305C; font:800 14px 'Baloo 2',sans-serif; padding:8px 10px 6px; box-shadow:0 5px 0 #c98a00; display:grid; place-items:center; gap:0; min-width:84px; }
+  .h-dice:active { transform:translateY(3px); box-shadow:0 2px 0 #c98a00; } .h-dice .d { font-size:30px; line-height:1; } .h-dice.spin .d { animation:hdice .5s linear infinite; }
+  @keyframes hdice { to { transform:rotate(360deg); } }
+  .h-sec .lb { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .h-sec .all { margin-left:auto; white-space:nowrap; flex:0 0 auto; border:none; background:#fff; color:#38B6FF; font:800 14px 'Baloo 2',sans-serif; border-radius:99px; padding:4px 12px; box-shadow:0 3px 0 rgba(0,0,0,.08); }
+  .h-card .ok { position:absolute; right:8px; top:72px; z-index:2; width:24px; height:24px; border-radius:50%; background:#3DD47C; color:#fff; font-size:14px; font-weight:900; display:grid; place-items:center; box-shadow:0 2px 0 rgba(0,0,0,.15); }
+  .h-card.pick .top::before { content:''; position:absolute; inset:6px; border:3px dashed rgba(255,255,255,.7); border-radius:18px; }
   .h-grid { display:grid; gap:14px; grid-template-columns:repeat(2,1fr); }
   .h-card { position:relative; border:none; padding:0; border-radius:24px; background:#fff; box-shadow:0 7px 0 rgba(0,0,0,.1),0 12px 22px rgba(0,0,0,.08); overflow:hidden; text-align:center; color:var(--ink); animation:hpop .4s cubic-bezier(.34,1.56,.64,1) both; }
   .h-card:active { transform:translateY(4px); box-shadow:0 3px 0 rgba(0,0,0,.1); }
@@ -138,17 +149,34 @@
     const tabColor = {}; (cfg.tabs || []).forEach((t, i) => { tabColor[t.id] = COLORS[i % COLORS.length]; });   // one flat sticker colour per kind
     const colorOf = (g, i) => (cfg.colorByTab !== false && tabColor[g.tab]) || COLORS[cfg.games.indexOf(g) % COLORS.length];
 
+    // 🧭 explorer: which games this child already tried (same keys the play button writes)
+    const triedMap = () => { try { return Object.assign({}, JSON.parse(localStorage.getItem('kq_plays_' + cfg.mode) || '{}'), Object.fromEntries(recent().map((x) => [x, 1]))); } catch (e) { return {}; } };
+    let TM = triedMap();
+    const tried = (id) => !!TM[id];
+    const LEVELS = [[0, '🐣 Rookie'], [5, '🧭 Explorer'], [15, '🚀 Adventurer'], [30, '🦁 Ranger'], [60, '👑 Game Legend']];
+    const daySeed = (() => { const d = new Date(); return d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate(); })();
+    function todayPicks() {   // 3 games not tried yet, from different sections, same all day
+      const fresh = cfg.games.filter((g) => !tried(g.id)), pool = fresh.length >= 3 ? fresh : cfg.games.slice();
+      const out = [], seen = {}; let k = daySeed;
+      for (let n = 0; n < pool.length * 2 && out.length < 3; n++) { k = (k * 9301 + 49297) % 233280; const g = pool[k % pool.length]; if (out.indexOf(g) < 0 && (!seen[g.tab] || n > pool.length)) { out.push(g); seen[g.tab] = 1; } }
+      return out;
+    }
+    function surprise(btn) {
+      const fresh = cfg.games.filter((g) => !tried(g.id)), pool = fresh.length ? fresh : cfg.games;
+      const g = pool[Math.floor(Math.random() * pool.length)], d = btn.querySelector('.d');
+      btn.classList.add('spin'); let n = 0;
+      const t = setInterval(() => { snd.tap(); if (d) d.innerHTML = img(cfg.games[Math.floor(Math.random() * cfg.games.length)].icon, 30); if (++n > 7) { clearInterval(t); btn.classList.remove('spin'); snd.correct(); open(g.id); setTimeout(() => { if (d) d.textContent = '🎲'; }, 400); } }, 110);
+    }
     function card(g, i) {
       const c = colorOf(g, i);
       return '<button class="h-card" data-id="' + esc(g.id) + '" data-kq-cost="' + (cfg.mode === 'multi' ? 'multi' : 'single') + '/' + esc(g.id) + '" style="animation-delay:' + Math.min(i, 20) * 30 + 'ms">' +
-        (g.badge ? '<span class="bdg">' + esc(g.badge) + '</span>' : '') + (g.players ? '<span class="pl">👥 ' + esc(g.players) + '</span>' : '') +
+        (g.badge ? '<span class="bdg">' + esc(g.badge) + '</span>' : '') + (g.players ? '<span class="pl">👥 ' + esc(g.players) + '</span>' : '') + (tried(g.id) ? '<span class="ok" title="Played">✓</span>' : '') +
         '<span class="top" style="background:linear-gradient(135deg,' + c[0] + ',' + c[1] + ')"><span class="pic">' + img(g.icon, 60) + '</span></span>' +
         '<span class="nm">' + esc(g.title) + '</span></button>';
     }
     function draw() {
       const list = cfg.games.filter((g) => tab === 'all' || g.tab === tab);
       const rec = recent().map((id) => cfg.games.find((g) => g.id === id)).filter(Boolean).slice(0, 8);
-      const hot = cfg.games.filter((g) => g.badge).slice(0, 10);
       let h = '<div class="h-bar"><button class="h-btn" id="hHome" aria-label="Home">🏠</button><h1>' + esc(cfg.title) + '</h1>' +
         '<button class="h-btn" id="hBoard" aria-label="Leaderboard">🏆</button><button class="h-btn" id="hMute" aria-label="Sound">' + (muted() ? '🔇' : '🔊') + '</button></div>' +
         '<div class="h-hello">' + owl() + '<div><h2>Let’s play, ' + esc(name) + '!</h2><p>' + esc(cfg.subtitle) + '</p></div></div>';
@@ -156,13 +184,34 @@
         h += '<div class="h-chips"><button class="h-chip' + (tab === 'all' ? ' on' : '') + '" data-tab="all" style="--chip:#FFB020">' + img('🕹️', 26) + 'All</button>' +
           cfg.tabs.map((t) => '<button class="h-chip' + (tab === t.id ? ' on' : '') + '" data-tab="' + esc(t.id) + '" style="--chip:' + tabColor[t.id][1] + '">' + img(t.icon, 26) + esc(t.label) + '</button>').join('') + '</div>';
       }
-      if (tab === 'all' && rec.length) h += '<div class="h-sec">' + img('▶️', 24) + ' Play again</div><div class="h-row">' + rec.map(card).join('') + '</div>';
       // (no 'New & popular' row: fewer things on the screen; the new games carry their badge in the list)
-      const tl = tab === 'all' ? 'All games' : (cfg.tabs.find((t) => t.id === tab) || {}).label;
-      h += '<div class="h-sec">' + img('🎮', 24) + ' ' + esc(tl) + ' <span style="color:var(--muted);font-size:14px">(' + list.length + ')</span></div>';
-      h += list.length ? '<div class="h-grid">' + list.map(card).join('') + '</div>' : '<div class="h-empty">No games here yet.</div>';
+      TM = triedMap();
+      if (tab === 'all' && cfg.games.length > 12 && cfg.tabs && cfg.tabs.length) {
+        // a tour instead of one long list: explorer card, today's picks, one shelf per section
+        const all = cfg.games.length, done = cfg.games.filter((g) => tried(g.id)).length, lv = LEVELS.filter((l) => done >= l[0]).pop(), nx = LEVELS.find((l) => done < l[0]);
+        h += '<div class="h-exp"><div class="tx"><div class="lv">' + esc(lv[1]) + '</div><h3>You tried ' + done + ' of ' + all + ' games!</h3><div class="bar"><i style="width:' + Math.max(done ? 4 : 0, Math.round(done / all * 100)) + '%"></i></div>' +
+          '<div class="lv">' + (nx ? (nx[0] - done) + ' new games to become ' + esc(nx[1]) : 'You played them all — amazing!') + '</div></div>' +
+          '<button class="h-dice" id="hDice" aria-label="Surprise me"><span class="d">🎲</span>Surprise me!</button></div>';
+        const picks = todayPicks();
+        h += '<div class="h-sec">' + img('✨', 24) + ' Try today</div><div class="h-row">' + picks.map((g, i) => card(g, i).replace('class="h-card"', 'class="h-card pick"')).join('') + '</div>';
+        if (rec.length) h += '<div class="h-sec">' + img('▶️', 24) + ' Play again</div><div class="h-row">' + rec.map(card).join('') + '</div>';
+        cfg.tabs.forEach((t) => {
+          const gs = cfg.games.filter((g) => g.tab === t.id); if (!gs.length) return;
+          const nt = gs.filter((g) => tried(g.id)).length;
+          const sorted = gs.filter((g) => !tried(g.id)).concat(gs.filter((g) => tried(g.id)));   // new-to-you first
+          h += '<div class="h-sec">' + img(t.icon, 24) + '<span class="lb">' + esc(t.label) + '</span><span style="color:var(--muted);font-size:14px;white-space:nowrap">' + nt + '/' + gs.length + '</span>' +
+            (gs.length > 3 ? '<button class="all" data-tab="' + esc(t.id) + '">See all ›</button>' : '') + '</div><div class="h-row">' + sorted.map(card).join('') + '</div>';
+        });
+      } else {
+        if (tab === 'all' && rec.length) h += '<div class="h-sec">' + img('▶️', 24) + ' Play again</div><div class="h-row">' + rec.map(card).join('') + '</div>';
+        const tl = tab === 'all' ? 'All games' : (cfg.tabs.find((t) => t.id === tab) || {}).label;
+        const nt = list.filter((g) => tried(g.id)).length;
+        h += '<div class="h-sec">' + img('🎮', 24) + ' ' + esc(tl) + ' <span style="color:var(--muted);font-size:14px">(' + (nt ? nt + ' of ' + list.length + ' played' : list.length) + ')</span></div>';
+        h += list.length ? '<div class="h-grid">' + list.map(card).join('') + '</div>' : '<div class="h-empty">No games here yet.</div>';
+      }
       $app.innerHTML = h;
-      $app.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => { snd.unlock(); snd.tap(); tab = b.dataset.tab; draw(); });
+      $app.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => { snd.unlock(); snd.tap(); tab = b.dataset.tab; draw(); if (b.classList.contains('all')) window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      const dc = document.getElementById('hDice'); if (dc) dc.onclick = () => { snd.unlock(); surprise(dc); };
       $app.querySelectorAll('.h-card').forEach((b) => b.onclick = () => { snd.unlock(); snd.tap(); open(b.dataset.id); });
       document.getElementById('hHome').onclick = () => { location.href = base + 'quiz-home.html'; };
       document.getElementById('hBoard').onclick = () => { location.href = base + 'leaderboard.html?cat=' + cfg.boardCat; };

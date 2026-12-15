@@ -241,7 +241,7 @@ Send a push notification to phones with the Android app **1.0.15 or newer**.
    Android channel, so parents can mute one kind), what it **opens** on tap, a title and a message.
 4. Pick **who**: everyone, classes (LKG–Class 5), teachers (phones with a teacher-mode class),
    an interest from the 3 starting questions, children who like friends, Google families, guests,
-   or **selected players** (tick them in 👥 Players → "🔔 Notify selected").
+   or **selected players** (👥 Players → ☑ Select, tick them → "🔔 Notify selected").
 5. **Send.** Everything sent is listed under 📜 Sent (`pushlog/`).
 
 How phones are grouped: `push.js` subscribes each phone to topics (`all`, `class_lkg`…`class_5`,

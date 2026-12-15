@@ -76,6 +76,8 @@
   th.sorted { color: var(--ink, #1e1b4b); }
   th .arr { font-size: 10px; margin-left: 3px; }
   tr.row { cursor: pointer; }
+  .tools button.primary { color: var(--brand-ink); }
+  @media (max-width: 600px) { table.pl th, table.pl td { padding: 9px 6px; font-size: 13px; } table.pl th { font-size: 10.5px; white-space: normal; letter-spacing: 0; } table.pl .av { display: none; } }
   tr.row:hover td { background: color-mix(in srgb, var(--chip) 50%, transparent); }
   tr.fam td { background: color-mix(in srgb, var(--google) 8%, transparent); font-weight: 700; font-size: 13px; padding-top: 6px; padding-bottom: 6px; }
   tr.row.kid td:nth-child(2) { padding-left: 26px; }
@@ -248,7 +250,7 @@
   // common admin header (admin-nav.js) switches it without reloading.
   const TAB_IDS = ['dash', 'players', 'ads', 'ret', 'coins', 'app', 'tools', 'push'];
   const tabFromHash = () => { const h = (location.hash || '').slice(1); return TAB_IDS.indexOf(h) !== -1 ? h : 'dash'; };
-  const S = { q: '', type: 'all', sort: 'last', sel: new Set(), tab: tabFromHash(), range: 30, back: 0, cMin: '', cMax: '', open: new Set(), cc: 'all', app: 'all', fam: true, dBy: 'last', dFrom: '', dTo: '',
+  const S = { q: '', type: 'all', sort: 'time', day: '0', pick: false, cols: false, moreF: false, sel: new Set(), tab: tabFromHash(), range: 30, back: 0, cMin: '', cMax: '', cc: 'all', app: 'all', fam: false, dBy: 'last', dFrom: '', dTo: '',
     dir: 1, dSort: 'time', dDir: 1, dShow: 50, aQ: '', aType: 'all', aCoin: 'all', aSort: 'req', aOnly: true, rSrc: 'players', rType: 'all', rGroup: 'day', rMode: 'p', rMax: 30 };
   // Children added on one Google account play as "<uid>_c<code>" (profiles.js); the
   // child who first used the account keeps the plain uid. famOf() gives the account uid.
@@ -362,19 +364,20 @@
   function inRange(p) {
     const a = dayMs(S.dFrom), b = dayMs(S.dTo, true), v = p[S.dBy] || 0;
     if (a == null && b == null) return true;
+    if (S.dBy === 'last') { const r = rStats(p); if (r.secs || r.plays) return true; }
     return !!v && (a == null || v >= a) && (b == null || v <= b);
   }
   /* Time played and plays inside the date range (Players: when "Active" dates are set),
      otherwise all time. Visits with a wrong phone clock have no usable date: all-time only. */
   function rangeOn() { return S.dBy === 'last' && !!(S.dFrom || S.dTo); }
   function rStats(p) {
-    if (!rangeOn()) return { secs: p.time, plays: p.attempts.length };
+    if (!rangeOn()) return { secs: p.time, plays: p.attempts.length, pts: p.points };
     const a = dayMs(S.dFrom) || 0, b = dayMs(S.dTo, true) || Infinity, ok = (t) => t >= a && t <= b;
     if (p._rs && p._rs.a === a && p._rs.b === b) return p._rs;
-    let secs = 0, plays = 0;
+    let secs = 0, plays = 0, pts = 0;
     p.sessions.forEach((x) => { if (!x.clock && ok(x.start)) secs += x.dur || 0; });
-    p.attempts.forEach((x) => { if (ok(x.at)) plays++; });
-    return (p._rs = { a, b, secs, plays });
+    p.attempts.forEach((x) => { if (ok(x.at)) { plays++; pts += CUP_PTS[x.cat] || 0; } });
+    return (p._rs = { a, b, secs, plays, pts });
   }
   // a header you can click to sort (again = the other way round)
   function sortTh(key, label, cls, cur, dir, attr, title) {
@@ -389,10 +392,10 @@
   }
   function filtered() {
     const q = S.q.trim().toLowerCase();
-    let list = PLAYERS.filter((p) => (S.type === 'all' || (S.type === 'guest') === p.guest) && (S.cc === 'all' || (p.cc || '') === S.cc) && (S.app === 'all' || appKey(p) === S.app) && inRange(p) && coinOk(p) &&
-      (!q || p.name.toLowerCase().includes(q) || p.key.toLowerCase().includes(q)));
-    const by = { last: (a, b) => b.last - a.last, points: (a, b) => b.points - a.points, plays: (a, b) => rStats(b).plays - rStats(a).plays,
-      time: (a, b) => rStats(b).secs - rStats(a).secs, type: (a, b) => (a.guest - b.guest) || b.last - a.last, app: (a, b) => appSort(appKey(a), appKey(b)) || b.last - a.last, name: (a, b) => a.name.localeCompare(b.name), first: (a, b) => b.first - a.first,
+    // a search looks through every player: no date, App / Website or other filter hides the one you look for
+    let list = q ? ALLP.filter((p) => p.name.toLowerCase().includes(q) || p.key.toLowerCase().includes(q)) : PLAYERS.filter((p) => (S.type === 'all' || (S.type === 'guest') === p.guest) && (S.cc === 'all' || (p.cc || '') === S.cc) && (S.app === 'all' || appKey(p) === S.app) && inRange(p) && coinOk(p));
+    const by = { last: (a, b) => b.last - a.last, points: (a, b) => rStats(b).pts - rStats(a).pts || b.last - a.last, plays: (a, b) => rStats(b).plays - rStats(a).plays,
+      time: (a, b) => rStats(b).secs - rStats(a).secs || b.last - a.last, type: (a, b) => (a.guest - b.guest) || b.last - a.last, app: (a, b) => appSort(appKey(a), appKey(b)) || b.last - a.last, name: (a, b) => a.name.localeCompare(b.name), first: (a, b) => b.first - a.first,
       country: (a, b) => ccName(a.cc).localeCompare(ccName(b.cc)) || b.last - a.last,
       coins: (a, b) => (b.coins || 0) - (a.coins || 0),
       nsent: (a, b) => pushCounts(b).sent - pushCounts(a).sent || pushCounts(b).opened - pushCounts(a).opened || b.last - a.last,
@@ -1344,7 +1347,7 @@
       keep(); const a = audienceOf(d), res = $('pRes');
       if (!d.title.trim() || !d.body.trim()) { res.textContent = 'Write a title and a message.'; return; }
       if (d.aud === 'classes' && !d.classes.length) { res.textContent = 'Pick at least one class.'; return; }
-      if (d.aud === 'sel' && !S.sel.size) { res.textContent = 'Tick players in 👥 Players first.'; return; }
+      if (d.aud === 'sel' && !S.sel.size) { res.textContent = 'Tick players in 👥 Players → ☑ Select first.'; return; }
       if (!confirm('Send "' + d.title + '" to ' + a.label + '?')) return;
       const id = String(Date.now()), base = { type: d.type, title: d.title.trim(), body: d.body.trim(), link: d.link, id, image: PUSH_PIC_URL(d.pic) };
       // for the 📜 Sent row when the queue's sender (GitHub / computer) writes it: who it was for and how many phones
@@ -1489,101 +1492,95 @@
     };
   }
 
+  const DAY_PRE = [['0', 'Today'], ['1', 'Yesterday'], ['7', '7 days'], ['30', '30 days'], ['all', 'All time']];
+  // S.day -> From / To, worked out again each time so "Today" stays today on a page left open ('' = own dates)
+  function applyDay() {
+    if (S.day === '') return;
+    if (S.day === 'all') { S.dFrom = S.dTo = ''; return; }
+    const back = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return isoDay(d); };
+    if (S.day === '1') { S.dFrom = S.dTo = back(1); return; }
+    S.dFrom = back(Math.max(0, +S.day - 1)); S.dTo = back(0);
+  }
   function renderPlayers() {
-    const now = Date.now(), DAY = 86400000;
-    const google = PLAYERS.filter((p) => !p.guest).length;
-    const k = (v, l) => '<div class="kpi"><b>' + v + '</b><span>' + l + '</span></div>';
-    const list = filtered();
-    let h = '<div class="kpis">' + k(PLAYERS.length, 'Players') + k(google, 'Google') + k(PLAYERS.length - google, 'Guests') +
-      k(PLAYERS.filter((p) => now - p.last < DAY).length, 'Active 24h') + k(PLAYERS.filter((p) => now - p.last < 7 * DAY).length, 'Active 7 days') +
-      k(FAMS.size, 'Families') +
-      (rangeOn() ? k(fmtNum(list.reduce((s, p) => s + rStats(p).plays, 0)), 'Plays in range') + k(fmtDur(list.reduce((s, p) => s + rStats(p).secs, 0)), 'Time played in range')
-        : k(fmtNum(PLAYERS.reduce((s, p) => s + p.attempts.length, 0)), 'Plays') + k(fmtDur(PLAYERS.reduce((s, p) => s + p.time, 0)), 'Time played')) + '</div>';
-    h += '<div class="tools"><input type="search" id="q" placeholder="Search name or ID…" value="' + esc(S.q) + '">' +
-      '<div class="seg">' + [['all', 'All'], ['google', 'Google'], ['guest', 'Guests']].map(([v, l]) => '<button data-type="' + v + '" class="' + (S.type === v ? 'on' : '') + '">' + l + '</button>').join('') + '</div>' +
-      (() => { const cnt = {}; PLAYERS.forEach((p) => { cnt[p.cc || ''] = (cnt[p.cc || ''] || 0) + 1; });
-        return '<select id="ccSel" aria-label="Country"><option value="all">🌍 All countries</option>' + Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).map((c) =>
-          '<option value="' + esc(c) + '"' + (S.cc === c ? ' selected' : '') + '>' + esc(ccName(c)) + ' (' + cnt[c] + ')</option>').join('') + '</select>'; })() +
-      (() => { const cnt = {}; PLAYERS.forEach((p) => { const a = appKey(p); cnt[a] = (cnt[a] || 0) + 1; });
-        return '<select id="appSel" aria-label="App version"><option value="all">📱 All app versions</option>' + Object.keys(cnt).sort(appSort).map((a) =>
-          '<option value="' + esc(a) + '"' + (S.app === a ? ' selected' : '') + '>' + esc(a) + ' (' + cnt[a] + ')</option>').join('') + '</select>'; })() +
-      '<span class="drange" title="Date range"><select id="dBy" aria-label="Date of">' + [['last', '📅 Active'], ['first', '🆕 Joined']].map(([v, l]) => '<option value="' + v + '"' + (S.dBy === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>' +
-        '<input type="date" id="dFrom" aria-label="From" value="' + esc(S.dFrom) + '"' + (S.dTo ? ' max="' + esc(S.dTo) + '"' : '') + '><span class="muted">to</span><input type="date" id="dTo" aria-label="To" value="' + esc(S.dTo) + '"' + (S.dFrom ? ' min="' + esc(S.dFrom) + '"' : '') + '>' +
-        '<select id="dPre" aria-label="Quick range"><option value="">Quick…</option><option value="0">Today</option><option value="1">Yesterday</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="m">This month</option><option value="all">All dates</option></select>' +
-        ((S.dFrom || S.dTo) ? '<button id="dClr" title="Clear dates">✕</button>' : '') + '</span>' +
-      (() => { const pre = COIN_PRE.find((x) => String(x[2]) === String(S.cMin) && String(x[3]) === String(S.cMax));
-        return '<span class="drange" title="Coin balance"><select id="cPre" aria-label="Coin balance">' + COIN_PRE.map((x) => '<option value="' + x[0] + '"' + (pre && pre[0] === x[0] ? ' selected' : '') + '>' + (x[0] ? 'Coins ' + x[1] : 'Any coin balance') + (x[0] ? ' (' + PLAYERS.filter((p) => { const c = p.coins || 0; return (x[2] === '' || c >= x[2]) && (x[3] === '' || c <= x[3]); }).length + ')' : '') + '</option>').join('') + (pre ? '' : '<option selected>Coins: custom</option>') + '</select>' +
-          '<input type="number" id="cMin" min="0" placeholder="from" value="' + esc(S.cMin) + '" style="width:76px" aria-label="Coins from"><span class="muted">to</span><input type="number" id="cMax" min="0" placeholder="to" value="' + esc(S.cMax) + '" style="width:76px" aria-label="Coins to"></span>'; })() +
-      '<select id="sort">' + [['last', 'Last active'], ['first', 'Newest'], ['points', 'Points'], ['plays', 'Plays'], ['time', 'Time played'], ['coins', 'Coins'], ['type', 'Type'], ['app', 'App version'], ['nsent', '🔔 Notifications sent'], ['nopen', '🔔 Notifications opened'], ['nrate', '🔔 Open rate'], ['name', 'Name'], ['country', 'Country']].map(([v, l]) => '<option value="' + v + '"' + (S.sort === v ? ' selected' : '') + '>Sort: ' + l + '</option>').join('') + '</select>' +
-      '<button id="famT" class="' + (S.fam ? 'on' : '') + '" title="Show children of one Google account together">👨‍👩‍👧 ' + (S.fam ? 'Families: grouped' : 'Families: off') + '</button>' +
-      '<button id="csv">⬇ CSV</button><button id="reload">↻ Refresh</button>' +
-      '<button id="notifysel"' + (S.sel.size ? '' : ' disabled') + '>🔔 Notify selected (' + S.sel.size + ')</button>' +
-      '<button id="coinsel"' + (S.sel.size ? '' : ' disabled') + ' title="Add or remove coins for the ticked players">🪙 Coins for selected (' + S.sel.size + ')</button>' +
-      '<button class="danger" id="delsel"' + (S.sel.size ? '' : ' disabled') + '>🗑 Delete selected (' + S.sel.size + ')</button></div>';
-    if (S.dFrom || S.dTo || S.q || S.type !== 'all' || S.cc !== 'all' || S.app !== 'all' || S.cMin !== '' || S.cMax !== '') h += '<p class="muted" style="margin:6px 0">' + list.length + ' of ' + PLAYERS.length + ' players match' + ((S.dFrom || S.dTo) ? ' · ' + (S.dBy === 'first' ? 'joined' : 'active') + ' ' + (S.dFrom ? 'from ' + esc(S.dFrom) : '') + (S.dTo ? ' to ' + esc(S.dTo) : ' to today') : '') + '</p>';
-    if (!list.length) h += '<div class="card empty">No players match.</div>';
-    else {
-      const allSel = list.every((p) => S.sel.has(p.key));
-      const T = (key, label, cls, title) => sortTh(key, label, cls, S.sort, S.dir || 1, 'sort', title);
-      const rTxt = rangeOn() ? ' (range)' : '';
-      h += '<table><thead><tr><th style="width:34px"><input type="checkbox" id="selall"' + (allSel ? ' checked' : '') + ' aria-label="Select all shown"></th>' + T('name', 'Player') + T('type', 'Type', 'hide-sm') + T('country', 'Country') + T('app', 'App · Device', 'hide-sm') +
-        T('points', 'Points', 'num', 'Points for every finished game, the same as in the app: game 5, friends 8, quiz 10, Olympiad 20') + T('coins', '🪙', 'num hide-sm') + T('nopen', '🔔 Opened/Sent', 'num hide-sm', 'Notifications opened / sent to this player') +
-        T('plays', 'Plays' + rTxt, 'num hide-sm', rangeOn() ? 'Plays finished in the date range' : 'All plays') + T('time', 'Time' + rTxt, 'num hide-sm', rangeOn() ? 'Time played in the date range' : 'All time played') + T('last', 'Last active', 'num') + '<th><button class="mini" id="moreAll" title="Open or close the details of all players shown">' + (S.open.size ? '▾ all' : '▸ all') + '</button></th></tr></thead><tbody>' +
-        (() => { let prev = null; return list.slice(0, 500).map((p) => { const inFam = S.fam && FAMS.has(p.fam);
-          const head = inFam && p.fam !== prev ? (() => { const m = FAMS.get(p.fam);
-            return '<tr class="fam"><td></td><td colspan="11">👨‍👩‍👧 ' + esc(famLabel(p.fam)) + ' <span class="muted">· ' + fmtNum(m.reduce((s, x) => s + x.points, 0)) + ' points · ' +
-              m.reduce((s, x) => s + x.attempts.length, 0) + ' plays · last ' + esc(ago(Math.max(...m.map((x) => x.last)))) + '</span></td></tr>'; })() : '';
-          prev = inFam ? p.fam : null;
-          return head + rowHtml(p, inFam); }).join(''); })() + '</tbody></table>' +
-        (list.length > 500 ? '<p class="muted">Showing 500 of ' + list.length + ' — use search to narrow down.</p>' : '');
+    applyDay();
+    const list = filtered(), q0 = S.q.trim();
+    const sel = (on) => on ? ' selected' : '';
+    const dayName = S.dBy === 'first' ? 'joined in these dates' : (DAY_PRE.find((x) => x[0] === S.day) || ['', (S.dFrom || 'start') + ' to ' + (S.dTo || 'today')])[1].toLowerCase();
+    const sum = (f) => list.reduce((s, p) => s + f(rStats(p)), 0);
+    const nMore = (S.type !== 'all') + (S.cc !== 'all') + (S.app !== 'all') + (S.cMin !== '' || S.cMax !== '') + (S.day === '') + (S.dBy === 'first');
+    let h = '<div class="tools"><div class="seg">' + DAY_PRE.map(([v, l]) => '<button data-day="' + v + '" class="' + (S.day === v && !q0 ? 'on' : '') + '">' + l + '</button>').join('') + '</div>' +
+      '<input type="search" id="q" placeholder="Search any player by name or ID…" value="' + esc(S.q) + '">' +
+      '<button id="moreF" class="' + (nMore ? 'primary' : '') + '" aria-expanded="' + S.moreF + '">⚙️ More filters' + (nMore ? ' (' + nMore + ')' : '') + (S.moreF ? ' ▴' : ' ▾') + '</button>' +
+      '<button id="pick" class="' + (S.pick ? 'primary' : '') + '" title="Tick players to send a notification, give coins or delete">☑ Select</button><button id="reload">↻ Refresh</button></div>';
+    if (S.moreF) {
+      const cc = {}, ap = {}; PLAYERS.forEach((p) => { cc[p.cc || ''] = (cc[p.cc || ''] || 0) + 1; const a = appKey(p); ap[a] = (ap[a] || 0) + 1; });
+      const pre = COIN_PRE.find((x) => String(x[2]) === String(S.cMin) && String(x[3]) === String(S.cMax));
+      h += '<div class="card" style="padding:12px;margin-bottom:10px"><div class="tools" style="margin:0">' +
+        '<select id="typeSel" aria-label="Type">' + [['all', 'Google and guests'], ['google', 'Google only'], ['guest', 'Guests only']].map(([v, l]) => '<option value="' + v + '"' + sel(S.type === v) + '>' + l + '</option>').join('') + '</select>' +
+        '<select id="ccSel" aria-label="Country"><option value="all">🌍 All countries</option>' + Object.keys(cc).sort((a, b) => cc[b] - cc[a]).map((c) => '<option value="' + esc(c) + '"' + sel(S.cc === c) + '>' + esc(ccName(c)) + ' (' + cc[c] + ')</option>').join('') + '</select>' +
+        '<select id="appSel" aria-label="App version"><option value="all">📱 All app versions</option>' + Object.keys(ap).sort(appSort).map((a) => '<option value="' + esc(a) + '"' + sel(S.app === a) + '>' + esc(a) + ' (' + ap[a] + ')</option>').join('') + '</select>' +
+        '<select id="cPre" aria-label="Coin balance">' + COIN_PRE.map((x) => '<option value="' + x[0] + '"' + sel(pre && pre[0] === x[0]) + '>' + (x[0] ? '🪙 ' + x[1] : '🪙 Any coins') + '</option>').join('') + '</select>' +
+        '<span class="drange"><select id="dBy" aria-label="Date of">' + [['last', '📅 Played'], ['first', '🆕 Joined']].map(([v, l]) => '<option value="' + v + '"' + sel(S.dBy === v) + '>' + l + '</option>').join('') + '</select>' +
+          '<input type="date" id="dFrom" aria-label="From" value="' + esc(S.dFrom) + '"><span class="muted">to</span><input type="date" id="dTo" aria-label="To" value="' + esc(S.dTo) + '"></span>' +
+        '<select id="sort" aria-label="Sort">' + [['time', 'Time played'], ['last', 'Last active'], ['points', 'Points'], ['coins', 'Coins'], ['name', 'Name'], ['first', 'Newest'], ['plays', 'Plays'], ['type', 'Type'], ['app', 'App version'], ['country', 'Country'], ['nsent', '🔔 Notifications sent'], ['nopen', '🔔 Notifications opened'], ['nrate', '🔔 Open rate']].map(([v, l]) => '<option value="' + v + '"' + sel(S.sort === v) + '>Sort: ' + l + '</option>').join('') + '</select>' +
+        '<label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="cols"' + (S.cols ? ' checked' : '') + '> More columns</label>' +
+        '<label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="famT"' + (S.fam ? ' checked' : '') + '> Group families</label>' +
+        '<button id="csv">⬇ CSV</button><button id="clr">Clear filters</button></div></div>';
     }
-    function rowHtml(p, inFam) {
-      return '<tr class="row' + (inFam ? ' kid' : '') + '" data-key="' + esc(p.key) + '"><td><input type="checkbox" class="sel" data-key="' + esc(p.key) + '"' + (S.sel.has(p.key) ? ' checked' : '') + ' aria-label="Select"></td>' +
-          '<td><div class="nm">' + avatar(p) + '<div style="min-width:0"><div><b>' + esc(p.name) + '</b></div><div class="key">' + esc(p.key) + '</div></div></div></td>' +
-          '<td class="hide-sm"><span class="tag ' + (p.guest ? 'u">Guest' : 'g">Google') + '</span>' + (FAMS.has(p.fam) ? ' <span class="tag f">' + (p.kid ? 'Sibling' : 'Main') + '</span>' : '') + '</td>' +
-          '<td title="' + esc(ccName(p.cc)) + '">' + flag(p.cc) + ' <span class="hide-sm">' + esc(p.cc ? ccName(p.cc) : '') + '</span></td>' +
-          '<td class="hide-sm" title="' + esc(p.dev) + '"><b style="font-weight:600">' + esc(p.app ? appKey(p) : '—') + '</b>' + (p.dev ? '<div class="key">' + esc(p.dev) + '</div>' : '') + '</td>' +
-          '<td class="num">' + fmtNum(p.points) + '</td><td class="num hide-sm">' + (p.coins == null ? '—' : fmtNum(p.coins)) + '</td><td class="num hide-sm">' + (() => { const c = pushCounts(p); return c.sent || c.opened ? '<b>' + c.opened + '</b><span class="muted"> / ' + c.sent + '</span>' : '<span class="muted">—</span>'; })() + '</td><td class="num hide-sm">' + rStats(p).plays + '</td><td class="num hide-sm">' + (() => { const t = rStats(p).secs; return t || !rangeOn() ? fmtDur(t) : '<span class="muted">0</span>'; })() + '</td>' +
-          '<td class="num" title="' + esc(fmtDate(p.last)) + '">' + ago(p.last) + '</td>' +
-          '<td style="white-space:nowrap"><button class="mini" data-more="' + esc(p.key) + '" title="Notifications, ads and rating">' + (S.open.has(p.key) ? '▾' : '▸') + '</button> <button class="mini" data-bell="' + esc(p.key) + '" title="Send a notification to ' + esc(p.name) + '">🔔</button></td></tr>' +
-          (S.open.has(p.key) ? moreHtml(p) : '');
+    if (S.pick) h += '<div class="tools"><button id="notifysel"' + (S.sel.size ? '' : ' disabled') + '>🔔 Notify (' + S.sel.size + ')</button>' +
+      '<button id="coinsel"' + (S.sel.size ? '' : ' disabled') + '>🪙 Coins (' + S.sel.size + ')</button>' +
+      '<button class="danger" id="delsel"' + (S.sel.size ? '' : ' disabled') + '>🗑 Delete (' + S.sel.size + ')</button></div>';
+    h += '<p style="margin:4px 0 10px"><b>' + fmtNum(list.length) + ' player' + (list.length === 1 ? '' : 's') + '</b> <span class="muted">· ' + (q0 ? 'found in all players · numbers: ' : '') + esc(dayName) + ' · ' + fmtDur(sum((r) => r.secs)) + ' played · ' + fmtNum(sum((r) => r.plays)) + ' games finished</span></p>';
+    const N = 5 + (S.pick ? 1 : 0) + (S.cols ? 5 : 0);
+    if (!list.length) h += '<div class="card empty">' + (q0 ? 'No player has this name or ID.' : S.day === '0' ? 'Nobody has played today yet.' : 'No players match.') + '</div>';
+    else {
+      const allSel = list.every((p) => S.sel.has(p.key)), T = (key, label, cls, title) => sortTh(key, label, cls, S.sort, S.dir || 1, 'sort', title);
+      h += '<div style="overflow-x:auto"><table class="pl"><thead><tr>' + (S.pick ? '<th style="width:34px"><input type="checkbox" id="selall"' + (allSel ? ' checked' : '') + ' aria-label="Select all shown"></th>' : '') +
+        T('name', 'Name') + T('points', 'Points', 'num', 'Points for the games finished in these dates, the same as in the app: game 5, friends 8, quiz 10, Olympiad 20') +
+        T('time', 'Time played', 'num', 'Time the app was open on the screen in these dates: games, quizzes, stories, home and menus. Not counted: app in the background or screen off') +
+        T('coins', 'Coins', 'num', 'Coins now') + T('last', 'Last active', 'num') +
+        (S.cols ? T('plays', 'Games', 'num') + T('type', 'Type') + T('country', 'Country') + T('app', 'App · Device') + T('nopen', '🔔 Opened/Sent', 'num') : '') + '</tr></thead><tbody>';
+      let prev = null;
+      list.slice(0, 500).forEach((p) => {
+        const inFam = S.fam && FAMS.has(p.fam);
+        if (inFam && p.fam !== prev) h += '<tr class="fam">' + (S.pick ? '<td></td>' : '') + '<td colspan="' + (N - (S.pick ? 1 : 0)) + '">👨‍👩‍👧 ' + esc(famLabel(p.fam)) + '</td></tr>';
+        prev = inFam ? p.fam : null; h += rowHtml(p);
+      });
+      h += '</tbody></table></div>' + (list.length > 500 ? '<p class="muted">Showing 500 of ' + list.length + '. Use search to find one player.</p>' : '');
+    }
+    function rowHtml(p) {
+      const r = rStats(p), c = S.cols ? pushCounts(p) : null;
+      return '<tr class="row" data-key="' + esc(p.key) + '">' + (S.pick ? '<td><input type="checkbox" class="sel" data-key="' + esc(p.key) + '"' + (S.sel.has(p.key) ? ' checked' : '') + ' aria-label="Select"></td>' : '') +
+        '<td><div class="nm">' + avatar(p) + '<div><b>' + esc(p.name) + '</b>' + (q0 || S.cols ? '<div class="key">' + esc(p.key) + '</div>' : '') + '</div></div></td>' +
+        '<td class="num">' + fmtNum(r.pts) + '</td><td class="num"><b>' + fmtDur(r.secs) + '</b></td><td class="num">' + (p.coins == null ? '—' : fmtNum(p.coins)) + '</td>' +
+        '<td class="num" style="white-space:nowrap" title="' + esc(fmtDate(p.last)) + '">' + ago(p.last) + '</td>' +
+        (S.cols ? '<td class="num">' + r.plays + '</td><td><span class="tag ' + (p.guest ? 'u">Guest' : 'g">Google') + '</span></td><td>' + flag(p.cc) + ' ' + esc(p.cc ? ccName(p.cc) : '') + '</td><td>' + esc(p.app ? appKey(p) : '—') + (p.dev ? '<div class="key">' + esc(p.dev) + '</div>' : '') + '</td><td class="num">' + c.opened + ' / ' + c.sent + '</td>' : '') + '</tr>';
     }
     $app.innerHTML = tabsHtml() + h; bindTabs();
+    const on = (id, ev, fn) => { const e = document.getElementById(id); if (e) e[ev] = fn; };
+    const set = (id, key) => on(id, 'onchange', (e) => { S[key] = e.target.value; render(); });
     const q = document.getElementById('q');
     q.oninput = () => { S.q = q.value; const pos = q.selectionStart; render(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(pos, pos); };
-    $app.querySelectorAll('[data-type]').forEach((b) => b.onclick = () => { S.type = b.dataset.type; render(); });
-    document.getElementById('sort').onchange = (e) => { S.sort = e.target.value; S.dir = 1; render(); };
+    $app.querySelectorAll('[data-day]').forEach((b) => b.onclick = () => { S.day = b.dataset.day; S.dBy = 'last'; S.q = ''; render(); });
     $app.querySelectorAll('th[data-sort]').forEach((th) => th.onclick = () => { const v = th.dataset.sort; if (S.sort === v) S.dir = -(S.dir || 1); else { S.sort = v; S.dir = 1; } render(); });
-    document.getElementById('ccSel').onchange = (e) => { S.cc = e.target.value; render(); };
-    document.getElementById('appSel').onchange = (e) => { S.app = e.target.value; render(); };
-    document.getElementById('dBy').onchange = (e) => { S.dBy = e.target.value; render(); };
-    document.getElementById('dFrom').onchange = (e) => { S.dFrom = e.target.value; render(); };
-    document.getElementById('dTo').onchange = (e) => { S.dTo = e.target.value; render(); };
-    document.getElementById('dPre').onchange = (e) => {
-      const v = e.target.value, now = new Date(), t = isoDay(now);
-      if (v === 'all') { S.dFrom = S.dTo = ''; }
-      else if (v === 'm') { S.dFrom = isoDay(new Date(now.getFullYear(), now.getMonth(), 1)); S.dTo = t; }
-      else if (v === '1') { S.dFrom = S.dTo = isoDay(Date.now() - 864e5); }
-      else if (v !== '') { S.dFrom = isoDay(Date.now() - Math.max(0, +v - 1) * 864e5); S.dTo = t; }
-      render();
-    };
-    const dc = document.getElementById('dClr'); if (dc) dc.onclick = () => { S.dFrom = S.dTo = ''; render(); };
-    document.getElementById('reload').onclick = load;
-    document.getElementById('famT').onclick = () => { S.fam = !S.fam; render(); };
-    document.getElementById('csv').onclick = () => csv(list);
-    document.getElementById('notifysel').onclick = () => { P.draft.aud = 'sel'; location.hash = 'push'; };
-    document.getElementById('delsel').onclick = () => confirmDelete([...S.sel].map((k2) => BYKEY.get(k2)).filter(Boolean));
-    document.getElementById('coinsel').onclick = () => coinsDialog([...S.sel].map((k2) => BYKEY.get(k2)).filter(Boolean));
-    const cPre = document.getElementById('cPre');
-    cPre.onchange = () => { const x = COIN_PRE.find((y) => y[0] === cPre.value); if (!x) return; S.cMin = String(x[2]); S.cMax = String(x[3]); render(); };
-    ['cMin', 'cMax'].forEach((id) => { document.getElementById(id).onchange = (e) => { const v = e.target.value.trim(); S[id] = v === '' || isNaN(+v) ? '' : String(Math.max(0, Math.round(+v))); render(); }; });
-    const sa = document.getElementById('selall');
-    if (sa) sa.onchange = () => { list.forEach((p) => sa.checked ? S.sel.add(p.key) : S.sel.delete(p.key)); render(); };
+    on('moreF', 'onclick', () => { S.moreF = !S.moreF; render(); });
+    on('pick', 'onclick', () => { S.pick = !S.pick; if (!S.pick) S.sel.clear(); render(); });
+    on('reload', 'onclick', load);
+    set('typeSel', 'type'); set('ccSel', 'cc'); set('appSel', 'app'); set('dBy', 'dBy');
+    on('sort', 'onchange', (e) => { S.sort = e.target.value; S.dir = 1; render(); });
+    ['dFrom', 'dTo'].forEach((id) => on(id, 'onchange', (e) => { S[id] = e.target.value; S.day = S.dFrom || S.dTo ? '' : 'all'; render(); }));
+    on('cPre', 'onchange', (e) => { const x = COIN_PRE.find((y) => y[0] === e.target.value); S.cMin = String(x[2]); S.cMax = String(x[3]); render(); });
+    on('cols', 'onchange', (e) => { S.cols = e.target.checked; render(); });
+    on('famT', 'onchange', (e) => { S.fam = e.target.checked; render(); });
+    on('csv', 'onclick', () => csv(list));
+    on('clr', 'onclick', () => { S.type = S.cc = S.app = 'all'; S.cMin = S.cMax = S.q = ''; S.dBy = 'last'; S.day = '0'; render(); });
+    const picked = () => [...S.sel].map((k2) => BYKEY.get(k2)).filter(Boolean);
+    on('notifysel', 'onclick', () => { P.draft.aud = 'sel'; location.hash = 'push'; });
+    on('delsel', 'onclick', () => confirmDelete(picked()));
+    on('coinsel', 'onclick', () => coinsDialog(picked()));
+    on('selall', 'onchange', (e) => { list.forEach((p) => e.target.checked ? S.sel.add(p.key) : S.sel.delete(p.key)); render(); });
     $app.querySelectorAll('.sel').forEach((c) => { c.onclick = (e) => e.stopPropagation(); c.onchange = () => { c.checked ? S.sel.add(c.dataset.key) : S.sel.delete(c.dataset.key); render(); }; });
     $app.querySelectorAll('tr.row').forEach((r) => r.onclick = () => detail(BYKEY.get(r.dataset.key)));
-    $app.querySelectorAll('[data-more]').forEach((b) => b.onclick = (e) => { e.stopPropagation(); const k2 = b.dataset.more; S.open.has(k2) ? S.open.delete(k2) : S.open.add(k2); render(); });
-    $app.querySelectorAll('[data-bell]').forEach((b) => b.onclick = (e) => { e.stopPropagation(); notifyDialog(BYKEY.get(b.dataset.bell)); });
-    const ma = document.getElementById('moreAll'); if (ma) ma.onclick = () => { if (S.open.size) S.open.clear(); else list.slice(0, 100).forEach((x) => S.open.add(x.key)); render(); };
   }
   function csv(list) {
     const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
@@ -1625,7 +1622,8 @@
       (log.length ? '<div style="max-height:240px;overflow:auto;margin-top:6px"><table><tbody>' + log.slice().reverse().map((e) =>
         '<tr><td class="muted" style="white-space:nowrap">' + esc(fmtDate(e.t)) + '</td><td>' + esc(e.n || '') + '</td><td class="num" style="color:' + (e.d > 0 ? '#16a34a' : '#dc2626') + ';font-weight:700">' + (e.d > 0 ? '+' : '') + esc(e.d) + '</td></tr>').join('') +
         '</tbody></table></div>' : '<p class="muted">No coin changes recorded yet (history starts with this update).</p>') + '</details>';
-    h += '<div class="actions"><button id="cl">Close</button><button class="danger" id="del">🗑 Delete this player\'s data</button></div>';
+    h += '<h4>Notifications, ads and rating</h4>' + moreHtml(p);
+    h += '<div class="actions"><button id="cl">Close</button><button id="bell">🔔 Send a notification</button><button class="danger" id="del">🗑 Delete this player\'s data</button></div>';
     $modal.innerHTML = h; $ov.classList.add('on');
     document.getElementById('saveCoins').onclick = () => {
       const d = Math.round(+document.getElementById('addCoins').value); if (!d || !isFinite(d)) { toast('Enter coins to add (+) or remove (−)'); return; }
@@ -1633,11 +1631,12 @@
       addCoins(p, d, why).then((applied) => { toast((applied >= 0 ? '+' : '') + applied + ' coins for ' + p.name); closeModal(); load(); }, (e) => toast(/permission/i.test(e.message || '') ? 'Permission denied — add the "wallets" rule (README-admin.md).' : e.message));
     };
     document.getElementById('cl').onclick = closeModal;
+    document.getElementById('bell').onclick = () => notifyDialog(p);
     $modal.querySelectorAll('[data-sib]').forEach((d) => { if (d.dataset.sib !== p.key) d.onclick = () => detail(BYKEY.get(d.dataset.sib)); });
     document.getElementById('del').onclick = () => confirmDelete([p]);
   }
 
-  /* ---------- one player's notifications, ads and rating (Players -> ▸) ----------
+  /* ---------- one player's notifications, ads and rating (Players -> tap a player) ----------
      Got: admin notifications whose saved audience (pushlog to: keys / topics) includes this player's
      phone, or older ones sent to everyone; plus one daily automatic notification a run for the
      child's class. Opened: ids the app saved with the child's visits (po). */
@@ -1708,7 +1707,7 @@
     const ab = A.req || A.ask ? 'Ad requests <b>' + A.req + '</b> · shown <b>' + A.shown + '</b>' + (A.req ? ' (' + Math.round(A.shown / A.req * 100) + '%)' : '') + '<br>“You need coins” <b>' + A.ask + '</b> · watch-ad taps <b>' + A.click + '</b> · got the ad <b>' + A.got + '</b> · not now <b>' + A.no + '</b>' +
       '<div class="muted" style="font-size:12px">Taps on the ad itself are in AdMob, not here</div>' : '<span class="muted">No ad activity (counted from 7 Dec 2026)</span>';
     const rb = R.r ? '⭐ Tapped “Rate on Google Play” on ' + d(R.r) : R.s ? '⭐ Google’s rating sheet shown on ' + d(R.s) + ' (Google does not say if they rated)' : R.a ? 'Asked on ' + d(R.a) + ', Google did not show its sheet' : '<span class="muted">Not asked yet</span>';
-    return '<tr class="more"><td></td><td colspan="11"><div style="display:flex;gap:10px;flex-wrap:wrap;padding:4px 0 8px">' + box('🔔 Notifications', nb) + box('📺 Ads', ab) + box('⭐ Google Play rating', rb + (R.a && R.r ? '<br><span class="muted">First asked ' + d(R.a) + '</span>' : '')) + '</div></td></tr>';
+    return '<div style="display:flex;gap:10px;flex-wrap:wrap;padding:4px 0 8px">' + box('🔔 Notifications', nb) + box('📺 Ads', ab) + box('⭐ Google Play rating', rb + (R.a && R.r ? '<br><span class="muted">First asked ' + d(R.a) + '</span>' : '')) + '</div>';
   }
   // 🔔 one player: their phones only
   // fill a draft {title, body, link, pic, tpl} from a ready-made one (by key, or the n-th of that type)

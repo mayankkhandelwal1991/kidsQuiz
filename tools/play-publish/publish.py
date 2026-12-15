@@ -8,6 +8,8 @@
 --dry-run uploads into a draft edit, has Google validate it, then throws the
 draft away: nothing is published.
 --listing     also update the store page in these languages (see listing.py), in the same edit.
+--hold        save only; needed after a rejection, when Google does not accept automatic review.
+              Then press Send for review in Play Console > Publishing overview.
 --rollout F  staged rollout to fraction F (0 < F < 1) instead of 100 %.
 
 Key: a service-account JSON invited in Play Console (Users and permissions)
@@ -55,6 +57,7 @@ def main():
     ap.add_argument("--track", default="production")
     ap.add_argument("--rollout", type=float)
     ap.add_argument("--listing", nargs="+", default=[], metavar="lang=folder")
+    ap.add_argument("--hold", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -63,6 +66,7 @@ def main():
         die(f"service-account key not found: {key}")
     if a.rollout is not None and not 0 < a.rollout < 1:
         die("--rollout must be between 0 and 1 (e.g. 0.2 = 20 %)")
+    hold = {"changesNotSentForReview": "true"} if a.hold else {}
     notes = read_notes(a.notes)
     pages = [(p.split("=", 1)[0], p.split("=", 1)[1]) + listing.read_listing(p.split("=", 1)[1]) for p in a.listing]
 
@@ -100,18 +104,22 @@ def main():
         for page in pages:
             listing.put(s, edit, *page)
 
-        r = s.post(f"{API}/edits/{edit}:validate")
-        if not r.ok:
+        # after a rejection validate always fails ("cannot be sent for review automatically"); commit checks the same things
+        r = None if a.hold and not a.dry_run else s.post(f"{API}/edits/{edit}:validate")
+        if r is not None and not r.ok:
             die("Google rejected the release", r)
-        print("validated OK")
+        if r is not None:
+            print("validated OK")
         if a.dry_run:
             print("dry run: nothing published")
             return
-        r = s.post(f"{API}/edits/{edit}:commit")
+        r = s.post(f"{API}/edits/{edit}:commit", params=hold)
         if not r.ok:
-            die("commit failed", r)
+            kept, edit = edit, None      # keep the uploads: the commit can be tried again
+            die(f"commit failed (edit {kept} kept)", r)
         edit = None
-        print(f"DONE: versionCode {vc} sent to Google for review on the {a.track} track")
+        print(f"DONE: versionCode {vc} " + ("saved. NOT in review yet: Play Console > Publishing overview > Send for review" if a.hold
+              else f"sent to Google for review on the {a.track} track"))
     finally:
         if edit:
             s.delete(f"{API}/edits/{edit}")

@@ -1081,11 +1081,15 @@
      Sent as data messages {type, title, body, link}. Audience = FCM topics the app subscribes to
      (push.js: all, class_lkg…class_5, teachers, google/guest, like_<interest>, friends)
      or the tokens of players ticked in 👥 Players (push/tokens/<player>). History: pushlog/. */
-  const PUSH_TYPES = [['news', '📢', 'News & new things'], ['reminder', '⏰', 'Reminder to play'], ['homework', '🏫', 'Homework & teachers'], ['report', '📊', 'Parent report']];
+  const PUSH_TYPES = [['news', '📢', 'News & new things'], ['reminder', '⏰', 'Reminder to play'], ['homework', '🏫', 'Homework & teachers'], ['report', '📊', 'Parent report'],
+    // these use one of the four phone channels above (push_send in push-lib.php: $chan)
+    ['dailystar', '⭐', 'Daily Star'], ['weeklycup', '🏆', 'Weekly Cup'], ['quiz', '🎯', 'Quiz time'], ['games', '🎮', 'Games'], ['friends', '🤝', 'Play with friends'],
+    ['story', '📖', 'Story time'], ['rhymes', '🎵', 'Rhymes'], ['maths', '🔢', 'Maths'], ['syllabus', '📘', 'School syllabus'], ['olympiad', '🏅', 'Olympiad'],
+    ['activity', '⚡', 'Activity Zone'], ['streak', '🔥', 'Streak and coins'], ['weekend', '🎈', 'Weekend and holidays'], ['festival', '🪔', 'Festivals']];
   const PUSH_PICS = [['', 'App logo'], ['story', '📖 Story time'], ['rhyme', '🎵 Rhymes'], ['abc', '🔤 ABC & 123'], ['maths', '🔢 Maths'], ['english', '📖 English'], ['hindi', '🌸 हिंदी'], ['evs', '🌍 EVS'], ['computer', '💻 Computer'], ['olympiad', '🏅 Olympiad'], ['games', '🎮 Games'], ['quiz', '🧠 Quiz'], ['streak', '🔥 Streak']];
   // no picture chosen = the app logo (images/push/logo.jpg), so the logo always shows beside the title
   const PUSH_PIC_URL = (k) => 'https://mayankkhandelwal1991.github.io/kidsQuiz/images/push/' + (k || 'logo') + '.jpg';
-  const PUSH_LINKS = [['', 'Home'], ['stories/index.html', 'Stories'], ['stories/index.html#/r/', 'Rhymes'], ['quiz/play.html', 'Quiz'], ['games/index.html', 'Games'], ['Olympiad/index.html', 'Olympiad'], ['multiplayer/index.html', 'Play with friends'], ['report', 'Weekly report (parents, grown-up question)'], ['teacher.html', 'Teacher mode'], ['games/word/tracing.html', 'Letter tracing'], ['games/brain/times_tables.html', 'Times tables']];
+  const PUSH_LINKS = [['', 'Home'], ['champions.html', 'Daily Star'], ['weekly-cup.html', 'Weekly Cup'], ['leaderboard.html', 'All Players'], ['syllabus/index.html', 'School syllabus'], ['activities/index.html', 'Activity Zone'], ['activities/fastmath.html', 'Fast Maths'], ['activities/speak.html', 'Speak English'], ['fun.html', 'Fun corner'], ['stories/index.html', 'Stories'], ['stories/index.html#/r/', 'Rhymes'], ['quiz/play.html', 'Quiz'], ['games/index.html', 'Games'], ['Olympiad/index.html', 'Olympiad'], ['multiplayer/index.html', 'Play with friends'], ['report', 'Weekly report (parents, grown-up question)'], ['teacher.html', 'Teacher mode'], ['games/word/tracing.html', 'Letter tracing'], ['games/brain/times_tables.html', 'Times tables']];
   // ready-made notifications for each type: pick one and send (or change the words first). [key, title, message, opens, picture]
   const PUSH_TPL = {
     news: [
@@ -1110,6 +1114,85 @@
     report: [
       ['weekly', "Your child's weekly report 📊", 'See what your child learned this week and what to practise next.', 'report', ''],
       ['stars', 'Great learning this week! 🌟', 'Open the report to see stars, coins and progress.', 'report', 'streak']
+    ],
+    dailystar: [
+      ['race', "Who will be today's Daily Star? ⭐", 'Every game and quiz gives you points. Play now and climb to No.1!', 'champions.html', 'streak'],
+      ['evening', 'Daily Star ends tonight! ⏰', 'There is still time. Finish a quiz for 10 points and move up!', 'champions.html', 'quiz'],
+      ['prize', 'Win a golden sticker today! 👑', "Be today's No.1 and win coins and a golden sticker pack.", 'champions.html', 'streak'],
+      ['morning', 'A new Daily Star race begins 🌞', 'Everyone starts at zero today. Be the first on the list!', 'champions.html', 'games']
+    ],
+    weeklycup: [
+      ['start', 'A new Weekly Cup has started! 🏆', 'Everyone starts at zero. Play a little every day to win the cup!', 'weekly-cup.html', 'streak'],
+      ['mid', 'Where are you in the Weekly Cup? 🏆', 'See your place and play to move up this week!', 'weekly-cup.html', 'games'],
+      ['last', 'Last day of the Weekly Cup! 🏁', 'The cup ends tonight. Play now and finish high!', 'weekly-cup.html', 'streak'],
+      ['winner', 'We have a Weekly Cup winner! 🎉', 'See who won last week. It could be you this week!', 'weekly-cup.html', 'streak']
+    ],
+    quiz: [
+      ['five', '5 minutes, 1 quiz! 🎯', 'Pick a subject and see how many you get right.', 'quiz/play.html', 'quiz'],
+      ['animals', 'How well do you know animals? 🦁', 'Try the animals quiz and surprise your family!', 'quiz/play.html', 'evs'],
+      ['gk', 'GK champion, are you ready? 🌍', 'Fun facts and quick questions are waiting for you.', 'quiz/play.html', 'quiz'],
+      ['beat', 'Can you beat your best score? 💪', 'Play a quiz again and try for full marks!', 'quiz/play.html', 'quiz']
+    ],
+    games: [
+      ['today', 'Pick a game and play! 🎮', 'Puzzles, words, maths and more. Which one will you try today?', 'games/index.html', 'games'],
+      ['new', 'Try a game you have never played 🧭', 'There are 90 learning games. Find a new favourite!', 'games/index.html', 'games'],
+      ['score', 'Break your high score! 🚀', 'Play your favourite game and set a new record.', 'games/index.html', 'streak'],
+      ['brain', 'Brain break time 🧩', 'A quick puzzle game to wake up your brain!', 'games/index.html', 'games']
+    ],
+    friends: [
+      ['challenge', 'Challenge a friend today! 🤝', 'Pick a game and play together. Who will win?', 'multiplayer/index.html', 'games'],
+      ['family', 'Play with your family 👨‍👩‍👧', 'Ask Mum, Dad or your cousin for a match!', 'multiplayer/index.html', 'games'],
+      ['ludo', 'Ludo time! 🎲', 'Call your friends and roll the dice together.', 'multiplayer/index.html', 'games']
+    ],
+    story: [
+      ['bedtime', 'Bedtime story is ready 🌙', 'Listen to a story before you sleep. The owl will read it to you!', 'stories/index.html', 'story'],
+      ['moral', 'A story with a lesson 🦁', 'Listen to a moral story and tell your family what you learned.', 'stories/index.html', 'story'],
+      ['hindi', 'कहानी सुनो! 📖', 'आज एक मज़ेदार कहानी सुनो और घर पर सबको सुनाओ।', 'stories/index.html', 'story']
+    ],
+    rhymes: [
+      ['sing', 'Sing and dance! 🎵', 'Your favourite rhymes are ready. Sing along loudly!', 'stories/index.html#/r/', 'rhyme'],
+      ['hindi', 'चलो कविता गाएँ! 🎶', 'मज़ेदार हिंदी कविताएँ सुनो और साथ में गाओ।', 'stories/index.html#/r/', 'rhyme'],
+      ['little', 'For little ones: rhyme time 🧸', 'LKG and UKG friends, come and sing with the owl!', 'stories/index.html#/r/', 'rhyme']
+    ],
+    maths: [
+      ['sprint', '60-second maths sprint ⚡', 'How many sums can you solve in one minute?', 'activities/fastmath.html', 'maths'],
+      ['tables', 'Times tables practice ✖️', 'Practise one table today and become faster!', 'games/brain/times_tables.html', 'maths'],
+      ['daily', 'Your 10 sums for today 🔢', 'A little maths every day makes you strong!', 'activities/fastmath.html', 'maths']
+    ],
+    syllabus: [
+      ['chapter', 'Learn one chapter today 📘', 'Picture cards, games and a small test for your class.', 'syllabus/index.html', 'english'],
+      ['test', 'School test soon? 📝', 'Practise your chapter with questions and answers.', 'syllabus/index.html', 'quiz'],
+      ['evs', 'EVS made easy 🌱', 'Plants, animals and our world, explained with pictures.', 'syllabus/index.html', 'evs'],
+      ['hindi', 'हिंदी का पाठ पढ़ें 🌸', 'आज एक पाठ पढ़ें और उसके सवाल हल करें।', 'syllabus/index.html', 'hindi']
+    ],
+    olympiad: [
+      ['paper', 'Try an Olympiad paper 🏅', 'A practice paper gives you 20 points. Are you ready?', 'Olympiad/index.html', 'olympiad'],
+      ['think', 'Think like a champion 🧠', 'Practise Olympiad questions and check every answer.', 'Olympiad/index.html', 'olympiad'],
+      ['maths', 'Maths Olympiad practice 🔢', 'Try a few tricky questions today!', 'Olympiad/index.html', 'maths']
+    ],
+    activity: [
+      ['three', "Today's 3 activities are ready ⚡", 'Finish three small activities in the Activity Zone!', 'activities/index.html', 'streak'],
+      ['speak', 'Speak English today 🗣️', 'Listen, say it aloud and win stars!', 'activities/speak.html', 'english'],
+      ['fun', 'Come to the Fun corner 🎨', 'Something fun and new is waiting for you.', 'fun.html', 'games']
+    ],
+    streak: [
+      ['save', 'Keep your streak going! 🔥', 'One small game today keeps your streak alive.', '', 'streak'],
+      ['coins', 'Earn coins today 🪙', 'Finish games and quizzes to collect coins!', '', 'streak'],
+      ['back', 'The owl misses you! 🦉', 'Come back and play. New things are waiting for you.', '', 'logo']
+    ],
+    weekend: [
+      ['sat', 'Happy weekend! 🎈', 'No school today. Time for games, stories and fun!', 'games/index.html', 'games'],
+      ['sunday', 'Sunday fun with family ☀️', 'Read a story or play a game together today.', 'stories/index.html', 'story'],
+      ['holiday', 'Holiday learning, the fun way 🏖️', 'Play and learn for 10 minutes every day of your holiday.', '', 'logo']
+    ],
+    festival: [
+      ['christmas', 'Merry Christmas! 🎄', 'Wishing you joy, gifts and lots of fun. Come and play!', '', 'logo'],
+      ['newyear', 'Happy New Year! 🎆', 'New year, new things to learn. Start with one quiz today!', 'quiz/play.html', 'logo'],
+      ['sankranti', 'Happy Makar Sankranti & Pongal! 🪁', 'Fly high like a kite. Play and learn something new today!', '', 'logo'],
+      ['republic', 'Happy Republic Day! 🇮🇳', 'How much do you know about India? Try a quiz!', 'quiz/play.html', 'quiz'],
+      ['holi', 'Happy Holi! 🌈', 'A day full of colours. Come and play a colourful game!', 'games/index.html', 'games'],
+      ['diwali', 'Happy Diwali! 🪔', 'Wishing you light, sweets and smiles from Kids Quiz.', '', 'logo'],
+      ['eid', 'Eid Mubarak! 🌙', 'Wishing you and your family a happy Eid.', '', 'logo']
     ]
   };
   const pushTplOpts = (type) => '<option value="">✍️ Write my own</option>' + (PUSH_TPL[type] || []).map((t) => '<option value="' + esc(t[0]) + '">' + esc(t[1]) + '</option>').join('');

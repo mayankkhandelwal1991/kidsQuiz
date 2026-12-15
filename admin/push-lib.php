@@ -93,7 +93,10 @@ function fcm_send(array $sa, string $tok, array $to, array $data): array {
 /** Send one notification. $in = {type, title, body, link, id, to: {topic|condition|tokens:[]}}. Returns [result, http code]. */
 function push_send(array $in): array {
     $types = ['news', 'reminder', 'homework', 'report'];
-    $type = in_array($in['type'] ?? '', $types, true) ? $in['type'] : 'news';
+    // the admin's other types (Daily Star, Quiz time, ...) go out on one of the app's four channels; the history keeps the real type
+    $chan = ['dailystar' => 'reminder', 'weeklycup' => 'reminder', 'quiz' => 'reminder', 'games' => 'reminder', 'friends' => 'reminder', 'story' => 'reminder', 'rhymes' => 'reminder',
+        'maths' => 'reminder', 'syllabus' => 'reminder', 'olympiad' => 'reminder', 'activity' => 'reminder', 'streak' => 'reminder', 'weekend' => 'reminder', 'festival' => 'news'];
+    $type = in_array($in['type'] ?? '', $types, true) ? $in['type'] : ($chan[$in['type'] ?? ''] ?? 'news');
     $title = trim(mb_substr((string)($in['title'] ?? ''), 0, 65));
     $body = trim(mb_substr((string)($in['body'] ?? ''), 0, 240));
     $link = (string)($in['link'] ?? '');

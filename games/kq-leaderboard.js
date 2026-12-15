@@ -115,7 +115,7 @@
   // Coins + achievements (switched on/off in the admin console)
   if (!window.KQCoins) { loadScript(SELF_BASE + "kq-coins.js?v=ad401c28").catch(function () {}); }
   // Fun zone: owl shop, daily gift, question of the day, learning path, leagues, weekly report
-  if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=6f41a090").catch(function () {}); }
+  if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=31f7f654").catch(function () {}); }
   // Explorer passport: the first visit to each place in the app collects a stamp (explore.js)
   if (!window.KQExplore) { loadScript(SELF_BASE + "../explore.js?v=6a1f669d").catch(function () {}); }
   // Festival events: visiting one of the season's picks ticks it (events.js)
@@ -700,12 +700,22 @@
     });
   }
 
+  /* For pages that show data: fn() is the read. Fails (so the page can say "no internet") when Firebase
+     did not load or does not answer, instead of an empty list that looks like "nobody played". */
+  function live(fn, ms) {
+    return new Promise(function (ok, no) {
+      var t = setTimeout(function () { no(new Error("offline")); }, ms || 15000);
+      ready.then(function () { if (!db) throw new Error("offline"); return fn(); }).then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); no(e); });
+    });
+  }
+
   /* Every finished play with its date, as one flat list (newest first per player, saved doubles
      removed). The boards only keep each player's best, so "who played yesterday?" needs this. */
   function fetchPlays() {
     return fetchAllAttempts().then(function (tree) {
       var out = [];
       Object.keys(tree).forEach(function (key) {
+        if (key === "g_3xbgurirmp") return;   // our own test guest (made-up scores)
         var rows = Object.keys(tree[key] || {}).map(function (id) { return tree[key][id]; }).filter(function (a) { return a && a.at && a.cat; });
         rows.sort(function (a, b) { return b.at - a.at; });
         dedupeAttempts(rows).forEach(function (a) { out.push({ key: key, name: a.name || "Player", cc: a.cc || "", cat: a.cat, gameId: String(a.gameId), score: Number(a.score) || 0, lower: !!a.lowerIsBetter, meta: a.meta || null, at: a.at }); });
@@ -1448,6 +1458,7 @@
     fetchPlaytime: fetchPlaytime,
     fetchAllAttempts: fetchAllAttempts,
     fetchPlays: fetchPlays,
+    live: live,
     markStart: markStart,
     todaySeconds: function () { try { var td = JSON.parse(localStorage.getItem("kq_today") || "null"); return td && td.day === new Date().toDateString() ? Math.round(td.ms / 1000) : 0; } catch (e) { return 0; } },
     open: open,

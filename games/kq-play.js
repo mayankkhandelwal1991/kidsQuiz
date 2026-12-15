@@ -392,7 +392,7 @@
     var u = user(), d = db(), p = PTS[sec]; if (!u || !u.key || !d || !p) return;
     var wk = weekKey(Date.now()), w = W() || {}, cc = '';
     try { cc = (KQ.country && KQ.country()) || ''; } catch (e) {}
-    // + the Champions contest (champions.html): everyone together, today ('d<day>') and this week ('all')
+    // + the Champions contest (leaderboard.html, champions.js): everyone together, today ('d<day>') and this week ('all')
     var groups = [grpClass(myClass()), 'all', 'd' + today()]; if (w.code) groups.push('k_' + w.code);
     groups.forEach(function (g) {
       d.ref('leagues/' + wk + '/' + g + '/' + u.key).transaction(function (cur) {
@@ -408,7 +408,7 @@
   var CHAMP = {
     day: { coins: 50, gold: 1 },
     week: { coins: 250, gold: 3 },
-    names: { day: 'Daily Star', week: 'Weekly Cup' },   // the two events on champions.html
+    names: { day: 'Daily Star', week: 'Weekly Cup' },   // the two events on leaderboard.html (champions.js)
     soon: [['👕', 'Kids Quiz T-shirt'], ['📚', 'Study books'], ['🎒', 'School kit']]
   };
   function champPath(kind, t) { return 'leagues/' + weekKey(t) + '/' + (kind === 'day' ? 'd' + dayKey(t) : 'all'); }
@@ -655,7 +655,7 @@
   /* ============================================== 🏆 CHAMPIONS BUTTON (FAB)
      A round button at the bottom right of the main pages, like an Android app's
      floating action button. Shows the child's place today ("No.3"), pulses with a
-     "New!" bubble until the child has opened Champions once, and opens champions.html. */
+     "New!" bubble until the child has opened Champions once, and opens the Daily Star tab of leaderboard.html. */
   var FAB_PAGES = /\/(quiz-home\.html|games\/(index\.html)?|multiplayer\/(index\.html)?|activities\/(index\.html)?|syllabus\/(index\.html)?)$/;
   function champFab() {
     if (!FAB_PAGES.test(location.pathname) || document.getElementById('kqFab')) return;
@@ -680,7 +680,7 @@
     document.head.appendChild(st);
     var b = document.createElement('button'); b.type = 'button'; b.id = 'kqFab'; b.className = seen ? '' : 'new'; b.setAttribute('aria-label', 'Champions: who is No.1 today');
     b.innerHTML = '<img src="' + ROOT + 'images/emoji/1f3c6.svg" alt="">';
-    b.onclick = function () { try { localStorage.setItem('kq_champ_seen', '1'); } catch (e) {} try { if (window.KQFX) KQFX.play('tap'); } catch (e) {} location.href = ROOT + 'champions.html'; };
+    b.onclick = function () { try { localStorage.setItem('kq_champ_seen', '1'); } catch (e) {} try { if (window.KQFX) KQFX.play('tap'); } catch (e) {} location.href = ROOT + 'leaderboard.html?tab=day'; };
     document.body.appendChild(b);
     setInterval(function () { if (!b.isConnected && document.body) document.body.appendChild(b); }, 1200);   // pages that redraw their body (games hub) would drop it
     // the "New!" bubble: until the child has opened Champions once (at most once a visit)

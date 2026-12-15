@@ -287,17 +287,17 @@ body.pg-home .bg-decor { display: none !important; }
 .hm-body { max-width: 760px !important; margin: 0 auto !important; padding: 0 18px !important; }
 .hm-tasks { margin-top: 10px; }
 .hm-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; padding-top: 14px; }
-.hm-tile { min-height: 150px !important; border: var(--stk-line) !important; border-radius: 32px !important; background: var(--c, var(--stk-sky)) !important; box-shadow: var(--stk-shadow) !important;
+.hm-tile { min-height: 128px !important; border: var(--stk-line) !important; border-radius: 32px !important; background: var(--c, var(--stk-sky)) !important; box-shadow: var(--stk-shadow) !important;
   color: var(--stk-ink) !important; align-items: center !important; justify-content: center !important; gap: 12px; padding: 14px 10px !important; text-align: center !important; overflow: visible !important; }
 .hm-tile::before, .hm-tile::after { display: none !important; }
 .hm-tile:active { transform: translateY(5px) !important; box-shadow: var(--stk-shadow-p) !important; }
-.hm-tile .hm-art { width: 72px !important; height: 72px !important; border-radius: 50% !important; background: rgba(255,255,255,.95) !important; border: var(--stk-line); box-shadow: none !important; }
-.hm-tile .hm-art > img { width: 44px !important; height: 44px !important; animation: hmHop 3.6s ease-in-out infinite !important; animation-delay: calc(var(--i, 0) * .45s) !important; }
+.hm-tile .hm-art { width: 58px !important; height: 58px !important; border-radius: 50% !important; background: rgba(255,255,255,.95) !important; border: var(--stk-line); box-shadow: none !important; }
+.hm-tile .hm-art > img { width: 34px !important; height: 34px !important; animation: hmHop 3.6s ease-in-out infinite !important; animation-delay: calc(var(--i, 0) * .45s) !important; }
 /* the picture hops now and then (one card after another); a tap makes it spin */
 @keyframes hmHop { 0%, 70%, 100% { transform: none; } 76% { transform: translateY(-9px) scale(1.12) rotate(-6deg); } 82% { transform: translateY(0) scale(.94, 1.06); } 88% { transform: translateY(-3px) rotate(4deg); } }
 .hm-tile:active .hm-art > img { animation: hmSpin .45s ease-out !important; }
 @keyframes hmSpin { to { transform: rotate(360deg) scale(1.15); } }
-.hm-tile .hm-art::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; border: 3px dashed rgba(255,255,255,.55); animation: hmRing 14s linear infinite; }
+.hm-tile .hm-art::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 2.5px dashed rgba(255,255,255,.55); animation: hmRing 14s linear infinite; }
 @keyframes hmRing { to { transform: rotate(360deg); } }
 .hm-tile .hm-tt { margin: 0 !important; padding: 0 !important; font-size: clamp(21px, 6.4vw, 27px) !important; font-weight: 700; text-shadow: 0 2px 0 rgba(0,0,0,.2) !important; color: #fff !important; }
 /* 🍭 candy cards: a glossy top, a deeper shade of the card's own colour underneath, the picture in a white bubble */
@@ -350,7 +350,7 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
 .hm-festbox .kqev { border: var(--stk-line); box-shadow: var(--stk-shadow); border-radius: 28px; }
 .hm-moresheet { background: var(--stk-butter) !important; }
 @media (min-width: 700px) { .hm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } .hm-grid > .hm-tile.hm-wide { grid-column: auto; flex-direction: column !important; min-height: 176px !important; } }
-@media (max-width: 360px) { .hm-tile { min-height: 156px !important; } .hm-tile .hm-art { width: 64px !important; height: 64px !important; } .hm-tile .hm-art > img { width: 40px !important; height: 40px !important; } .sk-hi b { font-size: 25px; } .sk-coins { padding: 0 10px 0 6px; font-size: 17px; } }
+@media (max-width: 360px) { .hm-tile { min-height: 122px !important; } .hm-tile .hm-art { width: 52px !important; height: 52px !important; } .hm-tile .hm-art > img { width: 30px !important; height: 30px !important; } .sk-hi b { font-size: 25px; } .sk-coins { padding: 0 10px 0 6px; font-size: 17px; } }
 </style>
 </head>
 <body class="pg-home">
@@ -421,7 +421,7 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
         <button type="button" class="hm-tile t-multi" onclick="openMultiplayer()" style="--c:#9B6BFF">
           <span class="hm-art stk-wig"><img src="images/emoji/1f465.svg" alt=""></span><span class="hm-tt">Friends</span>
         </button>
-        <button type="button" class="hm-tile t-lead" onclick="location.href='champions.html'" style="--c:#FFB81C">
+        <button type="button" class="hm-tile t-lead" onclick="location.href='leaderboard.html'" style="--c:#FFB81C">
           <span class="hm-art stk-wig"><img src="images/emoji/1f3c6.svg" alt=""></span><span class="hm-tt">Leaderboard</span>
         </button>
         <button type="button" class="hm-tile t-fun" onclick="skFun()" style="--c:#FF6FB5">
@@ -1714,7 +1714,7 @@ function hmStartFlow() {
 if (window.KQRole && KQRole.needAsk()) setTimeout(function () { KQRole.ask().then(function (r) { if (r === 'student') hmStartFlow(); }); }, 300);
 else hmStartFlow();
 </script>
-<script src="games/kq-leaderboard.js?v=34724f8b"></script>
+<script src="games/kq-leaderboard.js?v=250beb7f"></script>
 <script>try { KQFollow.maybe(); } catch (e) {}</script>
 <script src="web-ads.js?v=c2420f14"></script>
 <script>try { KQWebAds.rails(); } catch (e) {}</script>

@@ -16,7 +16,7 @@
 
   function addHead(tag, attrs) { var el = document.createElement(tag); for (var k in attrs) el.setAttribute(k, attrs[k]); document.head.appendChild(el); return el; }
   if (!document.querySelector('link[href*="family=Fredoka"]')) addHead('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap' });
-  if (!document.querySelector('link[href*="sticker.css"]')) addHead('link', { rel: 'stylesheet', href: BASE + 'sticker.css?v=ca611c2a' });
+  if (!document.querySelector('link[href*="sticker.css"]')) addHead('link', { rel: 'stylesheet', href: BASE + 'sticker.css?v=af98408d' });
 
   function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
   document.documentElement.classList.add('stk');   // on <html>: some pages set body.className themselves (games/hub.js)

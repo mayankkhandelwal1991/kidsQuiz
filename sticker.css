@@ -416,8 +416,7 @@ html.stk body.pg-oly .grid > .selection-card { --sh: color-mix(in srgb, var(--c,
 html.stk body.pg-oly .grid > .selection-card, html.stk body.pg-oly .grid > .selection-card strong, html.stk body.pg-oly .grid > .selection-card h3, html.stk body.pg-oly .grid > .selection-card > span { color: #fff !important; }
 
 /* ===== 📱 Feels like an Android app: no text selection or long-press menus on taps and
-   pictures, no pull-to-refresh bounce, pages slide in, Material ripple on taps (sticker.js) ===== */
-html.stk, html.stk body { overscroll-behavior-y: none; }
+   pictures, pages fade in (no overscroll-behavior on html/body: it stopped the home page scrolling on touch), Material ripple on taps (sticker.js) ===== */
 html.stk body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; animation: stkPage .28s cubic-bezier(.2,.9,.3,1) both; }
 html.stk body input, html.stk body textarea, html.stk body [contenteditable], html.stk body .selectable { -webkit-user-select: text; user-select: text; }
 html.stk body img { -webkit-user-drag: none; }

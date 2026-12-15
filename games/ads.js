@@ -89,7 +89,7 @@ function onGameComplete() {
   // Load the shared leaderboard module (sits next to ads.js in /Game).
   if (!window.KQ) {
     var s = document.createElement('script');
-    s.src = ADS_BASE + 'kq-leaderboard.js?v=8a2aa8c5';
+    s.src = ADS_BASE + 'kq-leaderboard.js?v=fa813d56';
     s.async = false;
     document.head.appendChild(s);
   }

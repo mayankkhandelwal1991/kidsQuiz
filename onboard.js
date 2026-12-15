@@ -97,7 +97,7 @@
           }).join('') + '</div><div class="kqob-hint" id="kqobHint"></div><button class="kqob-go" id="kqobNext">' + (opts.edit ? 'Save ✓' : 'Let’s play! 🚀') + '</button>';
         }
         box.innerHTML = '<div class="kqob-c">' + dots + OWL + h + '<div class="kqob-row">' +
-          (step ? '<button class="kqob-l" id="kqobBack">‹ Back</button>' : '<span></span>') +
+          (step ? '<button class="kqob-l" id="kqobBack">‹ Back</button>' : window.KQI18n ? '<button class="kqob-l" id="kqobLang" translate="no">🌐 ' + esc(KQI18n.LANGS[KQI18n.lang][0]) + '</button>' : '<span></span>') +
           (opts.edit ? '<button class="kqob-l" id="kqobX">Close</button>' : '<button class="kqob-l" id="kqobSkip">Skip</button>') + '</div></div>';
         say(q);
         box.querySelectorAll('[data-like]').forEach(function (b) {
@@ -112,6 +112,7 @@
           b.onclick = function () { ans.cls = +b.getAttribute('data-cls'); box.querySelectorAll('[data-cls]').forEach(function (x) { x.classList.toggle('on', x === b); }); box.querySelector('#kqobNext').disabled = false; };
         });
         box.querySelector('#kqobNext').onclick = function () { if (step < 1) { step++; draw(); } else finish(false); };
+        var lg = box.querySelector('#kqobLang'); if (lg) lg.onclick = function () { KQI18n.pick(); };
         var bk = box.querySelector('#kqobBack'); if (bk) bk.onclick = function () { step--; draw(); };
         var sk = box.querySelector('#kqobSkip'); if (sk) sk.onclick = function () { finish(true); };
         var x = box.querySelector('#kqobX'); if (x) x.onclick = function () { close(); resolve(get()); };

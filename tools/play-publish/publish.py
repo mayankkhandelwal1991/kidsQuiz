@@ -3,10 +3,11 @@
 
     python3 tools/play-publish/publish.py PlayStoreThings/kids-quiz-1.0.16-18.aab \
         --notes PlayStoreThings/release-notes/1.0.16-18.txt [--track production] \
-        [--rollout 0.2] [--dry-run]
+        [--rollout 0.2] [--listing es-419=PlayStoreThings/Languages/es-419 ...] [--dry-run]
 
 --dry-run uploads into a draft edit, has Google validate it, then throws the
 draft away: nothing is published.
+--listing     also update the store page in these languages (see listing.py), in the same edit.
 --rollout F  staged rollout to fraction F (0 < F < 1) instead of 100 %.
 
 Key: a service-account JSON invited in Play Console (Users and permissions)
@@ -20,6 +21,7 @@ Needs: pip install google-auth requests
 """
 import argparse, os, re, sys
 import requests
+import listing
 from google.oauth2 import service_account
 from google.auth.transport.requests import Request
 
@@ -37,7 +39,7 @@ def die(msg, r=None):
 def read_notes(path):
     text = open(path, encoding="utf-8").read()
     notes = []
-    for lang, body in re.findall(r"<([a-z]{2,3}(?:-[A-Z]{2})?)>\s*(.*?)\s*</\1>", text, re.S):
+    for lang, body in re.findall(r"<([a-z]{2,3}(?:-[A-Z0-9]{2,3})?)>\s*(.*?)\s*</\1>", text, re.S):
         if len(body) > 500:
             die(f"release notes for {lang} are {len(body)} characters (max 500)")
         notes.append({"language": lang, "text": body})
@@ -52,6 +54,7 @@ def main():
     ap.add_argument("--notes", required=True)
     ap.add_argument("--track", default="production")
     ap.add_argument("--rollout", type=float)
+    ap.add_argument("--listing", nargs="+", default=[], metavar="lang=folder")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -61,6 +64,7 @@ def main():
     if a.rollout is not None and not 0 < a.rollout < 1:
         die("--rollout must be between 0 and 1 (e.g. 0.2 = 20 %)")
     notes = read_notes(a.notes)
+    pages = [(p.split("=", 1)[0], p.split("=", 1)[1]) + listing.read_listing(p.split("=", 1)[1]) for p in a.listing]
 
     cred = service_account.Credentials.from_service_account_file(
         key, scopes=["https://www.googleapis.com/auth/androidpublisher"])
@@ -92,6 +96,9 @@ def main():
             die(f"could not set the {a.track} track", r)
         print(f"track {a.track}: versionCode {vc}, {release['status']}"
               + (f" {a.rollout:.0%}" if a.rollout else "") + ", notes: " + ", ".join(n["language"] for n in notes))
+
+        for page in pages:
+            listing.put(s, edit, *page)
 
         r = s.post(f"{API}/edits/{edit}:validate")
         if not r.ok:

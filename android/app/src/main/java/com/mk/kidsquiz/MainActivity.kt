@@ -959,13 +959,18 @@ class MainActivity : ComponentActivity() {
         sendToPage("window.kqTtsEv && window.kqTtsEv('$kind','$safe',$at)")
     }
 
+    // Voices for the app's languages (i18n.js). A language this phone has no voice for is read by nobody:
+    // the page asks Android.ttsCan first, and shows the words without sound.
+    private fun ttsLocale(lang: String?): Locale {
+        val code = (lang ?: "").replace('_', '-').lowercase().substringBefore('-')
+        val region = mapOf("hi" to "IN", "mr" to "IN", "bn" to "IN", "ta" to "IN", "te" to "IN", "gu" to "IN", "kn" to "IN",
+            "es" to "MX", "pt" to "BR", "id" to "ID", "fil" to "PH", "ru" to "RU", "tr" to "TR", "vi" to "VN")[code] ?: return Locale.US
+        return Locale(code, region)
+    }
+
     private fun speakText(text: String?, lang: String?, rate: Float = 0.9f, pitch: Float = 1.0f, utteranceId: String = "kq") {
         if (!ttsReady || text.isNullOrBlank() || adOnScreen) return
-        val locale = when (lang?.lowercase()?.take(2)) {
-            "hi" -> Locale("hi", "IN")
-            else -> Locale.US
-        }
-        tts?.language = locale
+        tts?.language = ttsLocale(lang)
         tts?.setSpeechRate(rate.coerceIn(0.5f, 1.6f))
         tts?.setPitch(pitch.coerceIn(0.5f, 2.0f))
         tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
@@ -1589,6 +1594,12 @@ class MainActivity : ComponentActivity() {
         fun speak(text: String?, lang: String?) {
             runOnUiThread { speakText(text, lang) }
         }
+
+        // Does this phone have a voice for this language? Usage in JS:  Android.ttsCan("ta-IN");
+        @JavascriptInterface
+        fun ttsCan(lang: String?): Boolean = try {
+            ttsReady && (tts?.isLanguageAvailable(ttsLocale(lang)) ?: TextToSpeech.LANG_NOT_SUPPORTED) >= TextToSpeech.LANG_AVAILABLE
+        } catch (e: Exception) { false }
 
         // Read aloud with a speed and pitch (story characters: a deep lion, a squeaky mouse).
         // Usage in JS:  Android.speakEx("Hello!", "en-US", "0.9", "1.4");

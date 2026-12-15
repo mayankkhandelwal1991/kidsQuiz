@@ -32,7 +32,7 @@ LKG से Class 5: syllabus, बोलती कहानियाँ, हि�
 ## Full description (max 4000)
 
 ```
-Kids Quiz – LKG, UKG और Class 1 से 5 (3 से 10 साल) के बच्चों के लिए learning app: स्कूल का syllabus पाठ-दर-पाठ, बोलकर सुनाई जाने वाली कहानियाँ और कविताएँ, बोलने वाले picture quiz, Olympiad practice, maths और 50+ learning games। भारत में, भारतीय स्कूलों के लिए बना – हिंदी और English दोनों में।
+Kids Quiz – LKG, UKG और Class 1 से 5 (3 से 10 साल) के बच्चों के लिए learning app: स्कूल का syllabus पाठ-दर-पाठ, बोलकर सुनाई जाने वाली कहानियाँ और कविताएँ, बोलने वाले picture quiz, Olympiad practice, maths और 90 learning games। भारत में, भारतीय स्कूलों के लिए बना – हिंदी और English दोनों में।
 
 📘 आपके स्कूल का SYLLABUS – नया
 LKG, UKG और Class 1, 2, 3, 4, 5 के Maths, English, हिंदी, EVS और Computer का हर पाठ, CBSE / NCERT के विषयों के अनुसार।
@@ -68,7 +68,7 @@ Maths, Science, English, GK, Computer, Social Studies और Reasoning Olympiad 
 • Brain gym: याददाश्त के games और पहेलियाँ
 • Computer की बुनियादी बातें और typing game
 
-🎮 54 LEARNING GAMES
+🎮 90 LEARNING GAMES
 Maths games, शब्द और spelling games, puzzles और 3D games, और दोस्तों के साथ online games (कोई chat नहीं)। Stars, badges, weekly league और रोज़ का सवाल।
 
 👨‍👩‍👧 माता-पिता के लिए

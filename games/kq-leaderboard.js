@@ -108,6 +108,8 @@
     }, Promise.resolve());
   }
 
+  // Languages (sticker.js loads it first on most pages)
+  if (!window.KQI18n && !document.querySelector('script[src*="i18n.js"]')) { loadScript(SELF_BASE + "../i18n.js?v=f0beb972").catch(function () {}); }
   // Load the shared sounds + animations module (sits next to this file).
   if (!window.KQFX) { loadScript(SELF_BASE + "kq-fx.js?v=b8f4adcc").catch(function () {}); }
   // End-of-game animations (win / game over / lose) — on every page, even ones with their own sounds.

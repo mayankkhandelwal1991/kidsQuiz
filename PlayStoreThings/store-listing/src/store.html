@@ -20,7 +20,7 @@
   .hi .phone { height: 712px; }
   .phone::before { content: ''; position: absolute; top: 20px; left: 50%; width: 90px; height: 22px; transform: translateX(-50%); background: #111827; border-radius: 0 0 14px 14px; z-index: 3; }
   .screen { width: 100%; height: 100%; border-radius: 38px; overflow: hidden; background: #fff; position: relative; }
-  .screen iframe { border: 0; width: 390px; height: 800px; transform: scale(.841); transform-origin: 0 0; }
+  .screen iframe { border: 0; margin-top: 26px; width: 390px; height: 800px; transform: scale(.841); transform-origin: 0 0; }
   .float { position: absolute; z-index: 4; filter: drop-shadow(0 8px 10px rgba(0,0,0,.25)); }
 </style></head>
 <body>
@@ -34,6 +34,7 @@ var E = function (cp, s) { return '<img src="' + A + 'images/emoji/' + cp + '.sv
 /* The screens (real app pages). go: page; scroll: element to scroll to; act: run inside the page. */
 var SCR = {
   home:   { src: 'quiz-home.html', scroll: '.hm-grid', bg: 'linear-gradient(160deg,#8b5cf6,#ec4899)', fl: [['1f31f', 66, 16, 250], ['1f4da', 62, 456, 236]] },
+  words:  { src: 'activities/words.html', act: 'document.querySelector("[data-t=\'2\']").click()', bg: 'linear-gradient(160deg,#0ea5e9,#8b5cf6)', fl: [['1f524', 64, 18, 244], ['1f30d', 62, 456, 236]] },
   story:  { src: 'stories/index.html#/s/lion_mouse', bg: 'linear-gradient(160deg,#f97316,#ec4899)', fl: [['1f4d6', 64, 18, 246], ['1f981', 64, 456, 236]] },
   pquiz:  { src: 'quiz/play.html#/c/0', bg: 'linear-gradient(160deg,#0ea5e9,#22c55e)', fl: [['1f34c', 62, 20, 246], ['1f50a', 60, 458, 236]] },
   zone:   { src: 'activities/index.html', bg: 'linear-gradient(160deg,#7c3aed,#f59e0b)', fl: [['1f9e0', 64, 18, 244], ['26a1', 62, 458, 236]] },
@@ -56,7 +57,7 @@ var SETS = {
     ['story', '1f50a', 'Read aloud', 'Stories told like<br>a storyteller', '75+ picture stories · Hindi &amp; English rhymes'],
     ['match', '2728', 'New', 'Draw, spell, type<br>&amp; match', 'Many fun ways to answer'],
     ['zone', '26a1', 'Every class', 'Fast maths &amp;<br>speaking practice', 'Memory, speaking, typing &amp; more'],
-    ['games', '1f3ae', '50+ games', 'Learning games<br>&amp; 3D fun', 'Puzzles, words, maths &amp; racing'],
+    ['games', '1f3ae', '90 games', 'Learning games<br>&amp; 3D fun', 'Puzzles, words, maths &amp; racing'],
     ['olym', '1f3c5', 'Class 1 – 5', 'Olympiad<br>practice papers', 'Timer, marks &amp; answer review'],
     ['report', '1f46a', 'For parents', 'Weekly report<br>&amp; certificates', 'See progress, share on WhatsApp']
   ],
@@ -66,7 +67,7 @@ var SETS = {
     ['story', '1f50a', 'बोलकर सुनाए', 'कहानियाँ और<br>कविताएँ', '75+ चित्र कहानियाँ · हिंदी और English rhymes'],
     ['match', '2728', 'नया', 'रेखा मिलाओ, spelling<br>लिखो, जवाब टाइप करो', 'जवाब देने के कई मज़ेदार तरीके'],
     ['zone', '26a1', 'हर class', 'Fast maths और<br>बोलने का अभ्यास', 'Memory, speaking, typing और भी बहुत कुछ'],
-    ['games', '1f3ae', '50+ games', 'सीखने वाले games<br>और 3D मज़ा', 'Puzzles, शब्द, maths और racing'],
+    ['games', '1f3ae', '90 games', 'सीखने वाले games<br>और 3D मज़ा', 'Puzzles, शब्द, maths और racing'],
     ['olym', '1f3c5', 'Class 1 – 5', 'Olympiad<br>की तैयारी', 'Timer, marks और सही जवाब के साथ'],
     ['report', '1f46a', 'माता-पिता के लिए', 'हर हफ़्ते की<br>progress report', 'WhatsApp पर share करें · certificates']
   ],
@@ -79,15 +80,18 @@ var SETS = {
     ['report', '1f46a', 'Parents too', 'Parents see<br>every week', 'Weekly report &amp; certificates']
   ]
 };
-var q = new URLSearchParams(location.search), set = q.get('set') || 'en', n = +(q.get('n') || 1), c = SETS[set][n - 1], s = SCR[c[0]];
-if (set === 'hi') document.body.className = 'hi';
+// the other languages and countries: texts/<set>.txt, put into locales.json by make-listing.py
+var q = new URLSearchParams(location.search), set = q.get('set') || 'en', LOC = null;
+if (!SETS[set]) { var xr = new XMLHttpRequest(); xr.open('GET', 'locales.json?' + Date.now(), false); xr.send(); LOC = JSON.parse(xr.responseText)[set]; SETS[set] = LOC.caps; document.documentElement.lang = LOC.app; }
+var n = +(q.get('n') || 1), c = SETS[set][n - 1], s = SCR[c[0]];
+if (set === 'hi' || LOC) document.body.className = 'hi';
 document.getElementById('bg').style.background = s.bg;
 document.getElementById('pill').innerHTML = E(c[1], 22) + c[2];
 document.getElementById('h').innerHTML = c[3];
 document.getElementById('p').innerHTML = c[4];
 // Pages behind the sign-in screen open as a guest (this browser only); first-run popups off.
 try {
-  localStorage.setItem('kq_guest_session', '1'); localStorage.setItem('kq_nick', 'Aarav'); localStorage.setItem('kq_last_class', c[0] === 'pquiz' ? '0' : '2');
+  localStorage.setItem('kq_dev_lang', LOC ? LOC.app : set === 'hi' ? 'hi' : 'en'); localStorage.setItem('kq_guest_session', '1'); localStorage.setItem('kq_nick', 'Aarav'); localStorage.setItem('kq_last_class', c[0] === 'pquiz' ? '0' : '2');
   localStorage.setItem('kq_tour_done', '1'); localStorage.setItem('kq_promise_seen', '1'); localStorage.setItem('kq_first_play', '1'); localStorage.setItem('kq_prefs', JSON.stringify({ likes: ['stories', 'maths', 'brain'], lv: 2, friends: true, at: Date.now() }));
 } catch (e) {}
 var f = document.getElementById('f');

@@ -31,3 +31,7 @@ PlayStoreThings/password
 
 # Play publishing service-account key (tools/play-publish) — kept in ~/keystores/kidsquiz/
 play-publisher*.json
+
+# store pictures of the languages and countries (80 MB): made by PlayStoreThings/store-listing/make-listing.py all
+PlayStoreThings/Languages/**/*.png
+PlayStoreThings/Countries/**/*.png

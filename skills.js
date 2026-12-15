@@ -23,6 +23,7 @@
     { t: 'ABC Stories', s: 'A to Z tales', ic: '1f524', go: 'stories/index.html#/g/abc', a: '#f59e0b', b: '#ec4899', r: [0, 2], grp: 'speak', isNew: 1 },
     { t: 'Lesson Stories', s: 'From your syllabus', ic: '1f4d8', go: 'stories/index.html#/g/lesson', a: '#16a34a', b: '#0ea5e9', r: [0, 6], grp: 'learn', isNew: 1 },
     { t: 'Activities', s: 'Everything fun', ic: '1f3af', go: 'activities/index.html', a: '#7c3aed', b: '#f59e0b', r: [0, 6], grp: '', isNew: 1 },
+    { t: 'First Words', s: 'Listen and learn', ic: '1f310', go: 'activities/words.html', a: '#0ea5e9', b: '#22c55e', r: [0, 2], grp: 'learn', isNew: 1 },
     // learning
     { t: 'Stories', s: 'Read along', ic: '1f4d6', go: 'stories/index.html', a: '#f97316', b: '#ec4899', r: [0, 6], grp: 'speak' },
     { t: 'Rhymes', s: 'Sing along', ic: '1f3b5', go: 'stories/index.html#/r/', a: '#db2777', b: '#a855f7', r: [0, 4], grp: 'speak' },

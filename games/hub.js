@@ -191,7 +191,7 @@
         // a tour instead of one long list: explorer card, today's picks, one shelf per section
         const all = cfg.games.length, done = cfg.games.filter((g) => tried(g.id)).length, lv = LEVELS.filter((l) => done >= l[0]).pop(), nx = LEVELS.find((l) => done < l[0]);
         h += '<div class="h-exp"><div class="tx"><div class="lv">' + esc(lv[1]) + '</div><h3>You tried ' + done + ' of ' + all + ' games!</h3><div class="bar"><i style="width:' + Math.max(done ? 4 : 0, Math.round(done / all * 100)) + '%"></i></div>' +
-          '<div class="lv">' + (nx ? (nx[0] - done) + ' new games to become ' + esc(nx[1]) : 'You played them all — amazing!') + '</div></div>' +
+          '<div class="lv">' + (nx ? '<span>' + (nx[0] - done) + ' new games</span> → ' + esc(nx[1]) : 'You played them all — amazing!') + '</div></div>' +
           '<button class="h-dice" id="hDice" aria-label="Surprise me"><span class="d">🎲</span>Surprise me!</button></div>';
         const picks = todayPicks();
         h += '<div class="h-sec">' + img('✨', 24) + ' Try today</div><div class="h-row">' + picks.map((g, i) => card(g, i).replace('class="h-card"', 'class="h-card pick"')).join('') + '</div>';

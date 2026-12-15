@@ -6,13 +6,16 @@
   PlayStoreThings/Change 1/  "Teachers" custom store listing 6 screenshots + feature graphic
   PlayStoreThings/TV/        Android TV banner 1280x720 (Play) + the app's 320x180 banner
 
+  PlayStoreThings/Languages/<code>/     main-listing translations  } texts/<set>.txt
+  PlayStoreThings/Countries/<country>/  custom listings by country } (sets: see LOC below, or 'all')
+
 Pages: src/store.html?set=en|hi|teach&n=N and src/fg.html?set=...  (real app pages
 in a phone frame). Needs the local web server and google-chrome:
   python3 PlayStoreThings/store-listing/make-listing.py [en,hi,teach,tv,tab]
   PlayStoreThings/Tablet/    10-inch tablet screenshots 1920x1080 (tab)
 Firebase is blocked while rendering, so nothing is written to the real app data.
 Chrome runs with its own profile folder and is closed properly (hb.py)."""
-import base64, os, sys
+import base64, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from hb import B
@@ -25,6 +28,63 @@ NAMES = {
     "hi": ["syllabus", "read-aloud-quiz", "stories", "draw-and-match", "activity-zone", "games", "olympiad", "weekly-report"],
     "teach": ["class-code", "subjects", "story-homework", "fast-maths", "olympiad", "parents-report"],
 }
+
+
+# set: [folder, Play language code, app language, name, time zone for the class names]
+LOC = {
+    "es": ["Languages/es-419", "es-419", "es", "Spanish (Latin America)", "America/Mexico_City"],
+    "pt": ["Languages/pt-BR", "pt-BR", "pt", "Portuguese (Brazil)", "America/Sao_Paulo"],
+    "id": ["Languages/id", "id", "id", "Indonesian", "Asia/Jakarta"],
+    "fil": ["Languages/fil", "fil", "fil", "Filipino", "Asia/Manila"],
+    "ru": ["Languages/ru-RU", "ru-RU", "ru", "Russian", "Europe/Moscow"],
+    "tr": ["Languages/tr-TR", "tr-TR", "tr", "Turkish", "Europe/Istanbul"],
+    "vi": ["Languages/vi", "vi", "vi", "Vietnamese", "Asia/Ho_Chi_Minh"],
+    "mr": ["Languages/mr-IN", "mr-IN", "mr", "Marathi", "Asia/Kolkata"],
+    "bn": ["Languages/bn-BD", "bn-BD", "bn", "Bengali", "Asia/Kolkata"],
+    "ta": ["Languages/ta-IN", "ta-IN", "ta", "Tamil", "Asia/Kolkata"],
+    "te": ["Languages/te-IN", "te-IN", "te", "Telugu", "Asia/Kolkata"],
+    "gu": ["Languages/gu", "gu", "gu", "Gujarati", "Asia/Kolkata"],
+    "kn": ["Languages/kn-IN", "kn-IN", "kn", "Kannada", "Asia/Kolkata"],
+    "us": ["Countries/United States/en-US", "en-US", "en", "United States, English", "America/New_York"],
+    "us-es": ["Countries/United States/es-US", "es-US", "es", "United States, Spanish", "America/New_York"],
+    "uk": ["Countries/United Kingdom/en-GB", "en-GB", "en", "United Kingdom, English", "Europe/London"],
+    "ph": ["Countries/Philippines/en-US", "en-US", "en", "Philippines, English", "Asia/Manila"],
+    "bd": ["Countries/Bangladesh/bn-BD", "bn-BD", "bn", "Bangladesh, Bengali", "Asia/Dhaka"],
+}
+SCREENS = [("home", "1f3e0", "home"), ("words", "1f30d", "first-words"), ("pquiz", "1f50a", "read-aloud-quiz"), ("story", "1f4d6", "stories"),
+           ("games", "1f3ae", "games"), ("zone", "26a1", "activity-zone"), ("syl", "1f4d8", "syllabus")]
+OWN = {"es": "Español", "us-es": "Español", "pt": "Português", "id": "Bahasa Indonesia", "fil": "Filipino", "ru": "Русский", "tr": "Türkçe", "vi": "Tiếng Việt",
+       "mr": "मराठी", "bn": "বাংলা", "bd": "বাংলা", "ta": "தமிழ்", "te": "తెలుగు", "gu": "ગુજરાતી", "kn": "ಕನ್ನಡ", "us": "Ages 3–10", "uk": "Ages 3–10", "ph": "Ages 3–10"}
+
+
+def texts(s):
+    """texts/<set>.txt: name, short text, banner title, 4 banner chips, one 'title|line' per screen, ---, full text, ---, what's new"""
+    head, full, new = open(os.path.join(HERE, "texts", s + ".txt"), encoding="utf8").read().strip().split("\n---\n")
+    h = head.split("\n"); t = {"name": h[0], "short": h[1], "h2": h[2], "chips": h[3].split("|"), "caps": [x.split("|") for x in h[4:]], "full": full.strip(), "new": new.strip()}
+    for k, m in (("name", 30), ("short", 80), ("full", 4000), ("new", 500)):
+        if len(t[k]) > m: sys.exit(f"texts/{s}.txt: {k} has {len(t[k])} characters (max {m})")
+    if len(t["chips"]) != 4 or len(t["caps"]) not in (6, 7): sys.exit(f"texts/{s}.txt: wrong number of chips or screens")
+    return t
+
+
+def write_texts():
+    """src/locales.json (for the pictures), LISTING.md in every folder and the release notes of the languages"""
+    out = {}
+    for s, (folder, code, app, name, tz) in LOC.items():
+        t = texts(s); d = os.path.join(os.path.dirname(HERE), folder); os.makedirs(os.path.join(d, "screenshots"), exist_ok=True)
+        scr = list(zip(SCREENS, t["caps"]))
+        if len(scr) == 7: scr = [scr[0], scr[6]] + scr[1:6]     # India: the syllabus comes second
+        out[s] = {"app": app, "caps": [[a[0], a[1], OWN[s], c[0].replace("&", "&amp;"), c[1].replace("&", "&amp;")] for a, c in scr],
+                  "files": [f"{i + 1:02d}-{a[2]}.png" for i, (a, c) in enumerate(scr)],
+                  "fg": [t["h2"].replace("&", "&amp;"), list(map(list, zip(["1f3af", "1f4d6", "1f3ae", "1f3c5" if app in ("mr", "bn", "ta", "te", "gu", "kn") and s != "bd" else "1f524"], t["chips"]))),
+                         "linear-gradient(120deg, #7c3aed 0%, #db2777 55%, #f97316 100%)"]}
+        md = [f"# {name} ({code})", "", "Made by `store-listing/make-listing.py` from `store-listing/texts/" + s + ".txt`. Change the text there, not here.", ""]
+        for title, k in (("App name (max 30)", "name"), ("Short description (max 80)", "short"), ("Full description (max 4000)", "full"), ("What's new (max 500)", "new")):
+            md += ["## " + title, "", "```", t[k], "```", f"({len(t[k])} characters)", ""]
+        md += ["## Pictures", "", "- Feature graphic: `feature-graphic.png`", "- Phone screenshots, in this order: " + ", ".join(f"`{x}`" for x in out[s]["files"]), ""]
+        open(os.path.join(d, "LISTING.md"), "w", encoding="utf8").write("\n".join(md))
+    json.dump(out, open(os.path.join(HERE, "src", "locales.json"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
+    return out
 
 
 def shot(b, url, w, h, path, wait):
@@ -105,7 +165,17 @@ def main():
         if "tab" in sets:
             sets = [x for x in sets if x != "tab"]
             tab_screens(b, os.path.join(os.path.dirname(HERE), "Tablet", "screenshots"))
-        for s in sets:
+        if "all" in sets: sets = [x for x in sets if x != "all"] + list(LOC)
+        loc = write_texts()
+        for s in [x for x in sets if x in LOC]:
+            d = os.path.join(os.path.dirname(HERE), LOC[s][0])
+            b.c("Emulation.setTimezoneOverride", timezoneId=LOC[s][4])
+            for i, f in enumerate(loc[s]["files"]):
+                shot(b, f"{BASE}store.html?set={s}&n={i + 1}", 540, 960, os.path.join(d, "screenshots", f), 7)
+            shot(b, f"{BASE}fg.html?set={s}", 1024, 500, os.path.join(d, "feature-graphic.png"), 3)
+            print(LOC[s][0])
+        b.c("Emulation.setTimezoneOverride", timezoneId="")
+        for s in [x for x in sets if x not in LOC]:
             d = os.path.join(os.path.dirname(HERE), OUT[s])
             os.makedirs(os.path.join(d, "screenshots"), exist_ok=True)
             for i in range(1, COUNT[s] + 1):

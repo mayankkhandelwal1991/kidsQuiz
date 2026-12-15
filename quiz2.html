@@ -210,6 +210,7 @@
 <!-- SIGN-IN GATE (revealed only when the user is NOT signed in) -->
 <div class="container">
   <div id="nameScreen" class="hidden">
+    <button type="button" id="gateLang" translate="no" onclick="window.KQI18n&&KQI18n.pick()" style="position:absolute;right:14px;top:14px;z-index:2;border:0;border-radius:999px;background:#fff;color:#4338ca;font:700 15px Fredoka,system-ui,sans-serif;padding:9px 14px;box-shadow:0 3px 0 rgba(0,0,0,.14);cursor:pointer">🌐 Language</button>
     <div class="gt-logo"><img src="images/splash-icon.webp" alt=""></div>
     <h1>Kids Game Quiz</h1>
     <p class="subtitle" id="gateSubtitle">Continue as a guest to play</p>
@@ -268,7 +269,7 @@
 </div>
 
 <script src="parent-gate.js?v=168e286d"></script>
-<script src="quiz-shared.js?v=d7348b88"></script>
+<script src="quiz-shared.js?v=66b4abcb"></script>
 <script>
 /* ============================================
    INIT
@@ -530,7 +531,9 @@ function whenKQ(fn) {
   }, AUTH_TIMEOUT_MS);
 })();
 </script>
-<script src="games/kq-leaderboard.js?v=3b92c4a9"></script>
+<script src="i18n.js?v=f0beb972"></script>
+<script>(function () { var b = document.getElementById('gateLang'); if (b && window.KQI18n) b.textContent = '🌐 ' + KQI18n.LANGS[KQI18n.lang][0]; })();</script>
+<script src="games/kq-leaderboard.js?v=30c91a07"></script>
 <script src="web-ads.js?v=c2420f14"></script>
 </body>
 </html>

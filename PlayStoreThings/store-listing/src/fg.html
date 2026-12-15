@@ -38,11 +38,12 @@
 <img class="fl" src="../../../images/emoji/1f381.svg" style="left:650px;top:330px;width:66px">
 <img class="fl" src="../../../images/emoji/1f680.svg" style="left:910px;top:320px;width:64px">
 <script>
-var SET = {
-  en: ['Learn, play &amp; grow<br>LKG to Class 5', [['1f3af', 'Quizzes'], ['1f4d6', 'Stories'], ['1f3ae', '50+ games'], ['1f3c5', 'Olympiad']], 'linear-gradient(120deg, #7c3aed 0%, #db2777 55%, #f97316 100%)'],
-  hi: ['पढ़ो, खेलो और सीखो<br>LKG से Class 5 तक', [['1f3af', 'Quiz'], ['1f4d6', 'कहानियाँ'], ['1f3ae', '50+ games'], ['1f3c5', 'Olympiad']], 'linear-gradient(120deg, #ea580c 0%, #db2777 55%, #7c3aed 100%)'],
+var KEY = new URLSearchParams(location.search).get('set') || 'en', SET = {
+  en: ['Learn, play &amp; grow<br>LKG to Class 5', [['1f3af', 'Quizzes'], ['1f4d6', 'Stories'], ['1f3ae', '90 games'], ['1f3c5', 'Olympiad']], 'linear-gradient(120deg, #7c3aed 0%, #db2777 55%, #f97316 100%)'],
+  hi: ['पढ़ो, खेलो और सीखो<br>LKG से Class 5 तक', [['1f3af', 'Quiz'], ['1f4d6', 'कहानियाँ'], ['1f3ae', '90 games'], ['1f3c5', 'Olympiad']], 'linear-gradient(120deg, #ea580c 0%, #db2777 55%, #7c3aed 100%)'],
   teach: ['Give your class a quiz<br>in 2 minutes – free', [['1f511', 'Class code'], ['23f1', 'Timer &amp; due date'], ['2705', 'Every score'], ['1f4ac', 'WhatsApp']], 'linear-gradient(120deg, #16a34a 0%, #0ea5e9 60%, #6366f1 100%)']
-}[new URLSearchParams(location.search).get('set') || 'en'];
+}[KEY];
+if (!SET) { var xr = new XMLHttpRequest(); xr.open('GET', 'locales.json?' + Date.now(), false); xr.send(); SET = JSON.parse(xr.responseText)[KEY].fg; }
 document.getElementById('h2').innerHTML = SET[0];
 document.getElementById('chips').innerHTML = SET[1].map(function (c) { return '<span><img src="../../../images/emoji/' + c[0] + '.svg" alt="">' + c[1] + '</span>'; }).join('');
 document.body.style.background = SET[2];

@@ -32,7 +32,7 @@ LKG to Class 5 syllabus, stories read aloud, Hindi, Olympiad & learning games
 ## Full description (max 4000 — this one is about 3,200)
 
 ```
-Kids Quiz is a learning app for LKG, UKG and Class 1 to 5 (ages 3–10): the school syllabus chapter by chapter, stories and rhymes read aloud, picture quizzes that speak, Olympiad practice, maths and 50+ learning games. Made in India for Indian schools, in English and Hindi.
+Kids Quiz is a learning app for LKG, UKG and Class 1 to 5 (ages 3–10): the school syllabus chapter by chapter, stories and rhymes read aloud, picture quizzes that speak, Olympiad practice, maths and 90 learning games. Made in India for Indian schools, in English and Hindi.
 
 📘 YOUR SCHOOL SYLLABUS – NEW
 Every chapter of Maths, English, Hindi, EVS and Computer for LKG, UKG and Class 1, 2, 3, 4 and 5, following the usual CBSE / NCERT topics.
@@ -68,7 +68,7 @@ Maths, Science, English, GK, Computer, Social Studies and Reasoning Olympiad pra
 • Brain gym: memory games and logic puzzles
 • Computer basics and a typing game
 
-🎮 54 LEARNING GAMES
+🎮 90 LEARNING GAMES
 Maths games, word and spelling games, puzzles and 3D games, plus games with friends online (no chat). Stars, badges, a weekly league and a question of the day.
 
 👨‍👩‍👧 FOR PARENTS

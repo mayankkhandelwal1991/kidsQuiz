@@ -43,6 +43,25 @@ def read_listing(folder):
     return out, fg, shots
 
 
+def put(s, edit, lang, folder, text, fg, shots):
+    """One language of the store page inside an open edit."""
+    r = s.put(f"{API}/edits/{edit}/listings/{lang}", json=dict(language=lang, **text))
+    if not r.ok:
+        die(f"{lang}: text update failed", r)
+    print(f"{lang}: name '{text['title']}', short {len(text['shortDescription'])}, full {len(text['fullDescription'])} chars")
+    for kind, files in [("featureGraphic", [fg]), ("phoneScreenshots", shots)]:
+        r = s.delete(f"{API}/edits/{edit}/listings/{lang}/{kind}")
+        if not r.ok:
+            die(f"{lang}: could not clear {kind}", r)
+        for f in files:
+            with open(f, "rb") as fh:
+                r = s.post(f"{UPLOAD}/edits/{edit}/listings/{lang}/{kind}", params={"uploadType": "media"},
+                           data=fh, headers={"Content-Type": "image/png"}, timeout=300)
+            if not r.ok:
+                die(f"{lang}: upload of {f} failed", r)
+        print(f"{lang}: {kind} <- {len(files)} file(s) from {folder}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("pairs", nargs="+", help="lang=folder")
@@ -64,21 +83,7 @@ def main():
     edit = r.json()["id"]
     try:
         for lang, folder, text, fg, shots in todo:
-            r = s.put(f"{API}/edits/{edit}/listings/{lang}", json=dict(language=lang, **text))
-            if not r.ok:
-                die(f"{lang}: text update failed", r)
-            print(f"{lang}: name '{text['title']}', short {len(text['shortDescription'])}, full {len(text['fullDescription'])} chars")
-            for kind, files in [("featureGraphic", [fg]), ("phoneScreenshots", shots)]:
-                r = s.delete(f"{API}/edits/{edit}/listings/{lang}/{kind}")
-                if not r.ok:
-                    die(f"{lang}: could not clear {kind}", r)
-                for f in files:
-                    with open(f, "rb") as fh:
-                        r = s.post(f"{UPLOAD}/edits/{edit}/listings/{lang}/{kind}", params={"uploadType": "media"},
-                                   data=fh, headers={"Content-Type": "image/png"}, timeout=300)
-                    if not r.ok:
-                        die(f"{lang}: upload of {f} failed", r)
-                print(f"{lang}: {kind} <- {len(files)} file(s) from {folder}")
+            put(s, edit, lang, folder, text, fg, shots)
         r = s.post(f"{API}/edits/{edit}:validate")
         if not r.ok:
             die("Google rejected the listing", r)

@@ -12,7 +12,7 @@
 <title>Kids Quiz - Home</title>
 <link rel="stylesheet" href="quiz-theme.css?v=453b5092">
 <link rel="stylesheet" href="sticker.css?v=af98408d">
-<script src="sticker.js?v=e10ccdfc"></script>
+<script src="sticker.js?v=6baaa4e2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <script>window.KQFX_NO_MUTE = true;   /* the header has its own sound button (no floating one over the buttons) */</script>
@@ -378,6 +378,7 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
         <button type="button" class="hm-ibtn" onclick="KQProfiles.open()" aria-label="Switch child" title="Switch child"><img src="images/emoji/1f9d2.svg" alt=""><span class="hm-lbl">Switch child</span></button>
         <button type="button" class="hm-ibtn" onclick="openMyStats()" aria-label="My stats"><img src="images/emoji/1f4ca.svg" alt=""><span class="hm-lbl">My stats</span></button>
         <button type="button" class="hm-ibtn" onclick="KQClass.openJoin(renderTeacherTasks)" aria-label="Join my teacher's class"><img src="images/emoji/1f3eb.svg" alt=""><span class="hm-lbl">Join teacher’s class</span></button>
+        <button type="button" class="hm-ibtn" onclick="KQI18n.pick()" aria-label="Language"><img src="images/emoji/1f310.svg" alt=""><span class="hm-lbl">Language</span></button>
         <button type="button" class="hm-ibtn" id="hmSound" aria-label="Sound on/off" title="Sound on/off"><img src="images/emoji/1f50a.svg" alt=""><span class="hm-lbl">Sound: on</span></button>
         <div id="hmRole"></div>
         <div class="hm-gi">
@@ -563,18 +564,18 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
 <script src="parent-gate.js?v=168e286d" charset="utf-8"></script>
 <script src="profiles.js?v=500c8e8e" charset="utf-8"></script>
 <script src="guide-owl.js?v=2ea25e61" charset="utf-8"></script>
-<script src="onboard.js?v=896acc31" charset="utf-8"></script>
+<script src="onboard.js?v=86048627" charset="utf-8"></script>
 <script src="events.js?v=8b9740e2" charset="utf-8"></script>
 <script src="explore.js?v=6a1f669d" charset="utf-8"></script>
 <script src="fun.js?v=15ecedb5" charset="utf-8"></script>
 <script src="app-tour.js?v=517feb44" charset="utf-8"></script>
-<script src="skills.js?v=33482214" charset="utf-8"></script>
+<script src="skills.js?v=389b8c93" charset="utf-8"></script>
 <script src="parent-report.js?v=727a2fa9" charset="utf-8"></script>
 <script src="referral.js?v=df47b1cb" charset="utf-8"></script>
 <script src="push.js?v=1b81ff58" charset="utf-8"></script>
 <script src="class.js?v=365c96fb" charset="utf-8"></script>
 <script src="search.js?v=04241fa2" defer></script>
-<script src="quiz-shared.js?v=d7348b88" charset="utf-8"></script>
+<script src="quiz-shared.js?v=66b4abcb" charset="utf-8"></script>
 <script src="follow-us.js?v=4e76412c" charset="utf-8"></script>
 <script src="emoji-images.js?v=f1418863" charset="utf-8"></script>
 <script src="quiz/kids-engine.js?v=a35642bd" charset="utf-8"></script>
@@ -1714,7 +1715,7 @@ function hmStartFlow() {
 if (window.KQRole && KQRole.needAsk()) setTimeout(function () { KQRole.ask().then(function (r) { if (r === 'student') hmStartFlow(); }); }, 300);
 else hmStartFlow();
 </script>
-<script src="games/kq-leaderboard.js?v=3b92c4a9"></script>
+<script src="games/kq-leaderboard.js?v=30c91a07"></script>
 <script>try { KQFollow.maybe(); } catch (e) {}</script>
 <script src="web-ads.js?v=c2420f14"></script>
 <script>try { KQWebAds.rails(); } catch (e) {}</script>

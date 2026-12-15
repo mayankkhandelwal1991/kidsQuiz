@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>First Words - Kids Quiz</title>
+<meta name="description" content="50 first words with pictures and voice in 15 languages: numbers, colours, animals, food, my body and the sky.">
+<link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml">
+<script src="../sticker.js?v=6baaa4e2"></script>
+<!-- FIRST WORDS: 50 picture words in the app's language (tools/i18n/*.txt, last 5 rows). Tap = hear it; then a small quiz. -->
+<style>
+  body { --bg: linear-gradient(180deg, #e0f2fe, #f0fdf4 50%, #fef9c3); }
+  .wg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  @media (min-width: 620px) { .wg { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .w { border: 3px solid #fff; background: #fff; border-radius: 24px; min-height: 132px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,.08); font: 700 19px Fredoka, "Baloo 2", system-ui, sans-serif; color: #1e1b4b; overflow-wrap: anywhere; }
+  .w small { font-weight: 600; font-size: 13px; color: #6b7280; }
+  .w.on { border-color: #0ea5e9; } .w.ok { border-color: #22c55e; background: #dcfce7; } .w.no { opacity: .4; }
+  .num { font-size: 50px; line-height: 1; color: #f97316; } .col { width: 62px; height: 62px; border-radius: 50%; border: 3px solid #e5e7eb; }
+  .tabs::-webkit-scrollbar{display:none}.tabs { display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px 2px; } .tabs button { flex: 0 0 auto; border: 0; border-radius: 999px; padding: 10px 16px; font: 700 15px Fredoka, "Baloo 2", system-ui, sans-serif; background: #fff; color: #1e1b4b; cursor: pointer; }
+  .tabs button.on { background: #0ea5e9; color: #fff; }
+  .ask { text-align: center; font: 700 30px Fredoka, "Baloo 2", system-ui, sans-serif; margin: 10px 0 0; color: #1e1b4b; } .ask button { border: 0; background: #fff; border-radius: 50%; width: 52px; height: 52px; font-size: 24px; cursor: pointer; }
+  .row { display: flex; gap: 8px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="kqa" id="app"></div>
+<script src="../quiz-shared.js?v=66b4abcb"></script>
+<script src="../emoji-images.js?v=f1418863"></script>
+<script src="kq-act.js?v=aac968c4"></script>
+<script>
+(function () {
+  'use strict';
+  const A = KQA, $app = document.getElementById('app');
+  const COL = ['#ef4444', '#3b82f6', '#22c55e', '#facc15', '#f97316', '#f472b6', '#9333ea', '#111827', '#ffffff', '#92400e'];
+  const PIC = [null, null, '🐶🐱🐄🦁🐘🐒🐟🐦🐰🐸', '🍎🍌🥭🍇🥛🍞🥚🍚💧🥕', '👁👂👃👄✋🦶☀🌙⭐🌳'].map((s) => s && Array.from(s));
+  const EN = ['one|two|three|four|five|six|seven|eight|nine|ten', 'red|blue|green|yellow|orange|pink|purple|black|white|brown', 'dog|cat|cow|lion|elephant|monkey|fish|bird|rabbit|frog', 'apple|banana|mango|grapes|milk|bread|egg|rice|water|carrot', 'eye|ear|nose|mouth|hand|foot|sun|moon|star|tree'].map((x) => x.split('|'));
+  const TABS = ['Numbers', 'Colours', 'Animals', 'Food', 'My Body'], TI = ['🔢', '🎨', '🐾', '🍎', '🖐️'];
+  let W = EN, tab = 0, quiz = null;
+  const T = (s) => KQI18n.t(s);
+  const pic = (g, i) => g === 0 ? '<span class="num">' + (i + 1) + '</span>' : g === 1 ? '<span class="col" style="background:' + COL[i] + '"></span>' : (PIC[g][i] === '🍚' ? '<span style="font-size:52px;line-height:1">🍚</span>' : A.emo({ '👁': '👁️', '☀': '☀️' }[PIC[g][i]] || PIC[g][i], 60));
+  function say(t) { if (KQI18n.canSpeak()) A.say(t, { lang: KQI18n.speech }); }
+  function learn() {
+    quiz = null;
+    $app.innerHTML = A.bar('🌐 ' + T('First Words')) + tabs() + '<div class="wg" translate="no">' + W[tab].map((w, i) => '<button class="w" data-i="' + i + '">' + pic(tab, i) + '<span>' + A.esc(w) + '</span>' + (KQI18n.lang === 'en' ? '' : '<small>' + EN[tab][i] + '</small>') + '</button>').join('') + '</div>' +
+      '<div class="row"><button class="kqa-btn" id="q" style="flex:1">🎯 ' + T('Quiz') + '</button><button class="kqa-btn" id="l" style="flex:1">🌐 ' + T('Language') + '</button></div>';
+    bind(); const on = $app.querySelector('.tabs .on'); on.parentNode.scrollLeft = on.offsetLeft - 60;
+    $app.querySelectorAll('.w').forEach((b) => b.onclick = () => { $app.querySelectorAll('.w').forEach((x) => x.classList.toggle('on', x === b)); say(W[tab][+b.dataset.i]); });
+    document.getElementById('q').onclick = () => { quiz = { n: 0, ok: 0, order: A.shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 6) }; ask(); };
+    document.getElementById('l').onclick = KQI18n.pick;
+  }
+  function tabs() { return '<div class="tabs">' + TABS.map((t, i) => '<button data-t="' + i + '" class="' + (i === tab ? 'on' : '') + '">' + TI[i] + ' ' + T(t) + '</button>').join('') + '</div>'; }
+  function bind() { A.bind($app, null, learn); $app.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { tab = +b.dataset.t; learn(); }); }
+  function ask() {
+    const q = quiz, i = q.order[q.n];
+    if (i == null) {
+      $app.innerHTML = A.bar('🌐 ' + T('First Words')) + '<div class="kqa-card" style="text-align:center"><div style="font-size:54px">🌟</div><h2>' + T('Well done!') + '</h2><p style="font-size:24px;font-weight:700">' + q.ok + ' / ' + q.order.length + '</p></div><div class="row"><button class="kqa-btn" id="a" style="flex:1">' + T('Play again') + '</button></div>';
+      A.bind($app, null, learn); document.getElementById('a').onclick = learn; A.sfx.win(); A.confetti(30); say(T('Well done!')); return;
+    }
+    const opts = A.shuffle([i].concat(A.shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter((x) => x !== i)).slice(0, 3))), w = W[tab][i]; let miss = false;
+    $app.innerHTML = A.bar('🌐 ' + T('Which one is it?')) + '<p class="ask" translate="no"><button id="s" aria-label="Listen">🔊</button> ' + A.esc(w) + '</p><div class="wg" translate="no" style="grid-template-columns:repeat(2,minmax(0,1fr))">' + opts.map((o) => '<button class="w" data-i="' + o + '" aria-label="picture">' + pic(tab, o) + '</button>').join('') + '</div>';
+    A.bind($app, null, learn); say(w); document.getElementById('s').onclick = () => say(w);
+    $app.querySelectorAll('.w').forEach((b) => b.onclick = () => {
+      if (b.classList.contains('no') || q.lock) return;
+      if (+b.dataset.i === i) { q.lock = true; b.classList.add('ok'); A.sfx.ok(); if (!miss) q.ok++; setTimeout(() => { q.lock = false; if (quiz !== q) return; q.n++; ask(); }, 900); }
+      else { miss = true; b.classList.add('no'); A.sfx.no(); }
+    });
+  }
+  (function wait(n) { if (window.KQI18n) KQI18n.ready(() => { W = KQI18n.words() || EN; learn(); }); else if (n < 80) setTimeout(() => wait(n + 1), 50); })(0);
+})();
+</script>
+<script>window.KQ_NO_WIDGET = true; window.KQFX_NO_MUTE = true;</script>
+<script src="../games/kq-leaderboard.js?v=30c91a07"></script>
+</body>
+</html>

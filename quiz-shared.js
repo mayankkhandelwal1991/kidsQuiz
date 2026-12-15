@@ -321,8 +321,9 @@ function speak(text, opts) {
   try {
     if (isSoundMuted()) return;
     opts = opts || {};
-    const clean = opts.raw ? String(text) : stripEmojiForSpeech(text);
+    let clean = opts.raw ? String(text) : stripEmojiForSpeech(text);
     if (!clean) return;
+    if (!opts.lang && window.KQI18n) { const v = KQI18n.say(clean); if (v) { clean = v.text; opts = Object.assign({}, opts, { lang: v.lang }); } }   // our own sentences in the chosen language
     // Inside the Android app, prefer the phone's own text-to-speech through the
     // app bridge (Android WebViews often have no speechSynthesis at all).
     // App side: @JavascriptInterface fun speak(text: String, lang: String)

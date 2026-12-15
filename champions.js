@@ -81,6 +81,7 @@
   var HTML = '<div class="ch"><div class="hero" id="hero"><div class="none">Loading…</div></div><div class="me" id="me" style="display:none"></div><div class="mine" id="mine" style="display:none"></div>' +
     '<div class="prize" id="prize"></div><div class="list" id="list" style="display:none"></div><div class="past" id="past" style="display:none"></div><p class="foot" id="foot"></p></div>';
   function mount(host, first) {
+  host.setAttribute('data-i18n-shadow', '');
   var root = host.attachShadow({ mode: 'open' }); root.innerHTML = '<style>' + CSS + '</style>' + HTML;
   var kind = first === 'week' ? 'week' : 'day';
   var back = 0;   // 0 = the event running now, 1 = the one before, ...
@@ -179,7 +180,7 @@
       $('mine').innerHTML = '<h2>' + E(day ? '1f31f' : '1f4c5') + (day ? ' Your day so far' : ' Your week so far') + '</h2>' +
         '<div class="bar"><i style="width:0"></i><span>' + pts + ' / ' + goal + ' points</span></div>' +
         (chips ? '<div class="did">' + chips + '</div>' : '<div style="height:10px"></div>') +
-        '<p class="goal" style="margin:0 0 12px">' + (left ? (pts ? 'Great start! ' : 'Let’s go! ') + left + ' more points to reach your ' + (day ? 'daily' : 'weekly') + ' goal — that’s ' + Math.ceil(left / 10) + ' quiz' + (Math.ceil(left / 10) > 1 ? 'zes' : '') + '!' : '🎉 Goal done! Every extra point helps you climb.') + '</p>' +
+        '<p class="goal" style="margin:0 0 12px">' + (left ? '<span>' + (pts ? 'Great start!' : 'Let’s go!') + '</span> <span>' + left + ' more points to reach your ' + (day ? 'daily' : 'weekly') + ' goal</span> <span>— that’s ' + Math.ceil(left / 10) + ' quiz' + (Math.ceil(left / 10) > 1 ? 'zes' : '') + '!</span>' : '🎉 Goal done! Every extra point helps you climb.') + '</p>' +
         '<div class="plays"><button type="button" class="q" data-go="quiz">' + E('1f3af') + ' Quiz +10</button><button type="button" class="g" data-go="games">' + E('1f3ae') + ' Game +5</button></div>';
       $('mine').style.display = '';
       setTimeout(function () { var i = $('mine').querySelector('.bar i'); if (i) i.style.width = Math.max(pc, pts ? 6 : 0) + '%'; }, 60);

@@ -1389,6 +1389,8 @@
     let h = tabsHtml() +
       '<div class="tool"><h3>💾 Backup</h3><p>Download everything (leaderboards, play history, visits) as one JSON file. Do this before big clean-ups.</p>' +
         '<div class="row"><button class="primary" id="tBackup">Download backup</button><span class="muted">' + ALLP.length + ' players · ' + nAtt + ' plays · ' + nSes + ' visits</span></div></div>' +
+      '<div class="tool"><h3>🏆 Fix Weekly Cup points</h3><p>Checks this week\'s Weekly Cup against every finished quiz and game, and adds only the points that are missing. It never lowers anyone, and pressing it again adds nothing twice.</p>' +
+        '<div class="row"><button class="primary" id="tCup">Fix Weekly Cup points</button><span id="tCupInfo" class="muted"></span></div></div>' +
       '<div class="tool"><h3>🧹 Remove inactive guests</h3><p>Delete all data of guest players not seen for a number of days (Google players are never touched).</p>' +
         '<div class="row">Not seen for <input type="number" id="tDays" min="1" value="60"> days <button id="tPrev">Find</button><span id="tInfo" class="muted"></span></div></div>' +
       '<div class="tool"><h3>🗓 Trim old history</h3><p>Delete plays and visits older than a number of days for everyone. Best scores and leaderboards stay.</p>' +
@@ -1400,6 +1402,7 @@
       const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), leaderboards: RAW.lb, attempts: RAW.att, sessions: RAW.ses })], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'kidsquiz-backup-' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
     };
+    document.getElementById('tCup').onclick = fixCup;
     document.getElementById('tPrev').onclick = () => {
       const d = Math.max(1, +document.getElementById('tDays').value || 60), cut = Date.now() - d * DAY;
       const list = ALLP.filter((p) => p.guest && (p.last || 0) < cut);
@@ -1421,6 +1424,50 @@
       const b = boards[+document.getElementById('tBoard').value]; if (!b) return;
       confirmPaths('Reset the leaderboard "' + (CAT[b.cat] || b.cat) + ' · ' + prettyGame(b.g) + '" (' + b.n + ' scores)?', { ['leaderboards/' + b.cat + '/' + b.g]: null });
     };
+  }
+  /* 🏆 Weekly Cup = leagues/<Monday>/all/<player> {n, cc, p, t} (games/kq-play.js leagueAdd).
+     The right total is worked out from the dated plays, with the same points per play. */
+  const CUP_PTS = { quiz: 10, single: 5, multi: 8, olympiad: 20 };
+  const CUP_SKIP = ['g_3xbgurirmp'];   // our own test guest
+  function fixCup() {
+    const btn = document.getElementById('tCup'), info = document.getElementById('tCupInfo');
+    const mon = new Date(); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() - (mon.getDay() + 6) % 7);
+    const from = mon.getTime(), path = 'leagues/' + mon.getFullYear() + '-' + (mon.getMonth() + 1) + '-' + mon.getDate() + '/all';
+    const fail = (e) => { btn.disabled = false; info.innerHTML = '<span class="err">' + esc(/permission/i.test((e && e.message) || '') ? 'Permission denied. Check the admin rules in Firebase.' : (e && e.message) || 'Could not finish.') + '</span>'; };
+    btn.disabled = true; info.textContent = 'Checking…';
+    Promise.all([db.ref('attempts').once('value'), db.ref(path).once('value')]).then(([a, l]) => {
+      const att = dedupeAtt(a.val() || {}), cup = l.val() || {}, list = [];
+      Object.keys(att).forEach((key) => {
+        if (CUP_SKIP.includes(key)) return;
+        const rows = Object.values(att[key] || {}).filter((x) => x && x.at >= from && CUP_PTS[x.cat]).sort((x, y) => y.at - x.at);
+        const want = rows.reduce((n, x) => n + CUP_PTS[x.cat], 0), have = +((cup[key] || {}).p) || 0;
+        if (want > have) list.push({ key, have, want, at: rows[0].at, cc: rows[0].cc || '', n: (String(rows[0].name || '').trim().split(/\s+/)[0] || 'Player').slice(0, 14) });
+      });
+      btn.disabled = false;
+      if (!list.length) { info.textContent = '✅ Nothing is missing.'; return; }
+      info.textContent = '';
+      list.sort((x, y) => y.want - x.want);
+      $modal.innerHTML = '<h3>🏆 Add missing Weekly Cup points</h3><p class="muted">' + list.length + ' player' + (list.length === 1 ? '' : 's') + ' will get points:</p>' +
+        '<table><thead><tr><th>Player</th><th class="num">Now</th><th class="num">After</th></tr></thead><tbody>' +
+        list.map((x) => '<tr><td>' + esc(x.n) + '</td><td class="num">' + x.have + '</td><td class="num"><b>' + x.want + '</b></td></tr>').join('') + '</tbody></table>' +
+        '<div class="actions"><button id="cn">Cancel</button><button class="primary" id="go">Add the points</button></div>';
+      $ov.classList.add('on');
+      document.getElementById('cn').onclick = closeModal;
+      const go = document.getElementById('go');
+      go.onclick = () => {
+        go.disabled = true; go.textContent = 'Adding…';
+        // a transaction, so points won at this very moment are not lost; a higher total is left alone
+        Promise.all(list.map((x) => db.ref(path + '/' + x.key).transaction((cur) => {
+          cur = cur || { p: 0 }; if ((+cur.p || 0) >= x.want) return;
+          cur.p = x.want; cur.n = cur.n || x.n; cur.cc = cur.cc || x.cc; cur.t = Math.max(+cur.t || 0, x.at); return cur;
+        }).then((r) => r.committed, (e) => e))).then((res) => {
+          const bad = res.filter((r) => r && r !== true), ok = res.filter((r) => r === true).length;
+          closeModal();
+          if (bad.length) fail({ message: ok + ' fixed, ' + bad.length + ' failed: ' + bad[0].message });
+          else info.textContent = '✅ Points added for ' + ok + ' player' + (ok === 1 ? '' : 's') + '.';
+        });
+      };
+    }).catch(fail);
   }
   function confirmPaths(title, paths) {
     $modal.innerHTML = '<h3>' + esc(title) + '</h3><p class="muted">This permanently removes it from Firebase and can\'t be undone. Download a backup first if unsure.</p>' +

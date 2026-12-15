@@ -77,7 +77,7 @@
   th .arr { font-size: 10px; margin-left: 3px; }
   tr.row { cursor: pointer; }
   .tools button.primary { color: var(--brand-ink); }
-  @media (max-width: 600px) { table.pl th, table.pl td { padding: 9px 6px; font-size: 13px; } table.pl th { font-size: 10.5px; white-space: normal; letter-spacing: 0; } table.pl .av { display: none; } }
+  @media (max-width: 600px) { table.pl th, table.pl td { padding: 9px 4px; font-size: 12.5px; } table.pl td { white-space: normal !important; } table.pl th { font-size: 9.5px; white-space: normal; letter-spacing: 0; } table.pl .av { display: none; } }
   tr.row:hover td { background: color-mix(in srgb, var(--chip) 50%, transparent); }
   tr.fam td { background: color-mix(in srgb, var(--google) 8%, transparent); font-weight: 700; font-size: 13px; padding-top: 6px; padding-bottom: 6px; }
   tr.row.kid td:nth-child(2) { padding-left: 26px; }
@@ -259,7 +259,7 @@
   const isKid = (key) => !/^g_/.test(key) && KID_RE.test(key);
   let FAMS = new Map();   // uid -> [players], only accounts with 2+ players or a child key
   let loaded = false;
-  window.addEventListener('hashchange', () => { const t = tabFromHash(); if (t === S.tab) return; S.tab = t; if (loaded) render(); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', () => { const t = tabFromHash(); if (t === S.tab) return; S.tab = t; if (t === 'push') { P.log = null; P.msg = ''; } if (loaded) render(); window.scrollTo(0, 0); });
   let RAW = { lb: {}, ses: {}, att: {} };
 
   function load() {
@@ -285,7 +285,7 @@
   }
   function player(key) {
     let p = BYKEY.get(key);
-    if (!p) { p = { key, name: '', photo: '', guest: /^g_/.test(key), boards: [], attempts: [], sessions: [], points: 0, time: 0, last: 0, first: 0, cc: '', ccAt: -1, app: '', dev: '', appAt: -1, po: new Set(), rv: {} }; BYKEY.set(key, p); }
+    if (!p) { p = { key, name: '', photo: '', guest: /^g_/.test(key), boards: [], attempts: [], sessions: [], points: 0, time: 0, play: 0, last: 0, first: 0, cc: '', ccAt: -1, app: '', dev: '', appAt: -1, po: new Set(), rv: {} }; BYKEY.set(key, p); }
     return p;
   }
   function seen(p, t, name, photo, guest, cc) {
@@ -296,6 +296,9 @@
     if (!p.photo && photo) p.photo = photo;
     if (guest === true) p.guest = true;
   }
+  // "Playing only" of one visit: seconds in the quiz, games, friends and Olympiad sections
+  // (kq-leaderboard.js section()); stories, activities, home and the rest are saved as "home"
+  function playSecs(v) { const t = v.t || {}; return Math.min(v.dur || 0, ['quiz', 'single', 'multi', 'olympiad'].reduce((s, k) => s + (+t[k] || 0), 0)); }
   function build(lb, ses, att) {
     BYKEY = new Map();
     Object.keys(lb).forEach((cat) => {
@@ -319,9 +322,9 @@
         const v = ses[key][id]; if (!v || typeof v !== 'object') return;
         const clock = Math.max(v.start || 0, v.last || 0) > FUT;
         if (clock) p.badClock = true;
-        p.sessions.push({ id, start: v.start || 0, last: v.last || v.start || 0, dur: v.dur || 0, pages: v.pages || 0, app: v.app || '', dev: v.dev || '', clock });
+        p.sessions.push({ id, start: v.start || 0, last: v.last || v.start || 0, dur: v.dur || 0, play: playSecs(v), pages: v.pages || 0, app: v.app || '', dev: v.dev || '', clock });
         if (v.app && (v.last || v.start || 0) >= p.appAt) { p.app = String(v.app); p.dev = String(v.dev || ''); p.appAt = v.last || v.start || 0; }   // latest app version + device
-        p.time += v.dur || 0;
+        p.time += v.dur || 0; p.play += playSecs(v);
         if (v.po) String(v.po).split(',').forEach((x) => { if (x) p.po.add(x); });
         if (v.rv) ['a', 's', 'r'].forEach((x) => { p.rv[x] = Math.max(p.rv[x] || 0, +v.rv[x] || 0); });
         seen(p, clock ? 0 : v.last || v.start, v.name, '', v.guest, v.cc);
@@ -371,13 +374,13 @@
      otherwise all time. Visits with a wrong phone clock have no usable date: all-time only. */
   function rangeOn() { return S.dBy === 'last' && !!(S.dFrom || S.dTo); }
   function rStats(p) {
-    if (!rangeOn()) return { secs: p.time, plays: p.attempts.length, pts: p.points };
+    if (!rangeOn()) return { secs: p.time, play: p.play, plays: p.attempts.length, pts: p.points };
     const a = dayMs(S.dFrom) || 0, b = dayMs(S.dTo, true) || Infinity, ok = (t) => t >= a && t <= b;
     if (p._rs && p._rs.a === a && p._rs.b === b) return p._rs;
-    let secs = 0, plays = 0, pts = 0;
-    p.sessions.forEach((x) => { if (!x.clock && ok(x.start)) secs += x.dur || 0; });
+    let secs = 0, play = 0, plays = 0, pts = 0;
+    p.sessions.forEach((x) => { if (!x.clock && ok(x.start)) { secs += x.dur || 0; play += x.play; } });
     p.attempts.forEach((x) => { if (ok(x.at)) { plays++; pts += CUP_PTS[x.cat] || 0; } });
-    return (p._rs = { a, b, secs, plays, pts });
+    return (p._rs = { a, b, secs, play, plays, pts });
   }
   // a header you can click to sort (again = the other way round)
   function sortTh(key, label, cls, cur, dir, attr, title) {
@@ -395,7 +398,7 @@
     // a search looks through every player: no date, App / Website or other filter hides the one you look for
     let list = q ? ALLP.filter((p) => p.name.toLowerCase().includes(q) || p.key.toLowerCase().includes(q)) : PLAYERS.filter((p) => (S.type === 'all' || (S.type === 'guest') === p.guest) && (S.cc === 'all' || (p.cc || '') === S.cc) && (S.app === 'all' || appKey(p) === S.app) && inRange(p) && coinOk(p));
     const by = { last: (a, b) => b.last - a.last, points: (a, b) => rStats(b).pts - rStats(a).pts || b.last - a.last, plays: (a, b) => rStats(b).plays - rStats(a).plays,
-      time: (a, b) => rStats(b).secs - rStats(a).secs || b.last - a.last, type: (a, b) => (a.guest - b.guest) || b.last - a.last, app: (a, b) => appSort(appKey(a), appKey(b)) || b.last - a.last, name: (a, b) => a.name.localeCompare(b.name), first: (a, b) => b.first - a.first,
+      time: (a, b) => rStats(b).secs - rStats(a).secs || b.last - a.last, play: (a, b) => rStats(b).play - rStats(a).play || b.last - a.last, type: (a, b) => (a.guest - b.guest) || b.last - a.last, app: (a, b) => appSort(appKey(a), appKey(b)) || b.last - a.last, name: (a, b) => a.name.localeCompare(b.name), first: (a, b) => b.first - a.first,
       country: (a, b) => ccName(a.cc).localeCompare(ccName(b.cc)) || b.last - a.last,
       coins: (a, b) => (b.coins || 0) - (a.coins || 0),
       nsent: (a, b) => pushCounts(b).sent - pushCounts(a).sent || pushCounts(b).opened - pushCounts(a).opened || b.last - a.last,
@@ -1168,7 +1171,7 @@
       const say = document.getElementById('nRes') || document.getElementById('pRes');
       if (say) say.textContent = kicked ? '⏳ Queued · GitHub’s sender is starting, it usually sends within 1–2 minutes…' : '⏳ Queued · waiting for the sender…' + kickErr;
       const h = ref.child('res').on('value', (s) => { const r = s.val(); if (r && !r.busy) { ref.child('res').off('value', h); clearTimeout(timer); done(r); } });
-      timer = setTimeout(() => { ref.child('res').off('value', h); done({ ok: false, error: '⏳ Queued. ' + (kicked ? 'GitHub’s sender was started and should send it within a few minutes' : P.worker && P.worker.gh ? 'GitHub sends the queue every 5–15 minutes (sometimes later; Actions → “Send queued notifications” → Run workflow sends it now)' : 'The sender has not taken it yet') + ', so it will show in 📜 Sent when it has gone (not after 2 hours).' + kickErr }); }, kicked ? 180000 : 90000);
+      timer = setTimeout(() => { ref.child('res').off('value', h); done({ ok: false, error: '⏳ Queued. ' + (kicked ? 'GitHub’s sender was started and should send it within a few minutes' : P.worker && P.worker.gh ? 'GitHub’s own schedule often starts only once or twice a day (Actions → “Send queued notifications” → Run workflow sends it now)' : 'The sender has not taken it yet') + ', so it will show in 📜 History when it has gone (not after 2 hours).' + kickErr }); }, kicked ? 180000 : 90000);
     }), (e) => ({ ok: false, error: 'Cannot queue it: ' + e.message }));
   }
   function pushApi(action, body) {
@@ -1251,7 +1254,7 @@
     const C = P.counts, n = (v) => (C && !C.err ? ' (' + (v || 0) + ')' : ''), nAud = audCount(d);
     const opt = (arr, v) => arr.map((x) => '<option value="' + esc(x[0]) + '"' + (x[0] === v ? ' selected' : '') + '>' + esc(x.length > 2 ? x[1] + ' ' + x[2] : x[1]) + '</option>').join('');
     let h = tabsHtml() +
-      '<div class="tool"><h3>🔌 Sending from this computer</h3><p>Notifications are sent with your Firebase key on the computer: straight away through <code>admin/api.php</code> when this page is opened from that computer, otherwise (GitHub Pages, a phone) through a queue that GitHub Actions (“Send queued notifications”, every 5–15 minutes) or the computer’s cron sends (<code>admin/push-worker.php</code>). The admin password is only needed for the first way.</p>' +
+      '<div class="tool"><h3>🔌 Sending from this computer</h3><p>Notifications are sent with your Firebase key on the computer: straight away through <code>admin/api.php</code> when this page is opened from that computer, otherwise (GitHub Pages, a phone) through a queue that GitHub Actions (“Send queued notifications”; its own schedule is often hours late) or the computer’s cron sends (<code>admin/push-worker.php</code>). The admin password is only needed for the first way.</p>' +
       '<div class="row">API <input id="pApi" style="width:240px;' + inpStyle + '" value="' + esc(P.api) + '"> Admin password <input id="pKey" type="password" style="width:160px;' + inpStyle + '" value="' + esc(P.key) + '"><button id="pCheck">Check</button><span class="muted" id="pStat">' + (P.status ? esc(P.status) : '') + '</span></div>' +
       '<div class="row" style="margin-top:8px;flex-wrap:wrap">GitHub token <input id="pGh" type="password" autocomplete="off" placeholder="github_pat_… (Actions: Read and write, kidsQuiz only)" style="width:340px;' + inpStyle + '" value="' + esc(ghTok()) + '"><button id="pGhSave">Save &amp; test</button><span class="muted" id="pGhStat">' + esc(P.ghStat || (ghTok() ? 'Saved in this browser: Send starts GitHub’s sender at once.' : 'Optional: lets Send start GitHub’s sender at once (about 1 minute).')) + '</span></div>' +
       '<p class="muted" style="font-size:12px;margin:4px 0 0">Kept only in this browser. Make it on GitHub: photo → Settings → Developer settings → Fine-grained tokens → Generate: repository <b>kidsQuiz</b> only, permission <b>Actions: Read and write</b>, nothing else.</p></div>' +
@@ -1273,7 +1276,7 @@
       (d.aud === 'sel' ? '<p class="muted">Tick players in 👥 Players first. Only players who opened the new app version (1.0.15+) can get it.</p>' : '') +
       '<div style="margin-top:12px;max-width:380px;border-radius:16px;background:#0f172a;color:#e2e8f0;padding:10px 12px;font:14px/1.35 system-ui"><div style="font-size:12px;opacity:.7">Kids Quiz · ' + esc(ty[2]) + '</div><b style="display:block;color:#fff">' + esc(d.title || 'Title') + '</b><span>' + esc(d.body || 'Your message') + '</span>' + (true ? '<img src="' + PUSH_PIC_URL(d.pic) + '" alt="" style="display:block;width:100%;border-radius:10px;margin-top:8px">' : '') + '</div>' +
       '<p class="muted" style="font-size:12px;margin:4px 0 0">Pictures show on app 1.0.17 and newer; older apps show the text only. With no picture chosen the app logo is sent, so the logo shows beside the title.</p>' +
-      '<div class="row" style="margin-top:12px"><button class="primary" id="pSend">🔔 Send to ' + esc(aud.label) + (nAud != null ? ' · ' + nAud + ' phone' + (nAud === 1 ? '' : 's') : '') + '</button><span id="pRes" class="muted"></span></div></div>';
+      '<div class="row" style="margin-top:12px"><button class="primary" id="pSend">🔔 Send to ' + esc(aud.label) + (nAud != null ? ' · ' + nAud + ' phone' + (nAud === 1 ? '' : 's') : '') + '</button><span id="pRes" class="muted">' + esc(P.msg || '') + '</span></div></div>';
     if (P.auto === undefined) { P.auto = null; Promise.all([db.ref('push/auto/cfg').once('value'), db.ref('push/auto/log').limitToLast(6).once('value')]).then(([c, l]) => { P.auto = { off: !!(c.val() || {}).off, log: l.val() || {} }; if (S.tab === 'push') renderPush(); }, (e) => { P.auto = { err: e.message, log: {} }; }); }
     const AU = P.auto;
     h += '<div class="tool"><h3>⏰ Daily automatic notifications</h3><p class="muted" style="font-size:13px;margin:0 0 6px">Two a day for every class, with a picture: morning = practice one subject of the child\'s class (a different subject each day), evening = something fun (story, rhyme, quiz, Olympiad, games, streak). Sent by the daily Reel run (tools/social/daily_push.py).</p>' +
@@ -1283,7 +1286,17 @@
           return esc(k) + ' → ' + (AU.log[k].busy ? 'sending…' : esc(AU.log[k].sent) + ' sent' + (AU.log[k].failed ? ', ' + esc(AU.log[k].failed) + ' failed' : '') + (Date.parse(k.slice(0, 10)) >= OPEN_FROM - 864e5 ? ' · <b>' + op + ' opened</b>' : '')); }).join(' · ') || 'none yet') + '</p>') + '</div>';
     const logAll = P.log ? Object.keys(P.log).map((k) => Object.assign({ id: k }, P.log[k])).sort((a, b) => (b.at || 0) - (a.at || 0)) : [];
     logAll.forEach((x) => { x.isAuto = /^auto-/.test(x.id); if (x.isAuto && !x.to && /^topic: /.test(x.aud || '')) x.to = { topics: [x.aud.slice(7)] }; });
-    const log = logAll.filter((x) => !x.isAuto);   // yours (the 📊 numbers); 📜 Sent shows both, with a filter
+    const log = logAll.filter((x) => !x.isAuto);   // yours (the 📊 numbers); 📜 History shows both, with a filter
+    // queued ones that have not gone out are in the history too, with their status, so nothing you send is missing
+    const sentIds = new Set(logAll.map((x) => x.id)), notSent = {};
+    Object.entries(P.queue || {}).forEach(([k, q]) => {
+      if (!q || !q.in || (q.res && q.res.sent)) return;
+      const id = String(q.in.id || k); if (sentIds.has(id) || notSent[id]) return;
+      const lg = q.in.log || {}, old = Date.now() - (q.at || 0) > 7200000;
+      notSent[id] = { id, at: q.at || 0, type: q.in.type, title: q.in.title || '', body: q.in.body || '', link: q.in.link || '', image: q.in.image || '', aud: lg.aud || '', reach: lg.reach, to: lg.to,
+        st: q.res && q.res.busy ? '⏳ Sending now' : q.res ? '❌ Not sent: ' + (q.res.error || (q.res.errors || [])[0] || 'unknown reason') : old ? '❌ Not sent: the sender did not run within 2 hours' : '⏳ Waiting for the sender' };
+    });
+    Object.values(notSent).forEach((x) => logAll.push(x)); logAll.sort((a, b) => (b.at || 0) - (a.at || 0));
     const SF = P.sentF || 'all', shownLog = logAll.filter((x) => SF === 'all' || (SF === 'auto') === x.isAuto).slice(0, SF === 'mine' ? 60 : 100);
     const audTxt = (x) => x.isAuto ? '⏰ Auto · ' + String(x.aud || '').replace(/^topic: class_/, 'Class ').replace(/^Class (lkg|ukg)$/, (m, c) => c.toUpperCase()) : x.aud;
     const waiting = Object.entries(P.queue || {}).filter(([, q]) => q && !q.res && q.in).map(([k, q]) => ({ k, at: q.at || 0, t: q.in.title || '', old: Date.now() - (q.at || 0) > 7200000 })).sort((a, b) => b.at - a.at);
@@ -1291,7 +1304,7 @@
     if (waiting.length) h += '<div class="tool" style="border-color:#f59e0b"><h3>⏳ Not sent yet (' + waiting.length + ')</h3><p class="muted" style="font-size:13px;margin:0 0 6px">These wait for the sender (' + (P.worker && P.worker.gh ? 'GitHub Actions “Send queued notifications”' : 'GitHub Actions or the computer') + '), which last ran ' + (wAge == null ? '<b>never</b>' : (wAge > 15 ? '<b>' + wAge + ' min ago</b>' : wAge + ' min ago')) + '. ' +
       'To send now: GitHub → Actions → Send queued notifications → Run workflow. Notifications waiting more than 2 hours are not sent any more.</p>' + waiting.map((w) => '<div>' + (w.old ? '❌' : '⏳') + ' <span class="muted">' + esc(fmtDate(w.at)) + '</span> ' + esc(w.t) + (w.old ? ' <span class="muted">(too old, will not be sent)</span>' : '') + '</div>').join('') +
       '<button class="mini" id="qClear" style="margin-top:8px">Remove the old and finished ones</button></div>';
-    // queued ones that never went out (too old, or an error): they are not in 📜 Sent, so show them here
+    // queued ones that never went out (too old, or an error): they are not in 📜 History, so show them here
     const failedQ = Object.entries(P.queue || {}).filter(([, q]) => q && q.in && q.res && !q.res.busy && !q.res.sent && q.res.ok === false).map(([k, q]) => ({ at: q.at || 0, t: q.in.title || '', why: q.res.error || 'not sent' })).sort((a, b) => b.at - a.at);
     if (failedQ.length) h += '<details class="tool" style="border-color:#ef4444"><summary><b>❌ Queued but not sent (' + failedQ.length + ', last 24 h)</b></summary>' + failedQ.map((f) => '<div>❌ <span class="muted">' + esc(fmtDate(f.at)) + '</span> ' + esc(f.t) + ' <span class="muted">— ' + esc(f.why) + '</span></div>').join('') + (waiting.length ? '' : '<button class="mini" id="qClear2" style="margin-top:8px">Clear these</button>') + '</details>';
     const OP = P.opens || { by: {}, days: {} }, opensOf = (x) => x.at >= OPEN_FROM ? (OP.by[x.nid || pushNid(x.id)] || 0) : null;
@@ -1310,11 +1323,11 @@
       '<div class="charts" style="grid-template-columns:1fr">' + barChart('cOpen', cOpen) + '</div>' +
       '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Opens are counted from 8 Dec 2026, once per phone. How many saw a notification is not known: Android shows it and Google does not tell the app.</p>') + '</div>';
     const fb = (k, l, n) => '<button class="mini" data-sf="' + k + '"' + (SF === k ? ' style="background:var(--accent,#6d28d9);color:#fff"' : '') + '>' + l + ' (' + n + ')</button>';
-    h += '<div class="tool"><h3>📜 Sent</h3><div class="row" style="gap:6px;margin-bottom:8px">' + fb('all', 'All', logAll.length) + fb('mine', '✍️ Sent by you', log.length) + fb('auto', '⏰ Automatic', logAll.length - log.length) + '</div>' +
+    h += '<div class="tool"><h3>📜 History</h3><div class="row" style="gap:6px;margin-bottom:8px">' + fb('all', 'All', logAll.length) + fb('mine', '✍️ Sent by you', log.length + Object.keys(notSent).length) + fb('auto', '⏰ Automatic', logAll.length - log.length - Object.keys(notSent).length) + '</div>' +
       (P.logErr ? '<p class="muted">⚠️ Cannot read the history: ' + esc(P.logErr) + '</p>' : '') + (shownLog.length ? '<div style="overflow-x:auto"><table><thead><tr><th>When</th><th>Notification</th><th>To</th><th class="num" title="Phones it was sent to">Sent to (phones)</th><th class="num">Opened</th><th class="num">Open rate</th><th></th></tr></thead><tbody>' + shownLog.map((x) => { const o = opensOf(x), r = reachOf(x);
-      return '<tr><td class="muted" style="white-space:nowrap">' + esc(fmtDate(x.at)) + '</td><td>' + (x.image ? '🖼 ' : '') + '<b>' + esc((PUSH_TYPES.find((t) => t[0] === x.type) || ['', ''])[1] + ' ' + x.title) + '</b><br><span class="muted">' + esc(x.body) + '</span>' + (x.link ? '<br><span class="muted" style="font-size:12px">→ ' + esc(x.link) + '</span>' : '') + '</td><td>' + esc(audTxt(x)) + '</td>' +
-        '<td class="num">' + (r == null ? '<span class="muted">topic</span>' : fmtNum(r)) + (x.failed ? ' <span class="muted">(' + esc(x.failed) + ' failed)</span>' : '') + '</td><td class="num">' + (o == null ? '<span class="muted" title="Opens are counted from 8 Dec 2026">—</span>' : '<b>' + o + '</b>') + '</td><td class="num">' + (o != null && r ? pct(o, r) : '—') + '</td>' +
-        '<td>' + (x.at >= OPEN_FROM ? '<button class="mini" data-who="' + esc(x.id) + '" title="Players who opened it and who did not">' + (P.who === x.id ? '▾' : '▸') + ' Who</button>' : '') + '</td></tr>' +
+      return '<tr><td class="muted" style="white-space:nowrap">' + esc(fmtDate(x.at)) + '</td><td>' + (x.image ? '🖼 ' : '') + '<b>' + esc((PUSH_TYPES.find((t) => t[0] === x.type) || ['', ''])[1] + ' ' + x.title) + '</b>' + (x.st ? '<br><b style="color:' + (x.st[0] === '❌' ? 'var(--danger)' : '#b45309') + '">' + esc(x.st) + '</b>' : '') + '<br><span class="muted">' + esc(x.body) + '</span>' + (x.link ? '<br><span class="muted" style="font-size:12px">→ ' + esc(x.link) + '</span>' : '') + '</td><td>' + esc(audTxt(x)) + '</td>' +
+        (x.st ? '<td colspan="4" class="muted">—</td></tr>' : '<td class="num">' + (r == null ? '<span class="muted">topic</span>' : fmtNum(r)) + (x.failed ? ' <span class="muted">(' + esc(x.failed) + ' failed)</span>' : '') + '</td><td class="num">' + (o == null ? '<span class="muted" title="Opens are counted from 8 Dec 2026">—</span>' : '<b>' + o + '</b>') + '</td><td class="num">' + (o != null && r ? pct(o, r) : '—') + '</td>' +
+        '<td>' + (x.at >= OPEN_FROM ? '<button class="mini" data-who="' + esc(x.id) + '" title="Players who opened it and who did not">' + (P.who === x.id ? '▾' : '▸') + ' Who</button>' : '') + '</td></tr>') +
         (P.who === x.id ? whoHtml(x) : ''); }).join('') + '</tbody></table></div>' : '<p class="muted">' + (P.log === null ? 'Loading…' : 'Nothing sent yet.') + '</p>') + '</div>';
     $app.innerHTML = h; bindTabs();
     if (P.opens && !P.opens.err) bindChart('cOpen', cOpen);
@@ -1336,7 +1349,7 @@
     $('pApi').onchange = () => { P.api = $('pApi').value.trim() || 'api.php'; try { localStorage.setItem('kq_admin_api', P.api); } catch (e) {} };
     $('pKey').onchange = () => { P.key = $('pKey').value; try { sessionStorage.setItem('kq_admin_key', P.key); } catch (e) {} };
     $('pCheck').onclick = () => { P.api = $('pApi').value.trim() || 'api.php'; P.key = $('pKey').value; try { sessionStorage.setItem('kq_admin_key', P.key); localStorage.setItem('kq_admin_api', P.api); } catch (e) {}
-      $('pStat').textContent = 'Checking…'; P.via = null; pushApi('pushstatus').then((r) => { P.status = r.ok ? '✅ Ready · project ' + r.project + (r.via === 'queue' ? (r.gh ? ' · sent from GitHub within 5–15 minutes' : ' · sent by the computer within a minute') : '') : '⚠️ ' + (r.error || 'not ready'); $('pStat').textContent = P.status; }); };
+      $('pStat').textContent = 'Checking…'; P.via = null; pushApi('pushstatus').then((r) => { P.status = r.ok ? '✅ Ready · project ' + r.project + (r.via === 'queue' ? (r.gh ? ' · sent from GitHub when its sender runs' : ' · sent by the computer within a minute') : '') : '⚠️ ' + (r.error || 'not ready'); $('pStat').textContent = P.status; }); };
     $('pGhSave').onclick = () => {
       const v = $('pGh').value.trim();
       if (v && !/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(v)) { $('pGhStat').textContent = '⚠️ That does not look like a GitHub token (github_pat_…).'; return; }
@@ -1350,7 +1363,7 @@
       if (d.aud === 'sel' && !S.sel.size) { res.textContent = 'Tick players in 👥 Players → ☑ Select first.'; return; }
       if (!confirm('Send "' + d.title + '" to ' + a.label + '?')) return;
       const id = String(Date.now()), base = { type: d.type, title: d.title.trim(), body: d.body.trim(), link: d.link, id, image: PUSH_PIC_URL(d.pic) };
-      // for the 📜 Sent row when the queue's sender (GitHub / computer) writes it: who it was for and how many phones
+      // for the 📜 History row when the queue's sender (GitHub / computer) writes it: who it was for and how many phones
       const nReach = audCount(d);
       base.log = { aud: a.label, nid: pushNid(id), to: d.aud === 'sel' ? { keys: a.sel } : { topics: a.topic ? [a.topic] : [].concat(...(a.groups || [])) } };
       if (typeof nReach === 'number' && d.aud !== 'sel') base.log.reach = nReach;
@@ -1372,7 +1385,8 @@
       jobs.then((rs) => {
         const sent = rs.reduce((s, r) => s + (r.sent || 0), 0), failed = rs.reduce((s, r) => s + (r.failed || 0), 0), err = rs.map((r) => r.error || (r.errors || [])[0]).filter(Boolean)[0];
         $('pSend').disabled = false;
-        if (!sent) { res.textContent = '⚠️ ' + (err || 'Not sent.'); return; }
+        P.msg = '';
+        if (!sent) { P.msg = '⚠️ ' + (err || 'Not sent.'); res.textContent = P.msg; loadPushLog(); return; }
         res.textContent = '✅ Sent' + (d.aud === 'sel' ? ' to ' + sent + ' phone' + (sent === 1 ? '' : 's') : '') + (failed ? ' · ' + failed + ' failed' : '');
         const reach = d.aud === 'sel' ? sent : audCount(d);
         const row = { at: Date.now(), type: d.type, title: base.title, body: base.body, link: d.link, image: base.image, aud: a.label, sent: d.aud === 'sel' ? sent : 'topic', failed, nid: pushNid(id),
@@ -1522,7 +1536,7 @@
         '<select id="cPre" aria-label="Coin balance">' + COIN_PRE.map((x) => '<option value="' + x[0] + '"' + sel(pre && pre[0] === x[0]) + '>' + (x[0] ? '🪙 ' + x[1] : '🪙 Any coins') + '</option>').join('') + '</select>' +
         '<span class="drange"><select id="dBy" aria-label="Date of">' + [['last', '📅 Played'], ['first', '🆕 Joined']].map(([v, l]) => '<option value="' + v + '"' + sel(S.dBy === v) + '>' + l + '</option>').join('') + '</select>' +
           '<input type="date" id="dFrom" aria-label="From" value="' + esc(S.dFrom) + '"><span class="muted">to</span><input type="date" id="dTo" aria-label="To" value="' + esc(S.dTo) + '"></span>' +
-        '<select id="sort" aria-label="Sort">' + [['time', 'Time played'], ['last', 'Last active'], ['points', 'Points'], ['coins', 'Coins'], ['name', 'Name'], ['first', 'Newest'], ['plays', 'Plays'], ['type', 'Type'], ['app', 'App version'], ['country', 'Country'], ['nsent', '🔔 Notifications sent'], ['nopen', '🔔 Notifications opened'], ['nrate', '🔔 Open rate']].map(([v, l]) => '<option value="' + v + '"' + sel(S.sort === v) + '>Sort: ' + l + '</option>').join('') + '</select>' +
+        '<select id="sort" aria-label="Sort">' + [['time', 'Time played'], ['play', 'Playing only'], ['last', 'Last active'], ['points', 'Points'], ['coins', 'Coins'], ['name', 'Name'], ['first', 'Newest'], ['plays', 'Plays'], ['type', 'Type'], ['app', 'App version'], ['country', 'Country'], ['nsent', '🔔 Notifications sent'], ['nopen', '🔔 Notifications opened'], ['nrate', '🔔 Open rate']].map(([v, l]) => '<option value="' + v + '"' + sel(S.sort === v) + '>Sort: ' + l + '</option>').join('') + '</select>' +
         '<label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="cols"' + (S.cols ? ' checked' : '') + '> More columns</label>' +
         '<label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="famT"' + (S.fam ? ' checked' : '') + '> Group families</label>' +
         '<button id="csv">⬇ CSV</button><button id="clr">Clear filters</button></div></div>';
@@ -1530,14 +1544,15 @@
     if (S.pick) h += '<div class="tools"><button id="notifysel"' + (S.sel.size ? '' : ' disabled') + '>🔔 Notify (' + S.sel.size + ')</button>' +
       '<button id="coinsel"' + (S.sel.size ? '' : ' disabled') + '>🪙 Coins (' + S.sel.size + ')</button>' +
       '<button class="danger" id="delsel"' + (S.sel.size ? '' : ' disabled') + '>🗑 Delete (' + S.sel.size + ')</button></div>';
-    h += '<p style="margin:4px 0 10px"><b>' + fmtNum(list.length) + ' player' + (list.length === 1 ? '' : 's') + '</b> <span class="muted">· ' + (q0 ? 'found in all players · numbers: ' : '') + esc(dayName) + ' · ' + fmtDur(sum((r) => r.secs)) + ' played · ' + fmtNum(sum((r) => r.plays)) + ' games finished</span></p>';
-    const N = 5 + (S.pick ? 1 : 0) + (S.cols ? 5 : 0);
+    h += '<p style="margin:4px 0 10px"><b>' + fmtNum(list.length) + ' player' + (list.length === 1 ? '' : 's') + '</b> <span class="muted">· ' + (q0 ? 'found in all players · numbers: ' : '') + esc(dayName) + ' · ' + fmtDur(sum((r) => r.secs)) + ' in the app, ' + fmtDur(sum((r) => r.play)) + ' playing · ' + fmtNum(sum((r) => r.plays)) + ' games finished</span></p>';
+    const N = 6 + (S.pick ? 1 : 0) + (S.cols ? 5 : 0);
     if (!list.length) h += '<div class="card empty">' + (q0 ? 'No player has this name or ID.' : S.day === '0' ? 'Nobody has played today yet.' : 'No players match.') + '</div>';
     else {
       const allSel = list.every((p) => S.sel.has(p.key)), T = (key, label, cls, title) => sortTh(key, label, cls, S.sort, S.dir || 1, 'sort', title);
       h += '<div style="overflow-x:auto"><table class="pl"><thead><tr>' + (S.pick ? '<th style="width:34px"><input type="checkbox" id="selall"' + (allSel ? ' checked' : '') + ' aria-label="Select all shown"></th>' : '') +
         T('name', 'Name') + T('points', 'Points', 'num', 'Points for the games finished in these dates, the same as in the app: game 5, friends 8, quiz 10, Olympiad 20') +
         T('time', 'Time played', 'num', 'Time the app was open on the screen in these dates: games, quizzes, stories, home and menus. Not counted: app in the background or screen off') +
+        T('play', 'Playing only', 'num', 'Part of Time played spent in games, friends games, quizzes and Olympiad, with their menu pages. Not counted: home, stories, activities and other pages') +
         T('coins', 'Coins', 'num', 'Coins now') + T('last', 'Last active', 'num') +
         (S.cols ? T('plays', 'Games', 'num') + T('type', 'Type') + T('country', 'Country') + T('app', 'App · Device') + T('nopen', '🔔 Opened/Sent', 'num') : '') + '</tr></thead><tbody>';
       let prev = null;
@@ -1552,7 +1567,7 @@
       const r = rStats(p), c = S.cols ? pushCounts(p) : null;
       return '<tr class="row" data-key="' + esc(p.key) + '">' + (S.pick ? '<td><input type="checkbox" class="sel" data-key="' + esc(p.key) + '"' + (S.sel.has(p.key) ? ' checked' : '') + ' aria-label="Select"></td>' : '') +
         '<td><div class="nm">' + avatar(p) + '<div><b>' + esc(p.name) + '</b>' + (q0 || S.cols ? '<div class="key">' + esc(p.key) + '</div>' : '') + '</div></div></td>' +
-        '<td class="num">' + fmtNum(r.pts) + '</td><td class="num"><b>' + fmtDur(r.secs) + '</b></td><td class="num">' + (p.coins == null ? '—' : fmtNum(p.coins)) + '</td>' +
+        '<td class="num">' + fmtNum(r.pts) + '</td><td class="num"><b>' + fmtDur(r.secs) + '</b></td><td class="num">' + fmtDur(r.play) + '</td><td class="num">' + (p.coins == null ? '—' : fmtNum(p.coins)) + '</td>' +
         '<td class="num" style="white-space:nowrap" title="' + esc(fmtDate(p.last)) + '">' + ago(p.last) + '</td>' +
         (S.cols ? '<td class="num">' + r.plays + '</td><td><span class="tag ' + (p.guest ? 'u">Guest' : 'g">Google') + '</span></td><td>' + flag(p.cc) + ' ' + esc(p.cc ? ccName(p.cc) : '') + '</td><td>' + esc(p.app ? appKey(p) : '—') + (p.dev ? '<div class="key">' + esc(p.dev) + '</div>' : '') + '</td><td class="num">' + c.opened + ' / ' + c.sent + '</td>' : '') + '</tr>';
     }
@@ -1585,9 +1600,9 @@
   function csv(list) {
     const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
     const R = rangeOn();
-    const rows = [['id', 'family', 'name', 'type', 'country', 'app_version', 'device', 'points', 'coins', 'best_scores', 'plays', 'sessions', 'time_seconds'].concat(R ? ['plays_in_range', 'time_seconds_in_range'] : []).concat(['first_seen', 'last_active'])]
-      .concat(list.map((p) => [p.key, FAMS.has(p.fam) ? p.fam : '', p.name, p.guest ? 'guest' : 'google', p.cc || '', p.app ? appKey(p) : '', p.dev, p.points, p.coins == null ? '' : p.coins, p.boards.length, p.attempts.length, p.sessions.length, p.time]
-        .concat(R ? [rStats(p).plays, rStats(p).secs] : []).concat([p.first ? new Date(p.first).toISOString() : '', p.last ? new Date(p.last).toISOString() : ''])));
+    const rows = [['id', 'family', 'name', 'type', 'country', 'app_version', 'device', 'points', 'coins', 'best_scores', 'plays', 'sessions', 'time_seconds', 'playing_only_seconds'].concat(R ? ['plays_in_range', 'time_seconds_in_range', 'playing_only_seconds_in_range'] : []).concat(['first_seen', 'last_active'])]
+      .concat(list.map((p) => [p.key, FAMS.has(p.fam) ? p.fam : '', p.name, p.guest ? 'guest' : 'google', p.cc || '', p.app ? appKey(p) : '', p.dev, p.points, p.coins == null ? '' : p.coins, p.boards.length, p.attempts.length, p.sessions.length, p.time, p.play]
+        .concat(R ? [rStats(p).plays, rStats(p).secs, rStats(p).play] : []).concat([p.first ? new Date(p.first).toISOString() : '', p.last ? new Date(p.last).toISOString() : ''])));
     const blob = new Blob([rows.map((r) => r.map(q).join(',')).join('\n')], { type: 'text/csv' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'kidsquiz-players.csv'; a.click();
   }
@@ -1675,7 +1690,7 @@
     if (!c) { const N = playerPush(p); c = { sent: N.got.length, opened: N.opened }; NP_CACHE.set(p.key, c); }
     return c;
   }
-  /* Who got one notification of the 📜 Sent list, and who opened it: players with a phone that
+  /* Who got one notification of the 📜 History list, and who opened it: players with a phone that
      subscribed to its topics (or the players it was sent to), opened = the app saved its id (po). */
   function whoHtml(x) {
     if (!ALLP.length) return '<tr class="more"><td colspan="7" class="muted">Players are still loading…</td></tr>';
@@ -1740,7 +1755,7 @@
       const id = String(Date.now()), base = { type: document.getElementById('nType').value, title, body, link: document.getElementById('nLink').value, id, image: PUSH_PIC_URL(document.getElementById('nPic').value) };
       go.disabled = true; res.textContent = 'Sending…';
       pushApi('push', Object.assign({}, base, { to: { tokens: toks }, log: { aud: p.name + ' (1 player)', reach: toks.length, nid: pushNid(id), to: { keys: [p.key] } } })).then((r) => {
-        if (!r || !r.sent) { go.disabled = false; res.textContent = '⚠️ ' + ((r && (r.error || (r.errors || [])[0])) || 'Not sent.'); return; }
+        if (!r || !r.sent) { go.disabled = false; res.textContent = '⚠️ ' + ((r && (r.error || (r.errors || [])[0])) || 'Not sent.'); P.log = null; return; }
         const row = { at: Date.now(), type: base.type, title, body, link: base.link, image: base.image, aud: p.name + ' (1 player)', sent: r.sent, failed: r.failed || 0, reach: r.sent, nid: pushNid(id), to: { keys: [p.key] } };
         db.ref('pushlog/' + id).set(row).catch(() => {});
         RAW.plog = RAW.plog || {}; RAW.plog[id] = row; if (P.log) P.log[id] = row;

@@ -274,6 +274,9 @@ body.pg-home .bg-decor { display: none !important; }
 .sk-me .hm-av, #menuScreen .sk-me #pfAvatar.kh-av { width: 100% !important; height: 100% !important; border: 0 !important; box-shadow: none !important; background: transparent !important; pointer-events: none; }
 .sk-me .pf-avph { font-size: 28px !important; font-weight: 700; color: var(--stk-ink) !important; }
 .sk-hi { flex: 1; min-width: 0; }
+.sk-search { display: flex; align-items: center; gap: 10px; width: calc(100% - 36px); max-width: 724px; margin: 6px auto 4px; height: 50px; padding: 0 8px 0 16px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 4px 0 rgba(35,48,92,.1), 0 8px 18px -8px rgba(35,48,92,.25); font: 500 17px Fredoka, 'Baloo 2', sans-serif; color: #94a3b8; cursor: pointer; text-align: left; box-sizing: border-box; }
+.sk-search img { width: 24px; height: 24px; } .sk-search span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sk-search:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(35,48,92,.1); }
 .sk-hi b { display: block; font-size: 30px; font-weight: 700; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sk-hi .hm-name { font-size: inherit !important; color: inherit !important; display: inline; font-weight: 700; }
 .sk-hi .pf-edit { display: none !important; }
@@ -387,6 +390,7 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
         <button type="button" class="hm-ibtn hm-out" id="pfAuthBtn" onclick="authButton()"><img src="images/emoji/1f6aa.svg" alt=""><span class="hm-lbl">Sign out</span></button>
       </div>
     </header>
+    <button type="button" class="sk-search" onclick="KQSearch.open()" aria-label="Search games, quizzes and stories"><img src="images/emoji/1f50d.svg" alt=""><span>Search games, quizzes, stories…</span></button>
 
     <main class="hm-body">
       <div class="hm-hidden" aria-hidden="true">
@@ -569,6 +573,7 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
 <script src="referral.js?v=df47b1cb" charset="utf-8"></script>
 <script src="push.js?v=1b81ff58" charset="utf-8"></script>
 <script src="class.js?v=365c96fb" charset="utf-8"></script>
+<script src="search.js?v=95170894" defer></script>
 <script src="quiz-shared.js?v=d7348b88" charset="utf-8"></script>
 <script src="follow-us.js?v=4e76412c" charset="utf-8"></script>
 <script src="emoji-images.js?v=f1418863" charset="utf-8"></script>

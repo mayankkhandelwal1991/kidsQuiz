@@ -36,7 +36,7 @@
   .h-bar { display:flex; align-items:center; gap:10px; }
   .h-btn { width:46px; height:46px; border-radius:16px; border:none; background:#fff; color:var(--ink); font-size:22px; font-weight:800; box-shadow:0 5px 0 rgba(0,0,0,.12); display:grid; place-items:center; flex:0 0 auto; }
   .h-btn:active { transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.12); }
-  .h-bar h1 { flex:1; margin:0; font-size:26px; line-height:1.1; }
+  .h-bar h1 { flex:1; min-width:0; margin:0; font-size:26px; line-height:1.1; }
   .h-hello { display:flex; align-items:center; gap:12px; margin:8px 0 12px; }
   .h-hello h2 { margin:0; font-size:24px; line-height:1.1; } .h-hello p { margin:2px 0 0; font-weight:700; color:var(--muted); }
   .h-owl { width:88px; height:88px; flex:0 0 auto; filter:drop-shadow(0 6px 6px rgba(0,0,0,.15)); animation:hbob 3s ease-in-out infinite; }
@@ -114,6 +114,7 @@
     .h-hero .grab { display:none; }
   }
   .h-empty { text-align:center; color:var(--muted); font-weight:800; padding:30px; }
+  @media (max-width:420px) { .h-bar { gap:6px !important; } .h-bar .h-btn { width:40px; height:40px; font-size:19px; border-radius:14px; } .h-bar h1 { font-size:21px !important; min-width:0; } }
   @media (min-width:640px) { .h-grid { grid-template-columns:repeat(3,1fr); } }
   @media (min-width:900px) { .h-grid { grid-template-columns:repeat(5,1fr); } .h-card .top { height:110px; } .h-owl { width:110px; height:110px; } .h-bar h1 { font-size:32px; } }
   @media (prefers-reduced-motion: reduce) { .hub *, .hub *::before, .hub *::after { animation:none !important; transition:none !important; } }
@@ -178,7 +179,7 @@
       const list = cfg.games.filter((g) => tab === 'all' || g.tab === tab);
       const rec = recent().map((id) => cfg.games.find((g) => g.id === id)).filter(Boolean).slice(0, 8);
       let h = '<div class="h-bar"><button class="h-btn" id="hHome" aria-label="Home">🏠</button><h1>' + esc(cfg.title) + '</h1>' +
-        '<button class="h-btn" id="hBoard" aria-label="Leaderboard">🏆</button><button class="h-btn" id="hMute" aria-label="Sound">' + (muted() ? '🔇' : '🔊') + '</button></div>' +
+        '<button class="h-btn" id="hFind" aria-label="Search">🔍</button><button class="h-btn" id="hBoard" aria-label="Leaderboard">🏆</button><button class="h-btn" id="hMute" aria-label="Sound">' + (muted() ? '🔇' : '🔊') + '</button></div>' +
         '<div class="h-hello">' + owl() + '<div><h2>Let’s play, ' + esc(name) + '!</h2><p>' + esc(cfg.subtitle) + '</p></div></div>';
       if (cfg.tabs && cfg.tabs.length) {
         h += '<div class="h-chips"><button class="h-chip' + (tab === 'all' ? ' on' : '') + '" data-tab="all" style="--chip:#FFB020">' + img('🕹️', 26) + 'All</button>' +
@@ -213,6 +214,7 @@
       $app.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => { snd.unlock(); snd.tap(); tab = b.dataset.tab; draw(); if (b.classList.contains('all')) window.scrollTo({ top: 0, behavior: 'smooth' }); });
       const dc = document.getElementById('hDice'); if (dc) dc.onclick = () => { snd.unlock(); surprise(dc); };
       $app.querySelectorAll('.h-card').forEach((b) => b.onclick = () => { snd.unlock(); snd.tap(); open(b.dataset.id); });
+      document.getElementById('hFind').onclick = () => { snd.tap(); if (window.KQSearch) KQSearch.open(); else { const sc = document.createElement('script'); sc.src = base + 'search.js'; sc.onload = () => KQSearch.open(); document.head.appendChild(sc); } };
       document.getElementById('hHome').onclick = () => { location.href = base + 'quiz-home.html'; };
       document.getElementById('hBoard').onclick = () => { location.href = base + 'leaderboard.html?cat=' + cfg.boardCat; };
       const m = document.getElementById('hMute');

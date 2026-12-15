@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make the Android launcher icons from PlayStoreThings/original_icon.png.
+"""Make the Android launcher icons and the TV banners (rules: developer.android.com, "TV app icon guidelines").
 
     python3 tools/make-android-icon.py [preview.png]
 
@@ -30,7 +30,11 @@ def circle(px, dp):        # the middle dp of the icon, cut round
     return i.resize((px, px), Image.LANCZOS)
 for d, n in (('mdpi', 48), ('hdpi', 72), ('xhdpi', 96), ('xxhdpi', 144), ('xxxhdpi', 192)):
     big.resize((n * 108 // 48,) * 2, Image.LANCZOS).save(f'{RES}/mipmap-{d}/ic_launcher_foreground.png', optimize=True)
-    circle(n, 72).save(f'{RES}/mipmap-{d}/ic_launcher_round.png', optimize=True)
+    # before Android 8 and on TVs: at least 80dp (Google's TV icon rules: 160x160 in xhdpi)
+    Image.open(os.path.join(ROOT, 'PlayStoreThings/original_icon.png')).convert('RGB').resize((n * 80 // 48,) * 2, Image.LANCZOS).save(f'{RES}/mipmap-{d}/ic_launcher.png', optimize=True)
+    circle(n * 80 // 48, 72).save(f'{RES}/mipmap-{d}/ic_launcher_round.png', optimize=True)
+    # Android TV home screen banner: 320x180 in xhdpi, larger for 4K
+    Image.open(os.path.join(ROOT, 'PlayStoreThings/TV/tv-banner-1280x720.png')).convert('RGB').resize((n * 160 // 48, n * 90 // 48), Image.LANCZOS).save(f'{RES}/mipmap-{d}/tv_banner.png', optimize=True)
 if len(sys.argv) > 1:
     p = Image.new('RGB', (1380, 460), '#181818')
     p.paste(circle(440, 72), (10, 10), circle(440, 72)); p.paste(circle(403, 66), (470, 28), circle(403, 66))

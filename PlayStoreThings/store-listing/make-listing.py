@@ -4,7 +4,7 @@
   PlayStoreThings/Default/   main listing, English          8 screenshots + feature graphic
   PlayStoreThings/Hindi/     Hindi translation (hi-IN)       8 screenshots + feature graphic
   PlayStoreThings/Change 1/  "Teachers" custom store listing 6 screenshots + feature graphic
-  PlayStoreThings/TV/        Android TV banner 1280x720 (Play) + the app's 320x180 banner
+  PlayStoreThings/TV/        Android TV banner 1280x720 (then run tools/make-android-icon.py for the app's banners)
 
   PlayStoreThings/Languages/<code>/     main-listing translations  } texts/<set>.txt
   PlayStoreThings/Countries/<country>/  custom listings by country } (sets: see LOC below, or 'all')
@@ -155,13 +155,10 @@ def main():
     try:
         b.c("Network.enable")
         b.c("Network.setBlockedURLs", urls=["*firebasedatabase.app*", "*firebaseio.com*"])
-        if "tv" in sets:
-            sets = [x for x in sets if x != "tv"]
-            app = os.path.join(os.path.dirname(os.path.dirname(HERE)), "android", "app", "src", "main", "res", "drawable-xhdpi", "tv_banner.png")
-            shot(b, f"{BASE}tvbanner.html?w=320", 320, 180, app, 3)
+        if "tv" in sets or "tvbanner" in sets:   # tvbanner = only the banner
             os.makedirs(os.path.join(os.path.dirname(HERE), "TV"), exist_ok=True)
             shot(b, f"{BASE}tvbanner.html?w=1280", 1280, 720, os.path.join(os.path.dirname(HERE), "TV", "tv-banner-1280x720.png"), 3)
-            tv_screens(b, os.path.join(os.path.dirname(HERE), "TV", "screenshots"))
+            if "tvbanner" not in sets: tv_screens(b, os.path.join(os.path.dirname(HERE), "TV", "screenshots"))
         if "tab" in sets:
             sets = [x for x in sets if x != "tab"]
             tab_screens(b, os.path.join(os.path.dirname(HERE), "Tablet", "screenshots"))
@@ -175,7 +172,7 @@ def main():
             shot(b, f"{BASE}fg.html?set={s}", 1024, 500, os.path.join(d, "feature-graphic.png"), 3)
             print(LOC[s][0])
         b.c("Emulation.setTimezoneOverride", timezoneId="")
-        for s in [x for x in sets if x not in LOC]:
+        for s in [x for x in sets if x not in LOC and x not in ("tv", "tvbanner")]:
             d = os.path.join(os.path.dirname(HERE), OUT[s])
             os.makedirs(os.path.join(d, "screenshots"), exist_ok=True)
             for i in range(1, COUNT[s] + 1):

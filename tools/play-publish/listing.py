@@ -6,7 +6,8 @@
 For each language: app name, short and full description (the ``` blocks under
 "## App name", "## Short description", "## Full description"), the feature
 graphic (feature-graphic.png) and the phone screenshots (screenshots/*.png, in
-name order) replace what is on Play. Icon, tablet and TV images are left alone.
+name order) replace what is on Play. The TV banner too, on the pages that
+have one. Icon, tablet pictures and TV screenshots are left alone.
 Custom store listings can't be changed through Google's API (do them by hand).
 
 Key: $PLAY_PUBLISH_KEY or ~/keystores/kidsquiz/play-publisher.json.
@@ -19,6 +20,8 @@ from google.auth.transport.requests import Request
 PKG = "com.mk.kidsquiz"
 API = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PKG}"
 UPLOAD = f"https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/{PKG}"
+TV_BANNER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../PlayStoreThings/TV/tv-banner-1280x720.png")
+TV_LANGS = ("en-US", "hi-IN", "en-IN")   # the pages with their own TV pictures; the others show the en-US ones
 LIMITS = {"title": 30, "shortDescription": 80, "fullDescription": 4000}
 
 
@@ -49,7 +52,10 @@ def put(s, edit, lang, folder, text, fg, shots):
     if not r.ok:
         die(f"{lang}: text update failed", r)
     print(f"{lang}: name '{text['title']}', short {len(text['shortDescription'])}, full {len(text['fullDescription'])} chars")
-    for kind, files in [("featureGraphic", [fg]), ("phoneScreenshots", shots)]:
+    kinds = [("featureGraphic", [fg]), ("phoneScreenshots", shots)]
+    if lang in TV_LANGS and os.path.isfile(TV_BANNER):
+        kinds.append(("tvBanner", [TV_BANNER]))
+    for kind, files in kinds:
         r = s.delete(f"{API}/edits/{edit}/listings/{lang}/{kind}")
         if not r.ok:
             die(f"{lang}: could not clear {kind}", r)

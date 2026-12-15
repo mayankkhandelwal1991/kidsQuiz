@@ -6,7 +6,7 @@ The **same app** (same package, same listing) now also runs on Android TV / Goog
 
 | Part | Where |
 |---|---|
-| TV support declared, touchscreen optional, TV home-screen entry, 320×180 banner | `android/app/src/main/AndroidManifest.xml`, `res/drawable-xhdpi/tv_banner.png` |
+| TV support declared, touchscreen optional, TV home-screen entry, 320×180 banner | `android/app/src/main/AndroidManifest.xml`, `res/mipmap-*/tv_banner.png` (made by `tools/make-android-icon.py`) |
 | Remote: D-pad = arrow keys, OK = Enter. Controller: A/Start = OK, X = Space, B = Back, D-pad / hat / left stick = arrows | `MainActivity.kt` (`dispatchKeyEvent`, `dispatchGenericMotionEvent`) |
 | No ads on TV (AdMob doesn't serve TV apps) | `MainActivity.kt` (`isTv`) |
 | Back = the screen this one belongs to (game → games list → Home → exit) | `games/kq-leaderboard.js` (`kqBack`) |

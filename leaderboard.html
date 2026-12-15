@@ -273,6 +273,9 @@
   html.lb-kid .item .nm { font-size: 18px; font-weight: 700; }
   html.lb-kid .item .sc b { color: #4F7BFF; font-size: 20px; }
   html.lb-kid .podium .pod { cursor: default; }
+  html.lb-kid .when .chips { flex-wrap: wrap; overflow: visible; row-gap: 10px; padding-bottom: 4px; }
+  html.lb-kid .custom-range label { font-size: 14px; font-weight: 700; color: #7a86a8; }
+  html.lb-kid input[type="date"] { display: block; margin-top: 4px; font-size: 16px; border-radius: 16px; border: 2px solid #E3ECF8; min-height: 46px; }
   html.lb-kid .empty { font-size: 19px; color: #6b7699; }
 </style>
 </head>
@@ -285,7 +288,7 @@
 <script src="quiz-shared.js?v=d7348b88" charset="utf-8"></script>
 <script>window.KQ_NO_WIDGET = true;</script>
 <script src="quiz/kids-engine.js?v=a35642bd"></script>
-<script src="games/kq-leaderboard.js?v=fa813d56"></script>
+<script src="games/kq-leaderboard.js?v=34724f8b"></script>
 <script src="web-ads.js?v=c2420f14"></script>
 <script>
 (function () {
@@ -398,19 +401,28 @@
     } else if (S.sec === 'single' || S.sec === 'multi') S.game = g;
   })();
   try { const r = localStorage.getItem('kq_lb_range'); if (r && !P.get('game')) S.range = r; } catch (e) {}
-  try { S.guests = localStorage.getItem('kq_lb_guests') === '1'; } catch (e) {}
+  // (full report only: in kid mode this old setting hid every guest, and most children play as guests)
+  if (!KID) try { S.guests = localStorage.getItem('kq_lb_guests') === '1'; } catch (e) {}
+  // kid mode starts on All time, or on the dates in the link: ?range=today | yesterday | week | lastweek | custom&from=&to=
+  if (KID) {
+    S.range = ['today', 'yesterday', 'week', 'lastweek', 'custom'].includes(P.get('range')) ? P.get('range') : 'all';
+    const iso = (v) => (/^\d{4}-\d\d-\d\d$/.test(v || '') ? v : '');
+    S.from = iso(P.get('from')); S.to = iso(P.get('to'));
+  }
 
   function syncUrl() {
     const q = new URLSearchParams();
     if (S.tab !== 'rank') q.set('tab', S.tab);
     if (S.user) q.set('user', S.user);
     if (S.sec !== 'all') q.set('cat', S.sec);
+    if (KID && S.range !== 'all') { q.set('range', S.range); if (S.range === 'custom') { if (S.from) q.set('from', S.from); if (S.to) q.set('to', S.to); } }
     const qs = q.toString();
     history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
   }
 
   /* ---------------- data ---------------- */
   let ROWS = [];          // every best-score entry
+  let PLAYS = null;       // kid mode: every dated play (KQ.fetchPlays); null = still loading, false = could not load
   let USERS = new Map();  // key -> { key, name, photo, guest, last }
 
   let SES = new Map();     // key -> [{start,last,dur,t,pages}]
@@ -459,6 +471,7 @@
       });
       if (ROWS.length || SES_OK) render();
     });
+    if (KID) KQ.fetchPlays().then((list) => { PLAYS = list.length ? list : false; list.forEach((p) => { p.d = describe(p.cat, p.gameId, p.meta); }); if (ROWS.length) render(); }).catch(() => { PLAYS = false; if (ROWS.length) render(); });
     KQ.fetchAll().then((tree) => {
       ROWS = [];
       Object.keys(tree || {}).forEach((cat) => {
@@ -491,11 +504,16 @@
   }
 
   /* ---------------- filtering ---------------- */
+  const weekday = () => (new Date().getDay() + 6) % 7;   // Monday = 0
+  const dayStart = (n) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d.getTime(); };
   function rangeBounds() {
     const now = Date.now();
     const startOfToday = new Date(); startOfToday.setHours(0, 0, 0, 0);
     switch (S.range) {
       case 'today': return [startOfToday.getTime(), Infinity];
+      case 'yesterday': return [dayStart(-1), dayStart(0) - 1];
+      case 'week': return [dayStart(-weekday()), Infinity];
+      case 'lastweek': return [dayStart(-weekday() - 7), dayStart(-weekday()) - 1];
       case '7d': return [now - 7 * DAY, Infinity];
       case '30d': return [now - 30 * DAY, Infinity];
       case 'custom': {
@@ -554,6 +572,54 @@
       if (r.at > a.at) { a.at = r.at; a.name = r.name; if (r.photo) a.photo = r.photo; }
     });
     return { mode: 'total', list: [...agg.values()].filter((a) => nameOk(a.name)).sort((a, b) => b.score - a.score || b.n - a.n) };
+  }
+
+  /* 🧒 Kid mode ranking, from the dated plays, so any day or week can be shown:
+       All sections      contest points for every finished play (the same points as Champions)
+       Friends           games won in those dates
+       a section / game  best score in each quiz or game in those dates, added up
+     All time + a section, or no dated plays: the saved best scores, as before. */
+  const PTS = { quiz: 10, single: 5, multi: 8, olympiad: 20 };   // same as PTS in games/kq-play.js
+  function kidRanking() {
+    if (!PLAYS || (S.range === 'all' && S.sec !== 'all')) return ranking();
+    const [a, b] = rangeBounds(), board = singleBoard(), who = new Map();
+    let lower = false;
+    PLAYS.forEach((p) => {
+      if (p.at < a || p.at > b || !PTS[p.cat] || !matchesBoard(p)) return;
+      let w = who.get(p.key);
+      if (!w) { const u = USERS.get(p.key) || {}; w = { key: p.key, name: p.name, photo: u.photo || '', cc: p.cc, score: 0, n: 0, at: 0, played: 0, best: {} }; who.set(p.key, w); }
+      if (p.at > w.at) { w.at = p.at; w.name = p.name; if (p.cc) w.cc = p.cc; }
+      w.n++; w.played++;
+      if (S.sec === 'all') { w.score += PTS[p.cat]; return; }
+      if (p.cat === 'multi') { w.score += p.score; return; }   // 1 = won
+      if (p.lower && !board) return;                           // times can't be added up
+      if (p.lower) lower = true;
+      const id = p.gameId, old = w.best[id];
+      w.best[id] = old == null ? p.score : p.lower ? Math.min(old, p.score) : Math.max(old, p.score);
+    });
+    const list = [...who.values()].filter((w) => S.sec === 'all' || S.sec === 'multi' || Object.keys(w.best).length);
+    if (S.sec !== 'all' && S.sec !== 'multi') list.forEach((w) => { w.score = Object.values(w.best).reduce((x, y) => x + y, 0); });
+    return { mode: board ? 'board' : 'total', lower, list: list.sort((x, y) => (lower ? x.score - y.score : y.score - x.score) || x.at - y.at) };
+  }
+  const fmtDay = (t, wd) => new Date(t).toLocaleDateString([], { weekday: wd ? 'short' : undefined, day: 'numeric', month: 'short' });
+  function rangeLabel() {
+    const [a, b] = rangeBounds();
+    if (S.range === 'all') return 'All time';
+    if (S.range === 'custom') {
+      if (!S.from && !S.to) return 'Pick a date';
+      if (S.from === S.to) return fmtDay(a, 1);
+      return (S.from ? fmtDay(a) : 'Start') + ' – ' + (S.to ? fmtDay(b) : 'today');
+    }
+    if (S.range === 'today' || S.range === 'yesterday') return (S.range === 'today' ? 'Today' : 'Yesterday') + ' • ' + fmtDay(a, 1);
+    return (S.range === 'week' ? 'This week' : 'Last week') + ' • ' + fmtDay(a) + ' – ' + fmtDay(S.range === 'week' ? dayStart(6 - weekday()) : b);
+  }
+  function kidDateHtml() {
+    const ranges = [{ id: 'all', label: 'All time' }, { id: 'today', label: 'Today' }, { id: 'yesterday', label: 'Yesterday' }, { id: 'week', label: 'This week' }, { id: 'lastweek', label: 'Last week' }, { id: 'custom', label: '📅 Pick dates' }];
+    const max = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    return '<div class="fgroup when"><div class="flabel">When</div>' + chipsHtml(ranges, S.range, 'range') +
+      '<div class="row custom-range"' + (S.range === 'custom' ? '' : ' hidden') + '>' +
+      '<label>From<input type="date" id="fromDate" max="' + max + '" value="' + esc(S.from) + '"></label>' +
+      '<label>To<input type="date" id="toDate" max="' + max + '" value="' + esc(S.to) + '"></label></div></div>';
   }
 
   /* Sort a ranked list for display. Every item already has its true .rank.
@@ -642,7 +708,7 @@
 
   function renderRankings() {
     const me = KQ.user ? KQ.user().key : '';
-    const res = ranking();
+    const res = KID ? kidRanking() : ranking();
     const board = singleBoard();
     const unit = S.sec === 'multi' ? 'wins' : (res.mode === 'total' ? 'pts' : '');
     let title = '🏆 Leaderboard', sub = 'Top players across Kids Quiz';
@@ -653,18 +719,23 @@
       sub = esc(SEC_NAME[parts[0]] + (d.sub ? ' • ' + d.sub : ''));
     } else if (S.sec !== 'all') sub = esc(SECTIONS.find((s) => s.id === S.sec).label.replace(/^\S+\s/, '')) + (S.sec === 'multi' ? ' • games won' : ' • total points');
 
+    if (KID) sub = esc(rangeLabel()) + ' • ' + (res.lower ? 'best time' : S.sec === 'multi' ? 'games won' : S.sec === 'all' && PLAYS ? 'points for every game' : 'best scores');
     let h = heroHtml(title, sub) + (KID ? '' : tabsHtml());
-    h += '<div class="panel">' + boardFilterHtml() + (KID ? '' : dateFilterHtml() + sortHtml(S.rSort, S.rDir, 'rsort') + searchHtml('Search player name…')) + '</div>';
+    h += '<div class="panel">' + boardFilterHtml() + (KID ? kidDateHtml() : dateFilterHtml() + sortHtml(S.rSort, S.rDir, 'rsort') + searchHtml('Search player name…')) + '</div>';
     res.list.forEach((r, i) => { r.rank = i + 1; const tm = timeOf(r.key); r.time = tm.t; r.sessions = tm.n; });
     const list = sortView(res.list, S.rSort, S.rDir, 'score', 'at');
     const natural = S.rSort === 'rank' && S.rDir === 1;
-    if (!list.length) {
-      h += '<div class="empty"><span class="big">🎈</span>No scores for these filters yet.<br>' + (S.guests ? 'Play now and be the first!' : 'Tick “Show guest players” to include guests.') + '</div>';
+    if (KID && PLAYS === null && (S.range !== 'all' || S.sec === 'all')) {
+      h += '<div class="loading"><div class="spinner"></div>Loading…</div>';
+    } else if (KID && PLAYS === false && S.range !== 'all') {
+      h += '<div class="empty"><span class="big">📡</span>Could not load these dates.<br>Try again, or tap All time.</div>';
+    } else if (!list.length) {
+      h += '<div class="empty"><span class="big">🎈</span>' + (KID ? 'Nobody played here on these dates.' : 'No scores for these filters yet.') + '<br>' + (KID && ['yesterday', 'lastweek', 'custom'].includes(S.range) ? 'Try other dates!' : S.guests ? 'Play now and be the first!' : 'Tick “Show guest players” to include guests.') + '</div>';
     } else {
       if (!S.q && natural) h += podiumHtml(list, unit);
       h += '<div class="summary"><span>' + list.length + ' player' + (list.length === 1 ? '' : 's') + '</span><span>' +
         SORT_NOTE[S.rSort] + ' • ' + (S.sec === 'multi' ? 'games won' : res.mode === 'total' ? 'total of best scores' : (res.lower ? 'lower is better' : 'best score')) + '</span></div>';
-      h += '<div class="list">' + list.slice(0, KID ? 30 : 200).map((r, i) => {
+      h += '<div class="list">' + list.slice(0, KID ? 100 : 200).map((r, i) => {
         const rank = r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : r.rank === 3 ? '🥉' : r.rank;
         const meta = (S.sec === 'multi' ? '🎮 ' + r.played + ' played • ' : res.mode === 'total' ? r.n + ' board' + (r.n === 1 ? '' : 's') + ' • ' : '') + (r.time ? '⏱ ' + fmtDur(r.time) + ' • ' : '') + 'Last active ' + fmtDate(r.at);
         return '<div class="item' + (r.key === me ? ' me' : '') + '" data-user="' + esc(r.key) + '" style="animation-delay:' + Math.min(i, 15) * 25 + 'ms">' +
@@ -995,14 +1066,14 @@
     $app.querySelectorAll('[data-level]').forEach((b) => b.onclick = () => { S.level = b.dataset.level; render(); });
     $app.querySelectorAll('[data-range]').forEach((b) => b.onclick = () => {
       S.range = b.dataset.range;
-      try { localStorage.setItem('kq_lb_range', S.range); } catch (e) {}
+      if (KID) syncUrl(); else try { localStorage.setItem('kq_lb_range', S.range); } catch (e) {}
       render();
     });
     if (!KID) $app.querySelectorAll('[data-user]').forEach((el) => el.onclick = () => { S.user = el.dataset.user; S.profSec = 'all'; S.attAll = false; syncUrl(); render(); window.scrollTo(0, 0); });
     const sub = document.getElementById('subjectSel'); if (sub) sub.onchange = () => { S.subject = sub.value; render(); };
     const gs = document.getElementById('gameSel'); if (gs) gs.onchange = () => { S.game = gs.value; render(); };
-    const f = document.getElementById('fromDate'); if (f) f.onchange = () => { S.from = f.value; render(); };
-    const t = document.getElementById('toDate'); if (t) t.onchange = () => { S.to = t.value; render(); };
+    const f = document.getElementById('fromDate'); if (f) f.onchange = () => { S.from = f.value; if (S.from && S.to && S.to < S.from) S.to = S.from; if (KID) { if (!S.to) S.to = S.from; syncUrl(); } render(); };
+    const t = document.getElementById('toDate'); if (t) t.onchange = () => { S.to = t.value; if (S.from && S.to && S.to < S.from) S.from = S.to; if (KID) { if (!S.from) S.from = S.to; syncUrl(); } render(); };
     const gc = document.getElementById('guestChk');
     if (gc) gc.onchange = () => { S.guests = gc.checked; try { localStorage.setItem('kq_lb_guests', S.guests ? '1' : '0'); } catch (e) {} render(); };
     const am = document.getElementById('attMore'); if (am) am.onclick = () => { S.attAll = true; render(); };

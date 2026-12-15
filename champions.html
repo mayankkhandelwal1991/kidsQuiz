@@ -11,7 +11,9 @@
   a podium, "you are No.5", the prize, and the next few names.
   Points for every finished quiz / game / friends game / Olympiad paper (games/kq-play.js
   leagueAdd: quiz 10 · game 5 · friends 8 · Olympiad 20), saved in
-     leagues/<week>/d<day>/<player>   today      leagues/<week>/all/<player>   this week
+     leagues/<week>/d<day>/<player>   Daily Star      leagues/<week>/all/<player>   Weekly Cup
+  ‹ › and the "Past winners" list open older events. Before the contest began (14 Dec 2026)
+  the list is worked out from the dated plays (KQ.fetchPlays).
   The No.1 of a finished day / week gets coins + golden sticker packs on their next visit
   (kq-play.js champClaim). Best scores in every game: leaderboard.html.
 -->
@@ -24,6 +26,18 @@ body { margin: 0; min-height: 100vh; background: linear-gradient(180deg, #DDF1FF
 .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; background: #fff; border-radius: 999px; box-shadow: var(--stk-shadow-s); margin-bottom: 16px; }
 .tabs button { min-height: 50px; border: 0; border-radius: 999px; background: none; font: 700 20px var(--stk-font); color: #7a86a8; cursor: pointer; }
 .tabs button.on { background: var(--stk-sun, #FFC21A); color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.15); box-shadow: 0 4px 0 #E29A00; }
+.tabs button { display: flex; align-items: center; justify-content: center; gap: 8px; line-height: 1.05; text-align: left; font-size: 18px; padding: 4px 6px; }
+.tabs button img { width: 26px; height: 26px; } .tabs button small { display: block; font-size: 13px; font-weight: 600; opacity: .85; }
+/* which day / week: ‹ Tue 15 Dec › */
+.when { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.when b { flex: 1; text-align: center; font-size: 19px; line-height: 1.15; } .when b small { display: block; font-size: 14px; font-weight: 600; opacity: .9; }
+.when button { flex: none; width: 46px; height: 46px; border: 0; border-radius: 50%; background: rgba(255,255,255,.25); color: #fff; font: 700 26px/1 var(--stk-font); cursor: pointer; }
+.when button:disabled { opacity: .25; }
+/* past winners */
+.past { margin-top: 14px; background: #fff; border-radius: 26px; padding: 14px 10px 10px; box-shadow: var(--stk-shadow-s); }
+.past h2 { margin: 0 6px 6px; font-size: 20px; display: flex; align-items: center; gap: 8px; } .past h2 img { width: 26px; height: 26px; }
+.past button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 4px 10px; border: 0; border-radius: 18px; background: none; font: 600 17px var(--stk-font); color: inherit; text-align: left; cursor: pointer; }
+.past button.on { background: #FFF4D1; } .past .d { width: 122px; white-space: nowrap; flex: none; font-size: 15px; color: #6b7699; } .past .w { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .past .w img { width: 20px; height: 20px; vertical-align: -4px; } .past .pt { color: #4F7BFF; font-weight: 700; }
 /* the podium card */
 .hero { position: relative; border-radius: 34px; padding: 18px 12px 0; overflow: hidden; color: #fff;
   background: radial-gradient(circle at 15% 15%, rgba(255,255,255,.35) 0 10px, transparent 11px), radial-gradient(circle at 85% 25%, rgba(255,255,255,.3) 0 6px, transparent 7px),
@@ -88,36 +102,90 @@ body { margin: 0; min-height: 100vh; background: linear-gradient(180deg, #DDF1FF
     <h1>Champions</h1>
   </div>
   <div class="tabs" role="tablist">
-    <button type="button" data-k="day" class="on" role="tab">Today</button>
-    <button type="button" data-k="week" role="tab">This week</button>
+    <button type="button" data-k="day" class="on" role="tab"><img src="images/emoji/2b50.svg" alt=""><span>Daily Star<small>Today</small></span></button>
+    <button type="button" data-k="week" role="tab"><img src="images/emoji/1f3c6.svg" alt=""><span>Weekly Cup<small>This week</small></span></button>
   </div>
   <div class="hero" id="hero"><div class="ends" id="ends">…</div><div class="none">Loading…</div></div>
   <div class="me" id="me" style="display:none"></div>
   <div class="mine" id="mine" style="display:none"></div>
   <div class="prize" id="prize"></div>
   <div class="list" id="list" style="display:none"></div>
+  <div class="past" id="past" style="display:none"></div>
   <p class="foot" id="foot"></p>
 </div>
 
 <script src="parent-gate.js?v=168e286d" charset="utf-8"></script>
 <script src="quiz-shared.js?v=d7348b88" charset="utf-8"></script>
 <script>window.KQ_NO_WIDGET = true;</script>
-<script src="games/kq-leaderboard.js?v=fa813d56"></script>
+<script src="games/kq-leaderboard.js?v=34724f8b"></script>
 <script>
 (function () {
   'use strict';
   var kind = /week/.test(location.hash) ? 'week' : 'day';
+  var back = 0;   // 0 = the event running now, 1 = the one before, ...
   var COLORS = ['#FFC21A', '#38B6FF', '#FF6FB5'];
   var $ = function (id) { return document.getElementById(id); };
   var E = function (c) { return '<img src="images/emoji/' + c + '.svg" alt="">'; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   $('home').onclick = function () { location.href = 'quiz-home.html'; };
   document.querySelectorAll('.tabs button').forEach(function (b) {
-    b.onclick = function () { if (b.dataset.k === kind) return; kind = b.dataset.k; try { history.replaceState(null, '', '#' + kind); } catch (e) {} if (window.Sticker) Sticker.sound('pop'); paint(); };
+    b.onclick = function () { if (b.dataset.k === kind) return; kind = b.dataset.k; back = 0; try { history.replaceState(null, '', '#' + kind); } catch (e) {} if (window.Sticker) Sticker.sound('pop'); paint(); };
   });
   function P() { return window.KQPlay && KQPlay.champ; }
   function me() { try { return (window.KQ && KQ.user && KQ.user().key) || ''; } catch (e) { return ''; } }
+  var NAME = { day: 'Daily Star', week: 'Weekly Cup' };
+  var CONTEST = new Date(2026, 11, 14).getTime(), FIRST = new Date(2026, 10, 23).getTime();   // contest points from; first dated play
+  // noon of the day / Monday, n events ago (noon: safe when clocks change)
+  function at(n) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (kind === 'day' ? n : n * 7 + (d.getDay() + 6) % 7)); return d.getTime(); }
+  function fmt(t, wd) { return new Date(t).toLocaleDateString([], { weekday: wd ? 'short' : undefined, day: 'numeric', month: 'short' }); }
+  function dates(t) { return kind === 'day' ? fmt(t, 1) : fmt(t) + ' – ' + fmt(t + 6 * 86400000); }
+  var plays = null;
+  function rowsOf(k, t, n) {
+    if (t >= CONTEST) return KQ.ready.then(function () { return P().list(k, t, n); });
+    if (!plays) plays = KQ.fetchPlays();
+    var a = new Date(t); a.setHours(0, 0, 0, 0); var b = new Date(a); b.setDate(b.getDate() + (k === 'day' ? 1 : 7));
+    return plays.then(function (list) {
+      var who = {};
+      list.forEach(function (x) {
+        var p = P().pts[x.cat]; if (!p || x.at < a || x.at >= b) return;
+        var w = who[x.key] = who[x.key] || { k: x.key, n: '', p: 0, t: 0, cc: '' };
+        w.p += p; if (x.at > w.t) { w.t = x.at; w.n = String(x.name).trim().split(/\s+/)[0] || 'Player'; w.cc = x.cc; }
+      });
+      return Object.keys(who).map(function (key) { return who[key]; }).sort(function (x, y) { return y.p - x.p || x.t - y.t; }).slice(0, n);
+    });
+  }
+  function boardLink() {   // the same dates on the full leaderboard
+    if (back < 2) return 'leaderboard.html?range=' + (kind === 'day' ? ['today', 'yesterday'] : ['week', 'lastweek'])[back];
+    var iso = function (t) { var d = new Date(t); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }, t = at(back);
+    return 'leaderboard.html?range=custom&from=' + iso(t) + '&to=' + iso(kind === 'day' ? t : t + 6 * 86400000);
+  }
+  function go(n) { back = Math.max(0, n); if (window.Sticker) Sticker.sound('pop'); paint(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function head() {
+    var t = at(back), older = at(back + 1) + (kind === 'week' ? 6 * 86400000 : 0) >= FIRST;
+    return '<div class="when"><button type="button" id="older" aria-label="Older"' + (older ? '' : ' disabled') + '>‹</button><b>' + NAME[kind] + '<small>' + dates(t) + '</small></b>' +
+      '<button type="button" id="newer" aria-label="Newer"' + (back ? '' : ' disabled') + '>›</button></div><div class="ends" id="ends"></div>';
+  }
+  function bindHead() { $('older').onclick = function () { go(back + 1); }; $('newer').onclick = function () { go(back - 1); }; ends(); }
+  // the last 7 days / 4 weeks with their No.1; tap one to open it
+  var pastFor = '';
+  function paintPast() {
+    var mark = function () { $('past').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', +b.dataset.n === back); }); };
+    if (pastFor === kind) return mark();
+    var my = pastFor = kind, ns = (kind === 'day' ? [1, 2, 3, 4, 5, 6, 7] : [1, 2, 3, 4]).filter(function (n) { return at(n) + (my === 'week' ? 6 * 86400000 : 0) >= FIRST; });
+    $('past').style.display = 'none';
+    Promise.all(ns.map(function (n) { return rowsOf(my, at(n), 10); })).then(function (all) {
+      if (my !== kind) return;
+      $('past').innerHTML = '<h2>' + E('1f451') + ' Past winners</h2>' + ns.map(function (n, i) {
+        var r = all[i][0];
+        return '<button type="button" data-n="' + n + '"><span class="d">' + (n === 1 ? (my === 'day' ? 'Yesterday' : 'Last week') : my === 'day' ? dates(at(n)) : fmt(at(n)) + ' – ' + fmt(at(n) + 6 * 86400000)) + '</span><span class="w">' + (r ? P().flag(r.cc) + ' ' + esc(r.k === me() ? 'You!' : r.n) : 'Nobody played') + '</span><span class="pt">' + (r ? r.p : '') + '</span></button>';
+      }).join('');
+      $('past').style.display = '';
+      $('past').querySelectorAll('button').forEach(function (b) { b.onclick = function () { go(+b.dataset.n); }; });
+      mark();
+    }).catch(function () { if (pastFor === my) pastFor = ''; });
+  }
   function left() {
+    if (back) return 'Finished';
     var now = new Date();
     if (kind === 'day') { var end = new Date(now); end.setHours(24, 0, 0, 0); var m = Math.max(0, Math.round((end - now) / 60000)); return 'Ends in ' + (m >= 60 ? Math.floor(m / 60) + ' h ' : '') + (m % 60) + ' min'; }
     var d = Math.ceil((P().nextMonday() - now) / 86400000); return d <= 1 ? 'Last day!' : 'Ends in ' + d + ' days';
@@ -127,7 +195,7 @@ body { margin: 0; min-height: 100vh; background: linear-gradient(180deg, #DDF1FF
   function podium(rows) {
     var spot = function (r, i) {
       var cls = 'p' + (i + 1), c = COLORS[i];
-      if (!r) return '<div class="' + cls + ' empty" style="--c:' + c + '"><div class="av">?</div><b>You?</b><small>&nbsp;</small><div class="step">' + (i + 1) + '</div></div>';
+      if (!r) return '<div class="' + cls + ' empty" style="--c:' + c + '"><div class="av">?</div><b>' + (back ? '&nbsp;' : 'You?') + '</b><small>&nbsp;</small><div class="step">' + (i + 1) + '</div></div>';
       return '<div class="' + cls + '" style="--c:' + c + '">' + (i === 0 ? '<img class="crown" src="images/emoji/1f451.svg" alt="">' : '') +
         '<div class="av">' + esc(r.n.charAt(0).toUpperCase()) + '</div><b>' + esc(r.k === me() ? 'You!' : r.n) + '</b><small>' + r.p + ' points</small><div class="step">' + (i + 1) + '</div></div>';
     };
@@ -141,12 +209,12 @@ body { margin: 0; min-height: 100vh; background: linear-gradient(180deg, #DDF1FF
   /* 📈 what I already did today / this week, a goal to finish, and two quick ways to earn points */
   var GOAL = { day: 50, week: 300 };
   function paintMine() {
-    if (!P()) return;
+    if (!P() || back) return;
     var day = kind === 'day', my = kind, w = (window.KQCoins && KQCoins.wallet && KQCoins.wallet()) || {};
     var wk = w.wk && w.wk.id === P().weekKey(Date.now()) ? w.wk : null, wd = (new Date().getDay() + 6) % 7;
     var done = day ? (wk && wk.d ? +wk.d[wd] || 0 : 0) : (wk ? +wk.total || 0 : 0);
     P().mine(kind).then(function (row) {
-      if (my !== kind) return;
+      if (my !== kind || back) return;
       var pts = row ? +row.p || 0 : 0, goal = GOAL[kind], left = Math.max(0, goal - pts), pc = Math.min(100, Math.round(pts / goal * 100));
       var chips = day ? (done ? '<span>' + E('2705') + ' ' + done + ' finished today</span>' : '')
         : (wk ? [['quiz', '1f3af', 'quiz'], ['single', '1f3ae', 'game'], ['multi', '1f465', 'with friends'], ['olympiad', '1f3c5', 'Olympiad']].filter(function (x) { return +wk[x[0]] > 0; })
@@ -165,20 +233,23 @@ body { margin: 0; min-height: 100vh; background: linear-gradient(180deg, #DDF1FF
     document.querySelectorAll('.tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === kind); });
     if (!P() || !window.KQ) return;
     var day = kind === 'day', my = kind;
-    paintPrize(); paintMine();
-    $('hero').innerHTML = '<div class="ends" id="ends"></div><div class="none">Loading…</div>'; ends();
+    var n = back, same = function () { return my === kind && n === back; };
+    paintPrize(); if (!back) paintMine(); paintPast();
+    $('prize').style.display = back ? 'none' : ''; if (back) $('mine').style.display = 'none';
+    $('hero').innerHTML = head() + '<div class="none">Loading…</div>'; bindHead();
     $('me').style.display = 'none'; $('list').style.display = 'none';
-    KQ.ready.then(function () { return P().list(kind, Date.now(), 10); }).then(function (rows) {
-      if (my !== kind) return;
+    rowsOf(kind, n ? at(n) : Date.now(), 10).then(function (rows) {
+      if (!same()) return;
       var k = me(), i = rows.findIndex(function (r) { return r.k === k; });
-      $('hero').innerHTML = '<div class="ends" id="ends"></div>' + (rows.length ? podium(rows) : '<div class="none">' + E('1f331') + 'No one has played yet.<br>Be the first champion!</div>'); ends();
+      $('hero').innerHTML = head() + (rows.length ? podium(rows) : '<div class="none">' + E('1f331') + (n ? 'Nobody played.' : 'No one has played yet.<br>Be the first champion!') + '</div>'); bindHead();
       // where am I: one short line
       var txt;
-      if (i === 0) txt = 'You are No.1! Keep playing!';
+      if (n) txt = i === 0 ? 'You won! Well done!' : 'You finished No.' + (i + 1) + '!';
+      else if (i === 0) txt = 'You are No.1! Keep playing!';
       else if (i > 0) txt = (rows[i - 1].p - rows[i].p + 1) + ' more points to pass ' + esc(rows[i - 1].n) + '!';
       else txt = 'Finish a quiz or game to join!';
       $('me').innerHTML = '<span class="n">' + (i >= 0 ? 'No.' + (i + 1) : E('1f3c3')) + '</span><span>' + txt + '</span>';
-      $('me').style.display = '';
+      $('me').style.display = n && i < 0 ? 'none' : '';
       var rest = rows.slice(3);
       if (rest.length) {
         $('list').innerHTML = rest.map(function (r, j) {
@@ -186,17 +257,12 @@ body { margin: 0; min-height: 100vh; background: linear-gradient(180deg, #DDF1FF
         }).join('');
         $('list').style.display = '';
       }
-      if (window.Sticker) Sticker.stagger($('hero').querySelector('.pod'));
+      if (window.Sticker && rows.length) Sticker.stagger($('hero').querySelector('.pod'));
     }).catch(function (e) {
-      $('hero').innerHTML = '<div class="ends" id="ends"></div><div class="none">' + E('1f4f6') + (/permission/i.test((e && e.message) || '') ? 'Not switched on yet.' : 'No internet? Try again soon.') + '</div>'; ends();
+      if (!same()) return;
+      $('hero').innerHTML = head() + '<div class="none">' + E('1f4f6') + (/permission/i.test((e && e.message) || '') ? 'Not switched on yet.' : 'No internet? Try again soon.') + '</div>'; bindHead();
     });
-    // yesterday's / last week's champion: one small line at the bottom
-    var base = 'Quiz +10 · Game +5 · Friends +8 · Olympiad +20<br><a href="leaderboard.html">Best scores in every game ›</a>';
-    $('foot').innerHTML = base;
-    KQ.ready.then(function () { return P().list(kind, Date.now() - (day ? 1 : 7) * 86400000, 3); }).then(function (rows) {
-      if (my !== kind || !rows[0] || !rows[0].p) return;
-      $('foot').innerHTML = (day ? 'Yesterday’s champion: ' : 'Last week’s champion: ') + '<b>' + esc(rows[0].k === me() ? 'You!' : rows[0].n) + '</b> ' + E('1f451').replace('alt=""', SMALL) + '<br>' + base;
-    }).catch(function () {});
+    $('foot').innerHTML = 'Quiz +10 · Game +5 · Friends +8 · Olympiad +20<br><a href="' + boardLink() + '">See the full leaderboard ›</a>';
   }
   if (window.KQ && KQ.onConfig) KQ.onConfig(paintPrize);
   setTimeout(paintPrize, 2500); setTimeout(paintPrize, 6000);

@@ -368,7 +368,7 @@ function registerQuiz(subject, level, questions) {
 window.KQ_NO_WIDGET = true;
 window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, isMuted: isSoundMuted };
 </script>
-<script src="../games/kq-leaderboard.js?v=fa813d56"></script>
+<script src="../games/kq-leaderboard.js?v=34724f8b"></script>
 <script src="../web-ads.js?v=c2420f14"></script>
 <script>
 (function () {
@@ -769,7 +769,8 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
 
   /* ---------------- playing a paper ---------------- */
   // Coins (admin setting): pay to start, or watch a video; free when coins are off.
-  window.KQPlay = { buildPaper, loadPool, catKind, jump: (i) => { if (playing) { playing.i = i; renderQ(); } } };   // for checks
+  // (not window.KQPlay: that is games/kq-play.js, which then would not start: no league / Champions points)
+  window.KQQuizTest = { buildPaper, loadPool, catKind, jump: (i) => { if (playing) { playing.i = i; renderQ(); } } };   // for checks
   function startPaper(level, cat, paper) {
     if (window.KQ && KQ.gate) KQ.gate('quiz', cat, () => startPaperNow(level, cat, paper), () => { if (history.length > 1) history.back(); });
     else startPaperNow(level, cat, paper);

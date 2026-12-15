@@ -40,12 +40,22 @@
       var qc = [];
       if (typeof CATEGORIES !== 'undefined') qc = CATEGORIES.slice();
       else String(r[4] || '').replace(/\{\s*id:\s*'([^']+)',\s*icon:\s*'([^']+)',\s*title:\s*'([^']+)'\s*\}/g, function (_, id, ic, t) { qc.push({ id: id, icon: ic, title: t }); return _; });
-      qc.forEach(function (c) { out.push({ k: 'quiz', t: c.title + ' quiz', ic: c.icon, tags: c.id + ' quiz questions', cat: c.id }); });
+      qc.forEach(function (c) { out.push({ k: 'quiz', t: c.title + ' quiz', ic: c.icon, tags: c.id + (MATHS.indexOf(c.id) >= 0 ? ' maths' : '') + ' quiz questions', cat: c.id }); });
       var kid = 'You'; try { kid = ((JSON.parse(localStorage.getItem('kq_cached_auth') || 'null') || {}).name || localStorage.getItem('kq_nick') || 'You').trim().split(/\s+/)[0] || 'You'; } catch (e) {}
       out.forEach(function (x) { x.t = String(x.t || '').replace(/\{name\}/g, kid); x.n = norm(x.t); x.w = norm(x.t + ' ' + (x.tags || '')).split(' '); x.tw = x.n.split(' ').length; });
       ITEMS = out; return out;
     });
     return loading;
+  }
+  // Not every topic is offered to every class (same table as CAT_CLASS_RANGE / PRE_POOL_CATS in
+  // quiz-shared.js, which the game hubs don't load): use the nearest class that has it.
+  var RANGE = { multiply: [2, 5], reasoning: [2, 5], divide: [3, 5], mixedmath: [3, 5], animals: [1, 3], plants: [1, 4], geography: [2, 5], riddles: [2, 5], history: [3, 5], capitals: [3, 5] };
+  var PRE = { 0: ['hindi', 'gk', 'english'], '-1': ['english', 'hindi', 'gk', 'space', 'science'] };
+  var MATHS = ['addsub', 'multiply', 'divide', 'mixedmath', 'patterns', 'reasoning'];
+  function classFor(cat) {
+    var l = myClass(), g = (typeof CAT_CLASS_RANGE !== 'undefined' && CAT_CLASS_RANGE[cat]) || RANGE[cat] || [1, 5];
+    if (l < 1 && ((typeof PRE_POOL_CATS !== 'undefined' ? PRE_POOL_CATS : PRE)[l] || []).indexOf(cat) >= 0) return l;
+    return Math.max(g[0], Math.min(g[1], l));
   }
   function norm(s) { return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/math\b/g, 'maths').replace(/[^a-z0-9ऀ-ॿ]+/g, ' ').trim(); }
   function near(a, b) {   // one letter wrong, missing or extra (for words of 4+ letters)
@@ -128,7 +138,7 @@
     try { if (q && norm(q).length > 1) { var r = JSON.parse(localStorage.getItem('kq_search_recent') || '[]').filter(function (s) { return s.toLowerCase() !== q.toLowerCase(); }); r.unshift(q.trim()); localStorage.setItem('kq_search_recent', JSON.stringify(r.slice(0, 6))); } } catch (e) {}
     try { if (window.KQFX) KQFX.play('tap'); } catch (e) {}
     var url = x.go;
-    if (x.k === 'quiz') url = 'quiz/play.html#/c/' + myClass() + '/' + encodeURIComponent(x.cat);
+    if (x.k === 'quiz') url = 'quiz/play.html#/c/' + classFor(x.cat) + '/' + encodeURIComponent(x.cat);
     var target = new URL(ROOT + url, location.href);
     if (target.pathname === location.pathname && target.hash) { close(); location.hash = target.hash; if (/#g=/.test(target.hash)) location.reload(); return; }
     location.href = target.href;

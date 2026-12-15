@@ -408,6 +408,7 @@
   var CHAMP = {
     day: { coins: 50, gold: 1 },
     week: { coins: 250, gold: 3 },
+    names: { day: 'Daily Star', week: 'Weekly Cup' },   // the two events on champions.html
     soon: [['👕', 'Kids Quiz T-shirt'], ['📚', 'Study books'], ['🎒', 'School kit']]
   };
   function champPath(kind, t) { return 'leagues/' + weekKey(t) + '/' + (kind === 'day' ? 'd' + dayKey(t) : 'all'); }
@@ -440,14 +441,14 @@
         if (!rows.length || rows[0].k !== u.key || !rows[0].p) return;
         if ((W() || {}).cw && W().cw[id]) return;
         var pr = CHAMP[c.kind], coins = coinsOn() ? pr.coins : 0;
-        save(coins, '🏆 Champion of the ' + c.kind, function (x) { x.cw = x.cw || {}; x.cw[id] = Date.now(); });
+        save(coins, '🏆 ' + CHAMP.names[c.kind] + ' winner', function (x) { x.cw = x.cw || {}; x.cw[id] = Date.now(); });
         try { var f = JSON.parse(localStorage.getItem('kq_fun') || '{}') || {}; f.gold = (f.gold || 0) + pr.gold; localStorage.setItem('kq_fun', JSON.stringify(f)); } catch (e) {}
         champWon(c.kind, rows[0], coins, pr.gold);
       }).catch(function () {});
     });
   }
   function champWon(kind, row, coins, gold) {
-    var s = sheet({ icon: '🏆', title: kind === 'day' ? 'You were the Champion of the day!' : 'You were the Champion of the week!', sub: row.p + ' points · well done, ' + esc(firstName()) + '!', c1: '#f59e0b', c2: '#ef4444' });
+    var s = sheet({ icon: '🏆', title: kind === 'day' ? 'You won the Daily Star!' : 'You won the Weekly Cup!', sub: row.p + ' points · well done, ' + esc(firstName()) + '!', c1: '#f59e0b', c2: '#ef4444' });
     s.body.innerHTML = '<p class="kqp-note" style="font-size:17px;font-weight:800;color:#1e293b">Your prize:</p>' +
       '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 12px">' +
       (coins ? '<div class="kqp-row" style="flex:1;justify-content:center;font-weight:800">' + coin(26) + ' +' + coins + ' coins</div>' : '') +

@@ -196,6 +196,8 @@
 
 <script src="../parent-gate.js?v=168e286d"></script>
 <script src="../quiz-shared.js?v=d7348b88"></script>
+<style>@media (max-width:420px){.bar:has(#find){gap:6px}.bar:has(#find) h1{font-size:22px!important}.bar:has(#find) h1 img{width:24px;height:24px}}</style>
+<script src="../search.js?v=04241fa2" defer></script>
 <script src="../role.js?v=18748a5e"></script>
 <script src="../games/kq-chant.js?v=97701718"></script>
 <script>
@@ -591,7 +593,7 @@ window.KQFX_NO_MUTE = true;
     const gs = Object.keys(GENRES).filter((g) => all.some((s) => (s.genres || []).indexOf(g) >= 0));
     if (curGenre !== 'all' && gs.indexOf(curGenre) < 0) curGenre = 'all';
     const list = curGenre === 'all' ? all : all.filter((s) => (s.genres || []).indexOf(curGenre) >= 0);
-    let h = '<div class="bar"><button class="rb" id="home" aria-label="Home">🏠</button><h1>' + emo('📚', 30) + ' Story Time</h1><button class="rb" id="snd" aria-label="Sound on/off">' + (muted() ? '🔇' : '🔊') + '</button></div>' +
+    let h = '<div class="bar"><button class="rb" id="home" aria-label="Home">🏠</button><h1>' + emo('📚', 30) + ' Story Time</h1><button class="rb" id="find" aria-label="Search" onclick="if(window.KQSearch)KQSearch.open()">🔍</button><button class="rb" id="snd" aria-label="Sound on/off">' + (muted() ? '🔇' : '🔊') + '</button></div>' +
       '<div class="hello">' + owlSvg() + '<div><h2>Hi ' + esc(childName()) + '! 👋</h2><p>' + (kind === 'r' ? 'Pick a rhyme. Let’s sing along!' : 'Pick a story. I will read it to you!') + '</p></div></div>' +
       '<div class="tabs"><button class="tab' + (kind === 'c' ? ' on' : '') + '" data-k="c">' + emo('📖', 24) + ' Stories</button><button class="tab' + (kind === 'r' ? ' on' : '') + '" data-k="r">' + emo('🎵', 24) + ' Rhymes &amp; Songs</button></div>' +
       '<div class="chips">' + LEVELS.map((l) => '<button class="chip' + (l === level ? ' on' : '') + '" data-lv="' + l + '">' + LBL(l) + '</button>').join('') + '</div>' +
@@ -820,7 +822,7 @@ window.KQFX_NO_MUTE = true;
   load().then(route).catch(() => { $app.innerHTML = '<div class="soon" style="margin-top:40px">' + emo('📡', 40) + '<br>Stories could not load. Check the internet and try again.</div>'; });
 })();
 </script>
-<script src="../games/kq-leaderboard.js?v=fa813d56"></script>
+<script src="../games/kq-leaderboard.js?v=34724f8b"></script>
 <script src="../web-ads.js?v=c2420f14"></script>
 </body>
 </html>

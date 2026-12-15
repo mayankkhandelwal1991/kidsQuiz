@@ -273,7 +273,7 @@
   html.lb-kid .item .nm { font-size: 18px; font-weight: 700; }
   html.lb-kid .item .sc b { color: #4F7BFF; font-size: 20px; }
   html.lb-kid .podium .pod { cursor: default; }
-  /* one header for the three tabs: Daily Star, Weekly Cup (champions.js) and Top Scores */
+  /* one header for the three tabs: Daily Star, Weekly Cup (champions.js) and All Players */
   #lbTop { display: none; }
   html.lb-kid #lbTop { display: block; position: relative; z-index: 2; max-width: 560px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 16px 0; }
   html.lb-prof #lbTop, html.lb-kid:not(.lb-prof) .hero { display: none !important; }
@@ -299,7 +299,7 @@
   <div class="tabs3" role="tablist">
     <button type="button" role="tab" data-view="day"><img src="images/emoji/2b50.svg" alt="">Daily Star<small>Today</small></button>
     <button type="button" role="tab" data-view="week"><img src="images/emoji/1f3c6.svg" alt="">Weekly Cup<small>This week</small></button>
-    <button type="button" role="tab" data-view="scores"><img src="images/emoji/1f3af.svg" alt="">Top Scores<small>All games</small></button>
+    <button type="button" role="tab" data-view="scores"><img src="images/emoji/1f3af.svg" alt="">All Players<small>Any date</small></button>
   </div>
 </header>
 <div id="events" hidden></div>
@@ -311,7 +311,7 @@
 <script src="quiz-shared.js?v=d7348b88" charset="utf-8"></script>
 <script>window.KQ_NO_WIDGET = true;</script>
 <script src="quiz/kids-engine.js?v=a35642bd"></script>
-<script src="games/kq-leaderboard.js?v=250beb7f"></script>
+<script src="games/kq-leaderboard.js?v=3b92c4a9"></script>
 <script src="champions.js?v=afe7f6f4"></script>
 <script src="web-ads.js?v=c2420f14"></script>
 <script>
@@ -404,7 +404,7 @@
      The full report stays for grown-ups at leaderboard.html?full=1 (admin). */
   const KID = P.get('full') !== '1';
   if (KID) document.documentElement.classList.add('lb-kid');
-  // 🧒 the tab: Top Scores (default, and every link to one game's board), or an event (champions.js)
+  // 🧒 the tab: All Players (default, and every link to one game's board), or an event (champions.js)
   let VIEW = KID && !P.get('user') && ['day', 'week'].includes(P.get('tab')) ? P.get('tab') : 'scores';
   const S = {
     tab: P.get('full') === '1' && ['players', 'stats'].includes(P.get('tab')) ? P.get('tab') : 'rank',
@@ -498,7 +498,7 @@
       });
       if (ROWS.length || SES_OK) render();
     });
-    if (KID) KQ.live(KQ.fetchPlays).then((list) => { PLAYS = list.length ? list : false; list.forEach((p) => { p.d = describe(p.cat, p.gameId, p.meta); }); if (ROWS.length) render(); }).catch(() => { PLAYS = false; if (ROWS.length) render(); });
+    KQ.live(KQ.fetchPlays).then((list) => { PLAYS = list.length ? list : false; list.forEach((p) => { p.d = describe(p.cat, p.gameId, p.meta); }); if (ROWS.length) render(); }).catch(() => { PLAYS = false; if (ROWS.length) render(); });
     KQ.live(KQ.fetchAll).then((tree) => {
       ROWS = [];
       Object.keys(tree || {}).forEach((cat) => {
@@ -553,11 +553,6 @@
     }
   }
   function inRange(ts) { const [a, b] = rangeBounds(); return S.range === 'all' || (ts >= a && ts <= b); }
-  // Multiplayer "Today" counts only today's games; every other view shows the all-time row.
-  function todayKey() { const d = new Date(); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
-  const dayOnly = (r) => r.cat === 'multi' && S.range === 'today' && r.day === todayKey();
-  const scoreOf = (r) => (dayOnly(r) ? r.dayWon : r.score);
-  const playedOf = (r) => (dayOnly(r) ? r.dayPlayed : r.played || 0);
   function matchesBoard(r) {
     if (S.sec !== 'all' && r.cat !== S.sec) return false;
     if (S.sec === 'quiz') {
@@ -585,46 +580,33 @@
     return null;
   }
 
+  /* ONE points system everywhere (Daily Star, Weekly Cup, All Players, the admin console):
+       points for every finished play: game 5, friends 8, quiz 10, Olympiad 20 (KQ.POINTS).
+     Only the list of one single game shows real scores (friends games: wins).
+     Everything comes from the dated plays, so any day or week can be shown;
+     one game + All time uses the saved best scores, which also know plays older than the dated ones. */
+  const pointsOf = (p) => KQ.POINTS[p.cat] || 0;
+  const needsPlays = () => !(singleBoard() && S.range === 'all');
   function ranking() {
-    const rows = ROWS.filter((r) => matchesBoard(r) && inRange(r.at) && guestOk(r)).map((r) => Object.assign({}, r, { score: scoreOf(r), played: playedOf(r) }));
-    if (singleBoard()) {
-      const lower = rows.length && rows[0].lower;
-      return { mode: 'board', lower, list: rows.filter((r) => nameOk(r.name)).sort((a, b) => (lower ? a.score - b.score : b.score - a.score) || a.at - b.at) };
+    const board = singleBoard(), sort = (list, lower) => list.sort((x, y) => (lower ? x.score - y.score : y.score - x.score) || x.at - y.at);
+    if (!needsPlays()) {
+      const rows = ROWS.filter((r) => matchesBoard(r) && guestOk(r)), lower = !!(rows[0] && rows[0].lower);
+      return { mode: 'board', lower, list: sort(rows.filter((r) => nameOk(r.name)).map((r) => Object.assign({}, r)), lower) };
     }
-    const agg = new Map();
-    rows.forEach((r) => {
-      if (r.lower) return; // time-based boards (lower = better) can't be added up
-      let a = agg.get(r.key);
-      if (!a) { a = { key: r.key, name: r.name, photo: r.photo, guest: r.guest, score: 0, n: 0, at: 0, played: 0 }; agg.set(r.key, a); }
-      a.score += r.score; a.n++; a.played += r.played;
-      if (r.at > a.at) { a.at = r.at; a.name = r.name; if (r.photo) a.photo = r.photo; }
-    });
-    return { mode: 'total', list: [...agg.values()].filter((a) => nameOk(a.name)).sort((a, b) => b.score - a.score || b.n - a.n) };
-  }
-
-  /* 🧒 Kid mode ranking, from the dated plays, so any day or week can be shown:
-       best score in each quiz or game in those dates, added up; friends games: games won.
-     All time is the saved best scores, the same total as "Points" in the admin console.
-     (Contest points, quiz 10 / game 5 ..., are only for the Daily Star and Weekly Cup.) */
-  function kidRanking() {
-    if (!PLAYS || S.range === 'all') return ranking();
-    const [a, b] = rangeBounds(), board = singleBoard(), who = new Map();
+    const [a, b] = rangeBounds(), who = new Map();
     let lower = false;
-    PLAYS.forEach((p) => {
-      if (p.at < a || p.at > b || !SEC_ICON[p.cat] || !matchesBoard(p)) return;
+    (PLAYS || []).forEach((p) => {
+      if (p.at < a || p.at > b || !SEC_ICON[p.cat] || !matchesBoard(p) || !guestOk(p)) return;
       let w = who.get(p.key);
-      if (!w) { const u = USERS.get(p.key) || {}; w = { key: p.key, name: p.name, photo: u.photo || '', cc: p.cc, score: 0, n: 0, at: 0, played: 0, best: {} }; who.set(p.key, w); }
+      if (!w) { const u = USERS.get(p.key) || {}; w = { key: p.key, name: p.name, photo: u.photo || '', cc: p.cc, score: null, n: 0, at: 0, played: 0 }; who.set(p.key, w); }
       if (p.at > w.at) { w.at = p.at; w.name = p.name; if (p.cc) w.cc = p.cc; }
       w.n++; w.played++;
-      if (p.cat === 'multi') { w.wins = 1; w.score += p.score; return; }   // 1 = won
-      if (p.lower && !board) return;                           // times can't be added up
-      if (p.lower) lower = true;
-      const id = p.cat + '/' + p.gameId, old = w.best[id];
-      w.best[id] = old == null ? p.score : p.lower ? Math.min(old, p.score) : Math.max(old, p.score);
+      if (!board) w.score += pointsOf(p);
+      else if (p.cat === 'multi') w.score += p.score;          // 1 = won
+      else if (p.lower) { lower = true; w.score = w.score == null ? p.score : Math.min(w.score, p.score); }
+      else w.score = w.score == null ? p.score : Math.max(w.score, p.score);
     });
-    const list = [...who.values()].filter((w) => w.wins || Object.keys(w.best).length);
-    list.forEach((w) => { w.score += Object.values(w.best).reduce((x, y) => x + y, 0); });   // + games won with friends
-    return { mode: board ? 'board' : 'total', lower, list: list.sort((x, y) => (lower ? x.score - y.score : y.score - x.score) || x.at - y.at) };
+    return { mode: board ? 'board' : 'total', lower, list: sort([...who.values()].filter((w) => nameOk(w.name)), lower) };
   }
   const fmtDay = (t, wd) => new Date(t).toLocaleDateString([], { weekday: wd ? 'short' : undefined, day: 'numeric', month: 'short' });
   function rangeLabel() {
@@ -733,37 +715,37 @@
 
   function renderRankings() {
     const me = KQ.user ? KQ.user().key : '';
-    const res = KID ? kidRanking() : ranking();
+    const res = ranking();
     const board = singleBoard();
-    const unit = S.sec === 'multi' ? 'wins' : (res.mode === 'total' ? 'pts' : '');
+    const unit = !board ? 'pts' : S.sec === 'multi' ? 'wins' : '';
     let title = '🏆 Leaderboard', sub = 'Top players across Kids Quiz';
     if (board) {
       const parts = board.split('/');
       const d = describe(parts[0], parts[1]);
       title = '🏆 ' + esc(d.title);
       sub = esc(SEC_NAME[parts[0]] + (d.sub ? ' • ' + d.sub : ''));
-    } else if (S.sec !== 'all') sub = esc(SECTIONS.find((s) => s.id === S.sec).label.replace(/^\S+\s/, '')) + (S.sec === 'multi' ? ' • games won' : ' • total points');
+    } else if (S.sec !== 'all') sub = esc(SECTIONS.find((s) => s.id === S.sec).label.replace(/^\S+\s/, '')) + ' • points for every game finished';
 
-    if (KID) sub = esc(rangeLabel()) + ' • ' + (res.lower ? 'best time' : S.sec === 'multi' ? 'games won' : board ? 'best score' : 'all best scores added up');
+    if (KID) sub = esc(rangeLabel()) + ' • ' + (res.lower ? 'best time' : !board ? 'points for every game finished' : S.sec === 'multi' ? 'games won' : 'best score');
     let h = heroHtml(title, sub) + (KID ? '' : tabsHtml());
     h += '<div class="panel">' + boardFilterHtml() + (KID ? kidDateHtml() : dateFilterHtml() + sortHtml(S.rSort, S.rDir, 'rsort') + searchHtml('Search player name…')) + '</div>';
-    if (KID) h += '<div class="lb-sub"><b>' + (board || S.sec !== 'all' ? (board ? title : esc(SECTIONS.find((s) => s.id === S.sec).label)) : '🏆 Top Scores') + '</b>' + sub + '</div>';
+    if (KID) h += '<div class="lb-sub"><b>' + (board || S.sec !== 'all' ? (board ? title : esc(SECTIONS.find((s) => s.id === S.sec).label)) : '🏆 All Players') + '</b>' + sub + '</div>';
     res.list.forEach((r, i) => { r.rank = i + 1; const tm = timeOf(r.key); r.time = tm.t; r.sessions = tm.n; });
     const list = sortView(res.list, S.rSort, S.rDir, 'score', 'at');
     const natural = S.rSort === 'rank' && S.rDir === 1;
-    if (KID && PLAYS === null && S.range !== 'all') {
+    if (PLAYS === null && needsPlays()) {
       h += '<div class="loading"><div class="spinner"></div>Loading…</div>';
-    } else if (KID && PLAYS === false && S.range !== 'all') {
-      h += '<div class="empty"><span class="big">📡</span>Could not load these dates.<br>Try again, or tap All time.</div>';
+    } else if (PLAYS === false && needsPlays()) {
+      h += '<div class="empty"><span class="big">📡</span>Could not load the points.<br><button type="button" class="chip on" id="ptsAgain" style="margin-top:12px">Try again</button></div>';
     } else if (!list.length) {
       h += '<div class="empty"><span class="big">🎈</span>' + (KID ? 'Nobody played here on these dates.' : 'No scores for these filters yet.') + '<br>' + (KID && ['yesterday', 'lastweek', 'custom'].includes(S.range) ? 'Try other dates!' : S.guests ? 'Play now and be the first!' : 'Tick “Show guest players” to include guests.') + '</div>';
     } else {
       if (!S.q && natural) h += podiumHtml(list, unit);
       h += '<div class="summary"><span>' + list.length + ' player' + (list.length === 1 ? '' : 's') + '</span><span>' +
-        SORT_NOTE[S.rSort] + ' • ' + (S.sec === 'multi' ? 'games won' : res.mode === 'total' ? 'total of best scores' : (res.lower ? 'lower is better' : 'best score')) + '</span></div>';
+        SORT_NOTE[S.rSort] + ' • ' + (!board ? 'points for every game finished' : S.sec === 'multi' ? 'games won' : (res.lower ? 'lower is better' : 'best score')) + '</span></div>';
       h += '<div class="list">' + list.slice(0, KID ? 100 : 200).map((r, i) => {
         const rank = r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : r.rank === 3 ? '🥉' : r.rank;
-        const meta = (S.sec === 'multi' ? '🎮 ' + r.played + ' played • ' : res.mode === 'total' ? r.n + ' board' + (r.n === 1 ? '' : 's') + ' • ' : '') + (r.time ? '⏱ ' + fmtDur(r.time) + ' • ' : '') + 'Last active ' + fmtDate(r.at);
+        const meta = (!board || S.sec === 'multi' ? '🎮 ' + (r.played || 0) + ' played • ' : '') + (r.time ? '⏱ ' + fmtDur(r.time) + ' • ' : '') + 'Last active ' + fmtDate(r.at);
         return '<div class="item' + (r.key === me ? ' me' : '') + '" data-user="' + esc(r.key) + '" style="animation-delay:' + Math.min(i, 15) * 25 + 'ms">' +
           '<div class="rk">' + rank + '</div>' + avatar(r) +
           '<div class="info"><div class="nm">' + esc(r.name) + flagHtml(ccOf(r)) + (isGuest(r.key) ? '<span class="tag">guest</span>' : '') + (r.key === me ? '<span class="tag">you</span>' : '') + '</div>' +
@@ -783,8 +765,14 @@
       let p = per.get(r.key);
       if (!p) { const u = USERS.get(r.key) || r; p = { key: r.key, name: u.name, photo: u.photo, guest: u.guest, quiz: 0, single: 0, multi: 0, olympiad: 0, last: 0, points: 0 }; per.set(r.key, p); }
       p[r.cat] = (p[r.cat] || 0) + 1;
-      if (!r.lower) p.points += scoreOf(r);
       if (r.at > p.last) p.last = r.at;
+    });
+    // points: every finished play in these dates (also players who played without a new best score)
+    (PLAYS || []).forEach((x) => {
+      if (!inRange(x.at) || !guestOk(x) || !SEC_ICON[x.cat] || (S.sec !== 'all' && x.cat !== S.sec)) return;
+      let p = per.get(x.key);
+      if (!p) { const u = USERS.get(x.key) || x; p = { key: x.key, name: u.name, photo: u.photo || '', guest: isGuest(x.key), quiz: 0, single: 0, multi: 0, olympiad: 0, last: 0, points: 0 }; per.set(x.key, p); }
+      p.points += pointsOf(x); if (x.at > p.last) p.last = x.at;
     });
     // players with sessions but no scores yet still count as players
     SES.forEach((list, key) => {
@@ -825,7 +813,7 @@
     }
     const mine = ROWS.filter((r) => r.key === key);
     const count = (c) => mine.filter((r) => r.cat === c).length;
-    const points = mine.filter((r) => !r.lower).reduce((s, r) => s + r.score, 0);
+    const points = (PLAYS || []).reduce((s, p) => s + (p.key === key ? pointsOf(p) : 0), 0);   // every finished play
     const ucc = ccOf(u);
     const extra = '<div class="profile-hero">' + avatar(u, 'xl') + '<div><div class="pn">' + esc(u.name) + ' ' + flagHtml(ucc) + '</div>' +
       '<div class="ps">' + (u.guest ? 'Guest player • ' : '') + (ucc ? esc(ccName(ucc)) + ' • ' : '') + 'Last played ' + esc(fmtDate(u.last)) + '</div></div></div>';
@@ -835,7 +823,7 @@
       '<div class="stat quiz"><b>' + count('quiz') + '</b><span>Quizzes</span></div>' +
       '<div class="stat single"><b>' + (count('single') + count('multi')) + '</b><span>Games</span></div>' +
       '<div class="stat olympiad"><b>' + count('olympiad') + '</b><span>Olympiad</span></div>' +
-      '<div class="stat total"><b>' + fmtScore(points) + '</b><span>Points</span></div>' +
+      '<div class="stat total"><b>' + (PLAYS ? fmtScore(points) : '…') + '</b><span>Points</span></div>' +
       '<div class="stat"><b class="tm">' + fmtDur(tm.t) + '</b><span>Time played</span></div>' +
       '<div class="stat"><b class="tm">' + tm.n + (tm.n ? ' <small style="font-size:11px">• avg ' + fmtDur(tm.t / tm.n) + '</small>' : '') + '</b><span>Sessions</span></div></div>';
     h += '<div class="panel"><div class="fgroup"><div class="flabel">Show</div>' + chipsHtml(SECTIONS, S.profSec, 'psec') + '</div>' + dateFilterHtml() + '</div>';
@@ -1097,6 +1085,7 @@
       render();
     });
     if (!KID) $app.querySelectorAll('[data-user]').forEach((el) => el.onclick = () => { S.user = el.dataset.user; S.profSec = 'all'; S.attAll = false; syncUrl(); render(); window.scrollTo(0, 0); });
+    const pa = document.getElementById('ptsAgain'); if (pa) pa.onclick = () => { PLAYS = null; render(); load(); };
     const sub = document.getElementById('subjectSel'); if (sub) sub.onchange = () => { S.subject = sub.value; render(); };
     const gs = document.getElementById('gameSel'); if (gs) gs.onchange = () => { S.game = gs.value; render(); };
     const f = document.getElementById('fromDate'); if (f) f.onchange = () => { S.from = f.value; if (S.from && S.to && S.to < S.from) S.to = S.from; if (KID) { if (!S.to) S.to = S.from; syncUrl(); } render(); };

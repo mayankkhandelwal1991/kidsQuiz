@@ -380,7 +380,7 @@
   }
 
   /* =========================================================== WEEKLY LEAGUE */
-  var PTS = { quiz: 10, single: 5, multi: 8, olympiad: 20 };
+  var PTS = { quiz: 10, single: 5, multi: 8, olympiad: 20 };   // the one points system: keep equal to KQ.POINTS (kq-leaderboard.js)
   function grpClass(l) { return 'c' + (l === -1 ? 'u' : l); }
   function flag(cc) {
     if (!cc || !/^[A-Za-z]{2}$/.test(cc)) return '';

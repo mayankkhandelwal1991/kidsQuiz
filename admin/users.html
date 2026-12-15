@@ -304,7 +304,6 @@
           const v = rows[key]; if (!v || typeof v !== 'object') return;
           const p = player(key), at = v.updatedAt || v.at || 0;
           p.boards.push({ cat, game, score: Number(v.score) || 0, at, lower: !!v.lowerIsBetter, path: 'leaderboards/' + cat + '/' + game + '/' + key });
-          if (!v.lowerIsBetter) p.points += Number(v.score) || 0;
           seen(p, at, v.name, v.photo, v.guest, v.cc);
         });
       });
@@ -331,6 +330,7 @@
       Object.keys(att[key] || {}).forEach((id) => {
         const v = att[key][id]; if (!v || typeof v !== 'object') return;
         p.attempts.push({ id, cat: v.cat, game: v.gameId, title: v.title || '', score: v.score, at: v.at || 0, dur: v.dur || 0 });
+        if (v.at) p.points += CUP_PTS[v.cat] || 0;   // one points system, same as the app's leaderboard: every finished play
         seen(p, v.at, v.name, '', undefined, v.cc);
       });
     });
@@ -1427,6 +1427,7 @@
   }
   /* 🏆 Weekly Cup = leagues/<Monday>/all/<player> {n, cc, p, t} (games/kq-play.js leagueAdd).
      The right total is worked out from the dated plays, with the same points per play. */
+  // also "Points" of every player (build); keep equal to KQ.POINTS in games/kq-leaderboard.js
   const CUP_PTS = { quiz: 10, single: 5, multi: 8, olympiad: 20 };
   const CUP_SKIP = ['g_3xbgurirmp'];   // our own test guest
   function fixCup() {
@@ -1526,7 +1527,7 @@
       const T = (key, label, cls, title) => sortTh(key, label, cls, S.sort, S.dir || 1, 'sort', title);
       const rTxt = rangeOn() ? ' (range)' : '';
       h += '<table><thead><tr><th style="width:34px"><input type="checkbox" id="selall"' + (allSel ? ' checked' : '') + ' aria-label="Select all shown"></th>' + T('name', 'Player') + T('type', 'Type', 'hide-sm') + T('country', 'Country') + T('app', 'App · Device', 'hide-sm') +
-        T('points', 'Points', 'num') + T('coins', '🪙', 'num hide-sm') + T('nopen', '🔔 Opened/Sent', 'num hide-sm', 'Notifications opened / sent to this player') +
+        T('points', 'Points', 'num', 'Points for every finished game, the same as in the app: game 5, friends 8, quiz 10, Olympiad 20') + T('coins', '🪙', 'num hide-sm') + T('nopen', '🔔 Opened/Sent', 'num hide-sm', 'Notifications opened / sent to this player') +
         T('plays', 'Plays' + rTxt, 'num hide-sm', rangeOn() ? 'Plays finished in the date range' : 'All plays') + T('time', 'Time' + rTxt, 'num hide-sm', rangeOn() ? 'Time played in the date range' : 'All time played') + T('last', 'Last active', 'num') + '<th><button class="mini" id="moreAll" title="Open or close the details of all players shown">' + (S.open.size ? '▾ all' : '▸ all') + '</button></th></tr></thead><tbody>' +
         (() => { let prev = null; return list.slice(0, 500).map((p) => { const inFam = S.fam && FAMS.has(p.fam);
           const head = inFam && p.fam !== prev ? (() => { const m = FAMS.get(p.fam);

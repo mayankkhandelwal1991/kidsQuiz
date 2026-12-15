@@ -115,7 +115,7 @@
   // Coins + achievements (switched on/off in the admin console)
   if (!window.KQCoins) { loadScript(SELF_BASE + "kq-coins.js?v=ad401c28").catch(function () {}); }
   // Fun zone: owl shop, daily gift, question of the day, learning path, leagues, weekly report
-  if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=31f7f654").catch(function () {}); }
+  if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=ec6b20de").catch(function () {}); }
   // Explorer passport: the first visit to each place in the app collects a stamp (explore.js)
   if (!window.KQExplore) { loadScript(SELF_BASE + "../explore.js?v=6a1f669d").catch(function () {}); }
   // Festival events: visiting one of the season's picks ticks it (events.js)
@@ -708,6 +708,10 @@
       ready.then(function () { if (!db) throw new Error("offline"); return fn(); }).then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); no(e); });
     });
   }
+
+  /* Points for finishing something: the one points system of the app and the admin console.
+     Same numbers as PTS in kq-play.js (leagueAdd) and CUP_PTS in admin/users.html. */
+  var POINTS = { quiz: 10, single: 5, multi: 8, olympiad: 20 };
 
   /* Every finished play with its date, as one flat list (newest first per player, saved doubles
      removed). The boards only keep each player's best, so "who played yesterday?" needs this. */
@@ -1459,6 +1463,7 @@
     fetchAllAttempts: fetchAllAttempts,
     fetchPlays: fetchPlays,
     live: live,
+    POINTS: POINTS,
     markStart: markStart,
     todaySeconds: function () { try { var td = JSON.parse(localStorage.getItem("kq_today") || "null"); return td && td.day === new Date().toDateString() ? Math.round(td.ms / 1000) : 0; } catch (e) { return 0; } },
     open: open,

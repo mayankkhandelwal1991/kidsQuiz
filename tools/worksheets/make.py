@@ -41,9 +41,9 @@ def block(b, rnd):
     elif kind == 'picword':
         h = '<div class="g" style="--c:2">' + ''.join(f'<div class="q pw"><em>{i + 1}.</em>{emo(p, 70)}<span class="w">{w.replace("_", "<u></u>")}</span></div>' for i, (p, w, a) in enumerate(data)) + '</div>'; A = [w.replace('_', a) for p, w, a in data]
     elif kind == 'pick':
-        h = f'<div class="g" style="--c:{o.get("cols", 1)}">' + ''.join(f'<div class="q"><em>{i + 1}.</em><span class="pk">' + (f'<span class="pq">{emo(q, 46) if is_pic(q) else txt(q)}</span>' if q else '') + ''.join(f'<span class="ch">{esc(c)}</span>' for c in cs) + '</span></div>' for i, (q, cs, a) in enumerate(data)) + '</div>'
+        h = f'<div class="g" style="--c:{o.get("cols", 1)}">' + ''.join(f'<div class="q"><em>{i + 1}.</em><span class="pk">' + (f'<span class="pq">{emo(q, 46) if is_pic(q) else txt(q)}</span>' if q else '') + ''.join(f'<span class="ch{" cp" if is_pic(c) else ""}">{emo(c, 84) if is_pic(c) else esc(c)}</span>' for c in cs) + '</span></div>' for i, (q, cs, a) in enumerate(data)) + '</div>'
         for q, cs, a in data: assert a in cs, (q, a)
-        A = [a for q, cs, a in data]
+        A = [] if o.get('noans') else [a for q, cs, a in data]
     elif kind == 'match':
         L = [a for a, b in data]; Rr = [b for a, b in data]; M = Rr[:]
         while any(x == y for x, y in zip(M, Rr)): rnd.shuffle(M)

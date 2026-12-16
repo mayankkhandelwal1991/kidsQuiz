@@ -160,7 +160,7 @@ For one class's group, add the class to the end of the link (`#lkg`, `#ukg`, `#c
 
 Maths, English, Hindi, EVS, Science, Social Studies and Computer practice for your child. Download the PDF and print it at home.
 
-✅ 6 to 8 sheets for each class
+✅ 6 to 9 sheets for each class
 ✅ Answers included from UKG to Class 5
 ✅ Free, no sign-up
 
@@ -176,7 +176,7 @@ For teachers, change the last line to: You can print these for your class 🙏
 
 बच्चों के लिए Maths, English, हिंदी, EVS, Science, Social Studies और Computer की प्रैक्टिस। PDF डाउनलोड करें और घर पर प्रिंट करें।
 
-✅ हर क्लास की 6–8 शीट
+✅ हर क्लास की 6–9 शीट
 ✅ UKG से Class 5 तक जवाब भी साथ में
 ✅ बिल्कुल फ्री, साइन-अप की ज़रूरत नहीं
 

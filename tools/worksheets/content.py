@@ -253,3 +253,36 @@ C['class-5'] += [
   ('fill', 'Write 1 to 5 to put the events in order.', [('___ Dandi March', '4'), ('___ Battle of Plassey', '1'), ('___ India becomes free', '5'), ('___ The great revolt begins at Meerut', '2'), ('___ Indian National Congress is formed', '3')], {'cols': 1}),
   ('pick', 'Circle the right answer.', [('The hottest zone is the', ['torrid', 'temperate', 'frigid'], 'torrid'), ('Laws are made by the', ['courts', 'Parliament'], 'Parliament'), ('It works for children:', ['UNICEF', 'WHO', 'FAO'], 'UNICEF'), ('Republic Day is on', ['15 August', '26 January'], '26 January')], {'cols': 1})]),
 ]
+# Science and Social Studies for the younger classes
+C['lkg'] += [
+ dict(id='science', sub='Science', t='Alive or not alive', blocks=[
+  ('pick', 'Circle the one that is ALIVE in each row.', [('', ['⚽', '🐕', '🪑'], '🐕'), ('', ['🌳', '🚗', '🥄'], '🌳'), ('', ['📕', '🔑', '🐟'], '🐟'), ('', ['🐦', '🎩', '📦'], '🐦'), ('', ['🪨', '🐄', '🚌'], '🐄'), ('', ['✏️', '🧸', '🦋'], '🦋')], {'cols': 1, 'noans': 1})]),
+ dict(id='social', sub='Social Studies', t='People who help us', blocks=[
+  ('match', 'Draw a line from each helper to what they use.', [('👩‍⚕️', '🩺'), ('👩‍🚒', '🚒'), ('👨‍🌾', '🚜'), ('👩‍🏫', '📕'), ('🧑‍🍳', '🍳'), ('🧑‍✈️', '✈️')], {'big': 1})]),
+]
+C['ukg'] += [
+ dict(id='science', sub='Science', t='Animal homes, light and materials', blocks=[
+  ('match', 'Where does it live? Match.', [('🐦', 'nest'), ('🐝', 'hive'), ('🐟', 'water'), ('🦁', 'den')], {'ans': {}}),
+  ('pick', 'Does it give light? Circle Yes or No.', [('☀️', ['Yes', 'No'], 'Yes'), ('🪑', ['Yes', 'No'], 'No'), ('🕯️', ['Yes', 'No'], 'Yes'), ('🍎', ['Yes', 'No'], 'No')], {'cols': 2}),
+  ('pick', 'What is it made of? Circle.', [('📕', ['paper', 'glass'], 'paper'), ('🔑', ['cloth', 'metal'], 'metal'), ('👕', ['cloth', 'wood'], 'cloth'), ('🪟', ['wool', 'glass'], 'glass')], {'cols': 2})]),
+ dict(id='social', sub='Social Studies', t='Places, travel and needs', blocks=[
+  ('match', 'Where do we find it? Match.', [('👩‍⚕️', 'hospital'), ('✉️', 'post office'), ('👩‍🏫', 'school'), ('🥕', 'market')], {'ans': {}}),
+  ('pick', 'Does it go on the road, on water or in the air? Circle.', [('🚌', ['road', 'water', 'air'], 'road'), ('⛵', ['road', 'water', 'air'], 'water'), ('✈️', ['road', 'water', 'air'], 'air'), ('🚲', ['road', 'water', 'air'], 'road')], {'cols': 1}),
+  ('pick', 'Is it a need or a want? Circle.', [('💧', ['need', 'want'], 'need'), ('🎈', ['need', 'want'], 'want'), ('🍚', ['need', 'want'], 'need'), ('🍭', ['need', 'want'], 'want')], {'cols': 2})]),
+]
+C['class-1'] += [
+ dict(id='science', sub='Science', t='Plants, solids, liquids and magnets', blocks=[
+  ('match', 'Which part of the plant do we eat? Match.', [('Carrot', 'root'), ('Spinach', 'leaf'), ('Apple', 'fruit'), ('Rice', 'seed')], {}),
+  ('pick', 'Solid or liquid? Circle.', [('Milk', ['solid', 'liquid'], 'liquid'), ('Stone', ['solid', 'liquid'], 'solid'), ('Ice', ['solid', 'liquid'], 'solid'), ('Juice', ['solid', 'liquid'], 'liquid')], {'cols': 2}),
+  ('fill', 'Fill in the blanks. Word box:  iron · east · shadow · sinks · sour', [('A lemon tastes ___', 'sour'), ('A stone ___ in water.', 'sinks'), ('A magnet pulls things made of ___', 'iron'), ('The Sun rises in the ___', 'east'), ('When light is blocked we see a ___', 'shadow')], {'cols': 1})]),
+ dict(id='social', sub='Social Studies', t='Family, work and our country', blocks=[
+  ('match', 'Who does this work? Match.', [('Tailor', 'stitches clothes'), ('Plumber', 'mends taps'), ('Carpenter', 'makes furniture'), ('Mason', 'builds walls')], {}),
+  ('fill', 'Fill in the blanks. Word box:  grandmother · zebra · New Delhi · tiger · August', [('My father’s mother is my ___', 'grandmother'), ('We cross the road at the ___ crossing.', 'zebra'), ('The capital of India is ___', 'New Delhi'), ('Our national animal is the ___', 'tiger'), ('Independence Day is on 15 ___', 'August')], {'cols': 1}),
+  ('pick', 'Is it safe? Circle Yes or No.', [('Wear a helmet on a scooter.', ['Yes', 'No'], 'Yes'), ('Play on the road.', ['Yes', 'No'], 'No'), ('Stop at the red light.', ['Yes', 'No'], 'Yes')], {'cols': 1})]),
+]
+C['class-2'] += [
+ dict(id='social', sub='Social Studies', t='Maps, land and our India', blocks=[
+  ('match', 'Match the word to its meaning.', [('Island', 'water all around it'), ('Desert', 'very dry land'), ('Plain', 'flat land'), ('Mountain', 'very high land'), ('Globe', 'model of the Earth')], {}),
+  ('fill', 'Fill in the blanks. Word box:  north · 28 · 112 · fire · 1947', [('On most maps, the top is ___', 'north'), ('The emergency number in India is ___', '112'), ('India has ___ states.', '28'), ('India became free in the year ___', '1947'), ('Early people used ___ to keep warm and cook food.', 'fire')], {'cols': 1}),
+  ('pick', 'Village or city? Where do we see more of it? Circle.', [('Fields', ['village', 'city'], 'village'), ('Tall towers', ['village', 'city'], 'city'), ('Metro trains', ['village', 'city'], 'city'), ('Ponds', ['village', 'city'], 'village')], {'cols': 2})]),
+]

@@ -23,8 +23,8 @@ const [who,l]=location.hash.slice(1).split('-'),hi=l==='hi',D=hi?'Hindi':'Defaul
 const shot=(f,c)=>`<div class="ph ${c}" style="background-image:url('../${D}/screenshots/${f}.png');background-size:686px auto;background-position:-139px -396px"></div>`;
 const W={en:['lkg-1','class-4-2','ukg-1'],hi:['ukg-1','class-4-2','class-1-5']}[l];   // left, right, front: made by make.py from the worksheet PDFs
 const T={
- 'worksheets-en':['Free worksheets<br>to print at home','LKG to Class 5 · 6 to 8 sheets for each class',['Maths','English','Hindi','EVS','Science','Computer','Social Studies']],
- 'worksheets-hi':['फ्री वर्कशीट<br>घर पर प्रिंट करें','LKG से Class 5 · हर क्लास की 6–8 शीट',['Maths','English','हिंदी','EVS','Science','Computer','Social Studies']],
+ 'worksheets-en':['Free worksheets<br>to print at home','LKG to Class 5 · 6 to 9 sheets for each class',['Maths','English','Hindi','EVS','Science','Computer','Social Studies']],
+ 'worksheets-hi':['फ्री वर्कशीट<br>घर पर प्रिंट करें','LKG से Class 5 · हर क्लास की 6–9 शीट',['Maths','English','हिंदी','EVS','Science','Computer','Social Studies']],
  'parents-en':['Make screen time<br>learning time','Quizzes, stories, rhymes and 90 games<br>LKG to Class 5 · English and Hindi'],
  'parents-hi':['मोबाइल के समय में<br>पढ़ाई भी, मज़ा भी','Quiz, कहानियाँ, कविताएँ और 90 गेम<br>LKG से Class 5 · हिंदी और English'],
  'teachers-en':['Give your class a quiz<br>in 2 minutes','Homework quizzes and stories · LKG to Class 5',['Make a class code','Share it in the parents’ group','See who finished and every score']],

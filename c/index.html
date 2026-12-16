@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can you beat your friend? · Kids Quiz</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Play the same quiz or game, free and with no sign-in. LKG to Class 5.">
+<!-- the preview WhatsApp shows under the link -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kids Quiz">
+<meta property="og:title" content="⚔️ Can you beat your friend?">
+<meta property="og:description" content="Tap to play the same quiz or game. Free, no sign-in.">
+<meta property="og:image" content="https://mayankkhandelwal1991.github.io/kidsQuiz/c/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="../images/favicon/favicon.ico" sizes="any">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Baloo 2',system-ui,sans-serif;color:#1e1b4b;background:linear-gradient(135deg,#7c3aed,#ec4899 55%,#f59e0b)}
+  .card{width:100%;max-width:420px;background:#fff;border-radius:32px;padding:22px 18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  .logo{width:76px;height:76px;border-radius:20px}
+  h1{font-size:28px;line-height:1.15;margin:10px 0 4px}
+  .what{font-size:20px;font-weight:800;color:#6d28d9;margin:0}
+  .score{background:#fff7ed;border:3px solid #fdba74;border-radius:24px;margin:14px 0;padding:8px}
+  .score small{display:block;font-size:16px;font-weight:800;color:#9a3412}.score b{font-size:58px;line-height:1.05;color:#ea580c}
+  .go{width:100%;border:none;border-radius:24px;min-height:68px;font:800 26px 'Baloo 2',system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 6px 0 #15803d;cursor:pointer}
+  .go:active{transform:translateY(4px);box-shadow:0 2px 0 #15803d}
+  .note{font-size:15px;font-weight:700;color:#6b7280;margin:14px 0 0}
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" src="../images/app-logo.png" alt="Kids Quiz">
+  <h1 id="h">Can you beat your friend?</h1>
+  <p class="what" id="what"></p>
+  <div class="score" id="score" hidden><small>Your friend got</small><b id="n"></b></div>
+  <button class="go" id="go"><span>▶</span> <span>Let’s play!</span></button>
+  <p class="note">Same questions, free, no sign-in</p>
+</main>
+<script src="../quiz-shared.js?v=f848ffac"></script>
+<script src="../quiz/kids-engine.js?v=a35642bd"></script>
+<script src="../i18n.js?v=ef65dca3"></script>
+<script>
+/* A friend's challenge link (made by games/kq-share.js):
+     ?q=<class>.<topic>.<paper>.<score of 10>     ?g=<folder>/<game>&s=<score>
+   Only known classes, topics and game addresses of this shape are accepted; nothing from the
+   link is shown except the score number and our own topic / game names. */
+(function () {
+  var q = new URLSearchParams(location.search), to = '../quiz-home.html', ch = null, kind = '', $ = function (i) { return document.getElementById(i); };
+  var m = /^(-1|[0-5])\.([a-z0-9_]{2,30})\.(\d{1,2})\.(\d{1,2})$/i.exec(q.get('q') || ''), g = /^[a-z0-9]{2,20}\/[a-z0-9_]{2,40}$/i.exec(q.get('g') || '');
+  var info = m && getCatInfo(m[2]);
+  if (m && info && +m[3] >= 1 && +m[4] <= 10) {
+    kind = 'quiz'; ch = { k: m[1] + '.' + m[2] + '.' + (+m[3]), s: +m[4] };
+    $('what').textContent = info.title + ' · ' + classLabel(+m[1]); $('n').textContent = m[4] + '/10';
+    to = '../quiz/play.html#/play/' + m[1] + '/' + encodeURIComponent(m[2]) + '/' + (+m[3]);
+  } else if (g) {
+    kind = 'game'; var s = /^\d{1,7}$/.test(q.get('s') || '') ? +q.get('s') : null;
+    if (s != null) ch = { k: g[0], s: s };
+    $('what').textContent = g[0].split('/')[1].replace(/_/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+    if (s != null) $('n').textContent = s;
+    document.querySelector('.note').textContent = 'Play free, no sign-in';
+    to = '../games/' + g[0] + '.html';
+  } else { $('h').textContent = 'Let’s play!'; document.querySelector('.note').textContent = 'Play free, no sign-in'; }
+  $('score').hidden = !ch;
+  $('go').onclick = function () {
+    try {
+      if (ch) sessionStorage.setItem('kq_ch', JSON.stringify(ch));
+      if (kind && !getCachedAuth() && !getCachedGuest()) setCachedGuest(true);   // a new family plays as a guest: no sign-in page first
+    } catch (e) {}
+    location.href = to;
+  };
+  window.__kqKind = kind;
+})();
+</script>
+<script>window.KQ_NO_WIDGET = true; window.KQ_NO_PLAYBAR = true;</script>
+<script src="../games/kq-leaderboard.js?v=43de0277"></script>
+<script>try { if (window.__kqKind) KQEvents.log('challenge_open', 'challenge-' + __kqKind); } catch (e) {}</script>
+</body>
+</html>

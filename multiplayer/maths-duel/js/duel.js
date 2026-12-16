@@ -146,7 +146,7 @@ async function handleFamily(rawNickname) {
     const code = generateRoomCode(), r = buildInitialRoom(); r.priv = true;
     await quickMatch.roomRef(code).set(r);
     await enterRoom(code, nickname);
-    setTimeout(() => { try { shell.shareRoom(code); } catch (e) {} }, 600);
+    setTimeout(() => { try { shell.shareRoom(code, true); } catch (e) {} }, 600);
   } catch (err) { console.error(err); shell.showError('Could not make a family room. Please try again.'); }
   finally { shell.setBusy(false); }
 }
@@ -210,7 +210,7 @@ function attachListeners() {
   listenersBound = true;
   watchConnectionState(db, (ok) => { if (!ok) shell.toast('Connection lost — reconnecting…', 'warn'); });
   shell.bindChromeActions({
-    onShare: () => { sounds.playClick(); shell.shareRoom(roomRef.key); },
+    onShare: () => { sounds.playClick(); shell.shareRoom(roomRef.key, !!(room && room.priv && room.status === 'waiting')); },
     onSoundToggle: () => { const n = !sounds.enabled; sounds.setEnabled(n); shell.setSoundIcon(n); },
     onLeave: handleLeave
   });
@@ -292,6 +292,7 @@ function handleMatchmakingCountdown(r) {
   matchmakingSecondsLeft = window.kqBotWaitSeconds ? kqBotWaitSeconds() : MATCH_WAIT_SECONDS;   // admin: App settings -> Multiplayer
   shell.showWaitingCountdown(matchmakingSecondsLeft);
   matchmakingInterval = setInterval(() => {
+    if (window.kqInvited) { shell.showWaitingFriend(); return; }   // a friend was invited: no Computer
     matchmakingSecondsLeft -= 1;
     if (matchmakingSecondsLeft <= 0) { stopCountdown(); activateBot(); return; }
     shell.showWaitingCountdown(matchmakingSecondsLeft);

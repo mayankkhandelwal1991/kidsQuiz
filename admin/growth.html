@@ -178,7 +178,7 @@
   }
   /* ---------- how the app is used (anonymous counters + teacher mode) ---------- */
   let STATS = {}, CLASSES = {}, TASKS = {}, statsDenied = false;
-  const EVN = { app_open: 'App opens', quiz_done: 'Quizzes & Olympiad papers', story_done: 'Stories & rhymes', game_done: 'Games', homework_finished: 'Homework finished', homework_assigned: 'Homework given', teacher_class_created: 'Teacher classes made', share_tapped: 'Share taps', referral_used: 'Invite codes used', review_asked: 'Rating sheet asked', review_flow_done: 'Rating flow finished' };
+  const EVN = { app_open: 'App opens', quiz_done: 'Quizzes & Olympiad papers', story_done: 'Stories & rhymes', game_done: 'Games', homework_finished: 'Homework finished', homework_assigned: 'Homework given', teacher_class_created: 'Teacher classes made', share_tapped: 'Share taps', challenge_sent: 'Challenges sent', challenge_open: 'Challenge links opened', challenge_done: 'Challenges finished', challenge_app: 'Get the app (after a challenge)', referral_used: 'Invite codes used (old)', review_asked: 'Rating sheet asked', review_flow_done: 'Rating flow finished' };
   function featName(f) {
     const [kind, ...rest] = f.split('-'), id = rest.join(' ').replace(/_/g, ' ');
     const K = { quiz: 'Quiz', olympiad: 'Olympiad', game: 'Game', friends: 'Friends', homework: 'Homework', share: 'Share', open: 'Opened in' };
@@ -202,7 +202,7 @@
     return '<div class="card"><h2>👩‍🏫 Teacher mode &amp; sharing</h2><div class="sub">' + RANGE + ' days, anonymous totals</div><div class="kpis">' +
       kp(num(codes.length), 'Teacher classes (all time)', num(ev.teacher_class_created || 0) + ' made in ' + RANGE + ' days') +
       kp(slots ? pct(finished, slots) : '—', 'Homework completion', num(finished) + ' finished of ' + num(slots) + ' (' + num(given) + ' given)') +
-      kp(num(ev.share_tapped || 0), 'Share taps') + kp(num(ev.referral_used || 0), 'Invite codes used') +
+      kp(num(ev.share_tapped || 0), 'Share taps') + kp(num(ev.challenge_sent || 0), 'Challenges sent', num(ev.challenge_open || 0) + ' opened · ' + num(ev.challenge_done || 0) + ' finished') + kp(num(ev.challenge_app || 0), 'Get the app taps', 'after a friend’s challenge') +
       kp(num(ev.review_asked || 0), 'Rating sheet asked', num(ev.review_card_rate || 0) + ' tapped our Rate card') + '</div></div>';
   }
 

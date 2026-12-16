@@ -32,6 +32,7 @@
  * -----------------------------------------------------------------------
  */
 
+import { presence } from '../../common/invite.js';
 import { checkWinner, isBoardFull } from './utils.js';
 
 const EMPTY_CELLS = { 0: '', 1: '', 2: '', 3: '', 4: '', 5: '', 6: '', 7: '', 8: '' };
@@ -206,7 +207,8 @@ export class NetworkManager {
 
     // Presence + disconnect cleanup: remove our node the instant the
     // connection drops (tab close, network loss, crash, etc).
-    this.selfRef.onDisconnect().remove();
+    presence(this.selfRef);   // (kept while an invited friend is on the way)
+    window.kqLeaveLobby = (code) => this._clearLobbyIfMatches(code);
 
     this._attachListeners();
 

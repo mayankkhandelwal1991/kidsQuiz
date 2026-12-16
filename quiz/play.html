@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="../sticker.js?v=6baaa4e2"></script>
+<script src="../sticker.js?v=e7ba285d"></script>
 <meta charset="UTF-8">
 <link rel="icon" href="../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../images/favicon/apple-touch-icon.png">
 <!-- Google AdSense (website only). Inside the Android app ad requests are paused:
@@ -340,7 +340,7 @@
 </div>
 
 <script src="../parent-gate.js?v=168e286d"></script>
-<script src="../quiz-shared.js?v=66b4abcb"></script>
+<script src="../quiz-shared.js?v=f848ffac"></script>
 <script src="../role.js?v=18748a5e"></script>
 <script src="../emoji-images.js?v=f1418863"></script>
 <script src="kids-engine.js?v=a35642bd"></script>
@@ -368,7 +368,8 @@ function registerQuiz(subject, level, questions) {
 window.KQ_NO_WIDGET = true;
 window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, isMuted: isSoundMuted };
 </script>
-<script src="../games/kq-leaderboard.js?v=30c91a07"></script>
+<script src="../games/kq-leaderboard.js?v=43de0277"></script>
+<script src="../games/kq-share.js?v=366f3a71"></script>
 <script src="../web-ads.js?v=c2420f14"></script>
 <script>
 (function () {
@@ -772,6 +773,7 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
   // (not window.KQPlay: that is games/kq-play.js, which then would not start: no league / Champions points)
   window.KQQuizTest = { buildPaper, loadPool, catKind, jump: (i) => { if (playing) { playing.i = i; renderQ(); } } };   // for checks
   function startPaper(level, cat, paper) {
+    if (window.KQShare && KQShare.friend(level + '.' + cat + '.' + paper) != null) { startPaperNow(level, cat, paper); return; }   // a friend's challenge is free to play
     if (window.KQ && KQ.gate) KQ.gate('quiz', cat, () => startPaperNow(level, cat, paper), () => { if (history.length > 1) history.back(); });
     else startPaperNow(level, cat, paper);
   }
@@ -1248,12 +1250,14 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     // after the last paper of a topic, "Next quiz" moves on to the next topic for this class
     const cats = (typeof quizCategoriesFor === 'function' ? quizCategoriesFor(P.level) : []), ci = cats.findIndex((c) => c.id === P.cat);
     const nextCat = ci !== -1 && cats.length > 1 ? cats[(ci + 1) % cats.length] : null;
+    const chKey = P.level + '.' + P.cat + '.' + P.paper;
     const title = stars === 3 ? 'Superstar!' : stars === 2 ? 'Great job!' : stars === 1 ? 'Good try!' : 'Keep practising!';
     let h = '<div class="screen on"><div class="result">' + owl('happy') +
       '<h2>' + title + '</h2><div class="stars3" id="st"><span>⭐</span><span>⭐</span><span>⭐</span></div>' +
       '<div class="score">' + correct + ' / ' + total + ' correct</div>' +
       '<div class="cheer">' + esc(cheerLine(correct, total)) + '</div>' +
-      '<div class="btns">' + (correct / total >= 0.8 && window.KQPlay && KQPlay.certificate ? '<button class="btn" id="cert" style="background:linear-gradient(135deg,#f59e0b,#ec4899)">🎓 Get your certificate</button>' : '') + (P.paper < n ? '<button class="btn" id="nextP">Next quiz ▶</button>' : nextCat ? '<button class="btn" id="nextC">Next quiz: ' + esc(nextCat.title) + ' ▶</button>' : '') +
+      (window.KQShare ? KQShare.versus(chKey, correct) : '') +
+      '<div class="btns">' + (window.KQShare && KQShare.on() ? '<button class="btn" id="chal" style="color:#fff!important;background:linear-gradient(135deg,#7c3aed,#ec4899)"><span>⚔️ </span><span>' + (KQShare.friend(chKey) != null ? 'Challenge back' : 'Challenge a friend') + '</span></button>' : '') + (correct / total >= 0.8 && window.KQPlay && KQPlay.certificate ? '<button class="btn" id="cert" style="background:linear-gradient(135deg,#f59e0b,#ec4899)">🎓 Get your certificate</button>' : '') + (P.paper < n ? '<button class="btn" id="nextP">Next quiz ▶</button>' : nextCat ? '<button class="btn" id="nextC">Next quiz: ' + esc(nextCat.title) + ' ▶</button>' : '') +
       '<div class="row2"><button class="btn alt" id="again">↻ Play again</button><button class="btn alt" id="seeAns">📖 See answers</button></div>' +
       '<div class="row2"><button class="btn alt" id="papers">📄 Papers</button></div>' +
       '<div class="row2"><button class="btn alt" id="topics">📚 Topics</button><button class="btn alt" id="board">🏆 Leaderboard</button></div></div></div>' +
@@ -1268,6 +1272,10 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     const ce = document.getElementById('cert'); if (ce) ce.onclick = () => {
       const c = (typeof getCatInfo === 'function' && getCatInfo(P.cat)) || { title: 'Quiz', icon: '🏆' };
       KQPlay.certificate({ icon: c.icon || '🏆', heading: 'Certificate of Achievement', title: c.title + ' Star', line: 'Scored ' + correct + ' out of ' + total + ' (' + Math.round(correct / total * 100) + '%) · ' + classLabel(P.level), text: 'A ' + c.title + ' star on Kids Quiz: ' + correct + '/' + total + '! 🎉' });
+    };
+    const cb = document.getElementById('chal'); if (cb) cb.onclick = () => {
+      const c = getCatInfo(P.cat) || { title: 'Quiz' };
+      KQShare.quiz({ level: P.level, cat: P.cat, paper: P.paper, score: correct, total, title: c.title, cls: classLabel(P.level), stars });
     };
     const nc = document.getElementById('nextC'); if (nc) nc.onclick = () => go('#/c/' + P.level + '/' + encodeURIComponent(nextCat.id));
     document.getElementById('again').onclick = () => { playing = null; route(); };

@@ -426,11 +426,11 @@ function kqOpenExternal(url) {
 
 /* Share the app. Started only by a grown-up (behind the parent gate) through
    the phone's own share sheet — nothing is sent automatically, no contacts
-   are read and there are no referral rewards. */
-const KQ_SHARE_TEXT = 'Looking for fun educational games for children? Discover Kids Quiz & Game! ' +
-  'Explore fun quizzes, learning activities and brain challenges.\n\nDownload here:\n' + KQ_LINKS.play;
+   are read and there are no rewards. The link shows in Play Console as "share". */
+const KQ_SHARE_LINK = 'https://mayankkhandelwal1991.github.io/kidsQuiz/app/?s=share&m=app&p=home';
+const KQ_SHARE_TEXT = '🎮 Kids Quiz: free quizzes, games, stories and rhymes for LKG to Class 5.\n\nGet it here 👇\n' + KQ_SHARE_LINK;
 async function shareApp() {
-  const playStoreLink = KQ_LINKS.play, shareText = KQ_SHARE_TEXT;
+  const playStoreLink = KQ_SHARE_LINK, shareText = KQ_SHARE_TEXT;
   try { if (window.KQEvents) KQEvents.log('share_tapped', 'share-app'); } catch (e) {}
   if (typeof Android !== "undefined" && Android.shareText) { Android.shareText(shareText); return; }      // native Android share sheet
   if (typeof Android !== "undefined" && Android.shareAppContent) { Android.shareAppContent('Kids Quiz', shareText); return; }
@@ -661,12 +661,12 @@ function kqOpenParents() {
       btn('sound', muted ? '🔇' : '🔊', 'Sounds: ' + (muted ? 'off' : 'on'), 'Tap to turn ' + (muted ? 'on' : 'off'), '#e0f2fe') +
       (window.KQPush && KQPush.inApp() ? btn('push', KQPush.off() ? '🔕' : '🔔', 'Notifications: ' + (KQPush.off() ? 'off' : 'on'), 'News, reminders and the weekly report. Tap to turn ' + (KQPush.off() ? 'on' : 'off'), '#fef9c3') : '') +
       btn('friends', kqFriendsOff() ? '🚫' : '👫', 'Play with friends: ' + (kqFriendsOff() ? 'off' : 'on'), 'Online games with friends (no chat). Tap to turn ' + (kqFriendsOff() ? 'on' : 'off') + ' for this child', '#e0f2fe') +
-      (window.KQRef ? btn('invite', '🎁', 'Invite a family', 'Both families get bonus coins · or enter a code', '#fef3c7') : '') +
+      (window.KQRef ? btn('invite', '🎁', 'Invite a family', 'One tap: send the link to another family on WhatsApp', '#fef3c7') : '') +
       (window.KQTour ? btn('tour', '🧭', 'App tour', 'Switch child, Teacher mode, classes and more', '#ede9fe') : '') +
       (window.KQOnboard && KQOnboard.promise ? btn('promise', '🤝', 'Our promise to parents', 'No chat, no real money, child-safe ads', '#f0fdf4') : '') +
       btn('privacy', '🔒', 'Privacy policy', 'What we collect and why', '#f3f4f6') +
       '<div style="margin-top:14px;background:#f0fdf4;border-radius:18px;padding:12px 14px;font-size:14px;font-weight:600;color:#166534;line-height:1.4">' +
-      '✅ Made for children: no chat with strangers, leagues show first names only.<br>✅ Ads are child-safe (rated G) and never personalised.<br>✅ Sharing and links to other apps are only here, for grown-ups.</div></div>';
+      '✅ Made for children: no chat with strangers, leagues show first names only.<br>✅ Ads are child-safe (rated G) and never personalised.<br>✅ Sharing and links to other apps always ask a grown-up first.</div></div>';
     document.body.appendChild(w);
     w.addEventListener('click', (e) => {
       const b = e.target.closest('[data-a]'); if (!b) { if (e.target === w) w.remove(); return; }

@@ -7,7 +7,7 @@
  * -----------------------------------------------------------------------
  */
 
-import { NetworkManager } from './network.js?v=6ce85d68';
+import { NetworkManager } from './network.js?v=024b421f';
 import { UIManager } from './ui.js';
 import { generateRoomCode, sanitizeNickname, SoundManager } from './utils.js';
 import { computeBotMove } from './bot.js';
@@ -198,6 +198,7 @@ export class Game {
     this.ui.showWaitingCountdown(this._matchmakingSecondsLeft);
 
     this._matchmakingCountdownInterval = setInterval(() => {
+      if (window.kqInvited) { this.ui.showWaitingFriend(); return; }   // a friend was invited: no Computer
       this._matchmakingSecondsLeft -= 1;
       if (this._matchmakingSecondsLeft <= 0) {
         this._stopMatchmakingCountdown();

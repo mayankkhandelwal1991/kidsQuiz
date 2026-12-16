@@ -343,6 +343,8 @@
   function show(kind, opts) {
     opts = opts || {};
     kind = LIST[kind] ? kind : 'over';
+    if (kind === 'lose') window.kqSadAt = Date.now();
+    if (kind === 'win') window.kqHappyAt = Date.now();   // the rating question waits for a happy moment (kq-leaderboard.js)
     var name = opts.anim && A[opts.anim] ? opts.anim : choose(kind);
     if (!document.body) return name;
     css();

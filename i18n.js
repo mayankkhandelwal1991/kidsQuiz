@@ -16,10 +16,10 @@
   var KEY = 'kq_dev_lang';
   // code: [own name, speech code, file]
   var L = {
-    en: ['English', 'en-US', 'i18n/en.js?v=fb94857d'], hi: ['हिंदी', 'hi-IN', 'i18n/hi.js?v=1e16def2'], mr: ['मराठी', 'mr-IN', 'i18n/mr.js?v=5b4f4056'], bn: ['বাংলা', 'bn-IN', 'i18n/bn.js?v=9947e72d'],
-    ta: ['தமிழ்', 'ta-IN', 'i18n/ta.js?v=c129dc8d'], te: ['తెలుగు', 'te-IN', 'i18n/te.js?v=df336c3c'], gu: ['ગુજરાતી', 'gu-IN', 'i18n/gu.js?v=6f9da117'], kn: ['ಕನ್ನಡ', 'kn-IN', 'i18n/kn.js?v=cd519b2d'],
-    es: ['Español', 'es-MX', 'i18n/es.js?v=d11c1b6b'], pt: ['Português', 'pt-BR', 'i18n/pt.js?v=88e7837d'], id: ['Bahasa Indonesia', 'id-ID', 'i18n/id.js?v=d506d0c4'], fil: ['Filipino', 'fil-PH', 'i18n/fil.js?v=55cce51b'],
-    ru: ['Русский', 'ru-RU', 'i18n/ru.js?v=aafe872f'], tr: ['Türkçe', 'tr-TR', 'i18n/tr.js?v=24ad8c1a'], vi: ['Tiếng Việt', 'vi-VN', 'i18n/vi.js?v=f08e036d']
+    en: ['English', 'en-US', 'i18n/en.js?v=fb94857d'], hi: ['हिंदी', 'hi-IN', 'i18n/hi.js?v=d1bb45d1'], mr: ['मराठी', 'mr-IN', 'i18n/mr.js?v=96c472a6'], bn: ['বাংলা', 'bn-IN', 'i18n/bn.js?v=ce15d1e3'],
+    ta: ['தமிழ்', 'ta-IN', 'i18n/ta.js?v=b1cd3994'], te: ['తెలుగు', 'te-IN', 'i18n/te.js?v=ef4d03ae'], gu: ['ગુજરાતી', 'gu-IN', 'i18n/gu.js?v=e8b2abdd'], kn: ['ಕನ್ನಡ', 'kn-IN', 'i18n/kn.js?v=c75c7074'],
+    es: ['Español', 'es-MX', 'i18n/es.js?v=8f3a2065'], pt: ['Português', 'pt-BR', 'i18n/pt.js?v=b8b8662c'], id: ['Bahasa Indonesia', 'id-ID', 'i18n/id.js?v=ecb128e6'], fil: ['Filipino', 'fil-PH', 'i18n/fil.js?v=6c58eda9'],
+    ru: ['Русский', 'ru-RU', 'i18n/ru.js?v=3eef46ea'], tr: ['Türkçe', 'tr-TR', 'i18n/tr.js?v=184f270e'], vi: ['Tiếng Việt', 'vi-VN', 'i18n/vi.js?v=d61eee94']
   };
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function keep(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -73,12 +73,12 @@
 
   /* ---- the page ---- */
   var path = location.pathname.replace(/\/$/, '/index.html');
-  var MENU = /\/(quiz-home|leaderboard|fun|teacher)\.html$|\/(games|multiplayer|activities)\/index\.html$/;
+  var MENU = /\/(quiz-home|leaderboard|fun|teacher)\.html$|\/(games|multiplayer|activities|c)\/index\.html$/;
   var STRICT = !MENU.test(path);
   // never touched: question and answer text, story pages, players' names, code typed by a child
   var OFF = 'script,style,noscript,textarea,code,[translate="no"],.opts,.opt,.spool,.kqa-opts,.kqa-opt,.question-card,.reader,.q h3,.nm-user,.pname,#currentUserDisplay,.kq-keep';
   // single words are safe here: the names of topics and story shelves
-  var TILES = '.gate-or,.kcard,.tab,.info small,.ccard,.kqa-tile,.chip,.chips,.kqa-chips,h1,h2,.kqa-bar';
+  var TILES = '.gate-or,.kcard,.tab,.info small,.ccard,.kqa-tile,.chip,.chips,.kqa-chips,h1,h2,.kqa-bar,.kq-vs';
   function doText(n) {
     var p = n.parentElement; if (!p || p.closest(OFF)) return;
     var v = tr(n.data, STRICT && !p.closest(TILES)); if (v != null && v !== n.data) n.data = v;

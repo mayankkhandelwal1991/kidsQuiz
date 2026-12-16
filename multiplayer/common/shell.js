@@ -11,6 +11,7 @@
 
 import { loadSavedNickname, saveNickname, useKnownName } from './utils.js';
 import { keepFieldsVisible } from './keyboard.js';
+import { inviteFriend, waitingBar, friendLanding } from './invite.js';
 
 keepFieldsVisible();   // the phone keyboard must not cover the nickname / room code box
 
@@ -113,9 +114,11 @@ export class GameShell {
     // Coins (admin setting): pay to start, or watch a video; free when coins are off.
     const gameId = (location.pathname.split('/').filter(Boolean).slice(-2, -1)[0]) || 'multi';
     const paid = (fn) => { if (window.KQ && KQ.gate) KQ.gate('multi', gameId, fn); else fn(); };
+    let friendRoom = friendLanding(this.playBtn);   // a friend's link: Play joins their room (free)
     this.playBtn.addEventListener('click', () => {
       saveNickname(this.nicknameInput.value.trim());
       const name = this.nicknameInput.value;
+      if (friendRoom) { const code = friendRoom; friendRoom = ''; this.playBtn.textContent = 'Play'; onJoinCode(name, code); return; }
       paid(() => onPlay(name));
     });
     this.nicknameInput.addEventListener('keydown', (e) => {
@@ -180,21 +183,10 @@ export class GameShell {
     this.soundToggleBtn.classList.toggle('muted', !enabled);
   }
 
-  async shareRoom(roomCode) {
-    // keep the page's own settings (e.g. maths-duel ?g=<game>) so the friend opens the same game
-    const u = new URL(location.href); u.searchParams.set('room', roomCode); u.hash = '';
-    const url = u.toString();
-    const shareData = { title: this.gameTitle, text: `Join my room "${roomCode}"!`, url };
-    try {
-      if (navigator.share) {
-        await navigator.share(shareData);
-      } else {
-        await navigator.clipboard.writeText(url);
-        this.toast('Room link copied to clipboard!', 'success');
-      }
-    } catch (err) {
-      console.warn('Share failed', err);
-    }
+  // waiting: the second seat is free (the waiting bar is on the screen, or a family room says so)
+  shareRoom(roomCode, waiting) {
+    const lobby = document.getElementById('lobby-panel');   // group games: seats are free until the match starts
+    inviteFriend(this.gameTitle, roomCode, waiting || window.kqInvited || (lobby && !lobby.classList.contains('hidden')) || !this.waitingBar.classList.contains('hidden'));
   }
 
   toast(message, kind = 'info') {
@@ -209,10 +201,11 @@ export class GameShell {
     }, 3000);
   }
 
-  showWaitingCountdown(secondsLeft, opponentLabel = 'Computer') {
-    this.waitingBar.textContent = `No opponent yet — starting a match vs ${opponentLabel} in ${secondsLeft}s…`;
-    this.waitingBar.classList.remove('hidden');
+  showWaitingCountdown(secondsLeft) {
+    waitingBar(this.waitingBar, 'count', secondsLeft, () => this.shareRoomBtn.click());
   }
+
+  showWaitingFriend() { waitingBar(this.waitingBar, 'friend', 0, () => this.shareRoomBtn.click()); }
 
   hideWaitingCountdown() {
     this.waitingBar.classList.add('hidden');

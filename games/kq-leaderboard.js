@@ -109,15 +109,17 @@
   }
 
   // Languages (sticker.js loads it first on most pages)
-  if (!window.KQI18n && !document.querySelector('script[src*="i18n.js"]')) { loadScript(SELF_BASE + "../i18n.js?v=f0beb972").catch(function () {}); }
+  if (!window.KQI18n && !document.querySelector('script[src*="i18n.js"]')) { loadScript(SELF_BASE + "../i18n.js?v=ef65dca3").catch(function () {}); }
   // Load the shared sounds + animations module (sits next to this file).
   if (!window.KQFX) { loadScript(SELF_BASE + "kq-fx.js?v=b8f4adcc").catch(function () {}); }
   // End-of-game animations (win / game over / lose) — on every page, even ones with their own sounds.
-  if (!window.KQEnd) { loadScript(SELF_BASE + "kq-endfx.js?v=3d8b50aa").catch(function () {}); }
+  if (!window.KQEnd) { loadScript(SELF_BASE + "kq-endfx.js?v=3b917a2e").catch(function () {}); }
+  // ⚔️ Challenge a friend + sharing
+  if (!window.KQShare) { loadScript(SELF_BASE + "kq-share.js?v=366f3a71").catch(function () {}); }
   // Coins + achievements (switched on/off in the admin console)
   if (!window.KQCoins) { loadScript(SELF_BASE + "kq-coins.js?v=ad401c28").catch(function () {}); }
   // Fun zone: owl shop, daily gift, question of the day, learning path, leagues, weekly report
-  if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=ec6b20de").catch(function () {}); }
+  if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=e2f6c9af").catch(function () {}); }
   // Explorer passport: the first visit to each place in the app collects a stamp (explore.js)
   if (!window.KQExplore) { loadScript(SELF_BASE + "../explore.js?v=6a1f669d").catch(function () {}); }
   // Festival events: visiting one of the season's picks ticks it (events.js)
@@ -899,7 +901,7 @@
   function adBreak(reason, good) {
     if (reason !== "quit") { countFinish(); try { localStorage.setItem("kq_follow_n", String((parseInt(localStorage.getItem("kq_follow_n"), 10) || 0) + 1)); } catch (e) {} }   // follow-us.js
     // the rating sheet waits only when a full-screen ad REALLY showed at this finish
-    return adBreakAd(reason, function (adShown) { if (reason !== "quit") { try { maybeAskReview(adShown || good === false); } catch (e) {} } });
+    return adBreakAd(reason, function (adShown) { if (reason !== "quit") { try { maybeAskReview(adShown || good === false, good === true); } catch (e) {} } });
   }
   /* A finished story / rhyme / activity: counts towards the rating sheet, no ad. */
   function finished() { countFinish(); try { maybeAskReview(false); } catch (e) {} }
@@ -932,7 +934,7 @@
       var w = document.createElement("div"); w.id = "kqRateCard";
       w.style.cssText = 'position:fixed;inset:0;z-index:2147483640;background:rgba(15,10,40,.6);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Baloo 2",system-ui,sans-serif';
       w.innerHTML = '<div style="background:#fff;color:#1e1b4b;border-radius:26px;padding:18px;width:100%;max-width:340px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)">' +
-        '<div style="font-size:38px;letter-spacing:2px">⭐⭐⭐⭐⭐</div><h3 style="margin:6px 0 2px;font-size:22px">Rate Kids Quiz on Google Play</h3>' +
+        '<div style="display:inline-block;background:#ede9fe;color:#5b21b6;border-radius:999px;padding:4px 14px;font-weight:800">Please give this to a grown-up</div><div style="font-size:38px;letter-spacing:2px">⭐⭐⭐⭐⭐</div><h3 style="margin:6px 0 2px;font-size:22px">Rate Kids Quiz on Google Play</h3>' +
         '<p style="margin:4px 0 12px;color:#6b7280;font-weight:700">Your stars help other families find free learning for their children.</p>' +
         '<button type="button" data-r="go" style="width:100%;border:none;border-radius:18px;padding:12px;font:800 19px inherit;font-family:inherit;color:#fff;background:linear-gradient(135deg,#f59e0b,#f97316);box-shadow:0 5px 0 #c2410c;cursor:pointer">⭐ Rate now</button>' +
         '<button type="button" data-r="later" style="margin-top:10px;border:none;background:none;color:#6b7280;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;padding:8px">Maybe later</button></div>';
@@ -949,7 +951,13 @@
     } catch (e) {}
   }
   window.kqRateCard = rateCard;
-  function maybeAskReview(adShown) {
+  /* A happy moment: a good quiz score, a win (KQEnd 'win' / a certificate in the last seconds) or a
+     play streak of 3 days or more. A parent asked then is glad to rate; never after a lost game. */
+  function happyNow() {
+    if (window.kqHappyAt && Date.now() - window.kqHappyAt < 15000) return true;
+    try { return ((KQCoins.wallet().stats || {}).streak || 0) >= 3 && !(window.kqSadAt && Date.now() - window.kqSadAt < 15000); } catch (e) { return false; }
+  }
+  function maybeAskReview(adShown, good) {
     if (typeof Android === "undefined" || !Android || typeof Android.requestReview !== "function") return;
     var r = (APP_CFG && APP_CFG.rating) || {};
     if (r.enabled === false) return;
@@ -964,7 +972,8 @@
     // still here (leaving the page cancels it, and the next finish tries again)
     setTimeout(function () {
       reviewPending = false;
-      if (document.hidden) return;
+      if (document.hidden || document.getElementById("kqGateBox")) return;
+      if (!good && !happyNow()) return;   // not now: the next finish tries again
       localStorage.setItem("kq_review_n", 0);
       localStorage.setItem("kq_review_last", Date.now());
       logEvent("review_asked");

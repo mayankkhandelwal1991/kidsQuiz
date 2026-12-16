@@ -43,6 +43,7 @@ const DISTANCE_SEND_MS = 90;
 const db = firebase.database();
 const gameRoomsBase = db.ref(`games/${GAME_ID}/rooms`);
 const lobbyRef = db.ref(`games/${GAME_ID}/lobby/waitingRoom`);
+window.kqLeaveLobby = (code) => lobbyRef.transaction((cur) => (cur === code ? null : cur));   // invited a friend: no stranger in this room (invite.js)
 const shell = new GameShell({ gameTitle: 'Red Light, Green Light' });
 const sounds = new SoundManager();
 
@@ -465,6 +466,7 @@ function handleMatchmakingCountdown(room) {
   matchmakingSecondsLeft = (window.kqBotWaitSeconds ? kqBotWaitSeconds() : MATCH_WAIT_SECONDS);   // admin: App settings -> Multiplayer
   shell.showWaitingCountdown(matchmakingSecondsLeft);
   matchmakingInterval = setInterval(() => {
+    if (window.kqInvited) { shell.showWaitingFriend(); return; }   // a friend was invited: no Computer
     matchmakingSecondsLeft -= 1;
     if (matchmakingSecondsLeft <= 0) {
       stopMatchmakingCountdown();

@@ -24,11 +24,14 @@
  * up "waiting" or both create separate rooms — exactly one room gets
  * created and the other player is paired into it.
  */
+import { presence } from './invite.js';
+
 export class QuickMatch {
   constructor(db, gameId) {
     this.db = db;
     this.gameId = gameId;
     this.lobbyRef = db.ref(`games/${gameId}/lobby/waitingRoom`);
+    window.kqLeaveLobby = (code) => this.clearIfMatches(code);   // invited a friend: no stranger in this room (invite.js)
   }
 
   roomRef(code) {
@@ -107,7 +110,7 @@ export async function claimSeat(playersRef, seatNames, playerId, nickname) {
 
 /** Presence + disconnect cleanup: remove our player node the instant the connection drops. */
 export function setupPresence(selfRef) {
-  selfRef.onDisconnect().remove();
+  presence(selfRef);   // keeps the seat while an invited friend is on the way
 }
 
 /** Watch Firebase's built-in connection state (used for "reconnecting…" toasts). */

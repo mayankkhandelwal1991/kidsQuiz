@@ -7,6 +7,7 @@
  * -----------------------------------------------------------------------
  */
 
+import { inviteFriend, waitingBar, friendLanding } from '../../common/invite.js';
 import { loadSavedNickname, saveNickname, useKnownName } from '../../common/utils.js';
 import { keepFieldsVisible } from '../../common/keyboard.js';
 
@@ -109,7 +110,12 @@ export class UIManager {
   }
 
   bindLandingActions({ onPlay, onJoinCode }) {
-    this.playBtn.addEventListener('click', () => { saveNickname(this.nicknameInput.value.trim()); onPlay(this.nicknameInput.value); });
+    let friendRoom = friendLanding(this.playBtn);   // a friend's link: Play joins their room
+    this.playBtn.addEventListener('click', () => {
+      saveNickname(this.nicknameInput.value.trim());
+      if (friendRoom) { const code = friendRoom; friendRoom = ''; this.playBtn.textContent = 'Play'; onJoinCode(this.nicknameInput.value, code); return; }
+      onPlay(this.nicknameInput.value);
+    });
     this.nicknameInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') this.playBtn.click();
     });
@@ -170,26 +176,16 @@ export class UIManager {
     this.soundToggleBtn.classList.toggle('muted', !enabled);
   }
 
-  async shareRoom(roomCode) {
-    const url = `${location.origin}${location.pathname}?room=${roomCode}`;
-    const shareData = { title: 'Tic-Tac-Toe Arena', text: `Join my room "${roomCode}"!`, url };
-    try {
-      if (navigator.share) {
-        await navigator.share(shareData);
-      } else {
-        await navigator.clipboard.writeText(url);
-        this.toast('Room link copied to clipboard!', 'success');
-      }
-    } catch (err) {
-      console.warn('Share failed', err);
-    }
+  shareRoom(roomCode) {
+    inviteFriend('Tic-Tac-Toe', roomCode, window.kqInvited || !this.waitingBar.classList.contains('hidden'));
   }
 
   /** Show the "waiting for opponent, starting vs Computer in Ns" countdown line. */
   showWaitingCountdown(secondsLeft) {
-    this.waitingBar.textContent = `No opponent yet — starting a match vs Computer in ${secondsLeft}s…`;
-    this.waitingBar.classList.remove('hidden');
+    waitingBar(this.waitingBar, 'count', secondsLeft, () => this.shareRoomBtn.click());
   }
+
+  showWaitingFriend() { waitingBar(this.waitingBar, 'friend', 0, () => this.shareRoomBtn.click()); }
 
   hideWaitingCountdown() {
     this.waitingBar.classList.add('hidden');

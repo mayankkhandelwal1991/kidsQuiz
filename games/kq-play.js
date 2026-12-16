@@ -578,6 +578,7 @@
   }
   /* o = { icon, title, line, date, heading?, text? } -> picture + share */
   function certificate(o) {
+    window.kqHappyAt = Date.now();
     var name = ((user() || {}).name || firstName()).slice(0, 28);
     var s = sheet({ icon: '🎓', title: 'Certificate', sub: 'Share it with family!', c1: '#8b5cf6', c2: '#ec4899' });
     s.body.innerHTML = '<p class="kqp-note">Making your certificate…</p>';
@@ -601,7 +602,7 @@
       ctx.fillStyle = '#4338ca'; ctx.font = '800 34px ' + F; ctx.textAlign = 'left'; ctx.fillText('Kids Quiz', W0 / 2 - 165, 773);
       ctx.fillStyle = '#9ca3af'; ctx.font = '600 16px ' + F; ctx.textAlign = 'right'; ctx.fillText('Emoji graphics by Twemoji, CC-BY 4.0', W0 - 70, H0 - 66);
       var url = cv.toDataURL('image/png');
-      var text = (o.text || (name + ' earned "' + o.title + '" in Kids Quiz! 🎉')) + '\nhttps://play.google.com/store/apps/details?id=com.mk.kidsquiz';
+      var text = (o.text || (name + ' earned "' + o.title + '" in Kids Quiz! 🎉')) + '\n' + (window.KQShare ? KQShare.appLink('certificate', 'cert') : 'https://play.google.com/store/apps/details?id=com.mk.kidsquiz');
       s.body.innerHTML = '<div class="kqp-cert"><img src="' + url + '" alt="Certificate"></div><div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">' +
         '<button type="button" class="kqp-btn" id="kqpCertShare">📤 Grown-up: share</button><a class="kqp-btn alt" id="kqpCertSave" href="' + url + '" download="kids-quiz-certificate.png" style="text-decoration:none">⬇️ Save</a></div>';
       document.getElementById('kqpCertShare').onclick = function () { if (typeof kqParentGate === 'function') kqParentGate(shareNow); else shareNow(); };

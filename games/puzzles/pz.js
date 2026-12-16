@@ -25,7 +25,7 @@
 (function () {
   'use strict';
   // 🎨 Sticker look (sticker.js loads sticker.css and the Fredoka font)
-  try { if (!window.Sticker && !document.querySelector('script[src*="sticker.js"]')) { var stk = document.createElement('script'); stk.src = (document.currentScript ? document.currentScript.src.replace(/games\/puzzles\/pz\.js[^/]*$/, '') : '../../') + 'sticker.js?v=6baaa4e2'; document.head.appendChild(stk); } } catch (e) {}
+  try { if (!window.Sticker && !document.querySelector('script[src*="sticker.js"]')) { var stk = document.createElement('script'); stk.src = (document.currentScript ? document.currentScript.src.replace(/games\/puzzles\/pz\.js[^/]*$/, '') : '../../') + 'sticker.js?v=e7ba285d'; document.head.appendChild(stk); } } catch (e) {}
   var CLASSES = ['LKG', 'UKG', 'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5'];
   var TYPE_FROM = 4;   // from Class 3 the answer is typed, not picked (Hint shows the choices)
   var MAX_TRIES = 3;   // wrong typed answers before the answer is shown
@@ -293,7 +293,9 @@
       '<div class="pz-card pz-end"><div class="pz-bigstars">' + '★★★'.slice(0, stars) + '<s>' + '★★★'.slice(stars) + '</s></div>' +
       '<h2>Level ' + level + ' done!</h2><p>' + (mistakes ? mistakes + ' wrong ' + (mistakes === 1 ? 'try' : 'tries') + (stars < 3 ? ' — play again for 3 stars!' : '') : 'No mistakes — perfect!') + '</p>' +
       (last ? '<p><b>🏆 You finished every level for ' + esc(CLASSES[cls]) + '!</b>' + (cls < 6 ? ' Try ' + esc(CLASSES[cls + 1]) + ' next.' : '') + '</p>' : '') +
-      '<div class="pz-row">' + (last ? '' : '<button class="pz-btn" id="pzNextLv">Level ' + (level + 1) + ' ›</button>') + '<button class="pz-btn ghost" id="pzAgain">↻ Again</button><button class="pz-btn ghost" id="pzLevels">Levels</button></div></div>';
+      '<div class="pz-row">' + (last ? '' : '<button class="pz-btn" id="pzNextLv">Level ' + (level + 1) + ' ›</button>') + '<button class="pz-btn ghost" id="pzAgain">↻ Again</button><button class="pz-btn ghost" id="pzLevels">Levels</button></div>' +
+      (window.KQShare && KQShare.on() ? '<button class="pz-btn" id="pzShare" style="color:#fff!important;width:100%;margin-top:10px;background:linear-gradient(135deg,#7c3aed,#ec4899)"><span>⚔️ </span><span>Challenge a friend</span></button>' : '') + '</div>';
+    if ($('pzShare')) $('pzShare').onclick = function () { KQShare.game({ title: CFG.title, sub: 'Level ' + level, stars: stars }); };
     if (cls <= 1) say('Level ' + level + ' done! ' + stars + ' stars!');
     try { if (window.Sticker) Sticker.confetti(stars * 18); } catch (e) {}
     try { if (typeof window.onGameComplete === 'function') window.onGameComplete(total); } catch (e) {}

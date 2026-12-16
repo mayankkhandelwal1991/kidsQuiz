@@ -342,6 +342,7 @@ function handleMatchmakingCountdown(room) {
   matchmakingSecondsLeft = (window.kqBotWaitSeconds ? kqBotWaitSeconds() : MATCH_WAIT_SECONDS);   // admin: App settings -> Multiplayer
   shell.showWaitingCountdown(matchmakingSecondsLeft);
   matchmakingInterval = setInterval(() => {
+    if (window.kqInvited) { shell.showWaitingFriend(); return; }   // a friend was invited: no Computer
     matchmakingSecondsLeft -= 1;
     if (matchmakingSecondsLeft <= 0) {
       stopMatchmakingCountdown();

@@ -2,6 +2,7 @@
 
 Send the picture first, with the message as its caption. Change the words in [brackets].
 Each link has its own name, so Play Console shows which message brought installs (source "whatsapp", medium "kit").
+The worksheets messages at the end are different: they open the worksheets page, and installs from a sheet's QR code show as source "worksheet".
 
 ---
 
@@ -142,3 +143,41 @@ Quiz में लगभग 5 मिनट लगेंगे। कृपया
 ```
 नमस्ते [नाम] जी, क्या आप अपनी class के साथ Kids Quiz आज़मा पाए? कहीं परेशानी आई हो तो बताइए, मैं मदद कर दूँगा/दूँगी। 5 मिनट का एक quiz भी हमारे लिए बहुत काम का होगा 🙏
 ```
+
+---
+
+## FREE WORKSHEETS · English and हिंदी · attach: one class's PDF from the `worksheets/` folder
+
+For one class's group, add the class to the end of the link (`#lkg`, `#ukg`, `#class-1` to `#class-5`) and name the class in the first line.
+
+### 1. English
+```
+📝 *Free worksheets for LKG to Class 5*
+
+Maths, English, Hindi and EVS practice for your child. Download the PDF and print it at home.
+
+✅ 5 sheets for each class
+✅ Answers included from UKG to Class 5
+✅ Free, no sign-up
+
+👉 https://mayankkhandelwal1991.github.io/kidsQuiz/worksheets/
+
+Please share with other parents 🙏
+```
+For teachers, change the last line to: You can print these for your class 🙏
+
+### 2. हिंदी
+```
+📝 *LKG से Class 5 तक की फ्री वर्कशीट*
+
+बच्चों के लिए Maths, English, हिंदी और EVS की प्रैक्टिस। PDF डाउनलोड करें और घर पर प्रिंट करें।
+
+✅ हर क्लास की 5 शीट
+✅ UKG से Class 5 तक जवाब भी साथ में
+✅ बिल्कुल फ्री, साइन-अप की ज़रूरत नहीं
+
+👉 https://mayankkhandelwal1991.github.io/kidsQuiz/worksheets/
+
+दूसरे पेरेंट्स के साथ भी शेयर करें 🙏
+```
+Teachers के लिए आख़िरी लाइन: आप इन्हें अपनी क्लास के लिए प्रिंट कर सकते हैं 🙏

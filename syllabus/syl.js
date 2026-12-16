@@ -60,6 +60,7 @@
       { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'General syllabus · reading and grammar', f: 'data/c4-english.js?v=0957406e' },
       { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'General syllabus · CBSE Class 4 topics', f: 'data/c4-evs.js?v=b4ba8c7f' },
       { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'General syllabus · Class 4 science topics', f: 'data/c4-science.js?v=5702228b' },
+      { id: 'social', t: 'Social Studies', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'General syllabus · India, its people and government', f: 'data/c4-social.js?v=1cd6e00a' },
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'सामान्य पाठ्यक्रम · पाठ और व्याकरण', lang: 'hi-IN', f: 'data/c4-hindi.js?v=a8018481' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer skills', f: 'data/c4-computer.js?v=e4816e3a' }
     ],
@@ -68,6 +69,7 @@
       { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'General syllabus · reading and grammar', f: 'data/c5-english.js?v=adbdd3a6' },
       { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'General syllabus · science and social studies', f: 'data/c5-evs.js?v=81fa5004' },
       { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'General syllabus · Class 5 science topics', f: 'data/c5-science.js?v=3cfc014c' },
+      { id: 'social', t: 'Social Studies', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'General syllabus · the world, history and government', f: 'data/c5-social.js?v=2da60740' },
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'सामान्य पाठ्यक्रम · पाठ और व्याकरण', lang: 'hi-IN', f: 'data/c5-hindi.js?v=3547fe6a' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer skills', f: 'data/c5-computer.js?v=84fa0542' }
     ]

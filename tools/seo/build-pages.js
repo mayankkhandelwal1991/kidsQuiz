@@ -31,7 +31,7 @@ const CLASSES = [
 const WS = { lkg: '7 A4 sheets: tracing, counting, letters, shapes, Hindi and My World', ukg: '6 A4 sheets with answers: counting, numbers, English words, Hindi letters and My World',
   'class-1': '6 A4 sheets with answers: Maths, English, EVS, Hindi and Computer', 'class-2': '7 A4 sheets with answers: Maths, English, EVS, Science, Hindi and Computer', 'class-3': '6 A4 sheets with answers: Maths, English, EVS, Hindi and Computer',
   'class-4': '7 A4 sheets with answers: Maths, English, EVS, Science, Hindi and Computer', 'class-5': '7 A4 sheets with answers: Maths, English, Science, EVS, Hindi and Computer' };
-const SUBJ_EN = { maths: 'Maths', english: 'English', grammar: 'English Grammar', evs: 'EVS', science: 'Science', hindi: 'Hindi', vyakaran: 'Hindi Grammar (Vyakaran)', computer: 'Computer' };
+const SUBJ_EN = { maths: 'Maths', english: 'English', grammar: 'English Grammar', evs: 'EVS', science: 'Science', social: 'Social Studies', hindi: 'Hindi', vyakaran: 'Hindi Grammar (Vyakaran)', computer: 'Computer' };
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const plain = (s) => String(s).replace(/<[^>]*>/g, ' ').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
 

@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- The 4 WhatsApp pictures (1080x1350). Remake: python3 PlayStoreThings/whatsapp-kit/make.py -->
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;width:1080px;height:1350px;overflow:hidden;position:relative;font-family:'Baloo 2',sans-serif;color:#fff;text-align:center}
+.parents{background:linear-gradient(160deg,#7c3aed,#ec4899 60%,#f59e0b)}.teachers{background:linear-gradient(160deg,#0ea5e9,#0f9d63)}
+.top{display:flex;align-items:center;justify-content:center;gap:20px;padding-top:40px;font-weight:800;font-size:40px}.top img{width:96px;border-radius:24px}
+h1{font-size:82px;line-height:1.1;margin:22px 50px 0;font-weight:800}.hi h1{font-size:76px;line-height:1.22}
+.sub{font-size:38px;font-weight:700;margin:8px 60px 0;line-height:1.25}
+.ph{position:absolute;bottom:130px;width:440px;height:725px;border:14px solid #111827;border-bottom:0;border-radius:56px 56px 0 0;background-color:#fff;background-repeat:no-repeat;overflow:hidden}
+.l{left:70px}.r{right:70px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:130px;background:#fff;color:#1e1b4b;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800}
+.steps{position:absolute;left:50px;bottom:230px;width:520px;display:flex;flex-direction:column;gap:20px}
+.st{background:#fff;color:#1e1b4b;border-radius:32px;padding:20px 24px;display:flex;gap:20px;align-items:center;text-align:left;font-size:36px;font-weight:800;line-height:1.2;min-height:138px}
+.st i{flex:0 0 66px;height:66px;border-radius:50%;background:#f97316;color:#fff;font-style:normal;display:grid;place-items:center;font-size:40px}
+.teachers .r{right:50px;width:430px;height:725px}
+</style></head><body><script>
+const [who,l]=location.hash.slice(1).split('-'),hi=l==='hi',D=hi?'Hindi':'Default';
+const shot=(f,c)=>`<div class="ph ${c}" style="background-image:url('../${D}/screenshots/${f}.png');background-size:686px auto;background-position:-139px -396px"></div>`;
+const T={
+ 'parents-en':['Make screen time<br>learning time','Quizzes, stories, rhymes and 90 games<br>LKG to Class 5 · English and Hindi'],
+ 'parents-hi':['मोबाइल के समय में<br>पढ़ाई भी, मज़ा भी','Quiz, कहानियाँ, कविताएँ और 90 गेम<br>LKG से Class 5 · हिंदी और English'],
+ 'teachers-en':['Give your class a quiz<br>in 2 minutes','Homework quizzes and stories · LKG to Class 5',['Make a class code','Share it in the parents’ group','See who finished and every score']],
+ 'teachers-hi':['अपनी class को quiz दें<br>सिर्फ़ 2 मिनट में','Homework के लिए quiz और कहानियाँ · LKG से Class 5',['Class code बनाइए','Parents के group में भेजिए','देखिए किसने पूरा किया और कितने अंक आए']]}[who+'-'+l];
+document.body.className=who+(hi?' hi':'');
+document.body.innerHTML=`<div class="top"><img src="../../images/app-logo.png">Kids Quiz</div><h1>${T[0]}</h1><div class="sub">${T[1]}</div>`+
+ (who==='parents'?shot('01-syllabus','l')+shot('03-stories','r'):`<div class="steps">${T[2].map((s,i)=>`<div class="st"><i>${i+1}</i><span>${s}</span></div>`).join('')}</div>`+shot('04-draw-and-match','r'))+
+ `<div class="foot">${hi?'मुफ़्त ऐप · message में दिया link खोलें':'Free app · tap the link in the message'} 👇</div>`;
+</script></body></html>

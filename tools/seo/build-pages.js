@@ -27,7 +27,7 @@ const CLASSES = [
   { lv: 4, slug: 'class-4', name: 'Class 4', age: '8–9', long: 'Class 4' },
   { lv: 5, slug: 'class-5', name: 'Class 5', age: '9–10', long: 'Class 5' },
 ];
-const SUBJ_EN = { maths: 'Maths', english: 'English', grammar: 'English Grammar', evs: 'EVS', hindi: 'Hindi', vyakaran: 'Hindi Grammar (Vyakaran)', computer: 'Computer' };
+const SUBJ_EN = { maths: 'Maths', english: 'English', grammar: 'English Grammar', evs: 'EVS', science: 'Science', hindi: 'Hindi', vyakaran: 'Hindi Grammar (Vyakaran)', computer: 'Computer' };
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const plain = (s) => String(s).replace(/<[^>]*>/g, ' ').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
 

@@ -146,9 +146,9 @@ Quiz में लगभग 5 मिनट लगेंगे। कृपया
 
 ---
 
-## FREE WORKSHEETS · English and हिंदी · attach: one class's PDF from the `worksheets/` folder
+## FREE WORKSHEETS · English and हिंदी · pictures: worksheets-en.jpg, worksheets-hi.jpg
 
-For one class's group, add the class to the end of the link (`#lkg`, `#ukg`, `#class-1` to `#class-5`) and name the class in the first line.
+For one class's group, add the class to the end of the link (`#lkg`, `#ukg`, `#class-1` to `#class-5`) and name the class in the first line. You can also send that class's PDF from the `worksheets/` folder after the picture.
 
 ### 1. English
 ```

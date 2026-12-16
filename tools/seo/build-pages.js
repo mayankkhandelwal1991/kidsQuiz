@@ -57,6 +57,11 @@ header.top a{color:#fff}header.top a.web{color:#1e1b4b}h1{font-size:clamp(24px,5
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{background:#ede9fe;color:#4c1d95;border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:600}
 .muted{color:#6b7280;font-size:14px}nav.crumb{font-size:14px;margin-bottom:6px}footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:#6b7280;font-size:14px}`;
 
+// Google ads (paused inside the Android app). String.raw keeps the \) as it is.
+const ADS = String.raw`<script>(function(){var a=false;try{a=(typeof Android!=='undefined'&&!!Android)||/; wv\)/.test(navigator.userAgent||'');}catch(e){}if(a){window.adsbygoogle=window.adsbygoogle||[];window.adsbygoogle.pauseAdRequests=1;}})();</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6850862418034067"
+     crossorigin="anonymous"></script>`;
+
 function page({ title, desc, canon, h1, sub, body, crumbs, ld }) {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -72,6 +77,7 @@ function page({ title, desc, canon, h1, sub, body, crumbs, ld }) {
 <link rel="icon" href="../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml">
 <style>${CSS}</style>
 ${ld ? [].concat(ld).map((x) => '<script type="application/ld+json">' + JSON.stringify(x) + '</script>').join('\n') : ''}
+${ADS}
 </head>
 <body>
 <header class="top"><nav class="crumb">${crumbs}</nav><h1>${esc(h1)}</h1><p>${sub}</p>
@@ -96,6 +102,7 @@ for (const C of CLASSES) {
   let body = `<div class="card"><p>Free chapter-wise practice for <b>${esc(C.long)}</b> (age ${C.age}): ${esc(names.join(', '))}. Every chapter has an easy explanation, games and exercises in the Kids Quiz app — below are sample questions with answers for each chapter.</p>
 <p class="muted">Chapters follow the usual CBSE / NCERT ${esc(C.name)} topics. Questions are written in our own words.</p>
 <p><b>Subjects:</b> ${got.map((x) => `<a href="#${x.s.id}">${esc(SUBJ_EN[x.s.id] || x.s.t)}</a>`).join(' · ')}</p></div>`;
+  body += `<div class="card"><h2 style="margin-top:0">🖨️ Free ${esc(C.name)} worksheets to print</h2><p>5 A4 sheets${C.slug === 'lkg' ? '' : ' with answers'}: ${C.slug === 'lkg' ? 'tracing, counting, letters and shapes' : C.slug === 'ukg' ? 'counting, numbers, English words and Hindi letters' : 'Maths, English, ' + (C.lv === 5 ? 'Science' : 'EVS') + ' and Hindi'}.</p><a class="btn web" href="../worksheets/#${C.slug}">Get the free worksheets (PDF)</a></div>`;
   for (const { s, b } of got) {
     const nm = SUBJ_EN[s.id] || s.t, hi = s.lang === 'hi-IN';
     body += `<h2 id="${s.id}">${esc(C.name)} ${esc(nm)}${hi ? ' (' + esc(s.t) + ')' : ''}</h2><p class="muted">${b.ch.length} chapters</p>`;   // no book names: not linked to any publisher, and private
@@ -137,7 +144,7 @@ for (const C of CLASSES) {
 
 // class/index.html
 {
-  const body = '<div class="card"><p>Pick a class to see every subject and chapter with sample questions and answers. Practise each chapter with lessons, games and tests in the free Kids Quiz app.</p></div>' +
+  const body = '<div class="card"><p>Pick a class to see every subject and chapter with sample questions and answers. Practise each chapter with lessons, games and tests in the free Kids Quiz app.</p><p><a class="btn web" href="../worksheets/">🖨️ Free worksheets to print (PDF)</a></p></div>' +
     CLASSES.map((C) => {
       const subs = (SYL.SUBJECTS[C.lv] || []).filter((s) => books[C.lv + '/' + s.id]);
       return `<div class="card"><h2 style="margin-top:0"><a href="${C.slug}.html">${esc(C.name)} syllabus</a></h2><p>Age ${C.age} · ${esc(subs.map((s) => SUBJ_EN[s.id] || s.t).join(', '))}</p></div>`;
@@ -150,7 +157,7 @@ for (const C of CLASSES) {
 
 // sitemap for the main site (https://mayankkhandelwal1991.github.io/sitemap.xml)
 const today = new Date().toISOString().slice(0, 10);
-const more = ['', 'kidsQuiz/quiz-home.html', 'kidsQuiz/stories/index.html', 'kidsQuiz/Olympiad/index.html', 'kidsQuiz/games/index.html', 'kidsQuiz/games/threed/block_island_3d.html', 'kidsQuiz/activities/create.html', 'kidsQuiz/activities/maths.html', 'kidsQuiz/privacy_policy.html'].map((p) => SITE + '/' + p);
+const more = ['', 'kidsQuiz/worksheets/', 'kidsQuiz/quiz-home.html', 'kidsQuiz/stories/index.html', 'kidsQuiz/Olympiad/index.html', 'kidsQuiz/games/index.html', 'kidsQuiz/games/threed/block_island_3d.html', 'kidsQuiz/activities/create.html', 'kidsQuiz/activities/maths.html', 'kidsQuiz/privacy_policy.html'].map((p) => SITE + '/' + p);
 const sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   [...more.slice(0, 1), ...urls, ...more.slice(1)].map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n';
 fs.writeFileSync(path.join(ROOT, 'tools', 'seo', 'sitemap.xml'), sm);

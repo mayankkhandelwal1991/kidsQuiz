@@ -23,18 +23,24 @@
       { id: 'english', t: 'English', ic: '🔤', a: '#ec4899', b: '#8b5cf6', book: 'General syllabus · letters and sounds', f: 'data/lkg-english.js?v=748194bc' },
       { id: 'maths', t: 'Maths', ic: '🔢', a: '#f59e0b', b: '#ef4444', book: 'General syllabus · numbers, shapes, colours', f: 'data/lkg-maths.js?v=6fa7a430' },
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'सामान्य पाठ्यक्रम · स्वर, व्यंजन, गिनती', lang: 'hi-IN', f: 'data/lkg-hindi.js?v=16e96771' },
-      { id: 'evs', t: 'My World', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'General syllabus · me, family, animals', f: 'data/lkg-evs.js?v=9ba17eb5' }
+      { id: 'evs', t: 'My World', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'General syllabus · me, family, animals', f: 'data/lkg-evs.js?v=9ba17eb5' },
+      { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'General syllabus · living things, colours, hot and cold, sky', f: 'data/lkg-science.js?v=05ab857b' },
+      { id: 'social', t: 'Social Studies', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'General syllabus · home, school, helpers, India', f: 'data/lkg-social.js?v=6be309e3' }
     ],
     '-1': [
       { id: 'english', t: 'English', ic: '🔤', a: '#ec4899', b: '#8b5cf6', book: 'General syllabus · phonics, words, sentences', f: 'data/ukg-english.js?v=569c80d3' },
       { id: 'maths', t: 'Maths', ic: '🔢', a: '#f59e0b', b: '#ef4444', book: 'General syllabus · numbers to 100, add, subtract', f: 'data/ukg-maths.js?v=549fdef6' },
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'सामान्य पाठ्यक्रम · शब्द और मात्राएँ', lang: 'hi-IN', f: 'data/ukg-hindi.js?v=74ab1384' },
-      { id: 'evs', t: 'My World', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'General syllabus · senses, plants, helpers, safety', f: 'data/ukg-evs.js?v=bff8fdeb' }
+      { id: 'evs', t: 'My World', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'General syllabus · senses, plants, helpers, safety', f: 'data/ukg-evs.js?v=bff8fdeb' },
+      { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'General syllabus · animals, materials, light, movement', f: 'data/ukg-science.js?v=6b459078' },
+      { id: 'social', t: 'Social Studies', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'General syllabus · family, places, travel, India', f: 'data/ukg-social.js?v=69b13bee' }
     ],
     1: [
       { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'General syllabus · CBSE Class 1 topics', f: 'data/c1-maths.js?v=841be724' },
       { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'General syllabus · reading and grammar', f: 'data/c1-english.js?v=c0993399' },
       { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'General syllabus · CBSE Class 1 topics', f: 'data/c1-evs.js?v=57b8a3f6' },
+      { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'General syllabus · Class 1 science topics', f: 'data/c1-science.js?v=10f63bd6' },
+      { id: 'social', t: 'Social Studies', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'General syllabus · family, places, work, our country', f: 'data/c1-social.js?v=5326749e' },
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'सामान्य पाठ्यक्रम · मात्राएँ, पाठ, व्याकरण', lang: 'hi-IN', f: 'data/c1-hindi.js?v=49d6a2da' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer basics', f: 'data/c1-computer.js?v=861eba03' }
     ],
@@ -43,6 +49,7 @@
       { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'General syllabus · reading and grammar', f: 'data/c2-english.js?v=65289052' },
       { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'General syllabus · CBSE Class 2 topics', f: 'data/c2-evs.js?v=fa6f25ac' },
       { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'General syllabus · Class 2 science topics', f: 'data/c2-science.js?v=5a67f588' },
+      { id: 'social', t: 'Social Studies', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'General syllabus · places, maps, India and long ago', f: 'data/c2-social.js?v=c94799e4' },
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'सामान्य पाठ्यक्रम · पाठ और व्याकरण', lang: 'hi-IN', f: 'data/c2-hindi.js?v=e6bc79f6' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer basics', f: 'data/c2-computer.js?v=4acbf443' }
     ],

@@ -17,14 +17,14 @@ h1{font-size:82px;line-height:1.1;margin:22px 50px 0;font-weight:800}.hi h1{font
 .worksheets{background:linear-gradient(160deg,#4f46e5,#0ea5e9 55%,#10b981)}
 .sh{position:absolute;width:480px;border-radius:10px;background:#fff;box-shadow:0 18px 44px rgba(15,23,42,.4)}
 .s1{left:24px;bottom:30px;transform:rotate(-7deg)}.s2{right:24px;bottom:30px;transform:rotate(7deg)}.s3{left:270px;width:540px;bottom:-14px}
-.worksheets .foot{z-index:2}.tags{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 265px 0}.tags b{background:#fff;color:#1e1b4b;border-radius:99px;padding:6px 26px;font-size:34px;font-weight:800}
+.worksheets .foot{z-index:2}.tags{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 205px 0}.tags b{background:#fff;color:#1e1b4b;border-radius:99px;padding:6px 26px;font-size:34px;font-weight:800}
 </style></head><body><script>
 const [who,l]=location.hash.slice(1).split('-'),hi=l==='hi',D=hi?'Hindi':'Default';
 const shot=(f,c)=>`<div class="ph ${c}" style="background-image:url('../${D}/screenshots/${f}.png');background-size:686px auto;background-position:-139px -396px"></div>`;
 const W={en:['lkg-1','class-4-2','ukg-1'],hi:['ukg-1','class-4-2','class-1-5']}[l];   // left, right, front: made by make.py from the worksheet PDFs
 const T={
- 'worksheets-en':['Free worksheets<br>to print at home','LKG to Class 5 · 6 to 7 sheets for each class',['Maths','English','Hindi','EVS','Science','Computer']],
- 'worksheets-hi':['फ्री वर्कशीट<br>घर पर प्रिंट करें','LKG से Class 5 · हर क्लास की 6–7 शीट',['Maths','English','हिंदी','EVS','Science','Computer']],
+ 'worksheets-en':['Free worksheets<br>to print at home','LKG to Class 5 · 6 to 8 sheets for each class',['Maths','English','Hindi','EVS','Science','Computer','Social Studies']],
+ 'worksheets-hi':['फ्री वर्कशीट<br>घर पर प्रिंट करें','LKG से Class 5 · हर क्लास की 6–8 शीट',['Maths','English','हिंदी','EVS','Science','Computer','Social Studies']],
  'parents-en':['Make screen time<br>learning time','Quizzes, stories, rhymes and 90 games<br>LKG to Class 5 · English and Hindi'],
  'parents-hi':['मोबाइल के समय में<br>पढ़ाई भी, मज़ा भी','Quiz, कहानियाँ, कविताएँ और 90 गेम<br>LKG से Class 5 · हिंदी और English'],
  'teachers-en':['Give your class a quiz<br>in 2 minutes','Homework quizzes and stories · LKG to Class 5',['Make a class code','Share it in the parents’ group','See who finished and every score']],

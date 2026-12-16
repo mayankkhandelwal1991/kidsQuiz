@@ -11,7 +11,7 @@ def write(info):
         cards += f'''<article class="card" id="{s}"><a class="pv" href="{f}"><img src="{s}-1.jpg" alt="{name} worksheet 1" width="413" height="585" loading="lazy"><img src="{s}-2.jpg" alt="{name} worksheet 2" width="413" height="585" loading="lazy"></a>
 <div><h2>{name} worksheets</h2><p class="muted">Age {age} · {subs}</p><ul>{topics}</ul><a class="btn" href="{f}" download data-c="{s}">⬇ Download {n} sheets (PDF{", with answers" if info[s] > n else ""})</a><p class="muted">{info[s]} A4 pages · {max(kb, .1)} MB</p></div></article>'''
     ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Kids Quiz', 'item': 'https://mayankkhandelwal1991.github.io/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Free printable worksheets', 'item': BASE + 'worksheets/'}]}
-    desc = 'Free printable worksheets for LKG, UKG and Class 1 to 5: Maths, English, Hindi, EVS, Science and Computer practice sheets in PDF, with answers. No sign-up.'
+    desc = 'Free printable worksheets for LKG, UKG and Class 1 to 5: Maths, English, Hindi, EVS, Science, Social Studies and Computer practice sheets in PDF, with answers. No sign-up.'
     open(ROOT + '/worksheets/index.html', 'w', encoding='utf8').write(f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,7 +29,7 @@ h2{{margin:0;font-size:24px}}ul{{padding-left:20px;margin:8px 0}}.btn{{display:i
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body>
-<header><nav><a href="../class/">Syllabus by class</a> · <a href="../quiz-home.html">Play online</a></nav><h1>Free printable worksheets</h1><p>LKG, UKG and Class 1 to 5 · Maths, English, Hindi, EVS, Science and Computer · print in colour or black and white</p>
+<header><nav><a href="../class/">Syllabus by class</a> · <a href="../quiz-home.html">Play online</a></nav><h1>Free printable worksheets</h1><p>LKG, UKG and Class 1 to 5 · Maths, English, Hindi, EVS, Science, Social Studies and Computer · print in colour or black and white</p>
 <div class="chips">{''.join(f'<a href="#{s}">{v[0]}</a>' for s, v in NAMES.items())}</div></header>
 <main>{cards}
 <section class="card"><div><h2>For teachers</h2><p>You may print and copy these sheets for your class, free. To give the same kind of practice as homework and see every score, make a class code in the free Kids Quiz app.</p><a class="btn dark" href="https://play.google.com/store/apps/details?id=com.mk.kidsquiz&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dworksheets%26utm_campaign%3Dseo">▶ Get the free app on Google Play</a></div></section></main>

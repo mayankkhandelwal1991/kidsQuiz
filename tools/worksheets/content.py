@@ -241,3 +241,15 @@ C['class-5'] += [
   ('match', 'Match the word to its meaning.', [('Loop', 'repeats steps'), ('Algorithm', 'steps in order'), ('Browser', 'opens websites'), ('Abacus', 'old counting tool'), ('Email', 'a message sent online')], {}),
   ('pick', 'True or false? Circle.', [('A strong password has letters, numbers and signs.', ['True', 'False'], 'True'), ('Everything on the internet is true.', ['True', 'False'], 'False'), ('A formula in a spreadsheet starts with =', ['True', 'False'], 'True'), ('AI can make mistakes.', ['True', 'False'], 'True')], {'cols': 1})]),
 ]
+C['class-4'] += [
+ dict(id='social', sub='Social Studies', t='The land and people of India', blocks=[
+  ('match', 'Match the place to what it is known for.', [('Himalayas', 'snow and glaciers'), ('Northern plains', 'flat, fertile land'), ('Thar', 'sand dunes'), ('Deccan plateau', 'black soil and cotton'), ('Lakshadweep', 'coral islands')], {}),
+  ('fill', 'Fill in the blanks. Word box:  Asia · dam · June · mayor · wheat', [('India is in the continent of ___', 'Asia'), ('The south-west monsoon starts in ___', 'June'), ('A ___ stores river water.', 'dam'), ('A rabi crop grown in winter is ___', 'wheat'), ('The ___ leads a big city’s local government.', 'mayor')], {'cols': 1}),
+  ('pick', 'Right or duty? Circle.', [('Going to school', ['right', 'duty'], 'right'), ('Not littering', ['right', 'duty'], 'duty'), ('Being treated equally', ['right', 'duty'], 'right'), ('Respecting the flag', ['right', 'duty'], 'duty')], {'cols': 1})]),
+]
+C['class-5'] += [
+ dict(id='social', sub='Social Studies', t='Our world and our freedom', blocks=[
+  ('match', 'Match the place to what it is known for.', [('Greenland', 'ice sheet'), ('Saudi Arabia', 'desert and oil'), ('DR Congo', 'rainforest'), ('Prairies', 'wheat farms')], {}),
+  ('fill', 'Write 1 to 5 to put the events in order.', [('___ Dandi March', '4'), ('___ Battle of Plassey', '1'), ('___ India becomes free', '5'), ('___ The great revolt begins at Meerut', '2'), ('___ Indian National Congress is formed', '3')], {'cols': 1}),
+  ('pick', 'Circle the right answer.', [('The hottest zone is the', ['torrid', 'temperate', 'frigid'], 'torrid'), ('Laws are made by the', ['courts', 'Parliament'], 'Parliament'), ('It works for children:', ['UNICEF', 'WHO', 'FAO'], 'UNICEF'), ('Republic Day is on', ['15 August', '26 January'], '26 January')], {'cols': 1})]),
+]

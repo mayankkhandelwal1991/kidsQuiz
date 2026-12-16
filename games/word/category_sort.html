@@ -41,11 +41,11 @@ const SETS = [
   { icon: '🐾', name: 'Animals · Fruits · Vehicles', bins: [['Animals', '🐾', '#f97316'], ['Fruits', '🍎', '#ef4444'], ['Vehicles', '🚗', '#3b82f6']],
     items: [['Lion', '🦁', 0], ['Cat', '🐱', 0], ['Cow', '🐄', 0], ['Panda', '🐼', 0], ['Frog', '🐸', 0], ['Rabbit', '🐰', 0], ['Elephant', '🐘', 0], ['Apple', '🍎', 1], ['Banana', '🍌', 1], ['Grapes', '🍇', 1], ['Mango', '🥭', 1], ['Pear', '🍐', 1], ['Cherries', '🍒', 1], ['Melon', '🍉', 1], ['Bus', '🚌', 2], ['Train', '🚂', 2], ['Plane', '✈️', 2], ['Bike', '🚲', 2], ['Ship', '🚢', 2], ['Tractor', '🚜', 2], ['Rocket', '🚀', 2]] },
   { icon: '🌊', name: 'Land · Water · Sky', bins: [['Land', '🌳', '#16a34a'], ['Water', '🌊', '#0284c7'], ['Sky', '☁️', '#8b5cf6']],
-    items: [['Lion', '🦁', 0], ['Horse', '🐴', 0], ['Tiger', '🐯', 0], ['Camel', '🐫', 0], ['Giraffe', '🦒', 0], ['Snake', '🐍', 0], ['Fish', '🐟', 1], ['Whale', '🐳', 1], ['Octopus', '🐙', 1], ['Crab', '🦀', 1], ['Dolphin', '🐬', 1], ['Turtle', '🐢', 1], ['Eagle', '🦅', 2], ['Parrot', '🦜', 2], ['Butterfly', '🦋', 2], ['Bee', '🐝', 2], ['Owl', '🦉', 2], ['Duck', '🦆', 2]] },
+    items: [['Lion', '🦁', 0], ['Horse', '🐴', 0], ['Tiger', '🐯', 0], ['Camel', '🐫', 0], ['Giraffe', '🦒', 0], ['Snake', '🐍', 0], ['Fish', '🐟', 1], ['Whale', '🐳', 1], ['Octopus', '🐙', 1], ['Goldfish', '🐠', 1], ['Dolphin', '🐬', 1], ['Shark', '🦈', 1], ['Eagle', '🦅', 2], ['Parrot', '🦜', 2], ['Butterfly', '🦋', 2], ['Bee', '🐝', 2], ['Owl', '🦉', 2], ['Bird', '🐦', 2]] },
   { icon: '🌱', name: 'Living · Non-living', bins: [['Living', '🌱', '#22c55e'], ['Non-living', '🪨', '#64748b']],
     items: [['Tree', '🌳', 0], ['Dog', '🐶', 0], ['Flower', '🌸', 0], ['Baby', '🧒', 0], ['Fish', '🐟', 0], ['Bird', '🐦', 0], ['Mushroom', '🍄', 0], ['Cactus', '🌵', 0], ['Rock', '🪨', 1], ['Chair', '🪑', 1], ['Ball', '⚽', 1], ['Car', '🚗', 1], ['Book', '📚', 1], ['Clock', '⏰', 1], ['Pencil', '✏️', 1], ['Robot', '🤖', 1], ['Teddy', '🧸', 1]] },
   { icon: '🔥', name: 'Hot · Cold', bins: [['Hot', '🔥', '#ef4444'], ['Cold', '❄️', '#0ea5e9']],
-    items: [['Sun', '☀️', 0], ['Fire', '🔥', 0], ['Tea', '☕', 0], ['Desert', '🏜️', 0], ['Pizza', '🍕', 0], ['Volcano', '🌋', 0], ['Ice', '🧊', 1], ['Ice cream', '🍦', 1], ['Snowman', '⛄', 1], ['Penguin', '🐧', 1], ['Snowflake', '❄️', 1], ['Mittens', '🧤', 1], ['Scarf', '🧣', 1]] }
+    items: [['Sun', '☀️', 0], ['Fire', '🔥', 0], ['Tea', '☕', 0], ['Desert', '🏜️', 0], ['Hot soup', '🍲', 0], ['Volcano', '🌋', 0], ['Ice', '🧊', 1], ['Ice cream', '🍦', 1], ['Snowman', '⛄', 1], ['Snowflake', '❄️', 1], ['Snowy mountain', '🏔️', 1], ['Ice gola', '🍧', 1]] }
 ];
 // school-level sets for Class 3–5 (big: true); an item with no picture shows only its word
 const BIG_SETS = [
@@ -54,7 +54,7 @@ const BIG_SETS = [
       ['happy', '', 2], ['tall', '', 2], ['soft', '', 2], ['quick', '', 2], ['beautiful', '', 2], ['noisy', '', 2]] },
   { big: true, icon: '🧪', name: 'Solid · Liquid · Gas', bins: [['Solid', '🧱', '#64748b'], ['Liquid', '💧', '#0284c7'], ['Gas', '💨', '#a855f7']],
     items: [['Rock', '🪨', 0], ['Ice', '🧊', 0], ['Wood', '🪵', 0], ['Coin', '🪙', 0], ['Brick', '🧱', 0], ['Milk', '🥛', 1], ['Water', '💧', 1], ['Juice', '🧃', 1], ['Honey', '🍯', 1], ['Tea', '🍵', 1],
-      ['Steam', '💨', 2], ['Air in a balloon', '🎈', 2], ['Fog', '🌫️', 2], ['Wind', '🌬️', 2], ['Bubbles', '🫧', 2]] },
+      ['Steam', '💨', 2], ['Air in a balloon', '🎈', 2], ['Wind', '🌬️', 2], ['Oxygen', '', 2], ['Cooking gas', '', 2]] },
   { big: true, icon: '🐾', name: 'Mammals · Birds · Reptiles', bins: [['Mammals', '🐄', '#f97316'], ['Birds', '🦅', '#0ea5e9'], ['Reptiles', '🦎', '#16a34a']],
     items: [['Cow', '🐄', 0], ['Whale', '🐋', 0], ['Bat', '🦇', 0], ['Monkey', '🐒', 0], ['Elephant', '🐘', 0], ['Dolphin', '🐬', 0], ['Eagle', '🦅', 1], ['Penguin', '🐧', 1], ['Owl', '🦉', 1], ['Peacock', '🦚', 1], ['Parrot', '🦜', 1], ['Duck', '🦆', 1],
       ['Snake', '🐍', 2], ['Crocodile', '🐊', 2], ['Turtle', '🐢', 2], ['Lizard', '🦎', 2]] },

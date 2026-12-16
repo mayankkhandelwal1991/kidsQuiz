@@ -38,14 +38,14 @@
 /* Word Builder — tap letters on the wheel to build words. Fill every slot to clear
    the level; extra real words score bonus points. 6 levels. */
 const ALL = [
-  { letters: 'CATS', icon: '🐱', words: ['CAT', 'ACT', 'SAT', 'CATS', 'CAST'], bonus: ['AT', 'AS'] },
-  { letters: 'STAR', icon: '⭐', words: ['RAT', 'ART', 'TAR', 'STAR', 'RATS', 'ARTS'], bonus: ['SAT', 'AT', 'AS'] },
-  { letters: 'PLAY', icon: '🎮', words: ['LAP', 'PAL', 'PAY', 'LAY', 'PLAY'], bonus: ['YAP'] },
-  { letters: 'HOUSE', icon: '🏠', words: ['USE', 'SHE', 'HOE', 'HUE', 'HOSE', 'SHOE', 'HOUSE'], bonus: ['HUES', 'OH', 'SO', 'US', 'HE', 'HUSH'] },
-  { letters: 'TRAIN', icon: '🚂', words: ['RAN', 'ANT', 'RAT', 'TIN', 'AIR', 'RAIN', 'TRAIN'], bonus: ['ART', 'TAR', 'TAN', 'IN', 'AN', 'AT', 'IT', 'RANT', 'NIT'] },
-  { letters: 'PLANET', icon: '🪐', words: ['PEN', 'TEN', 'NET', 'PLAN', 'LANE', 'LATE', 'PLATE', 'PLANE', 'PLANET'], bonus: ['PET', 'PAN', 'TAP', 'PAT', 'APE', 'ATE', 'EAT', 'TEA', 'LAP', 'LEAP', 'PANT', 'TALE', 'PALE', 'ANT', 'LET', 'NEAT', 'PEAL', 'PELT', 'LENT'] },
-  { letters: 'GARDEN', icon: '🌻', words: ['RED', 'END', 'AGE', 'EAR', 'DEN', 'DEAR', 'READ', 'GEAR', 'RANGE', 'GARDEN', 'DANGER'], bonus: ['RAN', 'RAG', 'NAG', 'AND', 'GRAND', 'GRADE', 'RAGE', 'NEAR', 'EARN', 'DARN', 'DRAG', 'DARE'] },
-  { letters: 'MONSTER', icon: '👾', words: ['TEN', 'SON', 'ONE', 'MOST', 'NOTE', 'NOSE', 'STONE', 'STORE', 'STORM', 'MONSTER'], bonus: ['NOT', 'NET', 'MET', 'TOE', 'ROT', 'ROSE', 'SORE', 'TONE', 'MORE', 'TERM', 'STEM', 'NEST', 'RENT', 'TORN', 'SNORE', 'NOTES', 'REST', 'METRO'] }
+  { letters: 'CATS', icon: '🐱', words: ['CAT', 'ACT', 'SAT', 'CATS', 'CAST'], bonus: ['AT', 'AS', 'ACTS', 'SCAT'] },
+  { letters: 'STAR', icon: '⭐', words: ['RAT', 'ART', 'TAR', 'STAR', 'RATS', 'ARTS'], bonus: ['SAT', 'AT', 'AS', 'TARS', 'TSAR'] },
+  { letters: 'PLAY', icon: '🎮', words: ['LAP', 'PAL', 'PAY', 'LAY', 'PLAY'], bonus: ['YAP', 'PLY'] },
+  { letters: 'HOUSE', icon: '🏠', words: ['USE', 'SHE', 'HOE', 'HUE', 'HOSE', 'SHOE', 'HOUSE'], bonus: ['HUES', 'OH', 'SO', 'US', 'HE', 'HOES', 'SUE', 'OHS'] },
+  { letters: 'TRAIN', icon: '🚂', words: ['RAN', 'ANT', 'RAT', 'TIN', 'AIR', 'RAIN', 'TRAIN'], bonus: ['ART', 'TAR', 'TAN', 'IN', 'AN', 'AT', 'IT', 'RANT', 'NIT', 'ANTI'] },
+  { letters: 'PLANET', icon: '🪐', words: ['PEN', 'TEN', 'NET', 'PLAN', 'LANE', 'LATE', 'PLATE', 'PLANE', 'PLANET'], bonus: ['PET', 'PAN', 'TAP', 'PAT', 'APE', 'ATE', 'EAT', 'TEA', 'LAP', 'LEAP', 'PANT', 'TALE', 'PALE', 'ANT', 'LET', 'NEAT', 'PEAL', 'PELT', 'LENT', 'ALE', 'APT', 'LEA', 'LEAN', 'LEAPT', 'LEPT', 'NAP', 'NAPE', 'PAL', 'PANE', 'PANEL', 'PEA', 'PEAT', 'PENAL', 'PENT', 'PETAL', 'PLANT', 'PLEA', 'PLEAT', 'TAN', 'TAPE', 'TEAL'] },
+  { letters: 'GARDEN', icon: '🌻', words: ['RED', 'END', 'AGE', 'EAR', 'DEN', 'DEAR', 'READ', 'GEAR', 'RANGE', 'GARDEN', 'DANGER'], bonus: ['RAN', 'RAG', 'NAG', 'AND', 'GRAND', 'GRADE', 'RAGE', 'NEAR', 'EARN', 'DARN', 'DRAG', 'DARE', 'AGED', 'ANGER', 'ARE', 'ERA', 'GANDER', 'GRAD', 'NERD', 'RAGED', 'RANG', 'RANGED', 'REND'] },
+  { letters: 'MONSTER', icon: '👾', words: ['TEN', 'SON', 'ONE', 'MOST', 'NOTE', 'NOSE', 'STONE', 'STORE', 'STORM', 'MONSTER'], bonus: ['NOT', 'NET', 'MET', 'TOE', 'ROT', 'ROSE', 'SORE', 'TONE', 'MORE', 'TERM', 'STEM', 'NEST', 'RENT', 'TORN', 'SNORE', 'NOTES', 'REST', 'METRO', 'EON', 'MEN', 'MENTOR', 'MENTORS', 'METROS', 'MORN', 'MOTE', 'NETS', 'NOR', 'NORM', 'NORMS', 'OMEN', 'OMENS', 'ONES', 'ONSET', 'ORE', 'ORES', 'RENTS', 'ROE', 'ROTE', 'ROTS', 'SENT', 'SERMON', 'SET', 'SMOTE', 'SNORT', 'SOME', 'SORT', 'STERN', 'TENOR', 'TENS', 'TERMS', 'TERN', 'TOES', 'TOM', 'TOME', 'TON', 'TONER', 'TONES', 'TONS', 'TORE'] }
 ];
 // levels by the child's class (rank 0 LKG … 6 Class 5): little ones the 3-letter wheels, big kids the long ones
 const BY_CLASS = [[0, 1], [0, 1, 2], [0, 1, 2, 3], [1, 2, 3, 4], [2, 3, 4, 5], [3, 4, 5, 6], [4, 5, 6, 7]];

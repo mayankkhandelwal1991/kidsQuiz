@@ -41,12 +41,12 @@
     }
     var line = LINES.filter(function (L) { return L.indexOf(target) >= 0 && L.every(function (i) { return i === target || hidden.indexOf(i) < 0; }); })[0];
     var others = line.filter(function (i) { return i !== target; });
-    var showSum = c.cls <= 4 || c.n % 2 === 0;
+    var full = LINES.filter(function (L) { return L.every(function (i) { return hidden.indexOf(i) < 0; }); })[0];
+    var showSum = c.cls <= 4 || c.n % 2 === 0 || !full;   // no full line to add up: the sum has to be told
     var cells = g.map(function (v, i) { return i === target ? '<span class="q">?</span>' : hidden.indexOf(i) >= 0 ? '<span style="background:#ede9fe;color:#c4b5fd">·</span>' : '<span>' + v + '</span>'; });
     var show = '<div><div class="pz-grid" style="grid-template-columns:repeat(3,54px)">' + cells.join('') + '</div>' +
       (showSum ? '<div class="sm" style="margin-top:6px">Every line adds up to ' + sum + '</div>' : '') + '</div>';
     var ans = g[target];
-    var full = LINES.filter(function (L) { return L.every(function (i) { return hidden.indexOf(i) < 0; }); })[0];
     return { show: show, ask: showSum ? 'Rows, columns and diagonals all add up to ' + sum + '. What is “?”' : 'Every row, column and diagonal adds up to the same number. What is “?”',
       options: PZ.choices(c, ans, near(ans).concat([ans + step, ans - step]), 4), answer: String(ans),
       why: (showSum ? '' : 'A full line: ' + (full ? full.map(function (i) { return g[i]; }).join(' + ') + ' = ' + sum : 'the sum is 3 × the middle = ' + sum) + '. ') +

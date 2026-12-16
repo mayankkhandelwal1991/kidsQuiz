@@ -195,6 +195,13 @@
     round();
   }
   /* ---------- 🧩 odd one out ---------- */
+  // groups that share something are never mixed (a bird is an animal too, a kite can fly like a plane)
+  const MIXUP = [['animals', 'birds', 'sea'], ['fruits', 'food'], ['vehicles', 'toys'], ['weather', 'vehicles', 'birds', 'sea']];
+  const OUT = { vehicles: ['✈️', '🚀', '🚁', '🚢'], birds: ['🐧'], sea: ['🐢', '🦀'], animals: ['🐸'], toys: ['🪁', '🎈'] };   // these stand out in their own group
+  // a second number must not stand out by another rule (2, 4, 16, 9: 9 is odd, but 2 is the only non-square)
+  const sq = (x) => Math.sqrt(x) % 1 === 0, prime = (x) => { if (x < 2) return false; for (let i = 2; i * i <= x; i++) if (x % i === 0) return false; return true; };
+  const LOOKS = [2, 3, 4, 5, 10].map((k) => (x) => x % k === 0).concat([sq, prime, (x) => x > 9, (x) => x > 99]);
+  const oneOdd = (set, out) => LOOKS.every((f) => { const y = set.filter(f), no = set.filter((x) => !f(x)); return (y.length !== 1 || y[0] === out) && (no.length !== 1 || no[0] === out); });
   function odd(g, then) {
     const r = A.rank();
     rounds(g, then, () => {
@@ -202,11 +209,11 @@
         const kinds = [['even', (x) => x % 2 === 0, 'All are even except one.'], ['odd', (x) => x % 2 === 1, 'All are odd except one.'], ['×5', (x) => x % 5 === 0, 'All are in the 5 times table except one.'], ['×3', (x) => x % 3 === 0, 'All are in the 3 times table except one.']];
         if (r >= 6) kinds.push(['square', (x) => [4, 9, 16, 25, 36, 49, 64, 81, 100].indexOf(x) >= 0, 'All are square numbers except one.']);
         const [, f, why] = A.pick(kinds), good = [], bad = []; for (let x = 2; x <= 100; x++) (f(x) ? good : bad).push(x);
-        const out = A.pick(bad), set = A.shuffle(A.shuffle(good).slice(0, 3).concat([out]));
+        let out, set, t = 0; do { out = A.pick(bad); set = A.shuffle(A.shuffle(good).slice(0, 3).concat([out])); } while (!oneOdd(set, out) && t++ < 2000);
         return { html: '<h2>Which number is the odd one out?</h2>', opts: set.map((x) => ({ v: x, html: x })), a: out, why };
       }
-      const keys = Object.keys(GROUPS), gk = A.pick(keys), ok = A.pick(keys.filter((k) => k !== gk)), out = A.pick(GROUPS[ok]);
-      const set = A.shuffle(A.shuffle(GROUPS[gk]).slice(0, 3).concat([out]));
+      const keys = Object.keys(GROUPS), gk = A.pick(keys), ok = A.pick(keys.filter((k) => k !== gk && !MIXUP.some((m) => m.indexOf(k) >= 0 && m.indexOf(gk) >= 0))), out = A.pick(GROUPS[ok]);
+      const set = A.shuffle(A.shuffle(GROUPS[gk].filter((e) => (OUT[gk] || []).indexOf(e) < 0)).slice(0, 3).concat([out]));
       return { html: '<h2>Which one does not belong?</h2>', opts: set.map(emoOpt), a: out, say: 'Which one does not belong?', why: 'The others are all ' + gk + '.' };
     });
   }
@@ -251,7 +258,7 @@
     const hard = [
       () => { const [a, b, c, d] = A.shuffle(NAMES); return { q: 'In a race, ' + a + ' finished before ' + b + '. ' + c + ' finished after ' + b + '. ' + d + ' finished first. Who came last?', a: c, o: [c, b, a, d] }; },
       () => { const age = R(6, 11), diff = R(2, 6); return { q: 'Riya is ' + age + '. Her brother is ' + diff + ' years older. How old will her brother be in 2 years?', a: age + diff + 2, o: [age + diff + 2, age + diff, age + 2] }; },
-      () => { const h = R(2, 5); return { q: 'A clock shows ' + h + ' o’clock. What time will it be after 9 hours?', a: (h + 9) % 12 || 12, o: [(h + 9) % 12 || 12, (h + 8) % 12 || 12, h + 9] }; },
+      () => { const h = R(2, 5); return { q: 'A clock shows ' + h + ' o’clock. What time will it be after 9 hours?', a: (h + 9) % 12 || 12, o: [(h + 9) % 12 || 12, (h + 8) % 12 || 12, (h + 10) % 12 || 12] }; },
       () => { const n = R(4, 9); return { q: 'A farmer has hens and cows: ' + n + ' heads and ' + (2 * n + 4) + ' legs. How many cows?', a: 2, o: [2, 4, n - 2] }; },
       () => ({ q: 'Which comes next in the alphabet: A, C, E, G, …?', a: 'I', o: ['I', 'H', 'J'] }),
       () => { const p = R(3, 9) * 10; return { q: 'A book costs ₹' + p + '. A pen costs half of the book. What do 2 pens cost?', a: '₹' + p, o: ['₹' + p, '₹' + p / 2, '₹' + 2 * p] }; },
@@ -269,7 +276,7 @@
       }
       const mk = () => { if (r <= 3) { const x = R(2, 30), y = R(2, 20); return Math.random() < 0.5 ? [x + ' + ' + y, x + y] : [(x + y) + ' − ' + y, x]; } if (r <= 5) { const x = R(2, 12), y = R(2, 12); return Math.random() < 0.5 ? [x + ' × ' + y, x * y] : [(x * y + R(5, 60)) + ' − ' + R(1, 30), null]; } const p = A.pick([10, 20, 25, 50]), n = A.pick([40, 80, 120, 200]); return Math.random() < 0.5 ? [p + '% of ' + n, p * n / 100] : ['1/' + A.pick([2, 4, 5]) + ' of ' + n, null]; };
       const val = (s) => Function('return ' + s.replace(/×/g, '*').replace(/−/g, '-').replace(/(\d+)% of (\d+)/, '($1*$2/100)').replace(/1\/(\d+) of (\d+)/, '($2/$1)'))();
-      let L = mk()[0], Rr = mk()[0]; let tries = 0; while (val(L) === val(Rr) && tries++ < 10) Rr = mk()[0];
+      let L = mk()[0], Rr = mk()[0]; let tries = 0; while (val(L) === val(Rr) && tries++ < 200) Rr = mk()[0];
       return { html: '<h2>Which is more?</h2><p class="kqa-note">Work it out in your head!</p>', opts: [{ v: 'L', html: '<span style="font-size:24px">' + L + '</span>' }, { v: 'R', html: '<span style="font-size:24px">' + Rr + '</span>' }], a: val(L) > val(Rr) ? 'L' : 'R', why: L + ' = ' + val(L) + ', ' + Rr + ' = ' + val(Rr) };
     });
   }

@@ -115,8 +115,13 @@ function redrawMarks() {
   s.innerHTML = h;
 }
 function check(s) {
-  const p = place.find((q) => !found.has(q.w) && ((q.x0 === s.a.x && q.y0 === s.a.y && q.x1 === s.b.x && q.y1 === s.b.y) || (q.x1 === s.a.x && q.y1 === s.a.y && q.x0 === s.b.x && q.y0 === s.b.y)));
+  // the word counts wherever it is read: PEN inside PENCIL, or a word made by chance from the other letters
+  const len = Math.max(Math.abs(s.b.x - s.a.x), Math.abs(s.b.y - s.a.y)), sx = Math.sign(s.b.x - s.a.x), sy = Math.sign(s.b.y - s.a.y);
+  let text = ''; for (let i = 0; i <= len; i++) text += grid[s.a.y + sy * i][s.a.x + sx * i];
+  const back = [...text].reverse().join('');
+  const p = place.find((q) => !found.has(q.w) && ((q.x0 === s.a.x && q.y0 === s.a.y && q.x1 === s.b.x && q.y1 === s.b.y) || (q.x1 === s.a.x && q.y1 === s.a.y && q.x0 === s.b.x && q.y0 === s.b.y))) || place.find((q) => !found.has(q.w) && (q.w === text || q.w === back));
   if (!p) { if (s.a.x !== s.b.x || s.a.y !== s.b.y) KQ3D.sfx('wrong'); return; }
+  Object.assign(p, { x0: s.a.x, y0: s.a.y, x1: s.b.x, y1: s.b.y });   // marked where the child found it
   found.add(p.w); const pts = p.w.length * 5; score += pts; G.score(score); KQ3D.sfx('success'); say(p.w);
   G.pop('+' + pts + ' ' + p.w, innerWidth / 2, 160, '#fde047');
   draw();

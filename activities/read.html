@@ -56,6 +56,9 @@
     { id: 'g2', t: 'Grade 2', s: 'Class 2', c: ['#eab308', '#f97316'], w: 'always around because been before best both buy call cold does don\'t fast first five found gave goes green its made many off or pull read right sing sit sleep tell their these those upon us use very wash which why wish work would write your' },
   ].map((L) => Object.assign(L, { words: L.w.split(' ') }));
   const COLS = ['#f43f5e', '#f59e0b', '#06b6d4', '#8b5cf6'];
+  // words that sound the same: only one of them can be a choice when the child has to LISTEN
+  const SAME = ['to two too', 'right write', 'by buy', 'no know', 'new knew', 'there their', 'four for', 'ate eight', 'here hear', 'one won', 'our are', 'would wood', 'red read', 'see sea', 'its it\'s', 'your you', 'an and', 'then them', 'of off', 'where were', 'made make'].map((s) => s.split(' '));
+  const alike = (a, b) => SAME.some((g) => g.indexOf(a) >= 0 && g.indexOf(b) >= 0);
   const $app = document.getElementById('app');
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const shuffle = (a) => a.slice().sort(() => Math.random() - 0.5);
@@ -106,7 +109,7 @@
     const list = order(L); let i = 0, right = 0; const res = [];
     const show = () => {
       if (i >= list.length) return done(L, right);
-      const w = list[i], opts = shuffle([w].concat(shuffle(L.words.filter((x) => x !== w)).slice(0, 3)));
+      const w = list[i], opts = shuffle([w].concat(shuffle(L.words.filter((x) => x !== w && !alike(x, w))).slice(0, 3)));
       $app.innerHTML = bar('Find the word', true) + '<div class="card"><div class="prog">' + list.map((_, j) => '<i class="' + (res[j] === true ? 'ok' : res[j] === false ? 'no' : j === i ? 'on' : '') + '"></i>').join('') + '</div>' +
         '<button class="b say" id="hear">🔊 Listen again</button><div class="opts">' + opts.map((o, k) => '<button class="op" data-w="' + esc(o) + '" style="background:' + COLS[k] + '">' + esc(o) + '</button>').join('') + '</div></div>';
       bindBack(() => level(L));

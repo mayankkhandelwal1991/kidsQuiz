@@ -6,23 +6,24 @@
   var G1 = {
     'fruits': ['🍎', '🍌', '🍇', '🍓', '🍊', '🍉', '🍒', '🍍'],
     'animals': ['🐶', '🐱', '🐄', '🐷', '🐴', '🐑', '🐰', '🐘'],
-    'vehicles': ['🚗', '🚌', '🚲', '✈️', '🚂', '🚀', '🚜', '⛵'],
+    'vehicles': ['🚗', '🚌', '🚚', '🚕', '🚑', '🚒', '🚜', '🚙'],
     'clothes': ['👕', '👖', '🧦', '🧢', '👗', '🧥', '🧣', '👟'],
     'sky things': ['☀️', '🌙', '⭐', '☁️', '🌈', '⚡'],
-    'toys': ['🧸', '⚽', '🪁', '🎈', '🪀', '🧩']
+    'toys': ['🧸', '⚽', '🪀', '🧩', '🎲']
   };
+  // every group: no member may stand out by another rule (a penguin among flying birds, a boat among cars)
   // tier 2–3: closer groups [name, members, other group name, others]
   var G2 = [
     ['fruits', ['🍎', '🍌', '🍇', '🍓', '🍊', '🍒'], 'vegetables', ['🥕', '🌽', '🍆', '🥦', '🥔', '🧅']],
-    ['animals that live in water', ['🐟', '🐙', '🐬', '🦈', '🐳', '🦀'], 'land animals', ['🐶', '🐄', '🐘', '🦁', '🐰', '🐒']],
-    ['birds', ['🐦', '🦆', '🦉', '🦜', '🐧', '🦚'], 'insects', ['🐝', '🐞', '🦋', '🐜', '🐛', '🦗']],
-    ['things that fly', ['✈️', '🚁', '🚀', '🪁', '🎈'], 'things on roads', ['🚗', '🚌', '🚲', '🛵', '🚚']],
-    ['hot things', ['🔥', '☀️', '☕', '🌶️', '🍲'], 'cold things', ['🧊', '❄️', '🍦', '⛄', '🥶']],
-    ['wild animals', ['🦁', '🐯', '🐻', '🦒', '🦓', '🐺'], 'farm animals', ['🐄', '🐔', '🐑', '🐷', '🐐', '🐴']],
+    ['animals that live in water', ['🐟', '🐙', '🐬', '🦈', '🐳', '🐠'], 'land animals', ['🐶', '🐄', '🐘', '🦁', '🐰', '🐒']],
+    ['birds', ['🐦', '🦆', '🦉', '🦜', '🦅', '🦚'], 'insects', ['🐝', '🐞', '🦋', '🦗', '🪰', '🦟']],
+    ['things that fly', ['✈️', '🚁', '🚀', '🛸'], 'things on roads', ['🚗', '🚌', '🚕', '🚙', '🚚']],
+    ['hot things', ['🔥', '☀️', '🌋', '♨️'], 'cold things', ['🧊', '❄️', '🍦', '⛄']],
+    ['wild animals', ['🦁', '🐯', '🐻', '🦊', '🐺'], 'farm animals', ['🐄', '🐑', '🐷', '🐐', '🐴']],
     ['things for school', ['✏️', '📏', '📚', '🎒', '🖍️', '✂️'], 'kitchen things', ['🍳', '🥄', '🍴', '🫖', '🔪', '🥣']],
     ['musical instruments', ['🎸', '🥁', '🎺', '🎻', '🎹', '🪈'], 'sports things', ['⚽', '🏏', '🏀', '🎾', '🏸', '🏓']],
-    ['things with wheels', ['🚗', '🚲', '🛴', '🚂', '🛒', '🚜'], 'things without wheels', ['⛵', '🚀', '🛶', '🪂', '🛷']],
-    ['things that give light', ['💡', '🕯️', '🔦', '☀️', '🏮'], 'things that make sound', ['🔔', '📯', '🥁', '📢', '🎺']]
+    ['things with wheels', ['🚗', '🚲', '🛴', '🚂', '🚌', '🚜'], 'things without wheels', ['⛵', '🚀', '🛶', '🪂', '🛷']],
+    ['things that give light', ['💡', '🕯️', '🔦', '🏮'], 'things that make sound', ['🔔', '📯', '🥁', '📢', '🎺']]
   ];
   // tier 4–5: words [group, members, others, why]
   var W = [
@@ -32,8 +33,8 @@
     ['planets', ['Mars', 'Venus', 'Jupiter', 'Saturn', 'Earth', 'Neptune'], ['Moon', 'Sun', 'Comet', 'Asteroid']],
     ['action words (verbs)', ['Run', 'Jump', 'Swim', 'Write', 'Sing', 'Climb'], ['Table', 'Happy', 'Blue', 'Garden']],
     ['describing words (adjectives)', ['Tall', 'Happy', 'Soft', 'Bright', 'Tiny', 'Brave'], ['Run', 'Apple', 'Quickly', 'Teacher']],
-    ['mammals', ['Dog', 'Whale', 'Bat', 'Cow', 'Elephant', 'Human'], ['Shark', 'Eagle', 'Frog', 'Snake']],
-    ['shapes', ['Triangle', 'Circle', 'Square', 'Rectangle', 'Oval'], ['Cube', 'Seven', 'Arrow', 'Ruler']],
+    ['mammals', ['Dog', 'Tiger', 'Goat', 'Cow', 'Elephant', 'Horse'], ['Shark', 'Eagle', 'Frog', 'Snake']],
+    ['shapes', ['Triangle', 'Circle', 'Square', 'Rectangle', 'Oval'], ['Seven', 'Monday', 'Chair', 'Ruler']],
     ['solids (3D shapes)', ['Cube', 'Sphere', 'Cone', 'Cylinder', 'Cuboid'], ['Circle', 'Square', 'Triangle']],
     ['things made of wood', ['Table', 'Pencil', 'Door', 'Cricket bat', 'Chair'], ['Spoon', 'Window glass', 'Coin', 'Bottle']],
     ['states of India', ['Rajasthan', 'Kerala', 'Punjab', 'Gujarat', 'Assam', 'Bihar'], ['Delhi', 'Mumbai', 'Chennai', 'Nepal']],
@@ -53,6 +54,16 @@
     [function (n) { return Math.sqrt(n) % 1 === 0; }, 'square numbers', 'not', 1, 100],
     [function (n) { if (n < 2) return false; for (var i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; }, 'prime numbers', 'not', 2, 50]
   ];
+
+  // is there a second number that could be "the odd one"? (2, 4, 16, 9: 9 is odd, but 2 is the only one that is not a square)
+  var isSq = function (n) { return Math.sqrt(n) % 1 === 0; }, isPr = function (n) { if (n < 2) return false; for (var i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
+  var LOOKS = [function (n) { return n % 2 === 0; }, function (n) { return n % 3 === 0; }, function (n) { return n % 4 === 0; }, function (n) { return n % 5 === 0; }, function (n) { return n % 10 === 0; }, isSq, isPr, function (n) { return n > 9; }];
+  function oneOdd(set, odd) {
+    return LOOKS.every(function (f) {
+      var yes = set.filter(f), no = set.filter(function (n) { return !f(n); });
+      return (yes.length !== 1 || yes[0] === odd) && (no.length !== 1 || no[0] === odd);
+    });
+  }
 
   function pics(c, cls, tier) {
     var name, memb, oname, other;
@@ -76,7 +87,8 @@
   function nums(c, hard) {
     var r = c.pick(hard ? NUM : NUM.slice(0, 5)), yes = [], no = [];
     for (var n = r[3]; n <= r[4]; n++) (r[0](n) ? yes : no).push(n);
-    var three = c.shuffle(yes).slice(0, 3), odd = c.pick(no);
+    var three, odd, t = 0;
+    do { three = c.shuffle(yes).slice(0, 3); odd = c.pick(no); } while (!oneOdd(three.concat([odd]), odd) && t++ < 2000);
     var opts = c.shuffle(three.concat([odd]).map(String));
     return { show: c.typed ? opts.join(', ') : '🕵️', ask: c.typed ? 'Three numbers go together. Type the one that does not belong.' : 'Three numbers go together. Which number does not belong?', options: opts, answer: String(odd),
       why: three.join(', ') + ' are ' + r[1] + '. ' + odd + ' is not.' };

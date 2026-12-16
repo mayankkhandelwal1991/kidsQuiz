@@ -13,8 +13,8 @@
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var ADJ = [['taller', 'shorter', 'tallest', 'shortest'], ['older', 'younger', 'oldest', 'youngest'], ['faster', 'slower', 'fastest', 'slowest'], ['heavier', 'lighter', 'heaviest', 'lightest']];
 
-  function biggest(c) {
-    var span = c.cls === 0 ? 3 : 4, pick = c.shuffle(BIG.map(function (_, i) { return i; })).slice(0, span).sort(function (a, b) { return a - b; });
+  function biggest(c) {   // no giraffe here: it is taller than an elephant but not bigger
+    var span = c.cls === 0 ? 3 : 4, pick = c.shuffle([0, 1, 2, 3, 4, 5, 7, 8]).slice(0, span).sort(function (a, b) { return a - b; });
     var big = c.rnd() < 0.6, ans = BIG[big ? pick[pick.length - 1] : pick[0]];
     var opts = c.shuffle(pick.map(function (i) { return BIG[i]; }));
     return { show: '🤔', ask: big ? 'Which animal is the biggest?' : 'Which animal is the smallest?', options: opts, answer: ans,

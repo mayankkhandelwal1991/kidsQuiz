@@ -53,7 +53,7 @@ function eat() {
   for (let k = 0; k < 10; k++) crumbs.push({ x: mx, y: monY() + 10, vx: (Math.random() - 0.5) * 300, vy: -Math.random() * 300, l: 0.6, e: item.e });
   if (item.bad) {
     lives--; G.hudSet('lives', Math.max(0, lives)); mood = 'yuck'; moodT = 1.6; KQ3D.sfx('wrong'); G.flash('#bbf7d0');
-    say(['BLEHH! 🤢', 'Yuck, a ' + (item.e === '🧦' ? 'sock' : 'shoe') + '!', 'Ewww! 🤮'][Math.floor(Math.random() * 3)]);
+    say(['BLEHH! 🤢', 'Yuck, a ' + { '🧦': 'sock', '👟': 'shoe', '🪨': 'rock', '🧽': 'sponge', '🧸': 'teddy' }[item.e] + '!', 'Ewww! 🤮'][Math.floor(Math.random() * 3)]);
     if (lives <= 0) { G.over({ score, title: mon.name + ' has a tummy ache! 🤢', lines: ['😋 ' + fed + ' yummy bites'] }); return; }
   } else {
     fed++; const pts = 10 + (size > 1.4 ? 5 : 0); score += pts; G.score(score); mood = 'yum'; moodT = 0.9; size = Math.min(1.8, size + 0.04);

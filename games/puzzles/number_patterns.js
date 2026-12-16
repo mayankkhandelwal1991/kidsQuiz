@@ -67,7 +67,8 @@
     if (r === 'fib') { var f0 = c.int(1, 4), f1 = c.int(f0, f0 + 4), s = [f0, f1]; while (s.length < 7) s.push(s[s.length - 1] + s[s.length - 2]); return { seq: s, rule: 'Add the two numbers before to get the next.' }; }
     if (r === 'cube') { start = c.int(1, 3); return { seq: map(start, 5, function (n) { return n * n * n; }), rule: 'Cube numbers (n × n × n).' }; }
     if (r === 'prime') { var P = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53], i0 = c.int(0, 8); return { seq: P.slice(i0, i0 + 6), rule: 'Prime numbers: only 1 and themselves divide them.' }; }
-    if (r === 'x2plus') { start = c.int(1, 5); return { seq: two(start, 2, -1, 5), rule: 'Double, then take away 1.' }; }
+    if (r === 'x2plus') { start = c.int(2, 6);   // from 1 it would be 1, 1, 1 …
+      return { seq: two(start, 2, -1, 5), rule: 'Double, then take away 1.' }; }
     if (r === 'alt') { var x = c.pick([5, 7, 10]), y = c.pick([2, 3]); start = c.int(5, 30); return { seq: alt(start, x, -y, 6), rule: 'Add ' + x + ', take away ' + y + ', again and again.' }; }
     start = c.int(1, 4); var out = [start]; for (var j = 1; j < 6; j++) out.push(j % 2 ? out[j - 1] * 2 : out[j - 1] + 3);
     return { seq: out, rule: 'Double, then add 3, again and again.' };

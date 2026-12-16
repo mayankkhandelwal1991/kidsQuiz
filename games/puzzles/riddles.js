@@ -29,7 +29,7 @@
     [2, 'I wear a coat of stripes and I roar.', '🐯', ['🦓', '🦁', '🐝'], 'A tiger has stripes and roars. (A zebra has stripes but does not roar.)'],
     [2, 'I have one eye but I cannot see. You put thread through me.', '🪡', ['🌀', '👁️', '🔍'], 'A needle has an eye for the thread.'],
     [2, 'I am white, I fall in winter and you can make a man from me.', '❄️', ['🌧️', '☁️', '🥛'], 'Snow falls in winter.'],
-    [2, 'I have legs but I cannot walk. You sit on me.', '🪑', ['🐕', '🛏️', '🕷️'], 'A chair has legs.'],
+    [2, 'I have legs but I cannot walk. You sit on me.', '🪑', ['🐕', '🚪', '🕷️'], 'A chair has legs.'],
     [2, 'I have a bark but no bite. Birds sit on me.', '🌳', ['🐶', '🐺', '🪵'], 'A tree has bark.'],
     [3, 'What has a head and a tail but no body?', 'A coin', ['A snake', 'A comb', 'A kite'], 'A coin has a head side and a tail side.'],
     [3, 'What goes up but never comes down?', 'Your age', ['A ball', 'A kite', 'Rain'], 'You keep getting older!'],
@@ -40,14 +40,14 @@
     [3, 'What can you catch but not throw?', 'A cold', ['A ball', 'A fish', 'A bus'], 'You catch a cold, but you cannot throw it.'],
     [3, 'What is always in front of you but you can never see it?', 'The future', ['Your nose', 'The sky', 'A mirror'], 'The future is ahead, but you cannot see it yet.'],
     [3, 'What gets wetter the more it dries?', 'A towel', ['Rain', 'A fish', 'Paint'], 'A towel gets wet as it dries you.'],
-    [3, 'I am tall when I am young and short when I am old.', 'A candle', ['A tree', 'A pencil', 'A man'], 'A candle gets shorter as it burns.'],
+    [3, 'I am tall when I am young and short when I am old.', 'A candle', ['A tree', 'A river', 'A man'], 'A candle gets shorter as it burns.'],
     [3, 'What month has 28 days?', 'All of them', ['February', 'March', 'None'], 'Every month has at least 28 days!'],
-    [3, 'What has an eye but cannot see?', 'A needle', ['A bat', 'A potato', 'A mole'], 'A needle has an eye.'],
+    [3, 'What has an eye but cannot see?', 'A needle', ['A rabbit', 'A spoon', 'A shoe'], 'A needle has an eye.'],
     [3, 'What can fill a room but takes no space?', 'Light', ['Air', 'Water', 'A sofa'], 'Light fills the room and takes no space.'],
     [3, 'What belongs to you, but others use it more than you?', 'Your name', ['Your toys', 'Your bag', 'Your shoes'], 'People call you by your name.'],
     [3, 'What has legs but does not walk?', 'A table', ['A boy', 'A spider', 'A dog'], 'A table has legs.'],
     [3, 'What kind of band never plays music?', 'A rubber band', ['A rock band', 'A school band', 'A brass band'], 'A rubber band makes no music.'],
-    [4, 'The more of me there is, the less you see. What am I?', 'Darkness', ['Fog', 'Light', 'Water'], 'More darkness means you see less.'],
+    [4, 'The more of me there is, the less you see. What am I?', 'Darkness', ['Sugar', 'Light', 'Water'], 'More darkness means you see less.'],
     [4, 'What has cities but no houses, forests but no trees, and water but no fish?', 'A map', ['A fish tank', 'A dream', 'A painting'], 'A map shows cities, forests and water.'],
     [4, 'What can travel around the world while staying in a corner?', 'A stamp', ['A plane', 'A spider', 'A ball'], 'A stamp stays in the corner of a letter.'],
     [4, 'If you have me, you want to share me. If you share me, you do not have me.', 'A secret', ['Money', 'A cake', 'A toy'], 'Once you tell a secret, it is not a secret.'],
@@ -78,10 +78,10 @@
     'Your age': ['age', 'my age'], 'The letter M': ['M'], 'The letter E': ['E'], 'A deck of cards': ['cards', 'deck', 'pack of cards'],
     'His mother': ['mother', 'mom', 'mum', 'mummy', 'his mom'], 'Seven': ['7'], '11': ['eleven'], 'Nine': ['9'], 'All of them': ['all', 'every month', 'all months'],
     'Roosters do not lay eggs': ['roosters dont lay eggs', 'rooster dont lay eggs', 'none', 'no side', 'no egg', 'roosters cant lay eggs', 'neither'],
-    'Your word': ['word', 'promise', 'a promise'], 'Your breath': ['breath'], 'Your name': ['name', 'my name'], 'Darkness': ['dark'],
+    'Your word': ['word', 'promise', 'a promise'], 'Your breath': ['breath'], 'Your name': ['name', 'my name'], 'Darkness': ['dark', 'fog', 'mist', 'smoke'], 'A needle': ['needle', 'potato', 'storm', 'hurricane', 'cyclone'],
     'The future': ['future', 'tomorrow'], 'An egg': ['egg'], 'Light': ['sunlight'], 'A coin': ['coin', 'rupee coin'],
-    'A towel': ['towel'], 'A candle': ['candle'], 'A glove': ['gloves'], 'A cold': ['cold', 'fever'], 'Ton': ['TON'], 'Short': ['short'],
-    'A battery': ['battery', 'cell'], 'A hole': ['hole', 'pit'], 'A table': ['table', 'desk'], 'A road': ['road', 'path'], 'A piano': ['piano', 'keyboard']
+    'A towel': ['towel'], 'A candle': ['candle', 'pencil', 'crayon', 'chalk'], 'A glove': ['gloves'], 'A cold': ['cold', 'fever'], 'Ton': ['TON'], 'Short': ['short'],
+    'A battery': ['battery', 'cell'], 'A hole': ['hole', 'pit'], 'A table': ['table', 'desk', 'chair', 'bed', 'stool'], 'A road': ['road', 'path'], 'A piano': ['piano', 'keyboard']
   };
   var items = R.map(function (r) { return { t: r[0], q: r[1], a: r[2], w: r[3], why: r[4] }; });
 

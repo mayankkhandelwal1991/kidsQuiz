@@ -51,6 +51,10 @@ const LINKS = [
   { how: 'goes on your', pairs: [['🧦', '🦶'], ['🧤', '✋'], ['🧢', '🧒'], ['👓', '👀']] },
   { how: 'is used with', pairs: [['🔑', '🔒'], ['✏️', '📘'], ['🪥', '🦷'], ['☂️', '🌧️'], ['⚽', '🥅']] }
 ];
+// things that also go with the picture another way (a bee: flower AND honey) are never offered as wrong answers
+const ALSO = { '🐧': ['🌊'], '🐟': ['🥅'], '🐔': ['🪺', '🛖'], '🐑': ['🛖'], '🐰': ['🍎', '🌸'], '🐒': ['🍎', '🥕'], '🐭': ['🥛', '🍎', '🛖', '🥕'], '🐝': ['🪺', '🍎'], '🐦': ['🍎', '🥚'], '🐄': ['🌸'],
+  '🌳': ['🪺', '🌸', '🍌', '🎋'], '🧦': ['🧒'], '🧤': ['🧒'], '👓': ['🧒'], '🪥': ['🧒'], '⚽': ['🦶', '🧒'], '✏️': ['✋'], '🔑': ['✋'], '☂️': ['✋', '🧒'] };
+const goesToo = (a, b) => LINKS.some((x) => x.pairs.some((p) => p[0] === a && p[1] === b)) || (ALSO[a] || []).indexOf(b) >= 0;
 const TYPES = [
   { id: 'pic', icon: '🔴', name: 'Picture Patterns', gen(l) {
       const set = shuffle(pick(SETS)), unit = [['A', 'B'], ['A', 'A', 'B'], ['A', 'B', 'C'], ['A', 'A', 'B', 'B'], ['A', 'B', 'C', 'D'], ['A', 'B', 'B', 'C', 'D']][l - 1].map((c) => set['ABCD'.indexOf(c)]);
@@ -81,7 +85,7 @@ const TYPES = [
       const g = pick(LINKS), [p1, p2] = shuffle(g.pairs).slice(0, 2), ans = p2[1];
       // easy: wrong answers from other groups; hard: from the same group (closer thinking)
       const pool = l <= 2 ? LINKS.filter((x) => x !== g).flatMap((x) => x.pairs.map((p) => p[1])) : g.pairs.filter((p) => p !== p2).map((p) => p[1]).concat(LINKS.filter((x) => x !== g).flatMap((x) => x.pairs.map((p) => p[1])));
-      const wrong = [...new Set(pool.filter((e) => e !== ans && e !== p1[1]))];
+      const wrong = [...new Set(pool.filter((e) => e !== ans && e !== p1[1] && !goesToo(p2[0], e)))];
       const opts = shuffle([ans, ...(l <= 2 ? shuffle(wrong) : wrong).slice(0, 3)]);
       return { ask: p1[0] + ' goes with ' + p1[1] + '. So ' + p2[0] + ' goes with…', seq: [{ e: p1[0] }, { t: '→' }, { e: p1[1] }, { t: '&nbsp;&nbsp;' }, { e: p2[0] }, { t: '→' }], ans, opts, pic: true, why: p2[0] + ' ' + g.how + ' ' + ans };
     } }

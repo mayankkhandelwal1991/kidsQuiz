@@ -21,7 +21,7 @@ const THEMES = [
   { icon: '🌻', name: 'Garden', bg: ['#bbf7d0', '#86efac'], items: ['🌻', '🌷', '🌸', '🍄', '🐞', '🐝', '🦋', '🐌', '🐛', '🌳', '🪴', '🥕', '🍓', '🐸', '🐦', '🐇', '🪨', '🌼', '🍃', '🌱'] },
   { icon: '🧸', name: 'Bedroom', bg: ['#fde68a', '#fbcfe8'], items: ['🧸', '📚', '⏰', '🧦', '👟', '🎒', '✏️', '🎨', '🪀', '🪁', '🎈', '🧩', '🎲', '🚗', '🤖', '🎁', '🕯️', '🖍️', '🧢', '🥛'] },
   { icon: '🏖️', name: 'Beach', bg: ['#bae6fd', '#fde68a'], items: ['🐚', '🦀', '⛱️', '🏐', '🐠', '🐙', '🦞', '🌴', '🍉', '🍦', '🕶️', '🩴', '🪣', '⭐', '🐬', '🐢', '⛵', '🥥', '🦭', '🐟'] },
-  { icon: '🚀', name: 'Space', bg: ['#1e1b4b', '#6d28d9'], items: ['🚀', '🛸', '🪐', '🌙', '⭐', '☄️', '🌍', '👨‍🚀', '🛰️', '👽', '🔭', '🌟', '💫', '🌑', '🤖', '🔋', '📡', '🌠', '🌞', '✨'] }
+  { icon: '🚀', name: 'Space', bg: ['#1e1b4b', '#6d28d9'], items: ['🚀', '🛸', '🪐', '🌙', '⭐', '☄️', '🌍', '👨‍🚀', '🛰️', '👽', '🔭', '🌑', '🤖', '🔋', '📡', '🌞', '🌈', '⚡', '🔦', '🎒', '🧭'] }
 ];
 const ROUNDS = 3, FIND = 6;
 const G = KQ3D.init({
@@ -50,9 +50,13 @@ function scene() {
 }
 function layout() {
   const top = 70, bottom = 96, W = C.w, H = C.h - top - bottom;
+  items.forEach((it) => { it.put = false; });
   items.forEach((it) => {
     it.s = (it.target ? 0.75 + Math.random() * 0.4 : 0.6 + Math.random() * 0.9) * Math.min(W, H) * 0.11;
-    it.x = 20 + Math.random() * (W - 40); it.y = top + 20 + Math.random() * (H - 40); it.rot = (Math.random() - 0.5) * 1.2;
+    const put = () => { it.x = 20 + Math.random() * (W - 40); it.y = top + 20 + Math.random() * (H - 40); }; put();
+    // things to find never cover each other: a found one on top would hide the next one for good
+    if (it.target) for (let k = 0; k < 300 && items.some((o) => o !== it && o.target && o.put && Math.hypot(o.x - it.x, o.y - it.y) < (o.s + it.s) * 0.62); k++) put();
+    it.put = true; it.rot = (Math.random() - 0.5) * 1.2;
   });
 }
 function drawBar() {
@@ -70,7 +74,8 @@ G.scene.addEventListener('pointerdown', (e) => {
   // topmost item under the finger
   for (let k = items.length - 1; k >= 0; k--) {
     const it = items[k]; if (Math.hypot(x - it.x, y - it.y) > it.s * 0.55) continue;
-    if (it.target && !it.target.got) { found(it); return; }
+    if (it.target && it.target.got) continue;   // already found: look at what lies under it
+    if (it.target) { found(it); return; }
     break;
   }
   misses.push({ x, y, l: 0.5 }); KQ3D.sfx('tick');

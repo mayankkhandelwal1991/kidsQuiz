@@ -71,7 +71,7 @@ registerQuiz("plants", 1, [
   { question: "What color are ripe strawberries?", answer: "Red", options: ["Red", "Blue", "Yellow", "Purple"] },
   { question: "What is the name for a plant grown mainly for its beautiful flowers?", answer: "Flowering plant", options: ["Flowering plant", "Vegetable plant", "Fruit plant", "Weed"] },
   { question: "What is a garden full of vegetables called?", answer: "Vegetable garden", options: ["Vegetable garden", "Flower garden", "Rock garden", "Water garden"] },
-  { question: "What do we call a large area where fruit trees are grown?", answer: "Orchard", options: ["Orchard", "Farm", "Garden", "Field"] },
+  { question: "What do we call a large area where fruit trees are grown?", answer: "Orchard", options: ["Orchard", "Desert", "Garden", "Field"] },
   { question: "What do we call a large area where crops like wheat are grown?", answer: "Field", options: ["Field", "Orchard", "Garden", "Forest"] },
   { question: "What tree is very large, old, and has roots that hang down from its branches?", answer: "Banyan tree", options: ["Banyan tree", "Mango tree", "Coconut tree", "Apple tree"] },
   { question: "What tree is tall, has needle-like leaves, and grows in cold mountains?", answer: "Pine tree", options: ["Pine tree", "Mango tree", "Banyan tree", "Coconut tree"] },

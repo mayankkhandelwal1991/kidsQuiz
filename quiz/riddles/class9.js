@@ -20,7 +20,7 @@ registerQuiz("riddles", 9, [
   { question: "What has one eye but cannot see?", answer: "A needle", options: ["A camera sees", "A cyclops myth", "A needle", "A human"] },
   { question: "What can travel around the world while staying in a corner?", answer: "A stamp", options: ["A stamp", "A ship", "A plane always moves", "A car"] },
   { question: "What comes down but never goes up?", answer: "Rain", options: ["A ball", "A bird", "Rain", "A rocket"] },
-  { question: "What building has the most stories?", answer: "A library", options: ["A skyscraper only floors", "A library", "A hut", "A shed"] },
+  { question: "What building has the most stories?", answer: "A library", options: ["A shop", "A library", "A hut", "A shed"] },
   { question: "What has many teeth but cannot bite?", answer: "A comb", options: ["A shark", "A dog", "A saw bites wood metaphor", "A comb"] },
   { question: "What can you catch but not throw?", answer: "A cold", options: ["A cold", "A ball", "A paper plane", "A frisbee"] },
   { question: "I have hands but cannot clap. What am I?", answer: "A clock", options: ["A glove", "A clock", "A mountain", "A river"] },

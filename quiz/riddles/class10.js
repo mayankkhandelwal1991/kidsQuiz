@@ -25,7 +25,7 @@ registerQuiz("riddles", 10, [
   { question: "What loses its head in the morning and gets it back at night?", answer: "A pillow", options: ["A coin", "A bottle", "A pillow", "A person"] },
   { question: "What has one eye but cannot see?", answer: "A needle", options: ["A camera sees", "A cyclops myth", "A needle", "A human"] },
   { question: "What runs but never walks?", answer: "Water / a river / a nose", options: ["A robot always walks option", "Water / a river / a nose", "A human", "A cat"] },
-  { question: "What building has the most stories?", answer: "A library", options: ["A skyscraper only floors", "A library", "A hut", "A shed"] },
+  { question: "What building has the most stories?", answer: "A library", options: ["A shop", "A library", "A hut", "A shed"] },
   { question: "What can you catch but not throw?", answer: "A cold", options: ["A cold", "A ball", "A paper plane", "A frisbee"] },
   { question: "What can fill a room but takes no space?", answer: "Light", options: ["Light", "Furniture", "Air always mass", "Water floods"] },
   { question: "What has keys but no locks?", answer: "A piano / keyboard", options: ["A chest always lock", "A door always lock", "A piano / keyboard", "A car always lock"] },

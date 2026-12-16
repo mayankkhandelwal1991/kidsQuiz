@@ -21,7 +21,7 @@ registerQuiz("riddles", 8, [
   { question: "What can you keep after giving to someone?", answer: "Your word", options: ["Your word", "A gift always lose", "Money always lose", "A toy always lose"] },
   { question: "I speak without a mouth. What am I?", answer: "An echo", options: ["A chair", "An echo", "A rock", "A book silent"] },
   { question: "What has keys but no locks?", answer: "A piano / keyboard", options: ["A chest always lock", "A door always lock", "A piano / keyboard", "A car always lock"] },
-  { question: "What building has the most stories?", answer: "A library", options: ["A skyscraper only floors", "A library", "A hut", "A shed"] },
+  { question: "What building has the most stories?", answer: "A library", options: ["A shop", "A library", "A hut", "A shed"] },
   { question: "What has a head and a tail but no body?", answer: "A coin", options: ["A kite", "A coin", "A snake", "A dog"] },
   { question: "What is always in front of you but can't be seen?", answer: "The future", options: ["Your nose tip sometimes seen", "A wall always", "A book always", "The future"] },
   { question: "What comes down but never goes up?", answer: "Rain", options: ["A ball", "A bird", "Rain", "A rocket"] },

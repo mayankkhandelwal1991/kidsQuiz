@@ -64,7 +64,7 @@ registerQuiz("animals", 4, [
   { question: "What is the most venomous marine animal, found in Australian waters?", answer: "Box jellyfish", options: ["Box jellyfish", "Stonefish", "Blue-ringed octopus", "Cone snail"] },
   { question: "What small, colorful octopus is highly venomous despite its size?", answer: "Blue-ringed octopus", options: ["Blue-ringed octopus", "Box jellyfish", "Giant squid", "Stonefish"] },
   { question: "Which land animal is famous for changing direction quickly at high speed while hunting?", answer: "Cheetah", options: ["Cheetah", "Lion", "Tiger", "Leopard"] },
-  { question: "Which animal has the strongest sense of smell, used by police for tracking?", answer: "Dog", options: ["Dog", "Cat", "Bear", "Elephant"] },
+  { question: "Which animal with a strong sense of smell helps the police follow a trail?", answer: "Dog", options: ["Dog", "Cat", "Bear", "Elephant"] },
   { question: "What is the fastest land animal over short distances?", answer: "Cheetah", options: ["Cheetah", "Pronghorn Antelope", "Lion", "Horse"] },
   { question: "What is the second-fastest land animal after the cheetah?", answer: "Pronghorn Antelope", options: ["Pronghorn Antelope", "Horse", "Lion", "Gazelle"] },
   { question: "What animal, found in Africa, is known for extremely long horns and speed?", answer: "Gazelle", options: ["Gazelle", "Zebra", "Giraffe", "Hyena"] },

@@ -10,7 +10,7 @@ registerQuiz("riddles", 6, [
   { question: "I have hands but cannot clap. What am I?", answer: "A clock", options: ["A glove", "A clock", "A mountain", "A river"] },
   { question: "What can you keep after giving to someone?", answer: "Your word", options: ["Your word", "A gift always lose", "Money always lose", "A toy always lose"] },
   { question: "What can fill a room but takes no space?", answer: "Light", options: ["Light", "Furniture", "Air always mass", "Water floods"] },
-  { question: "What building has the most stories?", answer: "A library", options: ["A skyscraper only floors", "A library", "A hut", "A shed"] },
+  { question: "What building has the most stories?", answer: "A library", options: ["A shop", "A library", "A hut", "A shed"] },
   { question: "What is always in front of you but can't be seen?", answer: "The future", options: ["Your nose tip sometimes seen", "A wall always", "A book always", "The future"] },
   { question: "What has words but never speaks?", answer: "A book", options: ["A teacher", "A phone call", "A radio", "A book"] },
   { question: "What can travel around the world while staying in a corner?", answer: "A stamp", options: ["A stamp", "A ship", "A plane always moves", "A car"] },

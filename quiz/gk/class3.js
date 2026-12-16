@@ -9,7 +9,7 @@ registerQuiz("gk", 3, [
   { question: "What is the national fruit of India?", answer: "Mango", options: ["Mango", "Apple", "Banana", "Orange"] },
   { question: "What is the national animal of India?", answer: "Tiger", options: ["Tiger", "Lion", "Elephant", "Horse"] },
   { question: "What is the national bird of India?", answer: "Peacock", options: ["Peacock", "Parrot", "Crow", "Sparrow"] },
-  { question: "How many colours are in the Indian flag?", answer: "Three", options: ["Three", "Two", "Four", "Five"] },
+  { question: "How many coloured stripes are in the Indian flag?", answer: "Three", options: ["Three", "Two", "Four", "Five"] },
   { question: "What is in the middle of the Indian flag?", answer: "Ashoka Chakra", options: ["Ashoka Chakra", "A star", "A moon", "A lion"] },
   { question: "How many spokes does the Ashoka Chakra have?", answer: "24", options: ["24", "12", "10", "30"] },
   { question: "Who is called the Father of the Nation?", answer: "Mahatma Gandhi", options: ["Mahatma Gandhi", "Jawaharlal Nehru", "Bhagat Singh", "Sardar Patel"] },

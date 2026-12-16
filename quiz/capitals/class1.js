@@ -36,7 +36,7 @@ registerQuiz("capitals", 1, [
   { question: "Capital of Jammu and Kashmir?", answer: "Srinagar", options: ["Srinagar", "Jammu", "Leh", "Ladakh"] },
   { question: "Capital of Ladakh?", answer: "Leh", options: ["Leh", "Srinagar", "Kargil", "Jammu"] },
   { question: "Capital of Puducherry?", answer: "Puducherry", options: ["Puducherry", "Karaikal", "Mahe", "Yanam"] },
-  { question: "Capital of Andaman and Nicobar Islands?", answer: "Port Blair", options: ["Port Blair", "Kavaratti", "Diglipur", "Havelock"] },
+  { question: "Capital of Andaman and Nicobar Islands?", answer: "Sri Vijaya Puram (Port Blair)", options: ["Sri Vijaya Puram (Port Blair)", "Kavaratti", "Diglipur", "Havelock"] },
   { question: "Capital of Lakshadweep?", answer: "Kavaratti", options: ["Kavaratti", "Port Blair", "Agatti", "Minicoy"] },
   { question: "Capital of Chandigarh (UT)?", answer: "Chandigarh", options: ["Chandigarh", "Panchkula", "Mohali", "Zirakpur"] },
   { question: "Capital of USA?", answer: "Washington D.C.", options: ["Washington D.C.", "New York", "Los Angeles", "Chicago"] },

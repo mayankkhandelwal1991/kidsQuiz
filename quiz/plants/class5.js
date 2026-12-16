@@ -51,7 +51,7 @@ registerQuiz("plants", 5, [
   { question: "What is the movement of a plant part toward or away from light called?", answer: "Phototropism", options: ["Phototropism", "Geotropism", "Hydrotropism", "Thigmotropism"] },
   { question: "What is the movement of a plant root toward gravity called?", answer: "Geotropism", options: ["Geotropism", "Phototropism", "Hydrotropism", "Thigmotropism"] },
   { question: "What is the movement of a plant part toward water called?", answer: "Hydrotropism", options: ["Hydrotropism", "Phototropism", "Geotropism", "Thigmotropism"] },
-  { question: "What plant, Bryophyllum, can grow new plants from buds along its leaf edges?", answer: "Bryophyllum", options: ["Bryophyllum", "Aloe vera", "Neem", "Tulsi"] },
+  { question: "Which plant can grow new plants from buds along its leaf edges?", answer: "Bryophyllum", options: ["Bryophyllum", "Aloe vera", "Neem", "Tulsi"] },
   { question: "What is asexual reproduction using a part of the plant, like a stem cutting, called?", answer: "Vegetative propagation", options: ["Vegetative propagation", "Sexual reproduction", "Pollination", "Fertilization"] },
   { question: "What term describes growing a new plant from a cut stem placed in water or soil?", answer: "Cutting", options: ["Cutting", "Grafting", "Layering", "Budding"] },
   { question: "What technique joins parts of two different plants to grow as one, common in fruit trees?", answer: "Grafting", options: ["Grafting", "Cutting", "Layering", "Budding"] },

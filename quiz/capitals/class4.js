@@ -23,6 +23,6 @@ registerQuiz("capitals", 4, [
   { question: "Capital of Myanmar?", answer: "Naypyidaw", options: ["Naypyidaw", "Yangon", "Bangkok", "Dhaka"] },
   { question: "Capital of the Maldives?", answer: "Malé", options: ["Malé", "Colombo", "Port Blair", "Dhaka"] },
   { question: "Capital of Afghanistan?", answer: "Kabul", options: ["Kabul", "Islamabad", "Tehran", "Kandahar"] },
-  { question: "The capital of the Union Territory of Andaman and Nicobar Islands is…", answer: "Port Blair", options: ["Port Blair", "Kavaratti", "Daman", "Puducherry"] },
+  { question: "The capital of the Union Territory of Andaman and Nicobar Islands is…", answer: "Sri Vijaya Puram (Port Blair)", options: ["Sri Vijaya Puram (Port Blair)", "Kavaratti", "Daman", "Puducherry"] },
   { question: "The capital of the Union Territory of Ladakh is…", answer: "Leh", options: ["Leh", "Kargil", "Srinagar", "Shimla"] },
 ]);

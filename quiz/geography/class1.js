@@ -94,7 +94,7 @@ registerQuiz("geography", 1, [
   { question: "What word means 'very hot and rainy forest'?", answer: "Rainforest", options: ["Rainforest", "Desert", "Tundra", "Grassland"] },
   { question: "What is a large area of grass with few trees called?", answer: "Grassland", options: ["Grassland", "Forest", "Desert", "Wetland"] },
   { question: "What is wet, marshy land called?", answer: "Wetland", options: ["Wetland", "Desert", "Plateau", "Plain"] },
-  { question: "What word describes land covered in snow all year?", answer: "Tundra", options: ["Tundra", "Desert", "Rainforest", "Grassland"] },
+  { question: "What do we call very cold land with no trees, where the ground stays frozen?", answer: "Tundra", options: ["Tundra", "Desert", "Rainforest", "Grassland"] },
   { question: "What do we call the beginning point of a river?", answer: "Source", options: ["Source", "Mouth", "Delta", "Bank"] },
   { question: "What is the edge of a river or lake called?", answer: "Bank", options: ["Bank", "Source", "Delta", "Bed"] },
   { question: "What do we call water falling from a great height?", answer: "Waterfall", options: ["Waterfall", "Fountain", "Spring", "Stream"] },

@@ -78,7 +78,7 @@ registerQuiz("riddles", 1, [
   { question: "I have four legs, a tail, and I bark loudly at strangers. What am I?", answer: "Dog", options: ["Dog", "Cat", "Cow", "Horse"] },
   { question: "I live in the sea, have fins, and swim in schools. What am I?", answer: "Fish", options: ["Fish", "Whale", "Octopus", "Crab"] },
   { question: "I am small, red, and ladybugs love to sit on my leaves sometimes. What am I? (a fruit)", answer: "Strawberry", options: ["Strawberry", "Cherry", "Tomato", "Apple"] },
-  { question: "I have a long neck like a snake but I swim like a bird. What am I?", answer: "Swan", options: ["Swan", "Duck", "Goose", "Ostrich"] },
+  { question: "I have a long neck like a snake but I swim like a bird. What am I?", answer: "Swan", options: ["Swan", "Duck", "Hen", "Ostrich"] },
   { question: "I am white, fluffy, and float across the sky. What am I?", answer: "Cloud", options: ["Cloud", "Bird", "Kite", "Balloon"] },
   { question: "I am small, red, and crawl with many legs, sometimes spotted black. What am I?", answer: "Ladybug", options: ["Ladybug", "Ant", "Spider", "Beetle"] },
   { question: "I have a curly tail and say 'oink oink'. What am I?", answer: "Pig", options: ["Pig", "Cow", "Sheep", "Goat"] },

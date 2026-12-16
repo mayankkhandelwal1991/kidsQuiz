@@ -91,7 +91,7 @@ registerQuiz("sports", 1, [
   { question: "What water sport is played with a ball in a swimming pool by two teams?", answer: "Water polo", options: ["Water polo", "Diving", "Swimming", "Rowing"] },
   { question: "What sport uses long oars to move a boat across water, often in teams?", answer: "Rowing", options: ["Rowing", "Sailing", "Kayaking", "Diving"] },
   { question: "What sport uses wind and sails to move a boat across water?", answer: "Sailing", options: ["Sailing", "Rowing", "Kayaking", "Surfing"] },
-  { question: "What is a very old Indian traditional sport where teams play with a ball made of cloth, hitting with hands?", answer: "Gilli Danda", options: ["Gilli Danda", "Cricket", "Football", "Hockey"] },
+  { question: "In which old Indian game do we hit a small wooden piece with a stick?", answer: "Gilli Danda", options: ["Gilli Danda", "Cricket", "Football", "Hockey"] },
   { question: "What sport uses horses and requires jumping over fences?", answer: "Equestrian", options: ["Equestrian", "Polo", "Racing", "Rodeo"] },
   { question: "What sport requires balancing and doing flips on a mat or equipment?", answer: "Gymnastics", options: ["Gymnastics", "Athletics", "Swimming", "Cycling"] },
   { question: "What sport involves running, jumping and throwing events combined, often at school sports day?", answer: "Athletics", options: ["Athletics", "Gymnastics", "Swimming", "Cycling"] },
@@ -108,7 +108,7 @@ registerQuiz("sports", 1, [
   { question: "What do we call the group of people who watch a sports match live?", answer: "Spectators", options: ["Spectators", "Players", "Coaches", "Referees"] },
   { question: "What do we call it when a game score is tied and extra time is needed?", answer: "Overtime", options: ["Overtime", "Halftime", "Timeout", "Break"] },
   { question: "What do we call the break in the middle of a football match?", answer: "Halftime", options: ["Halftime", "Overtime", "Timeout", "Injury time"] },
-  { question: "What do we call a pause a coach can call during a match to talk to players?", answer: "Timeout", options: ["Timeout", "Halftime", "Overtime", "Break"] },
+  { question: "What do we call a pause a coach can call during a match to talk to players?", answer: "Timeout", options: ["Timeout", "Halftime", "Overtime", "Kick-off"] },
   { question: "What is worn on the hands by a wicketkeeper or goalkeeper to help catch?", answer: "Gloves", options: ["Gloves", "Shoes", "Helmet", "Pads"] },
   { question: "What is worn on the legs by a cricket batsman for protection?", answer: "Pads", options: ["Pads", "Gloves", "Helmet", "Shoes"] },
 ]);

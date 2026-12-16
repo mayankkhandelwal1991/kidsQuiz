@@ -29,7 +29,7 @@ registerQuiz("riddles", 7, [
   { question: "What has four wheels and flies?", answer: "A garbage truck (flies=insects) / or airplane no 4 wheels riddle classic dumpster", options: ["A train", "A bike 2 wheels", "A car no flies", "A garbage truck (flies=insects) / or airplane no 4 wheels riddle classic dumpster"] },
   { question: "What is always in front of you but can't be seen?", answer: "The future", options: ["Your nose tip sometimes seen", "A wall always", "A book always", "The future"] },
   { question: "The more you take, the more you leave behind. What are they?", answer: "Footsteps", options: ["Coins", "Photos", "Footsteps", "Candies"] },
-  { question: "What building has the most stories?", answer: "A library", options: ["A skyscraper only floors", "A library", "A hut", "A shed"] },
+  { question: "What building has the most stories?", answer: "A library", options: ["A shop", "A library", "A hut", "A shed"] },
   { question: "What has words but never speaks?", answer: "A book", options: ["A teacher", "A phone call", "A radio", "A book"] },
   { question: "I have branches but no fruit. What am I?", answer: "A bank", options: ["A river", "A tree fruit possible", "A bank", "A road"] },
   { question: "What has a face and two hands but no arms?", answer: "A clock", options: ["A person", "A monkey", "A clock", "A doll"] },

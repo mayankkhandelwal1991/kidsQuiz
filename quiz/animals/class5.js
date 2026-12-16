@@ -36,7 +36,7 @@ registerQuiz("animals", 5, [
   { question: "Migratory bird example?", answer: "Siberian Crane", options: ["Siberian Crane", "Peacock", "Sparrow", "Pigeon"] },
   { question: "What is India's national aquatic animal?", answer: "River Dolphin", options: ["River Dolphin", "Whale Shark", "Crocodile", "Turtle"] },
   { question: "What is India's national heritage animal?", answer: "Elephant", options: ["Elephant", "Tiger", "Lion", "Peacock"] },
-  { question: "Where is the Bengal Tiger most famously found in India, a mangrove forest?", answer: "Sundarbans", options: ["Sundarbans", "Gir Forest", "Kaziranga", "Ranthambore"] },
+  { question: "Which mangrove forest in India is famous for the Royal Bengal Tiger?", answer: "Sundarbans", options: ["Sundarbans", "Gir Forest", "Kaziranga", "Ranthambore"] },
   { question: "Where is the Asiatic Lion found exclusively in India?", answer: "Gir Forest, Gujarat", options: ["Gir Forest, Gujarat", "Sundarbans", "Kaziranga", "Ranthambore"] },
   { question: "Where is the one-horned rhinoceros mainly found in India?", answer: "Kaziranga National Park, Assam", options: ["Kaziranga National Park, Assam", "Gir Forest", "Sundarbans", "Ranthambore"] },
   { question: "What type of crocodile is known for its long thin snout, found in Indian rivers?", answer: "Gharial", options: ["Gharial", "Saltwater crocodile", "Mugger crocodile", "Alligator"] },

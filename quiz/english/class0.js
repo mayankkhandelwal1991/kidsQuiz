@@ -18,7 +18,7 @@ registerQuiz("english", 0, [
   { question: "🐐 starts with which letter?", answer: "G", options: ["G", "H", "A", "B"] },
   { question: "🎩 starts with which letter?", answer: "H", options: ["H", "G", "A", "B"] },
   { question: "🍦 starts with which letter?", answer: "I", options: ["I", "J", "A", "B"] },
-  { question: "🦒 starts with which letter?", answer: "J", options: ["J", "I", "A", "B"] },
+  { question: "🧃 Juice starts with which letter?", answer: "J", options: ["J", "I", "A", "B"] },
   { question: "🔑 starts with which letter?", answer: "K", options: ["K", "J", "A", "B"] },
   { question: "🦁 starts with which letter?", answer: "L", options: ["L", "K", "A", "B"] },
   { question: "🌙 starts with which letter?", answer: "M", options: ["M", "N", "A", "B"] },

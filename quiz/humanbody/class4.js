@@ -29,7 +29,7 @@ registerQuiz("humanbody", 4, [
   { question: "Flies sitting on food can spread…", answer: "Diseases", options: ["Diseases", "Good health", "Vitamins", "Water"] },
   { question: "Which of these is a sign of a cold?", answer: "Sneezing and runny nose", options: ["Sneezing and runny nose", "Long hair", "Strong bones", "Good sleep"] },
   { question: "Polio drops are given to protect children from…", answer: "Polio", options: ["Polio", "Hunger", "Cold weather", "Darkness"] },
-  { question: "Our body has more than ___ bones.", answer: "200", options: ["200", "2", "20", "2000"] },
+  { question: "A grown-up’s body has about ___ bones.", answer: "200", options: ["200", "2", "20", "2000"] },
   { question: "The bones of our head that protect the brain are called the…", answer: "Skull", options: ["Skull", "Ribs", "Spine", "Knee cap"] },
   { question: "The bones that protect our heart and lungs are the…", answer: "Ribs", options: ["Ribs", "Skull", "Toes", "Fingers"] },
   { question: "Our backbone helps us to…", answer: "Stand straight and bend", options: ["Stand straight and bend", "See", "Taste", "Hear"] },

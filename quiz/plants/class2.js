@@ -35,7 +35,7 @@ registerQuiz("plants", 2, [
   { question: "What do we call the veins we see on a leaf?", answer: "Leaf veins", options: ["Leaf veins", "Leaf roots", "Leaf stems", "Leaf pores"] },
   { question: "What shape are most leaves, generally flat and wide?", answer: "Flat and broad", options: ["Flat and broad", "Round like a ball", "Long like a rope", "Cube-shaped"] },
   { question: "What do we call small hair-like parts of the root that absorb water?", answer: "Root hairs", options: ["Root hairs", "Root tips", "Root veins", "Root leaves"] },
-  { question: "What do we call the very tip of a growing root?", answer: "Root tip", options: ["Root tip", "Root hair", "Root cap", "Root vein"] },
+  { question: "What do we call the very tip of a growing root?", answer: "Root tip", options: ["Root tip", "Root hair", "Root leaf", "Root vein"] },
   { question: "What do we call plants that store food in their roots, like carrots?", answer: "Root vegetables", options: ["Root vegetables", "Leafy vegetables", "Stem vegetables", "Flower vegetables"] },
   { question: "What do we call plants where we eat the leaves, like spinach?", answer: "Leafy vegetables", options: ["Leafy vegetables", "Root vegetables", "Stem vegetables", "Flower vegetables"] },
   { question: "What do we call vegetables where we eat the flower, like cauliflower?", answer: "Flower vegetables", options: ["Flower vegetables", "Root vegetables", "Leafy vegetables", "Stem vegetables"] },

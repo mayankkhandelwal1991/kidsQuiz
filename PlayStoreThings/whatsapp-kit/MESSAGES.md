@@ -89,6 +89,8 @@ We have made *Kids Quiz*, a free app for LKG to Class 5. Teachers can give the c
 
 👉 https://mayankkhandelwal1991.github.io/kidsQuiz/app/?s=wa&m=kit&p=teachers_en
 
+I tried it myself: I gave a quiz from my phone and the score came back to me.
+
 Could you try it with one class this week? I can help you set it up.
 ```
 
@@ -123,6 +125,8 @@ Hello [name], did you get a chance to try Kids Quiz with your class? If anything
 3️⃣ Code को parents के group में भेजें और 5 मिनट का quiz दें
 
 👉 https://mayankkhandelwal1991.github.io/kidsQuiz/app/?s=wa&m=kit&p=teachers_hi
+
+मैंने खुद आज़माया: अपने फ़ोन से quiz दिया और score मेरे फ़ोन पर आ गया।
 
 क्या आप इस हफ़्ते एक class के साथ इसे आज़मा सकते हैं? शुरू करने में मैं मदद कर दूँगा/दूँगी।
 ```

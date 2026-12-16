@@ -29,7 +29,7 @@ const CLASSES = [
 ];
 // what is in each class's printable worksheets (tools/worksheets/content.py)
 const WS = { lkg: '9 A4 sheets: tracing, counting, letters, shapes, Hindi, My World, Science and Social Studies', ukg: '8 A4 sheets with answers: counting, numbers, English words, Hindi letters, My World, Science and Social Studies',
-  'class-1': '8 A4 sheets with answers: Maths, English, EVS, Science, Social Studies, Hindi and Computer', 'class-2': '8 A4 sheets with answers: Maths, English, EVS, Science, Social Studies, Hindi and Computer', 'class-3': '6 A4 sheets with answers: Maths, English, EVS, Hindi and Computer',
+  'class-1': '8 A4 sheets with answers: Maths, English, EVS, Science, Social Studies, Hindi and Computer', 'class-2': '8 A4 sheets with answers: Maths, English, EVS, Science, Social Studies, Hindi and Computer', 'class-3': '8 A4 sheets with answers: Maths, English, EVS, Science, Social Studies, Hindi and Computer',
   'class-4': '8 A4 sheets with answers: Maths, English, EVS, Science, Social Studies, Hindi and Computer', 'class-5': '8 A4 sheets with answers: Maths, English, Science, Social Studies, EVS, Hindi and Computer' };
 const SUBJ_EN = { maths: 'Maths', english: 'English', grammar: 'English Grammar', evs: 'EVS', science: 'Science', social: 'Social Studies', hindi: 'Hindi', vyakaran: 'Hindi Grammar (Vyakaran)', computer: 'Computer' };
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

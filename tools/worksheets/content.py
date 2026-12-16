@@ -286,3 +286,13 @@ C['class-2'] += [
   ('fill', 'Fill in the blanks. Word box:  north · 28 · 112 · fire · 1947', [('On most maps, the top is ___', 'north'), ('The emergency number in India is ___', '112'), ('India has ___ states.', '28'), ('India became free in the year ___', '1947'), ('Early people used ___ to keep warm and cook food.', 'fire')], {'cols': 1}),
   ('pick', 'Village or city? Where do we see more of it? Circle.', [('Fields', ['village', 'city'], 'village'), ('Tall towers', ['village', 'city'], 'city'), ('Metro trains', ['village', 'city'], 'city'), ('Ponds', ['village', 'city'], 'village')], {'cols': 2})]),
 ]
+C['class-3'] += [
+ dict(id='science', sub='Science', t='Body, food and matter', blocks=[
+  ('match', 'Match the part of the body to its work.', [('Brain', 'thinks'), ('Heart', 'pumps blood'), ('Lungs', 'take in air'), ('Stomach', 'breaks down food'), ('Skeleton', 'gives shape')], {}),
+  ('pick', 'Solid, liquid or gas? Circle.', [('Brick', ['solid', 'liquid', 'gas'], 'solid'), ('Milk', ['solid', 'liquid', 'gas'], 'liquid'), ('Air', ['solid', 'liquid', 'gas'], 'gas'), ('Oil', ['solid', 'liquid', 'gas'], 'liquid')], {'cols': 1}),
+  ('fill', 'Fill in the blanks. Word box:  vibrate · lever · eight · herbivore · protein', [('An animal that eats only plants is a ___', 'herbivore'), ('Dal, milk and eggs have ___', 'protein'), ('A seesaw is a ___', 'lever'), ('Sound is made when things ___', 'vibrate'), ('There are ___ planets.', 'eight')], {'cols': 1})]),
+ dict(id='social', sub='Social Studies', t='Our Earth and our India', blocks=[
+  ('match', 'Match the city to its famous place.', [('Delhi', 'India Gate'), ('Mumbai', 'Gateway of India'), ('Kolkata', 'Howrah Bridge'), ('Chennai', 'Marina Beach'), ('Agra', 'Taj Mahal')], {}),
+  ('fill', 'Fill in the blanks. Word box:  Asia · atlas · Pacific · Rajasthan · sarpanch', [('The largest continent is ___', 'Asia'), ('The largest ocean is the ___ Ocean.', 'Pacific'), ('A book of maps is an ___', 'atlas'), ('The largest state of India by area is ___', 'Rajasthan'), ('The head of a Gram Panchayat is the ___', 'sarpanch')], {'cols': 1}),
+  ('pick', 'Does it reach one person or many people at once? Circle.', [('Phone call', ['one', 'many'], 'one'), ('Newspaper', ['one', 'many'], 'many'), ('Letter', ['one', 'many'], 'one'), ('Radio', ['one', 'many'], 'many')], {'cols': 2})]),
+]

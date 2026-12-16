@@ -154,9 +154,9 @@ For one class's group, add the class to the end of the link (`#lkg`, `#ukg`, `#c
 ```
 📝 *Free worksheets for LKG to Class 5*
 
-Maths, English, Hindi and EVS practice for your child. Download the PDF and print it at home.
+Maths, English, Hindi, EVS, Science and Computer practice for your child. Download the PDF and print it at home.
 
-✅ 5 sheets for each class
+✅ 6 to 7 sheets for each class
 ✅ Answers included from UKG to Class 5
 ✅ Free, no sign-up
 
@@ -170,9 +170,9 @@ For teachers, change the last line to: You can print these for your class 🙏
 ```
 📝 *LKG से Class 5 तक की फ्री वर्कशीट*
 
-बच्चों के लिए Maths, English, हिंदी और EVS की प्रैक्टिस। PDF डाउनलोड करें और घर पर प्रिंट करें।
+बच्चों के लिए Maths, English, हिंदी, EVS, Science और Computer की प्रैक्टिस। PDF डाउनलोड करें और घर पर प्रिंट करें।
 
-✅ हर क्लास की 5 शीट
+✅ हर क्लास की 6–7 शीट
 ✅ UKG से Class 5 तक जवाब भी साथ में
 ✅ बिल्कुल फ्री, साइन-अप की ज़रूरत नहीं
 

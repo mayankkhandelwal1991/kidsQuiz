@@ -27,6 +27,10 @@ const CLASSES = [
   { lv: 4, slug: 'class-4', name: 'Class 4', age: '8–9', long: 'Class 4' },
   { lv: 5, slug: 'class-5', name: 'Class 5', age: '9–10', long: 'Class 5' },
 ];
+// what is in each class's printable worksheets (tools/worksheets/content.py)
+const WS = { lkg: '7 A4 sheets: tracing, counting, letters, shapes, Hindi and My World', ukg: '6 A4 sheets with answers: counting, numbers, English words, Hindi letters and My World',
+  'class-1': '6 A4 sheets with answers: Maths, English, EVS, Hindi and Computer', 'class-2': '7 A4 sheets with answers: Maths, English, EVS, Science, Hindi and Computer', 'class-3': '6 A4 sheets with answers: Maths, English, EVS, Hindi and Computer',
+  'class-4': '7 A4 sheets with answers: Maths, English, EVS, Science, Hindi and Computer', 'class-5': '7 A4 sheets with answers: Maths, English, Science, EVS, Hindi and Computer' };
 const SUBJ_EN = { maths: 'Maths', english: 'English', grammar: 'English Grammar', evs: 'EVS', science: 'Science', hindi: 'Hindi', vyakaran: 'Hindi Grammar (Vyakaran)', computer: 'Computer' };
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const plain = (s) => String(s).replace(/<[^>]*>/g, ' ').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
@@ -102,7 +106,7 @@ for (const C of CLASSES) {
   let body = `<div class="card"><p>Free chapter-wise practice for <b>${esc(C.long)}</b> (age ${C.age}): ${esc(names.join(', '))}. Every chapter has an easy explanation, games and exercises in the Kids Quiz app — below are sample questions with answers for each chapter.</p>
 <p class="muted">Chapters follow the usual CBSE / NCERT ${esc(C.name)} topics. Questions are written in our own words.</p>
 <p><b>Subjects:</b> ${got.map((x) => `<a href="#${x.s.id}">${esc(SUBJ_EN[x.s.id] || x.s.t)}</a>`).join(' · ')}</p></div>`;
-  body += `<div class="card"><h2 style="margin-top:0">🖨️ Free ${esc(C.name)} worksheets to print</h2><p>5 A4 sheets${C.slug === 'lkg' ? '' : ' with answers'}: ${C.slug === 'lkg' ? 'tracing, counting, letters and shapes' : C.slug === 'ukg' ? 'counting, numbers, English words and Hindi letters' : 'Maths, English, ' + (C.lv === 5 ? 'Science' : 'EVS') + ' and Hindi'}.</p><a class="btn web" href="../worksheets/#${C.slug}">Get the free worksheets (PDF)</a></div>`;
+  body += `<div class="card"><h2 style="margin-top:0">🖨️ Free ${esc(C.name)} worksheets to print</h2><p>${WS[C.slug]}.</p><a class="btn web" href="../worksheets/#${C.slug}">Get the free worksheets (PDF)</a></div>`;
   for (const { s, b } of got) {
     const nm = SUBJ_EN[s.id] || s.t, hi = s.lang === 'hi-IN';
     body += `<h2 id="${s.id}">${esc(C.name)} ${esc(nm)}${hi ? ' (' + esc(s.t) + ')' : ''}</h2><p class="muted">${b.ch.length} chapters</p>`;   // no book names: not linked to any publisher, and private

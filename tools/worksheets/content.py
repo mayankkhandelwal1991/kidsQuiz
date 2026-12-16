@@ -185,3 +185,59 @@ C['class-5'] = [
   ('fill', 'अनेक शब्दों के लिए एक शब्द लिखो।', [('जो पढ़ाता है: ___', 'शिक्षक'), ('जो खेती करता है: ___', 'किसान'), ('जो कपड़े सिलता है: ___', 'दर्ज़ी'), ('जो चित्र बनाता है: ___', 'चित्रकार')], {'cols': 2})]),
 ]
 NAMES = {'lkg': ('LKG', '3–4'), 'ukg': ('UKG', '4–5'), 'class-1': ('Class 1', '5–6'), 'class-2': ('Class 2', '6–7'), 'class-3': ('Class 3', '7–8'), 'class-4': ('Class 4', '8–9'), 'class-5': ('Class 5', '9–10')}
+
+# the other subjects of each class (same subjects as the app's Syllabus)
+C['lkg'] += [
+ dict(id='hindi', sub='हिंदी', lang='hi', t='स्वर लिखो', blocks=[
+  ('trace', 'चित्र का नाम बोलो। अक्षर पर पेंसिल फेरो, फिर खुद लिखो।', [('आ', '🥭', 'आम'), ('उ', '🦉', 'उल्लू'), ('ऊ', '🧶', 'ऊन'), ('ऐ', '👓', 'ऐनक'), ('अं', '🍇', 'अंगूर')], {})]),
+ dict(id='world', sub='My World', t='What goes together?', blocks=[
+  ('match', 'Draw a line between the two pictures that go together.', [('🐰', '🥕'), ('🐒', '🍌'), ('🐝', '🌸'), ('🌧️', '☂️'), ('✏️', '📓'), ('🔑', '🔒')], {'big': 1})]),
+]
+C['ukg'] += [
+ dict(id='world', sub='My World', t='My body and good habits', blocks=[
+  ('match', 'What does it help us do? Match.', [('👁️', 'see'), ('👂', 'hear'), ('👃', 'smell'), ('👅', 'taste'), ('✋', 'touch')], {'ans': {}}),
+  ('pick', 'Is it a good habit? Circle Yes or No.', [('I wash my hands before I eat.', ['Yes', 'No'], 'Yes'), ('I throw paper on the road.', ['Yes', 'No'], 'No'), ('I brush my teeth.', ['Yes', 'No'], 'Yes'), ('I play with fire.', ['Yes', 'No'], 'No')], {'cols': 1})]),
+]
+C['class-1'] += [
+ dict(id='computer', sub='Computer', t='Meet the computer', blocks=[
+  ('match', 'Match the part to its work.', [('Monitor', 'shows pictures'), ('Keyboard', 'we type with it'), ('Mouse', 'we point and click'), ('Speakers', 'we hear sound'), ('CPU', 'brain of the computer')], {}),
+  ('fill', 'Fill in the blanks. Word box:  space bar · fan · fridge · draw', [('A ___ keeps food cold.', 'fridge'), ('A ___ gives us air.', 'fan'), ('The longest key is the ___', 'space bar'), ('We can ___ pictures on a computer.', 'draw')], {'cols': 1}),
+  ('pick', 'Good for the computer? Circle Yes or No.', [('Keep it clean.', ['Yes', 'No'], 'Yes'), ('Spill water on it.', ['Yes', 'No'], 'No'), ('Press keys gently.', ['Yes', 'No'], 'Yes'), ('Pull the wires.', ['Yes', 'No'], 'No')], {'cols': 2})]),
+]
+C['class-2'] += [
+ dict(id='science', sub='Science', t='Living things, light and force', blocks=[
+  ('pick', 'Circle the LIVING thing in each row.', [('', ['stone', 'ant', 'chair'], 'ant'), ('', ['tree', 'bus', 'book'], 'tree'), ('', ['ball', 'cup', 'fish'], 'fish'), ('', ['hen', 'clock', 'shoe'], 'hen')], {'cols': 2}),
+  ('match', 'Match the animal to its baby.', [('Dog', 'puppy'), ('Cat', 'kitten'), ('Cow', 'calf'), ('Hen', 'chick'), ('Lion', 'cub')], {}),
+  ('fill', 'Fill in the blanks. Word box:  shadow · roots · force · melts · Sun', [('___ take in water from the soil.', 'Roots'), ('Ice ___ when it gets warm.', 'melts'), ('A push or a pull is a ___', 'force'), ('When light is blocked we see a ___', 'shadow'), ('The ___ gives us heat and light.', 'Sun')], {'cols': 1})]),
+ dict(id='computer', sub='Computer', t='Using a computer', blocks=[
+  ('pick', 'Input or output? Circle.', [('Keyboard', ['input', 'output'], 'input'), ('Printer', ['input', 'output'], 'output'), ('Mouse', ['input', 'output'], 'input'), ('Speakers', ['input', 'output'], 'output')], {'cols': 2}),
+  ('match', 'Match the key to its work.', [('Enter', 'starts a new line'), ('Space bar', 'leaves a space'), ('Backspace', 'rubs out a letter'), ('Caps Lock', 'types CAPITAL letters')], {}),
+  ('fill', 'Fill in the blanks. Word box:  Paint · desktop · icons · fast', [('A computer works very ___', 'fast'), ('The first screen we see is the ___', 'desktop'), ('Small pictures on it are called ___', 'icons'), ('We draw on a computer with ___', 'Paint')], {'cols': 1})]),
+]
+C['class-3'] += [
+ dict(id='computer', sub='Computer', t='Hardware and software', blocks=[
+  ('pick', 'Hardware or software? Circle.', [('Mouse', ['hardware', 'software'], 'hardware'), ('Paint', ['hardware', 'software'], 'software'), ('Monitor', ['hardware', 'software'], 'hardware'), ('Windows', ['hardware', 'software'], 'software')], {'cols': 1}),
+  ('match', 'Match the program to its use.', [('Paint', 'drawing'), ('Word', 'typing a letter'), ('Web browser', 'opening websites'), ('Scratch', 'coding with blocks')], {}),
+  ('fill', 'Write 1 to 4 to put the steps of making lemonade in order.', [('___ Stir it well.', '3'), ('___ Take a glass of water.', '1'), ('___ Drink it.', '4'), ('___ Add lemon juice, sugar and salt.', '2')], {'cols': 1}),
+  ('pick', 'Is it safe online? Circle Yes or No.', [('Tell a stranger your address.', ['Yes', 'No'], 'No'), ('Keep your password secret.', ['Yes', 'No'], 'Yes')], {'cols': 1})]),
+]
+C['class-4'] += [
+ dict(id='science', sub='Science', t='Plants, animals, force and matter', blocks=[
+  ('match', 'Match the word to its meaning.', [('Photosynthesis', 'plants making food'), ('Friction', 'slows things that rub'), ('Gravity', 'pulls things down'), ('Herbivore', 'eats only plants'), ('Evaporation', 'water turns to vapour')], {}),
+  ('fill', 'Fill in the blanks.  Word box:  heart · gills · 100 · tadpole · lungs', [('Fish breathe through ___', 'gills'), ('A young frog is called a ___', 'tadpole'), ('The ___ pumps blood to the whole body.', 'heart'), ('We breathe with two ___', 'lungs'), ('Water boils at ___ °C.', '100')], {'cols': 1}),
+  ('pick', 'Does it dissolve in water? Circle.', [('Salt', ['Yes', 'No'], 'Yes'), ('Sand', ['Yes', 'No'], 'No'), ('Sugar', ['Yes', 'No'], 'Yes'), ('Oil', ['Yes', 'No'], 'No')], {'cols': 2})]),
+ dict(id='computer', sub='Computer', t='Files, shortcuts and safety', blocks=[
+  ('match', 'Match the shortcut to its work.', [('Ctrl + C', 'copy'), ('Ctrl + V', 'paste'), ('Ctrl + Z', 'undo'), ('Ctrl + B', 'bold'), ('Ctrl + S', 'save')], {}),
+  ('fill', 'Fill in the blanks. Word box:  Recycle Bin · folder · hardware · 8', [('Parts of a computer we can touch are ___', 'hardware'), ('A ___ keeps our files together.', 'folder'), ('Deleted files go to the ___', 'Recycle Bin'), ('1 byte = ___ bits', '8')], {'cols': 1}),
+  ('pick', 'Circle the safe choice.', [('A stranger asks for your photo online.', ['send it', 'tell a parent'], 'tell a parent'), ('Your password', ['keep it secret', 'share it'], 'keep it secret'), ('A pop-up says you won a prize.', ['close it', 'click it'], 'close it')], {'cols': 1})]),
+]
+C['class-5'] += [
+ dict(id='evs', sub='EVS and GK', t='Our country and our world', blocks=[
+  ('match', 'Who or what is it? Match.', [('Prime Minister', 'heads the country’s government'), ('Chief Minister', 'heads a state’s government'), ('Panchayat', 'looks after a village'), ('Constitution', 'rules and rights of India')], {}),
+  ('pick', 'Circle the right answer.', [('The largest continent is', ['Africa', 'Asia', 'Europe'], 'Asia'), ('The largest ocean is the', ['Pacific', 'Indian', 'Arctic'], 'Pacific'), ('0° latitude is the', ['Equator', 'North Pole'], 'Equator'), ('People in India can vote at', ['16', '18', '21'], '18')], {'cols': 1}),
+  ('fill', 'Fill in the blanks. Word box:  drought · Agra · recycle · higher', [('The Taj Mahal is in ___', 'Agra'), ('In a flood, move to ___ ground.', 'higher'), ('A long time without rain is a ___', 'drought'), ('Reduce, reuse and ___', 'recycle')], {'cols': 1})]),
+ dict(id='computer', sub='Computer', t='Spreadsheets, coding and safety', blocks=[
+  ('fill', 'This is a spreadsheet:  A1 = 5,  A2 = 7,  A3 = 8.  What will each formula show?', [('=A1+A2  →  ___', 5 + 7), ('=A3−A1  →  ___', 8 - 5), ('=A1*A2  →  ___', 5 * 7), ('=SUM(A1:A3)  →  ___', 5 + 7 + 8)], {'cols': 2}),
+  ('match', 'Match the word to its meaning.', [('Loop', 'repeats steps'), ('Algorithm', 'steps in order'), ('Browser', 'opens websites'), ('Abacus', 'old counting tool'), ('Email', 'a message sent online')], {}),
+  ('pick', 'True or false? Circle.', [('A strong password has letters, numbers and signs.', ['True', 'False'], 'True'), ('Everything on the internet is true.', ['True', 'False'], 'False'), ('A formula in a spreadsheet starts with =', ['True', 'False'], 'True'), ('AI can make mistakes.', ['True', 'False'], 'True')], {'cols': 1})]),
+]

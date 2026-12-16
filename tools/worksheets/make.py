@@ -84,7 +84,11 @@ def main():
         t = tempfile.mkdtemp(); f = t + '/s.html'; open(f, 'w', encoding='utf8').write(build(slug))
         full = re.search(r'<title>[^|]*\|([\d,]+)', chrome('--dump-dom', 'file://' + f)).group(1)
         pdf = f'{OUT}/kids-quiz-worksheets-{slug}.pdf'
-        chrome('--no-pdf-header-footer', '--print-to-pdf=' + pdf, 'file://' + f)
+        for k in range(5):   # the web fonts sometimes arrive late: print again until both are in the PDF
+            chrome('--no-pdf-header-footer', '--print-to-pdf=' + pdf, 'file://' + f)
+            fonts = subprocess.check_output(['pdffonts', pdf], stderr=subprocess.DEVNULL).decode()
+            if 'Andika' in fonts and 'Serif' not in fonts and 'Times' not in fonts: break   # without Baloo 2 the headings fall back to a serif font
+        else: sys.exit('fonts missing in ' + pdf)
         subprocess.check_call(['pdftoppm', '-jpeg', '-r', '50', '-f', '1', '-l', '2', pdf, t + '/p'])
         for i, p in enumerate(sorted(glob.glob(t + '/p*.jpg')), 1): shutil.copy(p, f'{OUT}/{slug}-{i}.jpg')
         n = int(re.search(r'Pages:\s+(\d+)', subprocess.check_output(['pdfinfo', pdf]).decode()).group(1)); info[slug] = n

@@ -22,6 +22,9 @@
 <script>
 /* Odd One Out — one picture is different. Find it fast! Grids grow every 3 finds. */
 const PAIRS = [['🐱', '🐯'], ['🐻', '🐼'], ['🍋', '🍌'], ['🌞', '🌕'], ['⭐', '🌟'], ['🐸', '🐢'], ['🍊', '🍑'], ['🚗', '🚕'], ['🐥', '🐣'], ['🍇', '🫐'], ['🐰', '🐭'], ['🍓', '🍒'], ['🌳', '🌲'], ['🐟', '🐠'], ['⚽', '🏀'], ['🌸', '🌷'], ['🎈', '🎁'], ['🍎', '🍅'], ['🦁', '🐯'], ['🚌', '🚂']];
+// Only side views may be mirrored: a face (🐱 🐻 🐸 🐰 🦁 🐥) looks exactly the same in a mirror, so nobody could find it.
+const MIRROR = ['🐘', '🐠', '🐢', '🐊', '🐟', '🐬', '🍌', '🐎', '🦆', '🐌', '🦖', '🐄'];
+const TURN = ['🐱', '🐻', '🍌', '🐸', '🚗', '🐰', '🐟', '🦁', '🚌', '🎈', '🐢', '🚕'];
 const TIME = 40;
 const G = KQ3D.init({
   id: 'odd_one_out', title: 'Odd One Out', bestKey: 'oddBest', music: true,
@@ -41,9 +44,9 @@ function next() {
   lock = false; t0 = performance.now();
   const n = Math.min(6, 2 + Math.floor(found / 3)), cells = n * n, odd = Math.floor(Math.random() * cells);
   let [a, b] = PAIRS[Math.floor(Math.random() * PAIRS.length)].slice().sort(() => Math.random() - 0.5);
-  // later levels: same (lopsided) picture but flipped/turned
+  // later levels: the same picture, but one is mirrored or upside down
   const twist = found >= 12 && Math.random() < 0.4 ? (Math.random() < 0.5 ? 'scaleX(-1)' : 'rotate(180deg)') : null;
-  if (twist) { const ASYM = ['🐱', '🐻', '🍌', '🐸', '🚗', '🐥', '🐰', '🐟', '🦁', '🚌', '🎈', '🐢', '🚕', '🐠']; a = ASYM[Math.floor(Math.random() * ASYM.length)]; }
+  if (twist) { const L = twist === 'scaleX(-1)' ? MIRROR : TURN; a = L[Math.floor(Math.random() * L.length)]; }
   const size = Math.floor(Math.min(innerWidth - 60, innerHeight - 260, 440) / n) - 8;
   document.getElementById('ooI').textContent = 'Found: ' + found + ' · ' + n + '×' + n;
   const Gd = document.getElementById('ooG'); Gd.style.gridTemplateColumns = 'repeat(' + n + ',' + size + 'px)'; Gd.style.gridAutoRows = size + 'px';

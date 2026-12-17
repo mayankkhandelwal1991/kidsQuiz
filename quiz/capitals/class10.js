@@ -4,7 +4,7 @@
    Shape: { question, answer, options: [4] } — answer must match one option.
    ============================================================ */
 registerQuiz("capitals", 10, [
-  { question: "Capital of Egypt?", answer: "Cairo", options: ["Giza only pyramids", "Alexandria", "Luxor", "Cairo"] },
+  { question: "Capital of Egypt?", answer: "Cairo", options: ["Giza", "Alexandria", "Luxor", "Cairo"] },
   { question: "Capital of Japan?", answer: "Tokyo", options: ["Kyoto", "Osaka", "Nagoya", "Tokyo"] },
   { question: "Capital of China?", answer: "Beijing", options: ["Hong Kong", "Shanghai", "Beijing", "Guangzhou"] },
   { question: "Capital of Canada?", answer: "Ottawa", options: ["Vancouver", "Toronto", "Montreal", "Ottawa"] },
@@ -16,8 +16,8 @@ registerQuiz("capitals", 10, [
   { question: "Capital of Malaysia?", answer: "Kuala Lumpur", options: ["Kuala Lumpur", "Johor Bahru", "Penang", "Malacca"] },
   { question: "Capital of Russia?", answer: "Moscow", options: ["Moscow", "Sochi", "Kazan", "St Petersburg"] },
   { question: "Administrative capital of South Africa?", answer: "Pretoria", options: ["Pretoria", "Johannesburg", "Cape Town", "Durban"] },
-  { question: "Capital of Nepal?", answer: "Kathmandu", options: ["Lalitpur only", "Pokhara", "Kathmandu", "Biratnagar"] },
-  { question: "Capital of Singapore?", answer: "Singapore", options: ["Johor", "Sentosa only resort", "Singapore", "Batam"] },
+  { question: "Capital of Nepal?", answer: "Kathmandu", options: ["Lalitpur", "Pokhara", "Kathmandu", "Biratnagar"] },
+  { question: "Capital of Singapore?", answer: "Singapore", options: ["Johor", "Sentosa", "Singapore", "Batam"] },
   { question: "Capital of Bhutan?", answer: "Thimphu", options: ["Phuentsholing", "Punakha", "Paro", "Thimphu"] },
   { question: "Capital of India?", answer: "New Delhi", options: ["Chennai", "New Delhi", "Mumbai", "Kolkata"] },
   { question: "Capital of Kenya?", answer: "Nairobi", options: ["Mombasa", "Nairobi", "Nakuru", "Kisumu"] },

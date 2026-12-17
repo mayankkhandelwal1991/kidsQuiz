@@ -4,7 +4,7 @@
    Shape: { question, answer, options: [4] } — answer must match one option.
    ============================================================ */
 registerQuiz("capitals", 6, [
-  { question: "Capital of Nepal?", answer: "Kathmandu", options: ["Lalitpur only", "Pokhara", "Kathmandu", "Biratnagar"] },
+  { question: "Capital of Nepal?", answer: "Kathmandu", options: ["Lalitpur", "Pokhara", "Kathmandu", "Biratnagar"] },
   { question: "Capital of Saudi Arabia?", answer: "Riyadh", options: ["Jeddah", "Mecca", "Riyadh", "Medina"] },
   { question: "Capital of Canada?", answer: "Ottawa", options: ["Vancouver", "Toronto", "Montreal", "Ottawa"] },
   { question: "Capital of Kenya?", answer: "Nairobi", options: ["Mombasa", "Nairobi", "Nakuru", "Kisumu"] },
@@ -25,10 +25,10 @@ registerQuiz("capitals", 6, [
   { question: "Capital of Argentina?", answer: "Buenos Aires", options: ["Buenos Aires", "Córdoba", "Rosario", "Mendoza"] },
   { question: "Capital of Sri Lanka (legislative)?", answer: "Sri Jayawardenepura Kotte", options: ["Jaffna", "Sri Jayawardenepura Kotte", "Kandy", "Galle"] },
   { question: "Capital of Myanmar?", answer: "Naypyidaw", options: ["Mandalay", "Yangon", "Bagan", "Naypyidaw"] },
-  { question: "Capital of Egypt?", answer: "Cairo", options: ["Giza only pyramids", "Alexandria", "Luxor", "Cairo"] },
+  { question: "Capital of Egypt?", answer: "Cairo", options: ["Giza", "Alexandria", "Luxor", "Cairo"] },
   { question: "Capital of Bangladesh?", answer: "Dhaka", options: ["Khulna", "Sylhet", "Chittagong", "Dhaka"] },
   { question: "Capital of Japan?", answer: "Tokyo", options: ["Kyoto", "Osaka", "Nagoya", "Tokyo"] },
-  { question: "Capital of Singapore?", answer: "Singapore", options: ["Johor", "Sentosa only resort", "Singapore", "Batam"] },
+  { question: "Capital of Singapore?", answer: "Singapore", options: ["Johor", "Sentosa", "Singapore", "Batam"] },
   { question: "Capital of Germany?", answer: "Berlin", options: ["Berlin", "Munich", "Frankfurt", "Hamburg"] },
   { question: "Administrative capital of South Africa?", answer: "Pretoria", options: ["Pretoria", "Johannesburg", "Cape Town", "Durban"] },
   { question: "Capital of Pakistan?", answer: "Islamabad", options: ["Lahore", "Karachi", "Peshawar", "Islamabad"] },

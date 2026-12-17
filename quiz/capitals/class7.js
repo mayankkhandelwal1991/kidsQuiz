@@ -5,8 +5,8 @@
    ============================================================ */
 registerQuiz("capitals", 7, [
   { question: "Capital of Argentina?", answer: "Buenos Aires", options: ["Buenos Aires", "Córdoba", "Rosario", "Mendoza"] },
-  { question: "Capital of Egypt?", answer: "Cairo", options: ["Giza only pyramids", "Alexandria", "Luxor", "Cairo"] },
-  { question: "Capital of Nepal?", answer: "Kathmandu", options: ["Lalitpur only", "Pokhara", "Kathmandu", "Biratnagar"] },
+  { question: "Capital of Egypt?", answer: "Cairo", options: ["Giza", "Alexandria", "Luxor", "Cairo"] },
+  { question: "Capital of Nepal?", answer: "Kathmandu", options: ["Lalitpur", "Pokhara", "Kathmandu", "Biratnagar"] },
   { question: "Capital of Canada?", answer: "Ottawa", options: ["Vancouver", "Toronto", "Montreal", "Ottawa"] },
   { question: "Capital of Bangladesh?", answer: "Dhaka", options: ["Khulna", "Sylhet", "Chittagong", "Dhaka"] },
   { question: "Capital of Brazil?", answer: "Brasília", options: ["Salvador", "São Paulo", "Rio de Janeiro", "Brasília"] },
@@ -19,7 +19,7 @@ registerQuiz("capitals", 7, [
   { question: "Capital of Australia?", answer: "Canberra", options: ["Sydney", "Melbourne", "Brisbane", "Canberra"] },
   { question: "Capital of Thailand?", answer: "Bangkok", options: ["Bangkok", "Phuket", "Chiang Mai", "Pattaya"] },
   { question: "Capital of France?", answer: "Paris", options: ["Nice", "Paris", "Marseille", "Lyon"] },
-  { question: "Capital of Singapore?", answer: "Singapore", options: ["Johor", "Sentosa only resort", "Singapore", "Batam"] },
+  { question: "Capital of Singapore?", answer: "Singapore", options: ["Johor", "Sentosa", "Singapore", "Batam"] },
   { question: "Capital of Turkey?", answer: "Ankara", options: ["Izmir", "Ankara", "Istanbul", "Antalya"] },
   { question: "Capital of Pakistan?", answer: "Islamabad", options: ["Lahore", "Karachi", "Peshawar", "Islamabad"] },
   { question: "Capital of USA?", answer: "Washington, D.C.", options: ["Los Angeles", "Chicago", "New York", "Washington, D.C."] },

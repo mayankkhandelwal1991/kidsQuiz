@@ -67,7 +67,7 @@ registerQuiz("animals", 4, [
   { question: "Which animal with a strong sense of smell helps the police follow a trail?", answer: "Dog", options: ["Dog", "Cat", "Bear", "Elephant"] },
   { question: "What is the fastest land animal over short distances?", answer: "Cheetah", options: ["Cheetah", "Pronghorn Antelope", "Lion", "Horse"] },
   { question: "What is the second-fastest land animal after the cheetah?", answer: "Pronghorn Antelope", options: ["Pronghorn Antelope", "Horse", "Lion", "Gazelle"] },
-  { question: "What animal, found in Africa, is known for extremely long horns and speed?", answer: "Gazelle", options: ["Gazelle", "Zebra", "Giraffe", "Hyena"] },
+  { question: "What animal, found in Africa, has curved horns and runs very fast?", answer: "Gazelle", options: ["Gazelle", "Zebra", "Giraffe", "Hyena"] },
   { question: "What large African animal lives in groups called clans and is known for its laugh-like call?", answer: "Hyena", options: ["Hyena", "Wolf", "Jackal", "Fox"] },
   { question: "Which animal group includes wolves, foxes, and jackals?", answer: "Canines", options: ["Canines", "Felines", "Bovines", "Equines"] },
   { question: "What animal group includes lions, tigers, and domestic cats?", answer: "Felines", options: ["Felines", "Canines", "Bovines", "Equines"] },

@@ -101,5 +101,5 @@ registerQuiz("english", 1, [
   { question: "What do we say when we meet someone for the first time in the day?", answer: "Hello", options: ["Hello", "Bye", "Sorry", "Please"] },
   { question: "What do we say when we leave and say goodbye?", answer: "Bye", options: ["Bye", "Hello", "Sorry", "Please"] },
   { question: "Which word means a place where we sleep at night?", answer: "Bed", options: ["Bed", "Chair", "Table", "Door"] },
-  { question: "Which word means a place where we sit?", answer: "Chair", options: ["Chair", "Bed", "Table", "Door"] },
+  { question: "Which word means a thing with legs and a back that we sit on?", answer: "Chair", options: ["Chair", "Bed", "Table", "Door"] },
 ]);

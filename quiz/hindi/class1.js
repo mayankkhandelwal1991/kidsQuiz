@@ -44,7 +44,7 @@ registerQuiz("hindi", 1, [
   { question: "What does 'हाथी' mean?", answer: "Elephant", options: ["Elephant", "Lion", "Tiger", "Bear"] },
   { question: "What does 'शेर' mean?", answer: "Lion", options: ["Lion", "Elephant", "Tiger", "Bear"] },
   { question: "What does 'बंदर' mean?", answer: "Monkey", options: ["Monkey", "Elephant", "Lion", "Bear"] },
-  { question: "What does 'चूहा' mean?", answer: "Mouse", options: ["Mouse", "Cat", "Dog", "Rat"] },
+  { question: "What does 'चूहा' mean?", answer: "Mouse", options: ["Mouse", "Cat", "Dog", "Lion"] },
   { question: "What does 'खरगोश' mean?", answer: "Rabbit", options: ["Rabbit", "Mouse", "Cat", "Dog"] },
   { question: "What does 'तोता' mean?", answer: "Parrot", options: ["Parrot", "Crow", "Sparrow", "Owl"] },
   { question: "What does 'कौआ' mean?", answer: "Crow", options: ["Crow", "Parrot", "Sparrow", "Owl"] },

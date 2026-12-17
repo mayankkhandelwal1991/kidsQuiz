@@ -410,6 +410,10 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
         <button type="button" class="hm-tile t-quiz" onclick="openQuizFlow()" style="--c:#38B6FF">
           <span class="hm-art stk-wig"><img src="images/emoji/1f3af.svg" alt=""></span><span class="hm-tt">Quiz</span>
         </button>
+        <!-- Class 1 and above only (renderOlyTile): there are no Olympiad papers for LKG / UKG -->
+        <button type="button" class="hm-tile t-olym" id="hmOly" onclick="location.href='Olympiad/index.html'" style="--c:#5B6CFF">
+          <span class="hm-art stk-wig"><img src="images/emoji/1f3c5.svg" alt=""></span><span class="hm-tt">Olympiad</span>
+        </button>
         <button type="button" class="hm-tile t-games" onclick="skGames()" style="--c:#FF5D73">
           <span class="hm-art stk-wig"><img src="images/emoji/1f3ae.svg" alt=""></span><span class="hm-tt">Games</span>
         </button>
@@ -568,7 +572,7 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
 <script src="events.js?v=8b9740e2" charset="utf-8"></script>
 <script src="explore.js?v=6a1f669d" charset="utf-8"></script>
 <script src="fun.js?v=15ecedb5" charset="utf-8"></script>
-<script src="app-tour.js?v=517feb44" charset="utf-8"></script>
+<script src="app-tour.js?v=bf1553ba" charset="utf-8"></script>
 <script src="skills.js?v=389b8c93" charset="utf-8"></script>
 <script src="parent-report.js?v=727a2fa9" charset="utf-8"></script>
 <script src="referral.js?v=f995c2ca" charset="utf-8"></script>
@@ -578,7 +582,7 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
 <script src="quiz-shared.js?v=f848ffac" charset="utf-8"></script>
 <script src="follow-us.js?v=4e76412c" charset="utf-8"></script>
 <script src="emoji-images.js?v=f1418863" charset="utf-8"></script>
-<script src="quiz/kids-engine.js?v=a35642bd" charset="utf-8"></script>
+<script src="quiz/kids-engine.js?v=94f25062" charset="utf-8"></script>
 <script>
 /* ============================================================
    AUTH GUARD
@@ -1086,6 +1090,15 @@ function renderSylTile() {
     : l === 5 ? 'Cubes, √ roots, HCF/LCM, % · 97 × 94 tricks' : 'Tables, squares, √ roots, speed tricks · for your class';
 }
 document.addEventListener('DOMContentLoaded', renderSylTile);
+/* 🏅 Olympiad card: hidden for LKG / UKG, the same rule as in My School (skSchool) */
+function renderOlyTile() {
+  const t = document.getElementById('hmOly'); if (!t) return;
+  let l = null; try { l = parseInt(localStorage.getItem('kq_last_class'), 10); } catch (e) {}
+  t.style.display = l === 0 || l === -1 ? 'none' : '';
+  hmGridOdd();
+}
+document.addEventListener('DOMContentLoaded', renderOlyTile);
+window.addEventListener('pageshow', renderOlyTile);
 /* odd number of cards: the last one fills its row (phones) */
 function hmGridOdd() {
   const g = document.querySelector('.hm-grid'); if (!g) return;
@@ -1116,6 +1129,7 @@ window.addEventListener('pageshow', renderFestTile);
 window.addEventListener('pageshow', renderSylTile);
 
 function renderHomeProfile() {
+  renderOlyTile();   // the child (and the class) may have changed
   const nameEl = document.getElementById('currentUserDisplay');
   nameEl.textContent = displayName();
   {
@@ -1313,7 +1327,7 @@ function renderPlan() {
       '<div class="pl-pick">' + PLAN_LEVELS.map((l) => '<button type="button" data-lv="' + l + '" class="' + (l === lv ? 'on' : '') + '">' + classLabel(l) + '</button>').join('') + '</div>';
     el.querySelectorAll('[data-lv]').forEach((b) => b.onclick = () => {
       try { localStorage.setItem('kq_last_class', b.dataset.lv); } catch (e) {}
-      renderSylTile();
+      renderSylTile(); renderOlyTile();
       el.dataset.pick = ''; renderPlan(); renderSkills();
     });
     return;

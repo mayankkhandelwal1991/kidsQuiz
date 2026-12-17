@@ -343,7 +343,7 @@
 <script src="../quiz-shared.js?v=f848ffac"></script>
 <script src="../role.js?v=18748a5e"></script>
 <script src="../emoji-images.js?v=f1418863"></script>
-<script src="kids-engine.js?v=a35642bd"></script>
+<script src="kids-engine.js?v=94f25062"></script>
 <script src="kids-sound.js?v=ee334608"></script>
 <script src="math-gen.js?v=438decdc"></script>
 <script>
@@ -507,6 +507,8 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
   const PAIRC = [['#8b5cf6', '#ede9fe'], ['#0ea5e9', '#e0f2fe'], ['#65a30d', '#ecfccb'], ['#ec4899', '#fce7f3']];
   const plainT = (s) => String(s == null ? '' : s).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
   const rightOf = (q) => (q.options || []).find((o) => String(o.id) === String(q.answer));
+  // these only make sense with their choices on the screen: never "spell" or "match"
+  const needsChoices = (q) => /\b(of these|correct spelling|spelt|spelled|correctly)\b|^which (is|animal|one)\b/i.test(plainT(q.prompt));
   const isTextQ = (q) => q.type === 'pick' && q.options && q.options.length >= 2 && q.options.every((o) => o.text != null && !o.pic);
   function vary(qs, level, r, extra, cat) {
     if (level > VARY_MAX_LEVEL || qs.length < 5) return qs;
@@ -532,7 +534,7 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
         return { type: 'type', vary: 'type', prompt: q.prompt, say: q.say, show: q.show, cue: q.cue, size: q.size, answer: String(q.answer), options: [{ id: String(q.answer), text: String(q.answer) }] };
       },
       spell(q) {
-        if (pre || !isTextQ(q)) return null;
+        if (pre || !isTextQ(q) || needsChoices(q)) return null;
         const a = String(q.answer);
         if (!/^[A-Za-z]{3,8}$/.test(a) || plainT(q.prompt).toLowerCase().indexOf(a.toLowerCase()) >= 0) return null;
         const A = a.toUpperCase(), tiles = A.split('');
@@ -559,7 +561,7 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
             pairs: pics.map((p) => ({ l: { pic: p }, r: { pic: p, shadow: 1 } })), answer: 'all', options: [{ id: 'all', text: 'All matched' }] };
         }
         // Class 1–2: short question to its answer (this one + 2 more)
-        const ok = (x) => isTextQ(x) && !x.vary && !x.listen && !x.show && plainT(x.prompt).length <= 42 && String(rightOf(x) ? rightOf(x).text : '').length <= 18;
+        const ok = (x) => isTextQ(x) && !needsChoices(x) && !x.vary && !x.listen && !x.show && plainT(x.prompt).length <= 42 && String(rightOf(x) ? rightOf(x).text : '').length <= 18;
         if (pre || !ok(q)) return null;
         const ans = (x) => String(rightOf(x).text), got = [q];
         for (let i = 0; i < pool.length && got.length < 3; i++) if (ok(pool[i]) && got.every((g) => ans(g) !== ans(pool[i]) && g.prompt !== pool[i].prompt)) got.push(pool.splice(i--, 1)[0]);

@@ -21,7 +21,7 @@ registerQuiz("sports", 1, [
   { question: "Sport played with racket and ball?", answer: "Tennis", options: ["Tennis", "Football", "Cricket", "Hockey"] },
   { question: "Sport with hoops and ball?", answer: "Basketball", options: ["Basketball", "Football", "Cricket", "Tennis"] },
   { question: "Game with chess pieces?", answer: "Chess", options: ["Chess", "Carrom", "Ludo", "Snakes & Ladders"] },
-  { question: "Indoor game with cards?", answer: "Cards", options: ["Cards", "Football", "Cricket", "Hockey"] },
+  { question: "Which of these is played indoors, sitting at a table?", answer: "Cards", options: ["Cards", "Football", "Cricket", "Hockey"] },
   { question: "Sport in water?", answer: "Swimming", options: ["Swimming", "Running", "Cycling", "Climbing"] },
   { question: "Sport on ice?", answer: "Ice Skating", options: ["Ice Skating", "Football", "Cricket", "Tennis"] },
   { question: "Where do we play cricket?", answer: "Field", options: ["Field", "Court", "Ring", "Pool"] },

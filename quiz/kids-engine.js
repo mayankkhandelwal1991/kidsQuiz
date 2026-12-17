@@ -104,8 +104,8 @@
     whale: 'blue', water: 'blue',
     grapes: 'purple', brinjal: 'purple',
     snowman: 'white', cloud: 'white', egg: 'white',
-    bear: 'brown', coconut: 'brown', cookie: 'brown',
-    pig: 'pink', flower: 'pink', peach: 'pink',
+    bear: 'brown', monkey: 'brown', cookie: 'brown',
+    pig: 'pink', flower: 'pink', tongue: 'pink',
   };
   const SHAPES = ['circle', 'square', 'triangle', 'rectangle', 'star', 'heart', 'oval', 'diamond'];
   const SHAPE_NAME = { circle: 'Circle', square: 'Square', triangle: 'Triangle', rectangle: 'Rectangle', star: 'Star', heart: 'Heart', oval: 'Oval', diamond: 'Diamond' };
@@ -162,7 +162,7 @@
     ['What gives us light in the day?', 'sun', ['moon', 'cloud', 'snow'], ['🌅']],
     ['What do we see in the sky after rain?', 'rainbow', ['snow', 'fire', 'moon'], ['🌧️', '➡️']],
     ['What is very, very cold?', 'snow', ['fire', 'sun', 'cake'], ['🥶']],
-    ['What do we wear on a cold winter day?', 'scarf', ['sunglasses', 'cap', 'icecream'], ['🥶', '🧍']],
+    ['What do we wear on a cold winter day?', 'scarf', ['sunglasses', 'kite', 'icecream'], ['🥶', '🧍']],
     ['What do we wear on a sunny day?', 'sunglasses', ['scarf', 'gloves', 'umbrella'], ['🌞', '👀']],
     ['What do we wear on our hands in winter?', 'gloves', ['cap', 'shoe', 'sunglasses'], ['🥶', '✋']],
     ['What do we build with snow?', 'snowman', ['house', 'car', 'tree'], ['❄️', '❄️']],
@@ -204,8 +204,28 @@
   const optSwatch = (c) => ({ id: c.id, swatch: c.hex, say: c.name });
   const optShape = (r, s) => ({ id: s, shape: s, color: pickR(r, SHAPE_COLORS), say: SHAPE_NAME[s] });
 
-  function picOptions(r, answer, pool, n) {
-    return shuffleR(r, [answer].concat(sampleR(r, others(pool, [answer]), n - 1))).map(optPic);
+  function picOptions(r, answer, pool, n, key) {
+    return noClash(key, shuffleR(r, [answer].concat(sampleR(r, others(pool, [answer]), n - 1))), pool).map(optPic);
+  }
+  // Pictures that would ALSO be a right answer (or sound the same), so they are never offered as a wrong choice.
+  const ALSO_RIGHT = {
+    'Which animal moves very slowly with a hard shell?': ['snail'],
+    'Which animal carries its house on its back?': ['turtle'],
+    'Which animal gives us milk?': ['goat', 'sheep', 'camel'],
+    'Which animal gives us wool?': ['goat', 'rabbit', 'camel'],
+    'Which one takes children to school?': ['car', 'bicycle', 'scooter', 'motorbike', 'train'],
+    'Which one sails on the sea?': ['boat'],
+    'We taste with our…': ['mouth'], 'We chew food with our…': ['mouth'], 'We eat and talk with our…': ['tongue', 'tooth'], 'We walk with our…': ['foot'],
+    'sound:goat': ['sheep'], 'sound:sheep': ['goat'], 'sound:ambulance': ['police'], 'sound:police': ['ambulance'],
+    'sound:phone': ['bicycle', 'bell', 'clock'], 'sound:bicycle': ['phone', 'bell', 'clock'], 'sound:bell': ['phone', 'bicycle', 'clock'],
+    'letter:B': ['rabbit', 'cookie'], 'letter:R': ['mouse'], 'letter:C': ['hen'],  // bunny, biscuit, rat, chicken
+  };
+  // Change only the clashing pictures, so every other paper stays exactly as it was.
+  function noClash(key, list, pool) {
+    const bad = ALSO_RIGHT[key]; if (!bad) return list;
+    const out = list.slice();
+    out.forEach((k, i) => { if (bad.indexOf(k) !== -1) out[i] = pool.find((x) => bad.indexOf(x) === -1 && out.indexOf(x) === -1); });
+    return out;
   }
   function numOptions(r, ans, n, min) {
     min = min == null ? 1 : min;
@@ -327,7 +347,7 @@
       if (kind === 2) {
         const l = pickR(r, letters), k = LETTER_WORD[l];
         const wrong = sampleR(r, letters.filter((x) => x !== l), NO(L) - 1).map((x) => LETTER_WORD[x]);
-        return { type: 'pick', cue: { kind: 'glyph', text: l, pic: true }, prompt: `Tap the picture that starts with ${l}`, say: `Tap the picture that starts with ${l}`, show: { text: l }, options: shuffleR(r, [k].concat(wrong)).map(optPic), answer: k };
+        return { type: 'pick', cue: { kind: 'glyph', text: l, pic: true }, prompt: `Tap the picture that starts with ${l}`, say: `Tap the picture that starts with ${l}`, show: { text: l }, options: noClash('letter:' + l, shuffleR(r, [k].concat(wrong)), ['sun', 'fish', 'tiger', 'lion']).map(optPic), answer: k };
       }
       if (kind === 3) {
         const l = pickR(r, Object.keys(LOOKALIKE));
@@ -346,7 +366,7 @@
         const letters = Object.keys(SOUND_WORDS), l = pickR(r, letters), [snd, words] = SOUND_WORDS[l];
         const right = pickR(r, words);
         const wrong = sampleR(r, others(letters, [l]), NO(L) - 1).map((x) => pickR(r, SOUND_WORDS[x][1]));
-        return { type: 'pick', cue: { kind: 'listen' }, prompt: `Which one starts with the “${l.toLowerCase()}” sound?`, say: `${snd}, ${snd}. Which picture starts with the sound ${snd}?`, show: { text: l + ' ' + l.toLowerCase() }, options: shuffleR(r, [right].concat(wrong)).map(optPic), answer: right };
+        return { type: 'pick', cue: { kind: 'listen' }, prompt: `Which one starts with the “${l.toLowerCase()}” sound?`, say: `${snd}, ${snd}. Which picture starts with the sound ${snd}?`, show: { text: l + ' ' + l.toLowerCase() }, options: noClash('letter:' + l, shuffleR(r, [right].concat(wrong)), ['sun', 'fish', 'tiger', 'lion']).map(optPic), answer: right };
       }
       if (kind === 1) {
         const pair = pickR(r, RHYMES), flip = r() < 0.5, a = flip ? pair[1] : pair[0], b = flip ? pair[0] : pair[1];
@@ -366,7 +386,7 @@
       }
       if (kind === 1) {
         const [q, a, clue] = pickR(r, ANIMAL_FACT.filter((f) => isU(L) || pool.indexOf(f[1]) !== -1 || ['cow', 'monkey', 'elephant', 'giraffe', 'lion'].indexOf(f[1]) !== -1));
-        return { type: 'pick', cue: { kind: 'ask', pics: clue }, prompt: q, say: q, options: picOptions(r, a, G.animals, NO(L)), answer: a };
+        return { type: 'pick', cue: { kind: 'ask', pics: clue }, prompt: q, say: q, options: picOptions(r, a, G.animals, NO(L), q), answer: a };
       }
       if (kind === 2) {
         const which = r() < 0.5 ? 'water' : 'fly';
@@ -395,7 +415,7 @@
       const q = `Who says “${map[a]}”?`;
       // animals: a real recording (audio/animals/<name>.wav, credits in audio/animals/CREDITS.md); snake: a made hiss
       const snd = useThings ? null : (a === 'snake' ? 'hiss' : 'animals/' + a + '.wav');
-      return { type: 'pick', listen: true, snd, cue: { kind: 'listen' }, prompt: q, say: `Listen! ${map[a]}! ${map[a]}! Who makes this sound?`, options: shuffleR(r, [a].concat(sampleR(r, others(keys, [a]), NO(L) - 1))).map(optPic), answer: a };
+      return { type: 'pick', listen: true, snd, cue: { kind: 'listen' }, prompt: q, say: `Listen! ${map[a]}! ${map[a]}! Who makes this sound?`, options: noClash('sound:' + a, shuffleR(r, [a].concat(sampleR(r, others(keys, [a]), NO(L) - 1))), keys).map(optPic), answer: a };
     },
 
     k_fruits(r, L) {
@@ -442,7 +462,7 @@
       }
       if (kind === 2) {
         const [q, a, clue] = pickR(r, VEHICLE_FACT);
-        return { type: 'pick', cue: { kind: 'ask', pics: clue }, prompt: q, say: q, options: picOptions(r, a, G.vehicles, NO(L)), answer: a };
+        return { type: 'pick', cue: { kind: 'ask', pics: clue }, prompt: q, say: q, options: picOptions(r, a, G.vehicles, NO(L), q), answer: a };
       }
       if (kind === 3) {
         const yes = sampleR(r, G.road, 3), no = sampleR(r, G.air.concat(G.waterV), 3);
@@ -460,7 +480,7 @@
       }
       if (kind === 1) {
         const [q, a, clue] = pickR(r, BODY_USE);
-        return { type: 'pick', cue: { kind: 'ask', pics: clue }, prompt: q, say: q.replace('…', ''), options: picOptions(r, a, G.body, NO(L)), answer: a };
+        return { type: 'pick', cue: { kind: 'ask', pics: clue }, prompt: q, say: q.replace('…', ''), options: picOptions(r, a, G.body, NO(L), q), answer: a };
       }
       const [q, n, bp] = pickR(r, BODY_COUNT);
       return { type: 'pick', cue: { kind: 'howmany', pic: bp }, prompt: q, say: q, options: numOptions(r, n, 4, 1), answer: String(n), big: true };

@@ -10,7 +10,7 @@ registerQuiz("riddles", 5, [
   { question: "What has many keys but cannot open a single door?", answer: "A piano", options: ["A piano", "A key ring", "A house", "A lock"] },
   { question: "What can run but never walks, has a mouth but never talks?", answer: "A river", options: ["A river", "A dog", "A clock", "A car"] },
   { question: "Mary’s father has five daughters: Nana, Nene, Nini, Nono. What is the fifth daughter’s name?", answer: "Mary", options: ["Mary", "Nunu", "Nina", "Nanu"] },
-  { question: "How many months have 30 days?", answer: "11 (all except February)", options: ["11 (all except February)", "4", "6", "12"] },
+  { question: "How many months have at least 30 days?", answer: "11 (all except February)", options: ["11 (all except February)", "4", "6", "12"] },
   { question: "What comes once in a minute, twice in a moment, but never in a thousand years?", answer: "The letter M", options: ["The letter M", "The letter T", "A second", "The Sun"] },
   { question: "I am an odd number. Take away one letter and I become even. What am I?", answer: "Seven", options: ["Seven", "Nine", "Three", "Five"] },
   { question: "What is so fragile that saying its name breaks it?", answer: "Silence", options: ["Silence", "Glass", "Ice", "A bubble"] },

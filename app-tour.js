@@ -25,6 +25,7 @@
     { ic: '1f989', t: 'Hi {name}! I’m Ollie 🦉', s: 'Welcome to Kids Quiz! Let me show you around. It only takes a minute.', mood: 'wave' },
     { sel: '#hmFestT,#hmEvent .kqev', ic: '1f389', t: 'Festival fun', s: 'In festival seasons, a festival card with five special games appears here. Play all five to win a badge and coins!' },
     { sel: '.hm-tile.t-quiz', ic: '1f3af', t: 'Quiz', s: 'Questions for your class in 20 subjects. Wrong answers go to Fix my mistakes, so you can try again.' },
+    { sel: '.hm-tile.t-olym', ic: '1f3c5', t: 'Olympiad', s: 'Olympiad practice papers for your class. Finish a paper and see your marks.' },
     { sel: '.hm-tile.t-games', ic: '1f3ae', t: 'Games', s: 'Maths games, brain puzzles, word games and skills. Learn while you play!' },
     { sel: '.hm-tile.t-story', ic: '1f4d6', t: 'Stories & Rhymes', s: 'Picture stories that are read out loud, and rhymes to sing along.' },
     { sel: '.hm-tile.t-school', ic: '1f392', t: 'My School', s: 'Your school books, the Maths Lab and Olympiad practice papers for your class.' },

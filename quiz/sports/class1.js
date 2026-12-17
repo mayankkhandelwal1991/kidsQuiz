@@ -55,8 +55,6 @@ registerQuiz("sports", 1, [
   { question: "What indoor game do we play with a deck of 52 pieces of paper?", answer: "Cards", options: ["Cards", "Chess", "Carrom", "Ludo"] },
   { question: "What game do we play using round discs and a striker on a board?", answer: "Carrom", options: ["Carrom", "Chess", "Cards", "Ludo"] },
   { question: "What game do we play using dice and colored tokens on a board?", answer: "Ludo", options: ["Ludo", "Chess", "Cards", "Carrom"] },
-  { question: "How many players are usually on a football team on the field?", answer: "11", options: ["11", "10", "9", "12"] },
-  { question: "How many players are usually on a cricket team on the field?", answer: "11", options: ["11", "10", "9", "12"] },
   { question: "How many rings are there in the Olympic symbol?", answer: "5", options: ["5", "4", "6", "3"] },
   { question: "How often are the Olympic Games held?", answer: "Every 4 years", options: ["Every 4 years", "Every 2 years", "Every year", "Every 10 years"] },
   { question: "What color is a cricket ball usually in a day match?", answer: "Red", options: ["Red", "Blue", "Yellow", "Green"] },

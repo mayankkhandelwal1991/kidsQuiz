@@ -66,25 +66,42 @@
     fries: ['🍟', 'Chips'], soda: ['🥤', 'Cold drink'], scarf: ['🧣', 'Scarf'], gloves: ['🧤', 'Gloves'],
     cap: ['🧢', 'Cap'], sunglasses: ['🕶️', 'Sunglasses'], door: ['🚪', 'Door'], tissue: ['🧻', 'Tissue'],
     bread: ['🍞', 'Bread'], water: ['💧', 'Water'], question: ['❓', '?'],
+
+    deer: ['🦌', 'Deer'], squirrel: ['🐿️', 'Squirrel'], peacock: ['🦚', 'Peacock'], crocodile: ['🐊', 'Crocodile'],
+    bat: ['🦇', 'Bat'], spider: ['🕷️', 'Spider'], shark: ['🦈', 'Shark'], rhino: ['🦏', 'Rhino'], gorilla: ['🦍', 'Gorilla'],
+    eagle: ['🦅', 'Eagle'], rooster: ['🐓', 'Rooster'], caterpillar: ['🐛', 'Caterpillar'], seal: ['🦭', 'Seal'],
+    blueberry: ['🫐', 'Blueberries'], melon: ['🍈', 'Melon'], chilli: ['🌶️', 'Chilli'], peas: ['🫛', 'Peas'], lettuce: ['🥬', 'Lettuce'],
+    autorickshaw: ['🛺', 'Auto rickshaw'], taxi: ['🚕', 'Taxi'], speedboat: ['🚤', 'Speedboat'], wheelchair: ['🦽', 'Wheelchair'],
+    bath: ['🛁', 'Bathtub'], sponge: ['🧽', 'Sponge'], plate: ['🍽️', 'Plate'], salad: ['🥗', 'Salad'], rice: ['🍚', 'Rice'],
+    toilet: ['🚽', 'Toilet'], broom: ['🧹', 'Broom'], basket: ['🧺', 'Basket'], schoolbag: ['🎒', 'School bag'],
+    trafficlight: ['🚦', 'Traffic light'], knife: ['🔪', 'Knife'], medicine: ['💊', 'Medicine'], plug: ['🔌', 'Plug'],
+    helmet: ['⛑️', 'Helmet'], chocolate: ['🍫', 'Chocolate'], lollipop: ['🍭', 'Lollipop'], donut: ['🍩', 'Doughnut'],
+    tap: ['🚰', 'Tap'], bulb: ['💡', 'Bulb'], torch: ['🔦', 'Torch'], candle: ['🕯️', 'Candle'],
+    lightning: ['⚡', 'Lightning'], storm: ['⛈️', 'Storm'], wind: ['🌬️', 'Wind'], hot: ['🥵', 'Feeling hot'], cold: ['🥶', 'Feeling cold'],
+    coat: ['🧥', 'Coat'], boots: ['👢', 'Boots'], ice: ['🧊', 'Ice'], thermometer: ['🌡️', 'Thermometer'], beach: ['🏖️', 'Beach'],
+    autumnleaf: ['🍂', 'Dry leaves'], cactus: ['🌵', 'Cactus'], rose: ['🌹', 'Rose'], sunflower: ['🌻', 'Sunflower'],
+    arm: ['💪', 'Arm'], cheese: ['🧀', 'Cheese'], window: ['🪟', 'Window'],
   };
   const pic = (k) => P[k][0];
   const nm = (k) => P[k][1];
 
   const G = {
-    animals: ['dog', 'cat', 'cow', 'lion', 'tiger', 'elephant', 'monkey', 'rabbit', 'bear', 'panda', 'pig', 'sheep', 'horse', 'duck', 'hen', 'frog', 'fish', 'owl', 'penguin', 'giraffe', 'zebra', 'camel', 'snake', 'turtle', 'butterfly', 'bee', 'mouse', 'goat', 'parrot', 'dolphin', 'whale', 'octopus', 'crab', 'fox', 'kangaroo', 'snail'],
-    easyAnimals: ['dog', 'cat', 'cow', 'lion', 'elephant', 'monkey', 'rabbit', 'pig', 'duck', 'hen', 'frog', 'fish', 'horse', 'bear', 'sheep', 'giraffe'],
-    water: ['fish', 'whale', 'dolphin', 'octopus', 'crab'],
-    fly: ['bird', 'butterfly', 'bee', 'owl', 'parrot', 'duck'],
-    land: ['dog', 'cat', 'cow', 'lion', 'elephant', 'monkey', 'rabbit', 'pig', 'horse', 'bear', 'giraffe', 'zebra', 'camel', 'goat', 'kangaroo', 'tiger'],
-    fruits: ['apple', 'banana', 'mango', 'grapes', 'orange', 'strawberry', 'watermelon', 'pineapple', 'cherry', 'pear', 'lemon', 'kiwi', 'peach', 'coconut'],
-    veg: ['carrot', 'potato', 'tomato', 'corn', 'broccoli', 'brinjal', 'onion', 'cucumber', 'capsicum', 'garlic', 'mushroom', 'pumpkin'],
-    road: ['car', 'bus', 'truck', 'tractor', 'ambulance', 'fireengine', 'police', 'scooter', 'bicycle', 'motorbike'],
-    waterV: ['ship', 'boat', 'canoe'],
+    animals: ['dog', 'cat', 'cow', 'lion', 'tiger', 'elephant', 'monkey', 'rabbit', 'bear', 'panda', 'pig', 'sheep', 'horse', 'duck', 'hen', 'frog', 'fish', 'owl', 'penguin', 'giraffe', 'zebra', 'camel', 'snake', 'turtle', 'butterfly', 'bee', 'mouse', 'goat', 'parrot', 'dolphin', 'whale', 'octopus', 'crab', 'fox', 'kangaroo', 'snail',
+      'deer', 'squirrel', 'peacock', 'crocodile', 'bat', 'shark', 'rhino', 'gorilla', 'eagle', 'rooster'],
+    easyAnimals: ['dog', 'cat', 'cow', 'lion', 'elephant', 'monkey', 'rabbit', 'pig', 'duck', 'hen', 'frog', 'fish', 'horse', 'bear', 'sheep', 'giraffe',
+      'tiger', 'zebra', 'owl', 'turtle', 'butterfly', 'peacock', 'camel', 'penguin'],
+    water: ['fish', 'whale', 'dolphin', 'octopus', 'crab', 'shark', 'seal'],
+    fly: ['bird', 'butterfly', 'bee', 'owl', 'parrot', 'duck', 'eagle', 'bat'],
+    land: ['dog', 'cat', 'cow', 'lion', 'elephant', 'monkey', 'rabbit', 'pig', 'horse', 'bear', 'giraffe', 'zebra', 'camel', 'goat', 'kangaroo', 'tiger', 'deer', 'rhino', 'gorilla', 'squirrel'],
+    fruits: ['apple', 'banana', 'mango', 'grapes', 'orange', 'strawberry', 'watermelon', 'pineapple', 'cherry', 'pear', 'lemon', 'kiwi', 'peach', 'coconut', 'blueberry', 'melon'],
+    veg: ['carrot', 'potato', 'tomato', 'corn', 'broccoli', 'brinjal', 'onion', 'cucumber', 'capsicum', 'garlic', 'mushroom', 'pumpkin', 'chilli', 'peas', 'lettuce'],
+    road: ['car', 'bus', 'truck', 'tractor', 'ambulance', 'fireengine', 'police', 'scooter', 'bicycle', 'motorbike', 'autorickshaw', 'taxi'],
+    waterV: ['ship', 'boat', 'canoe', 'speedboat'],
     air: ['plane', 'helicopter', 'rocket'],
-    vehicles: ['car', 'bus', 'train', 'plane', 'ship', 'boat', 'bicycle', 'helicopter', 'rocket', 'truck', 'tractor', 'ambulance', 'fireengine', 'police', 'scooter', 'motorbike'],
-    body: ['eye', 'ear', 'nose', 'mouth', 'tongue', 'hand', 'foot', 'leg', 'tooth'],
+    vehicles: ['car', 'bus', 'train', 'plane', 'ship', 'boat', 'bicycle', 'helicopter', 'rocket', 'truck', 'tractor', 'ambulance', 'fireengine', 'police', 'scooter', 'motorbike', 'autorickshaw', 'taxi', 'speedboat'],
+    body: ['eye', 'ear', 'nose', 'mouth', 'tongue', 'hand', 'foot', 'leg', 'tooth', 'arm'],
     toys: ['ball', 'teddy', 'kite', 'balloon', 'drum', 'robot', 'gift', 'yoyo'],
-    sky: ['sun', 'moon', 'star', 'cloud', 'rain', 'snow', 'rainbow'],
+    sky: ['sun', 'moon', 'star', 'cloud', 'rain', 'snow', 'rainbow', 'lightning'],
     things: ['umbrella', 'hat', 'books', 'pencil', 'clock', 'bell', 'shoe', 'shirt', 'phone', 'tv', 'bed', 'spoon', 'door', 'cap'],
     countables: ['apple', 'star', 'balloon', 'dog', 'cat', 'teddy', 'car', 'flower', 'ball', 'fish', 'duck', 'butterfly', 'strawberry', 'cookie', 'candy', 'banana', 'heart', 'chick', 'icecream', 'bee'],
   };
@@ -106,10 +123,13 @@
     snowman: 'white', cloud: 'white', egg: 'white',
     bear: 'brown', monkey: 'brown', cookie: 'brown',
     pig: 'pink', flower: 'pink', tongue: 'pink',
+    chilli: 'red', rose: 'red', ladybug: 'red', peas: 'green', lettuce: 'green', crocodile: 'green', blueberry: 'blue',
+    sunflower: 'yellow', cheese: 'yellow', chocolate: 'brown', potato: 'brown', coconut: 'brown', squirrel: 'brown',
   };
   const SHAPES = ['circle', 'square', 'triangle', 'rectangle', 'star', 'heart', 'oval', 'diamond'];
   const SHAPE_NAME = { circle: 'Circle', square: 'Square', triangle: 'Triangle', rectangle: 'Rectangle', star: 'Star', heart: 'Heart', oval: 'Oval', diamond: 'Diamond' };
-  const SHAPE_OF = { ball: 'circle', clock: 'circle', sun: 'circle', pizza: 'triangle', gift: 'square', dice: 'square', egg: 'oval', heart: 'heart', star: 'star', door: 'rectangle', tv: 'rectangle', kite: 'diamond' };
+  const SHAPE_OF = { ball: 'circle', clock: 'circle', sun: 'circle', pizza: 'triangle', gift: 'square', dice: 'square', egg: 'oval', heart: 'heart', star: 'star', door: 'rectangle', tv: 'rectangle', kite: 'diamond',
+    cookie: 'circle', donut: 'circle', orange: 'circle', cheese: 'triangle', window: 'square', chocolate: 'rectangle', phone: 'rectangle' };
   const SIDES = { triangle: 3, square: 4, rectangle: 4, circle: 0 };
   const SHAPE_COLORS = ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#ec4899', '#06b6d4', '#f97316'];
 
@@ -131,8 +151,9 @@
   const LOOKALIKE = { b: ['d', 'p', 'q'], d: ['b', 'p', 'q'], p: ['q', 'b', 'd'], q: ['p', 'g', 'd'], m: ['n', 'w', 'u'], n: ['m', 'h', 'u'], u: ['n', 'v', 'w'], w: ['m', 'v', 'u'] };
 
   const ANIMAL_SOUND = { dog: 'Woof woof', cat: 'Meow meow', cow: 'Moo moo', lion: 'Roar', duck: 'Quack quack', hen: 'Cluck cluck', sheep: 'Baa baa', horse: 'Neigh', pig: 'Oink oink', frog: 'Ribbit ribbit', owl: 'Hoot hoot', bee: 'Buzz buzz', snake: 'Hiss', goat: 'Maa maa', mouse: 'Squeak squeak', monkey: 'Ooh ooh aah aah' };
-  const THING_SOUND = { car: 'Beep beep', train: 'Choo choo', ambulance: 'Nee naw nee naw', bicycle: 'Tring tring', plane: 'Zoooom', drum: 'Dum dum dum', bell: 'Ding dong', clock: 'Tick tock', phone: 'Ring ring', rocket: 'Whoosh', police: 'Wee woo wee woo' };
-  const BABY = { hen: 'Chick', dog: 'Puppy', cat: 'Kitten', cow: 'Calf', sheep: 'Lamb', lion: 'Cub', horse: 'Foal', duck: 'Duckling', frog: 'Tadpole', goat: 'Kid' };
+  const THING_SOUND = { balloon: 'Pop!', ship: 'Toot toot', helicopter: 'Chop chop chop', rain: 'Pitter patter', car: 'Beep beep', train: 'Choo choo', ambulance: 'Nee naw nee naw', bicycle: 'Tring tring', plane: 'Zoooom', drum: 'Dum dum dum', bell: 'Ding dong', clock: 'Tick tock', phone: 'Ring ring', rocket: 'Whoosh', police: 'Wee woo wee woo' };
+  const BABY = { hen: 'Chick', dog: 'Puppy', cat: 'Kitten', cow: 'Calf', sheep: 'Lamb', lion: 'Cub', horse: 'Foal', duck: 'Duckling', frog: 'Tadpole', goat: 'Kid',
+    pig: 'Piglet', kangaroo: 'Joey', owl: 'Owlet', butterfly: 'Caterpillar' };
   const ANIMAL_FACT = [
     ['Which animal has a long trunk?', 'elephant', ['👃', '📏']], ['Which animal has a very long neck?', 'giraffe', ['🌳', '📏']],
     ['Which animal has black and white stripes?', 'zebra', ['⬛', '⬜']], ['Who is the king of the jungle?', 'lion', ['👑', '🌳']],
@@ -141,6 +162,15 @@
     ['Which animal is called the ship of the desert?', 'camel', ['🏜️']], ['Which animal makes honey?', 'bee', ['🍯']],
     ['Which bird cannot fly but swims?', 'penguin', ['❄️', '🌊']], ['Which animal has eight legs (arms)?', 'octopus', ['🌊', '8️⃣']],
     ['Which animal moves very slowly with a hard shell?', 'turtle', ['🛡️', '🐌']], ['Which animal is black and white and eats bamboo?', 'panda', ['🎋']],
+    ['Which is the national bird of India?', 'peacock', ['🇮🇳']], ['Which is the national animal of India?', 'tiger', ['🇮🇳']],
+    ['Which bird dances in the rain with its colourful feathers?', 'peacock', ['🌧️', '💃']],
+    ['Which animal has big teeth and lives in rivers?', 'crocodile', ['🌊', '🦷']], ['Which animal sleeps upside down in the day?', 'bat', ['🌞', '😴']],
+    ['Which animal makes a web?', 'spider', ['🕸️']], ['Which animal has a bushy tail and eats nuts?', 'squirrel', ['🌰']],
+    ['Which animal is the biggest in the sea?', 'whale', ['🌊']], ['Which animal has a horn on its nose?', 'rhino', ['👃']],
+    ['Which bird says cock-a-doodle-doo in the morning?', 'rooster', ['🌅']], ['Which animal barks to guard the house?', 'dog', ['🏠']],
+    ['Which animal hops and has long ears?', 'rabbit', ['👂']], ['Which animal has a mane around its face?', 'lion', ['👑']],
+    ['Which animal lays the eggs we eat?', 'hen', ['🥚']], ['Which animal turns into a butterfly?', 'caterpillar', ['🦋']],
+    ['Which animal has very sharp eyes and flies high?', 'eagle', ['👀', '☁️']], ['Which animal can hop and lives near water?', 'frog', ['🌊']],
   ];
   const VEHICLE_FACT = [
     ['Which one takes sick people to hospital?', 'ambulance', ['🤒', '🏥']], ['Which one puts out fires?', 'fireengine', ['🔥']],
@@ -148,14 +178,25 @@
     ['Which one helps the farmer in the field?', 'tractor', ['🧑‍🌾', '🌾']], ['Which one has two wheels and pedals?', 'bicycle', ['2️⃣', '🦶']],
     ['Which one takes children to school?', 'bus', ['🧒', '🏫']], ['Which one catches thieves?', 'police', ['🦹', '🚨']],
     ['Which one flies with big spinning blades on top?', 'helicopter', ['🌀', '☁️']], ['Which one sails on the sea?', 'ship', ['🌊']],
+    ['Which one has three wheels and takes us around town?', 'autorickshaw', ['3️⃣']], ['Which one carries big heavy things on the road?', 'truck', ['📦']],
+    ['Which one helps people who cannot walk?', 'wheelchair', ['🧑']], ['Which one do we row with paddles?', 'canoe', ['🌊']],
+    ['Which one takes us far away high in the sky?', 'plane', ['☁️']], ['Which one has two wheels and an engine?', 'motorbike', ['2️⃣']],
+    ['Which one is yellow and takes us anywhere if we pay?', 'taxi', ['💰']], ['Which one goes very fast on the water?', 'speedboat', ['🌊']],
   ];
   const BODY_USE = [
     ['We see with our…', 'eye', ['🌈', '📺']], ['We hear with our…', 'ear', ['🎵', '🔔']], ['We smell with our…', 'nose', ['🌸', '🍕']],
     ['We taste with our…', 'tongue', ['🍦', '🍋']], ['We hold things with our…', 'hand', ['🧸', '⚽']], ['We walk with our…', 'leg', ['🚶']],
     ['We chew food with our…', 'tooth', ['🍎', '🥕']], ['We eat and talk with our…', 'mouth', ['🍪', '💬']],
+    ['We clap with our…', 'hand', ['👏']], ['We kick a ball with our…', 'foot', ['⚽']], ['We wear shoes on our…', 'foot', ['👟']],
+    ['We brush our…', 'tooth', ['🪥']], ['We blink our…', 'eye', ['😉']], ['We listen to music with our…', 'ear', ['🎵']],
+    ['We lick an ice cream with our…', 'tongue', ['🍦']], ['We think with our…', 'brain', ['🤔']], ['We lift a bag with our…', 'arm', ['🎒']],
+    ['We write with our…', 'hand', ['✏️']], ['We jump with our…', 'leg', ['🐸']],
   ];
   const BODY_COUNT = [['How many eyes do we have?', 2, '👁️'], ['How many noses do we have?', 1, '👃'], ['How many ears do we have?', 2, '👂'],
-    ['How many fingers on one hand?', 5, '✋'], ['How many legs do we have?', 2, '🦵'], ['How many hands do we have?', 2, '✋']];
+    ['How many fingers on one hand?', 5, '✋'], ['How many legs do we have?', 2, '🦵'], ['How many hands do we have?', 2, '✋'],
+    ['How many mouths do we have?', 1, '👄'], ['How many tongues do we have?', 1, '👅'], ['How many feet do we have?', 2, '🦶'],
+    ['How many toes on one foot?', 5, '🦶'], ['How many arms do we have?', 2, '💪']];
+  const BODY_COUNT_U = [['How many fingers on two hands?', 10, '✋'], ['How many toes on two feet?', 10, '🦶']];
   const SKY_FACT = [
     ['What do we use when it rains?', 'umbrella', ['ball', 'sunglasses', 'kite'], ['🌧️']],
     ['What shines in the sky at night?', 'moon', ['sun', 'rainbow', 'tree'], ['🌃']],
@@ -168,6 +209,25 @@
     ['What do we build with snow?', 'snowman', ['house', 'car', 'tree'], ['❄️', '❄️']],
     ['Rain falls from the…', 'cloud', ['sun', 'tree', 'star'], ['💧', '⬆️']],
     ['What twinkles in the night sky?', 'star', ['sun', 'rainbow', 'umbrella'], ['🌃']],
+    ['What do we see in the sky in a storm?', 'lightning', ['snowman', 'icecream', 'kite'], ['⛈️']],
+    ['Which picture shows a storm?', 'storm', ['sun', 'rainbow', 'star'], ['⚡']],
+    ['What helps a kite fly high?', 'wind', ['snow', 'fire', 'moon'], ['🪁']],
+    ['What do we fly on a windy day?', 'kite', ['bed', 'shoe', 'spoon'], ['🌬️']],
+    ['What do we wear on our feet in the rain?', 'boots', ['sunglasses', 'scarf', 'crown'], ['🌧️']],
+    ['What do we wear over our clothes when it is cold?', 'coat', ['sunglasses', 'icecream', 'kite'], ['🥶']],
+    ['Water turns into … when it is very cold.', 'ice', ['fire', 'sun', 'cake'], ['💧', '🥶']],
+    ['What melts in the hot sun?', 'icecream', ['books', 'shoe', 'ball'], ['🌞']],
+    ['How do we feel on a very hot day?', 'hot', ['cold', 'snowman', 'ice'], ['🌞']],
+    ['How do we feel on a snowy day?', 'cold', ['hot', 'sun', 'fire'], ['❄️']],
+    ['What tells us how hot or cold it is?', 'thermometer', ['clock', 'pencil', 'spoon'], ['🌞', '❄️']],
+    ['Where do we play in the sand on a sunny day?', 'beach', ['bed', 'bin', 'snowman'], ['🌞']],
+    ['What falls from trees in autumn?', 'autumnleaf', ['snow', 'star', 'fire'], ['🌳']],
+    ['Which plant grows in the hot, dry desert?', 'cactus', ['rose', 'mushroom', 'lettuce'], ['🏜️']],
+    ['What do we use to see in the dark?', 'torch', ['sunglasses', 'ball', 'drum'], ['🌃']],
+    ['Which one is the hottest?', 'fire', ['ice', 'snowman', 'icecream'], ['🥵']],
+    ['Which one is the coldest?', 'ice', ['fire', 'sun', 'cake'], ['🥶']],
+    ['What do clouds give us?', 'rain', ['fire', 'cake', 'star'], ['☁️']],
+    ['Which flower turns to look at the sun?', 'sunflower', ['rose', 'cactus', 'mushroom'], ['🌞']],
   ];
   const HABIT_FACT = [
     ['What do we brush our teeth with?', 'toothbrush', ['spoon', 'pencil', 'shoe'], ['🦷']],
@@ -183,7 +243,34 @@
     ['What do we use to eat soup?', 'spoon', ['pencil', 'shoe', 'kite'], ['🥣']],
     ['What do we use when we sneeze?', 'tissue', ['ball', 'cake', 'phone'], ['🤧']],
     ['Which one keeps us healthy?', 'carrot', ['candy', 'soda', 'fries'], ['💪', '😋']],
+    ['Where do we take a bath?', 'bath', ['bed', 'bin', 'tv'], ['🧼', '💧']],
+    ['What do we use to sweep the floor?', 'broom', ['spoon', 'pencil', 'kite'], ['🏠']],
+    ['What do we carry our books to school in?', 'schoolbag', ['bin', 'plate', 'drum'], ['📚', '🏫']],
+    ['Which light tells us when to cross the road?', 'trafficlight', ['candle', 'torch', 'tv'], ['🚗', '🚶']],
+    ['Which one is hot? Never touch it!', 'fire', ['teddy', 'ball', 'books'], ['⚠️']],
+    ['Which one is sharp? Never play with it!', 'knife', ['teddy', 'ball', 'balloon'], ['⚠️']],
+    ['Which one has electricity? Never touch it!', 'plug', ['books', 'cookie', 'teddy'], ['⚠️']],
+    ['What do we eat our food from?', 'plate', ['shoe', 'bin', 'hat'], ['🍚']],
+    ['What keeps our head safe on a bicycle?', 'helmet', ['crown', 'balloon', 'spoon'], ['🚲']],
+    ['What should we eat more of?', 'salad', ['candy', 'soda', 'lollipop'], ['💪']],
+    ['After the toilet, we wash our hands with…', 'soap', ['cake', 'kite', 'drum'], ['🚽']],
+    ['When we feel sleepy, we go to…', 'bed', ['bin', 'tv', 'beach'], ['😴']],
+    ['What is best to drink when we are thirsty?', 'water', ['soda', 'candy', 'fire'], ['😋']],
+    ['What do we clean a dirty table with?', 'sponge', ['cake', 'kite', 'books'], ['🍽️']],
+    ['Where do we put our dirty clothes?', 'basket', ['plate', 'cake', 'tv'], ['👕']],
+    ['What does the doctor give us when we are ill?', 'medicine', ['candy', 'soda', 'fries'], ['🤒']],
+    ['Too much of which one is bad for our teeth?', 'candy', ['carrot', 'apple', 'milk'], ['🦷']],
+    ['What do we turn on to get water?', 'tap', ['tv', 'phone', 'bulb'], ['💧']],
+    ['What do we switch off when we leave the room?', 'bulb', ['bed', 'books', 'plate'], ['🚪']],
+    ['Which snack is healthy?', 'banana', ['candy', 'soda', 'chocolate'], ['💪']],
+    ['What do we hold when we cross the road?', 'hand', ['ball', 'kite', 'phone'], ['🚦']],
+    ['Which one should we eat only a little?', 'chocolate', ['salad', 'carrot', 'apple'], ['🦷']],
+    ['Before we eat, we wash our…', 'hand', ['shoe', 'books', 'ball'], ['🧼']],
   ];
+  const HEALTHY = ['apple', 'banana', 'carrot', 'milk', 'salad', 'broccoli', 'orange', 'egg', 'rice', 'grapes', 'cucumber', 'peas'];
+  const JUNK = ['candy', 'soda', 'fries', 'lollipop', 'chocolate', 'donut'];
+  const CLEAN = ['soap', 'toothbrush', 'sponge', 'tissue', 'broom', 'bath', 'tap'];
+  const NOT_CLEAN = ['candy', 'kite', 'ball', 'drum', 'teddy', 'balloon', 'robot', 'yoyo'];
 
   /* ---------------- seeded random helpers ---------------- */
   function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -216,6 +303,17 @@
     'Which one takes children to school?': ['car', 'bicycle', 'scooter', 'motorbike', 'train'],
     'Which one sails on the sea?': ['boat'],
     'We taste with our…': ['mouth'], 'We chew food with our…': ['mouth'], 'We eat and talk with our…': ['tongue', 'tooth'], 'We walk with our…': ['foot'],
+    'Which animal hops and has long ears?': ['kangaroo'], 'Which animal has a mane around its face?': ['horse'],
+    'Which animal lays the eggs we eat?': ['duck'], 'Which bird says cock-a-doodle-doo in the morning?': ['hen'],
+    'Which animal is the biggest in the sea?': ['shark'], 'Which animal can hop and lives near water?': ['kangaroo', 'rabbit'],
+    'Which animal has very sharp eyes and flies high?': ['owl', 'parrot', 'bird'], 'Which animal has big teeth and lives in rivers?': ['shark'],
+    'Which one carries big heavy things on the road?': ['tractor'], 'Which one has two wheels and an engine?': ['scooter'],
+    'Which one takes us far away high in the sky?': ['helicopter', 'rocket'], 'Which one goes very fast on the water?': ['ship', 'boat'],
+    'Which one do we row with paddles?': ['boat'], 'Which one is yellow and takes us anywhere if we pay?': ['autorickshaw', 'bus'],
+    'Which one has three wheels and takes us around town?': ['taxi'],
+    'We hold things with our…': ['arm'], 'We kick a ball with our…': ['leg'], 'We wear shoes on our…': ['leg'], 'We jump with our…': ['foot'],
+    'We lick an ice cream with our…': ['mouth'], 'We lift a bag with our…': ['hand'], 'We write with our…': ['arm'], 'We clap with our…': ['arm'],
+    'sound:car': ['motorbike', 'bus', 'truck', 'scooter'], 'sound:ship': ['boat', 'train'], 'sound:train': ['ship'],
     'sound:goat': ['sheep'], 'sound:sheep': ['goat'], 'sound:ambulance': ['police'], 'sound:police': ['ambulance'],
     'sound:phone': ['bicycle', 'bell', 'clock'], 'sound:bicycle': ['phone', 'bell', 'clock'], 'sound:bell': ['phone', 'bicycle', 'clock'],
     'letter:B': ['rabbit', 'cookie'], 'letter:R': ['mouse'], 'letter:C': ['hen'],  // bunny, biscuit, rat, chicken
@@ -257,7 +355,7 @@
 
     k_numbers(r, L) {
       const max = isU(L) ? 20 : 10;
-      const kind = isU(L) ? ri(r, 0, 4) : ri(r, 0, 1);
+      const kind = isU(L) ? ri(r, 0, 4) : pickR(r, [0, 1, 2, 3, 4]);
       if (kind === 0) {
         const n = ri(r, 1, max);
         return { type: 'pick', cue: { kind: 'dots', n: n }, prompt: `Tap the number ${n}`, say: `Tap the number ${n}`, options: numOptions(r, n, NO(L), 0), answer: String(n), big: true };
@@ -270,20 +368,20 @@
       }
       if (kind === 2) {
         const n = ri(r, 1, max - 1);
-        return { type: 'pick', cue: { kind: 'after', text: String(n) }, prompt: `What comes after ${n}?`, say: `What number comes after ${n}?`, options: numOptions(r, n + 1, 4, 0), answer: String(n + 1), big: true };
+        return { type: 'pick', cue: { kind: 'after', text: String(n) }, prompt: `What comes after ${n}?`, say: `What number comes after ${n}?`, options: numOptions(r, n + 1, isU(L) ? 4 : 3, 0), answer: String(n + 1), big: true };
       }
       if (kind === 3) {
         const n = ri(r, 2, max);
-        return { type: 'pick', cue: { kind: 'before', text: String(n) }, prompt: `What comes before ${n}?`, say: `What number comes before ${n}?`, options: numOptions(r, n - 1, 4, 0), answer: String(n - 1), big: true };
+        return { type: 'pick', cue: { kind: 'before', text: String(n) }, prompt: `What comes before ${n}?`, say: `What number comes before ${n}?`, options: numOptions(r, n - 1, isU(L) ? 4 : 3, 0), answer: String(n - 1), big: true };
       }
-      const ns = sampleR(r, Array.from({ length: max }, (_, i) => i + 1), 3);
+      const ns = sampleR(r, Array.from({ length: max }, (_, i) => i + 1), isU(L) ? 4 : 3);
       const big = Math.max.apply(null, ns);
       return { type: 'pick', cue: { kind: 'biggest' }, prompt: 'Tap the BIGGEST number', say: 'Tap the biggest number', options: ns.map(optNum), answer: String(big), big: true };
     },
 
     k_colours(r, L) {
       const palette = isU(L) ? COLOURS : COLOURS.slice(0, 6);
-      const kind = isU(L) ? ri(r, 0, 3) : ri(r, 0, 1);
+      const kind = isU(L) ? ri(r, 0, 3) : ri(r, 0, 2);
       if (kind === 0) {
         const c = pickR(r, palette);
         const opts = shuffleR(r, [c].concat(sampleR(r, others(palette, [c]), NO(L) - 1))).map(optSwatch);
@@ -298,12 +396,12 @@
         return { type: 'pick', cue: { kind: 'ask', pics: ['🎨'] }, prompt: `What colour ${be} the ${nm(k).toLowerCase()}?`, say: `What colour ${be} the ${nm(k)}?`, show: { pic: pic(k) }, options: opts, answer: c.id };
       }
       if (kind === 2) {
-        const col = pickR(r, ['red', 'yellow', 'green', 'orange', 'purple']);
+        const col = pickR(r, isU(L) ? ['red', 'yellow', 'green', 'orange', 'purple', 'brown'] : ['red', 'yellow', 'green', 'orange']);
         const yes = Object.keys(COLOUR_OF).filter((k) => COLOUR_OF[k] === col);
         const no = Object.keys(COLOUR_OF).filter((k) => COLOUR_OF[k] !== col);
         const a = pickR(r, yes);
         const name = COLOURS.find((c) => c.id === col).name;
-        return { type: 'pick', cue: { kind: 'colour', hex: COLOURS.find((x) => x.id === col).hex, find: true }, prompt: `Tap the ${name.toUpperCase()} one`, say: `Tap the ${name} one`, options: shuffleR(r, [a].concat(sampleR(r, no, 3))).map(optPic), answer: a };
+        return { type: 'pick', cue: { kind: 'colour', hex: COLOURS.find((x) => x.id === col).hex, find: true }, prompt: `Tap the ${name.toUpperCase()} one`, say: `Tap the ${name} one`, options: shuffleR(r, [a].concat(sampleR(r, no, NO(L) - 1))).map(optPic), answer: a };
       }
       const MIX = [['red', 'yellow', 'orange'], ['blue', 'yellow', 'green'], ['red', 'blue', 'purple'], ['red', 'white', 'pink']];
       const m = pickR(r, MIX);
@@ -314,7 +412,7 @@
 
     k_shapes(r, L) {
       const pool = isU(L) ? SHAPES : SHAPES.slice(0, 6);
-      const kind = isU(L) ? ri(r, 0, 3) : (r() < 0.7 ? 0 : 2);
+      const kind = isU(L) ? ri(r, 0, 4) : pickR(r, [0, 2, 4]);
       if (kind === 0) {
         const s = pickR(r, pool);
         return { type: 'pick', cue: { kind: 'shape', shape: s }, prompt: `Tap the ${SHAPE_NAME[s].toUpperCase()}`, say: `Tap the ${SHAPE_NAME[s]}`, options: shuffleR(r, [s].concat(sampleR(r, others(pool, [s]), NO(L) - 1))).map((x) => optShape(r, x)), answer: s };
@@ -322,6 +420,12 @@
       if (kind === 1) {
         const s = pickR(r, pool);
         return { type: 'pick', cue: { kind: 'ask', pics: [] }, prompt: 'What shape is this?', say: 'What shape is this?', show: { shape: s, color: pickR(r, SHAPE_COLORS) }, options: shuffleR(r, [s].concat(sampleR(r, others(pool, [s]), 3))).map((x) => optText(SHAPE_NAME[x])).map((o, i, a) => o), answer: SHAPE_NAME[s] };
+      }
+      if (kind === 4) {
+        const things = Object.keys(SHAPE_OF).filter((k) => pool.indexOf(SHAPE_OF[k]) !== -1);
+        const a = pickR(r, things), s = SHAPE_OF[a];
+        const wrong = sampleR(r, things.filter((k) => SHAPE_OF[k] !== s), NO(L) - 1);
+        return { type: 'pick', cue: { kind: 'shape', shape: s }, prompt: `Which one looks like a ${SHAPE_NAME[s].toUpperCase()}?`, say: `Which one looks like a ${SHAPE_NAME[s]}?`, show: { shape: s, color: pickR(r, SHAPE_COLORS) }, options: shuffleR(r, [a].concat(wrong)).map(optPic), answer: a };
       }
       if (kind === 2) {
         const things = Object.keys(SHAPE_OF).filter((k) => pool.indexOf(SHAPE_OF[k]) !== -1);
@@ -408,7 +512,7 @@
     },
 
     k_sounds(r, L) {
-      const useThings = isU(L) && r() < 0.4;
+      const useThings = r() < (isU(L) ? 0.45 : 0.3);
       const map = useThings ? THING_SOUND : ANIMAL_SOUND;
       const keys = Object.keys(map);
       const a = pickR(r, keys);
@@ -473,16 +577,20 @@
     },
 
     k_body(r, L) {
-      const kind = isU(L) ? ri(r, 0, 2) : ri(r, 0, 1);
+      const kind = isU(L) ? ri(r, 0, 3) : ri(r, 0, 3);
+      if (kind === 3) {
+        const yes = ['eye', 'nose', 'mouth'], no = sampleR(r, ['hand', 'foot', 'leg', 'arm'], 3);
+        return { type: 'tapall', cue: { kind: 'all', pics: ['🙂'] }, prompt: 'Tap ALL the parts of your face', say: 'Tap all the parts of your face!', items: shuffleR(r, yes.map((k) => ({ id: k, pic: pic(k), say: nm(k), target: true })).concat(no.map((k) => ({ id: k, pic: pic(k), say: nm(k), target: false })))) };
+      }
       if (kind === 0) {
-        const a = pickR(r, G.body);
+        const a = pickR(r, isU(L) ? G.body : G.body.filter((k) => k !== 'arm'));
         return { type: 'pick', cue: { kind: 'find', pic: pic(a) }, prompt: `Tap the ${nm(a).toLowerCase()}`, say: `Tap the ${nm(a)}`, options: picOptions(r, a, G.body, NO(L)), answer: a };
       }
       if (kind === 1) {
-        const [q, a, clue] = pickR(r, BODY_USE);
+        const [q, a, clue] = pickR(r, BODY_USE.filter((f) => isU(L) || f[1] !== 'brain'));
         return { type: 'pick', cue: { kind: 'ask', pics: clue }, prompt: q, say: q.replace('…', ''), options: picOptions(r, a, G.body, NO(L), q), answer: a };
       }
-      const [q, n, bp] = pickR(r, BODY_COUNT);
+      const [q, n, bp] = pickR(r, isU(L) ? BODY_COUNT.concat(BODY_COUNT_U) : BODY_COUNT);
       return { type: 'pick', cue: { kind: 'howmany', pic: bp }, prompt: q, say: q, options: numOptions(r, n, 4, 1), answer: String(n), big: true };
     },
 
@@ -551,6 +659,10 @@
     },
 
     k_habits(r, L) {
+      if (r() < 0.25) {
+        const food = r() < 0.6, yes = sampleR(r, food ? HEALTHY : CLEAN, 3), no = sampleR(r, food ? JUNK : NOT_CLEAN, 3);
+        return { type: 'tapall', cue: { kind: 'all', pics: food ? ['💪'] : ['🧼'] }, prompt: food ? 'Tap ALL the healthy foods' : 'Tap ALL the things that keep us clean', say: food ? 'Tap all the healthy foods!' : 'Tap all the things that keep us clean!', items: shuffleR(r, yes.map((k) => ({ id: k, pic: pic(k), say: nm(k), target: true })).concat(no.map((k) => ({ id: k, pic: pic(k), say: nm(k), target: false })))) };
+      }
       const [q, a, w, clue] = pickR(r, HABIT_FACT);
       return { type: 'pick', cue: { kind: 'ask', pics: clue }, prompt: q, say: q, options: shuffleR(r, [a].concat(w.slice(0, NO(L) - 1))).map(optPic), answer: a };
     },
@@ -587,20 +699,38 @@
     { id: 'k_addsub', icon: '➕', title: 'Add & Take Away', blurb: 'Picture maths', c: ['#e11d48', '#fb7185'], levels: [-1] },
   ];
 
-  function makePaper(cat, level, paper) {
-    const gen = GEN[cat];
-    if (!gen) return [];
+  /* Papers are made in order (1, 2, 3 …) and a paper first uses questions that no
+     earlier paper asked, so the next paper is new work, not the last one again.
+     Only when every question of a topic has been asked does a new round start.
+     In one paper the same picture is not the answer twice (numbers may be). */
+  const qKey = (q) => q.type + '|' + q.prompt + '|' + (q.answer || '') + '|' + (q.show && (q.show.pic || q.show.text) || '') +
+    '|' + (q.type === 'tapall' ? q.items.filter((i) => i.target).map((i) => i.id).sort().join(',') : '');
+  const made = {};
+  function buildPaper(gen, cat, level, paper, used) {
     const r = makeRng(cat + '|' + level + '|' + paper);
-    const out = [], seen = new Set();
-    let guard = 0;
-    while (out.length < Q_PER_PAPER && guard++ < 400) {
+    const out = [], seen = new Set(), answers = new Set();
+    let guard = 0, repeats = false;
+    while (out.length < Q_PER_PAPER && guard++ < 1500) {
       const q = gen(r, level);
-      const key = q.type + '|' + q.prompt + '|' + (q.answer || '') + '|' + (q.items ? q.items.map((i) => i.pic).join('') : '');
+      const key = qKey(q);
       if (seen.has(key)) continue;
-      seen.add(key);
+      const ans = q.answer != null && !/^\d+$/.test(String(q.answer)) && !/^s\d$/.test(String(q.answer)) ? String(q.answer) : null;
+      if (guard < 900 && used.has(key)) continue;
+      if (guard < 1200 && ans && answers.has(ans)) continue;
+      if (used.has(key)) repeats = true;
+      seen.add(key); if (ans) answers.add(ans);
       out.push(q);
     }
+    if (repeats) used.clear();          // all asked once: a new round
+    seen.forEach((k) => used.add(k));
     return out;
+  }
+  function makePaper(cat, level, paper) {
+    const gen = GEN[cat];
+    if (!gen || !(paper >= 1)) return [];
+    const m = made[cat + '|' + level] || (made[cat + '|' + level] = { papers: [], used: new Set() });
+    while (m.papers.length < paper) m.papers.push(buildPaper(gen, cat, level, m.papers.length + 1, m.used));
+    return JSON.parse(JSON.stringify(m.papers[paper - 1]));
   }
 
   window.KidsQuiz = {

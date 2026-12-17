@@ -340,12 +340,12 @@
 </div>
 
 <script src="../parent-gate.js?v=168e286d"></script>
-<script src="../quiz-shared.js?v=f848ffac"></script>
+<script src="../quiz-shared.js?v=ceb02586"></script>
 <script src="../role.js?v=18748a5e"></script>
 <script src="../emoji-images.js?v=8e6ed8cc"></script>
 <script src="kids-engine.js?v=700e13a1"></script>
 <script src="kids-sound.js?v=ee334608"></script>
-<script src="math-gen.js?v=438decdc"></script>
+<script src="math-gen.js?v=d124e535"></script>
 <script>
 /* ============================================================
    AUTH GUARD (same as the other quiz pages)
@@ -389,6 +389,7 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     '3': { icon: '📘', t: 'Class 3', s: 'Age 7–8', c: ['#38bdf8', '#0284c7'] },
     '4': { icon: '🔬', t: 'Class 4', s: 'Age 8–9', c: ['#a78bfa', '#7c3aed'] },
     '5': { icon: '🚀', t: 'Class 5', s: 'Age 9–10', c: ['#fbbf24', '#d97706'] },
+    '6': { icon: '🎓', t: 'Class 6', s: 'Age 10–11', c: ['#34d399', '#059669'] },
   };
   const POOL_COLORS = [['#f97316', '#fdba74'], ['#6366f1', '#a5b4fc'], ['#ec4899', '#f9a8d4'], ['#14b8a6', '#5eead4'], ['#8b5cf6', '#c4b5fd'], ['#0ea5e9', '#7dd3fc'], ['#22c55e', '#86efac'], ['#ef4444', '#fca5a5'], ['#f59e0b', '#fcd34d']];
 
@@ -596,7 +597,7 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
   const isPre = (level) => isPicoLevel(level);
   function sayIt(text, level, cat) {
     if (!text) return;
-    speak(text, { rate: isPre(level) ? 0.82 : 0.95, lang: cat === 'hindi' ? 'hi-IN' : 'en-US', raw: false });
+    speak(text, { rate: isPre(level) ? 0.72 : 0.82, lang: cat === 'hindi' ? 'hi-IN' : 'en-US', raw: false });
   }
   /* "Who says?": the real animal sound, then the question. Falls back to the voice. */
   let clip = null;

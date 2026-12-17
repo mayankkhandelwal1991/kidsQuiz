@@ -566,12 +566,12 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
 </div>
 
 <script src="parent-gate.js?v=168e286d" charset="utf-8"></script>
-<script src="profiles.js?v=500c8e8e" charset="utf-8"></script>
+<script src="profiles.js?v=79b3893e" charset="utf-8"></script>
 <script src="guide-owl.js?v=2ea25e61" charset="utf-8"></script>
-<script src="onboard.js?v=86048627" charset="utf-8"></script>
+<script src="onboard.js?v=3a96be39" charset="utf-8"></script>
 <script src="events.js?v=8b9740e2" charset="utf-8"></script>
 <script src="explore.js?v=6a1f669d" charset="utf-8"></script>
-<script src="fun.js?v=15ecedb5" charset="utf-8"></script>
+<script src="fun.js?v=b5aabe7c" charset="utf-8"></script>
 <script src="app-tour.js?v=bf1553ba" charset="utf-8"></script>
 <script src="skills.js?v=389b8c93" charset="utf-8"></script>
 <script src="parent-report.js?v=727a2fa9" charset="utf-8"></script>
@@ -579,7 +579,7 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
 <script src="push.js?v=1b81ff58" charset="utf-8"></script>
 <script src="class.js?v=365c96fb" charset="utf-8"></script>
 <script src="search.js?v=04241fa2" defer></script>
-<script src="quiz-shared.js?v=f848ffac" charset="utf-8"></script>
+<script src="quiz-shared.js?v=ceb02586" charset="utf-8"></script>
 <script src="follow-us.js?v=4e76412c" charset="utf-8"></script>
 <script src="emoji-images.js?v=8e6ed8cc" charset="utf-8"></script>
 <script src="quiz/kids-engine.js?v=700e13a1" charset="utf-8"></script>
@@ -1076,7 +1076,7 @@ function editGuestName() {
   kqAskName({ canCancel: true, title: 'Change your name' }).then(function (n) { if (n) renderHomeProfile(); });
 }
 /* The Syllabus tile shows for the classes that have their school books (syllabus/syl.js SUBJECTS) */
-const SYL_CLASSES = [0, -1, 1, 2, 3, 4, 5];
+const SYL_CLASSES = [0, -1, 1, 2, 3, 4, 5, 6];
 function renderSylTile() {
   const t = document.getElementById('hmSyl'); if (!t) return; setTimeout(hmGridOdd, 0);
   let l = null; try { l = parseInt(localStorage.getItem('kq_last_class'), 10); } catch (e) {}

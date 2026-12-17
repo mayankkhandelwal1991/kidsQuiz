@@ -18,18 +18,18 @@
    ============================================================ */
 (function () {
   'use strict';
-  var LV = [0, -1, 1, 2, 3, 4, 5];
+  var LV = [0, -1, 1, 2, 3, 4, 5, 6];
   var CLASSES = [
     { icon: '🐣', name: 'LKG', value: 0 }, { icon: '🐥', name: 'UKG', value: -1 },
     { icon: '🌱', name: 'Class 1', value: 1 }, { icon: '🌿', name: 'Class 2', value: 2 }, { icon: '🌳', name: 'Class 3', value: 3 },
-    { icon: '🚀', name: 'Class 4', value: 4 }, { icon: '🏆', name: 'Class 5', value: 5 }
+    { icon: '🚀', name: 'Class 4', value: 4 }, { icon: '🏆', name: 'Class 5', value: 5 }, { icon: '🎓', name: 'Class 6', value: 6 }
   ];
   var DIFFS = [{ icon: '🟢', name: 'Easy', value: 0 }, { icon: '🟡', name: 'Medium', value: 1 }, { icon: '🔴', name: 'Hard', value: 2 }];
 
   var R = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
   var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function rank(cls) { return cls === 0 ? 0 : cls === -1 ? 1 : cls + 1; }
+  function rank(cls) { return cls === 0 ? 0 : cls === -1 ? 1 : Math.min(6, cls + 1); }   // Class 6: the Class 5 sums, the hardest we have
 
   // ---- sums for each class and difficulty -------------------------------
   function add(max, min) { var s = R(min || 2, max), a = R(1, s - 1); return { text: a + ' + ' + (s - a), a: s }; }

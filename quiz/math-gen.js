@@ -172,6 +172,7 @@ function genMixedMath(level) {
     : level <= 3 ? ['+', '−', '×']
     : level <= 5 ? ['+', '−', '×', '÷']
     : ['+', '−', '×', '÷', '×', '÷'];
+  if (level === 6 && Math.random() < 0.5) { const q = genClass6(); q.options = shuffle(q.options); return q; }
   const op = pickRandom(ops);
   if (op === '+' || op === '−') return genAddSub(level);
   if (op === '×') return genMultiply(Math.max(1, level - 1));
@@ -217,7 +218,30 @@ function genPatterns(level) {
   return { question: qText, answer: next, options: buildNumericOptions(next, range), size: 'small' };
 }
 
+/* Class 6 topics (NCERT Ganita Prakash): integers, primes and factors, HCF/LCM, fractions, perimeter and area, angles. */
+function genClass6() {
+  const t = rand(0, 9), n = (v) => buildNumericOptions(v, 4);
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  if (t === 0) { const a = rand(-15, 15), b = rand(-15, 15), add = rand(0, 1), v = add ? a + b : a - b, f = (x) => x < 0 ? '(' + x + ')' : String(x);
+    return { question: f(a) + (add ? ' + ' : ' − ') + f(b) + ' = ?', answer: v, options: buildNumericOptions(v, 5), size: 'medium' }; }
+  if (t === 1) { const fl = rand(1, 6), down = rand(1, 3) + fl; return { question: 'A lift is at floor ' + fl + '. It goes down ' + down + ' floors. Which floor is it on now? (ground = 0)', answer: fl - down, options: shuffle([fl - down, fl + down, down - fl, fl - down - 1].filter((v, i, a) => a.indexOf(v) === i)).concat([fl - down + 2]).slice(0, 4), size: 'small' }; }
+  if (t === 2) { const P = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97], p = pickRandom(P.slice(4));
+    const C = [p - 1, p + 1, p + 3, p - 3, p + 5].filter((x) => x > 3 && P.indexOf(x) === -1); return { question: 'Which of these is a prime number?', answer: p, options: shuffle([p].concat(shuffle(C).slice(0, 3))), size: 'small' }; }
+  if (t === 3) { const g = rand(2, 12), a = g * rand(2, 9); let b = g * rand(2, 9); if (a === b) b += g; const h = gcd(a, b); return { question: 'HCF of ' + a + ' and ' + b + ' = ?', answer: h, options: shuffle([h, h * 2, 1, h + 1].filter((v, i, x) => x.indexOf(v) === i)).concat([h + 3]).slice(0, 4), size: 'small' }; }
+  if (t === 4) { const a = rand(2, 12); let b = rand(2, 15); if (a === b) b++; const l = a * b / gcd(a, b); return { question: 'LCM of ' + a + ' and ' + b + ' = ?', answer: l, options: shuffle([l, l + a, gcd(a, b), a * b === l ? l * 2 : a * b].filter((v, i, x) => x.indexOf(v) === i)).concat([l + b + 1]).slice(0, 4), size: 'small' }; }
+  if (t === 5) { const d = pickRandom([4, 5, 6, 8, 10, 12]), a = rand(1, d - 1), b = rand(1, d - 1), k = rand(2, 4); if (a === b) return genClass6();
+    return { question: 'Which is bigger: ' + a + '/' + d + ' or ' + (b * k) + '/' + (d * k) + '?', answer: a > b ? a + '/' + d : (b * k) + '/' + (d * k), options: [a + '/' + d, (b * k) + '/' + (d * k), 'Both are equal', 'Cannot say'], size: 'small' }; }
+  if (t === 6) { const l = rand(4, 20), w = rand(2, l - 1), area = rand(0, 1), v = area ? l * w : 2 * (l + w);
+    return { question: (area ? 'Area' : 'Perimeter') + ' of a rectangle ' + l + ' cm long and ' + w + ' cm wide = ?', answer: v + (area ? ' sq cm' : ' cm'), options: shuffle([l * w + ' sq cm', 2 * (l + w) + ' cm', (l + w) + ' cm', (area ? 2 * l * w + ' sq cm' : 4 * l + ' cm')].filter((x, i, a) => a.indexOf(x) === i)), size: 'small' }; }
+  if (t === 7) { const a = rand(15, 165); return { question: 'Two angles on a straight line add up to 180°. One is ' + a + '°. The other is?', answer: 180 - a, options: shuffle([180 - a, 90 - a > 0 ? 90 - a : 360 - a, a, 190 - a].filter((v, i, x) => x.indexOf(v) === i)).concat([170 - a]).slice(0, 4), size: 'small' }; }
+  if (t === 8) { const k = pickRandom([['acute', rand(10, 85)], ['obtuse', rand(95, 175)], ['right', 90], ['reflex', rand(190, 350)], ['straight', 180]]);
+    return { question: 'An angle of ' + k[1] + '° is called…', answer: k[0] + ' angle', options: shuffle(['acute angle', 'obtuse angle', 'right angle', 'reflex angle', 'straight angle'].filter((x) => x !== k[0] + ' angle')).slice(0, 3).concat([k[0] + ' angle']), size: 'small' }; }
+  const a = rand(2, 9), b = rand(2, 9), k = rand(2, 8); if (a === b) return genClass6();
+  return { question: 'Share ' + ((a + b) * k) + ' sweets in the ratio ' + a + ' : ' + b + '. How many in the first share?', answer: a * k, options: buildNumericOptions(a * k, Math.max(3, a + 2)), size: 'small' };
+}
+
 function genReasoning(level) {
+  if (level === 6 && Math.random() < 0.7) { const q = genClass6(); q.options = shuffle(q.options); return q; }
   const types = level >= 6 ? ['compare', 'missing', 'word', 'ratio'] : ['compare', 'missing', 'word'];
   const type = pickRandom(types);
   if (type === 'compare') {
@@ -246,7 +270,7 @@ function genReasoning(level) {
     const b = rand(2, 9);
     const k = rand(2, 8);
     return {
-      question: 'If ratio is ' + a + ':' + b + ', find part when total is ' + ((a + b) * k) + ' for first part',
+      question: 'Share ' + ((a + b) * k) + ' in the ratio ' + a + ' : ' + b + '. How big is the first share?',
       answer: a * k,
       options: buildNumericOptions(a * k, Math.max(3, a + 2)),
       size: 'small'

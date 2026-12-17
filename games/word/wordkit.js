@@ -16,11 +16,11 @@
    ============================================================ */
 (function () {
   'use strict';
-  var LV = [0, -1, 1, 2, 3, 4, 5];
+  var LV = [0, -1, 1, 2, 3, 4, 5, 6];
   var CLASSES = [
     { icon: '🐣', name: 'LKG', value: 0 }, { icon: '🐥', name: 'UKG', value: -1 },
     { icon: '🌱', name: 'Class 1', value: 1 }, { icon: '🌿', name: 'Class 2', value: 2 }, { icon: '🌳', name: 'Class 3', value: 3 },
-    { icon: '🚀', name: 'Class 4', value: 4 }, { icon: '🏆', name: 'Class 5', value: 5 }
+    { icon: '🚀', name: 'Class 4', value: 4 }, { icon: '🏆', name: 'Class 5', value: 5 }, { icon: '🎓', name: 'Class 6', value: 6 }
   ];
   var PER_LEVEL = 4, LEVEL_NAMES = ['Easy', 'Medium', 'Hard'];
 
@@ -75,7 +75,7 @@
 
     function reset(c) {
       cls = c || CLASSES[0];
-      var levels = o.data[cls.value] || o.data[1];
+      var levels = o.data[cls.value] || o.data[Math.min(5, cls.value)] || o.data[1];   // Class 6: the Class 5 words
       queue = [];
       levels.forEach(function (items, L) { shuffle(items).slice(0, PER_LEVEL).forEach(function (it) { queue.push({ L: L, it: it }); }); });
       qi = 0; score = 0; right = 0; streak = 0; lastLevel = 0; G.score(0);

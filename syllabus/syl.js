@@ -81,6 +81,14 @@
       { id: 'social', t: 'Social Studies', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'General syllabus · the world, history and government', f: 'data/c5-social.js?v=2da60740' },
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'सामान्य पाठ्यक्रम · पाठ और व्याकरण', lang: 'hi-IN', f: 'data/c5-hindi.js?v=3547fe6a' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer skills', f: 'data/c5-computer.js?v=84fa0542' }
+    ],
+    6: [
+      { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Ganita Prakash topics', f: 'data/c6-maths.js?v=9d9f10dc' },
+      { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'NCERT Curiosity topics', f: 'data/c6-science.js?v=2cf6e814' },
+      { id: 'social', t: 'Social Science', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'NCERT Exploring Society: India and Beyond topics', f: 'data/c6-social.js?v=4551b291' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'Grammar and writing · Poorvi themes', f: 'data/c6-english.js?v=b4541d7f' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'मल्हार के पाठ · व्याकरण और लेखन', lang: 'hi-IN', f: 'data/c6-hindi.js?v=1515e28a' },
+      { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer skills', f: 'data/c6-computer.js?v=088ea561' }
     ]
   };
   var books = {};

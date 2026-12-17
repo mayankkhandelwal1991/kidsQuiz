@@ -110,7 +110,7 @@
   <button type="button" data-v="results"><i>📊</i>Results</button>
 </nav>
 <script src="parent-gate.js?v=168e286d"></script>
-<script src="quiz-shared.js?v=f848ffac"></script>
+<script src="quiz-shared.js?v=ceb02586"></script>
 <script src="quiz/kids-engine.js?v=700e13a1"></script>
 <script>
 window.isGuestUser = false;
@@ -126,7 +126,7 @@ window.KQ_NO_WIDGET = true;
   'use strict';
   const $app = document.getElementById('app');
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const LEVELS = [0, -1, 1, 2, 3, 4, 5];
+  const LEVELS = [0, -1, 1, 2, 3, 4, 5, 6];
   const CODE = /^[A-Z0-9]{6}$/;
   let STORIES = [], me = null, CLASSES = [], TNAME = '', TESTS = {};
   const db = () => firebase.database();

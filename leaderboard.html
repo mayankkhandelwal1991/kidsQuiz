@@ -308,7 +308,7 @@
 </div>
 
 <script src="parent-gate.js?v=168e286d" charset="utf-8"></script>
-<script src="quiz-shared.js?v=f848ffac" charset="utf-8"></script>
+<script src="quiz-shared.js?v=ceb02586" charset="utf-8"></script>
 <script>window.KQ_NO_WIDGET = true;</script>
 <script src="quiz/kids-engine.js?v=700e13a1"></script>
 <script src="games/kq-leaderboard.js?v=43de0277"></script>
@@ -691,7 +691,7 @@
     } else if (S.sec === 'olympiad') {
       h += '<div class="fgroup"><div class="flabel">Subject</div><select id="subjectSel"><option value="">All subjects</option>' +
         Object.keys(OLY_SUBJECTS).map((id) => '<option value="' + id + '"' + (S.subject === id ? ' selected' : '') + '>' + esc(OLY_SUBJECTS[id]) + '</option>').join('') + '</select></div>';
-      h += '<div class="fgroup"><div class="flabel">Class</div>' + chipsHtml([{ id: 'all', label: 'All classes' }].concat([1, 2, 3, 4, 5].map((n) => ({ id: String(n), label: 'Class ' + n }))), S.level, 'level') + '</div>';
+      h += '<div class="fgroup"><div class="flabel">Class</div>' + chipsHtml([{ id: 'all', label: 'All classes' }].concat([1, 2, 3, 4, 5, 6].map((n) => ({ id: String(n), label: 'Class ' + n }))), S.level, 'level') + '</div>';
     } else if (S.sec === 'single' || S.sec === 'multi') {
       const games = [...new Set(ROWS.filter((r) => r.cat === S.sec).map((r) => r.gameId))]
         .map((id) => ({ id, nm: KQ.gameName ? KQ.gameName(id) : id })).sort((a, b) => a.nm.localeCompare(b.nm));

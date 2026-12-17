@@ -34,7 +34,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6850862418034067"
      crossorigin="anonymous"></script>
 </head><body>
-<script src="../threed/kq3d.js?v=10290bdd"></script>
+<script src="../threed/kq3d.js?v=86ec2e47"></script>
 <script src="../ads.js?v=6128d0e9"></script>
 <script>
 /* Spelling Bee — spell the word, by the child's class (kq_last_class, asked once in the app).
@@ -45,7 +45,7 @@
 const CLASSES = [
   { icon: '🐣', name: 'LKG', value: 0 }, { icon: '🐥', name: 'UKG', value: -1 },
   { icon: '🌱', name: 'Class 1', value: 1 }, { icon: '🌿', name: 'Class 2', value: 2 }, { icon: '🌳', name: 'Class 3', value: 3 },
-  { icon: '🚀', name: 'Class 4', value: 4 }, { icon: '🏆', name: 'Class 5', value: 5 }
+  { icon: '🚀', name: 'Class 4', value: 4 }, { icon: '🏆', name: 'Class 5', value: 5 }, { icon: '🎓', name: 'Class 6', value: 6 }
 ];
 // per class: hear = speak the word, pic = show the picture, first = show the first letter, extra = wrong letters
 const RULES = {
@@ -87,7 +87,7 @@ const WORDS = {
 const COUNT = 10;
 const COLORS = ['#f43f5e', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899'];
 // first time: open on the class the child last picked anywhere in the app
-try { if (localStorage.getItem('k3pick_spelling_bee') == null) { const i = [0, -1, 1, 2, 3, 4, 5].indexOf(parseInt(localStorage.getItem('kq_last_class'), 10)); if (i >= 0) localStorage.setItem('k3pick_spelling_bee', i); } } catch (e) {}
+try { if (localStorage.getItem('k3pick_spelling_bee') == null) { const i = [0, -1, 1, 2, 3, 4, 5, 6].indexOf(parseInt(localStorage.getItem('kq_last_class'), 10)); if (i >= 0) localStorage.setItem('k3pick_spelling_bee', i); } } catch (e) {}
 const G = KQ3D.init({
   id: 'spelling_bee', title: 'Spelling Bee', bestKey: 'spellBest', music: true,
   hero: ['🐝', '🔤', '🍎'], colors: ['#f59e0b', '#ea580c'],
@@ -105,9 +105,9 @@ function say(t) {
   try { const u = new SpeechSynthesisUtterance(t.toLowerCase()); u.rate = 0.85; u.pitch = 1.2; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
 function reset(c) {
-  cls = c || CLASSES[2]; rule = RULES[cls.value] || RULES[1]; score = 0; idx = 0; solved = 0; G.score(0);
+  cls = c || CLASSES[2]; rule = RULES[cls.value] || RULES[Math.min(5, cls.value)] || RULES[1]; score = 0; idx = 0; solved = 0; G.score(0);
   // shorter words first, then the longer ones of the class
-  const all = (WORDS[cls.value] || WORDS[1]).slice().sort(() => Math.random() - 0.5).slice(0, COUNT);
+  const all = (WORDS[cls.value] || WORDS[Math.min(5, cls.value)] || WORDS[1]).slice().sort(() => Math.random() - 0.5).slice(0, COUNT);
   list = all.sort((a, b) => a[0].length - b[0].length);
   next();
 }

@@ -38,7 +38,7 @@
   function ding() { tone(660, 0.15); tone(990, 0.25, 0.12); }
   function fanfare() { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.25, i * 0.12); }); }
   // class rank: LKG 0, UKG 1, Class n = n + 1
-  function rank() { var l = parseInt(localStorage.getItem('kq_last_class'), 10); return l === 0 ? 0 : l === -1 ? 1 : l >= 1 && l <= 5 ? l + 1 : 2; }
+  function rank() { var l = parseInt(localStorage.getItem('kq_last_class'), 10); return l === 0 ? 0 : l === -1 ? 1 : l >= 1 ? Math.min(6, l + 1) : 2; }
 
   /* ---------- stickers ---------- */
   // [code, name]; per page: the last 3 before the end are rare, the last is golden

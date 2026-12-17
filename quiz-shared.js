@@ -62,10 +62,10 @@ function getCatInfo(id) {
    ============================================ */
 /** Which classes each Class 1–5 subject is offered for: [from, to]. */
 const CAT_CLASS_RANGE = {
-  addsub: [1, 5], patterns: [1, 5], multiply: [2, 5], reasoning: [2, 5], divide: [3, 5], mixedmath: [3, 5],
-  english: [1, 5], hindi: [1, 5], gk: [1, 5], science: [1, 5], computers: [1, 5], sports: [1, 5],
-  humanbody: [1, 5], space: [1, 5], animals: [1, 3], plants: [1, 4], geography: [2, 5], riddles: [2, 5],
-  history: [3, 5], capitals: [3, 5]
+  addsub: [1, 5], patterns: [1, 6], multiply: [2, 6], reasoning: [2, 6], divide: [3, 6], mixedmath: [3, 6],
+  english: [1, 6], hindi: [1, 6], gk: [1, 6], science: [1, 6], computers: [1, 6], sports: [1, 6],
+  humanbody: [1, 6], space: [1, 6], animals: [1, 3], plants: [1, 4], geography: [2, 6], riddles: [2, 6],
+  history: [3, 6], capitals: [3, 6]
 };
 /** Picture-question subjects (existing class0.js / ukg.js pools) also shown for LKG / UKG. */
 const PRE_POOL_CATS = { 0: ['hindi', 'gk', 'english'], '-1': ['english', 'hindi', 'gk', 'space', 'science'] };
@@ -263,7 +263,7 @@ const MIN_CLASS = 0;
 const UKG_LEVEL = -1;
 /** Highest class currently SHOWN in pickers. Class 6–10 content and code
     are kept; raise this back to MAX_CLASS to show them again. */
-const VISIBLE_MAX_CLASS = 5;
+const VISIBLE_MAX_CLASS = 6;
 /** Display label for a level: 0 -> "LKG", -1 -> "UKG", otherwise "Class N". */
 function classLabel(n) {
   n = parseInt(n, 10);
@@ -328,6 +328,10 @@ function speak(text, opts) {
     // app bridge (Android WebViews often have no speechSynthesis at all).
     // App side: @JavascriptInterface fun speak(text: String, lang: String)
     try {
+      if (typeof Android !== 'undefined' && Android && typeof Android.speakEx === 'function') {   // app 1.0.14+: our own speed (Android.speak is always 0.9, too fast for children)
+        Android.speakEx(clean, opts.lang || 'en-US', String(opts.rate || 0.85), String(opts.pitch || 1.1));
+        return;
+      }
       if (typeof Android !== 'undefined' && Android && typeof Android.speak === 'function') {
         Android.speak(clean, opts.lang || 'en-US');
         return;
@@ -336,7 +340,7 @@ function speak(text, opts) {
     if (typeof window === 'undefined' || !window.speechSynthesis) return;
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(clean);
-    u.rate = opts.rate || 0.88;
+    u.rate = opts.rate || 0.85;
     u.pitch = opts.pitch || 1.15;
     if (opts.lang) u.lang = opts.lang;
     window.speechSynthesis.speak(u);

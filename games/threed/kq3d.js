@@ -702,7 +702,7 @@ body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;to
   var CLASSES = [
     { icon: '🐣', name: 'LKG', value: 0 }, { icon: '🐥', name: 'UKG', value: -1 },
     { icon: '🌱', name: 'Class 1', value: 1 }, { icon: '🌿', name: 'Class 2', value: 2 }, { icon: '🌳', name: 'Class 3', value: 3 },
-    { icon: '🚀', name: 'Class 4', value: 4 }, { icon: '🏆', name: 'Class 5', value: 5 }, { icon: '🎓', name: 'Class 6', value: 6 }, { icon: '🧭', name: 'Class 7', value: 7 }
+    { icon: '🚀', name: 'Class 4', value: 4 }, { icon: '🏆', name: 'Class 5', value: 5 }, { icon: '🎓', name: 'Class 6', value: 6 }, { icon: '🧭', name: 'Class 7', value: 7 }, { icon: '🔭', name: 'Class 8', value: 8 }
   ];
   function classPick() { return { key: 'cls', label: 'Your class', ask: 'Choose your class', options: CLASSES, def: 2, shared: 'kq_last_class' }; }
   /** 0..6 from LKG (0) to Class 5 (6), for "harder as the class goes up". */

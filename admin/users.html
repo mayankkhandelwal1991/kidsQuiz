@@ -1217,7 +1217,7 @@
     ]
   };
   const pushTplOpts = (type) => '<option value="">✍️ Write my own</option>' + (PUSH_TPL[type] || []).map((t) => '<option value="' + esc(t[0]) + '">' + esc(t[1]) + '</option>').join('');
-  const PUSH_CLASSES = [['lkg', 'LKG'], ['ukg', 'UKG'], ['1', 'Class 1'], ['2', 'Class 2'], ['3', 'Class 3'], ['4', 'Class 4'], ['5', 'Class 5'], ['6', 'Class 6'], ['7', 'Class 7']];
+  const PUSH_CLASSES = [['lkg', 'LKG'], ['ukg', 'UKG'], ['1', 'Class 1'], ['2', 'Class 2'], ['3', 'Class 3'], ['4', 'Class 4'], ['5', 'Class 5'], ['6', 'Class 6'], ['7', 'Class 7'], ['8', 'Class 8']];
   const PUSH_LIKES = [['abc', 'ABC & Phonics'], ['maths', 'Numbers & Maths'], ['stories', 'Stories & Rhymes'], ['science', 'Science & Nature'], ['english', 'English & Words'], ['hindi', 'Hindi'], ['art', 'Drawing & Music'], ['brain', 'Puzzles']];
   const P = { api: (() => { try { return localStorage.getItem('kq_admin_api') || 'api.php'; } catch (e) { return 'api.php'; } })(), key: (() => { try { return sessionStorage.getItem('kq_admin_key') || ''; } catch (e) { return ''; } })(), status: null, log: null, draft: { type: 'news', title: '', body: '', link: '', aud: 'all', classes: [], like: 'abc' } };
   /* Sending: straight through api.php when this page is opened from the computer with the key

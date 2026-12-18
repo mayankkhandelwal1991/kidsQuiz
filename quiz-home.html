@@ -569,21 +569,21 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
 </div>
 
 <script src="parent-gate.js?v=168e286d" charset="utf-8"></script>
-<script src="profiles.js?v=483e69b7" charset="utf-8"></script>
+<script src="profiles.js?v=65d26d81" charset="utf-8"></script>
 <script src="guide-owl.js?v=2ea25e61" charset="utf-8"></script>
-<script src="onboard.js?v=deff7445" charset="utf-8"></script>
+<script src="onboard.js?v=0969792e" charset="utf-8"></script>
 <script src="events.js?v=8b9740e2" charset="utf-8"></script>
 <script src="explore.js?v=6a1f669d" charset="utf-8"></script>
 <script src="fun.js?v=b5aabe7c" charset="utf-8"></script>
 <script src="daily-goal.js?v=e447939f" charset="utf-8"></script>
 <script src="app-tour.js?v=09ae4e4c" charset="utf-8"></script>
 <script src="skills.js?v=389b8c93" charset="utf-8"></script>
-<script src="parent-report.js?v=abb14783" charset="utf-8"></script>
+<script src="parent-report.js?v=a660d4eb" charset="utf-8"></script>
 <script src="referral.js?v=f995c2ca" charset="utf-8"></script>
 <script src="push.js?v=1b81ff58" charset="utf-8"></script>
 <script src="class.js?v=365c96fb" charset="utf-8"></script>
 <script src="search.js?v=04241fa2" defer></script>
-<script src="quiz-shared.js?v=8801520d" charset="utf-8"></script>
+<script src="quiz-shared.js?v=a77dc27f" charset="utf-8"></script>
 <script src="follow-us.js?v=4e76412c" charset="utf-8"></script>
 <script src="emoji-images.js?v=8e6ed8cc" charset="utf-8"></script>
 <script src="quiz/kids-engine.js?v=700e13a1" charset="utf-8"></script>
@@ -1080,7 +1080,7 @@ function editGuestName() {
   kqAskName({ canCancel: true, title: 'Change your name' }).then(function (n) { if (n) renderHomeProfile(); });
 }
 /* The Syllabus tile shows for the classes that have their school books (syllabus/syl.js SUBJECTS) */
-const SYL_CLASSES = [0, -1, 1, 2, 3, 4, 5, 6, 7];
+const SYL_CLASSES = [0, -1, 1, 2, 3, 4, 5, 6, 7, 8];
 function renderSylTile() {
   const t = document.getElementById('hmSyl'); if (!t) return; setTimeout(hmGridOdd, 0);
   let l = null; try { l = parseInt(localStorage.getItem('kq_last_class'), 10); } catch (e) {}
@@ -1242,7 +1242,7 @@ const SKILLS = [
   { t: 'Brain', s: 'Puzzles', ic: '1f9e0', go: 'learn.html#brain', a: '#6366f1', b: '#8b5cf6' },
 ];
 /* ---------- Today's plan: the owl's 3 steps for this child (story, learn, play) ---------- */
-const PLAN_LEVELS = [0, -1, 1, 2, 3, 4, 5, 6, 7];
+const PLAN_LEVELS = [0, -1, 1, 2, 3, 4, 5, 6, 7, 8];
 const PRE_TOPICS = ['k_abc', 'k_phonics', 'k_count', 'k_colours', 'k_shapes', 'k_numbers', 'k_animals'];
 let __stories = null;
 function planLevel() { let l = null; try { l = parseInt(localStorage.getItem('kq_last_class'), 10); } catch (e) {} return PLAN_LEVELS.indexOf(l) >= 0 ? l : null; }
@@ -1735,7 +1735,7 @@ function hmStartFlow() {
 if (window.KQRole && KQRole.needAsk()) setTimeout(function () { KQRole.ask().then(function (r) { if (r === 'student') hmStartFlow(); }); }, 300);
 else hmStartFlow();
 </script>
-<script src="games/kq-leaderboard.js?v=79d37d47"></script>
+<script src="games/kq-leaderboard.js?v=47403bb3"></script>
 <script>try { KQFollow.maybe(); } catch (e) {}</script>
 <script src="web-ads.js?v=c2420f14"></script>
 <script>try { KQWebAds.rails(); } catch (e) {}</script>

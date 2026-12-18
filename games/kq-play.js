@@ -44,7 +44,7 @@
   function save(delta, label, mutate) { var c = C(); if (c && c.tx) c.tx(delta, label, mutate); }
 
   /* ---------------------------------------------------------------- classes */
-  var LEVELS = [0, -1, 1, 2, 3, 4, 5, 6, 7];
+  var LEVELS = [0, -1, 1, 2, 3, 4, 5, 6, 7, 8];
   function classLbl(n) { n = parseInt(n, 10); return n === 0 ? 'LKG' : n === -1 ? 'UKG' : 'Class ' + n; }
   function myClass() {
     // the class in the child's profile (kq_last_class) wins: it is what every other page uses

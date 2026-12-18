@@ -173,7 +173,8 @@ function genMixedMath(level) {
     : level <= 5 ? ['+', '−', '×', '÷']
     : ['+', '−', '×', '÷', '×', '÷'];
   if (level === 6 && Math.random() < 0.5) { const q = genClass6(); q.options = shuffle(q.options); return q; }
-  if (level >= 7 && Math.random() < 0.5) { const q = genClass7(); q.options = shuffle(q.options); return q; }
+  if (level === 7 && Math.random() < 0.5) { const q = genClass7(); q.options = shuffle(q.options); return q; }
+  if (level >= 8 && Math.random() < 0.5) { const q = Math.random() < 0.7 ? genClass8() : genClass7(); q.options = shuffle(q.options); return q; }
   const op = pickRandom(ops);
   if (op === '+' || op === '−') return genAddSub(level);
   if (op === '×') return genMultiply(Math.max(1, level - 1));
@@ -267,9 +268,43 @@ function genClass7Raw() {
   const n = rand(2, 99), cr = rand(0, 1); return { question: n + (cr ? ' crore = how many lakh?' : ' lakh = how many thousand?'), answer: n * 100, options: shuffle(uniq([n * 100, n * 10, n * 1000, n * 100 + 10])).slice(0, 4), size: 'small' };
 }
 
+function genClass8() {   // retry until there are four different choices with the answer among them
+  for (let i = 0; i < 50; i++) { const q = genClass8Raw(), o = q.options.map(String); if (o.length === 4 && new Set(o).size === 4 && o.indexOf(String(q.answer)) >= 0) return q; }
+  return genClass7();
+}
+function genClass8Raw() {
+  const t = rand(0, 11), uniq = (l) => l.filter((v, i, a) => a.indexOf(v) === i), sup = (n) => String(n).split('').map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'.charAt(+c)).join('');
+  const four = (ans, wrong) => shuffle(uniq([ans].concat(wrong.filter((w) => w !== ans)))).slice(0, 4);
+  if (t === 0) { const n = rand(11, 35); if (rand(0, 1)) return { question: n + '² = ?', answer: n * n, options: four(n * n, [n * 2, n * n + n, (n - 1) * (n - 1), n * n - 1]), size: 'small' };
+    return { question: '√' + (n * n) + ' = ?', answer: n, options: four(n, [n + 1, n - 1, n * 2, n + 2]), size: 'small' }; }
+  if (t === 1) { const n = rand(2, 12); if (rand(0, 1)) return { question: n + '³ = ?', answer: n * n * n, options: four(n * n * n, [n * n, 3 * n, n * n * n + n, (n + 1) * (n + 1) * (n + 1)]), size: 'small' };
+    return { question: '∛' + (n * n * n) + ' = ?', answer: n, options: four(n, [n + 1, n - 1, n * n, 3 * n]), size: 'small' }; }
+  if (t === 2) { const a = rand(2, 5), m = rand(2, 6), n = rand(2, 6); if (m === n) return genClass8Raw(); const ans = a + sup(m + n);
+    return { question: a + sup(m) + ' × ' + a + sup(n) + ' = ?', answer: ans, options: four(ans, [a + sup(m * n), (2 * a) + sup(m + n), a + sup(Math.abs(m - n))]), size: 'small' }; }
+  if (t === 3) { const p = pickRandom([5, 10, 12, 15, 20, 25, 30, 40, 75]), tt = 20 * rand(2, 30), v = p * tt / 100;
+    return { question: p + '% of ' + tt + ' = ?', answer: v, options: four(v, [v * 2, tt - v, v + p, v + 10]), size: 'small' }; }
+  if (t === 4) { const c = 50 * rand(2, 30), g = 5 * rand(1, 6), sp = c * (100 + g) / 100;
+    return { question: 'Bought for ₹' + c + ', sold for ₹' + sp + '. Profit % = ?', answer: g + '%', options: four(g + '%', [(g + 5) + '%', (sp - c) + '%', (g * 2) + '%']), size: 'small' }; }
+  if (t === 5) { const P = 1000 * rand(1, 20), r = pickRandom([5, 8, 10, 12, 15]), y = rand(2, 5), I = P * r * y / 100;
+    return { question: 'Simple interest on ₹' + P + ' at ' + r + '% a year for ' + y + ' years = ?', answer: '₹' + I, options: four('₹' + I, ['₹' + (P * r / 100), '₹' + (I + P), '₹' + (I * 2)]), size: 'small' }; }
+  if (t === 6) { const T = pickRandom([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [6, 8, 10], [9, 12, 15], [12, 16, 20], [20, 21, 29]]);
+    return { question: 'A right triangle has legs ' + T[0] + ' and ' + T[1] + '. Hypotenuse = ?', answer: T[2], options: four(T[2], [T[0] + T[1], T[2] + 1, T[2] - 2, T[1] + 2]), size: 'small' }; }
+  if (t === 7) { const a = rand(60, 120), b = rand(60, 120), c = rand(60, 120), d = 360 - a - b - c; if (d < 30 || d > 170) return genClass8Raw();
+    return { question: 'Three angles of a quadrilateral are ' + a + '°, ' + b + '° and ' + c + '°. The fourth = ?', answer: d + '°', options: four(d + '°', [(180 - a) + '°', (d + 10) + '°', (d - 10) + '°']), size: 'small' }; }
+  if (t === 8) { const n = rand(1, 9), b = pickRandom([20, 30, 40, 50, 100]), x = rand(0, 1) ? b + n : b - n;
+    return { question: 'Use (a ± b)²: ' + x + '² = ?', answer: x * x, options: four(x * x, [b * b + n * n, x * x + 2 * n, b * b - n * n, x * x - 10]), size: 'small' }; }
+  if (t === 9) { const x = rand(2, 15), a = rand(4, 9), c = rand(1, a - 2), b = rand(1, 20), rhs = (a - c) * x - b;
+    return { question: 'Solve: ' + a + 'x − ' + b + ' = ' + c + 'x' + (rhs < 0 ? ' − ' + (-rhs) : ' + ' + rhs) + '. x = ?', answer: x, options: buildNumericOptions(x, 4), size: 'small' }; }
+  if (t === 10) { const a = rand(4, 20), b = rand(4, 20), h = 2 * rand(2, 10), v = (a + b) * h / 2;
+    return { question: 'Area of a trapezium with parallel sides ' + a + ' cm and ' + b + ' cm and height ' + h + ' cm = ? (sq cm)', answer: v, options: four(v, [(a + b) * h, a * b, (a + b + h) * 2]), size: 'small' }; }
+  const r = 7 * rand(1, 5), v = 22 * r * r / 7;
+  return { question: 'Area of a circle of radius ' + r + ' cm (π = 22/7) = ? (sq cm)', answer: v, options: four(v, [44 * r / 7, 22 * r / 7, 2 * r * r]), size: 'small' };
+}
+
 function genReasoning(level) {
   if (level === 6 && Math.random() < 0.7) { const q = genClass6(); q.options = shuffle(q.options); return q; }
-  if (level >= 7 && Math.random() < 0.7) { const q = genClass7(); q.options = shuffle(q.options); return q; }
+  if (level === 7 && Math.random() < 0.7) { const q = genClass7(); q.options = shuffle(q.options); return q; }
+  if (level >= 8 && Math.random() < 0.7) { const q = Math.random() < 0.7 ? genClass8() : genClass7(); q.options = shuffle(q.options); return q; }
   const types = level >= 6 ? ['compare', 'missing', 'word', 'ratio'] : ['compare', 'missing', 'word'];
   const type = pickRandom(types);
   if (type === 'compare') {

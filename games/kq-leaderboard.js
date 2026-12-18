@@ -115,11 +115,11 @@
   // End-of-game animations (win / game over / lose) — on every page, even ones with their own sounds.
   if (!window.KQEnd) { loadScript(SELF_BASE + "kq-endfx.js?v=3b917a2e").catch(function () {}); }
   // ⚔️ Challenge a friend + sharing
-  if (!window.KQShare) { loadScript(SELF_BASE + "kq-share.js?v=e5e30a45").catch(function () {}); }
+  if (!window.KQShare) { loadScript(SELF_BASE + "kq-share.js?v=9214322a").catch(function () {}); }
   // Coins + achievements (switched on/off in the admin console)
   if (!window.KQCoins) { loadScript(SELF_BASE + "kq-coins.js?v=ad401c28").catch(function () {}); }
   // Fun zone: owl shop, daily gift, question of the day, learning path, leagues, weekly report
-  if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=cc5aefba").catch(function () {}); }
+  if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=90dae537").catch(function () {}); }
   // Explorer passport: the first visit to each place in the app collects a stamp (explore.js)
   if (!window.KQExplore) { loadScript(SELF_BASE + "../explore.js?v=6a1f669d").catch(function () {}); }
   // Festival events: visiting one of the season's picks ticks it (events.js)

@@ -34,8 +34,8 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6850862418034067"
      crossorigin="anonymous"></script>
 </head><body>
-<script src="../threed/kq3d.js?v=fb198935"></script>
-<script src="../ads.js?v=8a698ac3"></script>
+<script src="../threed/kq3d.js?v=9b9d5c69"></script>
+<script src="../ads.js?v=af9434bf"></script>
 <script>
 /* Spelling Bee — spell the word, by the child's class (kq_last_class, asked once in the app).
    LKG / UKG: picture + the word is spoken (they cannot read clues yet); LKG sees the first letter.
@@ -45,7 +45,7 @@
 const CLASSES = [
   { icon: '🐣', name: 'LKG', value: 0 }, { icon: '🐥', name: 'UKG', value: -1 },
   { icon: '🌱', name: 'Class 1', value: 1 }, { icon: '🌿', name: 'Class 2', value: 2 }, { icon: '🌳', name: 'Class 3', value: 3 },
-  { icon: '🚀', name: 'Class 4', value: 4 }, { icon: '🏆', name: 'Class 5', value: 5 }, { icon: '🎓', name: 'Class 6', value: 6 }, { icon: '🧭', name: 'Class 7', value: 7 }, { icon: '🔭', name: 'Class 8', value: 8 }
+  { icon: '🚀', name: 'Class 4', value: 4 }, { icon: '🏆', name: 'Class 5', value: 5 }, { icon: '🎓', name: 'Class 6', value: 6 }, { icon: '🧭', name: 'Class 7', value: 7 }, { icon: '🔭', name: 'Class 8', value: 8 }, { icon: '🧪', name: 'Class 9', value: 9 }
 ];
 // per class: hear = speak the word, pic = show the picture, first = show the first letter, extra = wrong letters
 const RULES = {
@@ -87,7 +87,7 @@ const WORDS = {
 const COUNT = 10;
 const COLORS = ['#f43f5e', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899'];
 // first time: open on the class the child last picked anywhere in the app
-try { if (localStorage.getItem('k3pick_spelling_bee') == null) { const i = [0, -1, 1, 2, 3, 4, 5, 6, 7, 8].indexOf(parseInt(localStorage.getItem('kq_last_class'), 10)); if (i >= 0) localStorage.setItem('k3pick_spelling_bee', i); } } catch (e) {}
+try { if (localStorage.getItem('k3pick_spelling_bee') == null) { const i = [0, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9].indexOf(parseInt(localStorage.getItem('kq_last_class'), 10)); if (i >= 0) localStorage.setItem('k3pick_spelling_bee', i); } } catch (e) {}
 const G = KQ3D.init({
   id: 'spelling_bee', title: 'Spelling Bee', bestKey: 'spellBest', music: true,
   hero: ['🐝', '🔤', '🍎'], colors: ['#f59e0b', '#ea580c'],

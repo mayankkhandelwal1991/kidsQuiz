@@ -128,7 +128,7 @@
     gate(function () { ev('challenge_sent', 'challenge-game'); send(text, pic); });
   }
   function app(where) {
-    send('🎮 Kids Quiz: free quizzes, games, stories and rhymes for LKG to Class 8.\n\n' + appLink('app', where || 'home'), null);
+    send('🎮 Kids Quiz: free quizzes, games, stories and rhymes for LKG to Class 9.\n\n' + appLink('app', where || 'home'), null);
   }
 
   /* ---- the friend's side ---- */

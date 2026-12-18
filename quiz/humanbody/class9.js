@@ -4,11 +4,9 @@
    Shape: { question, answer, options: [4] } — answer must match one option.
    ============================================================ */
 registerQuiz("humanbody", 9, [
-  { question: "Plasma membrane is?", answer: "Selectively permeable", options: ["Made of cellulose", "Fully open", "Fully closed", "Selectively permeable"] },
   { question: "Prokaryotic cells lack?", answer: "A true nucleus", options: ["A true nucleus", "DNA", "Ribosomes", "A cell membrane"] },
   { question: "Plant cells have?", answer: "Chloroplasts and a cell wall", options: ["Centrioles", "Chloroplasts and a cell wall", "No nucleus", "No membrane"] },
   { question: "Meristematic tissue?", answer: "Dividing cells that help growth", options: ["Bone", "Dead xylem", "Blood", "Dividing cells that help growth"] },
-  { question: "Phloem transports?", answer: "Food", options: ["Oxygen", "Urine", "Water", "Food"] },
   { question: "Complex permanent tissue examples?", answer: "Xylem and phloem", options: ["Meristem", "Blood", "Parenchyma", "Xylem and phloem"] },
   { question: "Areolar tissue is?", answer: "Connective tissue", options: ["Covering tissue", "Nerve tissue", "Connective tissue", "Muscle tissue"] },
   { question: "Striated muscles are?", answer: "Voluntary", options: ["Voluntary", "Smooth (involuntary)", "Unable to move", "Cardiac"] },
@@ -34,4 +32,20 @@ registerQuiz("humanbody", 9, [
   { question: "Glandular epithelium?", answer: "Makes and releases substances", options: ["Protects the skin", "Makes and releases substances", "Filters blood", "Contracts"] },
   { question: "Xylem vessels are?", answer: "Dead tubes that carry water", options: ["Living cells that carry food", "Dead tubes that carry water", "Muscles", "Nerves"] },
   { question: "Companion cells associated with?", answer: "Phloem sieve tubes", options: ["Guard cells of stomata", "Root hairs", "Xylem vessels", "Phloem sieve tubes"] },
+  { question: "Which tissue joins a muscle to a bone?", answer: "Tendon", options: ["Tendon", "Ligament", "Cartilage", "Nerve"] },
+  { question: "A ligament joins?", answer: "Bone to bone", options: ["Bone to bone", "Muscle to bone", "Skin to muscle", "Nerve to brain"] },
+  { question: "Muscles of the stomach and intestines that work without our control are?", answer: "Smooth muscles", options: ["Smooth muscles", "Striated muscles", "Skeletal muscles", "Cardiac muscles"] },
+  { question: "The long fibre of a nerve cell that carries messages away is the?", answer: "Axon", options: ["Axon", "Dendrite", "Nucleus", "Synapse"] },
+  { question: "Blood is which type of tissue?", answer: "Connective tissue", options: ["Connective tissue", "Epithelial tissue", "Nervous tissue", "Muscular tissue"] },
+  { question: "The BCG vaccine protects against?", answer: "Tuberculosis", options: ["Tuberculosis", "Polio", "Measles", "Malaria"] },
+  { question: "Which mosquito spreads dengue?", answer: "Aedes", options: ["Aedes", "Anopheles", "Culex", "House mosquito"] },
+  { question: "Lack of iodine in food can cause?", answer: "Goitre", options: ["Goitre", "Scurvy", "Rickets", "Anaemia"] },
+  { question: "Hepatitis mainly affects which organ?", answer: "Liver", options: ["Liver", "Lungs", "Heart", "Kidneys"] },
+  { question: "A healthy BMI range for adults is about?", answer: "18.5 to 24.9", options: ["18.5 to 24.9", "5 to 10", "30 to 40", "50 to 60"] },
+  { question: "Which part of a cell contains digestive enzymes and is called the suicide bag?", answer: "Lysosome", options: ["Lysosome", "Ribosome", "Nucleus", "Vacuole"] },
+  { question: "Which part of a cell makes proteins?", answer: "Ribosome", options: ["Ribosome", "Lysosome", "Cell membrane", "Vacuole"] },
+  { question: "How many chromosomes are there in most human body cells?", answer: "46", options: ["46", "23", "44", "48"] },
+  { question: "Body changes during puberty are controlled by?", answer: "Hormones", options: ["Hormones", "Bones", "Teeth", "Hair"] },
+  { question: "Diseases that spread from one person to another are called?", answer: "Communicable diseases", options: ["Communicable diseases", "Deficiency diseases", "Genetic diseases", "Lifestyle diseases"] },
+  { question: "Diabetes and high blood pressure are examples of?", answer: "Non-communicable diseases", options: ["Non-communicable diseases", "Communicable diseases", "Viral infections", "Bacterial infections"] },
 ]);

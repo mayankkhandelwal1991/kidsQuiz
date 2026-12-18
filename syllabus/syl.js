@@ -101,12 +101,20 @@
     ]
 ,
     8: [
-      { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Ganita Prakash topics (Parts 1 and 2)', f: 'data/c8-maths.js?v=9ad56cc6' },
+      { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Ganita Prakash topics (Parts 1 and 2)', f: 'data/c8-maths.js?v=5c6de531' },
       { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'NCERT Curiosity topics', f: 'data/c8-science.js?v=85ed63c4' },
       { id: 'social', t: 'Social Science', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'NCERT Exploring Society: India and Beyond topics (Parts 1 and 2)', f: 'data/c8-social.js?v=64e1fba8' },
       { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'Grammar and writing · Poorvi themes', f: 'data/c8-english.js?v=2fa41283' },
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'मल्हार के पाठ · व्याकरण और लेखन', lang: 'hi-IN', f: 'data/c8-hindi.js?v=95e9918d' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer skills', f: 'data/c8-computer.js?v=98aed05a' }
+    ],
+    9: [
+      { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Ganita Manjari topics (Parts 1 and 2)', f: 'data/c9-maths.js' },
+      { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'NCERT Exploration topics', f: 'data/c9-science.js' },
+      { id: 'social', t: 'Social Science', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'NCERT Understanding Society: India and Beyond topics (Parts 1 and 2)', f: 'data/c9-social.js' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'Grammar and writing · Kaveri themes', f: 'data/c9-english.js' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'गंगा के पाठ · व्याकरण और लेखन', lang: 'hi-IN', f: 'data/c9-hindi.js' },
+      { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · IT, Python and AI', f: 'data/c9-computer.js' }
     ]
   };
   var books = {};

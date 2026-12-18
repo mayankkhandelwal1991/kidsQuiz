@@ -174,7 +174,8 @@ function genMixedMath(level) {
     : ['+', '−', '×', '÷', '×', '÷'];
   if (level === 6 && Math.random() < 0.5) { const q = genClass6(); q.options = shuffle(q.options); return q; }
   if (level === 7 && Math.random() < 0.5) { const q = genClass7(); q.options = shuffle(q.options); return q; }
-  if (level >= 8 && Math.random() < 0.5) { const q = Math.random() < 0.7 ? genClass8() : genClass7(); q.options = shuffle(q.options); return q; }
+  if (level === 8 && Math.random() < 0.5) { const q = Math.random() < 0.7 ? genClass8() : genClass7(); q.options = shuffle(q.options); return q; }
+  if (level >= 9 && Math.random() < 0.5) { const q = Math.random() < 0.7 ? genClass9() : genClass8(); q.options = shuffle(q.options); return q; }
   const op = pickRandom(ops);
   if (op === '+' || op === '−') return genAddSub(level);
   if (op === '×') return genMultiply(Math.max(1, level - 1));
@@ -301,10 +302,46 @@ function genClass8Raw() {
   return { question: 'Area of a circle of radius ' + r + ' cm (π = 22/7) = ? (sq cm)', answer: v, options: four(v, [44 * r / 7, 22 * r / 7, 2 * r * r]), size: 'small' };
 }
 
+function genClass9() {   // retry until there are four different choices with the answer among them
+  for (let i = 0; i < 50; i++) { const q = genClass9Raw(), o = q.options.map(String); if (o.length === 4 && new Set(o).size === 4 && o.indexOf(String(q.answer)) >= 0) return q; }
+  return genClass8();
+}
+function genClass9Raw() {
+  const t = rand(0, 11), uniq = (l) => l.filter((v, i, a) => a.indexOf(v) === i), sgn = (v) => (v < 0 ? ' − ' + (-v) : ' + ' + v);
+  const four = (ans, wrong) => shuffle(uniq([ans].concat(wrong.filter((w) => w !== ans)))).slice(0, 4);
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a), fr = (n, d) => { const g = gcd(n, d); return d / g === 1 ? String(n / g) : (n / g) + '/' + (d / g); };
+  if (t === 0) { const a = rand(2, 9) * (rand(0, 1) ? 1 : -1), b = rand(-12, 12), x = rand(-5, 6), v = a * x + b;
+    return { question: 'If p(x) = ' + a + 'x' + (b ? sgn(b) : '') + ', then p(' + x + ') = ?', answer: v, options: four(v, [a + x + b, a * x - b, -v, v + a]), size: 'small' }; }
+  if (t === 1) { const z = rand(-9, 9), a = rand(2, 9), b = -a * z;
+    return { question: 'Zero of the polynomial ' + a + 'x' + (b ? sgn(b) : '') + ' is x = ?', answer: z, options: four(z, [-z, b, z + 1, a]), size: 'small' }; }
+  if (t === 2) { const r = pickRandom(['√2', '√3', '√5', 'π', '√7', '2 + √3']);
+    return { question: 'Which number is irrational?', answer: r, options: four(r, shuffle(['√16', '0.75', '22/7', '−5', '√49', '0.333…']).slice(0, 3)), size: 'small' }; }
+  if (t === 3) { const b = pickRandom([[8, 3, 2], [27, 3, 3], [64, 3, 4], [16, 2, 4], [25, 2, 5], [125, 3, 5], [32, 5, 2], [81, 4, 3]]);
+    return { question: b[0] + '^(1/' + b[1] + ') = ?', answer: b[2], options: four(b[2], [b[1] * b[2], b[2] * b[2], b[2] + 1, b[2] - 1]), size: 'small' }; }
+  if (t === 4) { const a = rand(1, 9), b = rand(1, 9), s = a + b, p = a * b, v = s * s - 2 * p;
+    return { question: 'If a + b = ' + s + ' and ab = ' + p + ', then a² + b² = ?', answer: v, options: four(v, [s * s, s * s + 2 * p, s * s - p, v + 2]), size: 'small' }; }
+  if (t === 5) { const x = rand(31, 99), y = rand(1, x - 1), d = x * x - y * y;
+    return { question: x + '² − ' + y + '² = ?', answer: d, options: four(d, [(x - y) * (x - y), x * x + y * y, d + 2 * y, (x - y) * 2]), size: 'small' }; }
+  if (t === 6) { const T = pickRandom([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15]]), x1 = rand(-5, 5), y1 = rand(-5, 5);
+    return { question: 'Distance between (' + x1 + ', ' + y1 + ') and (' + (x1 + T[0]) + ', ' + (y1 + T[1]) + ') = ?', answer: T[2], options: four(T[2], [T[0] + T[1], T[2] + 1, T[2] * T[2], T[1]]), size: 'small' }; }
+  if (t === 7) { const h = pickRandom([[13, 14, 15, 84], [5, 5, 6, 12], [5, 5, 8, 12], [10, 13, 13, 60], [7, 15, 20, 42], [9, 10, 17, 36], [13, 13, 24, 60], [17, 17, 16, 120]]);
+    return { question: 'Area of a triangle with sides ' + h[0] + ', ' + h[1] + ', ' + h[2] + ' cm (Heron’s formula) = ? (sq cm)', answer: h[3], options: four(h[3], [h[0] * h[1] / 2, h[3] * 2, (h[0] + h[1] + h[2]) / 2, h[3] + 6]), size: 'small' }; }
+  if (t === 8) { const r = rand(1, 9), b = rand(1, 9), g = rand(1, 6), tot = r + b + g, a = fr(r, tot);
+    return { question: 'A bag has ' + r + ' red, ' + b + ' blue and ' + g + ' green balls. P(red) = ?', answer: a, options: four(a, [fr(b, tot), fr(r, tot + 1), fr(g, tot), fr(tot - r, tot), r + '/' + (b + g)]), size: 'small' }; }
+  if (t === 9) { const a = rand(-10, 20), d = rand(2, 9) * (rand(0, 3) ? 1 : -1), n = rand(8, 30), v = a + (n - 1) * d;
+    return { question: 'AP: ' + a + ', ' + (a + d) + ', ' + (a + 2 * d) + ', … The ' + n + 'th term = ?', answer: v, options: four(v, [a + n * d, v + d, n * d, v - 1]), size: 'small' }; }
+  if (t === 10) { const A = rand(50, 130);
+    return { question: 'In a cyclic quadrilateral one angle is ' + A + '°. The opposite angle = ?', answer: (180 - A) + '°', options: four((180 - A) + '°', [A + '°', (360 - A) + '°', (180 - A + 10) + '°', Math.abs(90 - A) + '°']), size: 'small' }; }
+  const r = 7 * rand(1, 3), h = 3 * rand(1, 10), k = rand(0, 1), cy = 22 * r * r * h / 7;
+  if (k) return { question: 'Volume of a cylinder, radius ' + r + ' cm, height ' + h + ' cm (π = 22/7) = ? (cu cm)', answer: cy, options: four(cy, [cy / 3, 44 * r * h / 7, cy * 2, 22 * r * h / 7]), size: 'small' };
+  return { question: 'Volume of a cone, radius ' + r + ' cm, height ' + h + ' cm (π = 22/7) = ? (cu cm)', answer: cy / 3, options: four(cy / 3, [cy, cy * 2 / 3, 22 * r * h / 21, cy / 3 + 22]), size: 'small' };
+}
+
 function genReasoning(level) {
   if (level === 6 && Math.random() < 0.7) { const q = genClass6(); q.options = shuffle(q.options); return q; }
   if (level === 7 && Math.random() < 0.7) { const q = genClass7(); q.options = shuffle(q.options); return q; }
-  if (level >= 8 && Math.random() < 0.7) { const q = Math.random() < 0.7 ? genClass8() : genClass7(); q.options = shuffle(q.options); return q; }
+  if (level === 8 && Math.random() < 0.7) { const q = Math.random() < 0.7 ? genClass8() : genClass7(); q.options = shuffle(q.options); return q; }
+  if (level >= 9 && Math.random() < 0.7) { const q = Math.random() < 0.7 ? genClass9() : genClass8(); q.options = shuffle(q.options); return q; }
   const types = level >= 6 ? ['compare', 'missing', 'word', 'ratio'] : ['compare', 'missing', 'word'];
   const type = pickRandom(types);
   if (type === 'compare') {

@@ -110,7 +110,7 @@
   <button type="button" data-v="results"><i>📊</i>Results</button>
 </nav>
 <script src="parent-gate.js?v=168e286d"></script>
-<script src="quiz-shared.js?v=87908a1a"></script>
+<script src="quiz-shared.js?v=36532497"></script>
 <script src="quiz/kids-engine.js?v=700e13a1"></script>
 <script>
 window.isGuestUser = false;
@@ -120,13 +120,13 @@ window.KQ_NO_WIDGET = true;
 <script src="role.js?v=18748a5e"></script>
 <script>try { if (!KQRole.isTeacher()) KQRole.set('teacher'); } catch (e) {}</script>
 <script src="push.js?v=1b81ff58"></script>
-<script src="games/kq-leaderboard.js?v=02b51d6e"></script>
+<script src="games/kq-leaderboard.js?v=2c62b68d"></script>
 <script>
 (function () {
   'use strict';
   const $app = document.getElementById('app');
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const LEVELS = [0, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+  const LEVELS = [0, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   const CODE = /^[A-Z0-9]{6}$/;
   let STORIES = [], me = null, CLASSES = [], TNAME = '', TESTS = {};
   const db = () => firebase.database();

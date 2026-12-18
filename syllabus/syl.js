@@ -115,6 +115,14 @@
       { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'Grammar and writing · Kaveri themes', f: 'data/c9-english.js' },
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'गंगा के पाठ · व्याकरण और लेखन', lang: 'hi-IN', f: 'data/c9-hindi.js' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · IT, Python and AI', f: 'data/c9-computer.js' }
+    ],
+    10: [
+      { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Mathematics topics', f: 'data/c10-maths.js' },
+      { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'NCERT Science topics', f: 'data/c10-science.js' },
+      { id: 'social', t: 'Social Science', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'NCERT History, Geography, Political Science and Economics topics', f: 'data/c10-social.js' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'First Flight · Footprints without Feet · grammar', f: 'data/c10-english.js' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'क्षितिज · कृतिका · व्याकरण और लेखन', lang: 'hi-IN', f: 'data/c10-hindi.js' },
+      { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · IT, Python and AI', f: 'data/c10-computer.js' }
     ]
   };
   var books = {};

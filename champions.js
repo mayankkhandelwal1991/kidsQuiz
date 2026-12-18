@@ -6,7 +6,7 @@
    quiz 10 · game 5 · friends 8 · Olympiad 20), read from Firebase each time it is shown:
      leagues/<week>/d<day>/<player>   Daily Star      leagues/<week>/all/<player>   Weekly Cup
    Before the contest began (14 Dec 2026) older lists come from the dated plays (KQ.fetchPlays).
-   The No.1 of a finished event gets the prize on their next visit (kq-play.js champClaim). */
+   The No.1 of a finished event is paid by the server (admin/champ-prizes.php); kq-play.js champClaim shows it. */
 (function () {
   'use strict';
   var CSS = `

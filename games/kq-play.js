@@ -44,7 +44,7 @@
   function save(delta, label, mutate) { var c = C(); if (c && c.tx) c.tx(delta, label, mutate); }
 
   /* ---------------------------------------------------------------- classes */
-  var LEVELS = [0, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+  var LEVELS = [0, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   function classLbl(n) { n = parseInt(n, 10); return n === 0 ? 'LKG' : n === -1 ? 'UKG' : 'Class ' + n; }
   function myClass() {
     // the class in the child's profile (kq_last_class) wins: it is what every other page uses
@@ -402,8 +402,8 @@
   }
   /* ======================================================= 🏆 CHAMPIONS
      Daily and weekly contest for everyone (points as in the league). The No.1 of a
-     finished day / week gets the prize the next time they open the app (checked once
-     a day, from their own phone): coins + golden sticker packs (kq_fun.gold).
+     finished day / week gets the prize from the server (admin/champ-prizes.php): coins
+     straight into the wallet; golden sticker packs (kq_fun.gold) and "You won!" on the next visit.
      Real gifts (T-shirt, books) are only announced for now: CHAMP.soon. */
   var CHAMP = {
     day: { coins: 50, gold: 1 },
@@ -426,26 +426,22 @@
     var d = db(), u = user(); if (!d || !u || !u.key) return Promise.resolve(null);
     return d.ref(champPath(kind, t || Date.now()) + '/' + u.key).once('value').then(function (sn) { return sn.val(); });
   }
+  /* The server pays the prize (admin/champ-prizes.php, after the day / week ends in India time):
+     coins into the wallet + cw[id] + cwp[id] = { k: 'day' | 'week', c: coins, g: golden packs, p: points }.
+     Here we only show "You won!", add the sticker packs on this phone and clear cwp[id]. */
+  var champBusy = 0;   // a Daily Star and a Weekly Cup can both be waiting on a Monday: one "You won!" at a time
   function champClaim() {
-    var u = user(), w = W(); if (!u || !u.key || !w || !db()) return;
-    var ac = {}; try { ac = (KQ.appConfig && KQ.appConfig()) || {}; } catch (e) {}
-    if (!ac.coins) return;                         // wait for the coin settings, or a winner could get no coins
-    var ck = 'kq_champ_chk_' + u.key; try { if (localStorage.getItem(ck) === today()) return; localStorage.setItem(ck, today()); } catch (e) {}
-    var now = Date.now(), checks = [];
-    for (var i = 1; i <= 3; i++) checks.push({ kind: 'day', t: now - i * 86400000 });
-    checks.push({ kind: 'week', t: now - 7 * 86400000 });
-    checks.forEach(function (c) {
-      var id = c.kind === 'day' ? 'd' + dayKey(c.t) : 'w' + weekKey(c.t);
-      if ((W() || {}).cw && W().cw[id]) return;
-      champList(c.kind, c.t, 3).then(function (rows) {
-        if (!rows.length || rows[0].k !== u.key || !rows[0].p) return;
-        if ((W() || {}).cw && W().cw[id]) return;
-        var pr = CHAMP[c.kind], coins = coinsOn() ? pr.coins : 0;
-        save(coins, '🏆 ' + CHAMP.names[c.kind] + ' winner', function (x) { x.cw = x.cw || {}; x.cw[id] = Date.now(); });
-        try { var f = JSON.parse(localStorage.getItem('kq_fun') || '{}') || {}; f.gold = (f.gold || 0) + pr.gold; localStorage.setItem('kq_fun', JSON.stringify(f)); } catch (e) {}
-        champWon(c.kind, rows[0], coins, pr.gold);
-      }).catch(function () {});
-    });
+    if (Date.now() - champBusy < 12000) { setTimeout(champClaim, 12500 - (Date.now() - champBusy)); return; }
+    var w = W(); if (!w || !w.cwp || typeof w.cwp !== 'object') return;
+    var ids = Object.keys(w.cwp); if (!ids.length) return;
+    var id = ids[0], c = w.cwp[id] || {}, kind = c.k === 'week' ? 'week' : 'day', seen = 'kq_cwp_' + id;
+    var first = true; try { first = !localStorage.getItem(seen); localStorage.setItem(seen, '1'); } catch (e) {}
+    save(0, '', function (x) { if (x.cwp) { delete x.cwp[id]; if (!Object.keys(x.cwp).length) delete x.cwp; } });
+    if (!first) return;
+    var gold = Math.max(0, +c.g || 0), coins = Math.max(0, +c.c || 0);
+    try { var f = JSON.parse(localStorage.getItem('kq_fun') || '{}') || {}; f.gold = (f.gold || 0) + gold; localStorage.setItem('kq_fun', JSON.stringify(f)); } catch (e) {}
+    champBusy = Date.now();
+    champWon(kind, { p: +c.p || 0 }, coins, gold);
   }
   function champWon(kind, row, coins, gold) {
     var s = sheet({ icon: '🏆', title: kind === 'day' ? 'You won the Daily Star!' : 'You won the Weekly Cup!', sub: row.p + ' points · well done, ' + esc(firstName()) + '!', c1: '#f59e0b', c2: '#ef4444' });

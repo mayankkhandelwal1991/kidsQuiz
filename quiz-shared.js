@@ -62,10 +62,10 @@ function getCatInfo(id) {
    ============================================ */
 /** Which classes each Class 1–5 subject is offered for: [from, to]. */
 const CAT_CLASS_RANGE = {
-  addsub: [1, 5], patterns: [1, 9], multiply: [2, 9], reasoning: [2, 9], divide: [3, 9], mixedmath: [3, 9],
-  english: [1, 9], hindi: [1, 9], gk: [1, 9], science: [1, 9], computers: [1, 9], sports: [1, 9],
-  humanbody: [1, 9], space: [1, 9], animals: [1, 3], plants: [1, 4], geography: [2, 9], riddles: [2, 9],
-  history: [3, 9], capitals: [3, 9]
+  addsub: [1, 5], patterns: [1, 10], multiply: [2, 10], reasoning: [2, 10], divide: [3, 10], mixedmath: [3, 10],
+  english: [1, 10], hindi: [1, 10], gk: [1, 10], science: [1, 10], computers: [1, 10], sports: [1, 10],
+  humanbody: [1, 10], space: [1, 10], animals: [1, 3], plants: [1, 4], geography: [2, 10], riddles: [2, 10],
+  history: [3, 10], capitals: [3, 10]
 };
 /** Picture-question subjects (existing class0.js / ukg.js pools) also shown for LKG / UKG. */
 const PRE_POOL_CATS = { 0: ['hindi', 'gk', 'english'], '-1': ['english', 'hindi', 'gk', 'space', 'science'] };
@@ -263,7 +263,7 @@ const MIN_CLASS = 0;
 const UKG_LEVEL = -1;
 /** Highest class currently SHOWN in pickers. Class 6–10 content and code
     are kept; raise this back to MAX_CLASS to show them again. */
-const VISIBLE_MAX_CLASS = 9;
+const VISIBLE_MAX_CLASS = 10;
 /** Display label for a level: 0 -> "LKG", -1 -> "UKG", otherwise "Class N". */
 function classLabel(n) {
   n = parseInt(n, 10);
@@ -432,7 +432,7 @@ function kqOpenExternal(url) {
    the phone's own share sheet — nothing is sent automatically, no contacts
    are read and there are no rewards. The link shows in Play Console as "share". */
 const KQ_SHARE_LINK = 'https://mayankkhandelwal1991.github.io/kidsQuiz/app/?s=share&m=app&p=home';
-const KQ_SHARE_TEXT = '🎮 Kids Quiz: free quizzes, games, stories and rhymes for LKG to Class 9.\n\nGet it here 👇\n' + KQ_SHARE_LINK;
+const KQ_SHARE_TEXT = '🎮 Kids Quiz: free quizzes, games, stories and rhymes for LKG to Class 10.\n\nGet it here 👇\n' + KQ_SHARE_LINK;
 async function shareApp() {
   const playStoreLink = KQ_SHARE_LINK, shareText = KQ_SHARE_TEXT;
   try { if (window.KQEvents) KQEvents.log('share_tapped', 'share-app'); } catch (e) {}

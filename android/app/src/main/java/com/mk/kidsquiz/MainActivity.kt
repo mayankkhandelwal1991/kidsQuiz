@@ -20,6 +20,8 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import android.net.Uri
+import com.android.installreferrer.api.InstallReferrerClient
+import com.android.installreferrer.api.InstallReferrerStateListener
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
@@ -478,9 +480,53 @@ class MainActivity : ComponentActivity() {
         i.removeExtra("kq_nid")
     }
 
+    /* ⚔️ A friend's challenge: kidsquiz://play/?q=<class>.<topic>.<paper>.<score> or ?g=<folder>/<game>&s=<score>
+       (c/index.html sends it, or the Play install referrer kqc=… after a new install). Only these shapes are
+       accepted; the page c/?…&app=1 keeps the friend's score and starts the game. "" if it is not one. */
+    private fun challengeQuery(u: Uri?): String {
+        if (u == null || u.scheme != "kidsquiz" || u.host != "play") return ""
+        val q = u.getQueryParameter("q") ?: ""; val g = u.getQueryParameter("g") ?: ""; val sc = u.getQueryParameter("s") ?: ""
+        if (q.matches(Regex("^(-1|10|[0-9])\\.[a-z0-9_]{2,30}\\.\\d{1,2}\\.\\d{1,2}$"))) return "q=" + q
+        if (g.matches(Regex("^[a-z0-9]{2,20}/[a-z0-9_]{2,40}$"))) return "g=" + Uri.encode(g) + (if (sc.matches(Regex("^\\d{1,7}$"))) "&s=$sc" else "")
+        return ""
+    }
+    private fun openChallenge(qs: String) {
+        if (qs.isEmpty()) return
+        if (::webView.isInitialized) runOnUiThread { webView.loadUrl("https://mayankkhandelwal1991.github.io/kidsQuiz/c/?$qs&app=1") }
+        else launchAction = "challenge:$qs"   // cold start: the home page asks for it (consumeLaunchAction) once signed in
+    }
+    // After installing from a challenge link, Google Play hands over referrer "…&kqc=<query>": open that game once.
+    private fun checkInstallReferrer() {
+        val prefs = getSharedPreferences("kq_auth", Context.MODE_PRIVATE)
+        if (prefs.getBoolean("kq_ref_done", false)) return
+        prefs.edit().putBoolean("kq_ref_done", true).apply()
+        val client = try { InstallReferrerClient.newBuilder(this).build() } catch (e: Exception) { return }
+        try {
+            client.startConnection(object : InstallReferrerStateListener {
+                override fun onInstallReferrerSetupFinished(code: Int) {
+                    try {
+                        if (code == InstallReferrerClient.InstallReferrerResponse.OK) {
+                            val ref = client.installReferrer.installReferrer ?: ""
+                            val kqc = Uri.parse("https://x/?" + ref).getQueryParameter("kqc") ?: ""
+                            val qs = challengeQuery(Uri.parse("kidsquiz://play/?" + kqc))
+                            if (qs.isNotEmpty()) {
+                                if (::webView.isInitialized) sendToPage("window.kqLaunchAction && window.kqLaunchAction('challenge:" + qs.replace("'", "") + "')")
+                                else launchAction = "challenge:$qs"
+                            }
+                        }
+                    } catch (e: Exception) { Log.w("KQ", "install referrer: " + e.message) }
+                    try { client.endConnection() } catch (e: Exception) {}
+                }
+                override fun onInstallReferrerServiceDisconnected() {}
+            })
+        } catch (e: Exception) { Log.w("KQ", "install referrer: " + e.message) }
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        setIntent(intent)
         takePushOpen(intent)
+        challengeQuery(intent.data).let { if (it.isNotEmpty()) { openChallenge(it); return } }
         if (pushOpen.isNotEmpty()) { val n = pushOpen; pushOpen = ""; sendToPage("window.kqPushOpened && window.kqPushOpened('$n')") }
         val a = intent.getStringExtra(Reminders.EXTRA_ACTION) ?: ""
         if (a.startsWith("open:")) {
@@ -499,6 +545,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         launchAction = intent?.getStringExtra(Reminders.EXTRA_ACTION) ?: ""
         takePushOpen(intent)
+        challengeQuery(intent?.data).let { if (it.isNotEmpty()) launchAction = "challenge:$it" }
+        checkInstallReferrer()
 
         // Debug builds only: allow Chrome DevTools to inspect the WebView (never in release).
         if (0 != (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE)) {

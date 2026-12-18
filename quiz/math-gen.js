@@ -175,7 +175,8 @@ function genMixedMath(level) {
   if (level === 6 && Math.random() < 0.5) { const q = genClass6(); q.options = shuffle(q.options); return q; }
   if (level === 7 && Math.random() < 0.5) { const q = genClass7(); q.options = shuffle(q.options); return q; }
   if (level === 8 && Math.random() < 0.5) { const q = Math.random() < 0.7 ? genClass8() : genClass7(); q.options = shuffle(q.options); return q; }
-  if (level >= 9 && Math.random() < 0.5) { const q = Math.random() < 0.7 ? genClass9() : genClass8(); q.options = shuffle(q.options); return q; }
+  if (level === 9 && Math.random() < 0.5) { const q = Math.random() < 0.7 ? genClass9() : genClass8(); q.options = shuffle(q.options); return q; }
+  if (level >= 10 && Math.random() < 0.5) { const q = Math.random() < 0.7 ? genClass10() : genClass9(); q.options = shuffle(q.options); return q; }
   const op = pickRandom(ops);
   if (op === '+' || op === '−') return genAddSub(level);
   if (op === '×') return genMultiply(Math.max(1, level - 1));
@@ -302,6 +303,40 @@ function genClass8Raw() {
   return { question: 'Area of a circle of radius ' + r + ' cm (π = 22/7) = ? (sq cm)', answer: v, options: four(v, [44 * r / 7, 22 * r / 7, 2 * r * r]), size: 'small' };
 }
 
+function genClass10() {   // retry until there are four different choices with the answer among them
+  for (let i = 0; i < 50; i++) { const q = genClass10Raw(), o = q.options.map(String); if (o.length === 4 && new Set(o).size === 4 && o.indexOf(String(q.answer)) >= 0) return q; }
+  return genClass9();
+}
+function genClass10Raw() {
+  const t = rand(0, 11), uniq = (l) => l.filter((v, i, a) => a.indexOf(v) === i), sgn = (v) => (v < 0 ? ' − ' + (-v) : ' + ' + v);
+  const four = (ans, wrong) => shuffle(uniq([ans].concat(wrong.filter((w) => w !== ans)))).slice(0, 4);
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a), fr = (n, d) => { const g = gcd(n, d); return d / g === 1 ? String(n / g) : (n / g) + '/' + (d / g); };
+  if (t === 0) { const g = rand(2, 12), a = g * rand(2, 9); let b = g * rand(2, 9); if (b === a) b += g; const h = gcd(a, b), l = a * b / h;
+    return { question: 'HCF(' + a + ', ' + b + ') = ' + h + '. LCM = ?', answer: l, options: four(l, [a * b, l * 2, h * 2, a + b, l + h]), size: 'small' }; }
+  if (t === 1) { const p = rand(-7, 7), q = rand(-7, 7) || 3, S = p + q, P = p * q;
+    return { question: 'Sum of the zeros of x²' + (S ? sgn(-S) + 'x' : '') + (P ? sgn(P) : '') + ' = ?', answer: S, options: four(S, [-S, P, S + 1, -P]), size: 'small' }; }
+  if (t === 2) { const x = rand(-6, 9), y = rand(-6, 9);
+    return { question: 'x + y = ' + (x + y) + ' and x − y = ' + (x - y) + '. x = ?', answer: x, options: four(x, [y, x + y, x - y, -x, x + 1]), size: 'small' }; }
+  if (t === 3) { const b = rand(1, 10), c = rand(1, 25), D = b * b - 4 * c, a = D > 0 ? 'Two distinct real roots' : D === 0 ? 'Two equal real roots' : 'No real roots';
+    return { question: 'x² + ' + b + 'x + ' + c + ' = 0 has…', answer: a, options: ['Two distinct real roots', 'Two equal real roots', 'No real roots', 'Three real roots'], size: 'small' }; }
+  if (t === 4) { const p = rand(-9, 9) || 2, q = rand(-9, 9) || -3; if (p === q) return genClass10Raw(); const S = p + q, P = p * q, a = 'x = ' + Math.min(p, q) + ', ' + Math.max(p, q);
+    return { question: 'Solve: x²' + (S ? sgn(-S) + 'x' : '') + (P ? sgn(P) : '') + ' = 0', answer: a, options: four(a, ['x = ' + Math.min(-p, -q) + ', ' + Math.max(-p, -q), 'x = ' + Math.min(p, -q) + ', ' + Math.max(p, -q), 'x = ' + (Math.min(p, q) + 1) + ', ' + Math.max(p, q), 'x = ' + S + ', ' + P]), size: 'small' }; }
+  if (t === 5) { const a = rand(1, 15), d = rand(1, 8), n = rand(5, 20), v = n * (2 * a + (n - 1) * d) / 2;
+    return { question: 'Sum of the first ' + n + ' terms of ' + a + ', ' + (a + d) + ', ' + (a + 2 * d) + ', … = ?', answer: v, options: four(v, [n * (a + (n - 1) * d), v + d, n * (2 * a + n * d) / 2, v - a]), size: 'small' }; }
+  if (t === 6) { const m = rand(1, 3), n = rand(1, 3); if (gcd(m, n) > 1) return genClass10Raw(); const x1 = rand(-5, 5), y1 = rand(-5, 5), dx = (m + n) * rand(-3, 3) || (m + n), dy = (m + n) * rand(-3, 3), px = x1 + m * dx / (m + n), py = y1 + m * dy / (m + n), a = '(' + px + ', ' + py + ')';
+    return { question: 'Point dividing (' + x1 + ', ' + y1 + ') and (' + (x1 + dx) + ', ' + (y1 + dy) + ') in ratio ' + m + ' : ' + n + ' = ?', answer: a, options: four(a, ['(' + (x1 + n * dx / (m + n)) + ', ' + (y1 + n * dy / (m + n)) + ')', '(' + (x1 + dx / 2) + ', ' + (y1 + dy / 2) + ')', '(' + py + ', ' + px + ')', '(' + (px + 1) + ', ' + py + ')']), size: 'small' }; }
+  if (t === 7) { const v = pickRandom([['sin 30°', '1/2'], ['cos 60°', '1/2'], ['sin 60°', '√3/2'], ['cos 30°', '√3/2'], ['tan 45°', '1'], ['tan 60°', '√3'], ['tan 30°', '1/√3'], ['sin 45°', '1/√2'], ['cos 90°', '0'], ['sin 90°', '1']]);
+    return { question: v[0] + ' = ?', answer: v[1], options: four(v[1], shuffle(['1/2', '√3/2', '1', '√3', '1/√3', '1/√2', '0', '2'])), size: 'small' }; }
+  if (t === 8) { const d = 5 * rand(2, 20), k = rand(0, 1);
+    if (k) return { question: 'From ' + d + ' m away, a tower top is seen at 45°. Height = ?', answer: d + ' m', options: four(d + ' m', [d + '√3 m', (d / 2) + ' m', (2 * d) + ' m']), size: 'small' };
+    return { question: 'From ' + d + ' m away, a tower top is seen at 60°. Height = ?', answer: d + '√3 m', options: four(d + '√3 m', [d + ' m', (2 * d) + ' m', d + '/√3 m']), size: 'small' }; }
+  if (t === 9) { const T = pickRandom([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [6, 8, 10], [9, 12, 15]]);
+    return { question: 'A point is ' + T[2] + ' cm from the centre of a circle of radius ' + T[0] + ' cm. Tangent length = ? (cm)', answer: T[1], options: four(T[1], [T[2] - T[0], T[2] + T[0], T[0] + T[1], T[1] + 1]), size: 'small' }; }
+  if (t === 10) { const x = pickRandom([[14, 90, 154], [7, 180, 77], [21, 60, 231], [28, 45, 308], [42, 30, 462], [21, 120, 462], [35, 72, 770]]);
+    return { question: 'Area of a sector, radius ' + x[0] + ' cm, angle ' + x[1] + '° (π = 22/7) = ? (sq cm)', answer: x[2], options: four(x[2], [x[2] * 2, x[2] / 2, x[2] + 22, x[2] + 7]), size: 'small' }; }
+  const s = rand(2, 12), w = 6 - Math.abs(7 - s), a = fr(w, 36);
+  return { question: 'Two dice are thrown. P(sum = ' + s + ') = ?', answer: a, options: four(a, [fr(w + 1, 36), fr(w, 12), fr(s, 36), '1/6', '1/36']), size: 'small' };
+}
 function genClass9() {   // retry until there are four different choices with the answer among them
   for (let i = 0; i < 50; i++) { const q = genClass9Raw(), o = q.options.map(String); if (o.length === 4 && new Set(o).size === 4 && o.indexOf(String(q.answer)) >= 0) return q; }
   return genClass8();
@@ -341,7 +376,8 @@ function genReasoning(level) {
   if (level === 6 && Math.random() < 0.7) { const q = genClass6(); q.options = shuffle(q.options); return q; }
   if (level === 7 && Math.random() < 0.7) { const q = genClass7(); q.options = shuffle(q.options); return q; }
   if (level === 8 && Math.random() < 0.7) { const q = Math.random() < 0.7 ? genClass8() : genClass7(); q.options = shuffle(q.options); return q; }
-  if (level >= 9 && Math.random() < 0.7) { const q = Math.random() < 0.7 ? genClass9() : genClass8(); q.options = shuffle(q.options); return q; }
+  if (level === 9 && Math.random() < 0.7) { const q = Math.random() < 0.7 ? genClass9() : genClass8(); q.options = shuffle(q.options); return q; }
+  if (level >= 10 && Math.random() < 0.7) { const q = Math.random() < 0.7 ? genClass10() : genClass9(); q.options = shuffle(q.options); return q; }
   const types = level >= 6 ? ['compare', 'missing', 'word', 'ratio'] : ['compare', 'missing', 'word'];
   const type = pickRandom(types);
   if (type === 'compare') {

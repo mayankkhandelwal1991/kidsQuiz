@@ -20,6 +20,7 @@ $CFG_FILE = __DIR__ . '/config.php';
 $CFG = is_file($CFG_FILE) ? (array)include $CFG_FILE : [];
 function cfg(string $k, $def = '') { global $CFG; return isset($CFG[$k]) && $CFG[$k] !== '' ? $CFG[$k] : $def; }
 require __DIR__ . '/push-lib.php';
+require __DIR__ . '/champ-prizes.php';
 
 const DB_URL = 'https://kidsgames-3987c-default-rtdb.asia-southeast1.firebasedatabase.app';
 
@@ -36,6 +37,22 @@ function db(string $method, string $path, string $tok, $body = null) {
     $raw = curl_exec($ch); $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
     if ($code < 200 || $code >= 300) throw new RuntimeException("Firebase $method $path: HTTP $code " . substr((string)$raw, 0, 200));
     return json_decode((string)$raw, true);
+}
+/* For champ-prizes.php: GET / PUT, and GETE / PUTE with the ETag (PUTE → [true] or [false] when the data changed meanwhile). */
+function champ_req(string $m, string $path, $body, $etag): array {
+    global $dbTok;
+    if ($m === 'GET' || $m === 'PUT' || $m === 'PATCH') return [db($m, $path, $dbTok, $body)];
+    $ch = curl_init(DB_URL . '/' . $path . '.json'); $hdr = [];
+    $h = ['Authorization: Bearer ' . $dbTok, 'Content-Type: application/json'];
+    $h[] = $m === 'GETE' ? 'X-Firebase-ETag: true' : 'if-match: ' . $etag;
+    $o = [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 30, CURLOPT_CUSTOMREQUEST => $m === 'GETE' ? 'GET' : 'PUT', CURLOPT_HTTPHEADER => $h,
+        CURLOPT_HEADERFUNCTION => function ($c, $line) use (&$hdr) { $p = explode(':', $line, 2); if (count($p) === 2) $hdr[strtolower(trim($p[0]))] = trim($p[1]); return strlen($line); }];
+    if ($m === 'PUTE') $o[CURLOPT_POSTFIELDS] = json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    curl_setopt_array($ch, $o);
+    $raw = curl_exec($ch); $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+    if ($m === 'PUTE') { if ($code === 412) return [false]; if ($code < 200 || $code >= 300) throw new RuntimeException("Firebase PUT $path: HTTP $code"); return [true]; }
+    if ($code < 200 || $code >= 300) throw new RuntimeException("Firebase GET $path: HTTP $code");
+    return [json_decode((string)$raw, true), $hdr['etag'] ?? ''];
 }
 function logl(string $s): void { echo date('Y-m-d H:i:s') . ' ' . $s . "\n"; }
 
@@ -75,6 +92,8 @@ try {
         }
         logl("sent $id: " . json_encode($res, JSON_UNESCAPED_UNICODE));
     }
+    // 🏆 Daily Star / Weekly Cup prizes (admin/champ-prizes.php); its own errors never stop the notifications
+    try { champ_run('champ_req'); } catch (Throwable $e) { logl('champ ERROR ' . $e->getMessage()); }
 } catch (Throwable $e) {
     logl('ERROR ' . $e->getMessage());
     exit(1);

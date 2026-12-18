@@ -662,7 +662,7 @@
   const CFG_DEFAULT = {
     reminder: { enabled: false, frequency: 'daily', time: '18:00', weekday: 0, title: 'Your daily mission is ready! 🚀', body: 'Play a quick quiz or game and keep your streak going ⭐' },
     offline: { enabled: false },
-    share: { enabled: true },
+    share: { enabled: true, appLink: false },
     promo: { enabled: false, emoji: '🎉', title: '', text: '', link: '', until: '', c1: '#f59e0b', c2: '#ec4899' },
     app: { hideLeaderboardFab: true },
     multi: { botWaitSec: 10 },
@@ -752,6 +752,7 @@
       h += '<div class="tool"><h3>📶 Internet</h3>' + chk('oOff', c.offline.enabled, 'Allow playing offline', 'Off (recommended): quizzes and games need internet — the app shows "No internet". On: pages already opened on the phone load from its saved copy without internet (scores sync only when online).') + '</div>';
       h += '<div class="tool"><h3>📤 Sharing &amp; buttons</h3>' +
         chk('sShare', c.share.enabled, 'Show "Share my score" on game results', 'Makes a picture of the score and opens the share sheet (WhatsApp, Instagram…).') +
+        chk('sAppLink', c.share.appLink === true, 'Friend challenge links open the Android app', 'Turn on only after app 1.0.21 (version code 23) is live on Google Play. On an Android phone the link then opens the same game in the app; a friend without the app goes to Google Play and, after installing, straight into that game. Off: the link plays in the browser, as before.') +
         chk('aFab', c.app.hideLeaderboardFab, 'Hide the floating 🏆 Leaderboard button inside the app', 'The app\'s own Rank tab and result buttons are used instead.') + '</div>';
       const pr = c.promo || {};
       h += '<div class="tool"><h3>📣 Promo banner (home page)</h3><p>A banner at the top of the home page, for news or a contest. Off unless ticked. A child can close it; it comes back when you save new text.</p>' +
@@ -805,7 +806,7 @@
           reminder: { enabled: f !== 'off', frequency: f === 'off' ? (r.frequency || 'daily') : f, time: v('rTime').value || '18:00', weekday: +v('rDay').value,
             title: v('rTitle').value.trim() || CFG_DEFAULT.reminder.title, body: v('rBody').value.trim() || CFG_DEFAULT.reminder.body },
           offline: { enabled: v('oOff').checked },
-          share: { enabled: v('sShare').checked },
+          share: { enabled: v('sShare').checked, appLink: v('sAppLink').checked },
           promo: { enabled: v('prOn').checked, emoji: v('prEmo').value.trim() || '🎉', title: v('prTitle').value.trim(), text: v('prText').value.trim(), link: v('prLink').value.trim(), until: v('prUntil').value || '',
             c1: v('prC1').value, c2: v('prC2').value, id: (v('prTitle').value.trim() + '|' + v('prText').value.trim() + '|' + v('prLink').value.trim()).slice(0, 200) },
           app: { hideLeaderboardFab: v('aFab').checked },
@@ -1217,7 +1218,7 @@
     ]
   };
   const pushTplOpts = (type) => '<option value="">✍️ Write my own</option>' + (PUSH_TPL[type] || []).map((t) => '<option value="' + esc(t[0]) + '">' + esc(t[1]) + '</option>').join('');
-  const PUSH_CLASSES = [['lkg', 'LKG'], ['ukg', 'UKG'], ['1', 'Class 1'], ['2', 'Class 2'], ['3', 'Class 3'], ['4', 'Class 4'], ['5', 'Class 5'], ['6', 'Class 6'], ['7', 'Class 7'], ['8', 'Class 8'], ['9', 'Class 9']];
+  const PUSH_CLASSES = [['lkg', 'LKG'], ['ukg', 'UKG'], ['1', 'Class 1'], ['2', 'Class 2'], ['3', 'Class 3'], ['4', 'Class 4'], ['5', 'Class 5'], ['6', 'Class 6'], ['7', 'Class 7'], ['8', 'Class 8'], ['9', 'Class 9'], ['10', 'Class 10']];
   const PUSH_LIKES = [['abc', 'ABC & Phonics'], ['maths', 'Numbers & Maths'], ['stories', 'Stories & Rhymes'], ['science', 'Science & Nature'], ['english', 'English & Words'], ['hindi', 'Hindi'], ['art', 'Drawing & Music'], ['brain', 'Puzzles']];
   const P = { api: (() => { try { return localStorage.getItem('kq_admin_api') || 'api.php'; } catch (e) { return 'api.php'; } })(), key: (() => { try { return sessionStorage.getItem('kq_admin_key') || ''; } catch (e) { return ''; } })(), status: null, log: null, draft: { type: 'news', title: '', body: '', link: '', aud: 'all', classes: [], like: 'abc' } };
   /* Sending: straight through api.php when this page is opened from the computer with the key

@@ -34,4 +34,13 @@ registerQuiz("humanbody", 10, [
   { question: "Sex chromosomes human male?", answer: "XY", options: ["XX", "XY", "YY", "XO"] },
   { question: "Evolution evidence includes?", answer: "Fossils and homologous organs", options: ["Myths", "Fossils and homologous organs", "Astrology", "Horoscopes"] },
   { question: "Natural selection means?", answer: "Better-adapted living things survive and reproduce more", options: ["There is no variation", "The weaker always win", "All are identical", "Better-adapted living things survive and reproduce more"] },
+  { question: "Which enzyme in saliva starts breaking down starch?", answer: "Salivary amylase", options: ["Salivary amylase", "Pepsin", "Trypsin", "Lipase"] },
+  { question: "Hydrochloric acid in the stomach helps by?", answer: "Making the medium acidic for pepsin and killing germs", options: ["Making the medium acidic for pepsin and killing germs", "Digesting fat", "Making bile", "Absorbing water"] },
+  { question: "The artificial kidney machine used when kidneys fail is used for?", answer: "Haemodialysis", options: ["Haemodialysis", "Transfusion", "Vaccination", "X-ray"] },
+  { question: "The gap between two nerve cells is called the?", answer: "Synapse", options: ["Synapse", "Axon", "Dendrite", "Myelin"] },
+  { question: "Growth hormone is secreted by the?", answer: "Pituitary gland", options: ["Pituitary gland", "Thyroid gland", "Pancreas", "Adrenal gland"] },
+  { question: "The male reproductive cells are made in the?", answer: "Testes", options: ["Testes", "Ovaries", "Kidneys", "Liver"] },
+  { question: "The female gamete is the?", answer: "Egg (ovum)", options: ["Egg (ovum)", "Sperm", "Zygote", "Embryo"] },
+  { question: "The fusion of male and female gametes forms a?", answer: "Zygote", options: ["Zygote", "Placenta", "Embryo directly", "Ovary"] },
+  { question: "The placenta helps the embryo get?", answer: "Nutrition and oxygen from the mother", options: ["Nutrition and oxygen from the mother", "Light", "Hormones only", "Bones"] },
 ]);

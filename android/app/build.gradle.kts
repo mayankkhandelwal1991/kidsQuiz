@@ -15,8 +15,8 @@ android {
         applicationId = "com.mk.kidsquiz"
         minSdk = 24
         targetSdk = 36
-        versionCode = 22
-        versionName = "1.0.20"
+        versionCode = 23
+        versionName = "1.0.21"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -89,6 +89,8 @@ dependencies {
     implementation("com.google.android.play:app-update-ktx:2.1.0")
     // Google Play In-App Review: the native star-rating sheet inside the app
     implementation("com.google.android.play:review-ktx:2.0.2")
+    // Play Install Referrer: after installing from a friend's challenge link, open that game once
+    implementation("com.android.installreferrer:installreferrer:2.2")
 
     // In dependencies block
     implementation("com.google.firebase:firebase-messaging-ktx:24.1.0")

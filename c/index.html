@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Can you beat your friend? · Kids Quiz</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Play the same quiz or game, free and with no sign-in. LKG to Class 9.">
+<meta name="description" content="Play the same quiz or game, free and with no sign-in. LKG to Class 10.">
 <!-- the preview WhatsApp shows under the link -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kids Quiz">
@@ -26,6 +26,7 @@
   .score small{display:block;font-size:16px;font-weight:800;color:#9a3412}.score b{font-size:58px;line-height:1.05;color:#ea580c}
   .go{width:100%;border:none;border-radius:24px;min-height:68px;font:800 26px 'Baloo 2',system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 6px 0 #15803d;cursor:pointer}
   .go:active{transform:translateY(4px);box-shadow:0 2px 0 #15803d}
+  .web{display:block;margin-top:12px;font-size:17px;font-weight:800;color:#6d28d9}
   .note{font-size:15px;font-weight:700;color:#6b7280;margin:14px 0 0}
 </style>
 </head>
@@ -37,8 +38,9 @@
   <div class="score" id="score" hidden><small>Your friend got</small><b id="n"></b></div>
   <button class="go" id="go"><span>▶</span> <span>Let’s play!</span></button>
   <p class="note">Same questions, free, no sign-in</p>
+  <a class="web" id="web" href="#" hidden>or play here in the browser</a>
 </main>
-<script src="../quiz-shared.js?v=87908a1a"></script>
+<script src="../quiz-shared.js?v=36532497"></script>
 <script src="../quiz/kids-engine.js?v=700e13a1"></script>
 <script src="../i18n.js?v=ef65dca3"></script>
 <script>
@@ -48,7 +50,7 @@
    link is shown except the score number and our own topic / game names. */
 (function () {
   var q = new URLSearchParams(location.search), to = '../quiz-home.html', ch = null, kind = '', $ = function (i) { return document.getElementById(i); };
-  var m = /^(-1|[0-5])\.([a-z0-9_]{2,30})\.(\d{1,2})\.(\d{1,2})$/i.exec(q.get('q') || ''), g = /^[a-z0-9]{2,20}\/[a-z0-9_]{2,40}$/i.exec(q.get('g') || '');
+  var m = /^(-1|10|[0-9])\.([a-z0-9_]{2,30})\.(\d{1,2})\.(\d{1,2})$/i.exec(q.get('q') || ''), g = /^[a-z0-9]{2,20}\/[a-z0-9_]{2,40}$/i.exec(q.get('g') || '');
   var info = m && getCatInfo(m[2]);
   if (m && info && +m[3] >= 1 && +m[4] <= 10) {
     kind = 'quiz'; ch = { k: m[1] + '.' + m[2] + '.' + (+m[3]), s: +m[4] };
@@ -63,18 +65,41 @@
     to = '../games/' + g[0] + '.html';
   } else { $('h').textContent = 'Let’s play!'; document.querySelector('.note').textContent = 'Play free, no sign-in'; }
   $('score').hidden = !ch;
-  $('go').onclick = function () {
+  function play() {
     try {
       if (ch) sessionStorage.setItem('kq_ch', JSON.stringify(ch));
       if (kind && !getCachedAuth() && !getCachedGuest()) setCachedGuest(true);   // a new family plays as a guest: no sign-in page first
     } catch (e) {}
     location.href = to;
-  };
+  }
+  $('go').onclick = play;
+  $('web').onclick = function (e) { e.preventDefault(); play(); };
   window.__kqKind = kind;
+  /* 📱 Android phone, not in the app, and the admin switch "Friend challenge links open the Android app"
+     (config/app/share/appLink, on once app 1.0.21 is on Google Play): the big button opens the same
+     game in the app (kidsquiz://play/?…, MainActivity), or Google Play when the app is missing; the
+     Play link carries the game (kqc) so the app opens it after installing. "or play here" stays. */
+  var inApp = false; try { inApp = typeof Android !== 'undefined' && !!Android; } catch (e) {}
+  var qs = kind === 'quiz' ? 'q=' + encodeURIComponent(q.get('q')) : kind === 'game' ? 'g=' + encodeURIComponent(g[0]) + (/^\d{1,7}$/.test(q.get('s') || '') ? '&s=' + q.get('s') : '') : '';
+  if (inApp && q.get('app') === '1' && kind) { setTimeout(play, 300); return; }     // opened from a link or after installing: start the game
+  window.__kqAppLink = function (cfg) {
+    if (inApp || !kind || !/Android/i.test(navigator.userAgent) || !(cfg && cfg.share && cfg.share.appLink === true)) return;
+    var store = 'https://play.google.com/store/apps/details?id=com.mk.kidsquiz&referrer=' +
+      encodeURIComponent('utm_source=challenge&utm_medium=app_link&utm_campaign=' + kind + '&kqc=' + encodeURIComponent(qs));
+    var intent = 'intent://play/?' + qs + '#Intent;scheme=kidsquiz;package=com.mk.kidsquiz;S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+    $('go').innerHTML = '<span>📱</span> <span>Play in the app</span>';
+    $('go').onclick = function () {
+      try { if (ch) sessionStorage.setItem('kq_ch', JSON.stringify(ch)); KQEvents.log('challenge_app', 'challenge-open-app'); } catch (e) {}
+      location.href = intent;
+    };
+    $('web').hidden = false;
+    document.querySelector('.note').textContent = 'Free. No app yet? Google Play opens, then this game.';
+  };
 })();
 </script>
 <script>window.KQ_NO_WIDGET = true; window.KQ_NO_PLAYBAR = true;</script>
-<script src="../games/kq-leaderboard.js?v=02b51d6e"></script>
-<script>try { if (window.__kqKind) KQEvents.log('challenge_open', 'challenge-' + __kqKind); } catch (e) {}</script>
+<script src="../games/kq-leaderboard.js?v=2c62b68d"></script>
+<script>try { if (window.__kqKind) KQEvents.log('challenge_open', 'challenge-' + __kqKind); } catch (e) {}
+try { if (window.__kqAppLink && KQ.onConfig) KQ.onConfig(window.__kqAppLink); } catch (e) {}</script>
 </body>
 </html>

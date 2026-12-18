@@ -85,7 +85,7 @@
     parts.push('🎯 ' + r.quizzes + ' quizzes · 📖 ' + r.stories + ' stories' + (r.games != null ? ' · 🎮 ' + r.games + ' games' : '') + (r.playSec >= 60 ? ' · ⏱️ ' + fmtTime(r.playSec) : ''));
     if (v.strong) parts.push('⭐ Best at: ' + v.strong.name);
     if (v.weak) parts.push('💪 Practising: ' + v.weak.name);
-    parts.push('Free learning app for LKG to Class 9: ' + (window.KQ_LINKS ? KQ_LINKS.play : 'https://play.google.com/store/apps/details?id=com.mk.kidsquiz'));
+    parts.push('Free learning app for LKG to Class 10: ' + (window.KQ_LINKS ? KQ_LINKS.play : 'https://play.google.com/store/apps/details?id=com.mk.kidsquiz'));
     return parts.join('\n');
   }
   /** WhatsApp straight away (app: opens WhatsApp; web: wa.me). Called only inside the parent area. */

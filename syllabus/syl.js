@@ -90,6 +90,15 @@
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'मल्हार के पाठ · व्याकरण और लेखन', lang: 'hi-IN', f: 'data/c6-hindi.js?v=1515e28a' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer skills', f: 'data/c6-computer.js?v=088ea561' }
     ]
+,
+    7: [
+      { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Ganita Prakash topics (Parts 1 and 2)', f: 'data/c7-maths.js?v=cf293c15' },
+      { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'NCERT Curiosity topics', f: 'data/c7-science.js?v=442b32c6' },
+      { id: 'social', t: 'Social Science', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'NCERT Exploring Society: India and Beyond topics (Parts 1 and 2)', f: 'data/c7-social.js?v=79428277' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'Grammar and writing · Poorvi themes', f: 'data/c7-english.js?v=884c746d' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'मल्हार के पाठ · व्याकरण और लेखन', lang: 'hi-IN', f: 'data/c7-hindi.js?v=2091316a' },
+      { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer skills', f: 'data/c7-computer.js?v=37cc5ccc' }
+    ]
   };
   var books = {};
   function key(c, s) { return c + '/' + s; }

@@ -663,6 +663,7 @@
     reminder: { enabled: false, frequency: 'daily', time: '18:00', weekday: 0, title: 'Your daily mission is ready! 🚀', body: 'Play a quick quiz or game and keep your streak going ⭐' },
     offline: { enabled: false },
     share: { enabled: true },
+    promo: { enabled: false, emoji: '🎉', title: '', text: '', link: '', until: '', c1: '#f59e0b', c2: '#ec4899' },
     app: { hideLeaderboardFab: true },
     multi: { botWaitSec: 10 },
     ads: { banner: true, interstitial: true, everyN: 2, minGapSec: 60, quit: true, quitGapSec: 90, graceHours: 24 },
@@ -752,6 +753,15 @@
       h += '<div class="tool"><h3>📤 Sharing &amp; buttons</h3>' +
         chk('sShare', c.share.enabled, 'Show "Share my score" on game results', 'Makes a picture of the score and opens the share sheet (WhatsApp, Instagram…).') +
         chk('aFab', c.app.hideLeaderboardFab, 'Hide the floating 🏆 Leaderboard button inside the app', 'The app\'s own Rank tab and result buttons are used instead.') + '</div>';
+      const pr = c.promo || {};
+      h += '<div class="tool"><h3>📣 Promo banner (home page)</h3><p>A banner at the top of the home page, for news or a contest. Off unless ticked. A child can close it; it comes back when you save new text.</p>' +
+        chk('prOn', pr.enabled === true, 'Show the promo banner') +
+        '<div class="row" style="margin-top:6px">Emoji <input id="prEmo" value="' + esc(pr.emoji || '🎉') + '" maxlength="4" style="width:60px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit"> Colours <input type="color" id="prC1" value="' + esc(pr.c1 || '#f59e0b') + '"> <input type="color" id="prC2" value="' + esc(pr.c2 || '#ec4899') + '"></div>' +
+        '<div class="row" style="margin-top:8px">Title ' + txt('prTitle', pr.title || '', 'e.g. New: Class 7 is here!') + '</div>' +
+        '<div class="row" style="margin-top:8px">Text ' + txt('prText', pr.text || '', 'e.g. Quizzes and school books for Class 7') + '</div>' +
+        '<div class="row" style="margin-top:8px">Link ' + txt('prLink', pr.link || '', 'optional: quiz-home.html#…, multiplayer/index.html or https://…') + '</div>' +
+        '<div class="row" style="margin-top:8px">Last day <input type="date" id="prUntil" value="' + esc(pr.until || '') + '" style="padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit"> <span class="muted" style="font-size:13px">empty = until you switch it off</span></div>' +
+        '<p class="muted" style="font-size:13px;margin:8px 0 0">A page of this app opens straight away; an https:// page (for example a promo video) opens only after the grown-up question. Do not offer coins or gifts for sharing, inviting or rating (Google Play Families rules); a real-gift contest needs written rules and parents\' consent.</p></div>';
       h += '<div class="tool"><h3>👥 Multiplayer</h3><p>When a child taps Play and nobody else is looking for a match, the Computer joins after this wait.</p>' +
         '<div class="row" style="margin-top:6px">Computer joins after ' + num('mWait', (c.multi || {}).botWaitSec || 10, 3) + ' seconds</div>' +
         '<p class="muted" style="font-size:13px;margin:8px 0 0">3–120 s. Longer = more chance of a real opponent; shorter = less waiting. Used by all 24 multiplayer games.</p></div>';
@@ -796,6 +806,8 @@
             title: v('rTitle').value.trim() || CFG_DEFAULT.reminder.title, body: v('rBody').value.trim() || CFG_DEFAULT.reminder.body },
           offline: { enabled: v('oOff').checked },
           share: { enabled: v('sShare').checked },
+          promo: { enabled: v('prOn').checked, emoji: v('prEmo').value.trim() || '🎉', title: v('prTitle').value.trim(), text: v('prText').value.trim(), link: v('prLink').value.trim(), until: v('prUntil').value || '',
+            c1: v('prC1').value, c2: v('prC2').value, id: (v('prTitle').value.trim() + '|' + v('prText').value.trim() + '|' + v('prLink').value.trim()).slice(0, 200) },
           app: { hideLeaderboardFab: v('aFab').checked },
           multi: { botWaitSec: Math.min(120, n('mWait', 10, 3)) },
           update: { mandatory: v('upOn').checked, minVersionCode: n('upMin', 0, 0), message: v('upMsg').value.trim() || CFG_DEFAULT.update.message },
@@ -1205,7 +1217,7 @@
     ]
   };
   const pushTplOpts = (type) => '<option value="">✍️ Write my own</option>' + (PUSH_TPL[type] || []).map((t) => '<option value="' + esc(t[0]) + '">' + esc(t[1]) + '</option>').join('');
-  const PUSH_CLASSES = [['lkg', 'LKG'], ['ukg', 'UKG'], ['1', 'Class 1'], ['2', 'Class 2'], ['3', 'Class 3'], ['4', 'Class 4'], ['5', 'Class 5'], ['6', 'Class 6']];
+  const PUSH_CLASSES = [['lkg', 'LKG'], ['ukg', 'UKG'], ['1', 'Class 1'], ['2', 'Class 2'], ['3', 'Class 3'], ['4', 'Class 4'], ['5', 'Class 5'], ['6', 'Class 6'], ['7', 'Class 7']];
   const PUSH_LIKES = [['abc', 'ABC & Phonics'], ['maths', 'Numbers & Maths'], ['stories', 'Stories & Rhymes'], ['science', 'Science & Nature'], ['english', 'English & Words'], ['hindi', 'Hindi'], ['art', 'Drawing & Music'], ['brain', 'Puzzles']];
   const P = { api: (() => { try { return localStorage.getItem('kq_admin_api') || 'api.php'; } catch (e) { return 'api.php'; } })(), key: (() => { try { return sessionStorage.getItem('kq_admin_key') || ''; } catch (e) { return ''; } })(), status: null, log: null, draft: { type: 'news', title: '', body: '', link: '', aud: 'all', classes: [], like: 'abc' } };
   /* Sending: straight through api.php when this page is opened from the computer with the key

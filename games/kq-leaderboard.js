@@ -115,11 +115,11 @@
   // End-of-game animations (win / game over / lose) — on every page, even ones with their own sounds.
   if (!window.KQEnd) { loadScript(SELF_BASE + "kq-endfx.js?v=3b917a2e").catch(function () {}); }
   // ⚔️ Challenge a friend + sharing
-  if (!window.KQShare) { loadScript(SELF_BASE + "kq-share.js?v=366f3a71").catch(function () {}); }
+  if (!window.KQShare) { loadScript(SELF_BASE + "kq-share.js?v=30534447").catch(function () {}); }
   // Coins + achievements (switched on/off in the admin console)
   if (!window.KQCoins) { loadScript(SELF_BASE + "kq-coins.js?v=ad401c28").catch(function () {}); }
   // Fun zone: owl shop, daily gift, question of the day, learning path, leagues, weekly report
-  if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=e2f6c9af").catch(function () {}); }
+  if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=0c41e4fd").catch(function () {}); }
   // Explorer passport: the first visit to each place in the app collects a stamp (explore.js)
   if (!window.KQExplore) { loadScript(SELF_BASE + "../explore.js?v=6a1f669d").catch(function () {}); }
   // Festival events: visiting one of the season's picks ticks it (events.js)
@@ -828,7 +828,10 @@
   }
   // A finished quiz/game/paper/match ('complete') or leaving early ('quit').
   // finished quizzes / games / papers since the owl last spoke (guide-owl.js on home)
-  function countFinish() { try { localStorage.setItem("kq_owl_done", String((parseInt(localStorage.getItem("kq_owl_done"), 10) || 0) + 1)); } catch (e) {} funEarn(); setTimeout(function () { askNameHere("finish"); }, 1800); }
+  // Daily 10 (daily-goal.js): things finished today on this phone
+  function countToday() { try { var d = new Date().toDateString(), c = JSON.parse(localStorage.getItem("kq_d10") || "null"); if (!c || c.d !== d) c = { d: d, n: 0 }; c.n++; localStorage.setItem("kq_d10", JSON.stringify(c)); } catch (e) {} }
+  function todayDone() { try { var c = JSON.parse(localStorage.getItem("kq_d10") || "null"); return c && c.d === new Date().toDateString() ? +c.n || 0 : 0; } catch (e) { return 0; } }
+  function countFinish() { try { localStorage.setItem("kq_owl_done", String((parseInt(localStorage.getItem("kq_owl_done"), 10) || 0) + 1)); } catch (e) {} countToday(); funEarn(); setTimeout(function () { askNameHere("finish"); }, 1800); }
 
   /* A guest who has not given a name yet is asked on any page, not only home (which asks at
      once): at the first finished quiz / game / story (on the result screen, never during play),
@@ -1476,6 +1479,7 @@
     live: live,
     POINTS: POINTS,
     markStart: markStart,
+    todayDone: todayDone,
     todaySeconds: function () { try { var td = JSON.parse(localStorage.getItem("kq_today") || "null"); return td && td.day === new Date().toDateString() ? Math.round(td.ms / 1000) : 0; } catch (e) { return 0; } },
     open: open,
     openModal: openModal,

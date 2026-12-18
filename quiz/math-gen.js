@@ -173,6 +173,7 @@ function genMixedMath(level) {
     : level <= 5 ? ['+', '−', '×', '÷']
     : ['+', '−', '×', '÷', '×', '÷'];
   if (level === 6 && Math.random() < 0.5) { const q = genClass6(); q.options = shuffle(q.options); return q; }
+  if (level >= 7 && Math.random() < 0.5) { const q = genClass7(); q.options = shuffle(q.options); return q; }
   const op = pickRandom(ops);
   if (op === '+' || op === '−') return genAddSub(level);
   if (op === '×') return genMultiply(Math.max(1, level - 1));
@@ -240,8 +241,35 @@ function genClass6() {
   return { question: 'Share ' + ((a + b) * k) + ' sweets in the ratio ' + a + ' : ' + b + '. How many in the first share?', answer: a * k, options: buildNumericOptions(a * k, Math.max(3, a + 2)), size: 'small' };
 }
 
+/* Class 7 topics (NCERT Ganita Prakash, Parts 1 and 2): integers × ÷, expressions, equations, triangles, parallel lines, decimals, fractions, data, large numbers. */
+function genClass7() {   // retry until there are four different choices with the answer among them
+  for (let i = 0; i < 50; i++) { const q = genClass7Raw(), o = q.options.map(String); if (o.length === 4 && new Set(o).size === 4 && o.indexOf(String(q.answer)) >= 0) return q; }
+  return genClass6();
+}
+function genClass7Raw() {
+  const t = rand(0, 9), f = (x) => x < 0 ? '(' + x + ')' : String(x), uniq = (l) => l.filter((v, i, a) => a.indexOf(v) === i);
+  const gcd = (a, b) => b ? gcd(b, a % b) : a, fr = (n, d) => { const g = gcd(n, d); return d / g === 1 ? String(n / g) : (n / g) + '/' + (d / g); };
+  if (t === 0) { const a = rand(2, 12) * (rand(0, 1) ? 1 : -1), b = rand(2, 12) * (rand(0, 1) ? 1 : -1);
+    if (rand(0, 1)) return { question: f(a) + ' × ' + f(b) + ' = ?', answer: a * b, options: shuffle(uniq([a * b, -a * b, a + b, a * b + 1])).slice(0, 4), size: 'medium' };
+    return { question: f(a * b) + ' ÷ ' + f(b) + ' = ?', answer: a, options: shuffle(uniq([a, -a, a * b - b, b === a || b === -a ? a + 1 : b])).slice(0, 4), size: 'medium' }; }
+  if (t === 1) { const a = rand(2, 20), b = rand(2, 9), c = rand(2, 9), br = rand(0, 1), v = br ? (a + b) * c : a + b * c;
+    return { question: (br ? '(' + a + ' + ' + b + ') × ' + c : a + ' + ' + b + ' × ' + c) + ' = ?', answer: v, options: shuffle(uniq([v, br ? a + b * c : (a + b) * c, a + b + c, v + c])).slice(0, 4), size: 'medium' }; }
+  if (t === 2) { const x = rand(2, 15), a = rand(2, 9), b = rand(1, 20); return { question: 'Solve: ' + a + 'x + ' + b + ' = ' + (a * x + b) + '. x = ?', answer: x, options: buildNumericOptions(x, 4), size: 'small' }; }
+  if (t === 3) { const a = rand(25, 100), b = rand(20, 150 - a), v = 180 - a - b; return { question: 'Two angles of a triangle are ' + a + '° and ' + b + '°. The third angle = ?', answer: v + '°', options: shuffle(uniq([v, 180 - a, 360 - a - b, v + 10]).map((x) => x + '°')).slice(0, 4), size: 'small' }; }
+  if (t === 4) { const a = rand(30, 70), b = rand(30, 70); return { question: 'Exterior angle of a triangle when the two interior opposite angles are ' + a + '° and ' + b + '° = ?', answer: (a + b) + '°', options: shuffle(uniq([a + b, 180 - a - b, Math.abs(a - b) || 5, a + b + 10]).map((x) => x + '°')).slice(0, 4), size: 'small' }; }
+  if (t === 5) { const th = rand(40, 140); if (th === 90) return genClass7Raw(); return { question: 'Two parallel lines are cut by a transversal. One angle is ' + th + '°. The co-interior angle (same side, between the lines) = ?', answer: (180 - th) + '°', options: shuffle(uniq([180 - th, th, 360 - th, 190 - th]).map((x) => x + '°')).slice(0, 4), size: 'small' }; }
+  if (t === 6) { const h = rand(101, 9999), k = rand(1, 2), m = k === 1 ? 10 : 100, up = rand(0, 1), d = (n, dp) => (n / Math.pow(10, dp)).toFixed(Math.max(0, dp)).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+    const v = up ? d(h, 2 - k) : d(h, 2 + k); return { question: d(h, 2) + (up ? ' × ' : ' ÷ ') + m + ' = ?', answer: v, options: shuffle(uniq([v, d(h, up ? 3 - k : 1 + k), d(h, up ? 1 - k < 0 ? 0 : 1 - k : 3 + k), d(h, 2)])).slice(0, 4), size: 'small' }; }
+  if (t === 7) { const a = rand(1, 7), b = rand(a + 1, 9), c = rand(1, 7), dd = rand(c + 1, 9), v = fr(a * c, b * dd);
+    return { question: a + '/' + b + ' × ' + c + '/' + dd + ' = ? (simplest form)', answer: v, options: shuffle(uniq([v, (a + c) + '/' + (b + dd), fr(a * dd, b * c), fr(a * c + 1, b * dd)])).slice(0, 4), size: 'small' }; }
+  if (t === 8) { const n = rand(3, 5), m = rand(5, 30), l = []; for (let i = 0; i < n - 1; i++) l.push(m + rand(-6, 6)); l.push(m * n - l.reduce((x, y) => x + y, 0)); if (l[n - 1] < 1) return genClass7Raw();
+    return { question: 'Mean (average) of ' + shuffle(l).join(', ') + ' = ?', answer: m, options: buildNumericOptions(m, 3), size: 'small' }; }
+  const n = rand(2, 99), cr = rand(0, 1); return { question: n + (cr ? ' crore = how many lakh?' : ' lakh = how many thousand?'), answer: n * 100, options: shuffle(uniq([n * 100, n * 10, n * 1000, n * 100 + 10])).slice(0, 4), size: 'small' };
+}
+
 function genReasoning(level) {
   if (level === 6 && Math.random() < 0.7) { const q = genClass6(); q.options = shuffle(q.options); return q; }
+  if (level >= 7 && Math.random() < 0.7) { const q = genClass7(); q.options = shuffle(q.options); return q; }
   const types = level >= 6 ? ['compare', 'missing', 'word', 'ratio'] : ['compare', 'missing', 'word'];
   const type = pickRandom(types);
   if (type === 'compare') {

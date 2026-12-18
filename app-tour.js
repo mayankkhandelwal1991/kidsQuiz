@@ -3,7 +3,7 @@
    phone after the first-day questions (onboard.js). Ollie flies to each real
    button on the screen (it lights up), says the line out loud (unless the sound
    is off), and the child can go Back / Next / Skip. 14 short stops:
-     hello · festival season (when one is on) · today's plan · try something new · maths games · quiz · stories ·
+     hello · festival season (when one is on) · Daily 10 · challenge a friend · today's plan · try something new · maths games · quiz · stories ·
      learning games · skills · leaderboard · More (Fun zone) · switch child ·
      Student / Teacher mode · For parents · finish (Tour guide stamp + coins)
    A stop whose button is not on the screen is left out.
@@ -24,12 +24,14 @@
   var STEPS = [
     { ic: '1f989', t: 'Hi {name}! I’m Ollie 🦉', s: 'Welcome to Kids Quiz! Let me show you around. It only takes a minute.', mood: 'wave' },
     { sel: '#hmFestT,#hmEvent .kqev', ic: '1f389', t: 'Festival fun', s: 'In festival seasons, a festival card with five special games appears here. Play all five to win a badge and coins!' },
+    { sel: '#kqD10 .kqd-dots,#kqD10', ic: '1f51f', t: 'Daily 10', s: 'Finish 10 things every day: quizzes, games, stories or activities. Play 10 minutes too!' },
+    { sel: '#kqD10 .kqd-fr', ic: '2694', t: 'Challenge a friend', s: 'After a quiz or game, challenge a friend to beat your score. Or play a friend online right now!' },
     { sel: '.hm-tile.t-quiz', ic: '1f3af', t: 'Quiz', s: 'Questions for your class in 20 subjects. Wrong answers go to Fix my mistakes, so you can try again.' },
     { sel: '.hm-tile.t-olym', ic: '1f3c5', t: 'Olympiad', s: 'Olympiad practice papers for your class. Finish a paper and see your marks.' },
     { sel: '.hm-tile.t-games', ic: '1f3ae', t: 'Games', s: 'Maths games, brain puzzles, word games and skills. Learn while you play!' },
     { sel: '.hm-tile.t-story', ic: '1f4d6', t: 'Stories & Rhymes', s: 'Picture stories that are read out loud, and rhymes to sing along.' },
     { sel: '.hm-tile.t-school', ic: '1f392', t: 'My School', s: 'Your school books, the Maths Lab and Olympiad practice papers for your class.' },
-    { sel: '.hm-tile.t-multi', ic: '1f465', t: 'Play with Friends', s: 'Play a friend online, or the Computer.' },
+    { sel: '.hm-tile.t-multi', ic: '1f465', t: 'Play with Friends', s: 'Play a friend online, or the Computer. Lots of games to pick from!' },
     { sel: '.hm-tile.t-fun', ic: '1f381', t: 'Fun Corner', s: 'Your learning pet, the sticker album, and a lucky wheel to spin.' },
     { sel: '#skStarsBtn,.sk-nav', ic: '2b50', t: 'My stars', s: 'See your scores, the top players and your badges.' },
     { sel: '#hmMe,#pfAvatar', ic: '1f46a', t: 'Brother or sister?', s: 'Grown-ups: tap the picture to switch child or add a child. Each child keeps their own class and stars.', grown: true },

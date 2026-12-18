@@ -128,19 +128,35 @@
     gate(function () { ev('challenge_sent', 'challenge-game'); send(text, pic); });
   }
   function app(where) {
-    send('🎮 Kids Quiz: free quizzes, games, stories and rhymes for LKG to Class 5.\n\n' + appLink('app', where || 'home'), null);
+    send('🎮 Kids Quiz: free quizzes, games, stories and rhymes for LKG to Class 7.\n\n' + appLink('app', where || 'home'), null);
   }
 
   /* ---- the friend's side ---- */
   function friend(k) { try { var c = JSON.parse(sessionStorage.getItem(KEY) || 'null'); return c && c.k === k && typeof c.s === 'number' ? c.s : null; } catch (e) { return null; } }
   function playUrl(code) { return 'https://play.google.com/store/apps/details?id=com.mk.kidsquiz&referrer=' + encodeURIComponent('utm_source=challenge&utm_medium=link&utm_campaign=' + code); }
+  /* Coins for PLAYING a friend's challenge (never for sending one): once per challenge in this
+     tab, at most 3 a day (w.chd in the wallet), and only when the admin has coins on. */
+  var PLAY_COINS = 15;
+  function playCoins() {
+    try {
+      var c = JSON.parse(sessionStorage.getItem(KEY) || 'null'), C = window.KQCoins;
+      if (!c || c.paid || !C || !C.enabled() || !C.tx || localStorage.getItem('kq_role') === 'teacher') return 0;
+      var w = C.wallet ? C.wallet() : null, d = new Date().toDateString(), n = w && w.chd && w.chd.d === d ? +w.chd.n || 0 : 0;
+      if (!w || n >= 3) return 0;
+      c.paid = 1; sessionStorage.setItem(KEY, JSON.stringify(c));
+      C.tx(PLAY_COINS, 'Played a friend’s challenge', function (x) { x.chd = { d: d, n: n + 1 }; });
+      return PLAY_COINS;
+    } catch (e) { return 0; }
+  }
   function versus(k, mine) {
     var f = friend(k); if (f == null) return '';
     var win = mine > f, tie = mine === f;
     ev('challenge_done', win ? 'challenge-won' : tie ? 'challenge-tie' : 'challenge-lost');
+    var paid = playCoins();
     var box = function (l, n, hot) { return '<span style="flex:1;border-radius:18px;padding:8px 6px;background:' + (hot ? '#dcfce7;color:#166534' : '#f1f0fb;color:#4b5563') + '"><small style="display:block;font-size:14px;font-weight:800">' + l + '</small><b style="font-size:34px;line-height:1.1">' + n + '</b></span>'; };
     return '<div class="kq-vs" style="background:#fff;color:#1e1b4b;border:3px solid #fbbf24;border-radius:24px;padding:12px;margin:10px 0;text-align:center;font-family:\'Baloo 2\',system-ui,sans-serif">' +
       '<div style="font-size:21px;font-weight:800;margin-bottom:8px"><span>' + (win ? '🏆 ' : tie ? '🤝 ' : '💪 ') + '</span><span>' + (win ? 'You beat your friend!' : tie ? 'It is a tie!' : 'So close! Try again!') + '</span></div>' +
+      (paid ? '<div style="font-size:16px;font-weight:800;color:#92400e;margin:-2px 0 8px">🪙 +' + paid + ' <span>for playing your friend’s challenge</span></div>' : '') +
       '<div style="display:flex;gap:8px;align-items:center">' + box('<span>You</span>', mine, win || tie) + '<span style="font-size:24px">⚔️</span>' + box('<span>Your friend</span>', f, !win) + '</div>' +
       (inApp() ? '' : '<a href="' + playUrl('result') + '" target="_blank" rel="noopener" onclick="try{KQEvents.log(\'challenge_app\')}catch(e){}" style="display:block;margin-top:10px;background:#22c55e;color:#052e12;text-decoration:none;border-radius:18px;padding:12px;font-size:18px;font-weight:800"><span>📲 </span><span>Get the free app</span></a>') + '</div>';
   }

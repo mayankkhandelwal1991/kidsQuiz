@@ -18,11 +18,11 @@
    ============================================================ */
 (function () {
   'use strict';
-  var LV = [0, -1, 1, 2, 3, 4, 5, 6];
+  var LV = [0, -1, 1, 2, 3, 4, 5, 6, 7];
   var CLASSES = [
     { icon: '🐣', name: 'LKG', value: 0 }, { icon: '🐥', name: 'UKG', value: -1 },
     { icon: '🌱', name: 'Class 1', value: 1 }, { icon: '🌿', name: 'Class 2', value: 2 }, { icon: '🌳', name: 'Class 3', value: 3 },
-    { icon: '🚀', name: 'Class 4', value: 4 }, { icon: '🏆', name: 'Class 5', value: 5 }, { icon: '🎓', name: 'Class 6', value: 6 }
+    { icon: '🚀', name: 'Class 4', value: 4 }, { icon: '🏆', name: 'Class 5', value: 5 }, { icon: '🎓', name: 'Class 6', value: 6 }, { icon: '🧭', name: 'Class 7', value: 7 }
   ];
   var DIFFS = [{ icon: '🟢', name: 'Easy', value: 0 }, { icon: '🟡', name: 'Medium', value: 1 }, { icon: '🔴', name: 'Hard', value: 2 }];
 

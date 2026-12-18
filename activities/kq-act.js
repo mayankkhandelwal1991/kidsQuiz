@@ -11,14 +11,14 @@
   if (window.KQA) return;
   // 🎨 Sticker look for every activity page (sticker.js loads sticker.css and the Fredoka font)
   try { if (!window.Sticker && !document.querySelector('script[src*="sticker.js"]')) { var stk = document.createElement('script'); stk.src = (document.currentScript ? document.currentScript.src.replace(/activities\/kq-act\.js[^/]*$/, '') : '../') + 'sticker.js?v=e7ba285d'; document.head.appendChild(stk); } } catch (e) {}
-  var LEVELS = [0, -1, 1, 2, 3, 4, 5];
+  var LEVELS = [0, -1, 1, 2, 3, 4, 5, 6, 7];
   function lsJ(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function setJ(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var cur = (function () { var l = parseInt(localStorage.getItem('kq_last_class'), 10); return LEVELS.indexOf(l) >= 0 ? l : 1; })();
   function level() { return cur; }
   function setLevel(l) { cur = +l; }
-  function rank(l) { l = l == null ? cur : +l; return l === 0 ? 0 : l === -1 ? 1 : l + 1; }
+  function rank(l) { l = l == null ? cur : +l; return l === 0 ? 0 : l === -1 ? 1 : Math.min(6, l + 1); }
   function label(l) { l = +l; return l === 0 ? 'LKG' : l === -1 ? 'UKG' : 'Class ' + l; }
   function say(t, o) { try { if (typeof speak === 'function') speak(t, Object.assign({ raw: true, rate: 0.92, pitch: 1.15 }, o || {})); } catch (e) {} }
   function stopSay() { try { speechSynthesis.cancel(); } catch (e) {} }

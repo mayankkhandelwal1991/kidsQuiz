@@ -28,7 +28,7 @@
     { id: 'art', ic: '1f3a8', t: 'Drawing & Music' },
     { id: 'brain', ic: '1f9e9', t: 'Puzzles & Brain games' }
   ];
-  var CLASSES = [[0, 'LKG'], [-1, 'UKG'], [1, 'Class 1'], [2, 'Class 2'], [3, 'Class 3'], [4, 'Class 4'], [5, 'Class 5'], [6, 'Class 6']];
+  var CLASSES = [[0, 'LKG'], [-1, 'UKG'], [1, 'Class 1'], [2, 'Class 2'], [3, 'Class 3'], [4, 'Class 4'], [5, 'Class 5'], [6, 'Class 6'], [7, 'Class 7']];
   function get() { try { var v = JSON.parse(localStorage.getItem(KEY)); return v && typeof v === 'object' ? v : null; } catch (e) { return null; } }
   function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
   function say(t) { try { if (typeof speak === 'function') speak(t, { raw: true, rate: 0.92, pitch: 1.2 }); } catch (e) {} }

@@ -195,7 +195,7 @@
 <div class="wrap" id="app"></div>
 
 <script src="../parent-gate.js?v=168e286d"></script>
-<script src="../quiz-shared.js?v=ceb02586"></script>
+<script src="../quiz-shared.js?v=8801520d"></script>
 <style>@media (max-width:420px){.bar:has(#find){gap:6px}.bar:has(#find) h1{font-size:22px!important}.bar:has(#find) h1 img{width:24px;height:24px}}</style>
 <script src="../search.js?v=04241fa2" defer></script>
 <script src="../role.js?v=18748a5e"></script>
@@ -248,7 +248,7 @@ window.KQFX_NO_MUTE = true;
   const lsGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const muted = () => { try { return localStorage.getItem('kq_muted') === '1'; } catch (e) { return false; } };
-  function myLevel() { let l = null; try { l = parseInt(localStorage.getItem('kq_last_class'), 10); } catch (e) {} return LEVELS.indexOf(l) >= 0 ? l : 0; }
+  function myLevel() { let l = null; try { l = parseInt(localStorage.getItem('kq_last_class'), 10); } catch (e) {} if (l > 5) l = 5; return LEVELS.indexOf(l) >= 0 ? l : 0; }
   function tap() { try { if (window.KQFX && KQFX.play) KQFX.play('tap'); } catch (e) {} }
 
   /* ---------- speech: one sentence at a time so it can be highlighted ---------- */
@@ -822,7 +822,7 @@ window.KQFX_NO_MUTE = true;
   load().then(route).catch(() => { $app.innerHTML = '<div class="soon" style="margin-top:40px">' + emo('📡', 40) + '<br>Stories could not load. Check the internet and try again.</div>'; });
 })();
 </script>
-<script src="../games/kq-leaderboard.js?v=43de0277"></script>
+<script src="../games/kq-leaderboard.js?v=79d37d47"></script>
 <script src="../web-ads.js?v=c2420f14"></script>
 </body>
 </html>

@@ -135,6 +135,41 @@ SYL.course({ cls: 10, id: 'computer', ch: [
 "Track changes",
 "Templates",
 "Styles"
+],
+[
+"Why should you use Heading styles in a long report?",
+"They make the table of contents automatic and keep format consistent",
+"They add colour only",
+"They make the file smaller",
+"They print faster"
+],
+[
+"Which feature shows every change a reviewer made?",
+"Track changes",
+"Mail merge",
+"Find",
+"Zoom"
+],
+[
+"A ready-made letterhead you can reuse is a?",
+"Template",
+"Table",
+"Style",
+"Macro"
+],
+[
+"What are the two files needed for mail merge?",
+"Main document and data source",
+"Image and video",
+"Two templates",
+"PDF and Word"
+],
+[
+"Text wrapping decides how text?",
+"Flows around a picture",
+"Is spell-checked",
+"Is saved",
+"Is printed"
 ]
 ],
 "s": {
@@ -320,6 +355,41 @@ SYL.course({ cls: 10, id: 'computer', ch: [
 "60",
 "30",
 "10"
+],
+[
+"In =B2*$C$1, what does $C$1 mean?",
+"An absolute reference that does not change when copied",
+"A currency value",
+"An error",
+"A relative reference"
+],
+[
+"Which function counts cells that meet a condition?",
+"COUNTIF",
+"SUM",
+"MAX",
+"ROUND"
+],
+[
+"Goal Seek is used to?",
+"Find the input value needed for a target result",
+"Draw charts",
+"Sort data",
+"Print sheets"
+],
+[
+"Which chart is best to show parts of a whole?",
+"Pie chart",
+"Line chart",
+"Scatter chart",
+"Bar chart only"
+],
+[
+"=IF(A1>=33,\"Pass\",\"Fail\") with A1 = 40 gives?",
+"Pass",
+"Fail",
+"40",
+"Error"
 ]
 ],
 "s": {
@@ -504,6 +574,41 @@ SYL.course({ cls: 10, id: 'computer', ch: [
 "SELECT marks > 90;",
 "DELETE FROM students WHERE marks > 90;",
 "INSERT students 90;"
+],
+[
+"A field that uniquely identifies each record is the?",
+"Primary key",
+"Foreign key",
+"Form",
+"Report"
+],
+[
+"Which SQL word adds a new row?",
+"INSERT",
+"SELECT",
+"DROP",
+"ORDER"
+],
+[
+"“SELECT name FROM students ORDER BY marks DESC;” lists names?",
+"From highest marks to lowest",
+"From lowest to highest",
+"Alphabetically",
+"Randomly"
+],
+[
+"In a database table, a row is also called a?",
+"Record",
+"Field",
+"Query",
+"Key"
+],
+[
+"Why use a database instead of many spreadsheets?",
+"It avoids repeated data and finds information quickly",
+"It looks nicer",
+"It needs no computer",
+"It cannot be shared"
 ]
 ],
 "s": {
@@ -688,6 +793,41 @@ SYL.course({ cls: 10, id: 'computer', ch: [
 "Click quickly",
 "Share the OTP",
 "Forward to friends"
+],
+[
+"Which is a strong password?",
+"T!ger#2026rIver",
+"password",
+"123456",
+"myname"
+],
+[
+"Phishing is?",
+"Fake messages that trick you into sharing details",
+"A fishing game",
+"A safe login",
+"An antivirus"
+],
+[
+"Good posture at the computer includes?",
+"Screen at eye level and feet flat on the floor",
+"Lying in bed",
+"Screen very close",
+"Bending the neck down"
+],
+[
+"Netiquette means?",
+"Polite and responsible behaviour online",
+"Fast internet",
+"A browser",
+"A type of virus"
+],
+[
+"Two-factor authentication adds?",
+"A second check, such as an OTP, after the password",
+"A second password only",
+"A faster login",
+"No security"
 ]
 ],
 "s": {
@@ -879,6 +1019,41 @@ SYL.course({ cls: 10, id: 'computer', ch: [
 "\"yt\"",
 "\"pyt\"",
 "\"ho\""
+],
+[
+"len(\"India\") gives?",
+"5",
+"4",
+"6",
+"\"India\""
+],
+[
+"What does nums.append(7) do?",
+"Adds 7 to the end of the list",
+"Removes 7",
+"Sorts the list",
+"Makes a new list"
+],
+[
+"marks = {\"Asha\": 90}. What is marks[\"Asha\"]?",
+"90",
+"\"Asha\"",
+"Error",
+"None"
+],
+[
+"Which of these cannot be changed after it is made?",
+"Tuple",
+"List",
+"Dictionary",
+"Set"
+],
+[
+"\"Hello\".upper() gives?",
+"\"HELLO\"",
+"\"hello\"",
+"\"Hello\"",
+"Error"
 ]
 ],
 "s": {
@@ -1064,6 +1239,41 @@ SYL.course({ cls: 10, id: 'computer', ch: [
 "Students’ favourite colours",
 "Teachers’ names",
 "Bus numbers"
+],
+[
+"What is the first stage of the AI project cycle?",
+"Problem scoping",
+"Evaluation",
+"Modelling",
+"Deployment"
+],
+[
+"Mean of 4, 6, 8 is?",
+"6",
+"18",
+"8",
+"4"
+],
+[
+"Which Python library is used for tables of data?",
+"Pandas",
+"Turtle",
+"Tkinter",
+"Pygame"
+],
+[
+"Data collected by surveys you run yourself is?",
+"Primary data",
+"Secondary data",
+"Fake data",
+"Big data only"
+],
+[
+"Why is clean, correct data important for AI?",
+"Wrong data gives wrong predictions",
+"It is not important",
+"It makes code longer",
+"AI fixes it alone"
 ]
 ],
 "s": {
@@ -1249,6 +1459,41 @@ SYL.course({ cls: 10, id: 'computer', ch: [
 "Spell check",
 "A calculator",
 "Sending e-mail"
+],
+[
+"A colour pixel is usually stored as values of?",
+"Red, Green and Blue",
+"Black and White only",
+"Cyan only",
+"Sound"
+],
+[
+"Finding where objects are in a picture is called?",
+"Object detection",
+"Spell check",
+"Translation",
+"Sorting"
+],
+[
+"Pixel values in a grayscale image range from?",
+"0 to 255",
+"0 to 10",
+"1 to 100",
+"−1 to 1"
+],
+[
+"Which is a use of computer vision in phones?",
+"Face unlock",
+"Calculator",
+"Alarm",
+"Torch"
+],
+[
+"Why does a CV model need many labelled images?",
+"To learn patterns that tell objects apart",
+"To fill memory",
+"To look good",
+"It does not need any"
 ]
 ],
 "s": {
@@ -1433,6 +1678,41 @@ SYL.course({ cls: 10, id: 'computer', ch: [
 "Detecting faces",
 "Predicting rainfall from numbers",
 "Sorting marks"
+],
+[
+"Breaking text into words is called?",
+"Tokenisation",
+"Stemming",
+"Compiling",
+"Pixelation"
+],
+[
+"Removing common words like “is”, “the” is called removing?",
+"Stopwords",
+"Tokens",
+"Pixels",
+"Labels"
+],
+[
+"Bag of Words counts?",
+"How often each word appears",
+"Word meanings",
+"Letters only",
+"Grammar mistakes"
+],
+[
+"Which is a chatbot example?",
+"A help assistant on a website that answers questions",
+"A printer",
+"A spreadsheet",
+"A camera"
+],
+[
+"Stemming changes “playing” to?",
+"play",
+"player",
+"played",
+"plays"
 ]
 ],
 "s": {
@@ -1623,6 +1903,41 @@ SYL.course({ cls: 10, id: 'computer', ch: [
 "0.25",
 "0.30",
 "1.0"
+],
+[
+"Recall = TP ÷ (TP + FN). If TP = 45 and FN = 5, recall is?",
+"0.9",
+"0.45",
+"0.5",
+"0.1"
+],
+[
+"A model says a healthy person is ill. This is a?",
+"False positive",
+"True positive",
+"False negative",
+"True negative"
+],
+[
+"Why can accuracy be misleading?",
+"When one class is much bigger than the other",
+"It is always wrong",
+"It ignores TP",
+"It is a percentage"
+],
+[
+"F1 score combines?",
+"Precision and recall",
+"Accuracy and speed",
+"TP and TN only",
+"Data and code"
+],
+[
+"For detecting a serious disease, which matters most?",
+"High recall — missing a sick person is costly",
+"Low accuracy",
+"Only speed",
+"Low precision only"
 ]
 ],
 "s": {

@@ -134,6 +134,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "Unite Italy",
 "Start the French Revolution",
 "Free Greece"
+],
+[
+"Frédéric Sorrieu’s 1848 prints showed a dream of?",
+"A world of democratic and social republics",
+"One empire ruling Europe",
+"The end of all nations",
+"A return of kings"
+],
+[
+"Why did the Treaty of Vienna (1815) anger liberals?",
+"It brought back the old monarchies",
+"It gave everyone the vote",
+"It ended Napoleon’s code everywhere fairly",
+"It united Italy"
+],
+[
+"Who said “When France sneezes, the rest of Europe catches cold”?",
+"Metternich",
+"Bismarck",
+"Napoleon",
+"Mazzini"
+],
+[
+"Romanticism built national feeling through?",
+"Folk songs, poems and stories",
+"Railways",
+"Taxes",
+"Army drills only"
+],
+[
+"Germany was united in 1871 under the leadership of?",
+"Prussia and Otto von Bismarck",
+"Austria",
+"France",
+"Italy"
+],
+[
+"Female figures like Marianne and Germania stood for?",
+"The nation",
+"A queen",
+"A goddess of war only",
+"The church"
 ]
 ],
 "o": [
@@ -297,6 +339,55 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "Salt was expensive gold",
 "The British did not use salt",
 "Salt was banned in India"
+],
+[
+"Why did Indians oppose the Rowlatt Act?",
+"It allowed detention without trial",
+"It lowered taxes",
+"It gave Indians more seats",
+"It ended salt tax"
+],
+[
+"Why did Gandhiji choose salt for the 1930 movement?",
+"Salt was used by rich and poor alike, and the tax hurt everyone",
+"Salt was a luxury",
+"The British loved salt",
+"Salt was rare"
+],
+[
+"Why did the Non-Cooperation Movement slow down in cities?",
+"Khadi was costlier and Indian institutions were few",
+"People were rich",
+"The British gave freedom",
+"Gandhiji was abroad"
+],
+[
+"Plantation workers in Assam took “Swaraj” to mean?",
+"Freedom to move and return to their villages",
+"Owning the gardens",
+"Joining the army",
+"Higher taxes"
+],
+[
+"Alluri Sitarama Raju led a struggle in the?",
+"Gudem Hills of Andhra Pradesh",
+"Champaran",
+"Bardoli",
+"Kheda"
+],
+[
+"Why was the Simon Commission greeted with “Go back Simon”?",
+"It had no Indian member",
+"It brought freedom",
+"It was led by Gandhiji",
+"It lowered taxes"
+],
+[
+"Who led the Dalits and demanded separate electorates?",
+"Dr B. R. Ambedkar",
+"Jinnah",
+"Nehru",
+"Tilak"
 ]
 ],
 "o": [
@@ -459,6 +550,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "Better weather",
 "Local invitation",
 "Railways"
+],
+[
+"Which food travelled from America to Europe after Columbus?",
+"Potatoes",
+"Noodles",
+"Spaghetti from China",
+"Tea"
+],
+[
+"Why did the Irish Potato Famine (1845–49) happen?",
+"A disease destroyed the potato crop",
+"A war closed the ports",
+"Too much rain flooded wheat",
+"Potatoes were banned"
+],
+[
+"Rinderpest changed African lives because it?",
+"Killed most cattle, forcing people into wage work",
+"Made farming easier",
+"Brought rain",
+"Ended colonial rule"
+],
+[
+"Why were Indian indentured workers called “coolies” working under contracts?",
+"They signed to work for a fixed time on plantations abroad",
+"They were soldiers",
+"They were traders",
+"They were students"
+],
+[
+"The Great Depression began in?",
+"1929",
+"1914",
+"1945",
+"1857"
+],
+[
+"Why did the Bretton Woods system set up the IMF and World Bank?",
+"To keep world trade and money stable after the war",
+"To start a new war",
+"To rule colonies",
+"To end all trade"
 ]
 ],
 "o": [
@@ -623,6 +756,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "Machines were banned",
 "Workers refused to work",
 "Steam was free"
+],
+[
+"Before factories, merchants gave work to villagers at home. This is?",
+"Proto-industrialisation",
+"Globalisation",
+"Mass production",
+"Fordism"
+],
+[
+"Why did some industrialists in Victorian Britain prefer hand labour?",
+"Labour was cheap and plentiful",
+"Machines were banned",
+"Workers were few",
+"Hand goods were cheaper to ship"
+],
+[
+"Who were “gomasthas”?",
+"Paid servants of the East India Company who supervised weavers",
+"Weavers’ leaders",
+"Factory owners",
+"Bankers"
+],
+[
+"The first cotton mill in Bombay came up in?",
+"1854",
+"1757",
+"1947",
+"1900"
+],
+[
+"Why did Manchester goods flood India in the 19th century?",
+"Machine-made cloth was cheaper",
+"Indians stopped weaving by law",
+"Indian cloth was banned abroad only",
+"They were free"
+],
+[
+"Advertisements and calendars helped create markets by?",
+"Making products look desirable and Indian",
+"Lowering factory pay",
+"Banning foreign goods",
+"Printing money"
 ]
 ],
 "s": {
@@ -807,6 +982,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "It stopped people reading",
 "It was only for kings",
 "It banned debates"
+],
+[
+"The earliest kind of print technology was developed in?",
+"China, Japan and Korea",
+"England",
+"India",
+"Egypt"
+],
+[
+"The first book Gutenberg printed was the?",
+"Bible",
+"Ramayana",
+"Quran",
+"Diamond Sutra"
+],
+[
+"Why did the Vernacular Press Act (1878) worry Indians?",
+"It let the government censor Indian-language papers",
+"It made papers free",
+"It printed books for children",
+"It closed English papers"
+],
+[
+"Print helped reformers in India by?",
+"Spreading debates and new ideas widely",
+"Stopping all debate",
+"Making books rare",
+"Only printing novels"
+],
+[
+"Who wrote “Gulamgiri” about the injustice of caste?",
+"Jyotiba Phule",
+"Raja Ram Mohan Roy",
+"Tilak",
+"Tagore"
+],
+[
+"Why were some people afraid of printed books in early Europe?",
+"They feared rebellious and irreligious ideas would spread",
+"Books were heavy",
+"Ink was poisonous",
+"Paper was rare"
 ]
 ],
 "o": [
@@ -969,6 +1186,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "Overgrazing",
 "Cutting trees",
 "Mining"
+],
+[
+"Which soil is formed by rivers and is very fertile?",
+"Alluvial soil",
+"Laterite soil",
+"Desert soil",
+"Mountain soil"
+],
+[
+"Why did the Earth Summit (1992) matter?",
+"Nations agreed to work for sustainable development",
+"It ended all mining",
+"It made a new country",
+"It started a war"
+],
+[
+"Resources that we will need in future but are not used now are?",
+"Reserves (stock)",
+"Wasted",
+"Abiotic only",
+"Ruined"
+],
+[
+"Gullies and ravines in the Chambal basin are a result of?",
+"Soil erosion by running water",
+"Volcanoes",
+"Too many trees",
+"Snowfall"
+],
+[
+"Why is resource planning needed in India?",
+"Resources are unevenly spread across regions",
+"All states have the same resources",
+"We have unlimited resources",
+"It is a hobby"
+],
+[
+"Planting rows of trees to break the wind is called?",
+"Shelter belts",
+"Strip cropping",
+"Contour ploughing",
+"Terracing"
 ]
 ],
 "s": {
@@ -1151,6 +1410,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "Tigers were too many",
 "To sell tigers",
 "To build zoos"
+],
+[
+"Which category of species is in danger of becoming extinct?",
+"Endangered",
+"Normal",
+"Abundant",
+"Unknown only"
+],
+[
+"Why are forests important to tribal communities?",
+"They give food, fuel, medicine and a home",
+"They are only for tourists",
+"They have no use",
+"They are fenced off"
+],
+[
+"Joint Forest Management started in?",
+"Odisha (1988)",
+"Punjab",
+"Goa",
+"Kerala in 2010"
+],
+[
+"The Bishnois of Rajasthan are known for protecting?",
+"Blackbuck, chinkara and trees",
+"Tigers only",
+"Rivers",
+"Coral reefs"
+],
+[
+"Which is a reserved forest?",
+"Forest most protected for conserving timber and wildlife",
+"Any garden",
+"A city park",
+"Farmland"
+],
+[
+"The Indian Wildlife (Protection) Act was passed in?",
+"1972",
+"1947",
+"1990",
+"2005"
 ]
 ],
 "s": {
@@ -1334,6 +1635,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "Wash cars daily with a hose",
 "Leave taps dripping",
 "Water plants at noon"
+],
+[
+"Why is water scarce in places with plenty of rain?",
+"Over-use, pollution and unequal access",
+"Rain is salty",
+"Rivers flow backwards",
+"Too many dams always"
+],
+[
+"Who called dams the “temples of modern India”?",
+"Jawaharlal Nehru",
+"Mahatma Gandhi",
+"Sardar Patel",
+"Indira Gandhi"
+],
+[
+"Why are big dams criticised?",
+"They displace people and change rivers and ecosystems",
+"They make no electricity",
+"They are too small",
+"They cost nothing"
+],
+[
+"“Guls” and “kuls” are water channels used in?",
+"The Western Himalayas",
+"Kerala",
+"Rajasthan desert",
+"Odisha coast"
+],
+[
+"Which state made rooftop rainwater harvesting compulsory for all houses?",
+"Tamil Nadu",
+"Punjab",
+"Bihar",
+"Sikkim"
+],
+[
+"The Krishna–Godavari dispute is about?",
+"Sharing river water between states",
+"Fishing rights at sea",
+"Building a port",
+"Tea gardens"
 ]
 ],
 "s": {
@@ -1512,6 +1855,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "It raises taxes",
 "It bans crops",
 "It fixes rainfall"
+],
+[
+"Which crop is called the “golden fibre”?",
+"Jute",
+"Cotton",
+"Silk",
+"Wool"
+],
+[
+"Assam and Darjeeling are famous for which plantation crop?",
+"Tea",
+"Cocoa",
+"Rubber",
+"Dates"
+],
+[
+"Why is rice grown mainly in areas with over 100 cm rain?",
+"It needs high temperature and a lot of water",
+"It hates water",
+"It needs snow",
+"It grows only in deserts"
+],
+[
+"Wheat is mainly a crop of?",
+"Rabi season in the north and north-west",
+"Kharif in Kerala",
+"Zaid in deserts",
+"Summer in hills"
+],
+[
+"Bhoodan–Gramdan was started by?",
+"Vinoba Bhave",
+"Gandhiji",
+"Nehru",
+"Ambedkar"
+],
+[
+"Why do farmers grow millets in dry areas?",
+"Millets need little water and grow in poor soil",
+"Millets need floods",
+"Millets are only for export",
+"Millets grow in snow"
 ]
 ],
 "s": {
@@ -1704,6 +2089,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "They pollute more",
 "They run out soon",
 "They are only for night"
+],
+[
+"Which is the best quality iron ore?",
+"Magnetite",
+"Bauxite",
+"Mica",
+"Limestone"
+],
+[
+"Why are minerals called non-renewable?",
+"They take millions of years to form",
+"They grow back yearly",
+"They are made in factories",
+"They come from plants each season"
+],
+[
+"Which is India’s largest lignite coal field?",
+"Neyveli (Tamil Nadu)",
+"Jharia",
+"Raniganj",
+"Singrauli"
+],
+[
+"Biogas plants in villages give fuel and also?",
+"Better manure",
+"Petrol",
+"Coal",
+"Plastic"
+],
+[
+"Why should we save energy?",
+"Most energy comes from limited fossil fuels",
+"Energy is unlimited",
+"It is a rule only",
+"Saving energy pollutes"
+],
+[
+"The Kudankulam plant produces energy from?",
+"Nuclear power",
+"Wind",
+"Coal",
+"Tides"
 ]
 ],
 "s": {
@@ -1886,6 +2313,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "It is near the sea",
 "It has no workers",
 "It is very cold"
+],
+[
+"Why is manufacturing called the backbone of development?",
+"It modernises farming, creates jobs and earns foreign exchange",
+"It uses no resources",
+"It is only for export",
+"It replaces all farming"
+],
+[
+"Why are many cotton mills in Maharashtra and Gujarat?",
+"Cotton, market, ports, power and labour are close by",
+"It is cold there",
+"There is snow",
+"Mills are banned elsewhere"
+],
+[
+"Which industry uses bauxite as its raw material?",
+"Aluminium smelting",
+"Sugar",
+"Textile",
+"Cement"
+],
+[
+"NTPC is an example of?",
+"A public sector undertaking",
+"A cooperative",
+"A small private shop",
+"A joint sector farm"
+],
+[
+"How can industries reduce water pollution?",
+"Treat waste water before letting it out",
+"Dump it in rivers at night",
+"Add more chemicals",
+"Burn it"
+],
+[
+"Industries owned by the state and private companies together are?",
+"Joint sector",
+"Cooperative sector",
+"Public sector only",
+"Private sector only"
 ]
 ],
 "s": {
@@ -2068,6 +2537,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "It is only for tourists",
 "It stops trade",
 "It is decorative"
+],
+[
+"Why are roads more useful than railways for short distances?",
+"They give door-to-door service and cost less to build",
+"They are faster than planes",
+"They carry more coal",
+"They need no fuel"
+],
+[
+"The Indian Railways is the largest public sector undertaking of?",
+"India",
+"Asia only",
+"Europe",
+"The world in all things"
+],
+[
+"Which port is India’s deepest landlocked and well-protected port?",
+"Visakhapatnam",
+"Kandla",
+"Mumbai",
+"Kochi"
+],
+[
+"Why is a favourable balance of trade good for a country?",
+"Exports are worth more than imports",
+"It imports more",
+"It stops trade",
+"It prints more money"
+],
+[
+"Which is a means of mass communication?",
+"Television",
+"Personal letter",
+"Phone call to a friend",
+"Postcard"
+],
+[
+"Pipelines are useful for carrying?",
+"Oil, gas and water over long distances",
+"Passengers",
+"Cars",
+"Letters"
 ]
 ],
 "s": {
@@ -2251,6 +2762,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "It makes one group rule",
 "It saves paper",
 "It ends elections"
+],
+[
+"Why is power sharing good?",
+"It reduces conflict between social groups and is the spirit of democracy",
+"It makes one group rule",
+"It ends elections",
+"It is a foreign idea only"
+],
+[
+"In Belgium, the Dutch-speaking community is the?",
+"Majority in the country",
+"Minority in the country",
+"Only group in Brussels",
+"Same size as German speakers"
+],
+[
+"Sri Lanka’s 1956 Act made which language the only official language?",
+"Sinhala",
+"Tamil",
+"English",
+"Hindi"
+],
+[
+"Power shared among legislature, executive and judiciary is?",
+"Horizontal sharing",
+"Vertical sharing",
+"Community government",
+"Coalition"
+],
+[
+"Belgium’s “community government” is elected by?",
+"People of one language community",
+"Only Brussels",
+"The king",
+"Foreign voters"
+],
+[
+"A coalition government is an example of power shared among?",
+"Political parties",
+"Courts",
+"Religions",
+"Villages"
 ]
 ],
 "s": {
@@ -2429,6 +2982,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "Gram sabha",
 "Election Commission",
 "RBI"
+],
+[
+"In a federation, the Constitution divides power between?",
+"Central and state governments",
+"Two kings",
+"Cities only",
+"Courts and police"
+],
+[
+"Defence and foreign affairs are in which list?",
+"Union List",
+"State List",
+"Concurrent List",
+"Residuary"
+],
+[
+"Police and agriculture are in which list?",
+"State List",
+"Union List",
+"Concurrent List",
+"None"
+],
+[
+"Education and marriage are in which list?",
+"Concurrent List",
+"Union List",
+"State List",
+"Residuary"
+],
+[
+"The 1992 amendment made local government stronger by?",
+"Regular elections and seats reserved for women and SC/ST",
+"Ending panchayats",
+"Giving power to kings",
+"Removing elections"
+],
+[
+"Why were states reorganised on the basis of language?",
+"To keep people of one language together and the country united",
+"To divide India",
+"To end Hindi",
+"To please the British"
 ]
 ],
 "s": {
@@ -2613,6 +3208,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "Only one religion allowed",
 "Religious tests for voting",
 "State temples for all"
+],
+[
+"What does “feminist movement” mean?",
+"Movements for equal rights and opportunities for women",
+"Men’s clubs",
+"A political party",
+"A sports event"
+],
+[
+"Why is a “communal” view of politics dangerous?",
+"It treats one religion as superior and turns faith against faith",
+"It supports all religions equally",
+"It ends religion",
+"It is about sports"
+],
+[
+"India is a secular state, which means?",
+"There is no official religion and all faiths are equal",
+"Only one religion is allowed",
+"Religion is banned",
+"The army chooses religion"
+],
+[
+"Caste can affect politics when?",
+"Parties choose candidates or seek votes by caste",
+"Everyone votes freely without it",
+"Caste is not mentioned",
+"Courts decide"
+],
+[
+"Which law guarantees equal wages for equal work for women and men?",
+"Equal Remuneration Act, 1976",
+"Rowlatt Act",
+"Salt Act",
+"Vernacular Press Act"
+],
+[
+"One-third of seats in local bodies are reserved for?",
+"Women",
+"Children",
+"Foreigners",
+"Soldiers"
 ]
 ],
 "s": {
@@ -2791,6 +3428,41 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "To stop elections",
 "To run schools",
 "To make sports rules"
+],
+[
+"A system where only one party is allowed is?",
+"One-party system",
+"Two-party system",
+"Multi-party system",
+"Coalition"
+],
+[
+"India has a?",
+"Multi-party system",
+"One-party system",
+"Two-party system only",
+"No-party system"
+],
+[
+"Who recognises national and state parties in India?",
+"Election Commission",
+"Supreme Court",
+"President alone",
+"Rajya Sabha"
+],
+[
+"A “defection” means?",
+"Changing party after being elected",
+"Losing an election",
+"Winning twice",
+"Voting"
+],
+[
+"Why must candidates declare their assets and criminal cases?",
+"So voters can make an informed choice",
+"To pay more tax",
+"To win prizes",
+"It is not needed"
 ]
 ],
 "s": {
@@ -2969,6 +3641,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "It is always faster",
 "It has no elections",
 "It needs no citizens"
+],
+[
+"Why is democracy better than other forms of government?",
+"It gives dignity, equality and a way to correct mistakes",
+"It is always fastest",
+"It has no elections",
+"One person decides all"
+],
+[
+"Democracy is accountable government because?",
+"Citizens can question and change the government",
+"Rulers never change",
+"It hides information",
+"It has no laws"
+],
+[
+"A transparent government means?",
+"People can check how decisions are made",
+"Decisions are secret",
+"There is no budget",
+"Only kings decide"
+],
+[
+"Why may democracy seem slow?",
+"It needs discussion and the agreement of many",
+"It has no rules",
+"Leaders sleep",
+"It ignores people"
+],
+[
+"The Right to Information helps democracy by?",
+"Letting citizens know what the government does",
+"Banning newspapers",
+"Ending elections",
+"Hiding records"
+],
+[
+"Which shows dignity of women in democracy?",
+"Equal rights and seats for women in local bodies",
+"Women barred from voting",
+"Only men in schools",
+"Separate laws for men only"
 ]
 ],
 "s": {
@@ -3147,6 +3861,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "Always A",
 "They are the same",
 "Cannot be measured"
+],
+[
+"Why is average income alone not a good measure of development?",
+"It hides how income is shared among people",
+"It is always zero",
+"It counts only children",
+"It includes no money"
+],
+[
+"What does Human Development Index (HDI) look at?",
+"Health, education and income",
+"Only income",
+"Only population",
+"Only roads"
+],
+[
+"Kerala has a low infant mortality rate mainly because of?",
+"Good health and education facilities",
+"High mountains",
+"Cold weather",
+"Many factories"
+],
+[
+"Per capita income is?",
+"Total income of a country ÷ its population",
+"Income of the richest",
+"Income of a village",
+"Government tax"
+],
+[
+"Why should we think about sustainable development?",
+"Resources like groundwater can run out for future generations",
+"Resources are unlimited",
+"It stops development",
+"It is only for rich countries"
+],
+[
+"Which is a non-income development goal?",
+"Equal treatment and freedom",
+"More money only",
+"Higher prices",
+"More cars only"
 ]
 ],
 "s": {
@@ -3325,6 +4081,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "They are not useful",
 "They are imported",
 "They are too cheap"
+],
+[
+"Agriculture and fishing are part of which sector?",
+"Primary sector",
+"Secondary sector",
+"Tertiary sector",
+"Quaternary"
+],
+[
+"A bank and a school belong to which sector?",
+"Tertiary (service)",
+"Primary",
+"Secondary",
+"None"
+],
+[
+"Disguised unemployment means?",
+"More people working than needed, so some add nothing",
+"Nobody works",
+"People hide their jobs",
+"Jobs in disguise costumes"
+],
+[
+"Why was MGNREGA (2005) started?",
+"To give 100 days of paid work a year to rural households",
+"To close farms",
+"To build cities only",
+"To give free cars"
+],
+[
+"Workers in the unorganised sector often lack?",
+"Job security and benefits",
+"Any work at all",
+"Wages of any kind",
+"Holidays every week paid"
+],
+[
+"Which sector produces the most of India’s GDP today?",
+"Tertiary sector",
+"Primary sector",
+"Secondary sector",
+"All equal"
 ]
 ],
 "s": {
@@ -3512,6 +4310,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "It is free forever",
 "It has no rules",
 "It needs no repayment"
+],
+[
+"Why is money called a medium of exchange?",
+"It is accepted in return for goods and services",
+"It is made of paper",
+"It is gold",
+"It grows on trees"
+],
+[
+"Barter needs a “double coincidence of wants”, which means?",
+"Each person wants what the other has",
+"Two coins are needed",
+"Two banks agree",
+"Prices are fixed"
+],
+[
+"Why do banks keep only a small part of deposits as cash?",
+"Few people withdraw at the same time; the rest is lent",
+"Cash is dirty",
+"The RBI forbids cash",
+"To hide money"
+],
+[
+"Collateral is?",
+"An asset the borrower pledges for a loan",
+"The interest rate",
+"A bank fee",
+"A kind of coin"
+],
+[
+"Why do poor families often borrow from moneylenders?",
+"Banks ask for collateral and papers they lack",
+"Moneylenders charge less",
+"Banks are closed",
+"It is a law"
+],
+[
+"Self-Help Groups help mainly?",
+"Poor women to save and borrow small amounts",
+"Big companies",
+"Foreign banks",
+"Only rich farmers"
 ]
 ],
 "s": {
@@ -3690,6 +4530,48 @@ SYL.course({ cls: 10, id: 'social', ch: [
 "No customers",
 "High costs",
 "To avoid trade"
+],
+[
+"MNCs set up factories in other countries mainly to?",
+"Use cheap labour and reach new markets",
+"Close their business",
+"Pay more tax",
+"Stop trade"
+],
+[
+"Liberalisation means?",
+"Removing barriers and restrictions set by the government",
+"Adding more taxes on imports",
+"Closing factories",
+"Banning foreign goods"
+],
+[
+"Which organisation aims to free up international trade?",
+"WTO",
+"UNICEF",
+"WHO",
+"ISRO"
+],
+[
+"How did technology help globalisation?",
+"Faster transport and the internet connected markets",
+"It stopped travel",
+"It made trade slower",
+"It closed ports"
+],
+[
+"Ford Motors set up a plant near Chennai. This shows?",
+"MNC investment in India",
+"Barter trade",
+"Primary sector growth",
+"Local cottage industry"
+],
+[
+"Fair globalisation means?",
+"Benefits reach all, including small producers and workers",
+"Only MNCs gain",
+"No trade at all",
+"Only exports"
 ]
 ],
 "s": {

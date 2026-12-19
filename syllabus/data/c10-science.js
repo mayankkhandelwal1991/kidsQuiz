@@ -146,6 +146,55 @@ SYL.course({ cls: 10, id: 'science', ch: [
 "C + O₂ → CO₂",
 "NaOH + HCl → NaCl + H₂O",
 "Fe + S → FeS"
+],
+[
+"Why is magnesium ribbon cleaned before burning?",
+"To remove the oxide layer on it",
+"To make it shiny for display",
+"To add oxygen to it",
+"To make it heavier"
+],
+[
+"Why should a chemical equation be balanced?",
+"Mass is neither created nor destroyed",
+"To make it look neat",
+"So that gases are shown",
+"To show the colour change"
+],
+[
+"Fe + CuSO₄ → FeSO₄ + Cu is which type of reaction?",
+"Displacement",
+"Combination",
+"Decomposition",
+"Double displacement"
+],
+[
+"Why do we apply paint on iron articles?",
+"To stop air and moisture reaching the iron",
+"To make iron heavier",
+"To make iron conduct better",
+"To make iron magnetic"
+],
+[
+"In 2H₂O → 2H₂ + O₂ by electricity, the gas collected in double amount is?",
+"Hydrogen",
+"Oxygen",
+"Carbon dioxide",
+"Nitrogen"
+],
+[
+"Which is an endothermic process?",
+"Decomposition of calcium carbonate on heating",
+"Burning of natural gas",
+"Respiration",
+"Dissolving quicklime in water"
+],
+[
+"Silver chloride turns grey in sunlight because it?",
+"Decomposes into silver and chlorine",
+"Combines with oxygen",
+"Absorbs water",
+"Melts"
 ]
 ],
 "s": {
@@ -341,6 +390,55 @@ SYL.course({ cls: 10, id: 'science', ch: [
 "Hydrogen",
 "Oxygen",
 "Nitrogen"
+],
+[
+"Why does dry HCl gas not change the colour of dry blue litmus paper?",
+"H⁺ ions form only in water",
+"It is a base",
+"Litmus is too weak",
+"The gas is too cold"
+],
+[
+"While diluting an acid, why do we add acid to water and not water to acid?",
+"The mixing gives out heat and may splash",
+"Water is heavier",
+"The acid would freeze",
+"Otherwise it turns into a base"
+],
+[
+"A solution turns red litmus blue. Its pH is likely to be?",
+"10",
+"1",
+"4",
+"7"
+],
+[
+"Which gas is produced when an acid reacts with a metal like zinc?",
+"Hydrogen",
+"Oxygen",
+"Chlorine",
+"Carbon dioxide"
+],
+[
+"Lime water turns milky when this gas passes through it:",
+"Carbon dioxide",
+"Hydrogen",
+"Oxygen",
+"Nitrogen"
+],
+[
+"Why is baking powder used to make cakes soft and spongy?",
+"It gives off carbon dioxide on heating",
+"It adds sweetness",
+"It removes water",
+"It makes the cake acidic only"
+],
+[
+"Plaster of Paris should be stored in a moisture-proof container because it?",
+"Sets into hard gypsum with water",
+"Catches fire",
+"Turns into a gas",
+"Becomes poisonous"
 ]
 ],
 "s": {
@@ -545,6 +643,55 @@ SYL.course({ cls: 10, id: 'science', ch: [
 "Iron",
 "Copper",
 "Gold"
+],
+[
+"Why are sodium and potassium kept under kerosene?",
+"They react strongly with air and water",
+"They are liquids",
+"They smell bad",
+"They are heavy"
+],
+[
+"Which metal is a liquid at room temperature?",
+"Mercury",
+"Gallium",
+"Sodium",
+"Zinc"
+],
+[
+"An ionic compound conducts electricity when?",
+"Melted or dissolved in water",
+"Solid only",
+"Cold only",
+"Never"
+],
+[
+"Which method extracts highly reactive metals like sodium?",
+"Electrolysis of their molten chlorides",
+"Heating with carbon",
+"Roasting in air",
+"Washing with water"
+],
+[
+"Aqua regia is a mixture of?",
+"Concentrated hydrochloric and nitric acids (3 : 1)",
+"Sulphuric acid and water",
+"Two bases",
+"Salt and water"
+],
+[
+"Which non-metal is a good conductor of electricity?",
+"Graphite",
+"Sulphur",
+"Iodine",
+"Phosphorus"
+],
+[
+"An alloy of copper and zinc is?",
+"Brass",
+"Bronze",
+"Steel",
+"Solder"
 ]
 ],
 "s": {
@@ -748,6 +895,55 @@ SYL.course({ cls: 10, id: 'science', ch: [
 "It has free electrons",
 "It is a metal",
 "It is soft inside"
+],
+[
+"Why does carbon form covalent bonds?",
+"It can neither easily gain nor lose 4 electrons",
+"It is a metal",
+"It has 8 outer electrons",
+"It is a gas"
+],
+[
+"The property of carbon to form long chains is called?",
+"Catenation",
+"Tetravalency",
+"Isomerism",
+"Oxidation"
+],
+[
+"The functional group in ethanol is?",
+"–OH (alcohol)",
+"–COOH (carboxylic acid)",
+"–CHO (aldehyde)",
+"–Cl (halo)"
+],
+[
+"Why is a yellow, sooty flame a sign of a problem in a gas stove?",
+"Fuel is not burning completely",
+"Too much oxygen",
+"The stove is new",
+"The fuel is pure"
+],
+[
+"Why do soaps not lather well in hard water?",
+"They form scum with calcium and magnesium salts",
+"Hard water is too hot",
+"Soap dissolves too fast",
+"Hard water has no salts"
+],
+[
+"Next member of the homologous series after CH₄ is?",
+"C₂H₆",
+"C₂H₄",
+"CH₃",
+"C₃H₈"
+],
+[
+"Esters are used in?",
+"Perfumes and flavours",
+"Fertilisers",
+"Batteries",
+"Glass"
 ]
 ],
 "s": {
@@ -941,6 +1137,55 @@ SYL.course({ cls: 10, id: 'science', ch: [
 "It holds less blood",
 "It receives blood from lungs only",
 "It has no work"
+],
+[
+"Why is diffusion not enough to meet oxygen needs in big animals like humans?",
+"It is too slow for a large body",
+"Oxygen is too heavy",
+"Diffusion only works in water",
+"Humans need no oxygen"
+],
+[
+"What are the raw materials of photosynthesis?",
+"Carbon dioxide and water",
+"Oxygen and glucose",
+"Nitrogen and water",
+"Starch and oxygen"
+],
+[
+"Where is bile made and what does it do?",
+"In the liver; it breaks fat into small drops",
+"In the stomach; it digests protein",
+"In the mouth; it digests starch",
+"In the kidney; it filters blood"
+],
+[
+"Why do the ventricles have thicker walls than the atria?",
+"They pump blood to the whole body and lungs",
+"They store food",
+"They are older",
+"They hold less blood"
+],
+[
+"In yeast, glucose without oxygen breaks down into?",
+"Ethanol and carbon dioxide",
+"Lactic acid only",
+"Water and oxygen",
+"Starch and water"
+],
+[
+"Which tissue carries water and minerals in plants?",
+"Xylem",
+"Phloem",
+"Cambium",
+"Epidermis"
+],
+[
+"Which part of the nephron filters blood?",
+"Glomerulus in Bowman’s capsule",
+"Urethra",
+"Ureter",
+"Bladder"
 ]
 ],
 "o": [
@@ -1109,6 +1354,55 @@ SYL.course({ cls: 10, id: 'science', ch: [
 "The brain thinks slowly",
 "Muscles decide alone",
 "Skin cools down"
+],
+[
+"Which is the main thinking part of the brain?",
+"Forebrain (cerebrum)",
+"Cerebellum",
+"Medulla",
+"Spinal cord"
+],
+[
+"Pulling your hand away from a hot object quickly is a?",
+"Reflex action",
+"Voluntary action",
+"Hormone action",
+"Tropic movement"
+],
+[
+"The touch-me-not (mimosa) plant folds its leaves because of?",
+"Changes in water in its cells",
+"Growth towards light",
+"A hormone from roots only",
+"Its nerves"
+],
+[
+"Which plant hormone slows growth and causes wilting of leaves?",
+"Abscisic acid",
+"Auxin",
+"Gibberellin",
+"Cytokinin"
+],
+[
+"Why is iodised salt advised?",
+"Iodine is needed to make thyroxine",
+"It makes food sweeter",
+"It cures diabetes",
+"It helps grow taller only"
+],
+[
+"Roots growing down towards gravity show?",
+"Geotropism",
+"Phototropism",
+"Hydrotropism only",
+"Chemotropism"
+],
+[
+"Which gland releases adrenaline?",
+"Adrenal gland",
+"Thyroid",
+"Pituitary",
+"Pancreas"
 ]
 ],
 "o": [
@@ -1275,6 +1569,55 @@ SYL.course({ cls: 10, id: 'science', ch: [
 "They grow in sunlight",
 "They are watered",
 "They have seeds"
+],
+[
+"Why is variation useful for a species?",
+"It helps some individuals survive changes",
+"It makes all individuals the same",
+"It stops reproduction",
+"It has no use"
+],
+[
+"Pollen grains are produced in the?",
+"Anther",
+"Ovary",
+"Stigma",
+"Sepal"
+],
+[
+"Plants like rose and sugarcane are commonly grown by?",
+"Vegetative propagation (cuttings)",
+"Seeds only",
+"Spores",
+"Budding like yeast"
+],
+[
+"Planaria can grow a whole body from a piece. This is?",
+"Regeneration",
+"Budding",
+"Binary fission",
+"Pollination"
+],
+[
+"The transfer of pollen from anther to stigma is?",
+"Pollination",
+"Fertilisation",
+"Germination",
+"Regeneration"
+],
+[
+"Why is DNA copying important in reproduction?",
+"It passes the body design to the offspring",
+"It makes the parent bigger",
+"It stops variation completely",
+"It gives energy"
+],
+[
+"Which is a sexually transmitted infection?",
+"HIV-AIDS",
+"Malaria",
+"Typhoid",
+"Cholera"
 ]
 ],
 "s": {
@@ -1457,6 +1800,48 @@ SYL.course({ cls: 10, id: 'science', ch: [
 "1/2",
 "3/4",
 "0"
+],
+[
+"Mendel crossed tall and short pea plants; all F1 plants were tall. This shows tallness is?",
+"Dominant",
+"Recessive",
+"Lost",
+"Mixed"
+],
+[
+"A child gets how many copies of each gene?",
+"Two: one from each parent",
+"One from the father only",
+"Four",
+"None"
+],
+[
+"In humans, a baby girl gets which chromosome from the father?",
+"X",
+"Y",
+"Both X and Y",
+"No sex chromosome"
+],
+[
+"Which ratio did Mendel get for round-yellow : round-green : wrinkled-yellow : wrinkled-green seeds?",
+"9 : 3 : 3 : 1",
+"3 : 1",
+"1 : 2 : 1",
+"1 : 1 : 1 : 1"
+],
+[
+"Traits passed from parents to children are called?",
+"Inherited traits",
+"Acquired traits",
+"Learnt habits",
+"Injuries"
+],
+[
+"Genes are found on?",
+"Chromosomes",
+"Ribosomes",
+"Cell walls",
+"Vacuoles"
 ]
 ],
 "s": {
@@ -1647,6 +2032,55 @@ SYL.course({ cls: 10, id: 'science', ch: [
 "+4 D",
 "−0.25 D",
 "+25 D"
+],
+[
+"A concave mirror is used as a shaving mirror because it gives?",
+"An enlarged, erect image when close",
+"A smaller image",
+"No image",
+"An upside-down image always"
+],
+[
+"Why is a convex mirror used as a rear-view mirror in vehicles?",
+"It gives a wider view with an erect image",
+"It magnifies objects",
+"It gives a real image",
+"It is cheaper"
+],
+[
+"Light bends when it goes from air into glass because?",
+"Its speed changes",
+"Its colour changes",
+"Glass is hard",
+"Air pushes it"
+],
+[
+"The lens formula is?",
+"1/v − 1/u = 1/f",
+"1/v + 1/u = 1/f",
+"v + u = f",
+"m = f/u"
+],
+[
+"A pencil in water looks bent because of?",
+"Refraction",
+"Reflection",
+"Dispersion",
+"Scattering"
+],
+[
+"A convex lens has focal length 20 cm. Its power is?",
+"+5 D",
+"−5 D",
+"+20 D",
+"+0.5 D"
+],
+[
+"An object at 2F of a convex lens gives an image?",
+"At 2F, real, inverted and same size",
+"At F, very small",
+"Virtual and enlarged",
+"At infinity"
 ]
 ],
 "s": {
@@ -1842,6 +2276,55 @@ SYL.course({ cls: 10, id: 'science', ch: [
 "They do not reflect light",
 "They have no air",
 "They move too fast"
+],
+[
+"Why do stars twinkle but planets do not?",
+"Stars are point sources; planets look like small discs",
+"Planets have no light",
+"Stars move faster",
+"Planets are hot"
+],
+[
+"The ability of the eye to change focal length is?",
+"Power of accommodation",
+"Persistence of vision",
+"Dispersion",
+"Myopia"
+],
+[
+"Why does the sky look dark to an astronaut in space?",
+"There is no air to scatter light",
+"The Sun is off",
+"Space is painted black",
+"Eyes stop working"
+],
+[
+"Why is the Sun reddish at sunrise and sunset?",
+"Blue light is scattered away over the long path",
+"The Sun is cooler",
+"Clouds are red",
+"The Moon blocks blue"
+],
+[
+"Hypermetropia (far-sightedness) is corrected using a?",
+"Convex lens",
+"Concave lens",
+"Plane mirror",
+"Prism"
+],
+[
+"Cataract makes the eye lens?",
+"Cloudy",
+"Longer",
+"Coloured",
+"Bigger"
+],
+[
+"Why are danger signals red?",
+"Red light scatters least and is seen from far",
+"Red is cheap",
+"Red is brightest at night only",
+"Red is a cold colour"
 ]
 ],
 "o": [
@@ -2019,6 +2502,55 @@ SYL.course({ cls: 10, id: 'science', ch: [
 "1000 kWh",
 "2000 kWh",
 "0.5 kWh"
+],
+[
+"Why are electric wires made of copper?",
+"Copper has low resistance",
+"Copper is magnetic",
+"Copper is cheap gold",
+"Copper melts easily"
+],
+[
+"Why is tungsten used in bulb filaments?",
+"It has a very high melting point",
+"It is a poor conductor",
+"It is cheap",
+"It is a liquid"
+],
+[
+"A bulb of 100 W used 10 hours uses how much energy?",
+"1 kWh",
+"10 kWh",
+"0.1 kWh",
+"100 kWh"
+],
+[
+"Resistance of a wire doubles when its length is?",
+"Doubled",
+"Halved",
+"Unchanged",
+"Squared"
+],
+[
+"An ammeter is connected in the circuit in?",
+"Series",
+"Parallel",
+"Any way",
+"Not at all"
+],
+[
+"A current of 2 A flows through 5 Ω. The voltage is?",
+"10 V",
+"2.5 V",
+"7 V",
+"0.4 V"
+],
+[
+"Why are houses wired in parallel?",
+"Each appliance gets full voltage and works on its own",
+"It uses less wire",
+"Fuses are not needed",
+"All bulbs switch together"
 ]
 ],
 "s": {
@@ -2197,6 +2729,55 @@ SYL.course({ cls: 10, id: 'science', ch: [
 "It saves money",
 "It makes them faster",
 "It cools wires"
+],
+[
+"Who found that an electric current produces a magnetic field?",
+"Hans Christian Oersted",
+"Michael Faraday",
+"Isaac Newton",
+"Thomas Edison"
+],
+[
+"A compass needle placed near a current-carrying wire?",
+"Deflects",
+"Stays still always",
+"Melts",
+"Spins forever"
+],
+[
+"Which rule gives the direction of the field around a straight wire?",
+"Right-hand thumb rule",
+"Fleming’s left-hand rule",
+"Ohm’s law",
+"Snell’s law"
+],
+[
+"The field inside a long current-carrying solenoid is?",
+"Uniform",
+"Zero",
+"Circular only",
+"Random"
+],
+[
+"Which wire in home wiring is green?",
+"Earth wire",
+"Live wire",
+"Neutral wire",
+"Fuse wire"
+],
+[
+"Why is the earth wire useful?",
+"It sends leaking current safely to the ground",
+"It increases voltage",
+"It saves electricity",
+"It lights the bulb"
+],
+[
+"An electric motor works on the principle that?",
+"A current-carrying conductor in a field feels a force",
+"Magnets make electricity on their own",
+"Heat makes motion",
+"Light makes current"
 ]
 ],
 "s": {
@@ -2381,6 +2962,55 @@ SYL.course({ cls: 10, id: 'science', ch: [
 "1000 J",
 "10 J",
 "10,000 J"
+],
+[
+"Why are plastics harmful in the environment?",
+"They are non-biodegradable and stay for years",
+"They rot quickly",
+"They are edible",
+"They make soil richer"
+],
+[
+"Which of these is biodegradable?",
+"Vegetable peels",
+"Polythene",
+"Glass",
+"Aluminium foil"
+],
+[
+"Only about what share of energy passes from one trophic level to the next?",
+"10%",
+"50%",
+"90%",
+"1%"
+],
+[
+"Why do food chains usually have only 3–4 steps?",
+"Energy decreases at every step",
+"Animals get bored",
+"Plants stop growing",
+"Water runs out"
+],
+[
+"What damages the ozone layer?",
+"CFCs (chlorofluorocarbons)",
+"Oxygen",
+"Water vapour",
+"Nitrogen"
+],
+[
+"Decomposers like bacteria and fungi?",
+"Break down dead matter and return nutrients to soil",
+"Make food from sunlight",
+"Eat only live animals",
+"Produce plastic"
+],
+[
+"Using a cloth bag instead of a plastic bag is an example of?",
+"Reduce and reuse",
+"Pollution",
+"Recycling only",
+"Biomagnification"
 ]
 ],
 "o": [

@@ -135,6 +135,41 @@ SYL.course({ cls: 10, id: 'english', ch: [
 "He wanted a reward.",
 "God told him to.",
 "Lencho was his brother."
+],
+[
+"What did Lencho compare the raindrops to?",
+"New coins",
+"Pearls",
+"Tears",
+"Stones"
+],
+[
+"Why did Lencho feel “an ox of a man”?",
+"He worked hard like an animal in the fields",
+"He was very fat",
+"He owned many oxen",
+"He was lazy"
+],
+[
+"How did Lencho feel after the hail stopped?",
+"His soul was filled with sadness",
+"He was happy",
+"He went to sleep",
+"He laughed"
+],
+[
+"What was the one hope that remained with Lencho?",
+"Help from God",
+"Help from the mayor",
+"Selling his house",
+"A loan from a bank"
+],
+[
+"What does the story teach about the postmaster?",
+"Kindness can be quiet and need no thanks",
+"Postmasters are rich",
+"Letters are useless",
+"People cannot change"
 ]
 ],
 "s": {
@@ -319,6 +354,41 @@ SYL.course({ cls: 10, id: 'english', ch: [
 "its gold",
 "its land",
 "its army"
+],
+[
+"Why did Mandela say the “depths of oppression” created heroes?",
+"Great suffering produced people of great courage",
+"Prisons were comfortable",
+"Heroes come from rich families",
+"Oppression is good"
+],
+[
+"What did Mandela learn about courage?",
+"It is the triumph over fear, not its absence",
+"Brave people feel no fear",
+"Only soldiers are brave",
+"Fear cannot be beaten"
+],
+[
+"What are the “twin obligations” Mandela speaks of?",
+"Duty to family and duty to people and country",
+"Two jobs",
+"Two homes",
+"Two languages"
+],
+[
+"How did Mandela’s idea of freedom change as he grew?",
+"From his own freedom to freedom for all his people",
+"It stayed the same",
+"He stopped caring",
+"From money to fame"
+],
+[
+"Why does Mandela say the oppressor is not free either?",
+"He is a prisoner of hatred and prejudice",
+"He lives in jail",
+"He has no money",
+"He cannot travel"
 ]
 ],
 "s": {
@@ -503,6 +573,34 @@ SYL.course({ cls: 10, id: 'english', ch: [
 "His father pushed him",
 "A storm blew him",
 "He saw his sister"
+],
+[
+"Why was the young seagull afraid to fly?",
+"He thought his wings would not support him",
+"He was hungry",
+"His parents left forever",
+"He was ill"
+],
+[
+"In The Black Aeroplane, why did the pilot follow the black plane?",
+"He had no fuel left to go round the storm and needed a guide",
+"It was his friend",
+"He liked the colour",
+"He was told to"
+],
+[
+"What was strange about the black aeroplane?",
+"The control tower said no other plane was flying",
+"It was very big",
+"It had no wings",
+"It landed first"
+],
+[
+"What do both stories show?",
+"Courage and trust help us through fear",
+"Flying is easy",
+"Birds hate planes",
+"Storms are fun"
 ]
 ],
 "s": {
@@ -687,6 +785,41 @@ SYL.course({ cls: 10, id: 'english', ch: [
 "Her teacher asked her to.",
 "She wanted to be famous.",
 "She was bored at school."
+],
+[
+"Why did Anne call her diary “Kitty”?",
+"She wanted it to be a true friend",
+"She had a cat",
+"Her teacher named it",
+"It had a cat picture"
+],
+[
+"Why did Anne feel writing in a diary was strange?",
+"She thought no one would care about a girl’s thoughts",
+"She could not write",
+"Diaries were banned",
+"Her pen was broken"
+],
+[
+"What punishment did Mr Keesing give Anne?",
+"Extra essays for talking in class",
+"Detention",
+"A fine",
+"No lunch"
+],
+[
+"Which essay made Mr Keesing laugh and accept her talking?",
+"“Quack, Quack, Quack, Said Mistress Chatterback”",
+"“A Chatterbox”",
+"“My Diary”",
+"“School Days”"
+],
+[
+"How did Anne show she was clever in her first essay?",
+"She argued talking is a trait of students passed down from her mother",
+"She said sorry",
+"She wrote a poem only",
+"She cried"
 ]
 ],
 "s": {
@@ -870,6 +1003,41 @@ SYL.course({ cls: 10, id: 'english', ch: [
 "Goa — tea gardens",
 "Assam — paders",
 "Goa — Kaveri river"
+],
+[
+"What did the baker in Goa wear in old days?",
+"A single-piece long frock called a kabai",
+"A suit",
+"A dhoti only",
+"A uniform"
+],
+[
+"Why is bread important in Goan life?",
+"Bread is needed at marriages, feasts and festivals",
+"It is cheap",
+"It is a law",
+"Only children eat it"
+],
+[
+"Coorg is famous for its?",
+"Coffee, forests and brave people",
+"Deserts",
+"Snow",
+"Tea only"
+],
+[
+"How was tea discovered, as per one legend in the lesson?",
+"Leaves fell into boiling water a Chinese emperor drank",
+"A farmer dug it up",
+"It came from England",
+"Monkeys found it"
+],
+[
+"Where did Rajvir and Pranjol go in Tea from Assam?",
+"Dhekiabari tea estate",
+"Shimla",
+"Goa",
+"Kodagu"
 ]
 ],
 "s": {
@@ -1055,6 +1223,41 @@ SYL.course({ cls: 10, id: 'english', ch: [
 "He liked boxes.",
 "He was sick.",
 "He was a gift."
+],
+[
+"Why did Gavin Maxwell want an otter?",
+"He wanted a pet in place of his dog",
+"To sell it",
+"To study fish",
+"For a zoo"
+],
+[
+"How did Mijbil get his name?",
+"Maxwell named him after a sheikh",
+"From a book",
+"His mother named him",
+"Randomly"
+],
+[
+"Why was Mijbil put in a box for the flight?",
+"The airline did not allow animals without one",
+"He was dangerous",
+"He was cold",
+"He liked boxes"
+],
+[
+"What did Mijbil love most?",
+"Playing in water",
+"Sleeping in sand",
+"Eating bread",
+"Climbing trees"
+],
+[
+"What did people in London guess Mijbil was?",
+"A baby seal, a squirrel, a hippo and more",
+"A cat",
+"A dog",
+"An otter, correctly"
 ]
 ],
 "s": {
@@ -1240,6 +1443,41 @@ SYL.course({ cls: 10, id: 'english', ch: [
 "Buses are dangerous.",
 "Cows run fast.",
 "Town is boring."
+],
+[
+"How old was Valli when she took the bus ride?",
+"Eight",
+"Ten",
+"Twelve",
+"Six"
+],
+[
+"How did Valli save money for the ride?",
+"She resisted buying sweets, toys and rides",
+"She worked in a shop",
+"Her father gave it",
+"She borrowed it"
+],
+[
+"Why did Valli not want the conductor to treat her as a child?",
+"She felt grown-up and independent",
+"She was rude",
+"She was scared",
+"She was ill"
+],
+[
+"What made Valli sad on the way back?",
+"The young cow she had laughed at lay dead on the road",
+"Rain",
+"Missing the bus",
+"Losing money"
+],
+[
+"What does the story show about growing up?",
+"Children discover joy and also the reality of death",
+"Bus rides are dull",
+"Money is everything",
+"Towns are bad"
 ]
 ],
 "s": {
@@ -1424,6 +1662,41 @@ SYL.course({ cls: 10, id: 'english', ch: [
 "Mustard cures death.",
 "Her son was asleep.",
 "She must find a doctor."
+],
+[
+"Why did Kisa Gotami go from house to house?",
+"To ask for medicine for her dead son",
+"To sell mustard",
+"To find work",
+"To beg for food"
+],
+[
+"What did the Buddha ask Kisa Gotami to bring?",
+"Mustard seeds from a house where no one had died",
+"Gold",
+"Rice",
+"Water from the Ganga"
+],
+[
+"What did Kisa Gotami learn?",
+"Death comes to all; grief is shared by everyone",
+"Mustard is magic",
+"The Buddha was wrong",
+"Some houses are lucky"
+],
+[
+"Where did the Buddha give his first sermon?",
+"At Benares (Sarnath)",
+"In Lumbini",
+"At Bodh Gaya",
+"In Delhi"
+],
+[
+"What made Siddhartha leave his palace life?",
+"Seeing sickness, old age and death",
+"A war",
+"His father’s order",
+"Losing his riches"
 ]
 ],
 "s": {
@@ -1608,6 +1881,41 @@ SYL.course({ cls: 10, id: 'english', ch: [
 "A dog runs away.",
 "A meadow catches fire.",
 "The father refuses."
+],
+[
+"Why did Lomov visit Chubukov?",
+"To propose marriage to Natalya",
+"To buy oxen",
+"To sell land",
+"To borrow money"
+],
+[
+"What did Lomov and Natalya first quarrel over?",
+"Ownership of the Oxen Meadows",
+"Dogs",
+"Money",
+"Horses"
+],
+[
+"What was the second quarrel about?",
+"Whose dog, Guess or Squeezer, was better",
+"Tea",
+"Weather",
+"Land tax"
+],
+[
+"Why is the play called a farce?",
+"It is full of silly quarrels and exaggerated humour",
+"It is a tragedy",
+"It has songs",
+"It is a true story"
+],
+[
+"Why did Chubukov want the marriage to happen?",
+"He wanted Natalya married and their land united",
+"He disliked Lomov",
+"He wanted dogs",
+"He was forced"
 ]
 ],
 "s": {
@@ -1651,33 +1959,33 @@ SYL.course({ cls: 10, id: 'english', ch: [
 },
 {
 "n": 10,
-"title": "Poems of First Flight",
+"title": "Poems: Dust of Snow, Fire and Ice, Animals",
 "unit": "First Flight (poems)",
 "c": [
 [
-"Robert Frost",
-"**Dust of Snow**: a crow shakes snow from a **hemlock** tree onto the poet and his bad mood lifts. **Fire and Ice**: the world may end in fire (desire) or ice (hatred).",
+"Dust of Snow",
+"By **Robert Frost**. A **crow** shakes **dust of snow** from a **hemlock** tree onto the poet. His sad mood changes and he saves “some part of a day he had rued”. Small things can lift our mood.",
 "❄️"
 ],
 [
-"Animals in poems",
-"**A Tiger in the Zoo** (Leslie Norris): a caged tiger dreams of the jungle. **How to Tell Wild Animals** (Carolyn Wells): a funny guide to beasts.",
+"Fire and Ice",
+"Also by **Frost**. Some say the world will end in **fire**, some in **ice**. Fire stands for **desire** (greed), ice for **hatred**. Either would be enough to destroy the world.",
+"🔥"
+],
+[
+"A Tiger in the Zoo",
+"By **Leslie Norris**. The tiger paces in his **concrete cell**, ignoring visitors. He should be hiding in long grass near a water hole. At night he stares at the **brilliant stars**.",
 "🐅"
 ],
 [
-"Childhood",
-"**The Ball Poem** (John Berryman): a boy loses a ball and learns about loss. **Amanda!** (Robin Klein): a girl tired of instructions dreams of freedom.",
-"⚽"
+"How to Tell Wild Animals",
+"By **Carolyn Wells**. A funny poem: if a beast eats you, it is a **Bengal Tiger**; if it hugs you, a **bear**; if it weeps while eating you, a **crocodile**; a **chameleon** has no ears and changes colour.",
+"🦎"
 ],
 [
-"Nature images",
-"**The Trees** (Adrienne Rich): trees move out of a house to the forest. **Fog** (Carl Sandburg): fog comes “**on little cat feet**”.",
-"🌳"
-],
-[
-"Fun and beauty",
-"**The Tale of Custard the Dragon** (Ogden Nash): a “cowardly” dragon saves Belinda from a pirate. **For Anne Gregory** (W. B. Yeats): love for beauty versus the true self.",
-"🐉"
+"Poetic devices",
+"**Symbols**: fire and ice. **Alliteration**: “**s**ome **s**ay”. **Contrast**: the tiger’s cage versus the forest. **Humour and pun**: “**bearer**” of a hug in Wells’ poem.",
+"✏️"
 ]
 ],
 "f": [
@@ -1688,6 +1996,425 @@ SYL.course({ cls: 10, id: 'english', ch: [
 "sparrow",
 "seagull"
 ],
+[
+"The tree in Dust of Snow is a ____ tree.",
+"hemlock",
+"mango",
+"pine",
+"neem"
+],
+[
+"In Fire and Ice, fire stands for ____.",
+"desire",
+"hatred",
+"winter",
+"light"
+],
+[
+"The tiger walks in his ____ cell.",
+"concrete",
+"wooden",
+"glass",
+"golden"
+],
+[
+"The beast that weeps while eating you is the ____.",
+"crocodile",
+"hyena",
+"bear",
+"lion"
+]
+],
+"t": [
+[
+"In Fire and Ice, ice stands for hatred.",
+1
+],
+[
+"The crow and hemlock usually suggest joy.",
+0,
+"They are usually dark symbols, yet here they bring cheer."
+],
+[
+"The caged tiger looks happily at the visitors.",
+0,
+"He ignores them."
+],
+[
+"How to Tell Wild Animals is a funny poem.",
+1
+]
+],
+"m": [
+[
+"Dust of Snow",
+"Robert Frost"
+],
+[
+"A Tiger in the Zoo",
+"Leslie Norris"
+],
+[
+"How to Tell Wild Animals",
+"Carolyn Wells"
+],
+[
+"fire",
+"desire"
+],
+[
+"ice",
+"hatred"
+]
+],
+"d": [
+[
+"rued",
+"regretted"
+],
+[
+"hemlock",
+"a poisonous plant or tree"
+],
+[
+"symbol",
+"a thing that stands for an idea"
+],
+[
+"alliteration",
+"same first sound in nearby words"
+]
+],
+"q": [
+[
+"How did the dust of snow change the poet’s day?",
+"His bad mood lifted and the rest of the day was saved.",
+"He fell ill.",
+"He went home angry.",
+"He began to cry."
+],
+[
+"Why does the poet say ice would also “suffice”?",
+"Hatred is as destructive as desire.",
+"Ice is very heavy.",
+"It is cold in winter.",
+"Ice melts quickly."
+],
+[
+"Where should the tiger be, according to the poet?",
+"Hiding in long grass near a water hole in the forest",
+"In a city street",
+"In a circus",
+"On a farm"
+],
+[
+"What does the tiger do at night?",
+"He stares at the brilliant stars",
+"He sleeps happily",
+"He plays with visitors",
+"He eats grass"
+],
+[
+"How can you tell a chameleon, as per Carolyn Wells?",
+"It has no ears and is the colour of the tree",
+"It hugs you",
+"It weeps",
+"It roars loudly"
+]
+],
+"s": {
+"q": "Which poem?",
+"bins": [
+"Dust of Snow",
+"Fire and Ice",
+"A Tiger in the Zoo"
+],
+"items": [
+[
+"hemlock tree",
+0
+],
+[
+"a mood that changes",
+0
+],
+[
+"desire and hatred",
+1
+],
+[
+"the end of the world",
+1
+],
+[
+"a concrete cell",
+2
+],
+[
+"brilliant stars",
+2
+]
+]
+},
+"h": [
+[
+"Mood lifter list",
+"🌈",
+"Notice small joys.",
+[
+"For one week, note one small thing that cheered you each day.",
+"Write it in one line, like Frost’s crow.",
+"At the end, pick your favourite.",
+"Write a four-line poem about it."
+]
+]
+]
+},
+{
+"n": 11,
+"title": "Poems: The Ball Poem, Amanda!, For Anne Gregory",
+"unit": "First Flight (poems)",
+"c": [
+[
+"The Ball Poem",
+"By **John Berryman**. A boy loses his ball in the **harbour**. The poet does not buy him another; the boy must learn the “**epistemology of loss**” — how to live with losing things.",
+"⚽"
+],
+[
+"Growing up",
+"The lost ball stands for **childhood** and things that are gone forever. Money cannot buy them back. Learning this is part of growing up.",
+"🧒"
+],
+[
+"Amanda!",
+"By **Robin Klein**. Amanda is scolded again and again: don’t bite your nails, sit up straight, do your homework. She dreams of being a **mermaid**, an **orphan**, or **Rapunzel** in a tower — all free.",
+"🧜"
+],
+[
+"For Anne Gregory",
+"By **W. B. Yeats**. A young man says no one will love Anne for herself, only for her **yellow hair**. Anne says she can dye it. The poet says only **God** can love a person for who they truly are.",
+"👩"
+],
+[
+"Reading them together",
+"All three poems are about **feelings of young people**: loss, the wish for freedom, and wanting to be loved for oneself. Notice the **italic lines** (the scolding) in Amanda!",
+"📖"
+]
+],
+"f": [
+[
+"The boy’s ball fell into the ____.",
+"harbour",
+"well",
+"river",
+"garden"
+],
+[
+"Amanda dreams of being a ____ in a green sea.",
+"mermaid",
+"queen",
+"bird",
+"pilot"
+],
+[
+"Anne Gregory has ____ hair.",
+"yellow",
+"black",
+"red",
+"grey"
+],
+[
+"The Ball Poem was written by John ____.",
+"Berryman",
+"Frost",
+"Klein",
+"Yeats"
+],
+[
+"Only ____ could love Anne for herself alone.",
+"God",
+"her mother",
+"the poet",
+"a king"
+]
+],
+"t": [
+[
+"The poet buys the boy a new ball.",
+0,
+"He lets the boy learn about loss."
+],
+[
+"Amanda is moody and does not reply to scolding.",
+1
+],
+[
+"Anne says she can dye her hair.",
+1
+],
+[
+"Rapunzel in Amanda! wants to let down her hair.",
+0,
+"She would never let it down: she wants to be alone."
+]
+],
+"m": [
+[
+"The Ball Poem",
+"John Berryman"
+],
+[
+"Amanda!",
+"Robin Klein"
+],
+[
+"For Anne Gregory",
+"W. B. Yeats"
+],
+[
+"harbour",
+"where the ball went"
+],
+[
+"Rapunzel",
+"a girl in a tower"
+]
+],
+"d": [
+[
+"epistemology",
+"the study of how we know things"
+],
+[
+"harbour",
+"sheltered water where ships stay"
+],
+[
+"ramparts",
+"protective walls"
+],
+[
+"sulk",
+"be silent in a bad mood"
+]
+],
+"q": [
+[
+"Why does the poet not offer the boy money for a new ball?",
+"The boy must learn to bear loss by himself.",
+"The poet has no money.",
+"The shops are closed.",
+"The boy does not like balls."
+],
+[
+"What does Amanda want most?",
+"Freedom and peace, away from constant scolding",
+"A new dress",
+"To be rich",
+"To win a race"
+],
+[
+"Why does Amanda want to be an orphan?",
+"She could roam the streets with no one to scold her",
+"She dislikes her friends",
+"She wants a new house",
+"She wants to be famous"
+],
+[
+"Why does Anne want to dye her hair?",
+"So she is loved for herself, not her hair",
+"To look older",
+"For a school play",
+"Because yellow is out of fashion"
+],
+[
+"What does “epistemology of loss” mean in the poem?",
+"Understanding what loss means and how to live with it",
+"A lesson in football",
+"Losing a game",
+"A science of balls"
+]
+],
+"s": {
+"q": "Which poem?",
+"bins": [
+"The Ball Poem",
+"Amanda!",
+"For Anne Gregory"
+],
+"items": [
+[
+"a ball in the harbour",
+0
+],
+[
+"learning about loss",
+0
+],
+[
+"a mermaid in the sea",
+1
+],
+[
+"do not bite your nails",
+1
+],
+[
+"yellow hair",
+2
+],
+[
+"only God can love",
+2
+]
+]
+},
+"h": [
+[
+"Write as Amanda",
+"💭",
+"See it from her side.",
+[
+"List five things grown-ups tell you often.",
+"Write how Amanda would answer each one.",
+"Then write how a parent might explain it.",
+"Discuss which side you agree with."
+]
+]
+]
+},
+{
+"n": 12,
+"title": "Poems: The Trees, Fog, Custard the Dragon",
+"unit": "First Flight (poems)",
+"c": [
+[
+"The Trees",
+"By **Adrienne Rich**. Trees kept inside a house move out to the **empty forest** at night. Roots, branches and leaves push free. It is a poem about **freedom** — of nature, and of women held back.",
+"🌳"
+],
+[
+"Fog",
+"By **Carl Sandburg**. “The fog comes **on little cat feet**.” It sits looking over the city and harbour, then moves on. The whole poem is one **extended metaphor**: fog is a cat.",
+"🌫️"
+],
+[
+"Custard the Dragon",
+"By **Ogden Nash**. **Belinda** lives with a kitten **Ink**, a mouse **Blink**, a dog **Mustard** and a dragon **Custard**, who is laughed at as a coward. When a **pirate** comes, Custard eats him!",
+"🐉"
+],
+[
+"Ballad and humour",
+"Custard is a **ballad**: a story in rhyming verse, with a refrain and funny made-up words. The others boast of being brave, but hide when danger comes.",
+"🎵"
+],
+[
+"Imagery",
+"All three poems paint **pictures**: roots working loose, a cat-like fog, a dragon “with a mouth like a fireplace”. Picture words are called **imagery**.",
+"🎨"
+]
+],
+"f": [
 [
 "Fog comes on little ____ feet.",
 "cat",
@@ -1703,60 +2430,67 @@ SYL.course({ cls: 10, id: 'english', ch: [
 "Natalya"
 ],
 [
-"Fire and Ice was written by Robert ____.",
-"Frost",
-"Nash",
-"Yeats",
-"Rich"
+"Belinda’s kitten was called ____.",
+"Ink",
+"Blink",
+"Mustard",
+"Custard"
 ],
 [
-"A Tiger in the Zoo was written by Leslie ____.",
-"Norris",
-"Wells",
-"Klein",
-"Sandburg"
+"In The Trees, the forest was ____ before the trees came.",
+"empty",
+"full",
+"burning",
+"frozen"
+],
+[
+"The Tale of Custard the Dragon was written by Ogden ____.",
+"Nash",
+"Rich",
+"Frost",
+"Wells"
 ]
 ],
 "t": [
 [
-"In Fire and Ice, ice stands for hatred.",
+"Custard was brave from the start.",
+0,
+"He was called a coward, but fought the pirate."
+],
+[
+"Fog compares fog to a cat.",
 1
 ],
 [
-"Custard the Dragon was brave from the start.",
+"In The Trees, trees move into the house.",
 0,
-"He was called cowardly, but fought the pirate."
+"They move out of the house to the forest."
 ],
 [
-"In The Ball Poem the boy learns about loss.",
+"Custard the Dragon is a ballad.",
 1
-],
-[
-"Fog compares fog to a dog.",
-0,
-"It compares fog to a cat."
 ]
 ],
 "m": [
 [
-"Dust of Snow",
-"Robert Frost"
+"The Trees",
+"Adrienne Rich"
 ],
 [
 "Fog",
 "Carl Sandburg"
 ],
 [
-"The Ball Poem",
-"John Berryman"
+"Custard the Dragon",
+"Ogden Nash"
 ],
 [
-"Amanda!",
-"Robin Klein"
+"Mustard",
+"the little dog"
 ],
 [
-"For Anne Gregory",
-"W. B. Yeats"
+"Blink",
+"the mouse"
 ]
 ],
 "d": [
@@ -1765,49 +2499,77 @@ SYL.course({ cls: 10, id: 'english', ch: [
 "calling one thing another"
 ],
 [
-"stanza",
-"a group of lines in a poem"
+"ballad",
+"a story told in a song-like poem"
 ],
 [
-"rhyme scheme",
-"pattern of rhyming endings"
+"imagery",
+"words that make pictures in the mind"
 ],
 [
-"personification",
-"giving human qualities to things"
+"haunches",
+"the back legs and hips of an animal"
 ]
 ],
 "q": [
 [
-"In Fire and Ice, “fire” stands for…",
-"desire",
-"hatred",
-"winter",
-"light"
+"What does the fog do in Sandburg’s poem?",
+"Sits looking over the harbour and city, then moves on",
+"Roars like a lion",
+"Brings rain",
+"Flies away like a bird"
+],
+[
+"Why was Custard called cowardly?",
+"He always cried for a nice safe cage",
+"He ran from mice",
+"He could not breathe fire",
+"He slept all day"
+],
+[
+"What did Custard do when the pirate came?",
+"He attacked and ate the pirate",
+"He hid under the bed",
+"He called the police",
+"He flew away"
+],
+[
+"What do Belinda and the pets do after the pirate is gone?",
+"They still boast they are braver than Custard",
+"They thank Custard humbly",
+"They leave the house",
+"They sell Custard"
+],
+[
+"What do the trees in Adrienne Rich’s poem stand for?",
+"The wish for freedom",
+"Wood for furniture",
+"A busy city",
+"Winter"
 ]
 ],
 "s": {
 "q": "Which poem?",
 "bins": [
-"Dust of Snow",
-"A Tiger in the Zoo",
+"The Trees",
+"Fog",
 "Custard the Dragon"
 ],
 "items": [
 [
-"hemlock tree",
+"roots working loose",
 0
 ],
 [
-"a mood that changes",
+"an empty forest",
 0
 ],
 [
-"a concrete cell",
+"little cat feet",
 1
 ],
 [
-"dreams of the jungle",
+"silent haunches",
 1
 ],
 [
@@ -1815,54 +2577,54 @@ SYL.course({ cls: 10, id: 'english', ch: [
 2
 ],
 [
-"a “cowardly” pet",
+"a mouth like a fireplace",
 2
 ]
 ]
 },
 "h": [
 [
-"Poem recital",
-"🎤",
-"Learn one poem by heart.",
+"Picture poem",
+"🖼️",
+"Draw a poem.",
 [
-"Pick your favourite poem from the list.",
-"Learn it two lines a day.",
-"Recite it with feeling.",
-"Explain its main idea in one line."
+"Pick Fog or The Trees.",
+"Draw the picture the poem makes in your mind.",
+"Write the poem’s key lines under it.",
+"Show it and explain one image."
 ]
 ]
 ]
 },
 {
-"n": 11,
-"title": "Footprints without Feet: Stories",
+"n": 13,
+"title": "Footprints: Surgery, Thief, Midnight Visitor",
 "unit": "Footprints without Feet",
 "c": [
 [
 "A Triumph of Surgery",
-"By **James Herriot**, a vet. **Tricki**, Mrs Pumphrey’s overfed dog, falls ill. Herriot takes him home: plain food and exercise “cure” him — a “triumph of surgery” without surgery.",
+"By **James Herriot**, a vet. **Tricki**, Mrs Pumphrey’s pet dog, is overfed with cakes and chocolates and falls ill. Herriot takes him to his surgery: plain food and play with other dogs cure him.",
 "🐶"
 ],
 [
+"The “cure”",
+"Mrs Pumphrey calls it a **triumph of surgery**, but there was no operation. The real lesson: **love must be wise**; spoiling a pet hurts it.",
+"💊"
+],
+[
 "The Thief’s Story",
-"By **Ruskin Bond**. **Hari Singh**, a young thief, works for **Anil**, who teaches him to read. He steals Anil’s money, then returns it, wanting an education more.",
+"By **Ruskin Bond**. **Hari Singh**, 15, a thief, works for **Anil**, a writer who pays him little but teaches him to read and write. Hari steals Anil’s **600 rupees**, then returns them.",
 "📚"
 ],
 [
+"Why Hari returned",
+"Hari realises that **education** could make him a big man, and that Anil trusted him. Trust and the chance to learn beat stolen money.",
+"🤝"
+],
+[
 "The Midnight Visitor",
-"By **Robert Arthur**. Secret agent **Ausable** tricks the spy **Max** into jumping onto a “**balcony**” that does not exist.",
+"By **Robert Arthur**. **Ausable**, a fat secret agent, finds the spy **Max** in his room with a gun. Ausable invents a **balcony** under the window; Max jumps out to hide and falls.",
 "🕵️"
-],
-[
-"Footprints without Feet",
-"By **H. G. Wells**. **Griffin**, a scientist who made himself **invisible**, robs and causes trouble because no one can see him — science misused.",
-"👣"
-],
-[
-"The Necklace and more",
-"**The Necklace** (Guy de Maupassant): **Matilda** loses a borrowed necklace and works ten years to replace it, then learns it was **fake**. Also **The Making of a Scientist** (Richard Ebright) and **A Question of Trust** (Horace Danby).",
-"💎"
 ]
 ],
 "f": [
@@ -1881,18 +2643,11 @@ SYL.course({ cls: 10, id: 'english', ch: [
 "Griffin"
 ],
 [
-"Griffin made himself ____.",
-"invisible",
-"rich",
-"tall",
-"famous"
-],
-[
-"Matilda’s borrowed necklace turned out to be ____.",
-"fake",
-"gold",
-"stolen",
-"new"
+"Hari stole ____ rupees from Anil.",
+"600",
+"100",
+"50",
+"1000"
 ],
 [
 "Ausable fooled Max with a balcony that did not ____.",
@@ -1900,6 +2655,13 @@ SYL.course({ cls: 10, id: 'english', ch: [
 "fall",
 "shine",
 "open"
+],
+[
+"Tricki was ill because he was ____.",
+"overfed",
+"hungry",
+"cold",
+"lonely"
 ]
 ],
 "t": [
@@ -1913,12 +2675,12 @@ SYL.course({ cls: 10, id: 'english', ch: [
 1
 ],
 [
-"Griffin used his invisibility for good.",
+"Ausable looked like a typical smart secret agent.",
 0,
-"He misused it."
+"He was fat and dull-looking, but clever."
 ],
 [
-"Richard Ebright’s interest in science began with butterflies.",
+"Anil taught Hari to write whole sentences.",
 1
 ]
 ],
@@ -1926,6 +2688,10 @@ SYL.course({ cls: 10, id: 'english', ch: [
 [
 "Tricki",
 "overfed dog"
+],
+[
+"Mrs Pumphrey",
+"Tricki’s owner"
 ],
 [
 "Anil",
@@ -1936,39 +2702,63 @@ SYL.course({ cls: 10, id: 'english', ch: [
 "fat secret agent"
 ],
 [
-"Griffin",
-"invisible man"
-],
-[
-"Matilda",
-"lost the necklace"
+"Max",
+"spy who jumped"
 ]
 ],
 "d": [
 [
-"invisible",
-"cannot be seen"
-],
-[
 "triumph",
 "a great success"
+],
+[
+"convalescence",
+"time of getting well after illness"
 ],
 [
 "agent",
 "a person working in secret for a country"
 ],
 [
-"pride",
-"high opinion of oneself"
+"gullible",
+"easily fooled"
 ]
 ],
 "q": [
 [
-"What is the lesson of The Necklace?",
-"Pride and pretending can cost a lot.",
-"Always buy gold.",
-"Friends lie.",
-"Parties are fun."
+"Why did Herriot take Tricki to his surgery?",
+"To keep him away from overfeeding and let him get well",
+"To operate on him",
+"To sell him",
+"To train him for shows"
+],
+[
+"How was Tricki cured?",
+"Plain food, water and play with other dogs",
+"Medicines and an operation",
+"More cakes",
+"Long sleep alone"
+],
+[
+"Why did Hari Singh come back to Anil?",
+"He wanted to learn and become a respected man, and Anil trusted him",
+"He was afraid of the police",
+"He missed the food",
+"He lost the money"
+],
+[
+"How did Anil know about the theft?",
+"He found the notes were wet but said nothing",
+"The police told him",
+"Hari confessed",
+"A neighbour saw it"
+],
+[
+"How did Ausable get rid of Max?",
+"He made up a balcony; Max jumped out of the window",
+"He shot him",
+"He called guards",
+"He ran away"
 ]
 ],
 "s": {
@@ -1976,7 +2766,7 @@ SYL.course({ cls: 10, id: 'english', ch: [
 "bins": [
 "A Triumph of Surgery",
 "The Thief’s Story",
-"The Necklace"
+"The Midnight Visitor"
 ],
 "items": [
 [
@@ -1992,35 +2782,461 @@ SYL.course({ cls: 10, id: 'english', ch: [
 1
 ],
 [
-"money returned at night",
+"wet currency notes",
 1
 ],
 [
-"ten years of hard work",
+"report on missiles",
 2
 ],
 [
-"a ball at the ministry",
+"an imaginary balcony",
 2
 ]
 ]
 },
 "h": [
 [
-"Story review",
-"⭐",
-"Review a story.",
+"Pet care chart",
+"🐾",
+"Wise love for a pet.",
 [
-"Pick one of these stories.",
-"Write the plot in five lines.",
-"Write one thing a character did right and one wrong.",
-"Give it stars and say why."
+"List what a healthy pet needs each day.",
+"Mark which treats are fine and which are not.",
+"Talk to a pet owner or vet.",
+"Make a poster: Love Wisely."
 ]
 ]
 ]
 },
 {
-"n": 12,
+"n": 14,
+"title": "Footprints: Trust, Invisible Man, Scientist",
+"unit": "Footprints without Feet",
+"c": [
+[
+"A Question of Trust",
+"By **Victor Canning**. **Horace Danby** robs one safe a year to buy rare books. In a house, a young lady catches him and claims to be the owner. He opens the safe for her — she was a thief too!",
+"🔐"
+],
+[
+"Irony in the story",
+"Horace, a thief, is **tricked by another thief**. He goes to prison while she escapes. Even thieves expect honesty from others.",
+"✨"
+],
+[
+"Footprints without Feet",
+"By **H. G. Wells**. **Griffin**, a scientist, makes himself **invisible**. Two boys see his muddy **footprints** in London. He robs shops and a landlord to survive.",
+"👣"
+],
+[
+"Griffin in Iping",
+"At an inn in **Iping**, wrapped in bandages, he frightens Mrs Hall and steals. When caught, he takes off his clothes and vanishes — a **lawless** man misusing science.",
+"🧪"
+],
+[
+"The Making of a Scientist",
+"**Richard Ebright** collected **butterflies** as a child. His mother encouraged him. He won science fairs and studied the **viceroy butterfly** and cells — curiosity plus hard work.",
+"🦋"
+]
+],
+"f": [
+[
+"Horace Danby robbed safes to buy rare ____.",
+"books",
+"cars",
+"stamps",
+"jewels"
+],
+[
+"Griffin made himself ____.",
+"invisible",
+"rich",
+"tall",
+"famous"
+],
+[
+"Griffin stayed at an inn in ____.",
+"Iping",
+"London",
+"Paris",
+"Delhi"
+],
+[
+"Richard Ebright began by collecting ____.",
+"butterflies",
+"coins",
+"stamps",
+"shells"
+],
+[
+"Ebright was encouraged most by his ____.",
+"mother",
+"uncle",
+"teacher",
+"brother"
+]
+],
+"t": [
+[
+"The young lady in A Question of Trust owned the house.",
+0,
+"She was a thief herself."
+],
+[
+"Griffin used his invisibility for good.",
+0,
+"He misused it."
+],
+[
+"Richard Ebright’s interest in science began with butterflies.",
+1
+],
+[
+"Horace Danby went to prison in the end.",
+1
+]
+],
+"m": [
+[
+"Horace Danby",
+"thief who loved books"
+],
+[
+"Griffin",
+"invisible man"
+],
+[
+"Mrs Hall",
+"landlady at Iping"
+],
+[
+"Richard Ebright",
+"young scientist"
+],
+[
+"viceroy",
+"butterfly Ebright studied"
+]
+],
+"d": [
+[
+"invisible",
+"cannot be seen"
+],
+[
+"lawless",
+"not obeying laws"
+],
+[
+"curiosity",
+"a strong wish to know"
+],
+[
+"irony",
+"result opposite to what is expected"
+]
+],
+"q": [
+[
+"Why did Horace Danby rob safes?",
+"To buy rare and expensive books",
+"To give to the poor",
+"To pay debts",
+"For fun"
+],
+[
+"How did the lady trick Horace?",
+"She pretended to be the owner and made him open the safe",
+"She called the police",
+"She paid him",
+"She locked him in"
+],
+[
+"How did the two boys notice Griffin?",
+"They saw fresh muddy footprints with no one there",
+"He spoke to them",
+"They saw his shadow",
+"A dog barked"
+],
+[
+"Why was Griffin called a lawless person?",
+"He robbed, attacked and cheated people",
+"He was a judge",
+"He made laws",
+"He helped the police"
+],
+[
+"What made Richard Ebright a scientist?",
+"Curiosity, hard work and his mother’s support",
+"Luck alone",
+"Rich friends",
+"A gift of money"
+]
+],
+"s": {
+"q": "Which story?",
+"bins": [
+"A Question of Trust",
+"Footprints without Feet",
+"The Making of a Scientist"
+],
+"items": [
+[
+"rare books",
+0
+],
+[
+"a lady in red",
+0
+],
+[
+"muddy footprints",
+1
+],
+[
+"bandages at the inn",
+1
+],
+[
+"monarch butterflies",
+2
+],
+[
+"science fairs",
+2
+]
+]
+},
+"h": [
+[
+"Science fair idea",
+"🔬",
+"Be like Ebright.",
+[
+"Pick a question you wonder about at home.",
+"Plan a small safe test with a grown-up.",
+"Note what you see for a week.",
+"Make a one-page report with a drawing."
+]
+]
+]
+},
+{
+"n": 15,
+"title": "Footprints: The Necklace, Bholi, The Book That Saved the Earth",
+"unit": "Footprints without Feet",
+"c": [
+[
+"The Necklace",
+"By **Guy de Maupassant**. **Matilda Loisel** borrows a diamond necklace from **Madame Forestier** for a ball and loses it. She and her husband work for **ten years** to repay a new one.",
+"💎"
+],
+[
+"The twist",
+"After ten years Matilda learns the borrowed necklace was **fake**, worth only **500 francs**. Her **pride** and wish to show off cost her youth.",
+"😲"
+],
+[
+"Bholi",
+"By **K. A. Abbas**. **Sulekha**, called **Bholi**, was slow and stammered after a fall and smallpox. A kind **teacher** gives her confidence. She refuses to marry the greedy old **Bishamber**, who asked for dowry.",
+"👧"
+],
+[
+"The Book That Saved the Earth",
+"By **Claire Boiko**, a play set in the 25th century. Martians plan to invade Earth. In a library, they misread **Mother Goose** nursery rhymes and flee in fear.",
+"📕"
+],
+[
+"Big ideas",
+"**Pride** (The Necklace), **education gives voice** (Bholi), and **humour and books** (Mother Goose) — each story turns on a surprising end.",
+"💡"
+]
+],
+"f": [
+[
+"Matilda borrowed the necklace from Madame ____.",
+"Forestier",
+"Pumphrey",
+"Hall",
+"Loisel"
+],
+[
+"The necklace was really worth only 500 ____.",
+"francs",
+"pesos",
+"rupees",
+"dollars"
+],
+[
+"Bholi’s real name was ____.",
+"Sulekha",
+"Radha",
+"Amanda",
+"Matilda"
+],
+[
+"Bholi refused to marry ____.",
+"Bishamber",
+"Anil",
+"Ramlal",
+"Max"
+],
+[
+"The Martians were frightened by ____ rhymes.",
+"Mother Goose",
+"Shakespeare",
+"Frost",
+"Tagore"
+]
+],
+"t": [
+[
+"Matilda worked ten years to replace the necklace.",
+1
+],
+[
+"Bholi agreed to marry Bishamber.",
+0,
+"She refused when he asked for dowry."
+],
+[
+"The Book That Saved the Earth is a play.",
+1
+],
+[
+"The Martians understood the nursery rhymes correctly.",
+0,
+"They misread them and got scared."
+]
+],
+"m": [
+[
+"Matilda",
+"lost the necklace"
+],
+[
+"Bholi",
+"girl who found her voice"
+],
+[
+"Bishamber",
+"greedy groom"
+],
+[
+"Think-Tank",
+"Martian leader"
+],
+[
+"Mother Goose",
+"book of rhymes"
+]
+],
+"d": [
+[
+"pride",
+"high opinion of oneself"
+],
+[
+"dowry",
+"money or goods asked from the bride’s family"
+],
+[
+"stammer",
+"to speak with breaks and repeats"
+],
+[
+"invasion",
+"entering a place by force"
+]
+],
+"q": [
+[
+"What is the lesson of The Necklace?",
+"Pride and pretending can cost a lot",
+"Always buy gold",
+"Friends lie",
+"Parties are fun"
+],
+[
+"Why did the Loisels not tell Madame Forestier the truth?",
+"They feared shame and being called thieves",
+"They forgot",
+"She was away",
+"They were rich"
+],
+[
+"How did the teacher change Bholi’s life?",
+"She spoke kindly and gave her confidence to speak",
+"She gave her money",
+"She found her a husband",
+"She sent her away"
+],
+[
+"Why did Bholi refuse Bishamber?",
+"He was greedy and asked for dowry",
+"He was too young",
+"He lived far away",
+"She wanted to travel"
+],
+[
+"Why did the Martians give up the invasion?",
+"They misread nursery rhymes and thought Earth was dangerous",
+"Earth had more soldiers",
+"Their ship broke",
+"They made friends"
+]
+],
+"s": {
+"q": "Which story?",
+"bins": [
+"The Necklace",
+"Bholi",
+"The Book That Saved the Earth"
+],
+"items": [
+[
+"a ball at the ministry",
+0
+],
+[
+"ten years of hard work",
+0
+],
+[
+"a kind teacher",
+1
+],
+[
+"refusing dowry",
+1
+],
+[
+"Martians in a library",
+2
+],
+[
+"Humpty Dumpty",
+2
+]
+]
+},
+"h": [
+[
+"Speak up",
+"🗣️",
+"Like Bholi.",
+[
+"Think of something you want to say but feel shy about.",
+"Practise it in front of a mirror.",
+"Say it to a family member.",
+"Write how it felt afterwards."
+]
+]
+]
+},
+{
+"n": 16,
 "title": "Grammar and Writing",
 "unit": "Grammar and writing",
 "c": [
@@ -2154,6 +3370,41 @@ SYL.course({ cls: 10, id: 'english', ch: [
 "Neither of them were there.",
 "Neither of them are there.",
 "Neither of them have there."
+],
+[
+"Change to reported speech: She said, “I am tired.”",
+"She said that she was tired.",
+"She said that I am tired.",
+"She says she is tired.",
+"She said she will tired."
+],
+[
+"Choose the correct modal: You ____ wear a helmet while riding.",
+"must",
+"might",
+"can’t",
+"would"
+],
+[
+"Choose the correct verb: Each of the students ____ a book.",
+"has",
+"have",
+"are having",
+"were"
+],
+[
+"Which tense is “She has finished her work”?",
+"Present perfect",
+"Simple past",
+"Past perfect",
+"Future"
+],
+[
+"An analytical paragraph is usually written about?",
+"A chart, graph or data given",
+"A personal story",
+"A poem",
+"A letter to a friend"
 ]
 ],
 "s": {

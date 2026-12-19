@@ -260,6 +260,48 @@ euc9
 "48 min",
 "12 min",
 "96 min"
+],
+[
+"Find the HCF of 96 and 404 using prime factors.",
+"4",
+"8",
+"12",
+"2"
+],
+[
+"Find the LCM of 6, 72 and 120.",
+"360",
+"720",
+"120",
+"240"
+],
+[
+"Two tankers hold 850 L and 680 L. Largest container that measures both exactly?",
+"170 L",
+"85 L",
+"34 L",
+"68 L"
+],
+[
+"Sonia takes 18 min and Ravi 12 min to drive one round of a field. Starting together, they meet again at the start after?",
+"36 minutes",
+"30 minutes",
+"6 minutes",
+"216 minutes"
+],
+[
+"Which of these is irrational?",
+"5 − √3",
+"√16",
+"22/7",
+"0.5"
+],
+[
+"Why is 7 × 11 × 13 + 13 a composite number?",
+"It equals 13 × 78, so it has factors other than 1 and itself",
+"It is odd",
+"It ends in 4",
+"It is prime"
 ]
 ],
 "s": {
@@ -455,6 +497,48 @@ lpoly
 "x² − 3x + 2",
 "x² + 2x − 3",
 "x² − 2x + 3"
+],
+[
+"Find the zeros of x² − 2x − 8.",
+"4 and −2",
+"−4 and 2",
+"2 and 8",
+"−8 and 1"
+],
+[
+"A quadratic polynomial whose zeros add to 1/4 and multiply to −1 is?",
+"4x² − x − 4",
+"4x² + x − 4",
+"x² − 4x − 1",
+"4x² − x + 4"
+],
+[
+"The graph of y = p(x) cuts the x-axis at 3 points. How many zeros does p(x) have?",
+"3",
+"2",
+"1",
+"0"
+],
+[
+"If one zero of x² − 5x + k is 2, then k = ?",
+"6",
+"3",
+"10",
+"−6"
+],
+[
+"Zeros of 6x² − 3 − 7x are?",
+"3/2 and −1/3",
+"−3/2 and 1/3",
+"3 and −1",
+"1/2 and 3"
+],
+[
+"The graph of y = x² − 4 is a?",
+"Parabola opening upwards",
+"Straight line",
+"Parabola opening downwards",
+"Circle"
 ]
 ],
 "s": {
@@ -650,6 +734,48 @@ lin2
 "8",
 "16",
 "10"
+],
+[
+"10 students took part in a quiz; there were 4 more girls than boys. How many girls?",
+"7",
+"6",
+"3",
+"4"
+],
+[
+"5 pencils and 7 pens cost ₹50; 7 pencils and 5 pens cost ₹46. Cost of one pen?",
+"₹5",
+"₹3",
+"₹4",
+"₹6"
+],
+[
+"The lines 2x + 3y = 9 and 4x + 6y = 18 are?",
+"Coincident",
+"Parallel",
+"Intersecting",
+"Perpendicular"
+],
+[
+"For what k do kx + 3y = 3 and 12x + ky = 6 have no solution?",
+"−6",
+"6",
+"0",
+"3"
+],
+[
+"A fraction becomes 9/11 if 2 is added to both numbers. It becomes 5/6 if 3 is added to both. The fraction?",
+"7/9",
+"5/7",
+"3/4",
+"9/11"
+],
+[
+"Half the perimeter of a rectangular garden is 36 m and length is 4 m more than width. The width?",
+"16 m",
+"20 m",
+"18 m",
+"14 m"
 ]
 ],
 "s": {
@@ -845,6 +971,48 @@ quad10
 "3",
 "9",
 "18"
+],
+[
+"The product of two consecutive positive integers is 306. The integers are?",
+"17 and 18",
+"16 and 17",
+"18 and 19",
+"15 and 16"
+],
+[
+"Rohan’s mother is 26 years older than him. The product of their ages 3 years from now is 360. Rohan’s age now?",
+"7 years",
+"10 years",
+"12 years",
+"9 years"
+],
+[
+"The altitude of a right triangle is 7 cm less than its base. Hypotenuse 13 cm. The base?",
+"12 cm",
+"5 cm",
+"13 cm",
+"7 cm"
+],
+[
+"Roots of 2x² − 7x + 3 = 0?",
+"3 and 1/2",
+"−3 and −1/2",
+"7 and 3",
+"1 and 3/2"
+],
+[
+"For which value of k does 2x² + kx + 3 = 0 have equal roots?",
+"±2√6",
+"±6",
+"±3",
+"0"
+],
+[
+"Is it possible to design a rectangular park of perimeter 80 m and area 400 m²?",
+"Yes, a 20 m × 20 m square",
+"No, never",
+"Yes, 30 m × 10 m",
+"Yes, 40 m × 10 m"
 ]
 ],
 "s": {
@@ -1040,6 +1208,48 @@ apsum
 "34th",
 "30th",
 "27th"
+],
+[
+"Which term of the AP 3, 8, 13, 18, … is 78?",
+"16th",
+"15th",
+"17th",
+"14th"
+],
+[
+"How many three-digit numbers are divisible by 7?",
+"128",
+"129",
+"100",
+"142"
+],
+[
+"Find the sum of the first 22 terms of 8, 3, −2, …",
+"−979",
+"979",
+"−97",
+"−1000"
+],
+[
+"A sum of ₹700 is to be given as 7 prizes, each ₹20 less than the one before. The first prize?",
+"₹160",
+"₹140",
+"₹120",
+"₹100"
+],
+[
+"The 10th term of √2, √8, √18, … is?",
+"√200",
+"√100",
+"10√3",
+"√162"
+],
+[
+"Subba Rao’s salary started at ₹5000 in 1995 and rose by ₹200 a year. In which year did it reach ₹7000?",
+"2005",
+"2000",
+"2010",
+"2004"
 ]
 ],
 "s": {
@@ -1235,6 +1445,48 @@ pyth
 "18 m",
 "6 m",
 "10 m"
+],
+[
+"In △ABC, DE ∥ BC with AD/DB = 3/5 and AC = 5.6 cm. AE = ?",
+"2.1 cm",
+"3.5 cm",
+"1.4 cm",
+"2.8 cm"
+],
+[
+"A girl 90 cm tall walks away from a 3.6 m lamp post. Her shadow when she is 4.8 m from the post?",
+"1.6 m",
+"1.2 m",
+"2 m",
+"4.8 m"
+],
+[
+"Two triangles with angles 50°, 60°, 70° each are similar by?",
+"AAA",
+"SSS",
+"SAS",
+"RHS"
+],
+[
+"Sides of two similar triangles are in ratio 2 : 3. Ratio of their perimeters?",
+"2 : 3",
+"4 : 9",
+"3 : 2",
+"8 : 27"
+],
+[
+"A vertical pole 6 m long casts a 4 m shadow; a tower casts 28 m at the same time. Height of the tower?",
+"42 m",
+"18.7 m",
+"24 m",
+"36 m"
+],
+[
+"Which statement about similar triangles is always true?",
+"Corresponding angles are equal",
+"They are the same size",
+"All sides are equal",
+"Their areas are equal"
 ]
 ],
 "s": {
@@ -1431,6 +1683,48 @@ mid9
 "(0, −4)",
 "(4, 4)",
 "(1, −1)"
+],
+[
+"Distance between (2, 3) and (4, 1)?",
+"2√2",
+"4",
+"2",
+"√2"
+],
+[
+"Find x if the distance between (x, 2) and (3, −6) is 10.",
+"9 or −3",
+"6 or −6",
+"3",
+"13"
+],
+[
+"Coordinates of the point dividing (−1, 7) and (4, −3) in ratio 2 : 3?",
+"(1, 3)",
+"(2, 1)",
+"(1, 2)",
+"(3, 1)"
+],
+[
+"Are (1, 5), (2, 3) and (−2, −11) collinear?",
+"No",
+"Yes",
+"Only two of them",
+"Cannot say"
+],
+[
+"The midpoint of (−2, 8) and (−6, −4)?",
+"(−4, 2)",
+"(4, 2)",
+"(−4, −2)",
+"(−8, 4)"
+],
+[
+"A point on the x-axis equidistant from (2, −5) and (−2, 9) is?",
+"(−7, 0)",
+"(7, 0)",
+"(0, 7)",
+"(2, 0)"
 ]
 ],
 "s": {
@@ -1626,6 +1920,48 @@ trig
 "1/2",
 "√3",
 "0"
+],
+[
+"If sin A = 3/4, then cos A = ?",
+"√7/4",
+"1/4",
+"4/3",
+"3/√7"
+],
+[
+"Evaluate 2 tan²45° + cos²30° − sin²60°.",
+"2",
+"1",
+"0",
+"3"
+],
+[
+"If tan(A + B) = √3 and tan(A − B) = 1/√3, A and B are?",
+"A = 45°, B = 15°",
+"A = 60°, B = 30°",
+"A = 30°, B = 15°",
+"A = 45°, B = 45°"
+],
+[
+"(1 + tan²A) equals?",
+"sec²A",
+"cosec²A",
+"cos²A",
+"1"
+],
+[
+"In △ABC right-angled at B, AB = 24 cm, BC = 7 cm. sin A = ?",
+"7/25",
+"24/25",
+"7/24",
+"25/7"
+],
+[
+"Value of sin 60° cos 30° + sin 30° cos 60°?",
+"1",
+"1/2",
+"√3/2",
+"0"
 ]
 ],
 "s": {
@@ -1815,6 +2151,48 @@ hd
 "30 m",
 "15 m",
 "60 m"
+],
+[
+"A tower stands vertically; from 15 m away its top is at 60°. Height of the tower?",
+"15√3 m",
+"15 m",
+"30 m",
+"5√3 m"
+],
+[
+"A kite flies at 60 m with a string at 60° to the ground. Length of the string?",
+"40√3 m",
+"60 m",
+"120 m",
+"30√3 m"
+],
+[
+"The shadow of a tower is 40 m longer when the Sun’s altitude is 30° than at 60°. Height of the tower?",
+"20√3 m",
+"40 m",
+"40√3 m",
+"20 m"
+],
+[
+"A 1.5 m tall boy sees a 30 m building top at 30°. His distance from the building?",
+"28.5√3 m",
+"30√3 m",
+"28.5 m",
+"15 m"
+],
+[
+"A tree breaks; the top touches the ground at 30°, 8 m from the foot. Original height?",
+"8√3 m",
+"16 m",
+"8 m",
+"24 m"
+],
+[
+"The angle of elevation of the top of a tower increases as you?",
+"Walk towards it",
+"Walk away",
+"Stand still",
+"Climb down"
 ]
 ],
 "s": {
@@ -2010,6 +2388,48 @@ circ9
 "70°",
 "90°",
 "140°"
+],
+[
+"How many tangents can a circle have?",
+"Infinitely many",
+"One",
+"Two",
+"Four"
+],
+[
+"The tangent from a point 25 cm from the centre is 24 cm long. The radius?",
+"7 cm",
+"1 cm",
+"49 cm",
+"12 cm"
+],
+[
+"A quadrilateral ABCD is drawn so all its sides touch a circle. Then?",
+"AB + CD = AD + BC",
+"AB = CD",
+"All sides are equal",
+"AB + BC = CD"
+],
+[
+"The angle between a tangent and the radius at the point of contact is?",
+"90°",
+"45°",
+"60°",
+"180°"
+],
+[
+"Two concentric circles have radii 5 cm and 3 cm. Length of a chord of the larger touching the smaller?",
+"8 cm",
+"4 cm",
+"6 cm",
+"10 cm"
+],
+[
+"Tangents at the ends of a diameter are?",
+"Parallel",
+"Perpendicular",
+"Intersecting",
+"Equal to the radius"
 ]
 ],
 "s": {
@@ -2205,6 +2625,48 @@ circ9
 "154 cm²",
 "22 cm²",
 "38.5 cm²"
+],
+[
+"Area of a quadrant of a circle with circumference 22 cm (π = 22/7)?",
+"77/8 cm²",
+"77/2 cm²",
+"154 cm²",
+"11 cm²"
+],
+[
+"A minute hand is 14 cm long. Area swept in 5 minutes (π = 22/7)?",
+"154/3 cm²",
+"154 cm²",
+"77 cm²",
+"44 cm²"
+],
+[
+"A horse is tied with a 5 m rope at the corner of a square field. Area it can graze (π = 3.14)?",
+"19.625 m²",
+"78.5 m²",
+"25 m²",
+"39.25 m²"
+],
+[
+"The length of an arc of angle 60° in a circle of radius 21 cm (π = 22/7)?",
+"22 cm",
+"44 cm",
+"11 cm",
+"66 cm"
+],
+[
+"Area of a sector of angle 90° in a circle of radius 7 cm (π = 22/7)?",
+"38.5 cm²",
+"154 cm²",
+"77 cm²",
+"11 cm²"
+],
+[
+"A car wheel has diameter 80 cm. Turns made in 10 minutes at 66 km/h (π = 22/7)?",
+"4375",
+"2500",
+"6600",
+"3750"
 ]
 ],
 "s": {
@@ -2399,6 +2861,48 @@ comb10
 "14 cm",
 "12 cm",
 "7 cm"
+],
+[
+"Two cubes of volume 64 cm³ each are joined end to end. Surface area of the cuboid?",
+"160 cm²",
+"192 cm²",
+"128 cm²",
+"96 cm²"
+],
+[
+"A vessel is a hemisphere with a cylinder on top. To find its inner surface we add?",
+"CSA of hemisphere + CSA of cylinder",
+"Both total surface areas",
+"Volumes",
+"Only the base areas"
+],
+[
+"A solid of a cone on a hemisphere of radius 1 cm, cone height 1 cm. Volume in terms of π?",
+"π cm³",
+"2π cm³",
+"π/3 cm³",
+"3π cm³"
+],
+[
+"A metal sphere of radius 4.2 cm is melted into a cylinder of radius 6 cm. Height of the cylinder?",
+"2.744 cm",
+"4.2 cm",
+"3 cm",
+"1.4 cm"
+],
+[
+"Volume of a cone of radius 3 cm and height 7 cm (π = 22/7)?",
+"66 cm³",
+"198 cm³",
+"22 cm³",
+"132 cm³"
+],
+[
+"When a solid is melted and recast, what stays the same?",
+"Volume",
+"Surface area",
+"Shape",
+"Number of faces"
 ]
 ],
 "s": {
@@ -2595,6 +3099,48 @@ stat9
 "0–10",
 "20–30",
 "none"
+],
+[
+"The class mark of 10–25 is?",
+"17.5",
+"15",
+"25",
+"35"
+],
+[
+"The modal class is the class with?",
+"The highest frequency",
+"The lowest frequency",
+"The middle position",
+"The biggest width"
+],
+[
+"To find the median of grouped data we first find?",
+"n/2 and the cumulative frequency",
+"The highest frequency",
+"The range",
+"The class size only"
+],
+[
+"Which measure is best for the most popular shoe size?",
+"Mode",
+"Mean",
+"Median",
+"Range"
+],
+[
+"Mean of 5 numbers is 18. If one number is removed the mean is 16. The removed number?",
+"26",
+"18",
+"16",
+"2"
+],
+[
+"An ogive is a graph of?",
+"Cumulative frequency",
+"Class marks only",
+"Mode",
+"Probability"
 ]
 ],
 "s": {
@@ -2790,6 +3336,48 @@ prob9
 "1/7",
 "1/53",
 "53/366"
+],
+[
+"Probability of an event that is sure to happen is?",
+"1",
+"0",
+"0.5",
+"100"
+],
+[
+"A die is thrown. P(a number less than 7)?",
+"1",
+"1/6",
+"0",
+"5/6"
+],
+[
+"P(E) = 0.05. P(not E) = ?",
+"0.95",
+"0.05",
+"0.5",
+"1.05"
+],
+[
+"A bag has 5 red and 8 white balls. P(not red)?",
+"8/13",
+"5/13",
+"5/8",
+"1/13"
+],
+[
+"Two coins are tossed. P(at least one head)?",
+"3/4",
+"1/2",
+"1/4",
+"1"
+],
+[
+"A box has 90 discs numbered 1 to 90. P(a two-digit number)?",
+"9/10",
+"1/10",
+"1/9",
+"89/90"
 ]
 ],
 "s": {

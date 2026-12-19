@@ -123,6 +123,41 @@ SYL.course({ cls: 9, id: 'social', ch: [
 "A modern novel",
 "A TV serial",
 "A school textbook"
+],
+[
+"Which is a secondary source?",
+"A history textbook written today",
+"An Ashokan edict",
+"An old coin",
+"A temple inscription"
+],
+[
+"Geography mainly studies?",
+"The Earth, its places and people",
+"Only stars",
+"Only money",
+"Only kings"
+],
+[
+"Economics is the study of?",
+"How people use scarce resources",
+"Rocks",
+"Old stories",
+"Plants"
+],
+[
+"Political science studies?",
+"Government, power and citizens",
+"Weather",
+"Soil",
+"Music"
+],
+[
+"Why should a historian check many sources?",
+"To find the truth and avoid bias",
+"To make the book longer",
+"To copy them",
+"It is not needed"
 ]
 ],
 "s": {
@@ -311,6 +346,41 @@ SYL.course({ cls: 9, id: 'social', ch: [
 "Rivers add mud on top",
 "Snow keeps piling up",
 "The Moon pulls them"
+],
+[
+"Forces that act from inside the Earth are called?",
+"Endogenic forces",
+"Exogenic forces",
+"Magnetic forces",
+"Frictional forces"
+],
+[
+"Breaking of rocks in place by weather is called?",
+"Weathering",
+"Erosion",
+"Deposition",
+"Folding"
+],
+[
+"A sudden shaking of the Earth’s surface is an?",
+"Earthquake",
+"Avalanche",
+"Erosion",
+"Cyclone"
+],
+[
+"Wind-formed landforms are common in?",
+"Deserts",
+"Rainforests",
+"Polar seas",
+"River deltas"
+],
+[
+"A delta forms where a river?",
+"Deposits silt at its mouth",
+"Begins in mountains",
+"Falls from a cliff",
+"Flows underground"
 ]
 ],
 "s": {
@@ -510,6 +580,41 @@ SYL.course({ cls: 9, id: 'social', ch: [
 "Oxygen",
 "Carbon dioxide",
 "Argon"
+],
+[
+"The layer of the atmosphere where weather happens?",
+"Troposphere",
+"Stratosphere",
+"Mesosphere",
+"Thermosphere"
+],
+[
+"The ozone layer is found in the?",
+"Stratosphere",
+"Troposphere",
+"Exosphere",
+"Ionosphere"
+],
+[
+"Temperature generally ____ with height in the troposphere.",
+"Decreases",
+"Increases",
+"Stays the same",
+"Doubles"
+],
+[
+"The monsoon that brings most rain to India blows from the?",
+"South-west",
+"North-east",
+"North-west",
+"East only"
+],
+[
+"Weather means?",
+"The day-to-day state of the atmosphere",
+"Average over 30 years",
+"Only rainfall",
+"Only wind"
 ]
 ],
 "o": [
@@ -672,6 +777,41 @@ SYL.course({ cls: 9, id: 'social', ch: [
 "Rivers kept out the sun",
 "There were no animals there",
 "To avoid farming"
+],
+[
+"Which was a planned Harappan city with a Great Bath?",
+"Mohenjo-daro",
+"Pataliputra",
+"Delhi",
+"Hampi"
+],
+[
+"Lothal, a Harappan port with a dockyard, is in?",
+"Gujarat",
+"Punjab",
+"Bihar",
+"Kerala"
+],
+[
+"The Old Stone Age is also called the?",
+"Palaeolithic",
+"Neolithic",
+"Iron Age",
+"Mesolithic"
+],
+[
+"Farming and settled villages began in the?",
+"Neolithic Age",
+"Palaeolithic Age",
+"Gupta Age",
+"Mughal Age"
+],
+[
+"Bhimbetka rock shelters, with ancient paintings, are in?",
+"Madhya Pradesh",
+"Assam",
+"Goa",
+"Haryana"
 ]
 ],
 "o": [
@@ -837,6 +977,41 @@ SYL.course({ cls: 9, id: 'social', ch: [
 "A Mughal coin",
 "A Chola ship",
 "A Harappan seal"
+],
+[
+"Ashoka gave up war after the battle of?",
+"Kalinga",
+"Panipat",
+"Plassey",
+"Haldighati"
+],
+[
+"Who founded the Maurya Empire?",
+"Chandragupta Maurya",
+"Ashoka",
+"Samudragupta",
+"Harsha"
+],
+[
+"The Gupta period is famous for advances in?",
+"Science, art and literature",
+"Railways",
+"Printing",
+"Cricket"
+],
+[
+"Aryabhata was a famous?",
+"Mathematician and astronomer",
+"King",
+"Poet only",
+"Traveller"
+],
+[
+"The 16 large kingdoms of ancient India were called?",
+"Mahajanapadas",
+"Provinces",
+"Sultanates",
+"Subahs"
 ]
 ],
 "o": [
@@ -986,6 +1161,41 @@ SYL.course({ cls: 9, id: 'social', ch: [
 "Free and fair elections",
 "Rule of law",
 "Equal vote for all"
+],
+[
+"In a democracy, the final power lies with the?",
+"People",
+"Army",
+"King",
+"Rich"
+],
+[
+"India became a republic on?",
+"26 January 1950",
+"15 August 1947",
+"2 October 1950",
+"26 November 1949"
+],
+[
+"Rule of law means?",
+"Everyone is equal before the law",
+"Leaders are above the law",
+"Only judges follow laws",
+"No laws"
+],
+[
+"Which is a feature of democracy?",
+"Free and fair elections",
+"Rule by one family forever",
+"No newspapers",
+"No opposition"
+],
+[
+"Why is democracy said to improve the quality of decisions?",
+"It needs discussion and consultation",
+"One person decides quickly",
+"It avoids debate",
+"It ignores citizens"
 ]
 ],
 "s": {
@@ -1173,6 +1383,41 @@ SYL.course({ cls: 9, id: 'social', ch: [
 "To save paper",
 "To hide results",
 "So no one votes"
+],
+[
+"The minimum voting age in India is?",
+"18 years",
+"21 years",
+"16 years",
+"25 years"
+],
+[
+"Each area that elects one MLA or MP is a?",
+"Constituency",
+"District",
+"Ward only",
+"State"
+],
+[
+"The rules parties and candidates must follow during elections are the?",
+"Model Code of Conduct",
+"Constitution only",
+"Budget",
+"Census"
+],
+[
+"EVM stands for?",
+"Electronic Voting Machine",
+"Election Verification Model",
+"Electric Vote Meter",
+"Every Voter Matters"
+],
+[
+"Why are some seats reserved for SC and ST candidates?",
+"To ensure fair representation of weaker sections",
+"To stop elections",
+"For rich people",
+"For foreigners"
 ]
 ],
 "o": [
@@ -1336,6 +1581,41 @@ SYL.course({ cls: 9, id: 'social', ch: [
 "The book",
 "₹200 saved",
 "Nothing"
+],
+[
+"Scarcity means?",
+"Wants are more than the resources available",
+"Plenty of everything",
+"No wants",
+"Free goods only"
+],
+[
+"Land, labour, capital and entrepreneurship are?",
+"Factors of production",
+"Types of taxes",
+"Kinds of money",
+"Markets"
+],
+[
+"A factory machine is an example of?",
+"Physical capital",
+"Land",
+"Labour",
+"Rent"
+],
+[
+"Which is a need, not a want?",
+"Clean drinking water",
+"A video game",
+"A luxury car",
+"A designer bag"
+],
+[
+"The reward for land is called?",
+"Rent",
+"Wages",
+"Interest",
+"Profit"
 ]
 ],
 "s": {
@@ -1528,6 +1808,41 @@ SYL.course({ cls: 9, id: 'social', ch: [
 "It rises a lot",
 "It stays fixed by law",
 "Mangoes become free"
+],
+[
+"When price rises, demand usually?",
+"Falls",
+"Rises",
+"Stays the same",
+"Disappears always"
+],
+[
+"When price rises, supply usually?",
+"Rises",
+"Falls",
+"Stays zero",
+"Stops"
+],
+[
+"The price at which demand equals supply is the?",
+"Equilibrium price",
+"Maximum price",
+"Discount price",
+"Tax price"
+],
+[
+"A market with only one seller is a?",
+"Monopoly",
+"Perfect competition",
+"Barter",
+"Fair"
+],
+[
+"Why does the government fix the MSP for crops?",
+"To protect farmers from very low prices",
+"To raise taxes",
+"To stop farming",
+"To help only traders"
 ]
 ],
 "s": {
@@ -1716,6 +2031,41 @@ SYL.course({ cls: 9, id: 'social', ch: [
 "They are the deepest parts",
 "They are freezing",
 "They have no fish"
+],
+[
+"The largest ocean is the?",
+"Pacific Ocean",
+"Atlantic Ocean",
+"Indian Ocean",
+"Arctic Ocean"
+],
+[
+"Regular rise and fall of sea level is called?",
+"Tides",
+"Waves",
+"Currents",
+"Tsunamis"
+],
+[
+"Tides are caused mainly by the pull of the?",
+"Moon",
+"Wind",
+"Clouds",
+"Mountains"
+],
+[
+"The deepest point on Earth, the Challenger Deep, is in the?",
+"Mariana Trench",
+"Indian Ocean",
+"Bay of Bengal",
+"Red Sea"
+],
+[
+"Huge sea waves caused by undersea earthquakes are?",
+"Tsunamis",
+"Tides",
+"Currents",
+"Monsoons"
 ]
 ],
 "o": [
@@ -1883,6 +2233,41 @@ SYL.course({ cls: 9, id: 'social', ch: [
 "They are the hottest places",
 "They have no people",
 "They have no plants"
+],
+[
+"Which forest has trees that shed leaves in one season?",
+"Deciduous forest",
+"Evergreen forest",
+"Desert vegetation",
+"Mangrove only"
+],
+[
+"Mangrove forests like the Sundarbans grow in?",
+"Salty coastal wetlands",
+"Deserts",
+"High mountains",
+"Grasslands"
+],
+[
+"A biodiversity hotspot in India is the?",
+"Western Ghats",
+"Thar Desert",
+"Indo-Gangetic plain",
+"Deccan only"
+],
+[
+"Kaziranga National Park is famous for the?",
+"One-horned rhinoceros",
+"Lion",
+"Snow leopard",
+"Camel"
+],
+[
+"The only home of Asiatic lions is?",
+"Gir, Gujarat",
+"Kaziranga",
+"Sundarbans",
+"Corbett"
 ]
 ],
 "s": {
@@ -2071,6 +2456,41 @@ SYL.course({ cls: 9, id: 'social', ch: [
 "A huge desert",
 "Help from the Ahoms",
 "Iron Age tools"
+],
+[
+"The Vijayanagara Empire’s capital was?",
+"Hampi",
+"Delhi",
+"Agra",
+"Pune"
+],
+[
+"The Ahoms defeated the Mughals at the Battle of Saraighat under?",
+"Lachit Borphukan",
+"Shivaji",
+"Rana Pratap",
+"Krishnadeva Raya"
+],
+[
+"Krishnadeva Raya was a great ruler of?",
+"Vijayanagara",
+"Mughals",
+"Marathas",
+"Ahoms"
+],
+[
+"Shivaji was crowned Chhatrapati in?",
+"1674",
+"1526",
+"1757",
+"1857"
+],
+[
+"Maharana Pratap fought the Mughals at the Battle of?",
+"Haldighati",
+"Panipat",
+"Plassey",
+"Talikota"
 ]
 ],
 "o": [
@@ -2234,6 +2654,41 @@ SYL.course({ cls: 9, id: 'social', ch: [
 "Supreme Court",
 "Lok Sabha",
 "Election Commission"
+],
+[
+"The three organs of government are legislature, executive and?",
+"Judiciary",
+"Police",
+"Army",
+"Media"
+],
+[
+"Which organ makes laws?",
+"Legislature",
+"Executive",
+"Judiciary",
+"Election Commission"
+],
+[
+"The gram panchayat works at the level of the?",
+"Village",
+"State",
+"Country",
+"District only"
+],
+[
+"A government plan to solve a public problem is a?",
+"Public policy",
+"Private rule",
+"Court case",
+"Tax return"
+],
+[
+"Good governance needs?",
+"Transparency and accountability",
+"Secrecy",
+"One-man rule",
+"No elections"
 ]
 ],
 "o": [
@@ -2404,6 +2859,41 @@ SYL.course({ cls: 9, id: 'social', ch: [
 "Send the PIN",
 "Reply with OTP",
 "Share it with friends"
+],
+[
+"Simple interest on ₹2,000 at 5% per year for 2 years?",
+"₹200",
+"₹100",
+"₹2,200",
+"₹50"
+],
+[
+"A budget helps a family to?",
+"Plan income and spending",
+"Spend without limit",
+"Avoid saving",
+"Borrow more"
+],
+[
+"UPI is used for?",
+"Instant digital payments",
+"Watching films",
+"Sending parcels",
+"Booking doctors only"
+],
+[
+"Insurance protects a family against?",
+"Big losses from risks like illness or accidents",
+"All spending",
+"Taxes",
+"Interest"
+],
+[
+"You should never share your?",
+"OTP or PIN",
+"Name with the bank",
+"Account branch",
+"Passbook colour"
 ]
 ],
 "s": {
@@ -2592,6 +3082,41 @@ SYL.course({ cls: 9, id: 'social', ch: [
 "Print business cards",
 "Hire 100 people",
 "Buy an office"
+],
+[
+"A startup is a?",
+"New business built around a fresh idea",
+"Government office",
+"Old factory",
+"Bank loan"
+],
+[
+"A person who starts a business and takes risks is an?",
+"Entrepreneur",
+"Employee",
+"Consumer",
+"Investor only"
+],
+[
+"Startup India was launched by the government to?",
+"Support new businesses",
+"Close small shops",
+"Raise import taxes",
+"Stop loans"
+],
+[
+"A small first version of a product to test an idea is a?",
+"Prototype",
+"Patent",
+"Tax",
+"Invoice"
+],
+[
+"What does “failing forward” mean?",
+"Learning from failure to improve",
+"Giving up",
+"Hiding mistakes",
+"Blaming others"
 ]
 ],
 "o": [

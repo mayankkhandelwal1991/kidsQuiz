@@ -146,6 +146,41 @@ SYL.course({ cls: 9, id: 'science', ch: [
 "Physics",
 "Biology",
 "Astronomy"
+],
+[
+"The SI unit of length is the?",
+"metre",
+"centimetre",
+"foot",
+"kilometre"
+],
+[
+"A guess that can be tested by an experiment is a?",
+"Hypothesis",
+"Law",
+"Result",
+"Unit"
+],
+[
+"Why do we take several readings and find the average?",
+"To reduce errors in measurement",
+"To waste time",
+"To change the result",
+"To make the graph look nice"
+],
+[
+"The SI unit of mass is the?",
+"kilogram",
+"gram",
+"newton",
+"pound"
+],
+[
+"Which branch of science studies living things?",
+"Biology",
+"Physics",
+"Chemistry",
+"Geology"
 ]
 ],
 "o": [
@@ -321,6 +356,41 @@ SYL.course({ cls: 9, id: 'science', ch: [
 "Nucleus",
 "Mitochondria",
 "Cell membrane"
+],
+[
+"Who first saw cells in a cork slice in 1665?",
+"Robert Hooke",
+"Leeuwenhoek",
+"Darwin",
+"Mendel"
+],
+[
+"Which organelle is called the powerhouse of the cell?",
+"Mitochondria",
+"Ribosome",
+"Vacuole",
+"Golgi body"
+],
+[
+"Movement of water across a membrane from dilute to concentrated solution is?",
+"Osmosis",
+"Diffusion",
+"Respiration",
+"Evaporation"
+],
+[
+"Cells without a proper nucleus, like bacteria, are?",
+"Prokaryotic",
+"Eukaryotic",
+"Plant cells",
+"Nerve cells"
+],
+[
+"A grape kept in strong salt solution will?",
+"Shrink, as water moves out",
+"Swell",
+"Burst",
+"Stay the same"
 ]
 ],
 "s": {
@@ -519,6 +589,41 @@ SYL.course({ cls: 9, id: 'science', ch: [
 "Sclerenchyma",
 "Xylem",
 "Cork"
+],
+[
+"Which plant tissue carries water from roots to leaves?",
+"Xylem",
+"Phloem",
+"Epidermis",
+"Cork"
+],
+[
+"Which plant tissue carries food from leaves?",
+"Phloem",
+"Xylem",
+"Parenchyma",
+"Cork"
+],
+[
+"Growth in length of roots and stems happens because of?",
+"Apical meristem",
+"Cork",
+"Xylem",
+"Epidermis"
+],
+[
+"Which tissue joins bone to bone?",
+"Ligament",
+"Tendon",
+"Cartilage",
+"Blood"
+],
+[
+"Blood is a type of?",
+"Connective tissue",
+"Muscular tissue",
+"Nervous tissue",
+"Epithelial tissue"
 ]
 ],
 "s": {
@@ -718,6 +823,41 @@ SYL.course({ cls: 9, id: 'science', ch: [
 "240 km/h",
 "122 km/h",
 "30 km/h"
+],
+[
+"A runner goes 400 m around a track and ends at the start. Displacement?",
+"0 m",
+"400 m",
+"200 m",
+"800 m"
+],
+[
+"The slope of a distance–time graph gives?",
+"Speed",
+"Acceleration",
+"Distance",
+"Time"
+],
+[
+"A body moving in a circle at constant speed has?",
+"Changing velocity",
+"Constant velocity",
+"Zero acceleration",
+"No speed"
+],
+[
+"Using v = u + at: u = 5 m/s, a = 2 m/s², t = 3 s. v = ?",
+"11 m/s",
+"10 m/s",
+"6 m/s",
+"15 m/s"
+],
+[
+"The SI unit of acceleration is?",
+"m/s²",
+"m/s",
+"m",
+"s/m"
 ]
 ],
 "o": [
@@ -892,6 +1032,41 @@ SYL.course({ cls: 9, id: 'science', ch: [
 "Sieving",
 "Magnetism",
 "Handpicking"
+],
+[
+"Which is a homogeneous mixture?",
+"Salt solution",
+"Sand in water",
+"Oil in water",
+"Chalk in water"
+],
+[
+"Camphor is separated from salt by?",
+"Sublimation",
+"Filtration",
+"Distillation",
+"Magnet"
+],
+[
+"Colours in ink are separated by?",
+"Chromatography",
+"Sieving",
+"Filtration",
+"Decantation"
+],
+[
+"Cream is separated from milk by?",
+"Centrifugation",
+"Sublimation",
+"Evaporation",
+"Magnet"
+],
+[
+"Gases are separated from air by?",
+"Fractional distillation of liquid air",
+"Filtration",
+"Sieving",
+"Hand picking"
 ]
 ],
 "s": {
@@ -1096,6 +1271,41 @@ SYL.course({ cls: 9, id: 'science', ch: [
 "The bus pushes them",
 "Gravity increases",
 "Air pulls them"
+],
+[
+"Newton’s first law is also called the law of?",
+"Inertia",
+"Gravity",
+"Momentum only",
+"Energy"
+],
+[
+"Momentum = ?",
+"mass × velocity",
+"mass × acceleration",
+"force × time only",
+"mass ÷ velocity"
+],
+[
+"A gun recoils when fired because of Newton’s?",
+"Third law",
+"First law",
+"Law of gravity",
+"Second law only"
+],
+[
+"Momentum of a 5 kg ball moving at 4 m/s?",
+"20 kg m/s",
+"9 kg m/s",
+"1.25 kg m/s",
+"80 kg m/s"
+],
+[
+"A fielder pulls the hands back while catching to?",
+"Increase the time and reduce the force",
+"Look stylish",
+"Throw faster",
+"Increase the force"
 ]
 ],
 "s": {
@@ -1296,6 +1506,41 @@ SYL.course({ cls: 9, id: 'science', ch: [
 "10 J",
 "50 J",
 "7 J"
+],
+[
+"Work done is zero when the force and displacement are?",
+"At right angles",
+"In the same direction",
+"Large",
+"Opposite and large"
+],
+[
+"Kinetic energy = ?",
+"½mv²",
+"mgh",
+"mv",
+"Fs"
+],
+[
+"KE of a 2 kg ball moving at 3 m/s?",
+"9 J",
+"6 J",
+"18 J",
+"3 J"
+],
+[
+"The SI unit of power is the?",
+"watt",
+"joule",
+"newton",
+"pascal"
+],
+[
+"A lever helps us by?",
+"Lifting a big load with a small effort",
+"Creating energy",
+"Removing friction completely",
+"Making work zero"
 ]
 ],
 "s": {
@@ -1500,6 +1745,41 @@ SYL.course({ cls: 9, id: 'science', ch: [
 "8",
 "12",
 "10"
+],
+[
+"Who discovered the electron?",
+"J. J. Thomson",
+"Rutherford",
+"Chadwick",
+"Bohr"
+],
+[
+"Rutherford’s gold foil experiment showed that the atom has?",
+"A small, dense, positive nucleus",
+"No nucleus",
+"Electrons in the nucleus",
+"Only neutrons"
+],
+[
+"Who discovered the neutron?",
+"James Chadwick",
+"Thomson",
+"Dalton",
+"Bohr"
+],
+[
+"Maximum electrons in the second shell (L)?",
+"8",
+"2",
+"18",
+"32"
+],
+[
+"Atoms of the same element with different mass numbers are?",
+"Isotopes",
+"Isobars",
+"Ions",
+"Molecules"
 ]
 ],
 "o": [
@@ -1673,6 +1953,41 @@ SYL.course({ cls: 9, id: 'science', ch: [
 "18 g",
 "9 g",
 "2 g"
+],
+[
+"The law of conservation of mass says mass is?",
+"Neither created nor destroyed in a reaction",
+"Always lost",
+"Always gained",
+"Changed into light"
+],
+[
+"Molecular mass of CO₂ (C = 12, O = 16)?",
+"44 u",
+"28 u",
+"32 u",
+"40 u"
+],
+[
+"1 mole contains how many particles?",
+"6.022 × 10²³",
+"6.022 × 10²²",
+"1000",
+"3.14 × 10²³"
+],
+[
+"The formula of sodium chloride is?",
+"NaCl",
+"NaCl₂",
+"Na₂Cl",
+"SCl"
+],
+[
+"A positively charged ion is called a?",
+"Cation",
+"Anion",
+"Isotope",
+"Molecule"
 ]
 ],
 "s": {
@@ -1881,6 +2196,41 @@ SYL.course({ cls: 9, id: 'science', ch: [
 "Sound is made later",
 "Thunder is quieter",
 "Clouds stop light"
+],
+[
+"Sound cannot travel through?",
+"Vacuum",
+"Water",
+"Steel",
+"Air"
+],
+[
+"Sound travels fastest in?",
+"Solids",
+"Liquids",
+"Gases",
+"Vacuum"
+],
+[
+"Humans can hear sounds roughly between?",
+"20 Hz and 20,000 Hz",
+"2 Hz and 200 Hz",
+"200 kHz and 2 MHz",
+"0 Hz and 10 Hz"
+],
+[
+"Bats find their way using?",
+"Ultrasound echoes",
+"Infrasound",
+"Light",
+"Magnetism"
+],
+[
+"Pitch of a sound depends on its?",
+"Frequency",
+"Amplitude",
+"Speed only",
+"Wavelength only in air"
 ]
 ],
 "s": {
@@ -2081,6 +2431,41 @@ SYL.course({ cls: 9, id: 'science', ch: [
 "Anther",
 "Sepal",
 "Petal"
+],
+[
+"Amoeba reproduces by?",
+"Binary fission",
+"Budding",
+"Spores",
+"Seeds"
+],
+[
+"Yeast commonly reproduces by?",
+"Budding",
+"Binary fission",
+"Seeds",
+"Cuttings"
+],
+[
+"Rose and sugarcane are usually grown from?",
+"Stem cuttings",
+"Seeds only",
+"Spores",
+"Leaves"
+],
+[
+"Transfer of pollen from anther to stigma is?",
+"Pollination",
+"Fertilisation",
+"Germination",
+"Budding"
+],
+[
+"After fertilisation, the ovary becomes the?",
+"Fruit",
+"Seed",
+"Flower",
+"Root"
 ]
 ],
 "s": {
@@ -2280,6 +2665,41 @@ SYL.course({ cls: 9, id: 'science', ch: [
 "It can fly",
 "It has wings",
 "It lays eggs"
+],
+[
+"Who gave the two-word naming system for living things?",
+"Carolus Linnaeus",
+"Darwin",
+"Whittaker",
+"Mendel"
+],
+[
+"The scientific name of humans is?",
+"Homo sapiens",
+"Panthera leo",
+"Felis catus",
+"Mangifera indica"
+],
+[
+"Whittaker’s five kingdoms include Monera, Protista, Fungi, Plantae and?",
+"Animalia",
+"Virus",
+"Bacteria",
+"Algae"
+],
+[
+"Mushrooms belong to the kingdom?",
+"Fungi",
+"Plantae",
+"Monera",
+"Animalia"
+],
+[
+"Animals with a backbone are called?",
+"Vertebrates",
+"Invertebrates",
+"Arthropods",
+"Fungi"
 ]
 ],
 "s": {
@@ -2488,6 +2908,41 @@ SYL.course({ cls: 9, id: 'science', ch: [
 "Trees make CFCs",
 "Trees warm the air",
 "Trees stop rain"
+],
+[
+"The layer of gases around the Earth is the?",
+"Atmosphere",
+"Hydrosphere",
+"Lithosphere",
+"Biosphere"
+],
+[
+"Plants take in carbon dioxide from the air during?",
+"Photosynthesis",
+"Respiration only",
+"Transpiration",
+"Decay"
+],
+[
+"Which gas is the main cause of the increased greenhouse effect?",
+"Carbon dioxide",
+"Oxygen",
+"Nitrogen",
+"Argon"
+],
+[
+"The ozone layer is mainly damaged by?",
+"CFCs",
+"Oxygen",
+"Water vapour",
+"Nitrogen"
+],
+[
+"Bacteria in root nodules of pea plants help in?",
+"Nitrogen fixation",
+"Photosynthesis",
+"Water cycle",
+"Ozone making"
 ]
 ],
 "o": [

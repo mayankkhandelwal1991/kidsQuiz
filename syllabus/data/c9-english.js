@@ -2,156 +2,857 @@
 SYL.course({ cls: 9, id: 'english', ch: [
 {
 "n": 1,
-"title": "Kaveri: units and themes",
-"unit": "Reading",
+"title": "Unit 1–2: Grandmother Learns to Read · The Pot Maker",
+"unit": "Kaveri (prose and poems)",
 "c": [
 [
-"Your English book",
-"The new NCERT Class 9 book **Kaveri** has **8 units**. Each unit pairs a **prose** lesson with a **poem** on one theme, plus grammar, vocabulary, speaking and writing tasks.",
-"📘"
+"How I Taught My Grandmother to Read",
+"By **Sudha Murty**. In a North Karnataka village, the narrator, about 12, reads the serial **Kashi Yatre** by **Triveni** aloud to her grandmother **Krishtakka (Avva)**, who never went to school.",
+"📖"
 ],
 [
-"Learning has no age",
-"In **Sudha Murty**’s ‘How I Taught My Grandmother to Read’, a grandmother decides to learn to read in her sixties so she can enjoy a story by herself. Its poem partner is ‘Bharat Our Land’.",
-"👵"
+"Avva’s decision",
+"When the narrator goes away for a week, Avva cannot read the next episode and cries. At **62** she decides to learn the **Kannada** alphabet by **Saraswati Puja** during Dassara.",
+"✍️"
 ],
 [
-"Work and skill",
-"‘The Pot Maker’ and the poem ‘Gifts of Grace: Honouring Our Vocations’ value **craft** and every kind of honest work.",
+"The teacher honoured",
+"Avva learns, reads the title of the book on her own, gives the narrator frock material and **touches her feet** as her teacher. Learning has **no age limit**.",
+"🙏"
+],
+[
+"The Pot Maker",
+"By **Temsula Ao** (Nagaland). **Sentila** wants to make pots like her mother **Arenla**, who wants her to weave instead. Kind **Onula** tells Sentila to watch how her mother shapes the **mouth** of the pot.",
 "🏺"
 ],
 [
-"Courage",
-"‘The World of Limitless Possibilities’ is an interview with **Deepa Malik**, India’s first woman to win a **Paralympic** medal (shot put, Rio 2016). It is paired with the poem ‘Nine Gold Medals’.",
-"🏅"
-],
-[
-"Words and dreams",
-"Other units: ‘Winds of Change’ with ‘Canvas of Soil’; ‘Vitamin-M’ with ‘I Cannot Remember My Mother’; ‘Twin Melodies’ with ‘A Friend Found in Music’; ‘Carrier of Words’ with ‘Words’; ‘Follow That Dream’ with ‘Believe in Yourself’.",
-"✨"
+"The poems",
+"**Bharat Our Land** (Subramania Bharati) praises the Himalayas, the Ganga, sages and music of India. **Gifts of Grace** honours carpenters, boatmen, cooks and masons: every vocation has dignity.",
+"🇮🇳"
 ]
 ],
 "f": [
 [
-"The Class 9 English book is called ____.",
-"Kaveri",
-"Poorvi",
-"Beehive",
-"Honeydew"
+"The serial Avva loved was called Kashi ____.",
+"Yatre",
+"Mela",
+"Katha",
+"Darshan"
 ],
 [
-"‘How I Taught My Grandmother to Read’ is by ____.",
-"Sudha Murty",
-"Ruskin Bond",
-"R. K. Narayan",
-"Deepa Malik"
-],
-[
-"Deepa Malik won a ____ medal.",
-"Paralympic",
-"Olympic swimming",
-"chess",
-"film"
-],
-[
-"Kaveri has ____ units.",
-"8",
-"5",
-"10",
+"Avva decided to learn to read at the age of ____.",
+"62",
+"26",
+"72",
 "12"
 ],
 [
-"Each unit pairs a prose lesson with a ____.",
-"poem",
-"play only",
-"map",
-"graph"
+"Sentila wanted to become a ____ maker.",
+"pot",
+"basket",
+"cloth",
+"toy"
+],
+[
+"Sentila’s mother was called ____.",
+"Arenla",
+"Onula",
+"Avva",
+"Triveni"
+],
+[
+"Bharat Our Land was written by Subramania ____.",
+"Bharati",
+"Murty",
+"Ao",
+"Tagore"
 ]
 ],
 "t": [
 [
-"Kaveri pairs each prose lesson with a poem.",
-1
-],
-[
-"Deepa Malik is a cricketer.",
+"Avva had studied up to class five.",
 0,
-"She is a Paralympic athlete (shot put)."
+"She never went to school."
 ],
 [
-"The grandmother in Sudha Murty’s story learns to read late in life.",
+"Avva touched the narrator’s feet as her teacher.",
 1
 ],
 [
-"‘Words’ is paired with ‘Carrier of Words’.",
+"Arenla wanted Sentila to weave instead of making pots.",
 1
+],
+[
+"Gifts of Grace says only some jobs are respectable.",
+0,
+"It honours every vocation."
 ]
 ],
 "m": [
 [
-"How I Taught My Grandmother to Read",
+"Sudha Murty",
+"How I Taught My Grandmother to Read"
+],
+[
+"Temsula Ao",
+"The Pot Maker"
+],
+[
+"Onula",
+"guided Sentila"
+],
+[
+"Triveni",
+"writer of Kashi Yatre"
+],
+[
+"Subramania Bharati",
 "Bharat Our Land"
-],
-[
-"The Pot Maker",
-"Gifts of Grace"
-],
-[
-"The World of Limitless Possibilities",
-"Nine Gold Medals"
-],
-[
-"Carrier of Words",
-"Words"
-],
-[
-"Follow That Dream",
-"Believe in Yourself"
 ]
 ],
 "d": [
 [
-"interview",
-"a conversation in which one person asks another questions"
-],
-[
 "vocation",
-"work a person feels called to do"
+"a person’s work or calling"
 ],
 [
-"perseverance",
-"continuing in spite of difficulty"
+"illiterate",
+"unable to read and write"
 ],
 [
-"memoir",
-"a true account written from personal memory"
+"dignity",
+"worth that deserves respect"
+],
+[
+"determination",
+"firm decision to do something"
 ]
 ],
 "q": [
 [
-"What is the main message of ‘How I Taught My Grandmother to Read’?",
-"It is never too late to learn",
-"Reading is only for children",
-"Stories are useless",
-"Old people cannot learn"
+"Why did Avva cry when the narrator returned?",
+"She could not read the episode herself and felt helpless",
+"She was ill",
+"She lost the magazine",
+"The narrator was late"
+],
+[
+"What target did Avva set for learning?",
+"To read a novel by Saraswati Puja during Dassara",
+"To pass an exam",
+"To write a book",
+"To teach others"
+],
+[
+"Why did Arenla not want Sentila to make pots?",
+"The work is hard and earns little",
+"Pots were banned",
+"Sentila was too old",
+"She had no clay"
+],
+[
+"What advice did Onula give Sentila?",
+"Watch closely how her mother shapes the mouth of the pot",
+"Stop trying",
+"Buy pots from the market",
+"Go to the city"
+],
+[
+"What is the message of Gifts of Grace?",
+"Every kind of honest work deserves respect",
+"Only teachers matter",
+"Machines are better than people",
+"Music is useless"
 ]
 ],
+"s": {
+"q": "Which lesson?",
+"bins": [
+"Grandmother to Read",
+"The Pot Maker"
+],
+"items": [
+[
+"Kashi Yatre",
+0
+],
+[
+"Saraswati Puja",
+0
+],
+[
+"Kannada alphabet",
+0
+],
+[
+"clay and the potter’s wheel",
+1
+],
+[
+"Sentila",
+1
+],
+[
+"the mouth of the pot",
+1
+]
+]
+},
 "h": [
 [
 "Teach someone",
-"📖",
-"Be a teacher like the narrator.",
+"👵",
+"Be a teacher at home.",
 [
-"Find a family member or helper who wants to learn something (reading, a phone app, English words).",
-"Teach them for 10 minutes a day for a week.",
-"Note what was easy and what was hard.",
-"Write a short diary entry about it."
+"Find someone at home who wants to learn a skill (phone, reading, a game).",
+"Teach them for ten minutes a day.",
+"Note their progress for one week.",
+"Write how it felt to be the teacher."
 ]
 ]
 ]
 },
 {
 "n": 2,
+"title": "Unit 3–4: Winds of Change · Vitamin-M",
+"unit": "Kaveri (prose and poems)",
+"c": [
+[
+"Winds of Change",
+"An informational lesson on the Indian hand fan, the **pankha**. The word comes from **pankh** (feather). Pankhas appear in the **Ajanta** paintings and were used to fan deities and kings.",
+"🪭"
+],
+[
+"Fans across India",
+"Rajasthan uses appliqué and **zardozi**; Kutch makes leather and bead fans; Bengal makes the **Tal Patar Pankha**; Odisha and Bihar use palm leaf and bamboo. Today the craft needs support to survive.",
+"🎨"
+],
+[
+"Vitamin-M",
+"By **Asha Nehemiah**. **Grandpa**, a retired lawyer, lives with **Ravi** and his mother **Vidya**, who thinks he is forgetful. He goes out in his **yellow cap**; Ravi secretly follows him.",
+"🧢"
+],
+[
+"The twist",
+"On a bus, the man in the yellow cap turns out to be a stranger. Ravi rushes home to find Grandpa asleep. It is Grandpa’s **birthday**, which Vidya forgot: she needs “**Vitamin M**” for memory!",
+"🎂"
+],
+[
+"The poems",
+"**Canvas of Soil** (Maya Anthony): a garden is a painting, seeds are brushstrokes. **I Cannot Remember My Mother** (**Tagore**): a lullaby tune, the scent of **shiuli** flowers and the blue sky bring her back.",
+"🌸"
+]
+],
+"f": [
+[
+"The word pankha comes from pankh, meaning ____.",
+"feather",
+"wind",
+"hand",
+"leaf"
+],
+[
+"Old pankhas can be seen in the ____ paintings.",
+"Ajanta",
+"Mughal",
+"Warli",
+"Madhubani"
+],
+[
+"Grandpa wore a yellow ____.",
+"cap",
+"scarf",
+"shirt",
+"umbrella"
+],
+[
+"I Cannot Remember My Mother was written by ____.",
+"Tagore",
+"Bharati",
+"Swain",
+"Roth"
+],
+[
+"In Tagore’s poem, the scent of ____ flowers brings back memories.",
+"shiuli",
+"rose",
+"lotus",
+"jasmine"
+]
+],
+"t": [
+[
+"Grandpa was really forgetful and got lost.",
+0,
+"He was sharp and playful."
+],
+[
+"Vidya forgot Grandpa’s birthday.",
+1
+],
+[
+"The pankha craft is growing fast because everyone uses hand fans.",
+0,
+"Modern fans reduced their use; the craft needs support."
+],
+[
+"Canvas of Soil compares a garden to a painting.",
+1
+]
+],
+"m": [
+[
+"Asha Nehemiah",
+"Vitamin-M"
+],
+[
+"Maya Anthony",
+"Canvas of Soil"
+],
+[
+"Ravi",
+"followed Grandpa"
+],
+[
+"Tal Patar Pankha",
+"Bengal"
+],
+[
+"Vitamin M",
+"a joke about memory"
+]
+],
+"d": [
+[
+"artisan",
+"a skilled craftsperson"
+],
+[
+"heritage",
+"traditions passed down"
+],
+[
+"lullaby",
+"a soft song to put a baby to sleep"
+],
+[
+"forgetful",
+"often unable to remember"
+]
+],
+"q": [
+[
+"Why were pankhas important in temples and courts?",
+"They were used to fan deities and kings",
+"They were used as money",
+"They told time",
+"They were weapons"
+],
+[
+"How can the pankha craft be kept alive?",
+"Workshops, exhibitions and fair markets for artisans",
+"Banning electric fans",
+"Making them only in factories",
+"Ignoring them"
+],
+[
+"Why did Ravi follow Grandpa?",
+"He worried Grandpa might get lost",
+"He wanted ice cream",
+"Vidya asked him to buy a paper",
+"He was going to school"
+],
+[
+"What did Ravi discover on the bus?",
+"The man in the yellow cap was a stranger",
+"Grandpa was the driver",
+"The bus was empty",
+"His mother was there"
+],
+[
+"How does Tagore remember his mother?",
+"Through a tune, a scent and the blue sky",
+"Through photographs",
+"Through letters",
+"He remembers her face clearly"
+]
+],
+"s": {
+"q": "Which text?",
+"bins": [
+"Winds of Change",
+"Vitamin-M",
+"I Cannot Remember My Mother"
+],
+"items": [
+[
+"zardozi and leather fans",
+0
+],
+[
+"Ajanta paintings",
+0
+],
+[
+"a yellow cap",
+1
+],
+[
+"a forgotten birthday",
+1
+],
+[
+"shiuli flowers",
+2
+],
+[
+"a lullaby",
+2
+]
+]
+},
+"h": [
+[
+"Grandparent interview",
+"👴",
+"Learn from elders.",
+[
+"Ask a grandparent about a craft or tool from their childhood.",
+"Note how it was made and used.",
+"Draw it.",
+"Share the story in class."
+]
+]
+]
+},
+{
+"n": 3,
+"title": "Unit 5–6: Limitless Possibilities · Twin Melodies",
+"unit": "Kaveri (prose and poems)",
+"c": [
+[
+"The World of Limitless Possibilities",
+"An **interview** with **Dr Deepa Malik**. A spinal tumour at **29** left her paralysed below the waist, but she turned to **para-sports**.",
+"💪"
+],
+[
+"A Paralympic first",
+"She won **silver in shot put** at the **2016 Rio Paralympics**, the first Indian woman to win a Paralympic medal. She speaks for **inclusion** and accessibility.",
+"🥈"
+],
+[
+"Nine Gold Medals",
+"By **David Roth**. In a **Special Olympics** race, the smallest runner falls. The other eight turn back, help him up, and all nine cross the line **holding hands**. All are winners.",
+"🏅"
+],
+[
+"Twin Melodies",
+"A three-act play by **Mitra Phukan**. **Shruti**, a violinist, secretly plays **fusion** music with friends **Avinash, Iqbal and Peter**. Her father **Nabin Sharma**, a classical master, is angry at first.",
+"🎻"
+],
+[
+"Tradition and change",
+"In Act III her parents listen quietly, and Nabin applauds: she kept the **raga** intact. Mother **Leela** reveals he too once broke tradition. The poem **A Friend Found in Music** calls music a healing friend.",
+"🎵"
+]
+],
+"f": [
+[
+"Deepa Malik won silver in ____ at Rio 2016.",
+"shot put",
+"javelin",
+"swimming",
+"archery"
+],
+[
+"Nine Gold Medals was written by David ____.",
+"Roth",
+"Swain",
+"Langley",
+"Chua"
+],
+[
+"The runners were at the Special ____.",
+"Olympics",
+"Games",
+"Fair",
+"Cup"
+],
+[
+"Shruti plays the ____.",
+"violin",
+"sitar",
+"flute",
+"tabla"
+],
+[
+"Twin Melodies was written by Mitra ____.",
+"Phukan",
+"Murty",
+"Ao",
+"Nehemiah"
+]
+],
+"t": [
+[
+"Deepa Malik is an interview subject, not a fictional character.",
+1
+],
+[
+"In Nine Gold Medals, the runners leave the fallen boy behind.",
+0,
+"They turn back and help him."
+],
+[
+"Shruti told her father about fusion music from the start.",
+0,
+"She hid it at first."
+],
+[
+"Nabin Sharma supports Shruti in the end.",
+1
+]
+],
+"m": [
+[
+"Deepa Malik",
+"Paralympic shot put"
+],
+[
+"David Roth",
+"Nine Gold Medals"
+],
+[
+"Nabin Sharma",
+"Shruti’s father"
+],
+[
+"Iqbal",
+"flautist friend"
+],
+[
+"Leela Devi",
+"Shruti’s mother"
+]
+],
+"d": [
+[
+"inclusion",
+"making sure everyone can take part"
+],
+[
+"fusion",
+"a mix of two styles"
+],
+[
+"resilience",
+"the power to recover from hardship"
+],
+[
+"ovation",
+"long, loud applause"
+]
+],
+"q": [
+[
+"What did Deepa Malik see as her biggest obstacle?",
+"Society underestimating people with disabilities",
+"Lack of money",
+"Bad weather",
+"Poor coaching only"
+],
+[
+"Why did the crowd give a standing ovation in Nine Gold Medals?",
+"All nine finished together, showing kindness over winning",
+"A record was broken",
+"The smallest runner won alone",
+"The race was cancelled"
+],
+[
+"Why was Shruti afraid to tell her father?",
+"He believed only pure classical music should be played on the violin",
+"He disliked her friends",
+"He wanted her to quit music",
+"He was ill"
+],
+[
+"What changed Nabin Sharma’s mind?",
+"Hearing her play and seeing she kept the raga intact",
+"Money from the concert",
+"A newspaper article",
+"Leela’s order"
+],
+[
+"What does A Friend Found in Music say music is?",
+"A friend and therapy in sad and happy times",
+"A waste of time",
+"Only for experts",
+"A kind of noise"
+]
+],
+"s": {
+"q": "Which text?",
+"bins": [
+"Limitless Possibilities",
+"Nine Gold Medals",
+"Twin Melodies"
+],
+"items": [
+[
+"Rio 2016",
+0
+],
+[
+"a spinal tumour",
+0
+],
+[
+"the smallest runner",
+1
+],
+[
+"holding hands at the finish",
+1
+],
+[
+"fusion rehearsal",
+2
+],
+[
+"a three-act play",
+2
+]
+]
+},
+"h": [
+[
+"Kindness in sport",
+"🤝",
+"Spot sportsmanship.",
+[
+"Find a real story of sportsmanship (news or family).",
+"Write what happened in five lines.",
+"Say why it matters more than winning.",
+"Share it with friends."
+]
+]
+]
+},
+{
+"n": 4,
+"title": "Unit 7–8: Carrier of Words · Follow That Dream",
+"unit": "Kaveri (prose and poems)",
+"c": [
+[
+"Carrier of Words",
+"The story of **Khetaram**, a **Gramin Dak Sewak** (rural postman) at **Somarad** branch post office in the **Barmer** desert of Rajasthan, near the Indo-Pak border.",
+"✉️"
+],
+[
+"Duty in the desert",
+"In heat near **50 °C**, he walks sandy tracks to deliver letters to far **dhaanis** within 24 hours. Villagers trust him to read and write letters for them. Gramin Dak Sewaks are over half of India Post’s workers.",
+"🏜️"
+],
+[
+"Words",
+"A poem by **Charles Swain**: many showy words are like plants that bloom but bear no fruit. **A little said, truly said**, touches the heart more.",
+"💬"
+],
+[
+"Follow That Dream",
+"A **letter** by **Irene Chua** from *My Daughter, My Friend*. A mother writes to her daughter **Ming**: reaching world-class level takes **ten years** of single-minded work, sacrifice and support.",
+"💌"
+],
+[
+"Believe in Yourself",
+"A poem by **Robert Langley**: step out of the **comfort zone**; the first step is the hardest; believe in yourself to stay on track.",
+"🚀"
+]
+],
+"f": [
+[
+"Khetaram is a Gramin Dak ____.",
+"Sewak",
+"Sahayak",
+"Mitra",
+"Rakshak"
+],
+[
+"Khetaram works in the ____ district of Rajasthan.",
+"Barmer",
+"Jaipur",
+"Udaipur",
+"Kota"
+],
+[
+"The poem Words was written by Charles ____.",
+"Swain",
+"Roth",
+"Langley",
+"Bharati"
+],
+[
+"Follow That Dream is written as a ____.",
+"letter",
+"play",
+"diary",
+"poem"
+],
+[
+"The mother writes to her daughter ____.",
+"Ming",
+"Shruti",
+"Sentila",
+"Uma"
+]
+],
+"t": [
+[
+"Khetaram delivers mail in cool hill areas.",
+0,
+"He works in the hot Thar desert."
+],
+[
+"Swain says sincere few words matter more than many showy ones.",
+1
+],
+[
+"The mother tells Ming to give up her dream.",
+0,
+"She asks her to weigh the effort, then go ahead if passion stays."
+],
+[
+"Believe in Yourself says the first step is the hardest.",
+1
+]
+],
+"m": [
+[
+"Khetaram",
+"rural postman"
+],
+[
+"Charles Swain",
+"Words"
+],
+[
+"Irene Chua",
+"Follow That Dream"
+],
+[
+"Robert Langley",
+"Believe in Yourself"
+],
+[
+"dhaani",
+"small desert settlement"
+]
+],
+"d": [
+[
+"dedication",
+"giving full effort to a task"
+],
+[
+"epistolary",
+"written as letters"
+],
+[
+"sacrifice",
+"giving up something for a bigger goal"
+],
+[
+"comfort zone",
+"a safe, easy situation"
+]
+],
+"q": [
+[
+"Why are letters still important in Khetaram’s area?",
+"Roads, phones and trains are scarce in remote desert villages",
+"Letters are cheaper than food",
+"People hate phones",
+"It is a law"
+],
+[
+"How do villagers show they trust Khetaram?",
+"They ask him to read and write their letters",
+"They pay him extra",
+"They give him a car",
+"They avoid him"
+],
+[
+"According to Swain, what kind of words reach the heart?",
+"A few words truly said",
+"Many clever words",
+"Loud words",
+"Written words only"
+],
+[
+"What does the mother say success needs besides effort?",
+"Sacrifice and a support team",
+"Luck only",
+"Money only",
+"Famous friends"
+],
+[
+"What does Believe in Yourself warn against?",
+"Staying in the comfort zone out of fear",
+"Taking any risk",
+"Working hard",
+"Asking for help"
+]
+],
+"s": {
+"q": "Which text?",
+"bins": [
+"Carrier of Words",
+"Follow That Dream",
+"Believe in Yourself"
+],
+"items": [
+[
+"50 °C heat",
+0
+],
+[
+"Somarad post office",
+0
+],
+[
+"ten years of work",
+1
+],
+[
+"a letter to Ming",
+1
+],
+[
+"the first step is hardest",
+2
+],
+[
+"comfort zone",
+2
+]
+]
+},
+"h": [
+[
+"Write a real letter",
+"📮",
+"Be a carrier of words.",
+[
+"Write a hand-written letter to a grandparent or relative.",
+"Tell them one thing you learnt this month.",
+"Post it or hand it over.",
+"Note how they reacted."
+]
+]
+]
+},
+{
+"n": 5,
 "title": "Tenses and Their Uses",
 "unit": "Grammar",
 "c": [
@@ -279,6 +980,41 @@ SYL.course({ cls: 9, id: 'english', ch: [
 "I know her since five years.",
 "I am knowing her for five years.",
 "I knew her since five years."
+],
+[
+"She ____ to school every day.",
+"goes",
+"go",
+"going",
+"gone"
+],
+[
+"They ____ football when it started to rain.",
+"were playing",
+"are playing",
+"play",
+"have played"
+],
+[
+"I ____ this film already.",
+"have seen",
+"saw yesterday",
+"see",
+"am seeing"
+],
+[
+"By the time we reached, the train ____.",
+"had left",
+"has left",
+"leaves",
+"will leave"
+],
+[
+"Which word signals the present perfect tense?",
+"since",
+"yesterday",
+"tomorrow",
+"ago"
 ]
 ],
 "s": {
@@ -330,7 +1066,7 @@ SYL.course({ cls: 9, id: 'english', ch: [
 ]
 },
 {
-"n": 3,
+"n": 6,
 "title": "Modals",
 "unit": "Grammar",
 "c": [
@@ -458,6 +1194,41 @@ SYL.course({ cls: 9, id: 'english', ch: [
 "He may be at home.",
 "He can be at home.",
 "He should be at home."
+],
+[
+"You ____ not smoke here; it is not allowed.",
+"must",
+"might",
+"could",
+"would"
+],
+[
+"____ I come in, sir?",
+"May",
+"Must",
+"Should",
+"Would"
+],
+[
+"She ____ swim when she was five.",
+"could",
+"can",
+"must",
+"shall"
+],
+[
+"You look tired. You ____ rest.",
+"should",
+"can’t",
+"mustn’t",
+"would"
+],
+[
+"It ____ rain later; the sky is cloudy.",
+"might",
+"must not",
+"need",
+"ought"
 ]
 ],
 "s": {
@@ -509,7 +1280,7 @@ SYL.course({ cls: 9, id: 'english', ch: [
 ]
 },
 {
-"n": 4,
+"n": 7,
 "title": "Subject–Verb Agreement",
 "unit": "Grammar",
 "c": [
@@ -638,6 +1409,41 @@ SYL.course({ cls: 9, id: 'english', ch: [
 "Either the manager or his assistants is responsible.",
 "Either the manager or his assistants am responsible.",
 "Either the manager or his assistants be responsible."
+],
+[
+"The bunch of keys ____ on the table.",
+"is",
+"are",
+"were",
+"have been"
+],
+[
+"Neither the teacher nor the students ____ present.",
+"were",
+"was",
+"is",
+"has"
+],
+[
+"Mathematics ____ my favourite subject.",
+"is",
+"are",
+"were",
+"have"
+],
+[
+"The news ____ good today.",
+"is",
+"are",
+"were",
+"have been"
+],
+[
+"Ram and Shyam ____ brothers.",
+"are",
+"is",
+"was",
+"has"
 ]
 ],
 "s": {
@@ -692,7 +1498,7 @@ SYL.course({ cls: 9, id: 'english', ch: [
 ]
 },
 {
-"n": 5,
+"n": 8,
 "title": "Determiners",
 "unit": "Grammar",
 "c": [
@@ -821,6 +1627,41 @@ SYL.course({ cls: 9, id: 'english', ch: [
 "He gave me a few advice.",
 "He gave me many advice.",
 "He gave me an advice."
+],
+[
+"I saw ____ owl in the tree.",
+"an",
+"a",
+"the",
+"some"
+],
+[
+"____ Ganga is a holy river.",
+"The",
+"A",
+"An",
+"No article"
+],
+[
+"There is ____ milk left; we must buy more.",
+"little",
+"few",
+"many",
+"a few"
+],
+[
+"____ students were absent, so the class was nearly full.",
+"A few",
+"Much",
+"Little",
+"A little"
+],
+[
+"She has ____ friends in the new city, so she feels lonely.",
+"few",
+"a few",
+"little",
+"much"
 ]
 ],
 "s": {
@@ -875,7 +1716,7 @@ SYL.course({ cls: 9, id: 'english', ch: [
 ]
 },
 {
-"n": 6,
+"n": 9,
 "title": "Reported Speech",
 "unit": "Grammar",
 "c": [
@@ -1003,6 +1844,41 @@ SYL.course({ cls: 9, id: 'english', ch: [
 "Riya said that I have finished my work.",
 "Riya said she has finished her work.",
 "Riya said that she finishes her work."
+],
+[
+"He said, “I am busy.” → He said that he ____ busy.",
+"was",
+"is",
+"am",
+"has been"
+],
+[
+"She said, “I will come tomorrow.” → She said she would come ____.",
+"the next day",
+"tomorrow",
+"yesterday",
+"today"
+],
+[
+"He asked me, “Where do you live?” → He asked me where ____.",
+"I lived",
+"do I live",
+"I live?",
+"did I live"
+],
+[
+"The teacher said, “Sit down.” → The teacher ____ us to sit down.",
+"told",
+"said",
+"speak",
+"talked"
+],
+[
+"“Here” changes in reported speech to?",
+"there",
+"that",
+"then",
+"those"
 ]
 ],
 "o": [
@@ -1033,7 +1909,7 @@ SYL.course({ cls: 9, id: 'english', ch: [
 ]
 },
 {
-"n": 7,
+"n": 10,
 "title": "Active and Passive Voice",
 "unit": "Grammar",
 "c": [
@@ -1161,6 +2037,41 @@ SYL.course({ cls: 9, id: 'english', ch: [
 "The thief caught the police.",
 "The thief is caught by the police.",
 "The police were caught by the thief."
+],
+[
+"Passive of “She writes a letter.”",
+"A letter is written by her.",
+"A letter was written by her.",
+"A letter has written by her.",
+"A letter is wrote by her."
+],
+[
+"Passive of “They are building a bridge.”",
+"A bridge is being built by them.",
+"A bridge is built by them.",
+"A bridge was building by them.",
+"A bridge has built."
+],
+[
+"Passive of “Close the door.”",
+"Let the door be closed.",
+"The door is closing.",
+"The door closed.",
+"Door was close."
+],
+[
+"Which sentence is in the passive voice?",
+"The cake was eaten by the children.",
+"The children ate the cake.",
+"The children are eating.",
+"Eat the cake."
+],
+[
+"When do we prefer the passive voice?",
+"When the doer is unknown or unimportant",
+"Always in stories",
+"Never",
+"Only in questions"
 ]
 ],
 "s": {
@@ -1211,7 +2122,7 @@ SYL.course({ cls: 9, id: 'english', ch: [
 ]
 },
 {
-"n": 8,
+"n": 11,
 "title": "Clauses: Noun, Adjective and Adverb",
 "unit": "Grammar",
 "c": [
@@ -1339,6 +2250,41 @@ SYL.course({ cls: 9, id: 'english', ch: [
 "he finished",
 "the race",
 "he was"
+],
+[
+"Identify the noun clause: “I know that he is honest.”",
+"that he is honest",
+"I know",
+"he is",
+"honest"
+],
+[
+"Identify the adjective clause: “This is the boy who won the prize.”",
+"who won the prize",
+"This is",
+"the boy",
+"won"
+],
+[
+"“When the bell rang, the children ran out.” The clause “When the bell rang” is a/an?",
+"Adverb clause of time",
+"Noun clause",
+"Adjective clause",
+"Main clause"
+],
+[
+"Choose the relative pronoun: “The book ____ I bought is good.”",
+"which",
+"who",
+"whom",
+"whose"
+],
+[
+"A clause must have a subject and a?",
+"Verb",
+"Adverb",
+"Article",
+"Preposition"
 ]
 ],
 "s": {
@@ -1390,7 +2336,7 @@ SYL.course({ cls: 9, id: 'english', ch: [
 ]
 },
 {
-"n": 9,
+"n": 12,
 "title": "Editing and Omission",
 "unit": "Grammar",
 "c": [
@@ -1519,6 +2465,41 @@ SYL.course({ cls: 9, id: 'english', ch: [
 "Neither → None",
 "answers → answer",
 "correct → correctly"
+],
+[
+"Find the error: “He do not like milk.”",
+"do → does",
+"He → Him",
+"like → likes",
+"milk → milks"
+],
+[
+"Correct: “She is more taller than me.”",
+"She is taller than me.",
+"She is most tall than me.",
+"She more tall than me.",
+"She is tallest than me."
+],
+[
+"Find the error: “I am going to market.”",
+"Add “the” before market",
+"going → go",
+"am → is",
+"No error"
+],
+[
+"Supply the missing word: “She is good ____ maths.”",
+"at",
+"in",
+"on",
+"for"
+],
+[
+"Correct: “Each of the boys have a pen.”",
+"Each of the boys has a pen.",
+"Each of the boy have a pen.",
+"Each boys have a pen.",
+"Each of boys has pens."
 ]
 ],
 "s": {
@@ -1569,7 +2550,7 @@ SYL.course({ cls: 9, id: 'english', ch: [
 ]
 },
 {
-"n": 10,
+"n": 13,
 "title": "Poetic Devices",
 "unit": "Literature",
 "c": [
@@ -1698,6 +2679,41 @@ SYL.course({ cls: 9, id: 'english', ch: [
 "Simile",
 "Onomatopoeia",
 "Alliteration"
+],
+[
+"“Life is a journey” is an example of?",
+"Metaphor",
+"Simile",
+"Alliteration",
+"Onomatopoeia"
+],
+[
+"“As brave as a lion” is an example of?",
+"Simile",
+"Metaphor",
+"Personification",
+"Hyperbole"
+],
+[
+"“The wind whispered” is an example of?",
+"Personification",
+"Simile",
+"Alliteration",
+"Irony"
+],
+[
+"“Buzz” and “hiss” are examples of?",
+"Onomatopoeia",
+"Metaphor",
+"Simile",
+"Rhyme"
+],
+[
+"“I have told you a million times” is an example of?",
+"Hyperbole",
+"Simile",
+"Metaphor",
+"Alliteration"
 ]
 ],
 "s": {
@@ -1749,7 +2765,7 @@ SYL.course({ cls: 9, id: 'english', ch: [
 ]
 },
 {
-"n": 11,
+"n": 14,
 "title": "Vocabulary: Word Formation, Idioms and Collocations",
 "unit": "Vocabulary",
 "c": [
@@ -1877,6 +2893,41 @@ SYL.course({ cls: 9, id: 'english', ch: [
 "strong traffic",
 "big traffic",
 "fat traffic"
+],
+[
+"The prefix in “unhappy” is?",
+"un",
+"happy",
+"py",
+"hap"
+],
+[
+"“Break the ice” means?",
+"Start a friendly conversation",
+"Smash ice cubes",
+"Get angry",
+"Feel cold"
+],
+[
+"Choose the correct collocation:",
+"make a mistake",
+"do a mistake",
+"take a mistake",
+"give a mistake"
+],
+[
+"Antonym of “ancient”?",
+"modern",
+"old",
+"historic",
+"antique"
+],
+[
+"“A piece of cake” means something is?",
+"Very easy",
+"Very tasty",
+"Very small",
+"Very costly"
 ]
 ],
 "s": {
@@ -1928,7 +2979,7 @@ SYL.course({ cls: 9, id: 'english', ch: [
 ]
 },
 {
-"n": 12,
+"n": 15,
 "title": "Writing: Descriptive Paragraph, Diary, Story and Formal Letter",
 "unit": "Writing",
 "c": [
@@ -2056,6 +3107,41 @@ SYL.course({ cls: 9, id: 'english', ch: [
 "Hello",
 "Problem",
 "Please read this"
+],
+[
+"A diary entry usually begins with?",
+"Date, day and time",
+"Subject line",
+"Address of the receiver",
+"Yours faithfully"
+],
+[
+"A formal letter to the principal ends with?",
+"Yours obediently / Yours sincerely",
+"Love",
+"Bye",
+"Your friend"
+],
+[
+"A good descriptive paragraph appeals to the?",
+"Five senses",
+"Reader’s purse",
+"Teacher only",
+"Grammar rules only"
+],
+[
+"A good story needs?",
+"Characters, a problem and an ending",
+"Only dialogues",
+"A subject line",
+"Bullet points"
+],
+[
+"In an email, the subject line should be?",
+"Short and clear",
+"Very long",
+"Left blank",
+"In capital letters only"
 ]
 ],
 "o": [

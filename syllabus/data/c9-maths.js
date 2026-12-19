@@ -244,6 +244,41 @@ mid9
 "(3, 2)",
 "(−2, −3)",
 "(3, −2)"
+],
+[
+"Distance of the point (6, 8) from the origin?",
+"10",
+"14",
+"7",
+"12"
+],
+[
+"Midpoint of (2, 4) and (6, 8)?",
+"(4, 6)",
+"(8, 12)",
+"(2, 2)",
+"(3, 4)"
+],
+[
+"The point (−3, 5) lies in which quadrant?",
+"Quadrant II",
+"Quadrant I",
+"Quadrant III",
+"Quadrant IV"
+],
+[
+"The point (0, −4) lies on the?",
+"y-axis",
+"x-axis",
+"Quadrant IV",
+"Origin"
+],
+[
+"Distance between (1, 2) and (4, 6)?",
+"5",
+"7",
+"25",
+"3"
 ]
 ],
 "s": {
@@ -432,6 +467,41 @@ alg
 "200x + 150",
 "350x",
 "150 + 200"
+],
+[
+"The zero of 2x − 6 is?",
+"3",
+"−3",
+"6",
+"2"
+],
+[
+"Value of 3x + 4 at x = 2?",
+"10",
+"9",
+"14",
+"7"
+],
+[
+"Which is a linear polynomial?",
+"5x − 1",
+"x² + 1",
+"1/x",
+"x³"
+],
+[
+"A taxi charges ₹50 plus ₹12 per km. Cost for 10 km?",
+"₹170",
+"₹120",
+"₹620",
+"₹62"
+],
+[
+"The degree of 7x + 3 is?",
+"1",
+"0",
+"2",
+"7"
 ]
 ],
 "s": {
@@ -633,6 +703,48 @@ expo9
 "2¹²",
 "4⁷",
 "2¹"
+],
+[
+"√2 is a/an?",
+"Irrational number",
+"Rational number",
+"Integer",
+"Natural number"
+],
+[
+"0.333… written as p/q is?",
+"1/3",
+"3/10",
+"1/30",
+"33/10"
+],
+[
+"(5²)³ = ?",
+"5⁶",
+"5⁵",
+"5⁹",
+"10³"
+],
+[
+"Which decimal is non-terminating and repeating?",
+"0.1666…",
+"0.25",
+"0.5",
+"0.125"
+],
+[
+"A rational number between 1/2 and 1 is?",
+"3/4",
+"1/4",
+"5/4",
+"3/2"
+],
+[
+"8^(1/3) = ?",
+"2",
+"4",
+"8/3",
+"24"
 ]
 ],
 "s": {
@@ -836,6 +948,41 @@ mental
 "100",
 "79",
 "121"
+],
+[
+"(a + b)² = ?",
+"a² + 2ab + b²",
+"a² + b²",
+"a² − 2ab + b²",
+"2a + 2b"
+],
+[
+"Using an identity, 99² = ?",
+"9801",
+"9811",
+"9999",
+"9081"
+],
+[
+"Factorise x² − 9.",
+"(x − 3)(x + 3)",
+"(x − 9)(x + 1)",
+"(x − 3)²",
+"x(x − 9)"
+],
+[
+"(x + 2)(x + 3) = ?",
+"x² + 5x + 6",
+"x² + 6x + 5",
+"x² + 6",
+"x² + 5x + 5"
+],
+[
+"If a + b + c = 0, then a³ + b³ + c³ = ?",
+"3abc",
+"0",
+"abc",
+"a + b + c"
 ]
 ],
 "s": {
@@ -1031,6 +1178,41 @@ circ
 "70°",
 "90°",
 "20°"
+],
+[
+"The angle in a semicircle is?",
+"90°",
+"180°",
+"60°",
+"45°"
+],
+[
+"The angle an arc makes at the centre is ____ the angle at the circle.",
+"Twice",
+"Half",
+"Equal to",
+"Three times"
+],
+[
+"Equal chords of a circle are ____ from the centre.",
+"Equidistant",
+"At different distances",
+"Always touching it",
+"Never measurable"
+],
+[
+"The perpendicular from the centre to a chord?",
+"Bisects the chord",
+"Doubles the chord",
+"Is always the radius",
+"Touches the circle"
+],
+[
+"Radius 13 cm, chord 24 cm. Distance of chord from centre?",
+"5 cm",
+"12 cm",
+"11 cm",
+"7 cm"
 ]
 ],
 "o": [
@@ -1204,6 +1386,41 @@ area8
 "16 sq units",
 "20 sq units",
 "64 sq units"
+],
+[
+"Area of a triangle with sides 3, 4 and 5 cm?",
+"6 cm²",
+"12 cm²",
+"7.5 cm²",
+"10 cm²"
+],
+[
+"Semi-perimeter of a triangle with sides 7, 8 and 9 cm?",
+"12 cm",
+"24 cm",
+"8 cm",
+"16 cm"
+],
+[
+"Area of an equilateral triangle of side 4 cm?",
+"4√3 cm²",
+"16 cm²",
+"8√3 cm²",
+"2√3 cm²"
+],
+[
+"1 hectare = ?",
+"10,000 m²",
+"1,000 m²",
+"100 m²",
+"1,00,000 m²"
+],
+[
+"Diagonal of a 12 cm × 5 cm rectangle?",
+"13 cm",
+"17 cm",
+"7 cm",
+"60 cm"
 ]
 ],
 "o": [
@@ -1377,6 +1594,41 @@ prob9
 "A 6",
 "A 7",
 "A 0"
+],
+[
+"Probability of a head when a fair coin is tossed?",
+"1/2",
+"1",
+"0",
+"1/4"
+],
+[
+"A die is rolled. P(even number)?",
+"1/2",
+"1/3",
+"1/6",
+"2/3"
+],
+[
+"P(E) + P(not E) = ?",
+"1",
+"0",
+"1/2",
+"2"
+],
+[
+"A coin shows heads 56 times in 100 tosses. Experimental P(head)?",
+"0.56",
+"0.44",
+"0.5",
+"56"
+],
+[
+"The probability of an impossible event is?",
+"0",
+"1",
+"1/2",
+"−1"
 ]
 ],
 "s": {
@@ -1573,6 +1825,48 @@ tri
 "100",
 "120",
 "220"
+],
+[
+"Common difference of 5, 9, 13, …?",
+"4",
+"5",
+"9",
+"3"
+],
+[
+"Next term of 3, 6, 12, 24, …?",
+"48",
+"36",
+"30",
+"27"
+],
+[
+"Common ratio of 2, 6, 18, …?",
+"3",
+"4",
+"2",
+"6"
+],
+[
+"Next term of 1, 1, 2, 3, 5, 8, …?",
+"13",
+"11",
+"12",
+"16"
+],
+[
+"The nth term of an AP is?",
+"a + (n − 1)d",
+"a + nd",
+"an + d",
+"a(n − 1)"
+],
+[
+"Sum of the first 10 natural numbers?",
+"55",
+"50",
+"45",
+"100"
 ]
 ],
 "s": {
@@ -1769,6 +2063,41 @@ dsum
 "Yes, always",
 "Yes, for triangles",
 "No: squares have five sides"
+],
+[
+"Which is a proposition?",
+"“7 is a prime number.”",
+"“Close the door.”",
+"“What time is it?”",
+"“Wow!”"
+],
+[
+"The converse of “If p, then q” is?",
+"If q, then p",
+"If not p, then not q",
+"p and q",
+"Only q"
+],
+[
+"One counterexample is enough to show a statement is?",
+"False",
+"True",
+"A theorem",
+"A definition"
+],
+[
+"“All prime numbers are odd.” A counterexample?",
+"2",
+"3",
+"9",
+"15"
+],
+[
+"Converse of “If it rains, the ground gets wet.”",
+"If the ground gets wet, it has rained.",
+"If it does not rain, the ground is dry.",
+"It rains and the ground is wet.",
+"The ground is never wet."
 ]
 ],
 "s": {
@@ -1964,6 +2293,41 @@ stat9
 "Mean",
 "Range",
 "Total"
+],
+[
+"Mean of 2, 4, 6, 8, 10?",
+"6",
+"5",
+"30",
+"8"
+],
+[
+"Median of 3, 7, 9, 11, 15?",
+"9",
+"7",
+"11",
+"8"
+],
+[
+"Mode of 2, 3, 3, 5, 3, 6?",
+"3",
+"2",
+"5",
+"6"
+],
+[
+"Which graph best shows how temperature changes over a week?",
+"Line graph",
+"Pie chart",
+"Pictograph",
+"Venn diagram"
+],
+[
+"The mean of 5 numbers is 20. Their total?",
+"100",
+"25",
+"4",
+"15"
 ]
 ],
 "o": [
@@ -2140,6 +2504,41 @@ hcf
 "32",
 "64",
 "8"
+],
+[
+"5 in binary is?",
+"101",
+"110",
+"111",
+"100"
+],
+[
+"Binary 1101 in decimal is?",
+"13",
+"11",
+"12",
+"14"
+],
+[
+"HCF(36, 24)?",
+"12",
+"6",
+"72",
+"24"
+],
+[
+"Linear search in 50 names: most comparisons needed?",
+"50",
+"25",
+"6",
+"1"
+],
+[
+"A good algorithm must?",
+"Finish in a finite number of clear steps",
+"Run forever",
+"Be written in English",
+"Need a computer"
 ]
 ],
 "o": [
@@ -2318,6 +2717,41 @@ quad
 "90°",
 "100°",
 "70°"
+],
+[
+"Sum of the angles of a quadrilateral?",
+"360°",
+"180°",
+"540°",
+"90°"
+],
+[
+"The diagonals of a rhombus?",
+"Bisect each other at right angles",
+"Are always equal",
+"Never meet",
+"Are parallel"
+],
+[
+"Mid-point theorem: the segment joining mid-points of two sides is ____ the third side.",
+"Parallel to and half of",
+"Equal to",
+"Double",
+"Perpendicular to"
+],
+[
+"Opposite angles of a parallelogram are?",
+"Equal",
+"Always 90°",
+"Always unequal",
+"Always 180°"
+],
+[
+"The diagonals of a rectangle are?",
+"Equal and bisect each other",
+"Unequal",
+"Perpendicular always",
+"Parallel"
 ]
 ],
 "s": {
@@ -2513,6 +2947,41 @@ lin
 "180",
 "132",
 "100"
+],
+[
+"Which point lies on x + y = 5?",
+"(2, 3)",
+"(1, 3)",
+"(5, 1)",
+"(0, 4)"
+],
+[
+"How many solutions does 2x + y = 7 have?",
+"Infinitely many",
+"Exactly one",
+"Two",
+"None"
+],
+[
+"The graph of y = 3 is a line?",
+"Parallel to the x-axis",
+"Parallel to the y-axis",
+"Through the origin",
+"That is curved"
+],
+[
+"Where does x + 2y = 8 cut the y-axis?",
+"(0, 4)",
+"(4, 0)",
+"(8, 0)",
+"(0, 8)"
+],
+[
+"The line y = 2x always passes through?",
+"The origin",
+"(0, 2)",
+"(2, 0)",
+"(1, 1)"
 ]
 ],
 "o": [
@@ -2686,6 +3155,48 @@ sol3
 "28.26 cu cm",
 "37.68 cu cm",
 "339.12 cu cm"
+],
+[
+"Volume of a cube of side 4 cm?",
+"64 cm³",
+"16 cm³",
+"96 cm³",
+"48 cm³"
+],
+[
+"Total surface area of a cube of side 3 cm?",
+"54 cm²",
+"27 cm²",
+"36 cm²",
+"18 cm²"
+],
+[
+"Volume of a cylinder with r = 7 cm, h = 10 cm (π = 22/7)?",
+"1540 cm³",
+"440 cm³",
+"154 cm³",
+"770 cm³"
+],
+[
+"Volume of a cone = ?",
+"⅓πr²h",
+"πr²h",
+"⁴⁄₃πr³",
+"2πrh"
+],
+[
+"Volume of a hemisphere = ?",
+"⅔πr³",
+"⁴⁄₃πr³",
+"⅓πr³",
+"πr³"
+],
+[
+"1 m³ holds how many litres?",
+"1000",
+"100",
+"10",
+"10,000"
 ]
 ],
 "s": {

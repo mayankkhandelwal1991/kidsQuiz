@@ -6,7 +6,6 @@
 registerQuiz("space", 9, [
   { question: "The landing spot of Chandrayaan-3's lander on the Moon is named?", answer: "Shiv Shakti point", options: ["Shiv Shakti point", "Tiranga point", "Jawahar point", "Vikram point"] },
   { question: "Aditya-L1 watches the Sun from near which point in space?", answer: "Lagrange point L1", options: ["Lagrange point L1", "The Moon's surface", "Low Earth orbit", "Mars orbit"] },
-  { question: "A geostationary satellite takes how long to go once around Earth?", answer: "24 hours", options: ["24 hours", "12 hours", "90 minutes", "27 days"] },
   { question: "Escape velocity from Earth's surface is about?", answer: "11.2 km/s", options: ["11.2 km/s", "1.1 km/s", "112 km/s", "3 km/s"] },
   { question: "Acceleration due to gravity at Earth's surface is about?", answer: "9.8 m/s²", options: ["9.8 m/s²", "1.6 m/s²", "98 m/s²", "0.98 m/s²"] },
   { question: "Kepler's laws describe?", answer: "How planets move around the Sun", options: ["How planets move around the Sun", "How water boils", "How light bends", "How sound travels"] },
@@ -31,4 +30,10 @@ registerQuiz("space", 9, [
   { question: "Which moon of Jupiter has the most active volcanoes?", answer: "Io", options: ["Io", "Europa", "Titan", "Callisto"] },
   { question: "XPoSat, launched by ISRO in 2024, studies?", answer: "X-rays from bright objects in space", options: ["X-rays from bright objects in space", "The Moon's soil", "Weather on Earth", "Ocean fish"] },
   { question: "India's main launch site at Sriharikota is named after?", answer: "Satish Dhawan", options: ["Satish Dhawan", "Vikram Sarabhai", "A. P. J. Abdul Kalam", "Homi Bhabha"] },
+  { question: "Which planet has the shortest year?", answer: "Mercury", options: ["Mercury", "Venus", "Earth", "Mars"] },
+  { question: "On which date did Chandrayaan-3 land on the Moon?", answer: "23 August 2023", options: ["23 August 2023", "15 August 2023", "14 July 2023", "2 October 2023"] },
+  { question: "The largest planet in our Solar System is?", answer: "Jupiter", options: ["Jupiter", "Saturn", "Earth", "Neptune"] },
+  { question: "Which mission put India in orbit around Mars in 2014?", answer: "Mangalyaan (MOM)", options: ["Mangalyaan (MOM)", "Chandrayaan-1", "Aditya-L1", "Gaganyaan"] },
+  { question: "Aditya-L1 watches the Sun from a point in space called?", answer: "Lagrange point L1", options: ["Lagrange point L1", "The Moon's surface", "Low Earth orbit", "Mars orbit"] },
+  { question: "Escape velocity from the Moon is lower than from Earth because the Moon has?", answer: "Less mass and weaker gravity", options: ["Less mass and weaker gravity", "No air", "More water", "A faster spin"] },
 ]);

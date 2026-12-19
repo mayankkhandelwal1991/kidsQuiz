@@ -141,6 +141,41 @@ SYL.course({ cls: 9, id: 'computer', ch: [
 "It has a bigger screen",
 "It has more keys",
 "It uses less electricity always"
+],
+[
+"1 KB = ?",
+"1024 bytes",
+"1000 bits",
+"100 bytes",
+"8 bytes"
+],
+[
+"Which memory loses its data when power is off?",
+"RAM",
+"ROM",
+"Hard disk",
+"Pen drive"
+],
+[
+"The brain of the computer is the?",
+"CPU",
+"Monitor",
+"Keyboard",
+"Printer"
+],
+[
+"Which is an input device?",
+"Scanner",
+"Printer",
+"Speaker",
+"Monitor"
+],
+[
+"8 bits make one?",
+"Byte",
+"Nibble",
+"Kilobyte",
+"Word"
 ]
 ],
 "s": {
@@ -328,6 +363,41 @@ SYL.course({ cls: 9, id: 'computer', ch: [
 "asdf.docx",
 "New Document (5).docx",
 "final final.docx"
+],
+[
+"Which is an operating system?",
+"Linux",
+"MS Word",
+"Chrome",
+"Excel"
+],
+[
+"A folder inside another folder is a?",
+"Subfolder",
+"File",
+"Shortcut",
+"Drive"
+],
+[
+"The extension of a plain text file is usually?",
+".txt",
+".mp3",
+".jpg",
+".exe"
+],
+[
+"A GUI lets you work using?",
+"Icons, windows and a mouse",
+"Only typed commands",
+"Punched cards",
+"Voice only"
+],
+[
+"Deleted files usually go first to the?",
+"Recycle Bin",
+"Desktop",
+"Printer",
+"RAM"
 ]
 ],
 "s": {
@@ -514,6 +584,41 @@ SYL.course({ cls: 9, id: 'computer', ch: [
 "Typing 40 letters",
 "Spreadsheet chart",
 "Screenshot"
+],
+[
+"Shortcut key to save a document?",
+"Ctrl + S",
+"Ctrl + P",
+"Ctrl + Z",
+"Ctrl + C"
+],
+[
+"Ctrl + Z is used to?",
+"Undo",
+"Redo",
+"Cut",
+"Bold"
+],
+[
+"Header text appears at the?",
+"Top of every page",
+"Bottom of every page",
+"Middle",
+"Only on page 1"
+],
+[
+"Which feature finds and replaces a word everywhere?",
+"Find and Replace",
+"Spell check",
+"Zoom",
+"Print preview"
+],
+[
+"A ready-made design to start a document is a?",
+"Template",
+"Macro",
+"Table",
+"Chart"
 ]
 ],
 "o": [
@@ -679,6 +784,41 @@ SYL.course({ cls: 9, id: 'computer', ch: [
 "Pie chart of one student",
 "No chart",
 "Map"
+],
+[
+"Every formula in a spreadsheet starts with?",
+"=",
+"+",
+"#",
+"@"
+],
+[
+"=SUM(A1:A3) where A1 = 2, A2 = 3, A3 = 5 gives?",
+"10",
+"5",
+"235",
+"30"
+],
+[
+"=MAX(4, 9, 2) gives?",
+"9",
+"4",
+"2",
+"15"
+],
+[
+"The cell where column C meets row 5 is?",
+"C5",
+"5C",
+"CC5",
+"R5C"
+],
+[
+"Which shows only rows that meet a condition?",
+"Filter",
+"Sort",
+"Merge",
+"Wrap"
 ]
 ],
 "s": {
@@ -858,6 +998,41 @@ SYL.course({ cls: 9, id: 'computer', ch: [
 "Read every word from the slide",
 "Use 12 colours on each slide",
 "Add sound to every bullet"
+],
+[
+"Shortcut to start a slide show from the beginning?",
+"F5",
+"F1",
+"F12",
+"Esc"
+],
+[
+"A movement effect between two slides is a?",
+"Transition",
+"Animation",
+"Layout",
+"Theme"
+],
+[
+"A good slide should have?",
+"Few words and clear pictures",
+"Long paragraphs",
+"Ten fonts",
+"Tiny text"
+],
+[
+"The slide master controls?",
+"The design of all slides",
+"Only one picture",
+"Speaker volume",
+"Printing only"
+],
+[
+"Which view shows all slides as small thumbnails?",
+"Slide sorter view",
+"Normal view only",
+"Reading view",
+"Outline only"
 ]
 ],
 "o": [
@@ -1028,6 +1203,41 @@ SYL.course({ cls: 9, id: 'computer', ch: [
 "3",
 "246",
 "6"
+],
+[
+"print(10 % 3) gives?",
+"1",
+"3",
+"3.33",
+"0"
+],
+[
+"Which data type is 3.5?",
+"float",
+"int",
+"str",
+"bool"
+],
+[
+"for i in range(3): print(i) prints?",
+"0 1 2",
+"1 2 3",
+"0 1 2 3",
+"3"
+],
+[
+"Which keyword checks another condition after if?",
+"elif",
+"else if",
+"then",
+"case"
+],
+[
+"len(\"Python\") gives?",
+"6",
+"5",
+"7",
+"1"
 ]
 ],
 "o": [
@@ -1189,6 +1399,41 @@ SYL.course({ cls: 9, id: 'computer', ch: [
 "Data science only",
 "Speech synthesis",
 "Spreadsheets"
+],
+[
+"Which AI domain works with images and videos?",
+"Computer Vision",
+"NLP",
+"Data Science",
+"Spreadsheets"
+],
+[
+"Which AI domain lets machines understand human language?",
+"Natural Language Processing",
+"Computer Vision",
+"Robotics",
+"Databases"
+],
+[
+"The first stage of the AI project cycle is?",
+"Problem scoping",
+"Modelling",
+"Evaluation",
+"Deployment"
+],
+[
+"A face-unlock feature on a phone uses?",
+"Computer Vision",
+"Spell check",
+"Calculator",
+"Spreadsheet"
+],
+[
+"Why must AI be fair?",
+"Biased data can harm some groups of people",
+"Fairness slows computers",
+"It is not needed",
+"Only for games"
 ]
 ],
 "o": [
@@ -1364,6 +1609,41 @@ SYL.course({ cls: 9, id: 'computer', ch: [
 "password123",
 "14072011",
 "aaaaaa"
+],
+[
+"A fake email asking for passwords is?",
+"Phishing",
+"Firewall",
+"Backup",
+"Encryption"
+],
+[
+"Your digital footprint is?",
+"The trail of what you do online",
+"Your shoe size",
+"A computer part",
+"A virus"
+],
+[
+"Copying someone’s photo without permission may break?",
+"Copyright",
+"Gravity",
+"Grammar",
+"Physics"
+],
+[
+"A good habit for digital wellbeing is?",
+"Taking screen breaks",
+"Using phones all night",
+"Skipping meals for games",
+"Sharing passwords"
+],
+[
+"Which helps keep accounts safe?",
+"Two-factor authentication",
+"Same password everywhere",
+"Writing passwords on the desk",
+"Sharing OTPs"
 ]
 ],
 "s": {
@@ -1546,6 +1826,41 @@ SYL.course({ cls: 9, id: 'computer', ch: [
 "Throw it in a river",
 "Burn it",
 "Bury it in the garden"
+],
+[
+"BPO is an example of?",
+"IT-enabled services (ITeS)",
+"Farming",
+"Mining",
+"Hardware only"
+],
+[
+"Green ICT means?",
+"Using technology in an eco-friendly way",
+"Green-coloured computers",
+"More printing",
+"Faster games"
+],
+[
+"Old electronics should be?",
+"Given to authorised e-waste recyclers",
+"Burnt",
+"Thrown in rivers",
+"Buried in the garden"
+],
+[
+"A key workplace skill is?",
+"Clear communication",
+"Arriving late",
+"Ignoring emails",
+"Working alone always"
+],
+[
+"To save energy, you should?",
+"Turn off the computer when not in use",
+"Keep it on all night",
+"Raise screen brightness",
+"Print everything"
 ]
 ],
 "s": {

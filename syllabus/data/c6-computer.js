@@ -130,6 +130,48 @@ SYL.course({ cls: 6, id: 'computer', ch: [
 "Output → Input → Process",
 "Process → Output → Input",
 "Input → Output → Process"
+],
+[
+"The brain of the computer is the?",
+"CPU",
+"Monitor",
+"Mouse",
+"Speaker"
+],
+[
+"Which is an input device?",
+"Keyboard",
+"Printer",
+"Monitor",
+"Speaker"
+],
+[
+"Which is an output device?",
+"Printer",
+"Mouse",
+"Scanner",
+"Microphone"
+],
+[
+"The physical parts of a computer are called?",
+"Hardware",
+"Software",
+"Data",
+"Internet"
+],
+[
+"Programs that run on a computer are called?",
+"Software",
+"Hardware",
+"Cables",
+"Ports"
+],
+[
+"A pen drive is a?",
+"Storage device",
+"Input device only",
+"Processor",
+"Monitor"
 ]
 ],
 "s": {
@@ -316,6 +358,48 @@ SYL.course({ cls: 6, id: 'computer', ch: [
 "With random letters",
 "Everyone named “new file”",
 "No names at all"
+],
+[
+"Windows, macOS and Linux are?",
+"Operating systems",
+"Games",
+"Browsers",
+"Printers"
+],
+[
+"Android runs on?",
+"Mobile phones",
+"Washing machines only",
+"Printers",
+"Keyboards"
+],
+[
+"A place to keep related files together is a?",
+"Folder",
+"Icon",
+"Window",
+"Mouse"
+],
+[
+"Deleted files usually go to the?",
+"Recycle Bin",
+"Desktop",
+"Printer",
+"Taskbar"
+],
+[
+"The main screen you see after starting Windows is the?",
+"Desktop",
+"Folder",
+"Recycle Bin",
+"Browser"
+],
+[
+"To rename a file, you can right-click it and choose?",
+"Rename",
+"Delete",
+"Print",
+"Copy"
 ]
 ],
 "o": [
@@ -473,6 +557,48 @@ SYL.course({ cls: 6, id: 'computer', ch: [
 "Tiny grey text",
 "All letters crossed out",
 "Hidden text"
+],
+[
+"Software for typing letters and stories is a?",
+"Word processor",
+"Spreadsheet",
+"Paint program",
+"Browser"
+],
+[
+"Ctrl + B makes text?",
+"Bold",
+"Italic",
+"Underlined",
+"Bigger"
+],
+[
+"Ctrl + I makes text?",
+"Italic",
+"Bold",
+"Red",
+"Small"
+],
+[
+"Ctrl + C does what?",
+"Copy",
+"Cut",
+"Paste",
+"Close"
+],
+[
+"Ctrl + V does what?",
+"Paste",
+"Copy",
+"Save",
+"Undo"
+],
+[
+"Placing text in the middle of the line is?",
+"Centre alignment",
+"Left alignment",
+"Bold",
+"Indent"
 ]
 ],
 "h": [
@@ -619,6 +745,48 @@ SYL.course({ cls: 6, id: 'computer', ch: [
 "10",
 "46",
 "2"
+],
+[
+"A spreadsheet is made of rows and?",
+"Columns",
+"Slides",
+"Pages",
+"Folders"
+],
+[
+"The box where a row and column meet is a?",
+"Cell",
+"Slide",
+"Chart",
+"Tab"
+],
+[
+"Columns are named with?",
+"Letters",
+"Numbers",
+"Colours",
+"Symbols"
+],
+[
+"Rows are named with?",
+"Numbers",
+"Letters",
+"Shapes",
+"Words"
+],
+[
+"A formula in a spreadsheet begins with?",
+"=",
+"+",
+"#",
+"?"
+],
+[
+"=A1+A2 does what?",
+"Adds the values in A1 and A2",
+"Deletes A1",
+"Copies A2",
+"Prints the sheet"
 ]
 ],
 "h": [
@@ -758,6 +926,48 @@ SYL.course({ cls: 6, id: 'computer', ch: [
 "Many colours on every word",
 "Very small text",
 "Ten animations per slide"
+],
+[
+"Each page of a presentation is a?",
+"Slide",
+"Cell",
+"Sheet",
+"Folder"
+],
+[
+"A popular presentation program is?",
+"PowerPoint",
+"Excel",
+"Paint",
+"Notepad"
+],
+[
+"To start a slide show, press?",
+"F5",
+"F1",
+"Esc",
+"Delete"
+],
+[
+"A good slide has?",
+"Few words and clear pictures",
+"Very long paragraphs",
+"Tiny fonts",
+"No title"
+],
+[
+"The first slide usually shows the?",
+"Title",
+"End",
+"Index only",
+"Questions only"
+],
+[
+"Effects when moving from one slide to the next are?",
+"Transitions",
+"Fonts",
+"Cells",
+"Folders"
 ]
 ],
 "h": [
@@ -904,6 +1114,48 @@ SYL.course({ cls: 6, id: 'computer', ch: [
 "tiger",
 "I want to know about something",
 "asdfgh"
+],
+[
+"A program used to visit websites is a?",
+"Web browser",
+"Word processor",
+"Spreadsheet",
+"Antivirus"
+],
+[
+"Google Chrome and Firefox are?",
+"Browsers",
+"Operating systems",
+"Search engines only",
+"Games"
+],
+[
+"A website used to look for information is a?",
+"Search engine",
+"Printer",
+"Email",
+"Folder"
+],
+[
+"Every email address has the symbol?",
+"@",
+"#",
+"%",
+"&"
+],
+[
+"The address of a website is called a?",
+"URL",
+"PIN",
+"CPU",
+"RAM"
+],
+[
+"To send the same email to someone else, use?",
+"Forward",
+"Reply",
+"Delete",
+"Spam"
 ]
 ],
 "h": [
@@ -1049,6 +1301,48 @@ SYL.course({ cls: 6, id: 'computer', ch: [
 "Strain → boil water → add milk",
 "Drink → boil → strain",
 "Add sugar to an empty cup and drink"
+],
+[
+"Scratch is a?",
+"Block-based coding language",
+"Web browser",
+"Spreadsheet",
+"Game console"
+],
+[
+"In Scratch, the characters are called?",
+"Sprites",
+"Cells",
+"Slides",
+"Icons"
+],
+[
+"The background in Scratch is the?",
+"Stage (backdrop)",
+"Sprite",
+"Script",
+"Block"
+],
+[
+"The green flag in Scratch is used to?",
+"Start the program",
+"Stop the program",
+"Delete sprites",
+"Save files"
+],
+[
+"A set of instructions in order is an?",
+"Algorithm",
+"Animation",
+"Address",
+"Alarm"
+],
+[
+"The “forever” block makes actions?",
+"Repeat without stopping",
+"Stop",
+"Happen once",
+"Disappear"
 ]
 ],
 "o": [
@@ -1205,6 +1499,48 @@ SYL.course({ cls: 6, id: 'computer', ch: [
 "Click quickly",
 "Share your password",
 "Forward it to friends"
+],
+[
+"A good password should be?",
+"Long and mixed with letters, numbers and symbols",
+"Your name",
+"12345",
+"Your pet’s name"
+],
+[
+"If a stranger online asks for your address, you should?",
+"Not share it and tell a trusted adult",
+"Share it",
+"Send a photo",
+"Meet them"
+],
+[
+"Being kind and respectful online is part of?",
+"Digital citizenship",
+"Hacking",
+"Spamming",
+"Gaming"
+],
+[
+"Unwanted junk emails are?",
+"Spam",
+"Drafts",
+"Attachments",
+"Contacts"
+],
+[
+"Before downloading anything, you should?",
+"Ask a parent or teacher",
+"Click quickly",
+"Share your password",
+"Turn off antivirus"
+],
+[
+"Screen time should be?",
+"Limited, with breaks",
+"All day",
+"All night",
+"Without rest"
 ]
 ],
 "s": {
@@ -1377,6 +1713,48 @@ SYL.course({ cls: 6, id: 'computer', ch: [
 "Copying its answers for a test",
 "Sharing passwords with it",
 "Believing everything it says"
+],
+[
+"AI stands for?",
+"Artificial Intelligence",
+"Automatic Ink",
+"Active Internet",
+"Advanced Input"
+],
+[
+"AI helps computers to?",
+"Learn and make decisions like humans",
+"Become heavier",
+"Print faster only",
+"Use less power only"
+],
+[
+"A smart speaker that answers your questions uses?",
+"AI",
+"A printer",
+"A scanner",
+"A mouse"
+],
+[
+"Robots that can sense and act are an example of?",
+"AI in machines",
+"Spreadsheets",
+"Paint",
+"Email"
+],
+[
+"AI learns from lots of?",
+"Data",
+"Paper",
+"Wires",
+"Batteries"
+],
+[
+"Should we believe every AI answer?",
+"No, we should check it",
+"Yes, always",
+"Only on Sundays",
+"Only if it is long"
 ]
 ],
 "h": [

@@ -8,7 +8,6 @@ registerQuiz("geography", 3, [
   { question: "On a map, the top side usually shows…", answer: "North", options: ["North", "South", "East", "West"] },
   { question: "Rivers flow into the…", answer: "Sea", options: ["Sea", "Sky", "Mountains", "Desert"] },
   { question: "Which river is called the holy river of India?", answer: "Ganga", options: ["Ganga", "Thames", "Nile", "Amazon"] },
-  { question: "The highest mountains of India are the…", answer: "Himalayas", options: ["Himalayas", "Aravallis", "Nilgiris", "Western Ghats"] },
   { question: "Sea water tastes…", answer: "Salty", options: ["Salty", "Sweet", "Sour", "Bitter"] },
   { question: "People living near the sea often work as…", answer: "Fishermen", options: ["Fishermen", "Miners", "Pilots", "Shepherds of camels"] },
   { question: "In hilly places, roads are often…", answer: "Zig-zag", options: ["Zig-zag", "Straight and flat", "Under water", "Made of sand"] },

@@ -5,17 +5,14 @@
      node tools/build-ncert-banks.js && node tools/build-quizzes.js
    ============================================================ */
 registerQuiz("computers", 3, [
-  { question: "We type letters and numbers using the…", answer: "Keyboard", options: ["Keyboard", "Monitor", "Speaker", "Mouse"] },
   { question: "We move the pointer on the screen with the…", answer: "Mouse", options: ["Mouse", "Printer", "Speaker", "Monitor"] },
   { question: "A printer is used to…", answer: "Print on paper", options: ["Print on paper", "Type", "Click", "Play sounds"] },
   { question: "Which key is used to go to the next line?", answer: "Enter", options: ["Enter", "Space bar", "Shift", "Caps Lock"] },
   { question: "Which key is pressed to type capital letters all the time?", answer: "Caps Lock", options: ["Caps Lock", "Enter", "Space bar", "Delete"] },
   { question: "Which is a drawing program on a computer?", answer: "Paint", options: ["Paint", "Calculator", "Music player", "Clock"] },
-  { question: "In Paint, which tool fills a shape with colour?", answer: "Fill with colour (bucket)", options: ["Fill with colour (bucket)", "Eraser", "Pencil", "Text"] },
   { question: "We should switch off the computer…", answer: "Properly after work", options: ["Properly after work", "By pulling the plug", "Never", "While it is working"] },
   { question: "We should sit at the computer with…", answer: "A straight back", options: ["A straight back", "Our face very close", "Feet on the table", "Food in hand"] },
   { question: "Which device stores data you can carry in your pocket?", answer: "Pen drive", options: ["Pen drive", "Monitor", "Printer", "Speaker"] },
-  { question: "A laptop is a…", answer: "Computer we can carry", options: ["Computer we can carry", "Big TV", "Printer", "Toy car"] },
   { question: "The screen of a phone that we touch is a…", answer: "Touchscreen", options: ["Touchscreen", "Keyboard", "Mouse", "Speaker"] },
   { question: "Computers help us to…", answer: "Learn, draw and play", options: ["Learn, draw and play", "Eat food", "Sleep", "Grow plants"] },
   { question: "The blinking line where we type is called the…", answer: "Cursor", options: ["Cursor", "Icon", "Mouse", "Window"] },

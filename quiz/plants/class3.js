@@ -5,7 +5,6 @@
      node tools/build-ncert-banks.js && node tools/build-quizzes.js
    ============================================================ */
 registerQuiz("plants", 3, [
-  { question: "Which part of a plant is under the soil?", answer: "Root", options: ["Root", "Leaf", "Flower", "Fruit"] },
   { question: "Which part of a plant makes food?", answer: "Leaf", options: ["Leaf", "Root", "Seed", "Bark"] },
   { question: "Which tree gives us coconuts?", answer: "Coconut palm", options: ["Coconut palm", "Neem", "Banyan", "Peepal"] },
   { question: "A plant that is very big with a hard, woody trunk is a…", answer: "Tree", options: ["Tree", "Herb", "Creeper", "Grass"] },
@@ -16,7 +15,6 @@ registerQuiz("plants", 3, [
   { question: "Which plant has thorns?", answer: "Rose", options: ["Rose", "Tulsi", "Spinach", "Grass"] },
   { question: "Which plant is used as a medicine at home?", answer: "Tulsi", options: ["Tulsi", "Rose", "Grass", "Cactus"] },
   { question: "New plants grow from…", answer: "Seeds", options: ["Seeds", "Stones", "Sand", "Shells"] },
-  { question: "Which of these is a fruit?", answer: "Mango", options: ["Mango", "Potato", "Onion", "Spinach"] },
   { question: "Which of these is a seed we eat?", answer: "Pea", options: ["Pea", "Carrot", "Spinach", "Ginger"] },
   { question: "Neem leaves are…", answer: "Bitter", options: ["Bitter", "Sweet", "Salty", "Sour"] },
   { question: "Which tree has hanging roots from its branches?", answer: "Banyan", options: ["Banyan", "Mango", "Coconut", "Pine"] },

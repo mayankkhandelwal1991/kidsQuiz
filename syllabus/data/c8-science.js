@@ -125,6 +125,41 @@ SYL.course({ cls: 8, id: 'science', ch: [
 "To make it slower",
 "To use more materials",
 "To hide errors"
+],
+[
+"In a fair test, how many variables do we change at a time?",
+"One",
+"All",
+"None",
+"Two at least"
+],
+[
+"The thing we measure in an experiment is the?",
+"Dependent variable",
+"Independent variable",
+"Control",
+"Hypothesis"
+],
+[
+"Why do we repeat an experiment?",
+"To make sure the results are reliable",
+"To waste time",
+"To change the answer",
+"Because the first try is always wrong"
+],
+[
+"Which is the best way to show how temperature changed over a day?",
+"Line graph",
+"Pie chart",
+"Pictograph",
+"Venn diagram"
+],
+[
+"A testable guess is a?",
+"Hypothesis",
+"Conclusion",
+"Result",
+"Graph"
 ]
 ],
 "o": [
@@ -293,6 +328,41 @@ SYL.course({ cls: 8, id: 'science', ch: [
 "Cold kills all microbes forever",
 "It adds vitamins",
 "It removes water"
+],
+[
+"Which microbe helps make curd from milk?",
+"Lactobacillus (bacteria)",
+"Plasmodium",
+"Virus",
+"Amoeba"
+],
+[
+"Yeast is used to make bread rise because it releases?",
+"Carbon dioxide",
+"Oxygen",
+"Nitrogen",
+"Water only"
+],
+[
+"Malaria is caused by a microbe spread by the?",
+"Female Anopheles mosquito",
+"Housefly",
+"Cockroach",
+"Rat"
+],
+[
+"Who discovered penicillin?",
+"Alexander Fleming",
+"Louis Pasteur",
+"Edward Jenner",
+"Robert Hooke"
+],
+[
+"Pickles keep for long because salt and oil?",
+"Stop microbes from growing",
+"Add vitamins",
+"Make them sweet",
+"Kill all taste"
 ]
 ],
 "s": {
@@ -489,6 +559,41 @@ SYL.course({ cls: 8, id: 'science', ch: [
 "It is too cold",
 "It smells of flowers",
 "It makes plants grow"
+],
+[
+"A disease that spreads from one person to another is?",
+"Communicable",
+"Non-communicable",
+"Genetic",
+"Deficiency"
+],
+[
+"Which is a non-communicable disease?",
+"Diabetes",
+"Tuberculosis",
+"Common cold",
+"Chickenpox"
+],
+[
+"Vaccines work by training our?",
+"Immune system",
+"Digestive system",
+"Bones",
+"Muscles"
+],
+[
+"Who made the first vaccine (for smallpox)?",
+"Edward Jenner",
+"Alexander Fleming",
+"Newton",
+"Darwin"
+],
+[
+"Washing hands with soap helps to?",
+"Remove germs and prevent disease",
+"Make hands dry",
+"Add vitamins",
+"Cure diabetes"
 ]
 ],
 "s": {
@@ -687,6 +792,41 @@ SYL.course({ cls: 8, id: 'science', ch: [
 "They are always red",
 "They need no electricity",
 "They are heavier"
+],
+[
+"An electric heater works on the?",
+"Heating effect of current",
+"Magnetic effect only",
+"Chemical effect",
+"Light effect"
+],
+[
+"A fuse melts when?",
+"Too much current flows",
+"The bulb is off",
+"Voltage is low",
+"It is cold"
+],
+[
+"A coil of wire around an iron nail with current becomes an?",
+"Electromagnet",
+"Insulator",
+"Fuse",
+"Battery"
+],
+[
+"Which device uses an electromagnet?",
+"Electric bell",
+"Candle",
+"Torch reflector",
+"Mirror"
+],
+[
+"MCB in a house stands for?",
+"Miniature Circuit Breaker",
+"Main Current Box",
+"Magnetic Cable Board",
+"Mini Coil Battery"
 ]
 ],
 "h": [
@@ -842,6 +982,41 @@ SYL.course({ cls: 8, id: 'science', ch: [
 "30 N",
 "3 N",
 "3000 N"
+],
+[
+"Friction always acts?",
+"Opposite to the direction of motion",
+"In the direction of motion",
+"Upwards",
+"Never"
+],
+[
+"Which is a non-contact force?",
+"Magnetic force",
+"Friction",
+"Muscular force",
+"Pushing a door"
+],
+[
+"The SI unit of force is the?",
+"newton",
+"joule",
+"watt",
+"kilogram"
+],
+[
+"Weight of an object is the force of?",
+"Gravity on it",
+"Friction on it",
+"Air on it",
+"Magnetism"
+],
+[
+"Why are tyres treaded?",
+"To increase friction and grip",
+"To reduce friction",
+"For colour",
+"To save rubber"
 ]
 ],
 "s": {
@@ -1032,6 +1207,41 @@ SYL.course({ cls: 8, id: 'science', ch: [
 "Under a tree",
 "On the beach",
 "On a rooftop"
+],
+[
+"Pressure = ?",
+"Force ÷ area",
+"Force × area",
+"Area ÷ force",
+"Mass × area"
+],
+[
+"Why is a knife with a sharp edge better for cutting?",
+"Small area gives more pressure",
+"It is heavier",
+"It is shiny",
+"Large area gives more pressure"
+],
+[
+"Wind blows from areas of?",
+"High pressure to low pressure",
+"Low pressure to high pressure",
+"Cold to dark",
+"Sea to sky"
+],
+[
+"The calm centre of a cyclone is called the?",
+"Eye",
+"Tail",
+"Wall",
+"Core"
+],
+[
+"Liquid pressure increases with?",
+"Depth",
+"Height above water",
+"Colour",
+"Temperature only"
 ]
 ],
 "h": [
@@ -1182,6 +1392,41 @@ SYL.course({ cls: 8, id: 'science', ch: [
 "Sugar disappears forever",
 "Water evaporates at once",
 "Sugar is a gas"
+],
+[
+"Particles are farthest apart in a?",
+"Gas",
+"Solid",
+"Liquid",
+"Metal"
+],
+[
+"The spreading of a smell through a room is?",
+"Diffusion",
+"Condensation",
+"Freezing",
+"Melting"
+],
+[
+"Change of a solid directly into gas is?",
+"Sublimation",
+"Melting",
+"Boiling",
+"Freezing"
+],
+[
+"Water vapour turning into water drops is?",
+"Condensation",
+"Evaporation",
+"Sublimation",
+"Melting"
+],
+[
+"Diffusion is fastest in?",
+"Gases",
+"Solids",
+"Liquids",
+"Ice"
 ]
 ],
 "s": {
@@ -1381,6 +1626,41 @@ SYL.course({ cls: 8, id: 'science', ch: [
 "Evaporation",
 "Sieving",
 "Magnet"
+],
+[
+"Which is an element?",
+"Oxygen",
+"Water",
+"Salt",
+"Air"
+],
+[
+"Which is a compound?",
+"Water (H₂O)",
+"Iron",
+"Air",
+"Gold"
+],
+[
+"Air is a?",
+"Mixture",
+"Compound",
+"Element",
+"Pure substance"
+],
+[
+"Iron filings can be separated from sand using a?",
+"Magnet",
+"Sieve",
+"Filter paper",
+"Funnel"
+],
+[
+"The chemical symbol of sodium is?",
+"Na",
+"So",
+"S",
+"Sd"
 ]
 ],
 "s": {
@@ -1570,6 +1850,41 @@ SYL.course({ cls: 8, id: 'science', ch: [
 "Cool it",
 "Add sand",
 "Shake the glass outside"
+],
+[
+"In salt water, salt is the?",
+"Solute",
+"Solvent",
+"Solution",
+"Mixture only"
+],
+[
+"Water is called the universal solvent because?",
+"It dissolves many substances",
+"It is blue",
+"It is cold",
+"It boils at 100 °C"
+],
+[
+"A solution that cannot dissolve any more solute is?",
+"Saturated",
+"Unsaturated",
+"Dilute",
+"Pure"
+],
+[
+"More sugar dissolves in water when the water is?",
+"Hotter",
+"Colder",
+"Frozen",
+"Salty"
+],
+[
+"Fish breathe oxygen that is?",
+"Dissolved in water",
+"In bubbles only",
+"In the sand",
+"Made by them"
 ]
 ],
 "s": {
@@ -1768,6 +2083,41 @@ SYL.course({ cls: 8, id: 'science', ch: [
 "Convex lens",
 "Plane glass",
 "Prism"
+],
+[
+"The angle of incidence equals the angle of?",
+"Reflection",
+"Refraction",
+"Dispersion",
+"Absorption"
+],
+[
+"The image in a plane mirror is?",
+"Virtual, erect and laterally inverted",
+"Real and inverted",
+"Smaller",
+"Upside down"
+],
+[
+"Which mirror is used as a car’s rear-view mirror?",
+"Convex mirror",
+"Concave mirror",
+"Plane mirror",
+"Prism"
+],
+[
+"A lens thicker at the middle is a?",
+"Convex lens",
+"Concave lens",
+"Plane lens",
+"Prism"
+],
+[
+"A pencil in water looks bent because of?",
+"Refraction",
+"Reflection",
+"Dispersion",
+"Shadow"
 ]
 ],
 "h": [
@@ -1906,6 +2256,41 @@ SYL.course({ cls: 8, id: 'science', ch: [
 "The Moon slows down",
 "To have more holidays",
 "The Sun moves faster"
+],
+[
+"A day is caused by the Earth’s?",
+"Rotation",
+"Revolution",
+"Tilt only",
+"Moon"
+],
+[
+"One revolution of the Earth around the Sun takes about?",
+"365¼ days",
+"30 days",
+"24 hours",
+"7 days"
+],
+[
+"The Moon looks fully lit on?",
+"Full moon day",
+"New moon day",
+"Half moon day",
+"Every day"
+],
+[
+"The Indian national calendar is the?",
+"Saka calendar",
+"Roman calendar",
+"Chinese calendar",
+"Hijri calendar"
+],
+[
+"A shadow clock that tells time from the Sun is a?",
+"Sundial",
+"Hourglass",
+"Pendulum",
+"Water clock"
 ]
 ],
 "o": [
@@ -2061,6 +2446,41 @@ SYL.course({ cls: 8, id: 'science', ch: [
 "Grass increases only",
 "Snakes increase",
 "Nothing changes"
+],
+[
+"Organisms that make their own food are?",
+"Producers",
+"Consumers",
+"Decomposers",
+"Parasites"
+],
+[
+"Fungi and bacteria that break down dead matter are?",
+"Decomposers",
+"Producers",
+"Herbivores",
+"Carnivores"
+],
+[
+"Grass → deer → tiger. The deer is a?",
+"Herbivore (primary consumer)",
+"Producer",
+"Carnivore",
+"Decomposer"
+],
+[
+"Many interlinked food chains form a?",
+"Food web",
+"Food pyramid only",
+"Water cycle",
+"Habitat"
+],
+[
+"Which process returns carbon dioxide to the air?",
+"Respiration",
+"Photosynthesis",
+"Condensation",
+"Freezing"
 ]
 ],
 "o": [
@@ -2216,6 +2636,41 @@ SYL.course({ cls: 8, id: 'science', ch: [
 "Venus is too cold",
 "Earth has no air",
 "Venus has more oceans"
+],
+[
+"About how much of the air is oxygen?",
+"21%",
+"78%",
+"1%",
+"50%"
+],
+[
+"Which layer protects Earth from harmful UV rays?",
+"Ozone layer",
+"Troposphere clouds",
+"Crust",
+"Core"
+],
+[
+"The Earth’s magnetic field protects us from?",
+"Harmful particles from the Sun",
+"Rain",
+"Earthquakes",
+"Volcanoes"
+],
+[
+"Earth is in the “Goldilocks zone” because it is?",
+"Neither too hot nor too cold for liquid water",
+"Very close to the Sun",
+"Very far from the Sun",
+"Made of gold"
+],
+[
+"Which is a major threat to Earth’s life?",
+"Pollution and climate change",
+"Planting trees",
+"Saving water",
+"Recycling"
 ]
 ],
 "s": {

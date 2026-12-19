@@ -14,7 +14,6 @@
    • Save the file, then refresh the quiz page — changes appear instantly.
    ============================================================ */
 registerQuiz("english", 1, [
-  { question: "Which letter comes after A?", answer: "B", options: ["B", "C", "D", "Z"] },
   { question: "First letter of alphabet?", answer: "A", options: ["A", "B", "Z", "M"] },
   { question: "Last letter of alphabet?", answer: "Z", options: ["Z", "Y", "A", "X"] },
   { question: "How many letters in 'CAT'?", answer: "3", options: ["3", "2", "4", "5"] },
@@ -22,8 +21,6 @@ registerQuiz("english", 1, [
   { question: "Spell: c-a-t", answer: "CAT", options: ["CAT", "BAT", "RAT", "HAT"] },
   { question: "Spell: d-o-g", answer: "DOG", options: ["DOG", "LOG", "FOG", "BOG"] },
   { question: "Spell: s-u-n", answer: "SUN", options: ["SUN", "FUN", "RUN", "BUN"] },
-  { question: "Color of grass?", answer: "Green", options: ["Green", "Red", "Blue", "Yellow"] },
-  { question: "Color of sky?", answer: "Blue", options: ["Blue", "Green", "Red", "Black"] },
   { question: "Color of milk?", answer: "White", options: ["White", "Black", "Red", "Brown"] },
   { question: "Which is a fruit?", answer: "Apple", options: ["Apple", "Carrot", "Potato", "Onion"] },
   { question: "Which is a vegetable?", answer: "Carrot", options: ["Carrot", "Apple", "Mango", "Banana"] },
@@ -50,7 +47,6 @@ registerQuiz("english", 1, [
   { question: "Which word means the same as 'small'?", answer: "Little", options: ["Little", "Big", "Tall", "Wide"] },
   { question: "Is 'A' a vowel or a consonant?", answer: "Vowel", options: ["Vowel", "Consonant", "Neither", "Both"] },
   { question: "Is 'B' a vowel or a consonant?", answer: "Consonant", options: ["Consonant", "Vowel", "Neither", "Both"] },
-  { question: "Which of these is a vowel: E or T?", answer: "E", options: ["E", "T", "Both", "Neither"] },
   { question: "Which of these is a vowel: I or K?", answer: "I", options: ["I", "K", "Both", "Neither"] },
   { question: "Which letter comes after D?", answer: "E", options: ["E", "F", "C", "G"] },
   { question: "How many letters are there in the word 'FISH'?", answer: "4", options: ["4", "3", "5", "2"] },

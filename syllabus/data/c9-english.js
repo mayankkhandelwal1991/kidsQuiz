@@ -1,4 +1,4 @@
-/* Class 9 English — grammar and writing topics for Class 9, with the themes of the NCERT book Kaveri, in our own words. Format: SYL.course in syllabus/learn.js. */
+/* Class 9 English — every unit of the NCERT book Kaveri, lesson by lesson, plus grammar and writing, in our own words. Format: SYL.course in syllabus/learn.js. */
 SYL.course({ cls: 9, id: 'english', ch: [
 {
 "n": 1,

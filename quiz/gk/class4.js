@@ -15,7 +15,6 @@ registerQuiz("gk", 4, [
   { question: "The Charminar is in…", answer: "Hyderabad", options: ["Hyderabad", "Mumbai", "Delhi", "Pune"] },
   { question: "The Golden Temple is in…", answer: "Amritsar", options: ["Amritsar", "Delhi", "Patna", "Jaipur"] },
   { question: "Which is the longest river in the world?", answer: "Nile", options: ["Nile", "Ganga", "Amazon", "Yamuna"] },
-  { question: "Which is the largest ocean?", answer: "Pacific Ocean", options: ["Pacific Ocean", "Indian Ocean", "Atlantic Ocean", "Arctic Ocean"] },
   { question: "How many continents are there?", answer: "Seven", options: ["Seven", "Five", "Six", "Eight"] },
   { question: "Which continent do we live in?", answer: "Asia", options: ["Asia", "Africa", "Europe", "Australia"] },
   { question: "Which month has the fewest days?", answer: "February", options: ["February", "March", "June", "December"] },

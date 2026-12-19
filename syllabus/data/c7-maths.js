@@ -180,6 +180,48 @@ bign
 "Twenty-five lakh",
 "Two lakh fifty thousand",
 "Twenty-five crore"
+],
+[
+"In the Indian system, 1,00,00,000 is read as?",
+"One crore",
+"Ten lakh",
+"One million",
+"Ten crore"
+],
+[
+"10 lakh equals how many millions?",
+"1",
+"10",
+"100",
+"0.1"
+],
+[
+"Write 5,06,30,000 in the international system.",
+"50,630,000",
+"506,300,00",
+"5,063,000",
+"50,63,000"
+],
+[
+"Round 4,78,615 to the nearest thousand.",
+"4,79,000",
+"4,78,000",
+"4,80,000",
+"4,78,600"
+],
+[
+"The largest 6-digit number is?",
+"9,99,999",
+"10,00,000",
+"99,999",
+"9,99,990"
+],
+[
+"How many thousands make one lakh?",
+"100",
+"10",
+"1000",
+"50"
 ]
 ],
 "h": [
@@ -322,6 +364,48 @@ arith
 "₹74",
 "₹111",
 "₹37"
+],
+[
+"Value of 30 − 4 × 5?",
+"10",
+"130",
+"26",
+"50"
+],
+[
+"Value of 18 ÷ 3 + 2 × 4?",
+"14",
+"32",
+"24",
+"10"
+],
+[
+"Value of (7 + 3) × 2?",
+"20",
+"13",
+"17",
+"23"
+],
+[
+"How many terms are in 12 − 5 + 3 × 2?",
+"3",
+"2",
+"4",
+"5"
+],
+[
+"Which shows that a + b = b + a?",
+"Swapping (commutative)",
+"Grouping",
+"Distributing",
+"Brackets"
+],
+[
+"25 × 37 × 4 is easiest computed as?",
+"(25 × 4) × 37 = 3700",
+"25 × 37 first",
+"37 × 4 first",
+"Cannot simplify"
 ]
 ],
 "h": [
@@ -464,6 +548,48 @@ dcmp
 "₹19.25",
 "₹20.75",
 "₹19.75"
+],
+[
+"Which is the largest: 0.5, 0.45, 0.405?",
+"0.5",
+"0.45",
+"0.405",
+"All equal"
+],
+[
+"3 tenths and 7 thousandths is written as?",
+"0.307",
+"0.37",
+"3.7",
+"0.037"
+],
+[
+"2.75 + 1.4 = ?",
+"4.15",
+"2.89",
+"4.79",
+"3.15"
+],
+[
+"5 − 2.36 = ?",
+"2.64",
+"3.36",
+"2.74",
+"3.64"
+],
+[
+"250 g in kilograms is?",
+"0.25 kg",
+"2.5 kg",
+"0.025 kg",
+"25 kg"
+],
+[
+"Place value of 6 in 3.468?",
+"6 hundredths",
+"6 tenths",
+"6 thousandths",
+"6 ones"
 ]
 ],
 "h": [
@@ -606,6 +732,48 @@ alg
 "x + 4",
 "x − 4",
 "4"
+],
+[
+"If a pen costs p rupees, cost of 5 pens is?",
+"5p",
+"p + 5",
+"p − 5",
+"p ÷ 5"
+],
+[
+"Simplify 3x + 5x − 2x.",
+"6x",
+"10x",
+"8x",
+"6"
+],
+[
+"Value of 2a + 3 when a = 4?",
+"11",
+"9",
+"14",
+"24"
+],
+[
+"Which are like terms?",
+"4y and −7y",
+"4y and 4y²",
+"4x and 4y",
+"x and 4"
+],
+[
+"“5 less than twice n” is?",
+"2n − 5",
+"5 − 2n",
+"2(n − 5)",
+"n − 10"
+],
+[
+"Perimeter of a square of side s is?",
+"4s",
+"s²",
+"2s",
+"s + 4"
 ]
 ],
 "h": [
@@ -747,6 +915,48 @@ parl
 "65°",
 "25°",
 "295°"
+],
+[
+"Two lines that never meet are called?",
+"Parallel lines",
+"Intersecting lines",
+"Perpendicular lines",
+"Rays"
+],
+[
+"Lines meeting at 90° are?",
+"Perpendicular",
+"Parallel",
+"Curved",
+"Skew"
+],
+[
+"Vertically opposite angles are always?",
+"Equal",
+"Supplementary",
+"90°",
+"Unequal"
+],
+[
+"If one angle at an intersection is 70°, its adjacent angle is?",
+"110°",
+"70°",
+"20°",
+"90°"
+],
+[
+"A line cutting two parallel lines is called a?",
+"Transversal",
+"Diameter",
+"Diagonal",
+"Radius"
+],
+[
+"With parallel lines, corresponding angles are?",
+"Equal",
+"Supplementary",
+"Always 90°",
+"Unequal"
 ]
 ],
 "h": [
@@ -884,6 +1094,48 @@ dsum
 "Even",
 "Neither",
 "Cannot tell"
+],
+[
+"Sum of two odd numbers is always?",
+"Even",
+"Odd",
+"Prime",
+"Zero"
+],
+[
+"A number is divisible by 3 if?",
+"Sum of its digits is divisible by 3",
+"It ends in 3",
+"It is odd",
+"Last two digits make 3"
+],
+[
+"Is 7,416 divisible by 4?",
+"Yes, 16 is divisible by 4",
+"No",
+"Only by 2",
+"Only by 8"
+],
+[
+"Which number is divisible by 9?",
+"5,463",
+"5,462",
+"5,461",
+"5,465"
+],
+[
+"Odd × odd gives?",
+"Odd",
+"Even",
+"Zero",
+"Prime"
+],
+[
+"A number divisible by both 2 and 5 ends in?",
+"0",
+"5",
+"2",
+"1"
 ]
 ],
 "h": [
@@ -1026,6 +1278,48 @@ tsum
 "80°",
 "110°",
 "90°"
+],
+[
+"Sum of angles of a triangle?",
+"180°",
+"360°",
+"90°",
+"270°"
+],
+[
+"Two angles of a triangle are 50° and 60°. The third is?",
+"70°",
+"80°",
+"110°",
+"90°"
+],
+[
+"A triangle with all sides equal is?",
+"Equilateral",
+"Isosceles",
+"Scalene",
+"Right"
+],
+[
+"An exterior angle equals?",
+"Sum of the two opposite interior angles",
+"The adjacent angle",
+"180°",
+"Half the third angle"
+],
+[
+"Can sides 3 cm, 4 cm, 9 cm form a triangle?",
+"No, 3 + 4 < 9",
+"Yes",
+"Only a right triangle",
+"Only isosceles"
+],
+[
+"A triangle with one 90° angle is?",
+"Right-angled",
+"Acute",
+"Obtuse",
+"Equilateral"
 ]
 ],
 "h": [
@@ -1168,6 +1462,48 @@ fdiv
 "3/2 cup",
 "1/4 cup",
 "6/4 cup"
+],
+[
+"½ of ⅔ = ?",
+"⅓",
+"⅙",
+"¾",
+"1"
+],
+[
+"Reciprocal of 5/8?",
+"8/5",
+"5/8",
+"−5/8",
+"13/8"
+],
+[
+"¾ ÷ ½ = ?",
+"1½",
+"⅜",
+"⅔",
+"2"
+],
+[
+"⅖ × 15 = ?",
+"6",
+"5",
+"3",
+"30"
+],
+[
+"Product of a fraction and its reciprocal?",
+"1",
+"0",
+"The fraction",
+"2"
+],
+[
+"2 ÷ ¼ = ?",
+"8",
+"½",
+"6",
+"4"
 ]
 ],
 "h": [
@@ -1309,6 +1645,48 @@ cong
 "Two rectangles",
 "Two triangles with angles 60°, 60°, 60°",
 "Two circles"
+],
+[
+"Figures with the same shape and size are?",
+"Congruent",
+"Similar only",
+"Parallel",
+"Symmetric"
+],
+[
+"SSS rule needs which equal parts?",
+"All three sides",
+"Two sides, one angle",
+"Three angles",
+"One side"
+],
+[
+"Which is NOT a congruence rule?",
+"AAA",
+"SAS",
+"ASA",
+"RHS"
+],
+[
+"In SAS, the angle must be?",
+"Between the two sides",
+"Opposite a side",
+"Any angle",
+"A right angle"
+],
+[
+"If △ABC ≅ △PQR, then AB = ?",
+"PQ",
+"QR",
+"PR",
+"AC"
+],
+[
+"RHS rule applies to which triangles?",
+"Right-angled",
+"Equilateral",
+"Obtuse",
+"Scalene"
 ]
 ],
 "h": [
@@ -1452,6 +1830,48 @@ intg
 "12 °C",
 "−7 °C",
 "7 °C"
+],
+[
+"(−6) × 4 = ?",
+"−24",
+"24",
+"−10",
+"10"
+],
+[
+"(−8) × (−3) = ?",
+"24",
+"−24",
+"−11",
+"11"
+],
+[
+"(−36) ÷ 9 = ?",
+"−4",
+"4",
+"−27",
+"27"
+],
+[
+"Temperature 5°C falls by 8°C. New temperature?",
+"−3°C",
+"3°C",
+"13°C",
+"−13°C"
+],
+[
+"(−1) × (−1) × (−1) = ?",
+"−1",
+"1",
+"0",
+"3"
+],
+[
+"0 ÷ (−7) = ?",
+"0",
+"−7",
+"Not defined",
+"7"
 ]
 ],
 "h": [
@@ -1595,6 +2015,48 @@ prime
 "14 minutes",
 "48 minutes",
 "2 minutes"
+],
+[
+"HCF of 12 and 18?",
+"6",
+"36",
+"3",
+"2"
+],
+[
+"LCM of 4 and 6?",
+"12",
+"24",
+"2",
+"10"
+],
+[
+"Prime factorisation of 60?",
+"2 × 2 × 3 × 5",
+"2 × 30",
+"6 × 10",
+"2 × 3 × 10"
+],
+[
+"Two buses leave every 15 and 20 minutes together. When together again?",
+"After 60 minutes",
+"After 35 minutes",
+"After 5 minutes",
+"After 300 minutes"
+],
+[
+"HCF of two co-prime numbers?",
+"1",
+"0",
+"Their product",
+"The larger one"
+],
+[
+"For 8 and 12, HCF × LCM = ?",
+"96",
+"24",
+"20",
+"48"
 ]
 ],
 "h": [
@@ -1737,6 +2199,48 @@ dmul
 "₹192.50",
 "₹194.50",
 "₹184"
+],
+[
+"3.6 × 10 = ?",
+"36",
+"0.36",
+"360",
+"3.06"
+],
+[
+"0.4 × 0.2 = ?",
+"0.08",
+"0.8",
+"8",
+"0.008"
+],
+[
+"2.5 × 4 = ?",
+"10",
+"1",
+"100",
+"8.5"
+],
+[
+"7.2 ÷ 8 = ?",
+"0.9",
+"9",
+"0.09",
+"1.1"
+],
+[
+"45 ÷ 100 = ?",
+"0.45",
+"4.5",
+"0.045",
+"450"
+],
+[
+"1.5 ÷ 0.5 = ?",
+"3",
+"0.3",
+"30",
+"1"
 ]
 ],
 "h": [
@@ -1884,6 +2388,48 @@ med
 "7",
 "9",
 "4"
+],
+[
+"Mean of 4, 6, 8?",
+"6",
+"18",
+"8",
+"4"
+],
+[
+"Median of 3, 9, 5, 7, 1?",
+"5",
+"9",
+"7",
+"3"
+],
+[
+"Mode of 2, 3, 3, 5, 3, 7?",
+"3",
+"2",
+"5",
+"7"
+],
+[
+"Range of 12, 5, 20, 9?",
+"15",
+"20",
+"5",
+"11"
+],
+[
+"Median of 2, 4, 6, 8?",
+"5",
+"4",
+"6",
+"20"
+],
+[
+"A graph using bars of equal width is a?",
+"Bar graph",
+"Pie chart",
+"Line graph",
+"Pictograph"
 ]
 ],
 "h": [
@@ -2026,6 +2572,48 @@ tile
 "They are round",
 "They are the hardest shape",
 "They have 8 sides"
+],
+[
+"Instrument to draw a circle?",
+"Compass",
+"Protractor",
+"Set square",
+"Ruler only"
+],
+[
+"To draw a triangle with sides 5, 6, 7 cm, we need?",
+"Ruler and compass",
+"Protractor only",
+"Set square only",
+"Nothing"
+],
+[
+"Which regular shapes alone tile a floor with no gaps?",
+"Squares, triangles, hexagons",
+"Pentagons",
+"Circles",
+"Octagons only"
+],
+[
+"Angles meeting at a point in a tiling add to?",
+"360°",
+"180°",
+"90°",
+"270°"
+],
+[
+"Each angle of a regular hexagon?",
+"120°",
+"108°",
+"90°",
+"60°"
+],
+[
+"A perpendicular bisector cuts a segment?",
+"Into two equal parts at 90°",
+"At any angle",
+"Into three parts",
+"Only at an end"
 ]
 ],
 "h": [
@@ -2167,6 +2755,48 @@ eqn
 "12",
 "18",
 "7"
+],
+[
+"Solve x + 7 = 15.",
+"x = 8",
+"x = 22",
+"x = 7",
+"x = 15"
+],
+[
+"Solve 3y = 21.",
+"y = 7",
+"y = 18",
+"y = 63",
+"y = 24"
+],
+[
+"Solve 2m − 5 = 9.",
+"m = 7",
+"m = 2",
+"m = 14",
+"m = 4"
+],
+[
+"Solve n/4 = 6.",
+"n = 24",
+"n = 10",
+"n = 1.5",
+"n = 2"
+],
+[
+"A number plus 12 is 30. The number?",
+"18",
+"42",
+"12",
+"20"
+],
+[
+"Doing the same to both sides keeps the equation?",
+"Balanced",
+"Wrong",
+"Larger",
+"Unsolved"
 ]
 ],
 "h": [

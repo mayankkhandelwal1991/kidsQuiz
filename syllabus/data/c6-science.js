@@ -126,6 +126,34 @@ SYL.course({ cls: 6, id: 'science', ch: [
 "What is my favourite song?",
 "Who is the tallest in my class?",
 "Which shirt looks best?"
+],
+[
+"Science begins with?",
+"Curiosity and asking questions",
+"Memorising answers",
+"Buying gadgets",
+"Guessing"
+],
+[
+"A careful test to check an idea is an?",
+"Experiment",
+"Opinion",
+"Story",
+"Rule"
+],
+[
+"Observing means?",
+"Watching carefully using our senses",
+"Sleeping",
+"Copying",
+"Forgetting"
+],
+[
+"Why do scientists repeat experiments?",
+"To check the results are reliable",
+"For fun only",
+"To waste time",
+"To change the answer"
 ]
 ],
 "o": [
@@ -295,6 +323,48 @@ SYL.course({ cls: 6, id: 'science', ch: [
 "Hibiscus",
 "Mango",
 "Tulsi"
+],
+[
+"Plants with weak stems that climb using support are?",
+"Climbers",
+"Trees",
+"Shrubs",
+"Herbs"
+],
+[
+"Leaves with net-like veins have?",
+"Reticulate venation",
+"Parallel venation",
+"No veins",
+"Round veins"
+],
+[
+"Grass has which kind of roots?",
+"Fibrous roots",
+"Taproot",
+"No roots",
+"Aerial roots only"
+],
+[
+"Animals living in water are?",
+"Aquatic",
+"Terrestrial",
+"Aerial",
+"Desert"
+],
+[
+"The variety of living things is called?",
+"Biodiversity",
+"Habitat",
+"Adaptation",
+"Pollution"
+],
+[
+"A camel’s long legs and humps help it live in?",
+"Deserts",
+"Oceans",
+"Snowy mountains",
+"Rainforests"
 ]
 ],
 "s": {
@@ -498,6 +568,48 @@ SYL.course({ cls: 6, id: 'science', ch: [
 "It gives us most of our energy",
 "It builds muscles",
 "It makes bones strong"
+],
+[
+"Iodine solution turns blue-black with?",
+"Starch",
+"Protein",
+"Fat",
+"Vitamin C"
+],
+[
+"Foods that help build the body are rich in?",
+"Proteins",
+"Carbohydrates",
+"Fats",
+"Water"
+],
+[
+"Lack of vitamin C causes?",
+"Scurvy",
+"Night blindness",
+"Rickets",
+"Goitre"
+],
+[
+"Lack of iodine can cause?",
+"Goitre",
+"Scurvy",
+"Anaemia",
+"Rickets"
+],
+[
+"A diet with all nutrients in the right amount is?",
+"Balanced diet",
+"Junk food",
+"Fast food",
+"Crash diet"
+],
+[
+"Millets like ragi and bajra are rich in?",
+"Fibre and minerals",
+"Only sugar",
+"Only fat",
+"Nothing useful"
 ]
 ],
 "s": {
@@ -694,6 +806,48 @@ SYL.course({ cls: 6, id: 'science', ch: [
 "Near a fire",
 "By dropping them often",
 "In water"
+],
+[
+"Magnets attract objects made of?",
+"Iron",
+"Plastic",
+"Wood",
+"Glass"
+],
+[
+"Every magnet has how many poles?",
+"2",
+"1",
+"3",
+"4"
+],
+[
+"Like poles of magnets?",
+"Repel",
+"Attract",
+"Do nothing",
+"Melt"
+],
+[
+"A freely hanging magnet points?",
+"North–south",
+"East–west",
+"Up–down",
+"Anywhere"
+],
+[
+"A device that uses a magnet to find direction?",
+"Compass",
+"Thermometer",
+"Clock",
+"Barometer"
+],
+[
+"Magnetic force is strongest at the?",
+"Poles",
+"Middle",
+"Edges only",
+"Nowhere"
 ]
 ],
 "s": {
@@ -892,6 +1046,48 @@ SYL.course({ cls: 6, id: 'science', ch: [
 "Use a hand span",
 "Guess it",
 "Weigh it"
+],
+[
+"SI unit of length?",
+"Metre",
+"Kilogram",
+"Second",
+"Litre"
+],
+[
+"1 km = ?",
+"1000 m",
+"100 m",
+"10 m",
+"10000 m"
+],
+[
+"Measuring length with a hand span is not reliable because?",
+"Hand spans differ from person to person",
+"Hands are short",
+"It is too fast",
+"It is illegal"
+],
+[
+"Motion of a swing is?",
+"Periodic (oscillatory)",
+"Linear",
+"Circular only",
+"Random"
+],
+[
+"A car on a straight road shows?",
+"Linear motion",
+"Circular motion",
+"Periodic motion",
+"No motion"
+],
+[
+"To measure a curved line, we use a?",
+"Thread and then a ruler",
+"Compass",
+"Clock",
+"Weighing scale"
 ]
 ],
 "s": {
@@ -1076,6 +1272,48 @@ SYL.course({ cls: 6, id: 'science', ch: [
 "Metals float",
 "Metals are transparent",
 "Metals are soft"
+],
+[
+"Materials that let light pass fully are?",
+"Transparent",
+"Opaque",
+"Translucent",
+"Dull"
+],
+[
+"Frosted glass is?",
+"Translucent",
+"Transparent",
+"Opaque",
+"Shiny metal"
+],
+[
+"Which dissolves in water?",
+"Sugar",
+"Sand",
+"Chalk powder",
+"Sawdust"
+],
+[
+"Which floats on water?",
+"Wood",
+"Iron nail",
+"Stone",
+"Coin"
+],
+[
+"Metals usually look?",
+"Shiny (lustrous)",
+"Dull",
+"Transparent",
+"Soft like cotton"
+],
+[
+"Cotton, wool and silk are?",
+"Natural fibres",
+"Metals",
+"Plastics",
+"Rocks"
 ]
 ],
 "s": {
@@ -1264,6 +1502,48 @@ SYL.course({ cls: 6, id: 'science', ch: [
 "It will become cold",
 "It will measure length",
 "It will float"
+],
+[
+"Temperature tells us?",
+"How hot or cold something is",
+"How heavy it is",
+"How long it is",
+"Its colour"
+],
+[
+"Normal human body temperature is about?",
+"37 °C",
+"100 °C",
+"0 °C",
+"50 °C"
+],
+[
+"Water freezes at?",
+"0 °C",
+"100 °C",
+"37 °C",
+"−10 °C"
+],
+[
+"Water boils at (at sea level)?",
+"100 °C",
+"0 °C",
+"50 °C",
+"200 °C"
+],
+[
+"A clinical thermometer is used to measure?",
+"Body temperature",
+"Room temperature only",
+"Boiling water",
+"Oven heat"
+],
+[
+"A digital thermometer is safer because it has no?",
+"Mercury",
+"Numbers",
+"Battery",
+"Screen"
 ]
 ],
 "o": [
@@ -1426,6 +1706,48 @@ SYL.course({ cls: 6, id: 'science', ch: [
 "Water leaks through the glass",
 "The glass is sweating",
 "Ice comes out"
+],
+[
+"Water exists in how many states?",
+"3",
+"2",
+"4",
+"1"
+],
+[
+"Water turning into vapour is?",
+"Evaporation",
+"Condensation",
+"Freezing",
+"Melting"
+],
+[
+"Vapour turning into water drops is?",
+"Condensation",
+"Evaporation",
+"Melting",
+"Boiling"
+],
+[
+"Drops on the outside of a cold glass come from?",
+"Water vapour in the air",
+"Inside the glass",
+"The table",
+"Ice leaking"
+],
+[
+"Wet clothes dry faster on a?",
+"Sunny, windy day",
+"Cold, still day",
+"Rainy day",
+"Foggy morning"
+],
+[
+"Ice melting into water is a change from?",
+"Solid to liquid",
+"Liquid to gas",
+"Gas to solid",
+"Liquid to solid"
 ]
 ],
 "o": [
@@ -1595,6 +1917,48 @@ SYL.course({ cls: 6, id: 'science', ch: [
 "To make grain wet",
 "To grind the grain",
 "To add salt"
+],
+[
+"Separating husk from grain by wind is?",
+"Winnowing",
+"Sieving",
+"Filtration",
+"Evaporation"
+],
+[
+"Removing stones from rice by hand is?",
+"Handpicking",
+"Threshing",
+"Distillation",
+"Decantation"
+],
+[
+"Separating grains from stalks is?",
+"Threshing",
+"Winnowing",
+"Sieving",
+"Filtering"
+],
+[
+"Salt is obtained from sea water by?",
+"Evaporation",
+"Sieving",
+"Handpicking",
+"Magnet"
+],
+[
+"Tea leaves are separated from tea by?",
+"Filtration (strainer)",
+"Winnowing",
+"Threshing",
+"Magnet"
+],
+[
+"Iron pins mixed with sand can be separated with a?",
+"Magnet",
+"Sieve only",
+"Strainer",
+"Funnel"
 ]
 ],
 "o": [
@@ -1757,6 +2121,48 @@ SYL.course({ cls: 6, id: 'science', ch: [
 "A stone heating in the sun",
 "Ice melting",
 "A ball rolling down a hill"
+],
+[
+"Which is a sign of a living thing?",
+"It grows",
+"It is shiny",
+"It is heavy",
+"It is cold"
+],
+[
+"Living things get energy from?",
+"Food",
+"Paint",
+"Stones",
+"Plastic"
+],
+[
+"A seed growing into a plant is called?",
+"Germination",
+"Respiration",
+"Excretion",
+"Pollination"
+],
+[
+"A tadpole grows into a?",
+"Frog",
+"Fish",
+"Snake",
+"Lizard"
+],
+[
+"Plants respond to light by?",
+"Bending towards it",
+"Running away",
+"Changing colour to blue",
+"Sleeping"
+],
+[
+"Getting rid of wastes from the body is?",
+"Excretion",
+"Digestion",
+"Growth",
+"Reproduction"
 ]
 ],
 "o": [
@@ -1964,6 +2370,48 @@ SYL.course({ cls: 6, id: 'science', ch: [
 "Keep the TV on all day",
 "Open the fridge often",
 "Use more bulbs"
+],
+[
+"Which is a renewable resource?",
+"Sunlight",
+"Coal",
+"Petroleum",
+"Natural gas"
+],
+[
+"Coal and petroleum are called?",
+"Fossil fuels",
+"Renewable fuels",
+"Biofuels",
+"Metals"
+],
+[
+"Air is a mixture of mainly nitrogen and?",
+"Oxygen",
+"Hydrogen",
+"Helium",
+"Carbon monoxide"
+],
+[
+"Forests give us?",
+"Wood, oxygen, medicines and homes for animals",
+"Only plastic",
+"Only metal",
+"Nothing"
+],
+[
+"We should save water because fresh water is?",
+"Limited",
+"Unlimited",
+"Harmful",
+"Salty"
+],
+[
+"Reduce, Reuse, ____?",
+"Recycle",
+"Refuse to learn",
+"Remove",
+"Replace"
 ]
 ],
 "s": {
@@ -2152,6 +2600,48 @@ SYL.course({ cls: 6, id: 'science', ch: [
 "Because stars fly",
 "Because clouds push them",
 "Because the Moon pulls them"
+],
+[
+"The star nearest to Earth is the?",
+"Sun",
+"Moon",
+"Pole Star",
+"Sirius"
+],
+[
+"How many planets are in our solar system?",
+"8",
+"9",
+"7",
+"10"
+],
+[
+"The largest planet is?",
+"Jupiter",
+"Saturn",
+"Earth",
+"Mars"
+],
+[
+"Earth’s natural satellite is the?",
+"Moon",
+"Sun",
+"Mars",
+"ISS"
+],
+[
+"A group of stars forming a pattern is a?",
+"Constellation",
+"Galaxy",
+"Planet",
+"Comet"
+],
+[
+"The Pole Star helps people find?",
+"North",
+"South",
+"East",
+"West"
 ]
 ],
 "o": [

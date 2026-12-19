@@ -126,6 +126,41 @@ SYL.course({ cls: 7, id: 'science', ch: [
 "Watching cartoons",
 "Playing hide and seek",
 "Drawing pictures"
+],
+[
+"Science is best described as?",
+"A way of finding out by observing and testing",
+"A list of fixed facts",
+"Only experiments in labs",
+"Guessing"
+],
+[
+"The first step of the scientific method is usually?",
+"Observing and asking a question",
+"Writing the result",
+"Publishing a book",
+"Buying equipment"
+],
+[
+"A testable guess in science is a?",
+"Hypothesis",
+"Law",
+"Result",
+"Graph"
+],
+[
+"Which Indian scientist won a Nobel Prize for the scattering of light?",
+"C. V. Raman",
+"Homi Bhabha",
+"Vikram Sarabhai",
+"J. C. Bose"
+],
+[
+"Why do scientific ideas change over time?",
+"New evidence improves them",
+"Scientists forget",
+"Books get old",
+"They never change"
 ]
 ],
 "o": [
@@ -300,6 +335,48 @@ SYL.course({ cls: 7, id: 'science', ch: [
 "Vinegar",
 "Lemon juice",
 "Sugar"
+],
+[
+"Acids taste?",
+"Sour",
+"Bitter",
+"Sweet",
+"Salty"
+],
+[
+"Bases feel?",
+"Soapy",
+"Rough",
+"Sticky",
+"Hot"
+],
+[
+"Blue litmus turns red in?",
+"An acid",
+"A base",
+"Water",
+"Salt solution"
+],
+[
+"Turmeric turns red in?",
+"A base",
+"An acid",
+"Water",
+"Sugar solution"
+],
+[
+"Acid + base gives?",
+"Salt and water",
+"Only gas",
+"Only acid",
+"Oil"
+],
+[
+"For an ant bite (acidic), we apply?",
+"Baking soda (a base)",
+"Vinegar",
+"Lemon juice",
+"Curd"
 ]
 ],
 "s": {
@@ -504,6 +581,48 @@ SYL.course({ cls: 7, id: 'science', ch: [
 "Copper",
 "Iron",
 "Aluminium"
+],
+[
+"A complete path for current is a?",
+"Closed circuit",
+"Open circuit",
+"Short wire",
+"Switch"
+],
+[
+"Which is a good conductor?",
+"Copper",
+"Rubber",
+"Plastic",
+"Wood"
+],
+[
+"Which is an insulator?",
+"Rubber",
+"Iron",
+"Aluminium",
+"Silver"
+],
+[
+"The longer line in a cell symbol is the?",
+"Positive terminal",
+"Negative terminal",
+"Switch",
+"Wire"
+],
+[
+"A switch in the OFF position makes the circuit?",
+"Open",
+"Closed",
+"Stronger",
+"Hot"
+],
+[
+"Why should we never touch switches with wet hands?",
+"Water can conduct current and give a shock",
+"Switches will rust",
+"It is rude",
+"Bulbs fuse"
 ]
 ],
 "s": {
@@ -707,6 +826,48 @@ SYL.course({ cls: 7, id: 'science', ch: [
 "Keep it wet",
 "Put it in salt water",
 "Leave it in the rain"
+],
+[
+"Metals that can be beaten into sheets are?",
+"Malleable",
+"Ductile",
+"Brittle",
+"Dull"
+],
+[
+"Metals that can be drawn into wires are?",
+"Ductile",
+"Malleable",
+"Sonorous",
+"Brittle"
+],
+[
+"A metal that is liquid at room temperature?",
+"Mercury",
+"Iron",
+"Copper",
+"Sodium"
+],
+[
+"Rust forms when iron reacts with?",
+"Oxygen and water",
+"Only sunlight",
+"Salt only",
+"Sand"
+],
+[
+"Metal oxides are usually?",
+"Basic",
+"Acidic",
+"Neutral",
+"Sweet"
+],
+[
+"A non-metal used to kill germs in water?",
+"Chlorine",
+"Iron",
+"Copper",
+"Gold"
 ]
 ],
 "s": {
@@ -905,6 +1066,41 @@ SYL.course({ cls: 7, id: 'science', ch: [
 "To make them heavier",
 "To make them magnetic",
 "To melt them"
+],
+[
+"Melting of ice is a?",
+"Physical change",
+"Chemical change",
+"Biological change",
+"Permanent change"
+],
+[
+"Burning of paper is a?",
+"Chemical change",
+"Physical change",
+"Reversible change",
+"No change"
+],
+[
+"Galvanisation coats iron with?",
+"Zinc",
+"Copper",
+"Gold",
+"Lead"
+],
+[
+"Pure salt crystals from sea water are got by?",
+"Crystallisation",
+"Melting",
+"Burning",
+"Rusting"
+],
+[
+"Rusting can be prevented by?",
+"Painting or oiling iron",
+"Keeping it wet",
+"Heating it",
+"Adding salt"
 ]
 ],
 "s": {
@@ -1090,6 +1286,41 @@ SYL.course({ cls: 7, id: 'science', ch: [
 "Eating only junk food",
 "Sleeping very little",
 "Never bathing"
+],
+[
+"Adolescence is roughly the age range?",
+"10 to 19 years",
+"1 to 5 years",
+"30 to 40 years",
+"60 years and above"
+],
+[
+"Chemicals that control body changes are?",
+"Hormones",
+"Vitamins",
+"Enzymes",
+"Minerals"
+],
+[
+"During adolescence a balanced diet should include?",
+"Proteins, grains, fruits, vegetables and milk",
+"Only fried food",
+"Only sweets",
+"Only water"
+],
+[
+"Pimples in adolescence are due to?",
+"Active oil and sweat glands",
+"Eating fruit",
+"Sleeping early",
+"Exercise"
+],
+[
+"If someone offers you drugs, you should?",
+"Say no and tell a trusted adult",
+"Try once",
+"Keep it secret",
+"Sell them"
 ]
 ],
 "h": [
@@ -1252,6 +1483,48 @@ SYL.course({ cls: 7, id: 'science', ch: [
 "Wool produces heat",
 "Wool is cold",
 "Wool is shiny"
+],
+[
+"Heat moving through a metal spoon is?",
+"Conduction",
+"Convection",
+"Radiation",
+"Evaporation"
+],
+[
+"Heat reaching us from the Sun is by?",
+"Radiation",
+"Conduction",
+"Convection",
+"Insulation"
+],
+[
+"Warm water rising in a pot shows?",
+"Convection",
+"Conduction",
+"Radiation",
+"Condensation"
+],
+[
+"A cool breeze from the sea in the day is a?",
+"Sea breeze",
+"Land breeze",
+"Storm",
+"Cyclone"
+],
+[
+"Dark clothes are preferred in winter because they?",
+"Absorb more heat",
+"Reflect heat",
+"Are lighter",
+"Are cheaper"
+],
+[
+"Water vapour turning into clouds is?",
+"Condensation",
+"Evaporation",
+"Melting",
+"Freezing"
 ]
 ],
 "h": [
@@ -1410,6 +1683,48 @@ SYL.course({ cls: 7, id: 'science', ch: [
 "A ball rolling to a stop",
 "A car in traffic",
 "A falling leaf"
+],
+[
+"Speed = ?",
+"Distance ÷ time",
+"Time ÷ distance",
+"Distance × time",
+"Distance + time"
+],
+[
+"SI unit of time?",
+"Second",
+"Minute",
+"Hour",
+"Day"
+],
+[
+"A car goes 120 km in 2 hours. Speed?",
+"60 km/h",
+"240 km/h",
+"122 km/h",
+"30 km/h"
+],
+[
+"A body covering equal distances in equal times has?",
+"Uniform motion",
+"Non-uniform motion",
+"No motion",
+"Circular motion only"
+],
+[
+"Time for one swing of a pendulum is its?",
+"Time period",
+"Speed",
+"Distance",
+"Frequency of light"
+],
+[
+"Instrument showing distance travelled by a vehicle?",
+"Odometer",
+"Speedometer",
+"Thermometer",
+"Barometer"
 ]
 ],
 "h": [
@@ -1572,6 +1887,48 @@ SYL.course({ cls: 7, id: 'science', ch: [
 "Only water",
 "Only air",
 "Only bones"
+],
+[
+"Digestion of food begins in the?",
+"Mouth",
+"Stomach",
+"Small intestine",
+"Large intestine"
+],
+[
+"Most digested food is absorbed in the?",
+"Small intestine",
+"Stomach",
+"Food pipe",
+"Mouth"
+],
+[
+"The largest gland in our body?",
+"Liver",
+"Pancreas",
+"Salivary gland",
+"Thyroid"
+],
+[
+"Fish breathe using?",
+"Gills",
+"Lungs",
+"Skin only",
+"Spiracles"
+],
+[
+"The heart pumps?",
+"Blood",
+"Air",
+"Food",
+"Urine"
+],
+[
+"Kidneys remove waste as?",
+"Urine",
+"Sweat only",
+"Saliva",
+"Bile"
 ]
 ],
 "o": [
@@ -1746,6 +2103,48 @@ SYL.course({ cls: 7, id: 'science', ch: [
 "Darkness gives them water",
 "Cupboards are too cold for roots only",
 "Light makes them heavy"
+],
+[
+"Plants make food by?",
+"Photosynthesis",
+"Respiration",
+"Digestion",
+"Transpiration"
+],
+[
+"Tiny pores on leaves are?",
+"Stomata",
+"Roots",
+"Veins",
+"Petals"
+],
+[
+"Water moves up a plant through?",
+"Xylem",
+"Phloem",
+"Stomata",
+"Petals"
+],
+[
+"Food made in leaves is carried by?",
+"Phloem",
+"Xylem",
+"Roots",
+"Hair"
+],
+[
+"Cuscuta (amarbel) gets food as a?",
+"Parasite",
+"Producer",
+"Insect-eater",
+"Saprophyte"
+],
+[
+"Loss of water through leaves is?",
+"Transpiration",
+"Photosynthesis",
+"Absorption",
+"Germination"
 ]
 ],
 "h": [
@@ -1901,6 +2300,48 @@ SYL.course({ cls: 7, id: 'science', ch: [
 "Light is heavy",
 "Objects give out darkness",
 "Mirrors block light"
+],
+[
+"Light travels in?",
+"Straight lines",
+"Curves",
+"Circles",
+"Zigzags"
+],
+[
+"A shadow forms when light is blocked by an?",
+"Opaque object",
+"Transparent object",
+"Mirror",
+"Bulb"
+],
+[
+"Glass is?",
+"Transparent",
+"Opaque",
+"Translucent always",
+"Luminous"
+],
+[
+"Image in a plane mirror is?",
+"Laterally inverted",
+"Upside down",
+"Smaller",
+"Bigger"
+],
+[
+"A spoon’s shiny inner side acts as a?",
+"Concave mirror",
+"Convex mirror",
+"Plane mirror",
+"Lens"
+],
+[
+"Rear-view mirrors in vehicles are?",
+"Convex",
+"Concave",
+"Plane",
+"Cylindrical"
 ]
 ],
 "s": {
@@ -2089,6 +2530,48 @@ SYL.course({ cls: 7, id: 'science', ch: [
 "The Sun moves around the Earth",
 "The Earth stops at night",
 "The Moon pushes the Sun"
+],
+[
+"Day and night happen because Earth?",
+"Rotates on its axis",
+"Revolves round the Sun",
+"Is tilted only",
+"Moves to the Moon"
+],
+[
+"Earth takes about how long to go around the Sun?",
+"365¼ days",
+"24 hours",
+"30 days",
+"12 hours"
+],
+[
+"Seasons happen because Earth’s axis is?",
+"Tilted",
+"Straight",
+"Broken",
+"Spinning fast"
+],
+[
+"A solar eclipse happens when the?",
+"Moon comes between Sun and Earth",
+"Earth comes between Sun and Moon",
+"Sun hides behind Earth",
+"Moon is full"
+],
+[
+"The Moon shines because it?",
+"Reflects sunlight",
+"Makes its own light",
+"Is on fire",
+"Has lamps"
+],
+[
+"Full moon to next full moon takes about?",
+"29½ days",
+"7 days",
+"365 days",
+"15 days"
 ]
 ],
 "o": [

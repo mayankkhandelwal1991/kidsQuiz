@@ -117,6 +117,48 @@ SYL.course({ cls: 7, id: 'computer', ch: [
 "They have no parts",
 "They use bigger tubes",
 "They are made of paper"
+],
+[
+"The Analytical Engine was designed by?",
+"Charles Babbage",
+"Bill Gates",
+"Alan Turing",
+"Steve Jobs"
+],
+[
+"First-generation computers used?",
+"Vacuum tubes",
+"Microchips",
+"Transistors",
+"AI chips"
+],
+[
+"Second-generation computers used?",
+"Transistors",
+"Vacuum tubes",
+"Gears",
+"Quantum chips"
+],
+[
+"The ancient counting tool with beads is the?",
+"Abacus",
+"Calculator",
+"Slide rule",
+"Laptop"
+],
+[
+"The fastest, most powerful computers are?",
+"Supercomputers",
+"Laptops",
+"Tablets",
+"Smartwatches"
+],
+[
+"Ada Lovelace is called the first?",
+"Computer programmer",
+"Computer engineer",
+"Web designer",
+"Gamer"
 ]
 ],
 "o": [
@@ -267,6 +309,48 @@ SYL.course({ cls: 7, id: 'computer', ch: [
 "11",
 "6",
 "1100"
+],
+[
+"Binary uses which digits?",
+"0 and 1",
+"0 to 9",
+"1 and 2",
+"A to F"
+],
+[
+"Binary 101 in decimal?",
+"5",
+"3",
+"101",
+"6"
+],
+[
+"Decimal 6 in binary?",
+"110",
+"101",
+"111",
+"011"
+],
+[
+"1 byte = ?",
+"8 bits",
+"4 bits",
+"16 bits",
+"1024 bits"
+],
+[
+"1 KB is about?",
+"1024 bytes",
+"100 bytes",
+"1000 KB",
+"8 bytes"
+],
+[
+"Memory that is lost when power goes off?",
+"RAM",
+"ROM",
+"Hard disk",
+"Pen drive"
 ]
 ],
 "h": [
@@ -405,6 +489,48 @@ SYL.course({ cls: 7, id: 'computer', ch: [
 "=SUM(B2:B6)",
 "=B2+B6",
 "=MAX(B2:B6)"
+],
+[
+"A cell address like B4 means?",
+"Column B, row 4",
+"Row B, column 4",
+"Sheet 4",
+"Book B"
+],
+[
+"Every spreadsheet formula starts with?",
+"=",
+"#",
+"@",
+"%"
+],
+[
+"=SUM(A1:A5) does what?",
+"Adds A1 to A5",
+"Multiplies A1 by A5",
+"Counts text",
+"Finds the largest"
+],
+[
+"To find the average of B1 to B10?",
+"=AVERAGE(B1:B10)",
+"=SUM(B1,B10)",
+"=MAX(B1:B10)",
+"=AVG B1-B10"
+],
+[
+"To show parts of a whole, use a?",
+"Pie chart",
+"Line chart",
+"Bar chart only",
+"Table"
+],
+[
+"=MAX(C1:C8) gives?",
+"The largest value",
+"The smallest value",
+"The total",
+"The count"
 ]
 ],
 "h": [
@@ -543,6 +669,48 @@ SYL.course({ cls: 7, id: 'computer', ch: [
 "Tiny text in many colours",
 "Ten pictures and long paragraphs",
 "No title"
+],
+[
+"Moving effects between slides are?",
+"Transitions",
+"Animations",
+"Fonts",
+"Tables"
+],
+[
+"Effects on text or pictures within a slide are?",
+"Animations",
+"Transitions",
+"Borders",
+"Margins"
+],
+[
+"Shortcut to save a file?",
+"Ctrl + S",
+"Ctrl + P",
+"Ctrl + Z",
+"Ctrl + C"
+],
+[
+"Ctrl + Z does what?",
+"Undo",
+"Redo",
+"Save",
+"Print"
+],
+[
+"Heading styles help to?",
+"Format text consistently and make a contents list",
+"Delete text",
+"Add sound",
+"Print faster"
+],
+[
+"A table is made of?",
+"Rows and columns",
+"Slides",
+"Animations",
+"Folders"
 ]
 ],
 "h": [
@@ -681,6 +849,48 @@ SYL.course({ cls: 7, id: 'computer', ch: [
 "Be empty",
 "Contain the whole message",
 "Have your password"
+],
+[
+"A worldwide network of computers is the?",
+"Internet",
+"Intranet",
+"LAN",
+"Printer"
+],
+[
+"In an email, CC stands for?",
+"Carbon copy",
+"Computer copy",
+"Clear copy",
+"Copy code"
+],
+[
+"Storing files online to use from any device is?",
+"Cloud storage",
+"RAM",
+"CD",
+"Floppy"
+],
+[
+"A network in one building is a?",
+"LAN",
+"WAN",
+"Internet",
+"Satellite"
+],
+[
+"Every email address contains the symbol?",
+"@",
+"#",
+"&",
+"$"
+],
+[
+"A program used to open web pages is a?",
+"Browser",
+"Compiler",
+"Spreadsheet",
+"Antivirus"
 ]
 ],
 "h": [
@@ -819,6 +1029,48 @@ SYL.course({ cls: 7, id: 'computer', ch: [
 "Inside <p>",
 "Inside <img>",
 "Inside <br>"
+],
+[
+"HTML stands for?",
+"HyperText Markup Language",
+"High Tech Modern Language",
+"Home Tool Markup Language",
+"Hyperlink Text Machine Language"
+],
+[
+"Tag for the biggest heading?",
+"<h1>",
+"<h6>",
+"<head>",
+"<p>"
+],
+[
+"Tag for a paragraph?",
+"<p>",
+"<para>",
+"<pg>",
+"<text>"
+],
+[
+"Tag to add a link?",
+"<a>",
+"<link>",
+"<img>",
+"<b>"
+],
+[
+"Tag to show a picture?",
+"<img>",
+"<pic>",
+"<a>",
+"<src>"
+],
+[
+"A closing tag has which extra symbol?",
+"/",
+"#",
+"!",
+"*"
 ]
 ],
 "h": [
@@ -962,6 +1214,48 @@ SYL.course({ cls: 7, id: 'computer', ch: [
 "5",
 "2",
 "7"
+],
+[
+"A step-by-step plan to solve a problem is an?",
+"Algorithm",
+"Antivirus",
+"Hardware",
+"Email"
+],
+[
+"A named box that stores a value is a?",
+"Variable",
+"Loop",
+"Bug",
+"Monitor"
+],
+[
+"Repeating steps many times uses a?",
+"Loop",
+"Variable",
+"Printer",
+"File"
+],
+[
+"“If it rains, take an umbrella” is a?",
+"Condition",
+"Loop",
+"Variable",
+"Output"
+],
+[
+"Finding and fixing mistakes in code is?",
+"Debugging",
+"Typing",
+"Saving",
+"Deleting"
+],
+[
+"A block-based coding app for kids?",
+"Scratch",
+"Excel",
+"Paint",
+"Chrome"
 ]
 ],
 "o": [
@@ -1113,6 +1407,48 @@ SYL.course({ cls: 7, id: 'computer', ch: [
 "Send the details quickly",
 "Forward it to friends",
 "Reply with your password"
+],
+[
+"A strong password has?",
+"Letters, numbers and symbols",
+"Only your name",
+"123456",
+"Your birthday"
+],
+[
+"Phishing means?",
+"Tricking people into giving secret details",
+"A fishing game",
+"Fixing a computer",
+"Sending photos"
+],
+[
+"A digital footprint is?",
+"The record of what you do online",
+"A shoe size",
+"A USB drive",
+"A keyboard"
+],
+[
+"Cyberbullying should be?",
+"Reported to a trusted adult",
+"Ignored forever",
+"Returned",
+"Shared"
+],
+[
+"Using someone’s work without credit is?",
+"Plagiarism",
+"Research",
+"Coding",
+"Browsing"
+],
+[
+"Software that protects from viruses is?",
+"Antivirus",
+"Browser",
+"Spreadsheet",
+"Paint"
 ]
 ],
 "s": {
@@ -1284,6 +1620,48 @@ SYL.course({ cls: 7, id: 'computer', ch: [
 "To copy answers without reading",
 "To share your password",
 "To stop learning"
+],
+[
+"AI stands for?",
+"Artificial Intelligence",
+"Automatic Internet",
+"Advanced Input",
+"Active Information"
+],
+[
+"AI learns patterns from?",
+"Data",
+"Electricity only",
+"Paper",
+"Magnets"
+],
+[
+"A voice assistant that answers questions uses?",
+"AI",
+"A calculator only",
+"A printer",
+"A mouse"
+],
+[
+"Why must we check AI answers?",
+"AI can make mistakes",
+"AI is always right",
+"It is illegal not to",
+"AI gets angry"
+],
+[
+"Face unlock on a phone is an example of?",
+"AI recognising images",
+"Spreadsheet",
+"Email",
+"Coding loop"
+],
+[
+"Using AI to copy homework without learning is?",
+"Unfair and harms learning",
+"Smart",
+"Required",
+"Allowed always"
 ]
 ],
 "h": [

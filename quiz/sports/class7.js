@@ -4,7 +4,6 @@
    Shape: { question, answer, options: [4] } — answer must match one option.
    ============================================================ */
 registerQuiz("sports", 7, [
-  { question: "P. V. Sindhu is a famous?", answer: "Badminton player", options: ["Badminton player", "Tennis player", "Table tennis player", "Squash player"] },
   { question: "'Checkmate' is a term used in?", answer: "Chess", options: ["Chess", "Carrom", "Ludo", "Golf"] },
   { question: "In cricket, a bowler's hat-trick means?", answer: "Three wickets in three balls", options: ["Three wickets in three balls", "Three catches", "Three sixes", "Three runs"] },
   { question: "A football match normally lasts?", answer: "90 minutes", options: ["90 minutes", "60 minutes", "120 minutes", "45 minutes"] },
@@ -35,9 +34,10 @@ registerQuiz("sports", 7, [
   { question: "A hole in one in golf is also called an?", answer: "Ace", options: ["Ace", "Eagle", "Birdie", "Par"] },
   { question: "In kabaddi, the raider keeps saying 'kabaddi' to show they are?", answer: "Holding one breath", options: ["Holding one breath", "Winning", "Calling for half-time", "Asking for water"] },
   { question: "In tennis, a tie-break is usually played when a set reaches?", answer: "6–6 in games", options: ["6–6 in games", "5–5 in games", "3–3 in games", "7–7 in games"] },
-  { question: "In badminton, a 'smash' is?", answer: "A fast, downward attacking shot", options: ["A fast, downward attacking shot", "A gentle shot near the net", "A kind of serve", "A foul"] },
   { question: "In basketball, running while holding the ball without dribbling is called?", answer: "Travelling", options: ["Travelling", "Dribbling", "Blocking", "Dunking"] },
   { question: "In cricket, fielders appeal to the umpire by shouting?", answer: "\"How's that?\"", options: ["\"How's that?\"", "\"Goal!\"", "\"Checkmate!\"", "\"Love!\""] },
   { question: "The title of chess Grandmaster is given by?", answer: "FIDE", options: ["FIDE", "FIFA", "ICC", "BWF"] },
   { question: "BWF is the world governing body for?", answer: "Badminton", options: ["Badminton", "Boxing", "Basketball", "Bowling"] },
+  { question: "A badminton match is usually won by winning the best of how many games?", answer: "3", options: ["3", "5", "2", "7"] },
+  { question: "In badminton, a fast downward attacking shot is called a?", answer: "Smash", options: ["Smash", "Drop", "Lob", "Let"] },
 ]);

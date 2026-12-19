@@ -135,6 +135,48 @@ SYL.course({ cls: 6, id: 'social', ch: [
 "To colour the map",
 "To show the date",
 "To show the weather"
+],
+[
+"Imaginary lines running east–west on a globe are?",
+"Latitudes",
+"Longitudes",
+"Meridians",
+"Axes"
+],
+[
+"The 0° latitude is the?",
+"Equator",
+"Prime Meridian",
+"Tropic of Cancer",
+"Arctic Circle"
+],
+[
+"The 0° longitude is the?",
+"Prime Meridian",
+"Equator",
+"Tropic of Capricorn",
+"International Date Line"
+],
+[
+"The Prime Meridian passes through?",
+"Greenwich (London)",
+"New Delhi",
+"Tokyo",
+"New York"
+],
+[
+"Indian Standard Time is based on the meridian at?",
+"82½° E",
+"0°",
+"90° E",
+"75° W"
+],
+[
+"The four main directions are called?",
+"Cardinal directions",
+"Latitudes",
+"Scales",
+"Symbols"
 ]
 ],
 "h": [
@@ -286,6 +328,48 @@ SYL.course({ cls: 6, id: 'social', ch: [
 "Asia",
 "Africa",
 "Europe"
+],
+[
+"The largest ocean is the?",
+"Pacific",
+"Atlantic",
+"Indian",
+"Arctic"
+],
+[
+"The largest continent is?",
+"Asia",
+"Africa",
+"Europe",
+"Australia"
+],
+[
+"How many continents are there?",
+"7",
+"5",
+"6",
+"8"
+],
+[
+"The only ocean named after a country is the?",
+"Indian Ocean",
+"Pacific Ocean",
+"Atlantic Ocean",
+"Arctic Ocean"
+],
+[
+"The coldest continent, covered in ice, is?",
+"Antarctica",
+"Europe",
+"Asia",
+"Australia"
+],
+[
+"About how much of Earth’s surface is covered by water?",
+"About 71%",
+"About 30%",
+"About 50%",
+"About 90%"
 ]
 ],
 "o": [
@@ -447,6 +531,48 @@ SYL.course({ cls: 6, id: 'social', ch: [
 "Very cold weather",
 "No water",
 "Steep slopes"
+],
+[
+"A large area of flat land is a?",
+"Plain",
+"Plateau",
+"Mountain",
+"Valley"
+],
+[
+"A raised flat-topped land is a?",
+"Plateau",
+"Plain",
+"Delta",
+"Island"
+],
+[
+"Most people live on plains because?",
+"Land is flat and fertile",
+"They are cold",
+"They are rocky",
+"There is no water"
+],
+[
+"The Himalayas are an example of?",
+"Mountains",
+"Plains",
+"Plateaus",
+"Deserts"
+],
+[
+"Farming on steps cut into hill slopes is?",
+"Terrace farming",
+"Shifting farming",
+"Plantation",
+"Dairy"
+],
+[
+"The Deccan is an example of a?",
+"Plateau",
+"Plain",
+"Desert",
+"Delta"
 ]
 ],
 "s": {
@@ -632,6 +758,48 @@ SYL.course({ cls: 6, id: 'social', ch: [
 "200",
 "100",
 "0"
+],
+[
+"A timeline shows events in?",
+"The order they happened",
+"Random order",
+"Alphabetical order",
+"Colour order"
+],
+[
+"BCE means?",
+"Before Common Era",
+"Before Christ Era only",
+"Big Century Era",
+"British Calendar Era"
+],
+[
+"A period of 100 years is a?",
+"Century",
+"Decade",
+"Millennium",
+"Era"
+],
+[
+"A period of 1,000 years is a?",
+"Millennium",
+"Century",
+"Decade",
+"Age"
+],
+[
+"Coins, inscriptions and buildings are?",
+"Archaeological sources",
+"Fiction",
+"Myths only",
+"Newspapers"
+],
+[
+"Scientists who dig to study the past are?",
+"Archaeologists",
+"Astronomers",
+"Geologists only",
+"Biologists"
 ]
 ],
 "o": [
@@ -787,6 +955,48 @@ SYL.course({ cls: 6, id: 'social', ch: [
 "It was the smallest river",
 "They had never seen it",
 "It flowed through Greece"
+],
+[
+"The Constitution says “India, that is ____.”",
+"Bharat",
+"Hindustan",
+"Aryavarta",
+"Jambudvipa"
+],
+[
+"An old name for the Indian subcontinent in texts is?",
+"Jambudvipa",
+"Mesopotamia",
+"Persia",
+"Gaul"
+],
+[
+"The name “India” comes from the river?",
+"Sindhu (Indus)",
+"Ganga",
+"Yamuna",
+"Narmada"
+],
+[
+"The name “Bharat” is linked with the ancient?",
+"Bharata people/king in old texts",
+"British",
+"Portuguese",
+"Greeks"
+],
+[
+"Greeks called the land beyond the Indus?",
+"India",
+"Persia",
+"Egypt",
+"China"
+],
+[
+"“Hindu” as a name came from the Persian word for?",
+"Sindhu",
+"Ganga",
+"Himalaya",
+"Sea"
 ]
 ],
 "h": [
@@ -938,6 +1148,48 @@ SYL.course({ cls: 6, id: 'social', ch: [
 "Tall glass towers",
 "Roads made of plastic",
 "Electric lights"
+],
+[
+"The Harappan civilisation grew along the?",
+"Indus and Sarasvati rivers",
+"Thames",
+"Nile only",
+"Amazon"
+],
+[
+"A famous Harappan city is?",
+"Mohenjo-daro",
+"Pataliputra",
+"Delhi",
+"Agra"
+],
+[
+"The Great Bath was found at?",
+"Mohenjo-daro",
+"Harappa only",
+"Lothal",
+"Dholavira"
+],
+[
+"A Harappan dockyard was found at?",
+"Lothal",
+"Kalibangan",
+"Rakhigarhi",
+"Banawali"
+],
+[
+"Harappan cities had?",
+"Planned streets and drains",
+"Skyscrapers",
+"Railways",
+"No houses"
+],
+[
+"Harappan seals often show?",
+"Animals and a script",
+"Cars",
+"Maps of Europe",
+"Kings on horses"
 ]
 ],
 "h": [
@@ -1081,6 +1333,48 @@ SYL.course({ cls: 6, id: 'social', ch: [
 "They were printed in books",
 "They were saved on computers",
 "They were painted on walls only"
+],
+[
+"The oldest of the Vedas is the?",
+"Rigveda",
+"Samaveda",
+"Yajurveda",
+"Atharvaveda"
+],
+[
+"Gautama Buddha taught the?",
+"Middle Path",
+"Path of war",
+"Path of wealth",
+"Path of magic"
+],
+[
+"Mahavira was a great teacher of?",
+"Jainism",
+"Buddhism",
+"Sikhism",
+"Zoroastrianism"
+],
+[
+"Ahimsa means?",
+"Non-violence",
+"Truth",
+"Wealth",
+"War"
+],
+[
+"The Upanishads discuss?",
+"Deep questions about the self and the universe",
+"Cooking recipes",
+"Trade laws",
+"Sports rules"
+],
+[
+"Buddha gave his first sermon at?",
+"Sarnath",
+"Bodh Gaya",
+"Kushinagar",
+"Lumbini"
 ]
 ],
 "h": [
@@ -1225,6 +1519,48 @@ SYL.course({ cls: 6, id: 'social', ch: [
 "They are mountain names",
 "They are rivers",
 "They are sports"
+],
+[
+"“Unity in diversity” means India has?",
+"Many cultures living together as one nation",
+"One language only",
+"One festival only",
+"No differences"
+],
+[
+"Pongal is mainly celebrated in?",
+"Tamil Nadu",
+"Punjab",
+"Assam",
+"Gujarat"
+],
+[
+"Lohri is a festival of?",
+"Punjab",
+"Kerala",
+"Bihar",
+"Odisha"
+],
+[
+"The Indian epics are the Ramayana and the?",
+"Mahabharata",
+"Rigveda",
+"Arthashastra",
+"Panchatantra"
+],
+[
+"Saris are worn in many different styles across India. This shows?",
+"Diversity within unity",
+"One style only",
+"No culture",
+"Foreign rule"
+],
+[
+"India’s national motto “Satyameva Jayate” means?",
+"Truth alone triumphs",
+"Unity is strength",
+"Work is worship",
+"Serve the nation"
 ]
 ],
 "h": [
@@ -1368,6 +1704,48 @@ SYL.course({ cls: 6, id: 'social', ch: [
 "Throwing garbage on the road",
 "Fighting over water",
 "Making loud noise at night"
+],
+[
+"A family with grandparents, parents and children living together is a?",
+"Joint family",
+"Nuclear family",
+"Community",
+"Club"
+],
+[
+"A family of parents and their children only is a?",
+"Nuclear family",
+"Joint family",
+"Village",
+"Tribe"
+],
+[
+"A group of families living and helping each other in an area is a?",
+"Community",
+"Country",
+"Continent",
+"Company"
+],
+[
+"Sharing work at home teaches?",
+"Cooperation and responsibility",
+"Laziness",
+"Selfishness",
+"Fear"
+],
+[
+"Community festivals help people?",
+"Come together and bond",
+"Fight",
+"Stay alone",
+"Stop working"
+],
+[
+"Elders in a family often pass on?",
+"Values, stories and traditions",
+"Only money",
+"Nothing",
+"Only land"
 ]
 ],
 "h": [
@@ -1519,6 +1897,48 @@ SYL.course({ cls: 6, id: 'social', ch: [
 "So schools can close",
 "To make new money",
 "To count trees"
+],
+[
+"The three levels of government in India are?",
+"Union, state and local",
+"Village, town, city",
+"Army, police, court",
+"School, college, office"
+],
+[
+"Laws for the whole country are made by?",
+"Parliament",
+"Panchayat",
+"Municipality",
+"Police"
+],
+[
+"The three organs of government are?",
+"Legislature, executive, judiciary",
+"President, PM, CM",
+"Army, Navy, Air Force",
+"Centre, state, district"
+],
+[
+"Courts belong to the?",
+"Judiciary",
+"Legislature",
+"Executive",
+"Panchayat"
+],
+[
+"Governance means?",
+"How decisions are made and put into action",
+"Only voting",
+"Only paying taxes",
+"Building roads only"
+],
+[
+"In a democracy, the government is chosen by?",
+"The people through elections",
+"A king",
+"The army",
+"Foreign rulers"
 ]
 ],
 "s": {
@@ -1697,6 +2117,48 @@ SYL.course({ cls: 6, id: 'social', ch: [
 "Only the sarpanch",
 "Only children",
 "Only visitors from the city"
+],
+[
+"Local government in villages is the?",
+"Panchayati Raj",
+"Municipality",
+"Parliament",
+"Cabinet"
+],
+[
+"The meeting of all adult voters of a village is the?",
+"Gram Sabha",
+"Lok Sabha",
+"Rajya Sabha",
+"Vidhan Sabha"
+],
+[
+"The head of a Gram Panchayat is the?",
+"Sarpanch",
+"Mayor",
+"Governor",
+"Collector"
+],
+[
+"The three tiers of Panchayati Raj are?",
+"Gram Panchayat, Panchayat Samiti, Zila Parishad",
+"Ward, city, state",
+"Lok Sabha, Rajya Sabha, President",
+"Village, district, country"
+],
+[
+"Panchayats look after?",
+"Village roads, water, cleanliness",
+"Army",
+"Foreign trade",
+"Railways"
+],
+[
+"A Panchayat Samiti works at the?",
+"Block level",
+"Village level",
+"National level",
+"City ward level"
 ]
 ],
 "o": [
@@ -1851,6 +2313,48 @@ SYL.course({ cls: 6, id: 'social', ch: [
 "The Prime Minister",
 "A school teacher",
 "The cricket captain"
+],
+[
+"Local government in large cities is the?",
+"Municipal Corporation",
+"Gram Panchayat",
+"Zila Parishad",
+"Lok Sabha"
+],
+[
+"The head of a Municipal Corporation is the?",
+"Mayor",
+"Sarpanch",
+"Governor",
+"Chief Justice"
+],
+[
+"A city is divided into areas called?",
+"Wards",
+"Blocks",
+"Villages",
+"Districts"
+],
+[
+"A ward’s elected member is the?",
+"Councillor",
+"Sarpanch",
+"MP",
+"Collector"
+],
+[
+"Municipal bodies look after?",
+"Garbage, water supply, streetlights",
+"Defence",
+"Currency",
+"Foreign policy"
+],
+[
+"Smaller towns have a?",
+"Municipal Council",
+"Parliament",
+"Gram Sabha",
+"High Court"
 ]
 ],
 "s": {
@@ -2023,6 +2527,48 @@ SYL.course({ cls: 6, id: 'social', ch: [
 "It is not valuable",
 "It earns a salary",
 "It is a business"
+],
+[
+"Work done for money is?",
+"Paid work",
+"Unpaid work",
+"Hobby",
+"Rest"
+],
+[
+"Cooking at home for the family without pay is?",
+"Unpaid work",
+"Paid work",
+"Business",
+"Trade"
+],
+[
+"Volunteering to clean a park is?",
+"Community service",
+"Paid job",
+"Business",
+"Tax"
+],
+[
+"Why should all work be respected?",
+"Every job helps society",
+"Only big jobs matter",
+"Some workers are useless",
+"Work is not needed"
+],
+[
+"The value of work done by homemakers is often?",
+"Not counted in money but very important",
+"Zero",
+"Bad",
+"Harmful"
+],
+[
+"Dignity of labour means?",
+"Respecting all kinds of work",
+"Avoiding hard work",
+"Only office work matters",
+"Paying no wages"
 ]
 ],
 "s": {
@@ -2199,6 +2745,48 @@ SYL.course({ cls: 6, id: 'social', ch: [
 "Primary",
 "Secondary",
 "None"
+],
+[
+"Farming, fishing and mining are in the?",
+"Primary sector",
+"Secondary sector",
+"Tertiary sector",
+"Service sector only"
+],
+[
+"Making cloth in a factory is in the?",
+"Secondary sector",
+"Primary sector",
+"Tertiary sector",
+"Public sector only"
+],
+[
+"Teaching, banking and transport are in the?",
+"Tertiary (service) sector",
+"Primary sector",
+"Secondary sector",
+"Mining sector"
+],
+[
+"A baker who makes bread from flour does a?",
+"Secondary activity",
+"Primary activity",
+"Tertiary activity",
+"Unpaid activity"
+],
+[
+"The three sectors depend on each other because?",
+"Goods and services flow between them",
+"They never meet",
+"They compete only",
+"They are the same"
+],
+[
+"A shopkeeper selling goods works in the?",
+"Tertiary sector",
+"Primary sector",
+"Secondary sector",
+"Fishing sector"
 ]
 ],
 "s": {

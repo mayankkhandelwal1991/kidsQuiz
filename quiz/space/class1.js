@@ -5,13 +5,11 @@
      node tools/build-ncert-banks.js && node tools/build-quizzes.js
    ============================================================ */
 registerQuiz("space", 1, [
-  { question: "What shines in the sky in the day?", answer: "Sun", options: ["Sun", "Moon", "Stars", "Lamp"] },
   { question: "Is the Sun hot or cold?", answer: "Hot", options: ["Hot", "Cold", "Wet", "Soft"] },
   { question: "The Earth is shaped like a…", answer: "Ball", options: ["Ball", "Plate", "Box", "Book"] },
   { question: "The Moon sometimes looks like a…", answer: "Banana-shaped curve", options: ["Banana-shaped curve", "Square", "Triangle", "Star"] },
   { question: "The Sun rises in the…", answer: "Morning", options: ["Morning", "Night", "Evening", "Midnight"] },
   { question: "The Sun sets in the…", answer: "Evening", options: ["Evening", "Morning", "Noon", "Night only"] },
-  { question: "A rocket goes to…", answer: "Space", options: ["Space", "The sea", "Under the ground", "The jungle"] },
   { question: "Clouds float in the…", answer: "Sky", options: ["Sky", "Sea", "Ground", "House"] },
   { question: "A rainbow comes when the Sun shines during…", answer: "Rain", options: ["Rain", "Night", "Snow at night", "Darkness"] },
   { question: "After day comes…", answer: "Night", options: ["Night", "Morning", "Noon", "Lunch"] },
@@ -54,5 +52,4 @@ registerQuiz("space", 1, [
   { question: "Clouds move across the sky because of the…", answer: "Wind", options: ["Wind", "Sun", "Moon", "Birds"] },
   { question: "Which is brighter, the Sun or the Moon?", answer: "Sun", options: ["Sun", "Moon", "Both are the same", "A star"] },
   { question: "Every few nights, the Moon seems to change its…", answer: "Shape", options: ["Shape", "Colour", "Name", "Smell"] },
-  { question: "What can we see in the sky in the daytime?", answer: "The Sun and clouds", options: ["The Sun and clouds", "Lots of stars", "Fireflies", "Owls hunting"] },
 ]);

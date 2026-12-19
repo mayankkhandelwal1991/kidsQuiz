@@ -15,7 +15,6 @@ registerQuiz("gk", 3, [
   { question: "Which is the fastest land animal?", answer: "Cheetah", options: ["Cheetah", "Lion", "Horse", "Dog"] },
   { question: "The national anthem of India is…", answer: "Jana Gana Mana", options: ["Jana Gana Mana", "Vande Mataram", "Saare Jahan Se Achha", "Ae Mere Watan"] },
   { question: "How many sides does a triangle have?", answer: "Three", options: ["Three", "Four", "Five", "Six"] },
-  { question: "Which shape is a ball?", answer: "Sphere (round)", options: ["Sphere (round)", "Square", "Triangle", "Cone"] },
   { question: "Where do we borrow books?", answer: "Library", options: ["Library", "Bank", "Market", "Post office"] },
   { question: "Who flies an aeroplane?", answer: "Pilot", options: ["Pilot", "Driver", "Sailor", "Rider"] },
   { question: "Who makes furniture from wood?", answer: "Carpenter", options: ["Carpenter", "Plumber", "Tailor", "Potter"] },

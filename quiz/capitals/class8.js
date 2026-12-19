@@ -26,7 +26,6 @@ registerQuiz("capitals", 8, [
   { question: "Which capital city stands on the river Spree?", answer: "Berlin", options: ["Berlin", "Vienna", "Bern", "Prague"] },
   { question: "Which Asian capital stands on the Chao Phraya river?", answer: "Bangkok", options: ["Bangkok", "Hanoi", "Yangon", "Manila"] },
   { question: "Which capital city stands on the river Liffey?", answer: "Dublin", options: ["Dublin", "London", "Edinburgh", "Cardiff"] },
-  { question: "The Charminar is in which state capital?", answer: "Hyderabad", options: ["Hyderabad", "Bhopal", "Lucknow", "Jaipur"] },
   { question: "The Rock Garden made by Nek Chand is in which capital city?", answer: "Chandigarh", options: ["Chandigarh", "Shimla", "Dehradun", "Jaipur"] },
   { question: "The Gateway of India is in which state capital?", answer: "Mumbai", options: ["Mumbai", "Chennai", "Kolkata", "Panaji"] },
 ]);

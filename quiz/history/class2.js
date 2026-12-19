@@ -14,12 +14,10 @@
    • Save the file, then refresh the quiz page — changes appear instantly.
    ============================================================ */
 registerQuiz("history", 2, [
-  { question: "Taj Mahal built by?", answer: "Shah Jahan", options: ["Shah Jahan", "Akbar", "Babur", "Aurangzeb"] },
   { question: "Taj Mahal is in?", answer: "Agra", options: ["Agra", "Delhi", "Jaipur", "Lucknow"] },
   { question: "Red Fort is in?", answer: "Delhi", options: ["Delhi", "Agra", "Mumbai", "Jaipur"] },
   { question: "Qutub Minar is in?", answer: "Delhi", options: ["Delhi", "Agra", "Lucknow", "Jaipur"] },
   { question: "Charminar is in?", answer: "Hyderabad", options: ["Hyderabad", "Delhi", "Mumbai", "Chennai"] },
-  { question: "Gateway of India is in?", answer: "Mumbai", options: ["Mumbai", "Delhi", "Chennai", "Kolkata"] },
   { question: "Hawa Mahal is in?", answer: "Jaipur", options: ["Jaipur", "Udaipur", "Jodhpur", "Bikaner"] },
   { question: "Mysore Palace is in?", answer: "Karnataka", options: ["Karnataka", "Tamil Nadu", "Kerala", "Andhra"] },
   { question: "Iron Man of India?", answer: "Sardar Patel", options: ["Sardar Patel", "Gandhi", "Nehru", "Bose"] },

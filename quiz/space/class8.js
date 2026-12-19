@@ -15,7 +15,6 @@ registerQuiz("space", 8, [
   { question: "Where did Chandrayaan-3's Vikram lander touch down?", answer: "Near the Moon's south pole", options: ["Near the Moon's south pole", "On Mars", "Near the Moon's north pole", "On the Sun"] },
   { question: "In which year did Mangalyaan reach Mars orbit?", answer: "2014", options: ["2014", "2008", "2019", "2023"] },
   { question: "India's first spaceport for rockets is in which state?", answer: "Andhra Pradesh", options: ["Andhra Pradesh", "Kerala", "Tamil Nadu", "Odisha"] },
-  { question: "The first person to walk on the Moon did so in?", answer: "1969", options: ["1969", "1957", "1975", "1961"] },
   { question: "The first artificial satellite, launched in 1957, was?", answer: "Sputnik 1", options: ["Sputnik 1", "Explorer 1", "Aryabhata", "Vostok 1"] },
   { question: "What is the name of our galaxy's nearest large neighbour galaxy?", answer: "Andromeda", options: ["Andromeda", "Triangulum", "Magellan", "Orion"] },
   { question: "A group of stars like the Great Bear is called a?", answer: "Constellation", options: ["Constellation", "Galaxy", "Nebula", "Comet"] },
@@ -32,4 +31,7 @@ registerQuiz("space", 8, [
   { question: "The largest object in the asteroid belt, now called a dwarf planet, is?", answer: "Ceres", options: ["Ceres", "Vesta", "Pluto", "Eris"] },
   { question: "Who proposed that the Sun, not the Earth, is at the centre of the solar system?", answer: "Nicolaus Copernicus", options: ["Nicolaus Copernicus", "Ptolemy", "Aristotle", "Galileo Galilei"] },
   { question: "The International Space Station orbits Earth at a height of about?", answer: "400 km", options: ["400 km", "36,000 km", "4,000 km", "40 km"] },
+  { question: "Which planet is the hottest because of its thick carbon dioxide atmosphere?", answer: "Venus", options: ["Venus", "Mercury", "Mars", "Jupiter"] },
+  { question: "The nearest large galaxy to the Milky Way is?", answer: "Andromeda", options: ["Andromeda", "Orion", "Sirius", "Pleiades"] },
+  { question: "Saturn is famous for its?", answer: "Rings", options: ["Rings", "Red spot", "Blue colour", "Moons only"] },
 ]);

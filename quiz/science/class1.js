@@ -7,7 +7,6 @@
 registerQuiz("science", 1, [
   { question: "Which of these is alive?", answer: "Cat", options: ["Cat", "Ball", "Chair", "Book"] },
   { question: "Which of these is not alive?", answer: "Stone", options: ["Stone", "Bird", "Tree", "Fish"] },
-  { question: "What do plants need to grow?", answer: "Water and sunlight", options: ["Water and sunlight", "Toys", "Shoes", "Paint"] },
   { question: "What do we drink when we are thirsty?", answer: "Water", options: ["Water", "Sand", "Oil", "Soap"] },
   { question: "Which of these do we eat?", answer: "Banana", options: ["Banana", "Shoe", "Pencil", "Stone"] },
   { question: "Which of these can fly?", answer: "Bird", options: ["Bird", "Cow", "Fish", "Dog"] },
@@ -21,7 +20,6 @@ registerQuiz("science", 1, [
   { question: "What do we wear when it is cold?", answer: "Sweater", options: ["Sweater", "Swimsuit", "Raincoat only", "Nothing"] },
   { question: "Which of these is soft?", answer: "Cotton", options: ["Cotton", "Stone", "Brick", "Iron"] },
   { question: "Which of these is hard?", answer: "Stone", options: ["Stone", "Pillow", "Cotton", "Sponge"] },
-  { question: "Which of these sinks in water?", answer: "Stone", options: ["Stone", "Leaf", "Feather", "Paper boat"] },
   { question: "Which sound does a cow make?", answer: "Moo", options: ["Moo", "Bark", "Meow", "Quack"] },
   { question: "We should keep our surroundings…", answer: "Clean", options: ["Clean", "Dirty", "Smelly", "Messy"] },
   { question: "Which part of a plant is under the soil?", answer: "Root", options: ["Root", "Leaf", "Flower", "Fruit"] },

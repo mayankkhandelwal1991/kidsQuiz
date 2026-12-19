@@ -59,5 +59,4 @@ registerQuiz("english", 3, [
   { question: "Which sentence is a question?", answer: "What is your name?", options: ["What is your name?", "My name is Ali.", "Close the door.", "I like mangoes."] },
   { question: "Which word means ‘below’?", answer: "Under", options: ["Under", "Over", "Above", "On top"] },
   { question: "Which letter is NOT a vowel?", answer: "R", options: ["R", "A", "I", "O"] },
-  { question: "Which letter comes last in the alphabet?", answer: "Z", options: ["Z", "Y", "X", "A"] },
 ]);

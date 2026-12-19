@@ -23,8 +23,6 @@ registerQuiz("animals", 3, [
   { question: "Which animal changes its colour to hide?", answer: "Chameleon", options: ["Chameleon", "Cow", "Horse", "Duck"] },
   { question: "Which of these animals eats only plants?", answer: "Cow", options: ["Cow", "Lion", "Tiger", "Wolf"] },
   { question: "Which of these animals eats other animals?", answer: "Lion", options: ["Lion", "Cow", "Goat", "Deer"] },
-  { question: "A baby cow is called a…", answer: "Calf", options: ["Calf", "Puppy", "Kitten", "Cub"] },
-  { question: "A baby dog is called a…", answer: "Puppy", options: ["Puppy", "Calf", "Lamb", "Kid"] },
   { question: "A baby sheep is called a…", answer: "Lamb", options: ["Lamb", "Foal", "Chick", "Cub"] },
   { question: "Which animal can live without water for many days in the desert?", answer: "Camel", options: ["Camel", "Fish", "Frog", "Duck"] },
   { question: "Which of these animals lives in the cold mountains?", answer: "Yak", options: ["Yak", "Camel", "Crocodile", "Peacock"] },

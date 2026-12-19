@@ -32,7 +32,6 @@ registerQuiz("plants", 4, [
   { question: "A farmer stores grain safely in…", answer: "Dry containers or storehouses", options: ["Dry containers or storehouses", "Wet sacks", "Open fields", "Rivers"] },
   { question: "Which of these is a cereal?", answer: "Wheat", options: ["Wheat", "Spinach", "Mango", "Onion"] },
   { question: "Mustard plants have ___ flowers.", answer: "Yellow", options: ["Yellow", "Blue", "Black", "Purple"] },
-  { question: "The flat green part of a leaf is called the…", answer: "Leaf blade", options: ["Leaf blade", "Petiole", "Bark", "Bud"] },
   { question: "The stalk that joins a leaf to the stem is the…", answer: "Petiole", options: ["Petiole", "Root hair", "Sepal", "Seed coat"] },
   { question: "Plants lose extra water through their leaves. This is called…", answer: "Transpiration", options: ["Transpiration", "Germination", "Pollination", "Digestion"] },
   { question: "Leaves making food with sunlight is called…", answer: "Photosynthesis", options: ["Photosynthesis", "Germination", "Respiration", "Evaporation"] },

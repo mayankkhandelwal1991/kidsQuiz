@@ -25,7 +25,6 @@ registerQuiz("animals", 4, [
   { question: "Bat is what?", answer: "Mammal", options: ["Mammal", "Bird", "Reptile", "Insect"] },
   { question: "Whale is what?", answer: "Mammal", options: ["Mammal", "Fish", "Reptile", "Amphibian"] },
   { question: "Dolphin is what?", answer: "Mammal", options: ["Mammal", "Fish", "Reptile", "Amphibian"] },
-  { question: "Spider has how many legs?", answer: "8", options: ["8", "6", "4", "10"] },
   { question: "Insects have how many legs?", answer: "6", options: ["6", "4", "8", "10"] },
   { question: "Octopus has how many arms?", answer: "8", options: ["8", "6", "4", "10"] },
   { question: "Crab has how many legs?", answer: "10", options: ["10", "8", "6", "4"] },

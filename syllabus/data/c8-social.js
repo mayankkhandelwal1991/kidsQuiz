@@ -123,6 +123,41 @@ SYL.course({ cls: 8, id: 'social', ch: [
 "Drive alone more often",
 "Leave engines running",
 "Burn more coal"
+],
+[
+"Which is a renewable resource?",
+"Solar energy",
+"Coal",
+"Petroleum",
+"Natural gas"
+],
+[
+"Coal and petroleum are called fossil fuels because they?",
+"Formed from remains of ancient plants and animals",
+"Are made in factories",
+"Grow every year",
+"Come from the Sun directly"
+],
+[
+"Why are resources unequally spread?",
+"Land, climate and rocks differ from place to place",
+"Governments hide them",
+"People move them",
+"They are all in cities"
+],
+[
+"The 3 Rs for saving resources are Reduce, Reuse and?",
+"Recycle",
+"Remove",
+"Repair only",
+"Restart"
+],
+[
+"Water, soil and forests are examples of?",
+"Natural resources",
+"Human-made resources",
+"Human resources",
+"Machines"
 ]
 ],
 "s": {
@@ -302,6 +337,41 @@ SYL.course({ cls: 8, id: 'social', ch: [
 "Sources are always false",
 "Only one source is enough",
 "To make history longer"
+],
+[
+"The Delhi Sultanate was founded in 1206 by?",
+"Qutbuddin Aibak",
+"Babur",
+"Akbar",
+"Alauddin Khalji"
+],
+[
+"Who founded the Mughal Empire after the first battle of Panipat (1526)?",
+"Babur",
+"Humayun",
+"Akbar",
+"Sher Shah"
+],
+[
+"Which Mughal ruler started the policy of sulh-i-kul (peace with all)?",
+"Akbar",
+"Aurangzeb",
+"Babur",
+"Jahangir"
+],
+[
+"Which Rajput ruler fought Akbar at Haldighati in 1576?",
+"Maharana Pratap",
+"Prithviraj Chauhan",
+"Rana Sanga",
+"Man Singh"
+],
+[
+"The Ahom general who defeated the Mughals at Saraighat was?",
+"Lachit Borphukan",
+"Shivaji",
+"Banda Bahadur",
+"Hemu"
 ]
 ],
 "o": [
@@ -451,6 +521,41 @@ SYL.course({ cls: 8, id: 'social', ch: [
 "To store grain only",
 "For fishing",
 "To hold festivals"
+],
+[
+"Shivaji Maharaj was crowned Chhatrapati at?",
+"Raigad",
+"Delhi",
+"Pune",
+"Agra"
+],
+[
+"Shivaji’s council of eight ministers was called the?",
+"Ashtapradhan",
+"Panchayat",
+"Diwan-i-Am",
+"Navaratna"
+],
+[
+"Why did Shivaji build a navy and sea forts like Sindhudurg?",
+"To protect the Konkan coast",
+"For fishing only",
+"To trade with China",
+"For tourists"
+],
+[
+"The chief minister of the Marathas after Shivaji’s time was called the?",
+"Peshwa",
+"Sultan",
+"Subahdar",
+"Nawab"
+],
+[
+"Shivaji used which kind of warfare in the hills?",
+"Guerrilla warfare",
+"Trench warfare",
+"Naval only",
+"Elephant warfare"
 ]
 ],
 "h": [
@@ -589,6 +694,41 @@ SYL.course({ cls: 8, id: 'social', ch: [
 "They stopped weaving",
 "There was no cotton in the world",
 "Weavers moved to the army"
+],
+[
+"The East India Company came to India mainly for?",
+"Trade",
+"Tourism",
+"Education",
+"Pilgrimage"
+],
+[
+"After which battle (1757) did the Company gain power in Bengal?",
+"Plassey",
+"Panipat",
+"Buxar",
+"Haldighati"
+],
+[
+"“Drain of wealth” means?",
+"India’s wealth flowing to Britain",
+"Floods",
+"Saving money",
+"Building dams"
+],
+[
+"The revolt of 1857 began at?",
+"Meerut",
+"Delhi",
+"Kolkata",
+"Mumbai"
+],
+[
+"Rani Lakshmibai led the 1857 revolt from?",
+"Jhansi",
+"Lucknow",
+"Kanpur",
+"Delhi"
 ]
 ],
 "o": [
@@ -738,6 +878,41 @@ SYL.course({ cls: 8, id: 'social', ch: [
 "So results are hidden forever",
 "To save paper",
 "So candidates can count it at home"
+],
+[
+"Universal adult franchise means?",
+"Every adult citizen can vote",
+"Only rich people vote",
+"Only men vote",
+"Only educated people vote"
+],
+[
+"Who conducts elections in India?",
+"The Election Commission",
+"The Prime Minister",
+"The Supreme Court",
+"The police"
+],
+[
+"The minimum voting age in India is?",
+"18 years",
+"21 years",
+"16 years",
+"25 years"
+],
+[
+"A secret ballot means?",
+"No one knows whom you voted for",
+"Votes are shown on TV",
+"Only leaders vote",
+"Voting is optional"
+],
+[
+"Which helps voters check their vote on paper?",
+"VVPAT",
+"ATM",
+"GPS",
+"SIM card"
 ]
 ],
 "h": [
@@ -876,6 +1051,41 @@ SYL.course({ cls: 8, id: 'social', ch: [
 "It is a lunch break",
 "It elects the President",
 "It ends Parliament"
+],
+[
+"India’s Parliament has the President, Lok Sabha and?",
+"Rajya Sabha",
+"Vidhan Sabha",
+"Supreme Court",
+"Gram Sabha"
+],
+[
+"Who is the head of the government at the Centre?",
+"The Prime Minister",
+"The President",
+"The Chief Justice",
+"The Speaker"
+],
+[
+"A proposed law discussed in Parliament is called a?",
+"Bill",
+"Act",
+"Order",
+"Judgment"
+],
+[
+"Who presides over the Lok Sabha?",
+"The Speaker",
+"The President",
+"The Vice-President",
+"The Prime Minister"
+],
+[
+"Question Hour in Parliament helps to?",
+"Keep the government accountable",
+"Pass the budget only",
+"Elect the President",
+"Choose judges"
 ]
 ],
 "o": [
@@ -1026,6 +1236,41 @@ SYL.course({ cls: 8, id: 'social', ch: [
 "Land",
 "Labour",
 "Working capital"
+],
+[
+"The four factors of production are land, labour, capital and?",
+"Entrepreneurship",
+"Money only",
+"Trade",
+"Taxes"
+],
+[
+"A tractor on a farm is an example of?",
+"Physical capital",
+"Land",
+"Labour",
+"Rent"
+],
+[
+"The person who brings resources together and takes risk is an?",
+"Entrepreneur",
+"Employee",
+"Consumer",
+"Landlord"
+],
+[
+"Education and health improve the quality of?",
+"Human capital",
+"Land",
+"Machines",
+"Weather"
+],
+[
+"The reward for labour is?",
+"Wages",
+"Rent",
+"Interest",
+"Profit"
 ]
 ],
 "s": {
@@ -1198,6 +1443,41 @@ SYL.course({ cls: 8, id: 'social', ch: [
 "To keep sunlight out",
 "For decoration only",
 "To save stones"
+],
+[
+"The largest continent is?",
+"Asia",
+"Africa",
+"Europe",
+"Australia"
+],
+[
+"The longest river in the world is usually said to be the?",
+"Nile",
+"Ganga",
+"Amazon only",
+"Mississippi"
+],
+[
+"The largest hot desert in the world is the?",
+"Sahara",
+"Thar",
+"Gobi",
+"Atacama"
+],
+[
+"Areas near the Equator have a?",
+"Hot and wet climate",
+"Very cold climate",
+"Dry and cold climate",
+"Snowy climate"
+],
+[
+"The highest mountain in the world is?",
+"Mount Everest",
+"K2",
+"Kilimanjaro",
+"Mont Blanc"
 ]
 ],
 "h": [
@@ -1341,6 +1621,41 @@ SYL.course({ cls: 8, id: 'social', ch: [
 "Salt was very costly",
 "The British loved salt",
 "It was a short walk"
+],
+[
+"The Indian National Congress was founded in?",
+"1885",
+"1857",
+"1905",
+"1947"
+],
+[
+"The Swadeshi movement began against the partition of?",
+"Bengal (1905)",
+"Punjab",
+"India (1947)",
+"Assam"
+],
+[
+"The Non-Cooperation Movement was launched by Gandhiji in?",
+"1920",
+"1930",
+"1942",
+"1919"
+],
+[
+"The Dandi March (1930) was against the?",
+"Salt tax",
+"Rowlatt Act",
+"Partition",
+"Land tax"
+],
+[
+"The “Do or Die” call was given in the?",
+"Quit India Movement (1942)",
+"Swadeshi Movement",
+"Khilafat Movement",
+"Champaran Satyagraha"
 ]
 ],
 "o": [
@@ -1492,6 +1807,41 @@ SYL.course({ cls: 8, id: 'social', ch: [
 "Gopurams",
 "Stupas only",
 "Wooden roofs"
+],
+[
+"The Great Stupa at Sanchi was first built under?",
+"Ashoka",
+"Akbar",
+"Shah Jahan",
+"Harsha"
+],
+[
+"Temples with tall pyramid-like towers (vimanas) in the south are of the?",
+"Dravida style",
+"Nagara style",
+"Indo-Islamic style",
+"Gothic style"
+],
+[
+"The Taj Mahal was built by?",
+"Shah Jahan",
+"Akbar",
+"Babur",
+"Aurangzeb"
+],
+[
+"The Brihadeshwara Temple at Thanjavur was built by?",
+"Rajaraja Chola I",
+"Ashoka",
+"Krishnadeva Raya",
+"Shivaji"
+],
+[
+"Domes, arches and minarets are features of?",
+"Indo-Islamic architecture",
+"Harappan architecture",
+"Dravida temples",
+"Buddhist caves"
 ]
 ],
 "s": {
@@ -1669,6 +2019,41 @@ SYL.course({ cls: 8, id: 'social', ch: [
 "To become rich",
 "To make laws",
 "To run elections"
+],
+[
+"The highest court in India is the?",
+"Supreme Court",
+"High Court",
+"District Court",
+"Lok Adalat"
+],
+[
+"Why must the judiciary be independent?",
+"So judges can decide fairly without pressure",
+"So judges can make laws",
+"To help one party",
+"To collect taxes"
+],
+[
+"PIL stands for?",
+"Public Interest Litigation",
+"Private Income Law",
+"Police Inquiry Letter",
+"Public Information List"
+],
+[
+"Free legal help is given to poor people to ensure?",
+"Access to justice for all",
+"More court cases",
+"Higher fees",
+"Fewer judges"
+],
+[
+"Lok Adalats help by?",
+"Settling disputes quickly and cheaply",
+"Making new laws",
+"Electing judges",
+"Running schools"
 ]
 ],
 "o": [
@@ -1818,6 +2203,41 @@ SYL.course({ cls: 8, id: 'social', ch: [
 "Owning a car",
 "Voting for one party",
 "Staying silent always"
+],
+[
+"How many Fundamental Rights does the Constitution list today?",
+"Six",
+"Seven",
+"Five",
+"Ten"
+],
+[
+"Which is a Fundamental Duty?",
+"Respect the national flag and anthem",
+"Pay no taxes",
+"Vote twice",
+"Ignore laws"
+],
+[
+"The Right to Education covers children aged?",
+"6–14 years",
+"3–6 years",
+"14–18 years",
+"0–5 years"
+],
+[
+"Which right lets you go to court if your rights are violated?",
+"Right to Constitutional Remedies",
+"Right to Property",
+"Right to Vote",
+"Right to Travel"
+],
+[
+"An active citizen?",
+"Takes part in community life and follows the law",
+"Ignores problems",
+"Breaks rules",
+"Never votes"
 ]
 ],
 "s": {
@@ -1989,6 +2409,41 @@ SYL.course({ cls: 8, id: 'social', ch: [
 "Very cold climate",
 "No roads",
 "Deserts everywhere"
+],
+[
+"The number of people per square km is called?",
+"Population density",
+"Birth rate",
+"Literacy rate",
+"Sex ratio"
+],
+[
+"The official counting of people in India is the?",
+"Census",
+"Survey of India",
+"Election",
+"Budget"
+],
+[
+"Sex ratio means number of females per?",
+"1000 males",
+"100 people",
+"10,000 people",
+"Square km"
+],
+[
+"Which is the most populous country in the world (as of 2023)?",
+"India",
+"China",
+"USA",
+"Indonesia"
+],
+[
+"People moving from villages to cities is called?",
+"Rural–urban migration",
+"Emigration only",
+"Census",
+"Density"
 ]
 ],
 "h": [
@@ -2127,6 +2582,41 @@ SYL.course({ cls: 8, id: 'social', ch: [
 "More private cars",
 "Burning garbage",
 "Cutting trees"
+],
+[
+"Growth of cities and towns is called?",
+"Urbanisation",
+"Industrialisation only",
+"Migration",
+"Deforestation"
+],
+[
+"A common problem of big cities is?",
+"Traffic jams and pollution",
+"Too much forest",
+"No people",
+"No buildings"
+],
+[
+"The Smart Cities Mission aims to?",
+"Make cities cleaner and better planned",
+"Close cities",
+"Remove all roads",
+"Stop building"
+],
+[
+"Slums grow in cities mainly because of?",
+"Lack of affordable housing",
+"Too many parks",
+"Cold weather",
+"Rich people"
+],
+[
+"A city with over 10 lakh people is often called a?",
+"Million-plus city",
+"Village",
+"Town",
+"Hamlet"
 ]
 ],
 "s": {
@@ -2298,6 +2788,41 @@ SYL.course({ cls: 8, id: 'social', ch: [
 "Love of war",
 "Only Sanskrit",
 "Ruling kingdoms"
+],
+[
+"The Bhakti saint who wrote dohas in simple Hindi and weaver by work was?",
+"Kabir",
+"Tulsidas",
+"Surdas",
+"Mirabai"
+],
+[
+"Mirabai was a devotee of?",
+"Krishna",
+"Rama",
+"Shiva",
+"Buddha"
+],
+[
+"Who founded Sikhism?",
+"Guru Nanak",
+"Guru Gobind Singh",
+"Kabir",
+"Akbar"
+],
+[
+"Sufi saints taught love of God through?",
+"Music, poetry and service",
+"War",
+"Taxes",
+"Trade"
+],
+[
+"The Sufi shrine of Nizamuddin Auliya is in?",
+"Delhi",
+"Ajmer",
+"Agra",
+"Lahore"
 ]
 ],
 "h": [

@@ -15,7 +15,6 @@
    ============================================================ */
 registerQuiz("plants", 2, [
   { question: "Part of plant that absorbs water?", answer: "Root", options: ["Root", "Leaf", "Stem", "Flower"] },
-  { question: "Part that holds the plant up?", answer: "Stem", options: ["Stem", "Root", "Leaf", "Flower"] },
   { question: "Part where food is made?", answer: "Leaves", options: ["Leaves", "Roots", "Stem", "Flower"] },
   { question: "Part that becomes a fruit?", answer: "Flower", options: ["Flower", "Root", "Leaf", "Stem"] },
   { question: "A young plant is called?", answer: "Seedling", options: ["Seedling", "Trunk", "Branch", "Bark"] },

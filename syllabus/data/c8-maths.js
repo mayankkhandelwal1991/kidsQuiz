@@ -226,6 +226,41 @@ lastd
 "3",
 "6",
 "4"
+],
+[
+"√196 = ?",
+"14",
+"16",
+"13",
+"98"
+],
+[
+"Which is a perfect square?",
+"144",
+"150",
+"160",
+"200"
+],
+[
+"∛216 = ?",
+"6",
+"8",
+"36",
+"72"
+],
+[
+"The square of an odd number is always?",
+"Odd",
+"Even",
+"Zero",
+"Prime"
+],
+[
+"How many perfect squares are there from 1 to 100?",
+"10",
+"9",
+"11",
+"50"
 ]
 ],
 "s": {
@@ -433,6 +468,41 @@ stdf
 "5 × 10⁸",
 "50 × 10⁶",
 "5 × 10⁶"
+],
+[
+"2⁵ = ?",
+"32",
+"10",
+"25",
+"16"
+],
+[
+"3² × 3³ = ?",
+"3⁵",
+"3⁶",
+"9⁵",
+"6⁵"
+],
+[
+"10⁻² = ?",
+"0.01",
+"0.1",
+"−100",
+"−20"
+],
+[
+"Standard form of 45,000,000?",
+"4.5 × 10⁷",
+"45 × 10⁶",
+"4.5 × 10⁶",
+"0.45 × 10⁸"
+],
+[
+"Any non-zero number raised to the power 0 is?",
+"1",
+"0",
+"The number itself",
+"Not defined"
 ]
 ],
 "o": [
@@ -600,6 +670,41 @@ bign
 "It uses more symbols",
 "It has no zero",
 "It is only for small numbers"
+],
+[
+"Which number system gave the world the zero as a number with place value?",
+"The Indian system",
+"The Roman system",
+"The Egyptian system",
+"The Babylonian tally"
+],
+[
+"The Roman numeral XL stands for?",
+"40",
+"60",
+"90",
+"400"
+],
+[
+"In 5,382, the place value of 3 is?",
+"300",
+"3",
+"30",
+"3000"
+],
+[
+"The Babylonians counted mainly in groups of?",
+"60",
+"10",
+"2",
+"12"
+],
+[
+"Which Indian mathematician wrote rules for working with zero?",
+"Brahmagupta",
+"Ramanujan",
+"Baudhayana",
+"Kalidasa"
 ]
 ],
 "h": [
@@ -765,6 +870,41 @@ quad
 "70°, 70°, 70°",
 "110°, 110°, 110°",
 "20°, 70°, 20°"
+],
+[
+"The sum of the angles of a quadrilateral is?",
+"360°",
+"180°",
+"540°",
+"270°"
+],
+[
+"A quadrilateral with all sides equal and all angles 90° is a?",
+"Square",
+"Rhombus",
+"Kite",
+"Trapezium"
+],
+[
+"A quadrilateral with exactly one pair of parallel sides is a?",
+"Trapezium",
+"Parallelogram",
+"Rectangle",
+"Kite"
+],
+[
+"The sum of interior angles of a hexagon is?",
+"720°",
+"540°",
+"360°",
+"900°"
+],
+[
+"Diagonals of a rhombus meet at?",
+"Right angles",
+"60°",
+"45°",
+"They never meet"
 ]
 ],
 "s": {
@@ -948,6 +1088,41 @@ npar
 "All sums are multiples of 11",
 "47 is a multiple of 11",
 "74 is a multiple of 11"
+],
+[
+"A number is divisible by 9 if?",
+"The sum of its digits is divisible by 9",
+"It ends in 9",
+"It is odd",
+"Its last two digits are 99"
+],
+[
+"Is 2,728 divisible by 11?",
+"Yes",
+"No",
+"Only by 2",
+"Only by 7"
+],
+[
+"The sum of two odd numbers is always?",
+"Even",
+"Odd",
+"Prime",
+"Zero"
+],
+[
+"Which number is divisible by both 3 and 5?",
+"45",
+"25",
+"33",
+"52"
+],
+[
+"A number divisible by 4 must have its last two digits?",
+"Divisible by 4",
+"Equal to 44",
+"Odd",
+"Zero only"
 ]
 ],
 "s": {
@@ -1134,6 +1309,41 @@ mental
 "6x + 5",
 "5x + 15",
 "6x + 8"
+],
+[
+"(a + b)(a − b) = ?",
+"a² − b²",
+"a² + b²",
+"(a − b)²",
+"2ab"
+],
+[
+"Expand 3(x + 4).",
+"3x + 12",
+"3x + 4",
+"x + 12",
+"7x"
+],
+[
+"Using an identity, 51 × 49 = ?",
+"2499",
+"2500",
+"2501",
+"2449"
+],
+[
+"(x + 5)² = ?",
+"x² + 10x + 25",
+"x² + 25",
+"x² + 5x + 25",
+"x² + 10x + 5"
+],
+[
+"(2a)(3b) = ?",
+"6ab",
+"5ab",
+"6a + b",
+"23ab"
 ]
 ],
 "h": [
@@ -1279,6 +1489,41 @@ prop
 "200 km",
 "300 km",
 "180 km"
+],
+[
+"The ratio 12 : 18 in simplest form?",
+"2 : 3",
+"3 : 2",
+"4 : 6",
+"6 : 9"
+],
+[
+"If 5 pens cost ₹40, what do 8 pens cost?",
+"₹64",
+"₹48",
+"₹80",
+"₹56"
+],
+[
+"Are 2 : 3 and 8 : 12 in proportion?",
+"Yes",
+"No",
+"Only sometimes",
+"Cannot say"
+],
+[
+"A map scale is 1 cm : 5 km. 4 cm on the map is?",
+"20 km",
+"9 km",
+"4 km",
+"1.25 km"
+],
+[
+"Divide ₹500 between A and B in the ratio 2 : 3. A gets?",
+"₹200",
+"₹300",
+"₹250",
+"₹100"
 ]
 ],
 "h": [
@@ -1440,6 +1685,41 @@ pct
 "40%",
 "4%",
 "9%"
+],
+[
+"25% of 80 = ?",
+"20",
+"25",
+"40",
+"8"
+],
+[
+"3/4 as a percentage?",
+"75%",
+"34%",
+"43%",
+"7.5%"
+],
+[
+"A price rises from ₹200 to ₹250. Percentage increase?",
+"25%",
+"50%",
+"20%",
+"5%"
+],
+[
+"Cost price ₹500, selling price ₹600. Profit percent?",
+"20%",
+"10%",
+"100%",
+"16.7%"
+],
+[
+"0.4 as a percentage?",
+"40%",
+"4%",
+"0.4%",
+"400%"
 ]
 ],
 "s": {
@@ -1628,6 +1908,41 @@ sqc
 "14 cm",
 "12 cm",
 "48 cm"
+],
+[
+"In a right triangle with legs 6 and 8, the hypotenuse is?",
+"10",
+"14",
+"12",
+"48"
+],
+[
+"Which is a Pythagorean triple?",
+"5, 12, 13",
+"4, 5, 6",
+"2, 3, 4",
+"6, 7, 8"
+],
+[
+"The longest side of a right triangle is the?",
+"Hypotenuse",
+"Base",
+"Height",
+"Median"
+],
+[
+"The ancient Indian text that stated this theorem is the?",
+"Baudhayana Sulba Sutra",
+"Arthashastra",
+"Rigveda",
+"Panchatantra"
+],
+[
+"A ladder 13 m long reaches a wall 12 m high. Its foot is how far from the wall?",
+"5 m",
+"1 m",
+"25 m",
+"7 m"
 ]
 ],
 "h": [
@@ -1783,6 +2098,41 @@ disc
 "₹6,000",
 "₹5,500",
 "₹6,100"
+],
+[
+"If 6 workers build a wall in 10 days, how long do 12 workers take?",
+"5 days",
+"20 days",
+"12 days",
+"6 days"
+],
+[
+"Simple interest on ₹1,000 at 10% for 3 years?",
+"₹300",
+"₹100",
+"₹330",
+"₹1,300"
+],
+[
+"₹1,000 at 10% compound interest for 2 years becomes?",
+"₹1,210",
+"₹1,200",
+"₹1,100",
+"₹1,021"
+],
+[
+"A shirt marked ₹800 is sold at 10% discount. Selling price?",
+"₹720",
+"₹80",
+"₹790",
+"₹880"
+],
+[
+"Speed and time for a fixed distance are in?",
+"Inverse proportion",
+"Direct proportion",
+"No relation",
+"Equal ratio"
 ]
 ],
 "s": {
@@ -1969,6 +2319,41 @@ sol3
 "Cube",
 "Cylinder",
 "Prism"
+],
+[
+"Euler’s formula for solids is?",
+"F + V − E = 2",
+"F + E − V = 2",
+"F + V + E = 2",
+"F − V − E = 0"
+],
+[
+"How many faces does a cube have?",
+"6",
+"8",
+"12",
+"4"
+],
+[
+"How many edges does a cube have?",
+"12",
+"6",
+"8",
+"10"
+],
+[
+"A shape that repeats itself at smaller and smaller scales is a?",
+"Fractal",
+"Net",
+"Prism",
+"Cylinder"
+],
+[
+"A flat pattern that folds into a solid is called its?",
+"Net",
+"Edge",
+"Vertex",
+"View"
 ]
 ],
 "h": [
@@ -2123,6 +2508,41 @@ med
 "6",
 "8",
 "28"
+],
+[
+"The point (0, 0) is called the?",
+"Origin",
+"Axis",
+"Quadrant",
+"Vertex"
+],
+[
+"In (4, 7), the x-coordinate is?",
+"4",
+"7",
+"11",
+"3"
+],
+[
+"Which graph is best to show parts of a whole?",
+"Pie chart",
+"Line graph",
+"Histogram",
+"Scatter plot"
+],
+[
+"Average of 10, 20, 30 and 40?",
+"25",
+"20",
+"30",
+"100"
+],
+[
+"The point (−2, −3) lies in which quadrant?",
+"III",
+"I",
+"II",
+"IV"
 ]
 ],
 "h": [
@@ -2273,6 +2693,41 @@ alg
 "x = 2",
 "x = 8",
 "x = 16"
+],
+[
+"Solve: 3x + 5 = 20.",
+"x = 5",
+"x = 15",
+"x = 25/3",
+"x = 3"
+],
+[
+"Solve: 2(x − 3) = 10.",
+"x = 8",
+"x = 2",
+"x = 13/2",
+"x = 5"
+],
+[
+"If x = 4, the value of 5x − 7 is?",
+"13",
+"27",
+"20",
+"3"
+],
+[
+"Think of a number, double it, add 6, halve it, subtract the number. The result is always?",
+"3",
+"6",
+"0",
+"The number"
+],
+[
+"Solve: x/3 = 7.",
+"x = 21",
+"x = 7/3",
+"x = 10",
+"x = 4"
 ]
 ],
 "h": [
@@ -2428,6 +2883,41 @@ circ
 "64 sq cm",
 "40 sq cm",
 "20 sq cm"
+],
+[
+"Area of a trapezium with parallel sides 6 and 10 cm and height 4 cm?",
+"32 cm²",
+"64 cm²",
+"40 cm²",
+"20 cm²"
+],
+[
+"Area of a rhombus with diagonals 8 cm and 6 cm?",
+"24 cm²",
+"48 cm²",
+"14 cm²",
+"28 cm²"
+],
+[
+"Area of a circle of radius 7 cm (π = 22/7)?",
+"154 cm²",
+"44 cm²",
+"49 cm²",
+"308 cm²"
+],
+[
+"Circumference of a circle of radius 7 cm (π = 22/7)?",
+"44 cm",
+"22 cm",
+"154 cm",
+"49 cm"
+],
+[
+"Area of a parallelogram with base 9 cm and height 5 cm?",
+"45 cm²",
+"14 cm²",
+"22.5 cm²",
+"28 cm²"
 ]
 ],
 "h": [

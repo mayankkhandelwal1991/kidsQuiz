@@ -37,7 +37,6 @@ registerQuiz("geography", 5, [
   { question: "The North Pole is in the…", answer: "Arctic", options: ["Arctic", "Antarctica", "Africa", "Asia"] },
   { question: "Penguins live mostly in…", answer: "Antarctica", options: ["Antarctica", "The Arctic", "The Sahara", "India"] },
   { question: "Polar bears live in the…", answer: "Arctic", options: ["Arctic", "Antarctica", "Amazon", "Sahara"] },
-  { question: "A volcano throws out hot melted rock called…", answer: "Lava", options: ["Lava", "Ice", "Sand", "Salt"] },
   { question: "India’s only active volcano is on…", answer: "Barren Island", options: ["Barren Island", "Mount Abu", "Shimla", "Goa"] },
   { question: "A storm with very strong winds that forms over the sea is a…", answer: "Cyclone", options: ["Cyclone", "Earthquake", "Drought", "Glacier"] },
   { question: "In a landslide, ___ slide down a hill.", answer: "Rocks and soil", options: ["Rocks and soil", "Clouds", "Snowmen", "Birds"] },

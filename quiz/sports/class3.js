@@ -12,7 +12,6 @@ registerQuiz("sports", 3, [
   { question: "In cricket, the bowler throws the ball towards the…", answer: "Batsman", options: ["Batsman", "Umpire", "Crowd", "Coach"] },
   { question: "Which festival game uses kites?", answer: "Kite flying on Makar Sankranti", options: ["Kite flying on Makar Sankranti", "Chess on Diwali", "Football on Holi", "Hockey on Eid"] },
   { question: "Sports teach us…", answer: "Teamwork and fair play", options: ["Teamwork and fair play", "Cheating", "Fighting", "Being lazy"] },
-  { question: "Before playing, we should do a…", answer: "Warm-up", options: ["Warm-up", "Long sleep", "Big meal", "Fight"] },
   { question: "In kabaddi, the player who goes into the other team’s half is the…", answer: "Raider", options: ["Raider", "Bowler", "Goalkeeper", "Striker"] },
   { question: "In kho-kho, the chaser tries to…", answer: "Tag the runners", options: ["Tag the runners", "Kick a ball", "Throw a ring", "Hit a shuttle"] },
   { question: "In football, which player may touch the ball with the hands inside the box?", answer: "Goalkeeper", options: ["Goalkeeper", "Striker", "Referee", "Defender"] },

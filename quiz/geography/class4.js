@@ -21,7 +21,6 @@ registerQuiz("geography", 4, [
   { question: "Kolkata is the capital of…", answer: "West Bengal", options: ["West Bengal", "Odisha", "Assam", "Bihar"] },
   { question: "Jaipur, the Pink City, is the capital of…", answer: "Rajasthan", options: ["Rajasthan", "Gujarat", "Punjab", "Haryana"] },
   { question: "The Taj Mahal is in…", answer: "Agra", options: ["Agra", "Delhi", "Mumbai", "Jaipur"] },
-  { question: "Which ocean is to the south of India?", answer: "Indian Ocean", options: ["Indian Ocean", "Pacific Ocean", "Atlantic Ocean", "Arctic Ocean"] },
   { question: "The sea to the west of India is the…", answer: "Arabian Sea", options: ["Arabian Sea", "Bay of Bengal", "Red Sea", "Dead Sea"] },
   { question: "The sea to the east of India is the…", answer: "Bay of Bengal", options: ["Bay of Bengal", "Arabian Sea", "Black Sea", "Red Sea"] },
   { question: "In which state do people celebrate Bihu?", answer: "Assam", options: ["Assam", "Kerala", "Gujarat", "Punjab"] },

@@ -129,6 +129,41 @@ SYL.course({ cls: 8, id: 'computer', ch: [
 "It is faster",
 "It uses no internet",
 "It has no address"
+],
+[
+"A network covering a school building is a?",
+"LAN",
+"WAN",
+"MAN",
+"PAN"
+],
+[
+"Which device directs data between networks?",
+"Router",
+"Monitor",
+"Printer",
+"Scanner"
+],
+[
+"Every device on the internet has a unique?",
+"IP address",
+"Password",
+"Keyboard",
+"Screen size"
+],
+[
+"Data travels across the internet in small pieces called?",
+"Packets",
+"Bytes only",
+"Files",
+"Folders"
+],
+[
+"The largest WAN in the world is the?",
+"Internet",
+"Intranet",
+"LAN",
+"Bluetooth"
 ]
 ],
 "s": {
@@ -314,6 +349,41 @@ SYL.course({ cls: 8, id: 'computer', ch: [
 "1 GB",
 "1 MB",
 "1 KB"
+],
+[
+"Binary uses which digits?",
+"0 and 1",
+"0 to 9",
+"1 and 2",
+"A to F"
+],
+[
+"Decimal 10 in binary is?",
+"1010",
+"1100",
+"1001",
+"1110"
+],
+[
+"Binary 111 in decimal is?",
+"7",
+"3",
+"111",
+"6"
+],
+[
+"1 byte = ?",
+"8 bits",
+"4 bits",
+"16 bits",
+"1024 bits"
+],
+[
+"ASCII is a code used to represent?",
+"Characters as numbers",
+"Pictures",
+"Sound",
+"Videos"
 ]
 ],
 "o": [
@@ -477,6 +547,41 @@ SYL.course({ cls: 8, id: 'computer', ch: [
 "=MIN(B2:B31)",
 "=SUM(B2:B31)",
 "=COUNT(B2:B31)"
+],
+[
+"=AVERAGE(4, 6, 8) gives?",
+"6",
+"18",
+"8",
+"4"
+],
+[
+"Which function counts cells with numbers?",
+"COUNT",
+"SUM",
+"MAX",
+"MIN"
+],
+[
+"$B$2 is an example of?",
+"Absolute reference",
+"Relative reference",
+"Chart",
+"Function name"
+],
+[
+"Arranging data in order is called?",
+"Sorting",
+"Filtering",
+"Merging",
+"Formatting"
+],
+[
+"Which chart is best to show change over months?",
+"Line chart",
+"Pie chart",
+"Doughnut chart",
+"Map"
 ]
 ],
 "h": [
@@ -615,6 +720,41 @@ SYL.course({ cls: 8, id: 'computer', ch: [
 "Book colour",
 "Author name",
 "Price"
+],
+[
+"A row in a database table is a?",
+"Record",
+"Field",
+"Key",
+"Query"
+],
+[
+"A column in a database table is a?",
+"Field",
+"Record",
+"Form",
+"Report"
+],
+[
+"A primary key must be?",
+"Unique for each record",
+"Blank",
+"Repeated",
+"Always text"
+],
+[
+"A query is used to?",
+"Find specific data",
+"Draw pictures",
+"Delete the computer",
+"Print only"
+],
+[
+"Which is a database program?",
+"LibreOffice Base",
+"Paint",
+"Notepad",
+"Calculator"
 ]
 ],
 "h": [
@@ -760,6 +900,41 @@ SYL.course({ cls: 8, id: 'computer', ch: [
 "<link about.html>",
 "<a src=\"about.html\">",
 "<href>about.html</href>"
+],
+[
+"HTML stands for?",
+"HyperText Markup Language",
+"High Tech Modern Language",
+"Home Tool Markup Language",
+"Hyperlink Text Making Language"
+],
+[
+"Which tag makes the biggest heading?",
+"<h1>",
+"<h6>",
+"<p>",
+"<head>"
+],
+[
+"Which tag adds a picture?",
+"<img>",
+"<pic>",
+"<src>",
+"<image1>"
+],
+[
+"CSS is used to?",
+"Style web pages",
+"Store data",
+"Send email",
+"Count numbers"
+],
+[
+"Which tag makes a link?",
+"<a>",
+"<link1>",
+"<l>",
+"<go>"
 ]
 ],
 "h": [
@@ -910,6 +1085,41 @@ SYL.course({ cls: 8, id: 'computer', ch: [
 "34",
 "3 * 4",
 "7"
+],
+[
+"print(3 + 4 * 2) gives?",
+"11",
+"14",
+"10",
+"24"
+],
+[
+"Which function takes input from the user?",
+"input()",
+"print()",
+"len()",
+"int()"
+],
+[
+"x = 10; if x > 5: print(\"Big\"). Output?",
+"Big",
+"Nothing",
+"Error",
+"10"
+],
+[
+"for i in range(1, 4): print(i) prints?",
+"1 2 3",
+"1 2 3 4",
+"0 1 2 3",
+"4"
+],
+[
+"nums = [5, 8, 2]; nums[0] is?",
+"5",
+"8",
+"2",
+"0"
 ]
 ],
 "o": [
@@ -1058,6 +1268,41 @@ SYL.course({ cls: 8, id: 'computer', ch: [
 "Oval",
 "Parallelogram",
 "Rectangle"
+],
+[
+"A step-by-step method to solve a problem is an?",
+"Algorithm",
+"Antivirus",
+"Application",
+"Archive"
+],
+[
+"In a flowchart, a diamond shape shows a?",
+"Decision",
+"Start",
+"Process",
+"Output only"
+],
+[
+"In a flowchart, the start and end use an?",
+"Oval",
+"Diamond",
+"Rectangle",
+"Arrow"
+],
+[
+"A rectangle in a flowchart shows a?",
+"Process",
+"Decision",
+"Start",
+"Loop end"
+],
+[
+"A good algorithm must?",
+"End after a finite number of steps",
+"Run forever",
+"Have no steps",
+"Skip inputs"
 ]
 ],
 "o": [
@@ -1216,6 +1461,41 @@ SYL.course({ cls: 8, id: 'computer', ch: [
 "Click quickly",
 "Share the OTP",
 "Forward it to friends"
+],
+[
+"Software made to harm a computer is?",
+"Malware",
+"Firmware",
+"Freeware",
+"Hardware"
+],
+[
+"A firewall helps to?",
+"Block unwanted network traffic",
+"Cool the computer",
+"Print faster",
+"Type faster"
+],
+[
+"Posting kind comments online is part of?",
+"Good digital citizenship",
+"Phishing",
+"Hacking",
+"Spamming"
+],
+[
+"Your digital footprint includes?",
+"Your posts, likes and searches",
+"Your shoe size",
+"Your desk",
+"Your pencil"
+],
+[
+"Which is safe online behaviour?",
+"Not sharing personal details with strangers",
+"Sharing your OTP",
+"Clicking every link",
+"Using one easy password"
 ]
 ],
 "s": {
@@ -1387,6 +1667,41 @@ SYL.course({ cls: 8, id: 'computer', ch: [
 "AI is always perfect",
 "AI has feelings",
 "AI never uses data"
+],
+[
+"A smart speaker that answers questions uses?",
+"Artificial intelligence",
+"A floppy disk",
+"A printer",
+"A calculator only"
+],
+[
+"Smart bulbs and fans controlled by phone are part of the?",
+"Internet of Things (IoT)",
+"Intranet",
+"LAN only",
+"Dark web"
+],
+[
+"Storing files on online servers to access anywhere is?",
+"Cloud computing",
+"Local storage",
+"Formatting",
+"Defragmenting"
+],
+[
+"A machine programmed to do tasks, often physical, is a?",
+"Robot",
+"Router",
+"Modem",
+"Monitor"
+],
+[
+"A 3D printer makes?",
+"Solid objects layer by layer",
+"Only paper prints",
+"Sounds",
+"Websites"
 ]
 ],
 "h": [

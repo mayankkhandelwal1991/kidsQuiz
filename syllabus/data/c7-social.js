@@ -123,6 +123,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "They are very cold",
 "They have no rivers",
 "They are deserts"
+],
+[
+"The youngest fold mountains in India are the?",
+"Himalayas",
+"Aravallis",
+"Vindhyas",
+"Nilgiris"
+],
+[
+"The oldest mountain range in India?",
+"Aravallis",
+"Himalayas",
+"Western Ghats",
+"Karakoram"
+],
+[
+"The Deccan Plateau lies between the?",
+"Western and Eastern Ghats",
+"Himalayas and Thar",
+"Ganga and Yamuna",
+"Andaman and Lakshadweep"
+],
+[
+"Lakshadweep islands are made of?",
+"Coral",
+"Volcanic rock",
+"Sand dunes",
+"Ice"
+],
+[
+"The Thar Desert is mainly in?",
+"Rajasthan",
+"Kerala",
+"Assam",
+"Odisha"
+],
+[
+"The plains formed by Ganga and its tributaries are?",
+"Fertile alluvial plains",
+"Dry deserts",
+"Coral islands",
+"Rocky plateaus"
 ]
 ],
 "h": [
@@ -261,6 +303,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "People in deserts only",
 "Astronauts",
 "Nobody"
+],
+[
+"Weather means conditions of the atmosphere over?",
+"A short time at a place",
+"Many years",
+"The whole world",
+"A century"
+],
+[
+"Instrument for measuring temperature?",
+"Thermometer",
+"Barometer",
+"Rain gauge",
+"Anemometer"
+],
+[
+"A barometer measures?",
+"Air pressure",
+"Rainfall",
+"Wind speed",
+"Humidity"
+],
+[
+"A rain gauge measures?",
+"Rainfall",
+"Temperature",
+"Pressure",
+"Wind direction"
+],
+[
+"A wind vane shows?",
+"Wind direction",
+"Wind speed",
+"Rainfall",
+"Sunshine"
+],
+[
+"Weather forecasts in India are made by the?",
+"India Meteorological Department",
+"ISRO only",
+"Election Commission",
+"RBI"
 ]
 ],
 "h": [
@@ -405,6 +489,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "It is the coldest state",
 "It has no mountains",
 "It is in the north"
+],
+[
+"Climate is the average weather of a place over about?",
+"30 years",
+"1 day",
+"1 week",
+"1 month"
+],
+[
+"The south-west monsoon reaches Kerala around?",
+"Early June",
+"December",
+"March",
+"October"
+],
+[
+"The wettest places in India are in?",
+"Meghalaya",
+"Rajasthan",
+"Ladakh",
+"Gujarat"
+],
+[
+"Ladakh has a?",
+"Cold desert climate",
+"Hot humid climate",
+"Rainforest climate",
+"Coastal climate"
+],
+[
+"Coastal places have a?",
+"Moderate climate",
+"Extreme climate",
+"Snowy climate",
+"Desert climate"
+],
+[
+"Rising global temperatures cause?",
+"Melting glaciers and extreme weather",
+"More snow everywhere",
+"Cooler summers",
+"No change"
 ]
 ],
 "h": [
@@ -548,6 +674,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "It had no rivers",
 "It was a desert",
 "It had no army"
+],
+[
+"Large territories of early India were called?",
+"Mahajanapadas",
+"Provinces",
+"Districts",
+"Colonies"
+],
+[
+"How many Mahajanapadas are often mentioned?",
+"16",
+"8",
+"25",
+"4"
+],
+[
+"The capital of Magadha was?",
+"Rajagriha, later Pataliputra",
+"Delhi",
+"Ujjain only",
+"Taxila only"
+],
+[
+"In a gana-sangha (republic), decisions were taken by?",
+"An assembly",
+"One king alone",
+"Foreign rulers",
+"Priests only"
+],
+[
+"Early coins with symbols punched on them are?",
+"Punch-marked coins",
+"Gold coins",
+"Paper notes",
+"Copper plates"
+],
+[
+"Vajji was a famous?",
+"Republic (gana-sangha)",
+"Empire",
+"Port",
+"River"
 ]
 ],
 "h": [
@@ -691,6 +859,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "To decorate roads only",
 "To mark distances",
 "To store food"
+],
+[
+"The Mauryan Empire was founded by?",
+"Chandragupta Maurya",
+"Ashoka",
+"Samudragupta",
+"Harsha"
+],
+[
+"Chandragupta’s adviser was?",
+"Chanakya (Kautilya)",
+"Kalidasa",
+"Aryabhata",
+"Banabhatta"
+],
+[
+"Ashoka turned to dhamma after the war of?",
+"Kalinga",
+"Panipat",
+"Tarain",
+"Plassey"
+],
+[
+"Ashoka’s messages were carved on?",
+"Rocks and pillars",
+"Paper",
+"Cloth",
+"Gold plates"
+],
+[
+"The Greek ambassador at the Mauryan court was?",
+"Megasthenes",
+"Fa-hien",
+"Xuanzang",
+"Al-Biruni"
+],
+[
+"India’s national emblem comes from Ashoka’s pillar at?",
+"Sarnath",
+"Delhi",
+"Sanchi",
+"Patna"
 ]
 ],
 "h": [
@@ -829,6 +1039,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "Rice",
 "Elephants",
 "Cotton seeds"
+],
+[
+"The Mauryan Empire was followed by the?",
+"Shungas",
+"Mughals",
+"Cholas",
+"Guptas"
+],
+[
+"The most famous Kushana ruler?",
+"Kanishka",
+"Ashoka",
+"Harsha",
+"Pulakeshin"
+],
+[
+"The Sangam texts are in?",
+"Tamil",
+"Sanskrit",
+"Pali",
+"Persian"
+],
+[
+"The three Sangam kingdoms were?",
+"Cheras, Cholas, Pandyas",
+"Mauryas, Guptas, Kushanas",
+"Rashtrakutas, Palas, Pratiharas",
+"Mughals, Marathas, Sikhs"
+],
+[
+"Roman gold coins found in south India show?",
+"Trade with Rome",
+"Roman rule",
+"Gold mines",
+"War with Rome"
+],
+[
+"The Satavahanas ruled mainly in the?",
+"Deccan",
+"Kashmir",
+"Bengal",
+"Punjab"
 ]
 ],
 "h": [
@@ -967,6 +1219,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "There were no kings",
 "People stopped learning",
 "It had no trade"
+],
+[
+"The Gupta ruler famous for many conquests?",
+"Samudragupta",
+"Skandagupta",
+"Kumaragupta",
+"Srigupta"
+],
+[
+"Chandragupta II was also called?",
+"Vikramaditya",
+"Devanampiya",
+"Harsha",
+"Kanishka"
+],
+[
+"The Gupta mathematician who said Earth rotates?",
+"Aryabhata",
+"Kalidasa",
+"Varahamihira",
+"Banabhatta"
+],
+[
+"Kalidasa wrote?",
+"Abhijnanashakuntalam",
+"Arthashastra",
+"Harshacharita",
+"Ramayana"
+],
+[
+"The iron pillar that has not rusted for centuries is in?",
+"Delhi (Mehrauli)",
+"Agra",
+"Patna",
+"Ujjain"
+],
+[
+"The Chinese pilgrim who visited in Chandragupta II’s time?",
+"Fa-hien (Faxian)",
+"Xuanzang",
+"Megasthenes",
+"Marco Polo"
 ]
 ],
 "h": [
@@ -1110,6 +1404,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "They stop travel",
 "They divide languages",
 "They close borders"
+],
+[
+"A journey to a sacred place is a?",
+"Pilgrimage",
+"Picnic",
+"Trade trip",
+"Expedition"
+],
+[
+"The four dhams lie in?",
+"Four directions of India",
+"One state",
+"One city",
+"Only the Himalayas"
+],
+[
+"Patches of forest protected for religious reasons are?",
+"Sacred groves",
+"National parks",
+"Farms",
+"Orchards"
+],
+[
+"The Kumbh Mela is held at?",
+"Prayagraj, Haridwar, Ujjain and Nashik",
+"Only Delhi",
+"Only Mumbai",
+"Only Kolkata"
+],
+[
+"Many sacred places sit by?",
+"Rivers, hills and seashores",
+"Factories",
+"Airports",
+"Markets only"
+],
+[
+"Pilgrimage networks helped India by?",
+"Linking people across regions",
+"Dividing regions",
+"Stopping trade",
+"Ending festivals"
 ]
 ],
 "h": [
@@ -1249,6 +1585,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "It is a holiday",
 "It is a game",
 "Only kings vote"
+],
+[
+"Rule by one king or queen by birth is a?",
+"Monarchy",
+"Democracy",
+"Republic",
+"Dictatorship by vote"
+],
+[
+"In a democracy, power belongs to the?",
+"People",
+"King",
+"Army",
+"Rich"
+],
+[
+"The right of every adult citizen to vote is?",
+"Universal adult franchise",
+"Monarchy",
+"Censorship",
+"Taxation"
+],
+[
+"Voting age in India is?",
+"18 years",
+"21 years",
+"16 years",
+"25 years"
+],
+[
+"A country whose head is elected, not born to rule, is a?",
+"Republic",
+"Monarchy",
+"Empire",
+"Colony"
+],
+[
+"In a dictatorship, power is held by?",
+"One person without elections",
+"All citizens",
+"Parliament",
+"Courts"
 ]
 ],
 "h": [
@@ -1387,6 +1765,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "To decide the weather",
 "To choose sports teams",
 "To print money only"
+],
+[
+"The Constitution of India came into force on?",
+"26 January 1950",
+"15 August 1947",
+"26 November 1949",
+"2 October 1950"
+],
+[
+"Chairman of the Drafting Committee?",
+"Dr B. R. Ambedkar",
+"Jawaharlal Nehru",
+"Mahatma Gandhi",
+"Sardar Patel"
+],
+[
+"The Preamble begins with?",
+"“We, the people of India”",
+"“The King of India”",
+"“The Parliament declares”",
+"“India shall”"
+],
+[
+"Right to Equality is a?",
+"Fundamental Right",
+"Duty",
+"Directive",
+"Law of states only"
+],
+[
+"The Constituent Assembly took about how long to write the Constitution?",
+"About 3 years",
+"One month",
+"10 years",
+"1 week"
+],
+[
+"Which is a Fundamental Duty?",
+"Respecting the national flag",
+"Paying no taxes",
+"Ignoring laws",
+"Avoiding school"
 ]
 ],
 "h": [
@@ -1526,6 +1946,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "Too many coins",
 "Money is too light",
 "Nothing at all"
+],
+[
+"Exchange of goods for goods is?",
+"Barter",
+"Banking",
+"Credit",
+"Saving"
+],
+[
+"A problem of barter is?",
+"Needs of both people must match",
+"It is too fast",
+"It needs a bank",
+"It uses coins"
+],
+[
+"India’s currency notes are issued by the?",
+"Reserve Bank of India",
+"State Bank",
+"Parliament",
+"Post Office"
+],
+[
+"Paying through a phone app like UPI is?",
+"Digital money",
+"Barter",
+"Coin money",
+"Cheque"
+],
+[
+"Cowrie shells were once used as?",
+"Money",
+"Food",
+"Fuel",
+"Tools"
+],
+[
+"Money acts as a?",
+"Medium of exchange",
+"Kind of food",
+"Type of land",
+"Tool for farming"
 ]
 ],
 "h": [
@@ -1664,6 +2126,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "They are always old",
 "The government pays for them",
 "They are not real"
+],
+[
+"A weekly market in a village is called a?",
+"Haat",
+"Mall",
+"Bank",
+"Port"
+],
+[
+"A trader who buys in bulk from producers is a?",
+"Wholesaler",
+"Retailer",
+"Consumer",
+"Farmer"
+],
+[
+"The shopkeeper who sells to us directly is a?",
+"Retailer",
+"Wholesaler",
+"Producer",
+"Banker"
+],
+[
+"When demand rises and supply stays the same, price?",
+"Rises",
+"Falls",
+"Stays zero",
+"Disappears"
+],
+[
+"A smart buyer checks?",
+"Price, quality and expiry date",
+"Only colour",
+"Only packaging",
+"Nothing"
+],
+[
+"Buying and selling on the internet is?",
+"Online market",
+"Haat",
+"Barter",
+"Fair"
 ]
 ],
 "o": [
@@ -1818,6 +2322,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "They need floods",
 "They need snow",
 "They grow only in the sea"
+],
+[
+"Crops sown in June–July and harvested in autumn are?",
+"Kharif",
+"Rabi",
+"Zaid",
+"Cash only"
+],
+[
+"Wheat is a?",
+"Rabi crop",
+"Kharif crop",
+"Zaid crop",
+"Plantation crop"
+],
+[
+"The Green Revolution increased production of?",
+"Wheat and rice",
+"Tea and coffee",
+"Fish",
+"Milk"
+],
+[
+"Drip irrigation saves?",
+"Water",
+"Seeds",
+"Land",
+"Labour only"
+],
+[
+"Ragi, jowar and bajra are?",
+"Millets",
+"Pulses",
+"Fruits",
+"Oilseeds"
+],
+[
+"2023 was celebrated as the International Year of?",
+"Millets",
+"Rice",
+"Wheat",
+"Cotton"
 ]
 ],
 "s": {
@@ -1997,6 +2543,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "Sri Lanka and Maldives",
 "Bangladesh and Myanmar",
 "Pakistan and Bangladesh"
+],
+[
+"Which country is NOT India’s land neighbour?",
+"Sri Lanka",
+"Nepal",
+"Bhutan",
+"Bangladesh"
+],
+[
+"India’s sea neighbours include?",
+"Sri Lanka and Maldives",
+"Nepal and Bhutan",
+"China and Myanmar",
+"Pakistan and Afghanistan"
+],
+[
+"Palk Strait separates India from?",
+"Sri Lanka",
+"Maldives",
+"Myanmar",
+"Bangladesh"
+],
+[
+"Mount Everest lies in?",
+"Nepal",
+"Bhutan",
+"India",
+"Myanmar"
+],
+[
+"SAARC is a group of?",
+"South Asian countries",
+"European countries",
+"African countries",
+"Oil producers"
+],
+[
+"India shares its longest land border with?",
+"Bangladesh",
+"Nepal",
+"Bhutan",
+"Myanmar"
 ]
 ],
 "h": [
@@ -2135,6 +2723,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "They had no tools",
 "They lived in deserts",
 "They did not like art"
+],
+[
+"Harshavardhana ruled from?",
+"Kannauj",
+"Pataliputra",
+"Delhi",
+"Ujjain"
+],
+[
+"Harsha’s biography Harshacharita was written by?",
+"Banabhatta",
+"Kalidasa",
+"Kalhana",
+"Amir Khusrau"
+],
+[
+"The Chalukya king who defeated Harsha?",
+"Pulakeshin II",
+"Rajaraja I",
+"Krishna III",
+"Dhruva"
+],
+[
+"The Kailasa temple at Ellora was built by the?",
+"Rashtrakutas",
+"Cholas",
+"Pallavas",
+"Guptas"
+],
+[
+"The tripartite struggle was fought over?",
+"Kannauj",
+"Delhi",
+"Madurai",
+"Kashi"
+],
+[
+"Xuanzang studied at?",
+"Nalanda",
+"Taxila",
+"Ujjain",
+"Kanchi only"
 ]
 ],
 "h": [
@@ -2273,6 +2903,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "It carried camels",
 "It was for fishing only",
 "It protected deserts"
+],
+[
+"The Chola king who built the Brihadeeswara temple?",
+"Rajaraja I",
+"Rajendra I",
+"Karikala",
+"Harsha"
+],
+[
+"Thanjavur’s Brihadeeswara temple is dedicated to?",
+"Shiva",
+"Vishnu",
+"Buddha",
+"Surya"
+],
+[
+"Chola village assemblies elected members by?",
+"Kudavolai (pot-ticket)",
+"Coin toss",
+"Birth",
+"War"
+],
+[
+"Rajendra Chola took the title?",
+"Gangaikonda Chola",
+"Vikramaditya",
+"Devanampiya",
+"Kaisar"
+],
+[
+"The Second Battle of Tarain (1192) was won by?",
+"Muhammad Ghori",
+"Prithviraj Chauhan",
+"Mahmud Ghazni",
+"Rajaraja"
+],
+[
+"Mahmud of Ghazni raided the temple at?",
+"Somnath",
+"Thanjavur",
+"Konark",
+"Madurai"
 ]
 ],
 "h": [
@@ -2411,6 +3083,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "Make fun of others",
 "Celebrate only one festival",
 "Never talk to others"
+],
+[
+"India’s Constitution recognises how many languages in its Eighth Schedule?",
+"22",
+"14",
+"18",
+"30"
+],
+[
+"Unity in diversity means?",
+"Living together despite differences",
+"Everyone being the same",
+"One festival only",
+"One language only"
+],
+[
+"Onam is mainly celebrated in?",
+"Kerala",
+"Punjab",
+"Assam",
+"Gujarat"
+],
+[
+"Bihu is a festival of?",
+"Assam",
+"Tamil Nadu",
+"Goa",
+"Bihar"
+],
+[
+"“Atithi Devo Bhava” means?",
+"The guest is like God",
+"Work is worship",
+"Truth alone wins",
+"Unity is strength"
+],
+[
+"People from many faiths settling in India shows its?",
+"Welcoming nature",
+"Closed borders",
+"Single culture",
+"Isolation"
 ]
 ],
 "h": [
@@ -2549,6 +3263,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "The Supreme Court",
 "The Prime Minister",
 "The army"
+],
+[
+"The three organs of government are?",
+"Legislature, executive, judiciary",
+"Army, police, courts",
+"Centre, state, village",
+"President, PM, CM"
+],
+[
+"Laws are made by the?",
+"Legislature",
+"Judiciary",
+"Police",
+"Army"
+],
+[
+"Courts belong to the?",
+"Judiciary",
+"Executive",
+"Legislature",
+"Panchayat"
+],
+[
+"Parliament has the Lok Sabha and the?",
+"Rajya Sabha",
+"Vidhan Sabha",
+"Gram Sabha",
+"Supreme Court"
+],
+[
+"Government at the village level is the?",
+"Panchayat",
+"Parliament",
+"Assembly",
+"Cabinet"
+],
+[
+"The head of the Union government is the?",
+"Prime Minister",
+"Governor",
+"Chief Justice",
+"Mayor"
 ]
 ],
 "h": [
@@ -2687,6 +3443,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "It stops rain",
 "It makes crops grow by itself",
 "It closes shops"
+],
+[
+"Roads, railways, power and internet are examples of?",
+"Infrastructure",
+"Agriculture",
+"Culture",
+"Taxes"
+],
+[
+"Which is a renewable energy source?",
+"Solar power",
+"Coal",
+"Petrol",
+"Natural gas"
+],
+[
+"Good roads help farmers by?",
+"Getting crops to markets faster",
+"Stopping rain",
+"Raising taxes",
+"Closing markets"
+],
+[
+"India’s fastest trains of the Vande Bharat type are?",
+"Semi-high-speed trains",
+"Goods trains",
+"Toy trains",
+"Steam trains"
+],
+[
+"Digital infrastructure includes?",
+"Internet and mobile networks",
+"Bullock carts",
+"Wells",
+"Post boxes only"
+],
+[
+"Infrastructure is called the engine of development because it?",
+"Supports all economic activity",
+"Is noisy",
+"Costs nothing",
+"Is only in cities"
 ]
 ],
 "h": [
@@ -2826,6 +3624,48 @@ SYL.course({ cls: 7, id: 'social', ch: [
 "₹100",
 "₹2000",
 "₹20"
+],
+[
+"Extra money a bank pays on savings is?",
+"Interest",
+"Tax",
+"Fine",
+"Fee"
+],
+[
+"India’s central bank is the?",
+"Reserve Bank of India",
+"State Bank of India",
+"World Bank",
+"NABARD"
+],
+[
+"Money borrowed from a bank is a?",
+"Loan",
+"Deposit",
+"Gift",
+"Prize"
+],
+[
+"Keeping money in a bank is safer because?",
+"It is protected and earns interest",
+"It disappears",
+"It is free to spend",
+"Banks double it daily"
+],
+[
+"Never share your bank PIN or OTP because?",
+"Fraudsters can steal your money",
+"It is too long",
+"Banks forget it",
+"It expires"
+],
+[
+"A small, regular saving habit helps by?",
+"Building money over time",
+"Losing money",
+"Raising prices",
+"Ending interest"
 ]
 ],
 "h": [

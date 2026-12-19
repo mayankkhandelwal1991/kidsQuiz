@@ -6,7 +6,6 @@
    ============================================================ */
 registerQuiz("computers", 2, [
   { question: "The ‘brain’ of a computer is the…", answer: "CPU", options: ["CPU", "Mouse", "Speaker", "Monitor"] },
-  { question: "A printer prints on…", answer: "Paper", options: ["Paper", "Water", "Glass", "Air"] },
   { question: "A machine that gives information is called a…", answer: "Computer", options: ["Computer", "Chair", "Table", "Spoon"] },
   { question: "Which key starts a new line?", answer: "Enter", options: ["Enter", "Space bar", "Shift", "Tab"] },
   { question: "Which key removes a letter?", answer: "Backspace", options: ["Backspace", "Enter", "Shift", "Alt"] },

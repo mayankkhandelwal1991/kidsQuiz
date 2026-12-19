@@ -165,6 +165,48 @@ odds
 "20",
 "10",
 "81"
+],
+[
+"Next number in 1, 3, 5, 7, ...?",
+"9",
+"8",
+"10",
+"11"
+],
+[
+"1, 4, 9, 16, 25 are called?",
+"Square numbers",
+"Odd numbers",
+"Triangular numbers",
+"Prime numbers"
+],
+[
+"1, 3, 6, 10, 15 are called?",
+"Triangular numbers",
+"Square numbers",
+"Even numbers",
+"Cube numbers"
+],
+[
+"Sum of the first 4 odd numbers (1+3+5+7)?",
+"16",
+"12",
+"20",
+"15"
+],
+[
+"Next in 2, 4, 8, 16, ...?",
+"32",
+"24",
+"18",
+"20"
+],
+[
+"Next in 1, 1, 2, 3, 5, 8, ...?",
+"13",
+"11",
+"10",
+"16"
 ]
 ],
 "h": [
@@ -315,6 +357,48 @@ clockA
 "180°",
 "30°",
 "60°"
+],
+[
+"An angle less than 90° is?",
+"Acute",
+"Obtuse",
+"Right",
+"Straight"
+],
+[
+"An angle of exactly 90° is?",
+"Right angle",
+"Acute angle",
+"Reflex angle",
+"Straight angle"
+],
+[
+"A straight angle measures?",
+"180°",
+"90°",
+"360°",
+"270°"
+],
+[
+"A line segment has how many end points?",
+"2",
+"1",
+"0",
+"Many"
+],
+[
+"A ray has how many end points?",
+"1",
+"2",
+"0",
+"3"
+],
+[
+"The instrument for measuring angles is a?",
+"Protractor",
+"Compass",
+"Ruler",
+"Divider"
 ]
 ],
 "s": {
@@ -487,6 +571,48 @@ supercell
 "703",
 "370",
 "307"
+],
+[
+"Largest 4-digit number?",
+"9999",
+"9000",
+"1000",
+"10000"
+],
+[
+"Smallest 5-digit number?",
+"10000",
+"99999",
+"11111",
+"9999"
+],
+[
+"A number that reads the same backwards (like 121) is a?",
+"Palindrome",
+"Prime",
+"Square",
+"Factor"
+],
+[
+"Digit sum of 4,507?",
+"16",
+"15",
+"17",
+"45"
+],
+[
+"Kaprekar’s constant for 4-digit numbers?",
+"6174",
+"1089",
+"9999",
+"1234"
+],
+[
+"Round 3,672 to the nearest hundred.",
+"3,700",
+"3,600",
+"4,000",
+"3,670"
 ]
 ],
 "h": [
@@ -629,6 +755,48 @@ tally
 "4",
 "9",
 "5"
+],
+[
+"Marks used to count data in groups of five are?",
+"Tally marks",
+"Bars",
+"Pictures",
+"Dots"
+],
+[
+"In a pictograph, one 🍎 = 10 apples. Four 🍎 show?",
+"40 apples",
+"4 apples",
+"14 apples",
+"400 apples"
+],
+[
+"A bar graph shows data using?",
+"Bars of equal width",
+"Circles",
+"Lines only",
+"Words only"
+],
+[
+"Data collected and arranged in a table helps us?",
+"Read and compare information easily",
+"Hide facts",
+"Make it longer",
+"Forget it"
+],
+[
+"In tally marks, four lines with one line across them stand for?",
+"5",
+"4",
+"6",
+"10"
+],
+[
+"The scale on a bar graph tells?",
+"How much each unit of length stands for",
+"The colour",
+"The title",
+"The date"
 ]
 ],
 "h": [
@@ -786,6 +954,48 @@ div
 "10",
 "6",
 "9"
+],
+[
+"Which is a prime number?",
+"13",
+"15",
+"21",
+"9"
+],
+[
+"The only even prime number?",
+"2",
+"4",
+"0",
+"6"
+],
+[
+"Factors of 12?",
+"1, 2, 3, 4, 6, 12",
+"1, 2, 4, 8, 12",
+"2, 4, 6, 8",
+"1, 12 only"
+],
+[
+"Numbers with more than two factors are?",
+"Composite",
+"Prime",
+"Odd",
+"Co-prime"
+],
+[
+"Which pair is co-prime?",
+"8 and 15",
+"6 and 9",
+"4 and 10",
+"12 and 18"
+],
+[
+"Is 1 a prime number?",
+"No, it has only one factor",
+"Yes",
+"Only sometimes",
+"It is composite"
 ]
 ],
 "s": {
@@ -970,6 +1180,48 @@ sq
 "100 m",
 "20 m",
 "10 m"
+],
+[
+"Perimeter of a rectangle 8 cm × 5 cm?",
+"26 cm",
+"40 cm",
+"13 cm",
+"80 cm"
+],
+[
+"Area of a rectangle 8 cm × 5 cm?",
+"40 cm²",
+"26 cm²",
+"13 cm²",
+"45 cm²"
+],
+[
+"Perimeter of a square with side 6 cm?",
+"24 cm",
+"36 cm",
+"12 cm",
+"30 cm"
+],
+[
+"Area of a square with side 6 cm?",
+"36 cm²",
+"24 cm²",
+"12 cm²",
+"18 cm²"
+],
+[
+"Area of a triangle that is half of a 6 cm × 4 cm rectangle?",
+"12 cm²",
+"24 cm²",
+"10 cm²",
+"20 cm²"
+],
+[
+"Perimeter of an equilateral triangle with side 5 cm?",
+"15 cm",
+"10 cm",
+"25 cm",
+"20 cm"
 ]
 ],
 "h": [
@@ -1126,6 +1378,48 @@ fof
 "1/3",
 "1/5",
 "1/8"
+],
+[
+"Which fraction is equal to ½?",
+"3/6",
+"2/3",
+"1/3",
+"3/4"
+],
+[
+"Which is larger: 3/5 or 3/7?",
+"3/5",
+"3/7",
+"Equal",
+"Cannot say"
+],
+[
+"1/4 + 2/4 = ?",
+"3/4",
+"3/8",
+"1/2",
+"2/16"
+],
+[
+"Lowest form of 8/12?",
+"2/3",
+"4/6",
+"3/4",
+"1/2"
+],
+[
+"7/4 as a mixed fraction?",
+"1¾",
+"1¼",
+"2¾",
+"3¼"
+],
+[
+"5/6 − 1/6 = ?",
+"2/3",
+"4/12",
+"1",
+"5/36"
 ]
 ],
 "h": [
@@ -1265,6 +1559,48 @@ fof
 "4",
 "1",
 "0"
+],
+[
+"A circle is drawn with a?",
+"Compass",
+"Protractor",
+"Set square",
+"Scale only"
+],
+[
+"The distance from the centre to the circle is the?",
+"Radius",
+"Diameter",
+"Chord",
+"Arc"
+],
+[
+"The diameter is how many times the radius?",
+"2",
+"3",
+"½",
+"4"
+],
+[
+"A square has all sides equal and all angles?",
+"90°",
+"60°",
+"120°",
+"45°"
+],
+[
+"A rectangle’s opposite sides are?",
+"Equal",
+"Unequal",
+"Curved",
+"Always 5 cm"
+],
+[
+"Radius 4 cm means the diameter is?",
+"8 cm",
+"2 cm",
+"16 cm",
+"4 cm"
 ]
 ],
 "o": [
@@ -1417,6 +1753,48 @@ sym
 "A",
 "H",
 "T"
+],
+[
+"A line that divides a shape into two matching halves is a?",
+"Line of symmetry",
+"Diagonal",
+"Radius",
+"Ray"
+],
+[
+"How many lines of symmetry does a square have?",
+"4",
+"2",
+"1",
+"0"
+],
+[
+"How many lines of symmetry does a rectangle have?",
+"2",
+"4",
+"1",
+"0"
+],
+[
+"Which letter has a vertical line of symmetry?",
+"A",
+"F",
+"G",
+"J"
+],
+[
+"A circle has how many lines of symmetry?",
+"Infinitely many",
+"1",
+"2",
+"4"
+],
+[
+"Turning a shape around a point and getting the same look is?",
+"Rotational symmetry",
+"Reflection",
+"Translation",
+"Tiling"
 ]
 ],
 "s": {
@@ -1613,6 +1991,48 @@ lift
 "7",
 "0",
 "1/7"
+],
+[
+"Which is smaller: −5 or −2?",
+"−5",
+"−2",
+"Equal",
+"Cannot say"
+],
+[
+"(−3) + 7 = ?",
+"4",
+"−4",
+"10",
+"−10"
+],
+[
+"(−4) + (−6) = ?",
+"−10",
+"10",
+"2",
+"−2"
+],
+[
+"5 − 8 = ?",
+"−3",
+"3",
+"13",
+"−13"
+],
+[
+"The opposite (additive inverse) of 9 is?",
+"−9",
+"9",
+"0",
+"1/9"
+],
+[
+"A lift goes from floor 2 down 5 floors. Which floor?",
+"−3",
+"3",
+"7",
+"−7"
 ]
 ],
 "o": [

@@ -5,10 +5,8 @@
      node tools/build-ncert-banks.js && node tools/build-quizzes.js
    ============================================================ */
 registerQuiz("humanbody", 2, [
-  { question: "Which part of the body helps us think?", answer: "Brain", options: ["Brain", "Stomach", "Knee", "Hair"] },
   { question: "Which part of the body beats all the time?", answer: "Heart", options: ["Heart", "Hair", "Nails", "Teeth"] },
   { question: "Where does our food go after we swallow it?", answer: "Stomach", options: ["Stomach", "Lungs", "Brain", "Ears"] },
-  { question: "We breathe air into our…", answer: "Lungs", options: ["Lungs", "Stomach", "Hands", "Feet"] },
   { question: "Bones make our body…", answer: "Strong and give it shape", options: ["Strong and give it shape", "Soft", "Colourful", "Hot"] },
   { question: "Milk and curd help make our bones and teeth…", answer: "Strong", options: ["Strong", "Weak", "Sweet", "Long"] },
   { question: "How many milk teeth does a child have?", answer: "20", options: ["20", "10", "32", "5"] },
@@ -18,7 +16,6 @@ registerQuiz("humanbody", 2, [
   { question: "Which sense helps us enjoy music?", answer: "Hearing", options: ["Hearing", "Smell", "Taste", "Touch"] },
   { question: "Which sense helps us feel soft and hard things?", answer: "Touch", options: ["Touch", "Smell", "Sight", "Taste"] },
   { question: "We should eat food that is…", answer: "Clean and fresh", options: ["Clean and fresh", "Old and smelly", "Uncovered", "Dropped on the road"] },
-  { question: "We should drink clean…", answer: "Water", options: ["Water", "Pond water", "Sea water", "Muddy water"] },
   { question: "Too many sweets can harm our…", answer: "Teeth", options: ["Teeth", "Hair", "Shoes", "Clothes"] },
   { question: "Playing outside makes us…", answer: "Healthy and strong", options: ["Healthy and strong", "Weak", "Sick", "Sleepy all day"] },
   { question: "When we feel sick, we should tell…", answer: "An elder or a doctor", options: ["An elder or a doctor", "Nobody", "A stranger", "A pet"] },

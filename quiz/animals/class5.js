@@ -14,8 +14,6 @@
    • Save the file, then refresh the quiz page — changes appear instantly.
    ============================================================ */
 registerQuiz("animals", 5, [
-  { question: "National animal of India?", answer: "Tiger", options: ["Tiger", "Lion", "Elephant", "Peacock"] },
-  { question: "National bird of India?", answer: "Peacock", options: ["Peacock", "Sparrow", "Parrot", "Eagle"] },
   { question: "National aquatic animal of India?", answer: "River Dolphin", options: ["River Dolphin", "Whale", "Shark", "Tortoise"] },
   { question: "National heritage animal?", answer: "Elephant", options: ["Elephant", "Tiger", "Lion", "Cow"] },
   { question: "Bengal tiger found in?", answer: "Sundarbans", options: ["Sundarbans", "Sahara", "Amazon", "Alps"] },

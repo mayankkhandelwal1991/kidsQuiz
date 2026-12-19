@@ -6,8 +6,6 @@
    ============================================================ */
 registerQuiz("space", 3, [
   { question: "We see the Sun during the…", answer: "Day", options: ["Day", "Night", "Midnight", "Dream"] },
-  { question: "At night we can see the Moon and…", answer: "Stars", options: ["Stars", "Rainbow", "Sun", "Clouds only"] },
-  { question: "On a new moon night the sky is…", answer: "Dark without the Moon", options: ["Dark without the Moon", "Very sunny", "Full of rainbows", "Bright blue"] },
   { question: "The Moon does not have its own…", answer: "Light", options: ["Light", "Shape", "Size", "Colour"] },
   { question: "Shadows are formed when light is…", answer: "Blocked by an object", options: ["Blocked by an object", "Very bright", "Coloured", "Made of water"] },
   { question: "In the morning, our shadow is…", answer: "Long", options: ["Long", "Gone", "Very small", "Coloured"] },

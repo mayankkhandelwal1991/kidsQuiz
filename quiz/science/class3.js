@@ -7,7 +7,6 @@
 registerQuiz("science", 3, [
   { question: "Which of these is a non-living thing?", answer: "Rock", options: ["Rock", "Dog", "Tree", "Butterfly"] },
   { question: "Where do we get most of our drinking water from?", answer: "Rivers, wells and taps", options: ["Rivers, wells and taps", "Sea water", "Rain on roofs only", "Juice"] },
-  { question: "Water turns into ice when it becomes very…", answer: "Cold", options: ["Cold", "Hot", "Dirty", "Salty"] },
   { question: "Rain comes from the…", answer: "Clouds", options: ["Clouds", "Ground", "Trees", "Mountains only"] },
   { question: "Which food comes from animals?", answer: "Milk", options: ["Milk", "Rice", "Wheat", "Spinach"] },
   { question: "Which food comes from plants?", answer: "Rice", options: ["Rice", "Egg", "Milk", "Honey"] },
@@ -24,7 +23,6 @@ registerQuiz("science", 3, [
   { question: "We should not waste water because…", answer: "It is precious and limited", options: ["It is precious and limited", "It is free", "It is dirty", "It is heavy"] },
   { question: "Which season comes with lots of rain?", answer: "Monsoon", options: ["Monsoon", "Winter", "Spring", "Summer"] },
   { question: "Which is a good habit?", answer: "Washing hands before eating", options: ["Washing hands before eating", "Biting nails", "Throwing litter", "Wasting food"] },
-  { question: "Plants need ___ to grow.", answer: "Water, air and sunlight", options: ["Water, air and sunlight", "Only darkness", "Only sand", "Milk"] },
   { question: "Which bird has a long neck and long legs and stands in water?", answer: "Crane", options: ["Crane", "Sparrow", "Crow", "Parrot"] },
   { question: "Which animal gives us wool?", answer: "Sheep", options: ["Sheep", "Cow", "Dog", "Hen"] },
   { question: "Sign language helps people who cannot…", answer: "Hear or speak", options: ["Hear or speak", "Run", "Eat", "Sleep"] },

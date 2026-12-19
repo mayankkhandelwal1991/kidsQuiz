@@ -1,4 +1,4 @@
-/* Class 9 Hindi — गंगा पुस्तक के पाठों से परिचय और कक्षा 9 का व्याकरण व लेखन, अपने शब्दों में। Format: SYL.course in syllabus/learn.js. */
+/* Class 9 Hindi — गंगा पुस्तक के सभी पाठ, पाठ-समूहों में, और कक्षा 9 का व्याकरण व लेखन, अपने शब्दों में। Format: SYL.course in syllabus/learn.js. */
 SYL.course({ cls: 9, id: 'hindi', ch: [
 {
 "n": 1,

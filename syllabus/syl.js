@@ -65,12 +65,12 @@
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: "Let's Decode 3", f: 'data/c3-computer.js?v=f6c1543d', lf: 'data/c3-computer-learn.js?v=7b7577f1' }
     ],
     4: [
-      { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'General syllabus · CBSE Class 4 topics', f: 'data/c4-maths.js?v=2037ca27' },
-      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'General syllabus · reading and grammar', f: 'data/c4-english.js?v=f254163a' },
-      { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'General syllabus · CBSE Class 4 topics', f: 'data/c4-evs.js?v=7884d9bb' },
+      { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Maths Mela · 14 chapters', f: 'data/c4-maths.js?v=4e9163b5' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Santoor · 4 units + grammar', f: 'data/c4-english.js?v=82e1edd5' },
+      { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'NCERT Our Wondrous World · 10 chapters', f: 'data/c4-evs.js?v=d8652ec1' },
       { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'General syllabus · Class 4 science topics', f: 'data/c4-science.js?v=4ce9a3fc' },
       { id: 'social', t: 'Social Studies', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'General syllabus · India, its people and government', f: 'data/c4-social.js?v=da2b86e3' },
-      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'सामान्य पाठ्यक्रम · पाठ और व्याकरण', lang: 'hi-IN', f: 'data/c4-hindi.js?v=9a35f5c4' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT वीणा · 13 पाठ + व्याकरण', lang: 'hi-IN', f: 'data/c4-hindi.js?v=5b1170f6' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer skills', f: 'data/c4-computer.js?v=17ca3f13' }
     ],
     5: [

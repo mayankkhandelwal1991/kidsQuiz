@@ -10,6 +10,8 @@ draft away: nothing is published.
 --listing     also update the store page in these languages (see listing.py), in the same edit.
 --hold        save only; needed after a rejection, when Google does not accept automatic review.
               Then press Send for review in Play Console > Publishing overview.
+--also        put the same build on these tracks too (e.g. alpha internal), replacing what is
+              there: Play's target-API check also counts old bundles left on testing tracks.
 --rollout F  staged rollout to fraction F (0 < F < 1) instead of 100 %.
 
 Key: a service-account JSON invited in Play Console (Users and permissions)
@@ -57,6 +59,7 @@ def main():
     ap.add_argument("--track", default="production")
     ap.add_argument("--rollout", type=float)
     ap.add_argument("--listing", nargs="+", default=[], metavar="lang=folder")
+    ap.add_argument("--also", nargs="+", default=[], metavar="track")
     ap.add_argument("--hold", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -100,6 +103,13 @@ def main():
             die(f"could not set the {a.track} track", r)
         print(f"track {a.track}: versionCode {vc}, {release['status']}"
               + (f" {a.rollout:.0%}" if a.rollout else "") + ", notes: " + ", ".join(n["language"] for n in notes))
+
+        for t in a.also:
+            r = s.put(f"{API}/edits/{edit}/tracks/{t}", json={"track": t, "releases": [
+                {"versionCodes": [str(vc)], "releaseNotes": notes, "status": "completed"}]})
+            if not r.ok:
+                die(f"could not set the {t} track", r)
+            print(f"track {t}: versionCode {vc}, completed")
 
         for page in pages:
             listing.put(s, edit, *page)

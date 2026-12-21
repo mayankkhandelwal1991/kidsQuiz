@@ -83,7 +83,7 @@
     ['keywords', 'Store listing keywords in title and descriptions', '“GK quiz”, “Olympiad”, “Class 1–5”, “learning games” — PlayStoreThings/store-listing/LISTING.md.'],
     ['video', 'Promo video on the store listing', 'A 30-second YouTube video (Instagram Studio Reels can be joined into one).'],
     ['hindi', 'Hindi custom store listing for India', 'LISTING.md → “Custom store listing for India”.'],
-    ['datasafety', 'Data safety form up to date', 'Ad networks (Chartboost, Unity, Liftoff, DT Exchange): device IDs and app interactions for ads/analytics.'],
+    ['datasafety', 'Data safety form up to date', 'Google AdMob only since 1.0.22: device IDs and app interactions for ads/analytics.'],
     ['appads', 'app-ads.txt has every ad network', 'Add each network’s lines next to the AdMob line (PlayStoreThings/ads.txt) on your developer website.'],
     ['release', 'Release 1.0.17 (versionCode 19): picture notifications', 'Build in Android Studio (Java 17), upload, then (only after it is live) set the minimum version code to 18.'],
     ['searchconsole', 'Google Search Console: add the site and send the sitemap', 'search.google.com/search-console → add https://mayankkhandelwal1991.github.io/ → Sitemaps → sitemap.xml. Without this Google finds the class pages slowly.'],
@@ -93,8 +93,8 @@
   ];
   // Google Play Families — ads & monetization (checked in this project on 24 Nov 2026)
   const FAMILIES = [
-    ['sdk', 'Only Families self-certified ad SDK versions', 'AdMob 25.5, Chartboost 9.14, Unity 4.21, Vungle 7.8, DT Exchange 8.5 — all above the certified minimums. Re-check when you update them.', true],
-    ['nonpers', 'Ads are never personalised', 'Child-directed + under-age-of-consent tags; advertising ID permission removed; Analytics ad signals off.', true],
+    ['sdk', 'Only Families self-certified ad SDK versions', 'AdMob 25.5 only. Chartboost, Unity, Liftoff and DT Exchange were removed in 1.0.22 after Google Play rejected the ad content.', true],
+    ['nonpers', 'Ads are never personalised', 'Child age treatment on every ad request; advertising ID permission removed; Analytics ad signals off.', true],
     ['rating', 'Ad content is child-appropriate', 'Max ad content rating G.', true],
     ['rewarded', 'No rewarded / opt-in ads that block play', '“Watch a video to play” replaced by “Play anyway”; rewarded ads no longer preloaded.', true],
     ['disrupt', 'No disruptive or accidental-click ads', 'No ad at app launch; full-screen ads only at natural breaks (finished game, leaving a game) with a 60–90 s gap.', true],

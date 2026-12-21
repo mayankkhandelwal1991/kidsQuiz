@@ -694,7 +694,7 @@
     const badge = (x) => x === null ? '<span class="muted">open in the app</span>' : x === undefined ? '<span class="err">not in this app version</span>' :
       x.state === 'READY' ? '<b style="color:#16a34a">✅ ready</b> <span class="muted">' + esc(x.ms) + ' ms</span>' : '<b style="color:#d97706">⏳ ' + esc(x.state) + '</b> <span class="muted">' + esc(x.info || '') + '</span>';
     return '<div class="tool"><h3>🌐 Ad networks (AdMob mediation)</h3>' +
-      '<p>Built into the app (Families-certified for kids apps). <b>Switch a network on/off and enter its IDs in AdMob → Mediation</b> — no app update needed.</p>' +
+      '<p><b>Removed in app 1.0.22</b> (Google Play rejected the ad content for a kids app): the app now shows Google AdMob ads only. Older versions still have these networks, so keep them switched off in AdMob → Mediation.</p>' +
       '<table><thead><tr><th>Network</th><th class="hide-sm">IDs to enter in AdMob</th><th>On this phone</th></tr></thead><tbody>' +
       AD_NETS.map((n) => '<tr><td><a href="' + n.dash + '" target="_blank" rel="noopener">' + esc(n.name) + '</a></td><td class="hide-sm muted">' + esc(n.ids) + '</td><td>' + badge(find(n.key)) + '</td></tr>').join('') +
       '</tbody></table>' + adLoadHtml() +

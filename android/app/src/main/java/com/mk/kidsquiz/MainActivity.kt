@@ -81,6 +81,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.google.android.gms.ads.*
+import com.google.android.gms.ads.AgeRestrictedTreatment
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.android.gms.ads.rewarded.RewardedAd
@@ -126,8 +127,8 @@ class MainActivity : ComponentActivity() {
     private fun applyAdRequestConfig(testIds: List<String>) {
         MobileAds.setRequestConfiguration(
             RequestConfiguration.Builder()
-                .setTagForChildDirectedTreatment(RequestConfiguration.TAG_FOR_CHILD_DIRECTED_TREATMENT_TRUE)
-                .setTagForUnderAgeOfConsent(RequestConfiguration.TAG_FOR_UNDER_AGE_OF_CONSENT_TRUE)
+                // replaces the deprecated child-directed + under-age-of-consent tags
+                .setAgeRestrictedTreatment(AgeRestrictedTreatment.CHILD)
                 .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G)
                 .setTestDeviceIds(testIds)
                 .build()
@@ -568,8 +569,7 @@ class MainActivity : ComponentActivity() {
         // AdMob test device ID of this phone: shown in Logcat (filter: KidsQuizAds)
         // and in the admin console (Ad networks -> Test devices).
         Log.i("KidsQuizAds", "AdMob test device ID: $testDeviceId  (add it in Admin -> App settings -> Ad networks -> Test devices)")
-        // Start AdMob + every mediation adapter (Chartboost, Unity, Liftoff,
-        // DT Exchange). Their status is kept for the admin console
+        // Start AdMob (Google's own ads only, no mediation networks). Its status is kept for the admin console
         // (Android.getAdNetworks) and written to Logcat (tag KidsQuizAds).
         if (!isTv) MobileAds.initialize(this) { st ->
             val o = JSONObject()

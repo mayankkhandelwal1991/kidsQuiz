@@ -62,9 +62,9 @@ header.top a{color:#fff}header.top a.web{color:#1e1b4b}h1{font-size:clamp(24px,5
 .muted{color:#6b7280;font-size:14px}nav.crumb{font-size:14px;margin-bottom:6px}footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:#6b7280;font-size:14px}`;
 
 // Google ads (paused inside the Android app). String.raw keeps the \) as it is.
-const ADS = String.raw`<script>(function(){var a=false;try{a=(typeof Android!=='undefined'&&!!Android)||/; wv\)/.test(navigator.userAgent||'');}catch(e){}if(a){window.adsbygoogle=window.adsbygoogle||[];window.adsbygoogle.pauseAdRequests=1;}})();</script>
+const ADS = String.raw`<script>(function(){var a=false;try{a=(typeof Android!=='undefined'&&!!Android)||/; wv\)/.test(navigator.userAgent||'');}catch(e){}window.adsbygoogle=window.adsbygoogle||[];window.adsbygoogle.requestNonPersonalizedAds=1;if(a)window.adsbygoogle.pauseAdRequests=1;})();</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6850862418034067"
-     crossorigin="anonymous"></script>`;
+     data-tag-for-age-treatment="1" data-max-ad-content-rating="G" crossorigin="anonymous"></script>`;
 
 function page({ title, desc, canon, h1, sub, body, crumbs, ld }) {
   return `<!DOCTYPE html>

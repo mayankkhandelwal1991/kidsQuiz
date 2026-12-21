@@ -13,7 +13,9 @@
        AdSense (Ads → By ad unit → Display ads) to also show a
        banner at the marked spots (e.g. the quiz result screen).
 
-   The audience is kids, so ads are requested as non-personalised.
+   The audience is kids, so every ad request is child-directed
+   (data-tag-for-age-treatment="1"), rated G at most and non-personalised.
+   The same settings are on the AdSense tag in every page's <head>.
    ============================================================ */
 (function () {
   'use strict';
@@ -41,6 +43,8 @@
     var s = document.createElement('script');
     s.async = true;
     s.crossOrigin = 'anonymous';
+    s.setAttribute('data-tag-for-age-treatment', '1');   // child
+    s.setAttribute('data-max-ad-content-rating', 'G');
     s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + CLIENT;
     document.head.appendChild(s);
   }
@@ -52,7 +56,7 @@
     if (!id) return; // Auto ads still run without fixed slots
     load();
     el.innerHTML = '<ins class="adsbygoogle" style="display:block" data-ad-client="' + CLIENT +
-      '" data-ad-slot="' + id + '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+      '" data-ad-slot="' + id + '" data-tag-for-age-treatment="1" data-max-ad-content-rating="G" data-ad-format="auto" data-full-width-responsive="true"></ins>';
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
   }
 
@@ -83,7 +87,7 @@
     load();
     ['l', 'r'].forEach(function (side) {
       var d = document.createElement('div'); d.className = 'kq-rail ' + side;
-      d.innerHTML = '<ins class="adsbygoogle" style="display:inline-block;width:' + RAIL_W + 'px;height:' + RAIL_H + 'px" data-ad-client="' + CLIENT + '" data-ad-slot="' + AD_SLOTS.rail + '"></ins>';
+      d.innerHTML = '<ins class="adsbygoogle" style="display:inline-block;width:' + RAIL_W + 'px;height:' + RAIL_H + 'px" data-ad-client="' + CLIENT + '" data-ad-slot="' + AD_SLOTS.rail + '" data-tag-for-age-treatment="1" data-max-ad-content-rating="G"></ins>';
       document.body.appendChild(d);
       try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
     });

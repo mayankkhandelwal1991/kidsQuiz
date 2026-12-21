@@ -15,8 +15,8 @@ android {
         applicationId = "com.mk.kidsquiz"
         minSdk = 24
         targetSdk = 36
-        versionCode = 23
-        versionName = "1.0.21"
+        versionCode = 24
+        versionName = "1.0.22"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -32,8 +32,7 @@ android {
                 "proguard-rules.pro"
             )
             // Put the native libraries' symbol tables into the .aab so Play
-            // can read crash/ANR stack traces in native code (Unity Ads,
-            // androidx). Needs the NDK installed (SDK Manager -> SDK Tools).
+            // can read crash/ANR stack traces in native code (androidx). Needs the NDK installed (SDK Manager -> SDK Tools).
             ndk {
                 debugSymbolLevel = "SYMBOL_TABLE"
             }
@@ -64,16 +63,10 @@ dependencies {
 
     implementation("com.google.android.gms:play-services-ads:25.5.0")
 
-    // AdMob mediation adapters. Only ad networks on Google Play's Families
-    // Self-Certified Ads SDK list (this is a kids app). Each network is switched
-    // on/off and given its IDs in AdMob -> Mediation, not here: an adapter does
-    // nothing until a mediation group uses it. Check each new version in the
-    // Play SDK Index before updating.
-    implementation("com.google.ads.mediation:chartboost:9.14.1.0")   // Chartboost
-    implementation("com.google.ads.mediation:unity:4.21.0.0")        // Unity Ads
-    implementation("com.unity3d.ads:unity-ads:4.21.0")               //   (adapter doesn't include the SDK)
-    implementation("com.google.ads.mediation:vungle:7.8.0.0")        // Liftoff Monetize (Vungle)
-    implementation("com.google.ads.mediation:fyber:8.5.1.0")         // DT Exchange (Digital Turbine)
+    // No AdMob mediation adapters (removed in 1.0.22, Dec 2026). Google Play rejected
+    // the app under the Families policy for ad content above the app's rating. Our
+    // G rating limit and AdMob's category blocks only cover Google's own ads, not
+    // the ads of mediated networks (Chartboost, Unity, Liftoff, DT Exchange were here).
 
     // Google Sign-In (Credential Manager + Sign in with Google). Replaces the
     // deprecated play-services-auth GoogleSignIn API.

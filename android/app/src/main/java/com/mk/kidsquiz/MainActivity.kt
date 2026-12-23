@@ -434,28 +434,28 @@ class MainActivity : ComponentActivity() {
             if (isTesting)
                 testBannerAdId
             else
-                liveBannerAdId
+                AdIdConfig.id("banner", liveBannerAdId)   // Games/ads.json, else built in
 
     private val interstitialAdId
         get() =
             if (isTesting)
                 testInterstitialAdId
             else
-                liveInterstitialAdId
+                AdIdConfig.id("interstitial", liveInterstitialAdId)   // Games/ads.json, else built in
 
     private val rewardedAdId
         get() =
             if (isTesting)
                 testRewardedAdId
             else
-                liveRewardedAdId
+                AdIdConfig.id("rewarded", liveRewardedAdId)   // Games/ads.json, else built in
 
     private val rewardedInterstitialAdId
         get() =
             if (isTesting)
                 testRewardedInterstitialAdId
             else
-                liveRewardedInterstitialAdId
+                AdIdConfig.id("rewardedInterstitial", liveRewardedInterstitialAdId)   // Games/ads.json, else built in
 
     // ==================================================
     // NETWORK CHECK  (ADDED)
@@ -566,6 +566,8 @@ class MainActivity : ComponentActivity() {
         // Firebase Analytics doesn't collect it either.
         // ==================================================
         applyAdRequestConfig(AppConfig.testDevices(AppConfig.load(this)))
+        // Ad unit IDs from Games/ads.json (saved copy now, fresh copy in the background).
+        if (!isTesting) AdIdConfig.start(this)
         // AdMob test device ID of this phone: shown in Logcat (filter: KidsQuizAds)
         // and in the admin console (Ad networks -> Test devices).
         Log.i("KidsQuizAds", "AdMob test device ID: $testDeviceId  (add it in Admin -> App settings -> Ad networks -> Test devices)")

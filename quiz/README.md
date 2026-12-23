@@ -33,7 +33,7 @@ quiz/
 ```
 
 `class0.js` = LKG, `ukg.js` = UKG (registered as level -1), `class1.js` = Class 1, and so on up to Class 10.
-Only LKG, UKG and Class 1–5 are shown for now — change `VISIBLE_MAX_CLASS` in `quiz-shared.js` to show more.
+All classes LKG–Class 10 are shown (`VISIBLE_MAX_CLASS` in `quiz-shared.js`).
 
 ## To change the questions for a subject + class
 

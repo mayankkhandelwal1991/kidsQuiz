@@ -26,6 +26,11 @@ const CLASSES = [
   { lv: 3, slug: 'class-3', name: 'Class 3', age: '7–8', long: 'Class 3' },
   { lv: 4, slug: 'class-4', name: 'Class 4', age: '8–9', long: 'Class 4' },
   { lv: 5, slug: 'class-5', name: 'Class 5', age: '9–10', long: 'Class 5' },
+  { lv: 6, slug: 'class-6', name: 'Class 6', age: '10–11', long: 'Class 6' },
+  { lv: 7, slug: 'class-7', name: 'Class 7', age: '11–12', long: 'Class 7' },
+  { lv: 8, slug: 'class-8', name: 'Class 8', age: '12–13', long: 'Class 8' },
+  { lv: 9, slug: 'class-9', name: 'Class 9', age: '13–14', long: 'Class 9' },
+  { lv: 10, slug: 'class-10', name: 'Class 10', age: '14–15', long: 'Class 10' },
 ];
 // what is in each class's printable worksheets (tools/worksheets/content.py)
 const WS = { lkg: '9 A4 sheets: tracing, counting, letters, shapes, Hindi, My World, Science and Social Studies', ukg: '8 A4 sheets with answers: counting, numbers, English words, Hindi letters, My World, Science and Social Studies',
@@ -87,7 +92,7 @@ ${ADS}
 <header class="top"><nav class="crumb">${crumbs}</nav><h1>${esc(h1)}</h1><p>${sub}</p>
 <div class="cta"><a class="btn play" href="${PLAY('class-page')}">▶ Get the free app on Google Play</a><a class="btn web" href="../quiz-home.html">Play in the browser</a></div></header>
 <main>${body}</main>
-<footer><p>Kids Quiz is a free learning app for LKG, UKG and Class 1 to 5: syllabus practice, quizzes that read aloud, stories and rhymes, Olympiad papers and learning games. Child-safe, no chat, nothing to buy.
+<footer><p>Kids Quiz is a free learning app for LKG, UKG and Class 1 to 10: syllabus practice, quizzes that read aloud, stories and rhymes, Olympiad papers and learning games. Child-safe, no chat, nothing to buy.
 <a href="../privacy_policy.html">Privacy policy</a></p></footer>
 </body>
 </html>
@@ -106,7 +111,7 @@ for (const C of CLASSES) {
   let body = `<div class="card"><p>Free chapter-wise practice for <b>${esc(C.long)}</b> (age ${C.age}): ${esc(names.join(', '))}. Every chapter has an easy explanation, games and exercises in the Kids Quiz app — below are sample questions with answers for each chapter.</p>
 <p class="muted">Chapters follow the usual CBSE / NCERT ${esc(C.name)} topics. Questions are written in our own words.</p>
 <p><b>Subjects:</b> ${got.map((x) => `<a href="#${x.s.id}">${esc(SUBJ_EN[x.s.id] || x.s.t)}</a>`).join(' · ')}</p></div>`;
-  body += `<div class="card"><h2 style="margin-top:0">🖨️ Free ${esc(C.name)} worksheets to print</h2><p>${WS[C.slug]}.</p><a class="btn web" href="../worksheets/#${C.slug}">Get the free worksheets (PDF)</a></div>`;
+  if (WS[C.slug]) body += `<div class="card"><h2 style="margin-top:0">🖨️ Free ${esc(C.name)} worksheets to print</h2><p>${WS[C.slug]}.</p><a class="btn web" href="../worksheets/#${C.slug}">Get the free worksheets (PDF)</a></div>`;
   for (const { s, b } of got) {
     const nm = SUBJ_EN[s.id] || s.t, hi = s.lang === 'hi-IN';
     body += `<h2 id="${s.id}">${esc(C.name)} ${esc(nm)}${hi ? ' (' + esc(s.t) + ')' : ''}</h2><p class="muted">${b.ch.length} chapters</p>`;   // no book names: not linked to any publisher, and private
@@ -154,14 +159,14 @@ for (const C of CLASSES) {
       return `<div class="card"><h2 style="margin-top:0"><a href="${C.slug}.html">${esc(C.name)} syllabus</a></h2><p>Age ${C.age} · ${esc(subs.map((s) => SUBJ_EN[s.id] || s.t).join(', '))}</p></div>`;
     }).join('');
   const canon = BASE + 'class/';
-  fs.writeFileSync(path.join(ROOT, 'class', 'index.html'), page({ title: 'LKG, UKG and Class 1 to 5 Syllabus Practice with Answers | Kids Quiz', desc: 'Chapter-wise practice questions with answers for LKG, UKG and Class 1–5: Maths, English, Hindi, EVS and Computer. Free lessons, games and tests in the Kids Quiz app.',
-    canon, h1: 'Syllabus practice: LKG to Class 5', sub: 'Maths · English · Hindi · EVS · Computer', body, crumbs: `<a href="${SITE}/">Kids Quiz</a> › Syllabus by class` }));
+  fs.writeFileSync(path.join(ROOT, 'class', 'index.html'), page({ title: 'LKG, UKG and Class 1 to 10 Syllabus Practice with Answers | Kids Quiz', desc: 'Chapter-wise practice questions with answers for LKG, UKG and Class 1–10: Maths, English, Hindi, EVS, Science, Social Science and Computer. Free lessons, games and tests in the Kids Quiz app.',
+    canon, h1: 'Syllabus practice: LKG to Class 10', sub: 'Maths · English · Hindi · EVS · Science · Social Science · Computer', body, crumbs: `<a href="${SITE}/">Kids Quiz</a> › Syllabus by class` }));
   urls.unshift(canon);
 }
 
 // sitemap for the main site (https://mayankkhandelwal1991.github.io/sitemap.xml)
 const today = new Date().toISOString().slice(0, 10);
-const more = ['', 'kidsQuiz/worksheets/', 'kidsQuiz/quiz-home.html', 'kidsQuiz/stories/index.html', 'kidsQuiz/Olympiad/index.html', 'kidsQuiz/games/index.html', 'kidsQuiz/games/threed/block_island_3d.html', 'kidsQuiz/activities/create.html', 'kidsQuiz/activities/maths.html', 'kidsQuiz/privacy_policy.html'].map((p) => SITE + '/' + p);
+const more = ['', 'mayank-logic/', 'kidsQuiz/worksheets/', 'kidsQuiz/quiz-home.html', 'kidsQuiz/stories/index.html', 'kidsQuiz/Olympiad/index.html', 'kidsQuiz/games/index.html', 'kidsQuiz/games/threed/block_island_3d.html', 'kidsQuiz/activities/create.html', 'kidsQuiz/activities/maths.html', 'kidsQuiz/privacy_policy.html'].map((p) => SITE + '/' + p);
 const sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   [...more.slice(0, 1), ...urls, ...more.slice(1)].map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n';
 fs.writeFileSync(path.join(ROOT, 'tools', 'seo', 'sitemap.xml'), sm);

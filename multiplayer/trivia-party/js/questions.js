@@ -1,5 +1,5 @@
 /**
- * Kid-friendly trivia (LKG – Class 5). Shared by Trivia Battle and Trivia Party —
+ * Kid-friendly trivia (written for LKG – Class 5). Shared by Trivia Battle and Trivia Party —
  * both clients index into this same array, so keep the order stable once live.
  * { q, options[4], correct (index), category }
  */

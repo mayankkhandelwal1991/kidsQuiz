@@ -38,15 +38,10 @@
     loaded = true;
     window.adsbygoogle = window.adsbygoogle || [];
     window.adsbygoogle.requestNonPersonalizedAds = 1; // child audience: no personalised ads
-    // The page <head> already has the AdSense tag (needed for site verification): don't add it twice.
-    if (document.querySelector('script[src*="adsbygoogle.js"]')) return;
-    var s = document.createElement('script');
-    s.async = true;
-    s.crossOrigin = 'anonymous';
-    s.setAttribute('data-tag-for-age-treatment', '1');   // child
-    s.setAttribute('data-max-ad-content-rating', 'G');
-    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + CLIENT;
-    document.head.appendChild(s);
+    // AdSense runs only on pages whose <head> carries the tag (the reading pages: class/*).
+    // Game, menu and app screens have no tag on purpose: AdSense doesn't allow ads on
+    // screens without publisher content. Never add the tag from here.
+    if (!document.querySelector('script[src*="adsbygoogle.js"]')) enabled = false;
   }
 
   /** Put a responsive banner into `el` (only if a slot id is configured). */

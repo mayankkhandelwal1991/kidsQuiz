@@ -20,7 +20,7 @@ html[data-kqtheme="arcade"] {
   --th-line: rgba(255,255,255,.10); --th-hero: linear-gradient(135deg, #7c3aed, #ec4899 55%, #f59e0b);
   --th-head: 'Bungee';
   --stk-ink: #f5f3ff; --stk-butter: #22145e;
-  --stk-sky: #2563eb; --stk-coral: #e11d48; --stk-sun: #d97706; --stk-leaf: #059669; --stk-grape: #7c3aed; --stk-gum: #db2777; --stk-orange: #ea580c; --stk-teal: #0891b2;
+  --stk-sky: #2563eb; --stk-coral: #e11d48; --stk-sun: #c56c05; --stk-leaf: #059669; --stk-grape: #7c3aed; --stk-gum: #db2777; --stk-orange: #ea580c; --stk-teal: #0891b2;
   --stk-mint: #120b3a; --stk-ice: #120b3a; --stk-pink: #120b3a; --stk-lilac: #120b3a;
   --stk-line: 2px solid rgba(255,255,255,.10); --stk-line-s: 0 solid transparent; --stk-line-d: 2px dashed rgba(255,255,255,.25);
   --stk-shadow: 0 6px 0 rgba(0,0,0,.35), 0 12px 24px -8px rgba(124,58,237,.55);
@@ -46,11 +46,11 @@ html[data-kqtheme="ocean"] {
 /* ---------- 🍬 Candy Pop (light) ---------- */
 html[data-kqtheme="candy"] {
   --th-bg: radial-gradient(900px 500px at 0 0, #ffd1ea 0, transparent 60%), radial-gradient(900px 500px at 100% 0, #e0d4ff 0, transparent 60%), #fff4fb;
-  --th-panel: #ffffff; --th-panel2: #fff0f8; --th-on: #3b1d5c; --th-mute: #7c5c99; --th-acc: #ff4fa3; --th-acc-ink: #ffffff; --th-acc-sh: #d6337f;
+  --th-panel: #ffffff; --th-panel2: #fff0f8; --th-on: #3b1d5c; --th-mute: #7c5c99; --th-acc: #f2358f; --th-acc-ink: #ffffff; --th-acc-sh: #d6337f;
   --th-line: rgba(59,29,92,.10); --th-hero: linear-gradient(135deg, #ff7ac6, #a78bfa 55%, #60a5fa);
   --th-head: 'Chewy';
   --stk-ink: #3b1d5c; --stk-butter: #fff4fb;
-  --stk-sky: #6c9cff; --stk-coral: #ff5c8a; --stk-sun: #ffb52e; --stk-leaf: #2fcf8f; --stk-grape: #b06bff; --stk-gum: #ff5cc0; --stk-orange: #ff8c42; --stk-teal: #22c3c9;
+  --stk-sky: #538bff; --stk-coral: #ff4a7d; --stk-sun: #ffb52e; --stk-leaf: #25a371; --stk-grape: #b06bff; --stk-gum: #ff3bb3; --stk-orange: #f46000; --stk-teal: #1c9fa4;
   --stk-mint: #fff4fb; --stk-ice: #fff4fb; --stk-pink: #fff4fb; --stk-lilac: #fff4fb;
   --stk-shadow: 0 6px 0 rgba(214,51,127,.14), 0 12px 22px -8px rgba(176,107,255,.45);
   --stk-shadow-s: 0 4px 0 rgba(214,51,127,.12), 0 8px 16px -8px rgba(176,107,255,.4);
@@ -64,7 +64,7 @@ html[data-kqtheme="jungle"] {
   --th-line: rgba(31,59,26,.12); --th-hero: linear-gradient(135deg, #2e7d32, #43a047 50%, #f4b400);
   --th-head: 'Luckiest Guy';
   --stk-ink: #1f3b1a; --stk-butter: #f4fcef;
-  --stk-sky: #1e9fb0; --stk-coral: #e8553e; --stk-sun: #f4b400; --stk-leaf: #43a047; --stk-grape: #8e6cc7; --stk-gum: #e2609b; --stk-orange: #ef8a17; --stk-teal: #16a085;
+  --stk-sky: #1e9dae; --stk-coral: #e8553e; --stk-sun: #f4b400; --stk-leaf: #43a047; --stk-grape: #8e6cc7; --stk-gum: #e2609b; --stk-orange: #d4780f; --stk-teal: #16a085;
   --stk-mint: #eefbe6; --stk-ice: #eefbe6; --stk-pink: #eefbe6; --stk-lilac: #eefbe6;
   --stk-line: 0 solid transparent; --stk-line-s: 0 solid transparent; --stk-line-d: 2px dashed #a9d79b;
   --stk-shadow: 0 6px 0 rgba(46,125,50,.18), 0 12px 22px -8px rgba(31,59,26,.35);
@@ -79,7 +79,7 @@ html[data-kqtheme="comic"] {
   --th-line: #111111; --th-hero: linear-gradient(135deg, #ff3b3b, #ff8a00 50%, #ffd400);
   --th-head: 'Bangers';
   --stk-ink: #111111; --stk-butter: #fffbea;
-  --stk-sky: #2f80ff; --stk-coral: #ff3b3b; --stk-sun: #ffd400; --stk-leaf: #22c55e; --stk-grape: #9b51e0; --stk-gum: #ff4fa3; --stk-orange: #ff8a00; --stk-teal: #00bfa6;
+  --stk-sky: #2f80ff; --stk-coral: #ff3b3b; --stk-sun: #ffd400; --stk-leaf: #1ca44e; --stk-grape: #9b51e0; --stk-gum: #ff429c; --stk-orange: #d97500; --stk-teal: #00a08b;
   --stk-mint: #fff6d6; --stk-ice: #fff6d6; --stk-pink: #fff6d6; --stk-lilac: #fff6d6;
   --stk-line: 3px solid #111; --stk-line-s: 2px solid #111; --stk-line-d: 3px dashed #111;
   --stk-shadow: 5px 5px 0 #111; --stk-shadow-s: 3px 3px 0 #111; --stk-shadow-p: 1px 1px 0 #111;

@@ -263,6 +263,7 @@
 
   /* more ways to answer (LKG – Class 2): yes/no, keypad, spell, draw-line match, order */
   .show .cand { display: inline-grid; place-items: center; min-width: 96px; min-height: 96px; padding: 8px 14px; border-radius: 22px; background: #fff; border: 4px dashed var(--accent); font-size: 30px; font-weight: 800; color: var(--ink); animation: popIn .4s both; }
+  .show .cand.long { font-size: 20px; max-width: 92%; }
   .show .ynq { flex-basis: 100%; text-align: center; font-weight: 800; font-size: 20px; color: var(--ink); }
   .show .yarr { font-size: 30px; }
   .vtip { text-align: center; font-weight: 800; font-size: 17px; color: var(--ink); opacity: .8; margin: 0 0 8px; }
@@ -283,6 +284,8 @@
   .tile.no { background: #ffe4e6; animation: shake .45s; }
   .sslots.ok .sslot { border-color: #22c55e; background: #dcfce7; } .sslots.bad .sslot { border-color: #f43f5e; background: #ffe4e6; animation: shake .45s; }
   .mline { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: 60px; row-gap: 14px; touch-action: none; -webkit-user-select: none; user-select: none; margin-bottom: 10px; }
+  .mline.sr { grid-template-columns: 1.35fr 1fr; column-gap: 44px; }
+  .mline.sr .mi { font-size: 15px; font-weight: 700; min-height: 70px; text-align: left; padding: 8px 10px; }
   .mline svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
   .mline line { stroke-linecap: round; stroke-width: 7; }
   .mline line.drawn { stroke-dasharray: 500; stroke-dashoffset: 500; animation: mdraw .45s ease-out forwards; }
@@ -495,24 +498,27 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     return vary(out, +level, r, extra, cat);
   }
 
-  /* ---------------- more ways to answer (LKG – Class 2) ----------------
+  /* ---------------- more ways to answer (every class) ----------------
      A paper keeps its questions, but a few of them are asked in another way:
        yes / no  the question with one answer shown: "Is it this one?"      (every kind of question)
        type      type the number on a keypad                               (Class 1–2, number answers)
        spell     make the word from letter tiles                           (Class 1–2, one-word answers)
        match     draw lines: question to answer, or picture to its shadow  (needs 3 short pairs)
        order     tap the numbers from smallest to biggest                  (number options)
+     Class 3–10 get the grown-up versions: "True or false?", match 3 questions to their
+     answers, spell the answer from letter tiles (with decoys) or type the number.
      Seeded with the paper, so "Paper 3" stays the same for every child (and for a teacher's test). */
-  const VARY_MAX_LEVEL = 2;
   const PAIRC = [['#8b5cf6', '#ede9fe'], ['#0ea5e9', '#e0f2fe'], ['#65a30d', '#ecfccb'], ['#ec4899', '#fce7f3']];
   const plainT = (s) => String(s == null ? '' : s).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
   const rightOf = (q) => (q.options || []).find((o) => String(o.id) === String(q.answer));
   // these only make sense with their choices on the screen: never "spell" or "match"
   const needsChoices = (q) => /\b(of these|correct spelling|spelt|spelled|correctly)\b|^which (is|animal|one)\b/i.test(plainT(q.prompt));
+  // Class 3+: "Which word / which of / name a …" questions have many right answers once the choices are hidden
+  const openQ = (q) => /^(which|name|give|find|choose|pick|select)\b|\b(an? example|odd one|not|except|incorrect|wrong|false)\b|[_…]{2,}|\.\.\./i.test(plainT(q.prompt));
   const isTextQ = (q) => q.type === 'pick' && q.options && q.options.length >= 2 && q.options.every((o) => o.text != null && !o.pic);
   function vary(qs, level, r, extra, cat) {
-    if (level > VARY_MAX_LEVEL || qs.length < 5) return qs;
-    const pre = isPre(level), out = qs.slice(), used = {}, pool = (extra || []).slice();
+    if (qs.length < 5) return qs;
+    const pre = isPre(level), sr = level >= 3, hi = cat === 'hindi', out = qs.slice(), used = {}, pool = (extra || []).slice();
     const pickI = (n) => Math.floor(r() * n);
     const B = {
       yesno(q) {
@@ -521,9 +527,12 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
         if (q.options.some((o) => o.scale || o.group) || (q.cue && /^(tall|big|small|more|less|biggest|odd)$/.test(q.cue.kind))) return null;   // only makes sense side by side
         const others = q.options.filter((o) => o !== right), yes = r() < 0.5, shown = yes ? right : others[pickI(others.length)];
         const nm = (o) => plainT(o.say || o.text || '');
-        const yn = pre ? [{ id: 'yes', pic: '👍', say: 'Yes' }, { id: 'no', pic: '👎', say: 'No' }] : [{ id: 'yes', text: '👍 Yes', say: 'Yes' }, { id: 'no', text: '👎 No', say: 'No' }];
+        if (sr && nm(shown).length > 40) return null;   // a long answer reads badly as one statement
+        const yn = pre ? [{ id: 'yes', pic: '👍', say: 'Yes' }, { id: 'no', pic: '👎', say: 'No' }]
+          : sr ? (hi ? [{ id: 'yes', text: '✅ सही', say: 'सही' }, { id: 'no', text: '❌ गलत', say: 'गलत' }] : [{ id: 'yes', text: '✅ True', say: 'True' }, { id: 'no', text: '❌ False', say: 'False' }])
+          : [{ id: 'yes', text: '👍 Yes', say: 'Yes' }, { id: 'no', text: '👎 No', say: 'No' }];
         return Object.assign({}, q, { vary: 'yesno', options: yn, answer: yes ? 'yes' : 'no', cols: 2, big: false,
-          show: { base: q.show || null, cand: shown, big: q.big, ask: pre ? '' : 'Is this the right answer?' },
+          show: { base: q.show || null, cand: shown, big: q.big, ask: pre ? '' : sr ? (hi ? 'यह उत्तर सही है या गलत?' : 'Is this answer true or false?') : 'Is this the right answer?' },
           say: (q.say || q.prompt) + (nm(shown) ? '. Is it ' + nm(shown) + '?' : '. Is it this one?'),
           rv: nm(shown) ? plainT(q.prompt) + ' — is it ' + nm(shown) + '?' : null,
           okMsg: yes ? null : (nm(right) ? 'Yes! It’s ' + nm(right) + '!' : null),
@@ -534,11 +543,11 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
         return { type: 'type', vary: 'type', prompt: q.prompt, say: q.say, show: q.show, cue: q.cue, size: q.size, answer: String(q.answer), options: [{ id: String(q.answer), text: String(q.answer) }] };
       },
       spell(q) {
-        if (pre || !isTextQ(q) || needsChoices(q)) return null;
+        if (pre || !isTextQ(q) || needsChoices(q) || (sr && openQ(q))) return null;
         const a = String(q.answer);
-        if (!/^[A-Za-z]{3,8}$/.test(a) || plainT(q.prompt).toLowerCase().indexOf(a.toLowerCase()) >= 0) return null;
+        if (!(sr ? /^[A-Za-z]{4,10}$/ : /^[A-Za-z]{3,8}$/).test(a) || plainT(q.prompt).toLowerCase().indexOf(a.toLowerCase()) >= 0) return null;
         const A = a.toUpperCase(), tiles = A.split('');
-        if (level >= 2) { const ab = 'ABCDEFGHIJKLMNOPRSTUWY'.split('').filter((c) => A.indexOf(c) < 0); for (let k = 0; k < 2; k++) tiles.push(ab[pickI(ab.length)]); }
+        if (level >= 2) { const ab = 'ABCDEFGHIJKLMNOPRSTUWY'.split('').filter((c) => A.indexOf(c) < 0); for (let k = 0; k < (sr ? 3 : 2); k++) tiles.push(ab[pickI(ab.length)]); }
         for (let i = tiles.length - 1; i > 0; i--) { const j = pickI(i + 1); [tiles[i], tiles[j]] = [tiles[j], tiles[i]]; }
         if (tiles.join('').indexOf(A) === 0 && tiles.length === A.length) tiles.push(tiles.shift());   // never already spelt
         return { type: 'spell', vary: 'spell', prompt: q.prompt, say: q.say + '. Spell the answer.', show: q.show, answer: A, tiles, options: [{ id: A, text: a }] };
@@ -561,16 +570,16 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
             pairs: pics.map((p) => ({ l: { pic: p }, r: { pic: p, shadow: 1 } })), answer: 'all', options: [{ id: 'all', text: 'All matched' }] };
         }
         // Class 1–2: short question to its answer (this one + 2 more)
-        const ok = (x) => isTextQ(x) && !needsChoices(x) && !x.vary && !x.listen && !x.show && plainT(x.prompt).length <= 42 && String(rightOf(x) ? rightOf(x).text : '').length <= 18;
+        const ok = (x) => isTextQ(x) && !needsChoices(x) && !(sr && openQ(x)) && !x.vary && !x.listen && !x.show && plainT(x.prompt).length <= (sr ? 64 : 42) && String(rightOf(x) ? rightOf(x).text : '').length <= (sr ? 24 : 18);
         if (pre || !ok(q)) return null;
         const ans = (x) => String(rightOf(x).text), got = [q];
         for (let i = 0; i < pool.length && got.length < 3; i++) if (ok(pool[i]) && got.every((g) => ans(g) !== ans(pool[i]) && g.prompt !== pool[i].prompt)) got.push(pool.splice(i--, 1)[0]);
         if (got.length < 3) return null;
-        return { type: 'match', vary: 'match', prompt: 'Match each question to its answer', say: 'Draw a line from each question to its answer.',
+        return { type: 'match', vary: 'match', sr, prompt: 'Match each question to its answer', say: 'Draw a line from each question to its answer.',
           pairs: got.map((x) => ({ l: { text: plainT(x.prompt) }, r: { text: ans(x) } })), answer: 'all', options: [{ id: 'all', text: 'All matched' }] };
       },
     };
-    const want = pre ? 3 : 4, idx = out.map((_, i) => i).filter((i) => i > 0);   // the first question stays the usual kind
+    const want = pre ? 3 : sr ? 3 : 4, idx = out.map((_, i) => i).filter((i) => i > 0);   // the first question stays the usual kind
     for (let i = idx.length - 1; i > 0; i--) { const j = pickI(i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
     let made = 0;
     const kinds = ['match', 'order', 'spell', 'type', 'yesno'];
@@ -811,7 +820,7 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
   }
   function showHtml(s) {
     if (!s) return '';
-    if (s.cand) return (s.ask ? '<div class="ynq">🤔 ' + esc(s.ask) + '</div>' : '') + (s.base ? showHtml(s.base) + '<span class="yarr">' + img('➡️', 34) + '</span>' : '') + '<span class="cand">' + optHtml(s.cand, { big: s.big }) + '</span>';
+    if (s.cand) return (s.ask ? '<div class="ynq">🤔 ' + esc(s.ask) + '</div>' : '') + (s.base ? showHtml(s.base) + '<span class="yarr">' + img('➡️', 34) + '</span>' : '') + '<span class="cand' + (String(s.cand.text || '').length > 14 ? ' long' : '') + '">' + optHtml(s.cand, { big: s.big }) + '</span>';
     if (s.pic) return img(s.pic, 120);
     if (s.text) return '<span class="huge">' + esc(s.text) + '</span>';
     if (s.shape) return shapeSvg(s.shape, s.color, 130);
@@ -909,7 +918,7 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
       const mix = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
       let RR = mix(R); while (RR.every((x, k) => x.i === L[k].i)) RR = mix(R);   // never already lined up
       const cell = (x, s) => '<button class="mi" data-s="' + s + '" data-i="' + x.i + '">' + (x.v.pic ? '<span class="' + (x.v.shadow ? 'shadow' : '') + '">' + img(x.v.pic, pre ? 66 : 56) + '</span>' : esc(x.v.text)) + '</button>';
-      h += '<div class="vtip">✏️ Draw a line to its partner</div><div class="mline" id="ml"><svg></svg>';
+      h += '<div class="vtip">✏️ Draw a line to its partner</div><div class="mline' + (q.sr ? ' sr' : '') + '" id="ml"><svg></svg>';
       for (let i = 0; i < L.length; i++) h += cell(L[i], 'l') + cell(RR[i], 'r');
       h += '</div>';
     } else {

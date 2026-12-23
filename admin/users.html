@@ -641,12 +641,12 @@
       series: [{ name: 'Visits', color: '--s-one', values: D.hours }] };
     const cTime = { xName, title: 'Time in app ' + per, sub: 'Doing activities + home and menus = time in app', labels: lab, full, fmt: (v) => fmtDur(v),
       series: [{ name: 'Doing activities', color: '--s-multi', values: D.days.map((d) => Math.min(d.play, d.secs)) }, { name: 'Home and menus', color: '--s-quiz', values: D.days.map((d) => Math.max(0, d.secs - d.play)) }] };
+    const hbars = (rows, max, color) => rows.map((r) => '<div class="hbar" title="' + esc(r.tip || '') + '"><span class="lab">' + r.label + '</span>' +
+      '<span><span class="tr" style="display:block;width:' + Math.max(1, r.v / max * 100) + '%;background:var(' + (r.color || color || '--s-one') + ')"></span></span><span class="v">' + (r.vt || r.v) + '</span></div>').join('');
     const secRowsD = secRows(D.secT, D.secs, D.doing);
     const timeCard = '<div class="chart"><h3>Time by section</h3><div class="sub">Time in app ' + esc(rangeTxt) + ': ' + fmtDur(D.secs) + ' · doing activities ' + fmtDur(D.doing) + '</div>' +
       (secRowsD.length ? hbars(secRowsD.map(([l, v]) => ({ label: esc(l), v, vt: fmtDur(v) })), Math.max(1, ...secRowsD.map((r) => r[1])), '--s-multi') : '<p class="muted">No time in this range yet.</p>') + '</div>';
 
-    const hbars = (rows, max, color) => rows.map((r) => '<div class="hbar" title="' + esc(r.tip || '') + '"><span class="lab">' + r.label + '</span>' +
-      '<span><span class="tr" style="display:block;width:' + Math.max(1, r.v / max * 100) + '%;background:var(' + (r.color || color || '--s-one') + ')"></span></span><span class="v">' + (r.vt || r.v) + '</span></div>').join('');
     const catName = Object.fromEntries(SEC);
     const topCard = '<div class="chart' + (D.byHour ? ' wide' : '') + '"><h3>Most played</h3><div class="sub">Top ' + D.top.length + ', ' + rangeTxt + '</div>' +
       '<div class="legend">' + SEC.map(([c, nme]) => '<span><i style="background:var(--s-' + c + ')"></i>' + nme + '</span>').join('') + '</div>' +

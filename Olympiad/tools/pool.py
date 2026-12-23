@@ -3,6 +3,8 @@
 Papers are packed from the pool, so no question appears twice in a subject.
 
   python3 Olympiad/tools/pool.py extract   # current papers -> tools/pool/classN/subject.json (once)
+  python3 Olympiad/tools/pool.py check new.txt   # look for repeats / mistakes, change nothing
+  python3 Olympiad/tools/pool.py add new.txt     # put new questions into the pools
   python3 Olympiad/tools/pool.py build     # pools -> data/classN/subject/{questions,answers}/paperK.json
 
 Each paper keeps the section plan of the subject (e.g. Science: Logical Reasoning 10, Science 35,
@@ -93,5 +95,53 @@ def build(only=None):
         out.append(f'{cls:8} {subj:14} papers {N}  questions {used:4}  waiting in pool {total - used}')
     print('\n'.join(out))
 
+def words(t): return set(re.findall(r"[a-z0-9]+", str(t).lower()))
+
+def add(path, write=False):
+    """Add new questions from a text file. One per line:
+         class6|science|Science|Question?|right answer|wrong 1|wrong 2|wrong 3
+       A reading passage starts a group:  @passage class6|english|Passage text (use \\n for a new line)
+       and the Reading lines after it belong to that passage. Lines starting with # are notes.
+       Skips (and lists) any question already in the pool, or nearly the same with the same answer."""
+    pools = {}; added = 0; skipped = []; group = None
+    def pool(c, sj):
+        k = (c, sj)
+        if k not in pools: pools[k] = json.load(open(f'{POOL}/{c}/{sj}.json', encoding='utf8'))
+        return pools[k]
+    for ln, line in enumerate(open(path, encoding='utf8'), 1):
+        line = line.rstrip('\n')
+        if not line.strip() or line.startswith('#'): continue
+        if line.startswith('@passage '):
+            c, sj, text = line[9:].split('|', 2); S = pool(c, sj)
+            marks = next(p['marks'] for p in S['plan'] if p['section'] == 'Reading')
+            group = {'section': 'Reading', 'marks': marks, 'group': [], 'passage': text.replace('\\n', '\n')}
+            S['items'].append(group); continue
+        f = [x.strip() for x in line.split('|')]
+        if len(f) != 8 or len(set(map(str.lower, f[4:]))) != 4: raise SystemExit(f'{path}:{ln}: need 8 fields with 4 different options: {line[:80]}')
+        c, sj, sec, q, a = f[:5]; S = pool(c, sj)
+        plan = {p['section']: p['marks'] for p in S['plan']}
+        if sec not in plan: raise SystemExit(f'{path}:{ln}: section {sec!r} not in {list(plan)}')
+        it = {'section': sec, 'marks': plan[sec], 'question': q, 'options': f[4:], 'answer': a}
+        W = words(q) | words(a); dup = None
+        for x in S['items']:
+            for o in x.get('group', [x]):
+                if (norm(o['question']) == norm(q) and (norm(o['answer']) == norm(a) or len({norm(v) for v in o['options']} & {norm(v) for v in f[4:]}) >= 2)) or (norm(o['answer']) == norm(a) and len(W & (words(o['question']) | words(o['answer']))) / max(1, len(W | words(o['question']) | words(o['answer']))) > 0.75):
+                    dup = o['question']; break
+            if dup: break
+        if dup: skipped.append(f'{ln}: {q[:60]}  ~  {dup[:60]}'); continue
+        if sec == 'Reading':
+            if group is None or group['section'] != 'Reading': raise SystemExit(f'{path}:{ln}: Reading question without @passage')
+            if not group['group']: it['question'] = 'Read the passage: ' + group.pop('passage') + '\n\n' + q
+            group['group'].append(it)
+        else:
+            group = None; S['items'].append(it)
+        added += 1
+    for g in [x for S in pools.values() for x in S['items'] if 'passage' in x]: raise SystemExit('a passage has no questions')
+    print(f'{path}: {added} new, {len(skipped)} skipped as repeats')
+    for s_ in skipped: print('   skip', s_)
+    if write:
+        for (c, sj), S in pools.items(): json.dump(S, open(f'{POOL}/{c}/{sj}.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+
 if __name__ == '__main__':
-    {'extract': extract, 'build': lambda: build(sys.argv[2:] or None)}[sys.argv[1]]()
+    {'extract': extract, 'build': lambda: build(sys.argv[2:] or None),
+     'check': lambda: [add(f) for f in sys.argv[2:]], 'add': lambda: [add(f, True) for f in sys.argv[2:]]}[sys.argv[1]]()

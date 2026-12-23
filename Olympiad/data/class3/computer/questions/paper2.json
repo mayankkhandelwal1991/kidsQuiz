@@ -1,19 +1,20 @@
 {
   "class": 3,
-  "subject": "Computer Science",
-  "paper": 2,
-  "title": "Class 3 Computer Science — Paper 2",
+  "subject": "Computer",
   "durationMinutes": 25,
-  "totalMarks": 25,
   "patternNote": "Olympiad-style practice for Class 3, built from NCERT-level content: 15 × 1 mark + 5 Achievers × 2 marks. Not an official exam paper.",
   "yearStyle": "2023-2025",
+  "paper": 2,
+  "title": "Class 3 Computer — Paper 2",
+  "totalQuestions": 20,
+  "totalMarks": 25,
   "questions": [
     {
       "id": 1,
       "question": "Which key is pressed to type capital letters all the time?",
       "options": [
-        "Enter",
         "Space bar",
+        "Enter",
         "Caps Lock",
         "Delete"
       ],
@@ -24,10 +25,10 @@
       "id": 2,
       "question": "The longest key on the keyboard is the…",
       "options": [
+        "Delete key",
         "Shift key",
         "Space bar",
-        "Enter key",
-        "Delete key"
+        "Enter key"
       ],
       "section": "Computers",
       "marks": 1
@@ -37,9 +38,9 @@
       "question": "We hear sounds from a computer through…",
       "options": [
         "Keyboard",
-        "Monitor",
+        "Mouse",
         "Speakers",
-        "Mouse"
+        "Monitor"
       ],
       "section": "Computers",
       "marks": 1
@@ -48,8 +49,8 @@
       "id": 4,
       "question": "The part of the computer that looks like a TV is the…",
       "options": [
-        "Monitor",
         "Mouse",
+        "Monitor",
         "Printer",
         "Keyboard"
       ],
@@ -60,10 +61,10 @@
       "id": 5,
       "question": "A laptop is a…",
       "options": [
-        "Big TV",
-        "Printer",
         "Toy car",
-        "Computer we can carry"
+        "Computer we can carry",
+        "Big TV",
+        "Printer"
       ],
       "section": "Computers",
       "marks": 1
@@ -72,9 +73,9 @@
       "id": 6,
       "question": "Which key removes the letter on the left of the cursor?",
       "options": [
-        "Enter",
-        "Tab",
         "Shift",
+        "Tab",
+        "Enter",
         "Backspace"
       ],
       "section": "Computers",
@@ -84,9 +85,9 @@
       "id": 7,
       "question": "In Paint, which tool rubs out mistakes?",
       "options": [
-        "Fill",
-        "Brush",
         "Line",
+        "Brush",
+        "Fill",
         "Eraser"
       ],
       "section": "Computers",
@@ -96,10 +97,10 @@
       "id": 8,
       "question": "Which key adds a space between words?",
       "options": [
+        "Space bar",
         "Shift",
         "Esc",
-        "Enter",
-        "Space bar"
+        "Enter"
       ],
       "section": "Computers",
       "marks": 1
@@ -108,10 +109,10 @@
       "id": 9,
       "question": "In Paint, which tool fills a shape with colour?",
       "options": [
-        "Pencil",
         "Eraser",
-        "Fill with colour (bucket)",
-        "Text"
+        "Pencil",
+        "Text",
+        "Fill with colour (bucket)"
       ],
       "section": "Computers",
       "marks": 1
@@ -120,10 +121,10 @@
       "id": 10,
       "question": "The ‘brain’ of the computer is the…",
       "options": [
-        "Monitor",
+        "CPU",
         "Mouse",
-        "Speaker",
-        "CPU"
+        "Monitor",
+        "Speaker"
       ],
       "section": "Computers",
       "marks": 1
@@ -132,10 +133,10 @@
       "id": 11,
       "question": "The screen of a phone that we touch is a…",
       "options": [
-        "Keyboard",
-        "Touchscreen",
         "Speaker",
-        "Mouse"
+        "Touchscreen",
+        "Mouse",
+        "Keyboard"
       ],
       "section": "Computers",
       "marks": 1
@@ -144,10 +145,10 @@
       "id": 12,
       "question": "We move the pointer on the screen with the…",
       "options": [
-        "Monitor",
         "Mouse",
-        "Speaker",
-        "Printer"
+        "Printer",
+        "Monitor",
+        "Speaker"
       ],
       "section": "Computers",
       "marks": 1
@@ -157,8 +158,8 @@
       "question": "The blinking line where we type is called the…",
       "options": [
         "Window",
-        "Cursor",
         "Mouse",
+        "Cursor",
         "Icon"
       ],
       "section": "Computers",
@@ -168,8 +169,8 @@
       "id": 14,
       "question": "Which key is used to go to the next line?",
       "options": [
-        "Enter",
         "Caps Lock",
+        "Enter",
         "Shift",
         "Space bar"
       ],
@@ -180,10 +181,10 @@
       "id": 15,
       "question": "A computer is a…",
       "options": [
-        "Plant",
-        "Animal",
         "Toy only",
-        "Machine"
+        "Animal",
+        "Machine",
+        "Plant"
       ],
       "section": "Computers",
       "marks": 1
@@ -192,10 +193,10 @@
       "id": 16,
       "question": "A computer virus is a…",
       "options": [
-        "Mouse",
+        "Cable",
         "Germ that makes us sick",
-        "Harmful program",
-        "Cable"
+        "Mouse",
+        "Harmful program"
       ],
       "section": "Achievers Section",
       "marks": 2
@@ -204,10 +205,10 @@
       "id": 17,
       "question": "To remove a file we don’t need, we ___ it.",
       "options": [
-        "Save",
-        "Copy",
+        "Delete",
         "Print",
-        "Delete"
+        "Copy",
+        "Save"
       ],
       "section": "Achievers Section",
       "marks": 2
@@ -216,9 +217,9 @@
       "id": 18,
       "question": "Which shape tool in Paint draws a circle?",
       "options": [
+        "Line tool",
         "Eraser",
         "Oval / ellipse tool",
-        "Line tool",
         "Text tool"
       ],
       "section": "Achievers Section",
@@ -228,9 +229,9 @@
       "id": 19,
       "question": "A microphone is used to…",
       "options": [
-        "Show pictures",
         "Draw",
         "Record sound",
+        "Show pictures",
         "Print"
       ],
       "section": "Achievers Section",
@@ -240,10 +241,10 @@
       "id": 20,
       "question": "Ctrl + S is used to…",
       "options": [
-        "Save",
-        "Select all",
+        "Search",
         "Shut down",
-        "Search"
+        "Select all",
+        "Save"
       ],
       "section": "Achievers Section",
       "marks": 2

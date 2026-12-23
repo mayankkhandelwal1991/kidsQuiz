@@ -1,20 +1,22 @@
 {
   "class": 9,
   "subject": "Computer",
-  "paper": 2,
-  "totalQuestions": 50,
-  "totalMarks": 60,
   "patternNote": "ICSO pattern: Logical Reasoning 10×1 + Computers and IT 35×1 + Achievers Section 5×3 = 50 questions, 60 marks (SOF 2023–2025 style, original practice).",
   "yearStyle": "2023-2025",
+  "durationMinutes": 30,
+  "paper": 2,
+  "title": "Class 9 Computer — Paper 2",
+  "totalQuestions": 50,
+  "totalMarks": 60,
   "questions": [
     {
       "id": 1,
       "question": "Select the best answer: Find missing: 5, 10, 20, 40, ?",
       "options": [
-        "70",
-        "60",
         "80",
-        "50"
+        "60",
+        "50",
+        "70"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -36,93 +38,93 @@
       "question": "Identify the correct statement: How many 2-digit numbers use only digits 1 and 0?",
       "options": [
         "4",
+        "3",
         "2",
-        "1",
-        "3"
+        "1"
       ],
       "section": "Logical Reasoning",
       "marks": 1
     },
     {
       "id": 4,
-      "question": "If all codes are programs and some programs are games, then:",
-      "options": [
-        "All games are codes",
-        "All codes are games",
-        "Some codes may be games (uncertain)",
-        "No program is a code"
-      ],
-      "section": "Logical Reasoning",
-      "marks": 1
-    },
-    {
-      "id": 5,
       "question": "Choose the correct option: Binary pattern: 1, 10, 11, 100, ?",
       "options": [
+        "111",
         "1000",
         "110",
-        "111",
         "101"
       ],
       "section": "Logical Reasoning",
       "marks": 1
     },
     {
-      "id": 6,
+      "id": 5,
       "question": "Select the best answer: Odd one: AND, OR, NOT, CPU (logic gates group)",
       "options": [
-        "OR",
-        "NOT",
+        "AND",
         "CPU (logic gates group)",
-        "AND"
+        "OR",
+        "NOT"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 6,
+      "question": "Pick the right choice: Directions: Facing north, turn right, then right. You face:",
+      "options": [
+        "South",
+        "West",
+        "North",
+        "East"
       ],
       "section": "Logical Reasoning",
       "marks": 1
     },
     {
       "id": 7,
-      "question": "Pick the right choice: Directions: Facing north, turn right, then right. You face:",
+      "question": "Identify the correct statement: Complete: www stands for:",
       "options": [
-        "South",
-        "North",
-        "East",
-        "West"
+        "World Web Wide",
+        "World Wide Web",
+        "Wide World Web",
+        "Web World Wide"
       ],
       "section": "Logical Reasoning",
       "marks": 1
     },
     {
       "id": 8,
-      "question": "Identify the correct statement: Complete: www stands for:",
+      "question": "Odd one out: Keyboard, Mouse, Monitor, MS Word",
       "options": [
-        "Web World Wide",
-        "Wide World Web",
-        "World Web Wide",
-        "World Wide Web"
+        "Monitor",
+        "Keyboard",
+        "MS Word",
+        "Mouse"
       ],
       "section": "Logical Reasoning",
       "marks": 1
     },
     {
       "id": 9,
-      "question": "Odd one out: Keyboard, Mouse, Monitor, MS Word",
+      "question": "Choose the correct option: Series: 1, 2, 4, 8, 16, ?",
       "options": [
-        "MS Word",
-        "Mouse",
-        "Monitor",
-        "Keyboard"
+        "32",
+        "20",
+        "18",
+        "24"
       ],
       "section": "Logical Reasoning",
       "marks": 1
     },
     {
       "id": 10,
-      "question": "Choose the correct option: Series: 1, 2, 4, 8, 16, ?",
+      "question": "Pick the right choice: How many 2-digit numbers use only digits 1 and 0?",
       "options": [
-        "32",
-        "24",
-        "20",
-        "18"
+        "4",
+        "3",
+        "2",
+        "1"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -131,10 +133,10 @@
       "id": 11,
       "question": "Select the best answer: HTTP is a:",
       "options": [
-        "Antivirus brand only",
         "Type of printer",
-        "Protocol for web communication",
-        "Hardware chip"
+        "Antivirus brand only",
+        "Hardware chip",
+        "Protocol for web communication"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -143,10 +145,10 @@
       "id": 12,
       "question": "Pick the right choice: Phishing is a type of:",
       "options": [
+        "Disk defragmentation",
         "Printer error",
-        "Cyber attack / social engineering",
         "Hardware upgrade",
-        "Disk defragmentation"
+        "Cyber attack / social engineering"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -155,28 +157,16 @@
       "id": 13,
       "question": "Identify the correct statement: Cloud computing provides:",
       "options": [
-        "On-demand computing resources over the internet",
+        "Only CRT monitors",
         "Only local floppy disks",
         "Only typewriters",
-        "Only CRT monitors"
+        "On-demand computing resources over the internet"
       ],
       "section": "Computers and IT",
       "marks": 1
     },
     {
       "id": 14,
-      "question": "In Excel, the formula to add A1 and B1 is:",
-      "options": [
-        "ADD(A1B1)",
-        "=A1+B1",
-        "Sum A1 and B1 text",
-        "A1+B1 without ="
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 15,
       "question": "Choose the correct option: A primary key in a database:",
       "options": [
         "Is only a password",
@@ -188,8 +178,332 @@
       "marks": 1
     },
     {
-      "id": 16,
+      "id": 15,
       "question": "Select the best answer: An algorithm is:",
+      "options": [
+        "A type of virus only",
+        "A hardware port",
+        "A monitor brand",
+        "A step-by-step problem-solving procedure"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 16,
+      "question": "Pick the right choice: Binary number 1010 in decimal is:",
+      "options": [
+        "12",
+        "10",
+        "5",
+        "8"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 17,
+      "question": "Identify the correct statement: Which is system software?",
+      "options": [
+        "Photoshop only as OS",
+        "Operating system",
+        "Tally only as OS",
+        "MS Word only as system"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 18,
+      "question": "Choose the correct option: IoT stands for:",
+      "options": [
+        "Inline of Tools",
+        "Internet of Things",
+        "Input of Text",
+        "Image of Table"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 19,
+      "question": "Select the best answer: LAN covers a:",
+      "options": [
+        "Entire planet only",
+        "Only undersea cables exclusive",
+        "Only satellites exclusive",
+        "Local area (small geographic)"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 20,
+      "question": "Pick the right choice: In PPT, a slide transition is:",
+      "options": [
+        "A network cable",
+        "A virus",
+        "A database key",
+        "Effect when moving between slides"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 21,
+      "question": "Identify the correct statement: Malware is:",
+      "options": [
+        "A printer paper size",
+        "Malicious software",
+        "A coding language for babies only",
+        "A type of monitor"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 22,
+      "question": "Choose the correct option: SSD compared to HDD generally offers:",
+      "options": [
+        "No storage",
+        "Only slower always",
+        "Only optical discs",
+        "Faster access speeds"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 23,
+      "question": "Select the best answer: Python is a:",
+      "options": [
+        "Type of RAM",
+        "Printer model",
+        "Only a snake in hardware",
+        "High-level programming language"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 24,
+      "question": "Pick the right choice: HTTPS indicates:",
+      "options": [
+        "Offline mode only",
+        "Secure HTTP connection",
+        "Only FTP",
+        "Broken network only"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 25,
+      "question": "Identify the correct statement: Booting is the process of:",
+      "options": [
+        "Shutting printer ink",
+        "Only defragmenting forever",
+        "Only uninstalling",
+        "Starting the computer / loading OS"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 26,
+      "question": "Choose the correct option: RAM is a type of:",
+      "options": [
+        "Input device only",
+        "Permanent storage only",
+        "Volatile memory",
+        "Output device"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 27,
+      "question": "Select the best answer: The brain of the computer is the:",
+      "options": [
+        "Keyboard",
+        "UPS",
+        "Monitor",
+        "CPU"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 28,
+      "question": "Pick the right choice: In HTML, <br> is used for:",
+      "options": [
+        "Bold only",
+        "Line break",
+        "Image only",
+        "Table only"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 29,
+      "question": "Identify the correct statement: IP address identifies a:",
+      "options": [
+        "Only a font",
+        "Only a keyboard key",
+        "Device on a network",
+        "Only a printer ink colour"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 30,
+      "question": "Choose the correct option: Strong passwords should be:",
+      "options": [
+        "Your name only",
+        "password",
+        "Long and unique with mixed characters",
+        "12345"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 31,
+      "question": "Select the best answer: AI stands for:",
+      "options": [
+        "Analog Input only",
+        "Application Installer only",
+        "Automatic Ink",
+        "Artificial Intelligence"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 32,
+      "question": "Pick the right choice: Which Excel function finds the average?",
+      "options": [
+        "AVERAGE",
+        "MID",
+        "CONCAT",
+        "MEANONLY"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 33,
+      "question": "Identify the correct statement: SQL is used to:",
+      "options": [
+        "Query and manage databases",
+        "Compile only assembly always",
+        "Paint images only",
+        "Design only CPU fans"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 34,
+      "question": "Choose the correct option: 1 byte equals:",
+      "options": [
+        "4 bits",
+        "2 bits",
+        "16 bits",
+        "8 bits"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 35,
+      "question": "Select the best answer: URL stands for:",
+      "options": [
+        "User Random Login",
+        "Universal Record Link",
+        "Uniform Resource Locator",
+        "United Resource List"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 36,
+      "question": "Pick the right choice: Backup means:",
+      "options": [
+        "Deleting all files",
+        "Formatting only",
+        "Overclocking CPU",
+        "Copying data for recovery"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 37,
+      "question": "Identify the correct statement: A compiler:",
+      "options": [
+        "Only connects printers",
+        "Translates high-level code to machine code",
+        "Only stores passwords",
+        "Only displays web pages"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 38,
+      "question": "Which is open-source OS?",
+      "options": [
+        "A single app",
+        "Only microwave firmware as desktop",
+        "Linux",
+        "Only a locked fridge OS"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 39,
+      "question": "Choose the correct option: Shortcut Ctrl+C is commonly:",
+      "options": [
+        "Cut",
+        "Save",
+        "Copy",
+        "Paste"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 40,
+      "question": "Pick the right choice: Cloud computing provides:",
+      "options": [
+        "Only CRT monitors",
+        "On-demand computing resources over the internet",
+        "Only typewriters",
+        "Only local floppy disks"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 41,
+      "question": "Identify the correct statement: In Excel, the formula to add A1 and B1 is:",
+      "options": [
+        "A1+B1 without =",
+        "Sum A1 and B1 text",
+        "ADD(A1B1)",
+        "=A1+B1"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 42,
+      "question": "Choose the correct option: An algorithm is:",
       "options": [
         "A type of virus only",
         "A step-by-step problem-solving procedure",
@@ -200,349 +514,37 @@
       "marks": 1
     },
     {
-      "id": 17,
-      "question": "Pick the right choice: Binary number 1010 in decimal is:",
-      "options": [
-        "10",
-        "8",
-        "5",
-        "12"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 18,
-      "question": "Identify the correct statement: Which is system software?",
-      "options": [
-        "MS Word only as system",
-        "Operating system",
-        "Photoshop only as OS",
-        "Tally only as OS"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 19,
-      "question": "CC in email means:",
-      "options": [
-        "Carbon Copy",
-        "Central Control",
-        "Computer Copy",
-        "Cyber Crime"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 20,
-      "question": "Choose the correct option: IoT stands for:",
-      "options": [
-        "Inline of Tools",
-        "Input of Text",
-        "Image of Table",
-        "Internet of Things"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 21,
-      "question": "Select the best answer: LAN covers a:",
-      "options": [
-        "Entire planet only",
-        "Only satellites exclusive",
-        "Only undersea cables exclusive",
-        "Local area (small geographic)"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 22,
-      "question": "Pick the right choice: In PPT, a slide transition is:",
-      "options": [
-        "Effect when moving between slides",
-        "A database key",
-        "A virus",
-        "A network cable"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 23,
-      "question": "Identify the correct statement: Malware is:",
-      "options": [
-        "A coding language for babies only",
-        "A printer paper size",
-        "A type of monitor",
-        "Malicious software"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 24,
-      "question": "A byte can represent how many distinct values?",
-      "options": [
-        "2",
-        "256",
-        "8",
-        "1024"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 25,
-      "question": "Choose the correct option: SSD compared to HDD generally offers:",
-      "options": [
-        "Faster access speeds",
-        "No storage",
-        "Only slower always",
-        "Only optical discs"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 26,
-      "question": "Select the best answer: Python is a:",
-      "options": [
-        "Only a snake in hardware",
-        "Type of RAM",
-        "Printer model",
-        "High-level programming language"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 27,
-      "question": "Pick the right choice: HTTPS indicates:",
-      "options": [
-        "Offline mode only",
-        "Broken network only",
-        "Secure HTTP connection",
-        "Only FTP"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 28,
-      "question": "Identify the correct statement: Booting is the process of:",
-      "options": [
-        "Shutting printer ink",
-        "Only defragmenting forever",
-        "Starting the computer / loading OS",
-        "Only uninstalling"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 29,
-      "question": "Flowchart oval symbol often represents:",
-      "options": [
-        "Decision only",
-        "Start/End",
-        "Input only always",
-        "Process only"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 30,
-      "question": "Choose the correct option: RAM is a type of:",
-      "options": [
-        "Input device only",
-        "Volatile memory",
-        "Output device",
-        "Permanent storage only"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 31,
-      "question": "Select the best answer: The brain of the computer is the:",
-      "options": [
-        "Monitor",
-        "CPU",
-        "Keyboard",
-        "UPS"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 32,
-      "question": "Pick the right choice: In HTML, <br> is used for:",
-      "options": [
-        "Table only",
-        "Line break",
-        "Image only",
-        "Bold only"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 33,
-      "question": "Identify the correct statement: IP address identifies a:",
-      "options": [
-        "Only a font",
-        "Only a printer ink colour",
-        "Device on a network",
-        "Only a keyboard key"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 34,
-      "question": "A firewall is used for:",
-      "options": [
-        "Printing faster",
-        "Cooling the CPU",
-        "Increasing RAM magically",
-        "Network security"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 35,
-      "question": "Choose the correct option: Strong passwords should be:",
-      "options": [
-        "Long and unique with mixed characters",
-        "12345",
-        "password",
-        "Your name only"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 36,
-      "question": "Select the best answer: AI stands for:",
-      "options": [
-        "Analog Input only",
-        "Artificial Intelligence",
-        "Application Installer only",
-        "Automatic Ink"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 37,
-      "question": "Pick the right choice: Which Excel function finds the average?",
-      "options": [
-        "MID",
-        "CONCAT",
-        "MEANONLY",
-        "AVERAGE"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 38,
-      "question": "Identify the correct statement: SQL is used to:",
-      "options": [
-        "Design only CPU fans",
-        "Query and manage databases",
-        "Compile only assembly always",
-        "Paint images only"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 39,
-      "question": "In programming, a loop is used to:",
-      "options": [
-        "Only print once never again",
-        "Shut down permanently",
-        "Repeat a set of instructions",
-        "Delete the OS"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 40,
-      "question": "Choose the correct option: 1 byte equals:",
-      "options": [
-        "2 bits",
-        "8 bits",
-        "16 bits",
-        "4 bits"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 41,
-      "question": "Select the best answer: URL stands for:",
-      "options": [
-        "User Random Login",
-        "United Resource List",
-        "Universal Record Link",
-        "Uniform Resource Locator"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
-      "id": 42,
-      "question": "Pick the right choice: Backup means:",
-      "options": [
-        "Deleting all files",
-        "Overclocking CPU",
-        "Formatting only",
-        "Copying data for recovery"
-      ],
-      "section": "Computers and IT",
-      "marks": 1
-    },
-    {
       "id": 43,
-      "question": "Identify the correct statement: A compiler:",
+      "question": "Select the best answer: Binary number 1010 in decimal is:",
       "options": [
-        "Only stores passwords",
-        "Only displays web pages",
-        "Translates high-level code to machine code",
-        "Only connects printers"
+        "8",
+        "12",
+        "10",
+        "5"
       ],
       "section": "Computers and IT",
       "marks": 1
     },
     {
       "id": 44,
-      "question": "Which is open-source OS?",
+      "question": "Pick the right choice: Which is system software?",
       "options": [
-        "Only microwave firmware as desktop",
-        "Only a locked fridge OS",
-        "Linux",
-        "A single app"
+        "Operating system",
+        "Photoshop only as OS",
+        "MS Word only as system",
+        "Tally only as OS"
       ],
       "section": "Computers and IT",
       "marks": 1
     },
     {
       "id": 45,
-      "question": "Choose the correct option: Shortcut Ctrl+C is commonly:",
+      "question": "Identify the correct statement: CC in email means:",
       "options": [
-        "Cut",
-        "Copy",
-        "Save",
-        "Paste"
+        "Cyber Crime",
+        "Carbon Copy",
+        "Central Control",
+        "Computer Copy"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -551,10 +553,10 @@
       "id": 46,
       "question": "Select the best answer: In Excel, =SUM(A1:A5) adds:",
       "options": [
-        "Entire worksheet always",
         "Only text in A1",
-        "Only A1 and A5",
-        "Values from A1 through A5"
+        "Values from A1 through A5",
+        "Entire worksheet always",
+        "Only A1 and A5"
       ],
       "section": "Achievers Section",
       "marks": 3
@@ -576,37 +578,36 @@
       "question": "Identify the correct statement: Output of logic: If A=1, B=0, A AND (NOT B) is:",
       "options": [
         "2",
+        "1",
         "0",
-        "undefined always",
-        "1"
+        "undefined always"
       ],
       "section": "Achievers Section",
       "marks": 3
     },
     {
       "id": 49,
-      "question": "A 2 Mbps connection downloads at most about how many megabits in 10 seconds (ideal)?",
+      "question": "Choose the correct option: HTML structure correctly nests:",
       "options": [
-        "2 megabits",
-        "0.2 megabits",
-        "20 megabits",
-        "200 megabits"
+        "<html></body></html><head>",
+        "<!DOCTYPE html><html><head></head><body></body></html>",
+        "<body><html></html></body>",
+        "<head><body></head></body>"
       ],
       "section": "Achievers Section",
       "marks": 3
     },
     {
       "id": 50,
-      "question": "Choose the correct option: HTML structure correctly nests:",
+      "question": "Select the best answer: Time complexity of scanning n items once is commonly denoted:",
       "options": [
-        "<body><html></html></body>",
-        "<head><body></head></body>",
-        "<html></body></html><head>",
-        "<!DOCTYPE html><html><head></head><body></body></html>"
+        "O(n)",
+        "O(n²) only for one pass",
+        "O(1) always for scan",
+        "O(log n) only for linear scan"
       ],
       "section": "Achievers Section",
       "marks": 3
     }
-  ],
-  "durationMinutes": 30
+  ]
 }

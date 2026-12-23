@@ -1,75 +1,40 @@
 {
   "class": 4,
   "subject": "Mathematics",
-  "paper": 4,
-  "title": "Class 4 Mathematics — Paper 4",
   "durationMinutes": 25,
-  "totalMarks": 25,
   "patternNote": "Olympiad-style practice for Class 4, built from NCERT-level content: 15 × 1 mark + 5 Achievers × 2 marks. Not an official exam paper.",
   "yearStyle": "2023-2025",
+  "paper": 4,
+  "title": "Class 4 Mathematics — Paper 4",
+  "totalQuestions": 20,
+  "totalMarks": 25,
   "questions": [
     {
       "id": 1,
-      "question": "30 × 19 = ?",
+      "question": "5291 + 2281 = ?",
       "options": [
-        "570",
-        "575",
-        "592",
-        "555"
+        "7572",
+        "7622",
+        "7505",
+        "7534"
       ],
       "section": "Mathematical Reasoning",
       "marks": 1
     },
     {
       "id": 2,
-      "question": "Today is Saturday. What day will it be after 16 days?",
+      "question": "A square has sides of 4 cm. How many 1-cm squares cover it?",
       "options": [
-        "Saturday",
-        "Thursday",
-        "Monday",
-        "Sunday"
+        "22",
+        "17",
+        "10",
+        "16"
       ],
       "section": "Mathematical Reasoning",
       "marks": 1
     },
     {
       "id": 3,
-      "question": "Today is Saturday. What day will it be after 19 days?",
-      "options": [
-        "Saturday",
-        "Friday",
-        "Thursday",
-        "Wednesday"
-      ],
-      "section": "Mathematical Reasoning",
-      "marks": 1
-    },
-    {
-      "id": 4,
-      "question": "5291 + 2281 = ?",
-      "options": [
-        "7505",
-        "7534",
-        "7572",
-        "7622"
-      ],
-      "section": "Mathematical Reasoning",
-      "marks": 1
-    },
-    {
-      "id": 5,
-      "question": "A square has sides of 4 cm. How many 1-cm squares cover it?",
-      "options": [
-        "22",
-        "17",
-        "16",
-        "10"
-      ],
-      "section": "Mathematical Reasoning",
-      "marks": 1
-    },
-    {
-      "id": 6,
       "question": "90 ÷ 5 = ?",
       "options": [
         "18",
@@ -81,103 +46,91 @@
       "marks": 1
     },
     {
-      "id": 7,
+      "id": 4,
       "question": "440 ÷ 8 = ?",
       "options": [
-        "55",
         "49",
         "50",
+        "55",
         "51"
       ],
       "section": "Mathematical Reasoning",
       "marks": 1
     },
     {
-      "id": 8,
+      "id": 5,
       "question": "One-fourth (1/4) of 72 is…",
       "options": [
-        "22",
         "16",
-        "15",
-        "18"
+        "18",
+        "22",
+        "15"
+      ],
+      "section": "Mathematical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 6,
+      "question": "Perimeter of a rectangle 11 cm long and 8 cm wide is…",
+      "options": [
+        "40 cm",
+        "38 cm",
+        "88 cm",
+        "19 cm"
+      ],
+      "section": "Mathematical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 7,
+      "question": "20:00 in the 24-hour clock is the same as…",
+      "options": [
+        "20:00 a.m.",
+        "8:00 a.m.",
+        "10:00 p.m.",
+        "8:00 p.m."
+      ],
+      "section": "Mathematical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 8,
+      "question": "Arjun had ₹300 and spent ₹52. How much is left?",
+      "options": [
+        "₹233",
+        "₹263",
+        "₹248",
+        "₹255"
       ],
       "section": "Mathematical Reasoning",
       "marks": 1
     },
     {
       "id": 9,
-      "question": "Perimeter of a rectangle 11 cm long and 8 cm wide is…",
+      "question": "14:00 in the 24-hour clock is the same as…",
       "options": [
-        "40 cm",
-        "38 cm",
-        "19 cm",
-        "88 cm"
+        "4:00 p.m.",
+        "14:00 a.m.",
+        "2:00 a.m.",
+        "2:00 p.m."
       ],
       "section": "Mathematical Reasoning",
       "marks": 1
     },
     {
       "id": 10,
-      "question": "20:00 in the 24-hour clock is the same as…",
+      "question": "28 × 18 = ?",
       "options": [
-        "20:00 a.m.",
-        "10:00 p.m.",
-        "8:00 p.m.",
-        "8:00 a.m."
+        "504",
+        "517",
+        "480",
+        "487"
       ],
       "section": "Mathematical Reasoning",
       "marks": 1
     },
     {
       "id": 11,
-      "question": "Arjun had ₹300 and spent ₹52. How much is left?",
-      "options": [
-        "₹263",
-        "₹255",
-        "₹248",
-        "₹233"
-      ],
-      "section": "Mathematical Reasoning",
-      "marks": 1
-    },
-    {
-      "id": 12,
-      "question": "14:00 in the 24-hour clock is the same as…",
-      "options": [
-        "2:00 p.m.",
-        "4:00 p.m.",
-        "2:00 a.m.",
-        "14:00 a.m."
-      ],
-      "section": "Mathematical Reasoning",
-      "marks": 1
-    },
-    {
-      "id": 13,
-      "question": "28 × 18 = ?",
-      "options": [
-        "487",
-        "504",
-        "480",
-        "517"
-      ],
-      "section": "Mathematical Reasoning",
-      "marks": 1
-    },
-    {
-      "id": 14,
-      "question": "Perimeter of a rectangle 11 cm long and 7 cm wide is…",
-      "options": [
-        "18 cm",
-        "38 cm",
-        "36 cm",
-        "77 cm"
-      ],
-      "section": "Mathematical Reasoning",
-      "marks": 1
-    },
-    {
-      "id": 15,
       "question": "3990 + 794 = ?",
       "options": [
         "4698",
@@ -189,47 +142,71 @@
       "marks": 1
     },
     {
-      "id": 16,
-      "question": "Which of these is a factor of 36?",
+      "id": 12,
+      "question": "1191 + 518 = ?",
       "options": [
-        "5",
-        "11",
-        "7",
-        "12"
+        "1723",
+        "1709",
+        "1789",
+        "1743"
+      ],
+      "section": "Mathematical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 13,
+      "question": "64 ÷ 4 = ?",
+      "options": [
+        "13",
+        "12",
+        "16",
+        "10"
+      ],
+      "section": "Mathematical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 14,
+      "question": "1498 + 991 = ?",
+      "options": [
+        "2473",
+        "2489",
+        "2450",
+        "2527"
+      ],
+      "section": "Mathematical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 15,
+      "question": "21 × 18 = ?",
+      "options": [
+        "378",
+        "406",
+        "386",
+        "361"
+      ],
+      "section": "Mathematical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 16,
+      "question": "Which fraction is equal to 1/2?",
+      "options": [
+        "4/6",
+        "1/6",
+        "4/8",
+        "8/4"
       ],
       "section": "Achievers Section",
       "marks": 2
     },
     {
       "id": 17,
-      "question": "Which of these is a factor of 30?",
-      "options": [
-        "13",
-        "11",
-        "9",
-        "10"
-      ],
-      "section": "Achievers Section",
-      "marks": 2
-    },
-    {
-      "id": 18,
-      "question": "Which fraction is equal to 1/2?",
-      "options": [
-        "4/6",
-        "8/4",
-        "4/8",
-        "1/6"
-      ],
-      "section": "Achievers Section",
-      "marks": 2
-    },
-    {
-      "id": 19,
       "question": "8/10 written as a decimal is…",
       "options": [
-        "0.8",
         "80",
+        "0.8",
         "0.08",
         "8.0"
       ],
@@ -237,13 +214,37 @@
       "marks": 2
     },
     {
-      "id": 20,
+      "id": 18,
       "question": "Area of a rectangle 15 m long and 10 m wide is…",
       "options": [
-        "150 sq m",
+        "50 sq m",
         "160 sq m",
         "25 sq m",
-        "50 sq m"
+        "150 sq m"
+      ],
+      "section": "Achievers Section",
+      "marks": 2
+    },
+    {
+      "id": 19,
+      "question": "The digit in the lakhs place of 6,90,475 is…",
+      "options": [
+        "6",
+        "9",
+        "5",
+        "0"
+      ],
+      "section": "Achievers Section",
+      "marks": 2
+    },
+    {
+      "id": 20,
+      "question": "Which fraction is equal to 1/2?",
+      "options": [
+        "6/8",
+        "12/6",
+        "6/12",
+        "1/8"
       ],
       "section": "Achievers Section",
       "marks": 2

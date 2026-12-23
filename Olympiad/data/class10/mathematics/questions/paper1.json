@@ -1,9 +1,6 @@
 {
   "class": 10,
-  "subject": "mathematics",
-  "paper": 1,
-  "totalQuestions": 40,
-  "totalMarks": 50,
+  "subject": "Mathematics",
   "yearStyle": "2023-2025",
   "patternNote": "Original practice paper aligned to SOF 2023–2025 pattern & syllabus. Not an official SOF paper. IMO pattern: Logical Reasoning 15×1 + Mathematical Reasoning 20×1 + Achievers 5×3 = 40 questions / 50 marks",
   "sections": [
@@ -23,487 +20,491 @@
       "marksEach": 3
     }
   ],
+  "durationMinutes": 30,
+  "paper": 1,
+  "title": "Class 10 Mathematics — Paper 1",
+  "totalQuestions": 40,
+  "totalMarks": 50,
   "questions": [
     {
       "id": 1,
-      "section": "Logical Reasoning",
+      "question": "Find the next term: 5, 10, 15, 20, __",
       "options": [
         "27",
-        "24",
         "26",
-        "25"
+        "25",
+        "24"
       ],
-      "marks": 1,
-      "question": "Find the next term: 5, 10, 15, 20, __"
+      "section": "Logical Reasoning",
+      "marks": 1
     },
     {
       "id": 2,
-      "section": "Logical Reasoning",
+      "question": "Odd one out: 3, 5, 7, 9, 11 (which is not prime?)",
       "options": [
-        "7",
+        "9",
         "5",
-        "3",
-        "9"
+        "7",
+        "3"
       ],
-      "marks": 1,
-      "question": "Odd one out: 3, 5, 7, 9, 11 (which is not prime?)"
+      "section": "Logical Reasoning",
+      "marks": 1
     },
     {
       "id": 3,
-      "section": "Logical Reasoning",
+      "question": "Analogy: 7 : 49 :: 9 : ?",
       "options": [
-        "18",
         "72",
         "81",
+        "18",
         "27"
       ],
-      "marks": 1,
-      "question": "Analogy: 7 : 49 :: 9 : ?"
+      "section": "Logical Reasoning",
+      "marks": 1
     },
     {
       "id": 4,
-      "section": "Logical Reasoning",
+      "question": "If A=1, B=2, … and CODE means sum of letter positions, CODE = ?",
       "options": [
-        "30",
-        "33",
         "24",
+        "33",
+        "30",
         "27"
       ],
-      "marks": 1,
-      "question": "If A=1, B=2, … and CODE means sum of letter positions, CODE = ?"
+      "section": "Logical Reasoning",
+      "marks": 1
     },
     {
       "id": 5,
-      "section": "Logical Reasoning",
+      "question": "A faces North, turns 90° clockwise, then 180°. Final direction:",
       "options": [
-        "East",
-        "South",
         "West",
+        "South",
+        "East",
         "North"
       ],
-      "marks": 1,
-      "question": "A faces North, turns 90° clockwise, then 180°. Final direction:"
+      "section": "Logical Reasoning",
+      "marks": 1
     },
     {
       "id": 6,
-      "section": "Logical Reasoning",
+      "question": "In a class of 40, 22 play cricket, 18 football, 8 both. Only cricket = ?",
       "options": [
+        "14",
         "8",
-        "10",
         "22",
-        "14"
+        "10"
       ],
-      "marks": 1,
-      "question": "In a class of 40, 22 play cricket, 18 football, 8 both. Only cricket = ?"
+      "section": "Logical Reasoning",
+      "marks": 1
     },
     {
       "id": 7,
-      "section": "Logical Reasoning",
+      "question": "Mirror image of time 3:00 on a clock is closest to:",
       "options": [
-        "6:00",
         "9:00",
         "3:00",
+        "6:00",
         "12:00"
       ],
-      "marks": 1,
-      "question": "Mirror image of time 3:00 on a clock is closest to:"
+      "section": "Logical Reasoning",
+      "marks": 1
     },
     {
       "id": 8,
-      "section": "Logical Reasoning",
+      "question": "If 15% of a number is 45, the number is:",
       "options": [
-        "320",
+        "300",
         "350",
         "270",
-        "300"
+        "320"
       ],
-      "marks": 1,
-      "question": "If 15% of a number is 45, the number is:"
+      "section": "Logical Reasoning",
+      "marks": 1
     },
     {
       "id": 9,
-      "section": "Logical Reasoning",
+      "question": "Find the missing number: 2, 6, 12, 20, 30, ?",
       "options": [
         "48",
-        "42",
         "40",
-        "36"
+        "36",
+        "42"
       ],
-      "marks": 1,
-      "question": "Find the missing number: 2, 6, 12, 20, 30, ?"
+      "section": "Logical Reasoning",
+      "marks": 1
     },
     {
       "id": 10,
-      "section": "Logical Reasoning",
+      "question": "A is taller than B, B taller than C, D taller than A. Tallest is:",
       "options": [
         "A",
-        "B",
         "D",
+        "B",
         "C"
       ],
-      "marks": 1,
-      "question": "A is taller than B, B taller than C, D taller than A. Tallest is:"
+      "section": "Logical Reasoning",
+      "marks": 1
     },
     {
       "id": 11,
-      "section": "Logical Reasoning",
+      "question": "How many 2-digit numbers are divisible by 9?",
       "options": [
         "9",
-        "11",
         "8",
-        "10"
+        "10",
+        "11"
       ],
-      "marks": 1,
-      "question": "How many 2-digit numbers are divisible by 9?"
+      "section": "Logical Reasoning",
+      "marks": 1
     },
     {
       "id": 12,
-      "section": "Logical Reasoning",
+      "question": "All squares are rectangles. Figure X is a square. Therefore X is a rectangle.",
       "options": [
         "False",
         "Cannot say",
         "True",
         "Only sometimes"
       ],
-      "marks": 1,
-      "question": "All squares are rectangles. Figure X is a square. Therefore X is a rectangle."
+      "section": "Logical Reasoning",
+      "marks": 1
     },
     {
       "id": 13,
-      "section": "Logical Reasoning",
+      "question": "Complete the series: 5, 10, 20, 40, ?",
       "options": [
         "50",
+        "80",
         "70",
-        "60",
-        "80"
+        "60"
       ],
-      "marks": 1,
-      "question": "Complete the series: 5, 10, 20, 40, ?"
+      "section": "Logical Reasoning",
+      "marks": 1
     },
     {
       "id": 14,
-      "section": "Logical Reasoning",
+      "question": "Angle between clock hands at 3:00 is:",
       "options": [
-        "120°",
-        "180°",
         "60°",
-        "90°"
+        "180°",
+        "90°",
+        "120°"
       ],
-      "marks": 1,
-      "question": "Angle between clock hands at 3:00 is:"
+      "section": "Logical Reasoning",
+      "marks": 1
     },
     {
       "id": 15,
-      "section": "Logical Reasoning",
+      "question": "Dictionary order: second among Mathematics, Measure, Matrix, Medium is:",
       "options": [
-        "Medium",
         "Matrix",
         "Mathematics",
-        "Measure"
+        "Measure",
+        "Medium"
       ],
-      "marks": 1,
-      "question": "Dictionary order: second among Mathematics, Measure, Matrix, Medium is:"
+      "section": "Logical Reasoning",
+      "marks": 1
     },
     {
       "id": 16,
-      "section": "Mathematical Reasoning",
+      "question": "For the quadratic polynomial x² − 4x + 2, the sum of zeroes is:",
       "options": [
-        "4",
         "6",
+        "4",
         "5",
         "3"
       ],
-      "marks": 1,
-      "question": "For the quadratic polynomial x² − 4x + 2, the sum of zeroes is:"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 17,
-      "section": "Mathematical Reasoning",
+      "question": "Roots of x² − 5x + 6 = 0 are:",
       "options": [
-        "−2 and −3",
-        "1 and 6",
         "5 and 6",
-        "2 and 3"
+        "−2 and −3",
+        "2 and 3",
+        "1 and 6"
       ],
-      "marks": 1,
-      "question": "Roots of x² − 5x + 6 = 0 are:"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 18,
-      "section": "Mathematical Reasoning",
+      "question": "Discriminant of x² − 4x + 4 = 0 is:",
       "options": [
         "0",
         "4",
-        "−4",
-        "16"
+        "16",
+        "−4"
       ],
-      "marks": 1,
-      "question": "Discriminant of x² − 4x + 4 = 0 is:"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 19,
-      "section": "Mathematical Reasoning",
+      "question": "The quadratic equation x² + 1 = 0 has:",
       "options": [
         "Two equal real roots",
+        "One real root",
         "Two distinct real roots",
-        "No real roots",
-        "One real root"
+        "No real roots"
       ],
-      "marks": 1,
-      "question": "The quadratic equation x² + 1 = 0 has:"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 20,
-      "section": "Mathematical Reasoning",
+      "question": "10th term of AP 4, 6, 8, … is:",
       "options": [
-        "21",
         "24",
+        "22",
         "23",
-        "22"
+        "21"
       ],
-      "marks": 1,
-      "question": "10th term of AP 4, 6, 8, … is:"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 21,
-      "section": "Mathematical Reasoning",
+      "question": "Sum of first 11 terms of AP 2, 5, 8, … is:",
       "options": [
-        "187",
         "197",
-        "184",
-        "190"
+        "187",
+        "190",
+        "184"
       ],
-      "marks": 1,
-      "question": "Sum of first 11 terms of AP 2, 5, 8, … is:"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 22,
-      "section": "Mathematical Reasoning",
+      "question": "If in two similar triangles, corresponding sides are in ratio 2 : 3, ratio of areas is:",
       "options": [
+        "3 : 2",
         "2 : 3",
-        "4 : 9",
         "8 : 27",
-        "3 : 2"
+        "4 : 9"
       ],
-      "marks": 1,
-      "question": "If in two similar triangles, corresponding sides are in ratio 2 : 3, ratio of areas is:"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 23,
-      "section": "Mathematical Reasoning",
+      "question": "In a right triangle, sides 6 and 8 are legs. Hypotenuse is:",
       "options": [
-        "12",
-        "14",
         "7",
-        "10"
+        "14",
+        "10",
+        "12"
       ],
-      "marks": 1,
-      "question": "In a right triangle, sides 6 and 8 are legs. Hypotenuse is:"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 24,
-      "section": "Mathematical Reasoning",
+      "question": "Mid-point of A(2, 3) and B(4, 7) is:",
       "options": [
-        "(2, 7)",
         "(3, 5)",
-        "(4, 3)",
-        "(3, 4)"
+        "(2, 7)",
+        "(3, 4)",
+        "(4, 3)"
       ],
-      "marks": 1,
-      "question": "Mid-point of A(2, 3) and B(4, 7) is:"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 25,
-      "section": "Mathematical Reasoning",
+      "question": "Distance between (0, 0) and (3, 4) is:",
       "options": [
-        "7",
-        "5",
+        "12",
         "25",
-        "12"
+        "7",
+        "5"
       ],
-      "marks": 1,
-      "question": "Distance between (0, 0) and (3, 4) is:"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 26,
-      "section": "Mathematical Reasoning",
+      "question": "sin 30° + cos 60° = ?",
       "options": [
-        "0",
-        "1",
+        "√3/2",
         "1/2",
-        "√3/2"
+        "0",
+        "1"
       ],
-      "marks": 1,
-      "question": "sin 30° + cos 60° = ?"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 27,
-      "section": "Mathematical Reasoning",
+      "question": "sec²θ − tan²θ equals:",
       "options": [
-        "1",
-        "2",
         "0",
-        "sinθ"
+        "sinθ",
+        "1",
+        "2"
       ],
-      "marks": 1,
-      "question": "sec²θ − tan²θ equals:"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 28,
-      "section": "Mathematical Reasoning",
+      "question": "A tower’s top is observed at 30° from a point 30√3 m away on level ground. Height of tower is:",
       "options": [
         "30√3 m",
-        "60 m",
         "15 m",
-        "30 m"
+        "30 m",
+        "60 m"
       ],
-      "marks": 1,
-      "question": "A tower’s top is observed at 30° from a point 30√3 m away on level ground. Height of tower is:"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 29,
-      "section": "Mathematical Reasoning",
+      "question": "A tangent at a point of a circle is perpendicular to the:",
       "options": [
-        "Secant only",
-        "Radius through the point of contact",
         "Diameter never radius",
-        "Chord only always parallel"
+        "Chord only always parallel",
+        "Radius through the point of contact",
+        "Secant only"
       ],
-      "marks": 1,
-      "question": "A tangent at a point of a circle is perpendicular to the:"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 30,
-      "section": "Mathematical Reasoning",
+      "question": "Volume of a cylinder with r = 7 cm and h = 10 cm is (π=22/7):",
       "options": [
-        "770 cm³",
         "1540 cm³",
+        "770 cm³",
         "440 cm³",
         "220 cm³"
       ],
-      "marks": 1,
-      "question": "Volume of a cylinder with r = 7 cm and h = 10 cm is (π=22/7):"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 31,
-      "section": "Mathematical Reasoning",
+      "question": "Volume of a cone with r = 3 cm and h = 7 cm is (π=22/7):",
       "options": [
-        "22 cm³",
+        "198 cm³",
         "66 cm³",
         "44 cm³",
-        "198 cm³"
+        "22 cm³"
       ],
-      "marks": 1,
-      "question": "Volume of a cone with r = 3 cm and h = 7 cm is (π=22/7):"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 32,
-      "section": "Mathematical Reasoning",
+      "question": "Mean of 2, 4, 6, 8, 10 is:",
       "options": [
+        "5",
         "10",
         "8",
-        "5",
         "6"
       ],
-      "marks": 1,
-      "question": "Mean of 2, 4, 6, 8, 10 is:"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 33,
-      "section": "Mathematical Reasoning",
+      "question": "Median of 3, 5, 7, 9, 11 is:",
       "options": [
+        "9",
         "5",
         "7",
-        "9",
         "6"
       ],
-      "marks": 1,
-      "question": "Median of 3, 5, 7, 9, 11 is:"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 34,
-      "section": "Mathematical Reasoning",
+      "question": "Probability of getting a prime when a die is thrown once:",
       "options": [
         "1/6",
         "1/3",
         "1/2",
         "2/3"
       ],
-      "marks": 1,
-      "question": "Probability of getting a prime when a die is thrown once:"
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 35,
-      "section": "Mathematical Reasoning",
+      "question": "A card is drawn from a well-shuffled deck of 52. P(an ace) =",
       "options": [
         "1/52",
         "4/13",
-        "1/13",
-        "1/4"
+        "1/4",
+        "1/13"
       ],
-      "marks": 1,
-      "question": "A card is drawn from a well-shuffled deck of 52. P(an ace) ="
+      "section": "Mathematical Reasoning",
+      "marks": 1
     },
     {
       "id": 36,
-      "section": "Achievers Section",
+      "question": "If the roots of x² − 7x + k = 0 differ by 3, then k equals:",
       "options": [
         "12",
         "7",
         "4",
         "10"
       ],
-      "marks": 3,
-      "question": "If the roots of x² − 7x + k = 0 differ by 3, then k equals:"
+      "section": "Achievers Section",
+      "marks": 3
     },
     {
       "id": 37,
-      "section": "Achievers Section",
+      "question": "Sum of first 15 terms of AP 5, 8, 11, … is:",
       "options": [
-        "375",
-        "390",
         "420",
-        "400"
+        "390",
+        "400",
+        "375"
       ],
-      "marks": 3,
-      "question": "Sum of first 15 terms of AP 5, 8, 11, … is:"
+      "section": "Achievers Section",
+      "marks": 3
     },
     {
       "id": 38,
-      "section": "Achievers Section",
+      "question": "If tan θ = 3/4 and θ is acute, then sin θ = ?",
       "options": [
-        "3/5",
-        "5/3",
         "4/5",
-        "3/4"
+        "3/4",
+        "5/3",
+        "3/5"
       ],
-      "marks": 3,
-      "question": "If tan θ = 3/4 and θ is acute, then sin θ = ?"
+      "section": "Achievers Section",
+      "marks": 3
     },
     {
       "id": 39,
-      "section": "Achievers Section",
+      "question": "Total surface area of a sphere of radius 7 cm is (π=22/7):",
       "options": [
-        "716",
         "594",
-        "616",
-        "638"
+        "716",
+        "638",
+        "616"
       ],
-      "marks": 3,
-      "question": "Total surface area of a sphere of radius 7 cm is (π=22/7):"
+      "section": "Achievers Section",
+      "marks": 3
     },
     {
       "id": 40,
-      "section": "Achievers Section",
+      "question": "Two coins are tossed. Probability of getting at least one head is:",
       "options": [
-        "1/4",
-        "3/4",
         "1",
-        "1/2"
+        "1/2",
+        "1/4",
+        "3/4"
       ],
-      "marks": 3,
-      "question": "Two coins are tossed. Probability of getting at least one head is:"
+      "section": "Achievers Section",
+      "marks": 3
     }
-  ],
-  "durationMinutes": 30
+  ]
 }

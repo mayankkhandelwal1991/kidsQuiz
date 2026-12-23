@@ -1,86 +1,89 @@
 {
   "class": 7,
-  "subject": "computer",
-  "paper": 1,
-  "totalQuestions": 50,
-  "totalMarks": 60,
+  "subject": "Computer",
   "patternNote": "Original practice paper aligned to SOF 2023–2025 pattern & syllabus. Not an official SOF paper. ICSO Class 7 pattern: Logical Reasoning 10×1 + Computers 35×1 + Achievers 5×3 = 50 Q / 60 marks",
   "yearStyle": "2023-2025",
+  "durationMinutes": 30,
+  "paper": 1,
+  "title": "Class 7 Computer — Paper 1",
+  "totalQuestions": 50,
+  "totalMarks": 60,
   "questions": [
     {
       "id": 1,
+      "question": "Find the next: 4, 8, 16, 32, __.",
       "options": [
-        "40",
-        "48",
+        "36",
         "64",
-        "36"
+        "40",
+        "48"
       ],
       "section": "Logical Reasoning",
-      "marks": 1,
-      "question": "Find the next: 4, 8, 16, 32, __."
+      "marks": 1
     },
     {
       "id": 2,
+      "question": "Odd one out: Keyboard, Mouse, Monitor, Compiler",
       "options": [
         "Monitor",
-        "Keyboard",
+        "Compiler",
         "Mouse",
-        "Compiler"
+        "Keyboard"
       ],
       "section": "Logical Reasoning",
-      "marks": 1,
-      "question": "Odd one out: Keyboard, Mouse, Monitor, Compiler"
+      "marks": 1
     },
     {
       "id": 3,
+      "question": "Analogy: CPU : Processing :: Monitor : ?",
       "options": [
+        "Printing only",
         "Cooling only",
-        "Storing OS only",
         "Display",
-        "Printing only"
+        "Storing OS only"
       ],
       "section": "Logical Reasoning",
-      "marks": 1,
-      "question": "Analogy: CPU : Processing :: Monitor : ?"
+      "marks": 1
     },
     {
       "id": 4,
+      "question": "If ‘Input’ is related to ‘Keyboard’, then ‘Output’ is related to:",
       "options": [
-        "Mouse only as input",
         "Microphone only as input",
         "Printer",
-        "Scanner only as input"
+        "Scanner only as input",
+        "Mouse only as input"
       ],
       "section": "Logical Reasoning",
-      "marks": 1,
-      "question": "If ‘Input’ is related to ‘Keyboard’, then ‘Output’ is related to:"
+      "marks": 1
     },
     {
       "id": 5,
+      "question": "Which does not belong: AND, OR, NOT, CPU fan dust",
       "options": [
         "AND",
-        "OR",
         "CPU fan dust",
+        "OR",
         "NOT"
       ],
       "section": "Logical Reasoning",
-      "marks": 1,
-      "question": "Which does not belong: AND, OR, NOT, CPU fan dust"
+      "marks": 1
     },
     {
       "id": 6,
+      "question": "Series: 5, 10, 20, 40, __.",
       "options": [
         "60",
-        "45",
+        "80",
         "50",
-        "80"
+        "45"
       ],
       "section": "Logical Reasoning",
-      "marks": 1,
-      "question": "Series: 5, 10, 20, 40, __."
+      "marks": 1
     },
     {
       "id": 7,
+      "question": "A is faster than B. C is slower than B. D is faster than A. Who is fastest?",
       "options": [
         "C",
         "A",
@@ -88,525 +91,523 @@
         "B"
       ],
       "section": "Logical Reasoning",
-      "marks": 1,
-      "question": "A is faster than B. C is slower than B. D is faster than A. Who is fastest?"
+      "marks": 1
     },
     {
       "id": 8,
+      "question": "If each letter is coded as its position (A=1,…), and CAT = 3+1+20=24, then BAD = ?",
       "options": [
-        "6",
+        "7",
         "9",
         "8",
-        "7"
+        "6"
       ],
       "section": "Logical Reasoning",
-      "marks": 1,
-      "question": "If each letter is coded as its position (A=1,…), and CAT = 3+1+20=24, then BAD = ?"
+      "marks": 1
     },
     {
       "id": 9,
+      "question": "Odd one out: HTML, CSS, JavaScript, Wheat",
       "options": [
-        "Wheat",
         "CSS",
+        "Wheat",
         "JavaScript",
         "HTML"
       ],
       "section": "Logical Reasoning",
-      "marks": 1,
-      "question": "Odd one out: HTML, CSS, JavaScript, Wheat"
+      "marks": 1
     },
     {
       "id": 10,
+      "question": "Mirror pattern: If 1 2 3 appears as 3 2 1 in a mirror line, then 4 5 6 appears as:",
       "options": [
         "4 5 6",
-        "6 5 4",
         "6 4 5",
+        "6 5 4",
         "5 6 4"
       ],
       "section": "Logical Reasoning",
-      "marks": 1,
-      "question": "Mirror pattern: If 1 2 3 appears as 3 2 1 in a mirror line, then 4 5 6 appears as:"
+      "marks": 1
     },
     {
       "id": 11,
+      "question": "The binary number system uses digits:",
       "options": [
         "A to F only",
-        "0 to 9",
+        "1 to 7 only",
         "0 and 1",
-        "1 to 7 only"
+        "0 to 9"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "The binary number system uses digits:"
+      "marks": 1
     },
     {
       "id": 12,
+      "question": "Decimal number 5 in binary is:",
       "options": [
         "110",
         "100",
-        "101",
-        "111"
+        "111",
+        "101"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "Decimal number 5 in binary is:"
+      "marks": 1
     },
     {
       "id": 13,
+      "question": "1 byte equals:",
       "options": [
         "2 bits",
+        "8 bits",
         "16 bits always only",
-        "4 bits",
-        "8 bits"
+        "4 bits"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "1 byte equals:"
+      "marks": 1
     },
     {
       "id": 14,
+      "question": "The brain of the computer is the:",
       "options": [
+        "Monitor",
         "Speaker",
         "Keyboard",
-        "Monitor",
         "CPU"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "The brain of the computer is the:"
+      "marks": 1
     },
     {
       "id": 15,
+      "question": "RAM is a type of:",
       "options": [
+        "Output device only",
         "Permanent ink",
         "Network cable",
-        "Volatile memory",
-        "Output device only"
+        "Volatile memory"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "RAM is a type of:"
+      "marks": 1
     },
     {
       "id": 16,
+      "question": "ROM typically stores:",
       "options": [
-        "Only printer paper",
-        "Only videos you edit today",
         "Firmware/boot instructions",
-        "Only temporary user documents always"
+        "Only videos you edit today",
+        "Only temporary user documents always",
+        "Only printer paper"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "ROM typically stores:"
+      "marks": 1
     },
     {
       "id": 17,
+      "question": "An operating system is:",
       "options": [
-        "A hardware chip only",
-        "System software that manages hardware and software",
         "A type of virus",
-        "A printer brand only"
+        "A printer brand only",
+        "System software that manages hardware and software",
+        "A hardware chip only"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "An operating system is:"
+      "marks": 1
     },
     {
       "id": 18,
+      "question": "Which is an operating system?",
       "options": [
-        "MS Word",
-        "Chrome browser only",
+        "Intel CPU",
         "Linux",
-        "Intel CPU"
+        "MS Word",
+        "Chrome browser only"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "Which is an operating system?"
+      "marks": 1
     },
     {
       "id": 19,
+      "question": "In MS Word, Ctrl + B is commonly used to:",
       "options": [
-        "Bold text",
         "Turn off the PC",
         "Insert a table only",
-        "Save as PDF only"
+        "Save as PDF only",
+        "Bold text"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "In MS Word, Ctrl + B is commonly used to:"
+      "marks": 1
     },
     {
       "id": 20,
+      "question": "In a spreadsheet, the intersection of a row and a column is a:",
       "options": [
-        "Router",
-        "Workbench",
         "Cell",
-        "Pixel printer"
+        "Router",
+        "Pixel printer",
+        "Workbench"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "In a spreadsheet, the intersection of a row and a column is a:"
+      "marks": 1
     },
     {
       "id": 21,
+      "question": "A formula in Excel usually begins with:",
       "options": [
+        "& only",
         "#",
         "@",
-        "& only",
         "="
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "A formula in Excel usually begins with:"
+      "marks": 1
     },
     {
       "id": 22,
+      "question": "In PowerPoint, slides are used to:",
       "options": [
-        "Generate electricity",
         "Present information visually",
         "Replace the OS kernel",
+        "Generate electricity",
         "Cool the CPU"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "In PowerPoint, slides are used to:"
+      "marks": 1
     },
     {
       "id": 23,
+      "question": "The Internet is:",
       "options": [
-        "A single home PC only",
+        "A type of printer",
         "Only a keyboard",
         "A global network of networks",
-        "A type of printer"
+        "A single home PC only"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "The Internet is:"
+      "marks": 1
     },
     {
       "id": 24,
+      "question": "A web browser is used to:",
       "options": [
         "Access websites",
-        "Cook food",
         "Replace the CPU fan",
+        "Cook food",
         "Print only without computer"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "A web browser is used to:"
+      "marks": 1
     },
     {
       "id": 25,
+      "question": "An email address typically contains:",
       "options": [
-        "spaces only",
         "only digits without domain",
         "# only",
-        "@"
+        "@",
+        "spaces only"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "An email address typically contains:"
+      "marks": 1
     },
     {
       "id": 26,
+      "question": "Cyber safety includes:",
       "options": [
+        "Downloading any attachment blindly",
         "Using the same weak password everywhere",
         "Not sharing passwords and being careful with links",
-        "Sharing OTP with strangers",
-        "Downloading any attachment blindly"
+        "Sharing OTP with strangers"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "Cyber safety includes:"
+      "marks": 1
     },
     {
       "id": 27,
+      "question": "A strong password should be:",
       "options": [
-        "Long and hard to guess, mixing character types",
         "12345 only",
-        "blank",
-        "Your name only"
+        "Long and hard to guess, mixing character types",
+        "Your name only",
+        "blank"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "A strong password should be:"
+      "marks": 1
     },
     {
       "id": 28,
+      "question": "Phishing is an attempt to:",
       "options": [
-        "Charge the battery faster",
         "Speed up the CPU legally",
-        "Trick users into revealing sensitive information",
-        "Clean the monitor"
+        "Clean the monitor",
+        "Charge the battery faster",
+        "Trick users into revealing sensitive information"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "Phishing is an attempt to:"
+      "marks": 1
     },
     {
       "id": 29,
+      "question": "HTML is mainly used to:",
       "options": [
-        "Cool laptops",
         "Replace electricity",
-        "Grow plants",
-        "Structure content on web pages"
+        "Structure content on web pages",
+        "Cool laptops",
+        "Grow plants"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "HTML is mainly used to:"
+      "marks": 1
     },
     {
       "id": 30,
+      "question": "A common HTML tag for a paragraph is:",
       "options": [
         "<table> only for sound",
-        "<img> only",
         "<br> only for images",
+        "<img> only",
         "<p>"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "A common HTML tag for a paragraph is:"
+      "marks": 1
     },
     {
       "id": 31,
+      "question": "In coding logic, a loop is used to:",
       "options": [
-        "Print only once never again",
         "Repeat a set of instructions",
         "Delete the OS",
-        "Stop all input forever"
+        "Stop all input forever",
+        "Print only once never again"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "In coding logic, a loop is used to:"
+      "marks": 1
     },
     {
       "id": 32,
+      "question": "An algorithm is:",
       "options": [
+        "A virus type only",
         "A step-by-step method to solve a problem",
         "A hardware port",
-        "A virus type only",
         "A monitor brand"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "An algorithm is:"
+      "marks": 1
     },
     {
       "id": 33,
+      "question": "Which is an input device?",
       "options": [
-        "Projector",
-        "Scanner",
+        "Monitor",
         "Speaker",
-        "Monitor"
+        "Projector",
+        "Scanner"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "Which is an input device?"
+      "marks": 1
     },
     {
       "id": 34,
+      "question": "Which is an output device?",
       "options": [
-        "Mouse",
         "Printer",
+        "Mouse",
         "Keyboard",
         "Microphone"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "Which is an output device?"
+      "marks": 1
     },
     {
       "id": 35,
+      "question": "SSD compared to traditional HDD often provides:",
       "options": [
-        "No storage",
         "Only slower access always",
-        "Only paper output",
-        "Faster data access"
+        "Faster data access",
+        "No storage",
+        "Only paper output"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "SSD compared to traditional HDD often provides:"
+      "marks": 1
     },
     {
       "id": 36,
+      "question": "Cloud storage means:",
       "options": [
-        "Storing data only on paper clouds",
         "Printing to sky",
         "Storing data on remote servers accessed via internet",
-        "Deleting all backups"
+        "Deleting all backups",
+        "Storing data only on paper clouds"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "Cloud storage means:"
+      "marks": 1
     },
     {
       "id": 37,
+      "question": "A firewall helps to:",
       "options": [
-        "Charge phones wirelessly by magic only",
         "Filter network traffic for security",
-        "Replace antivirus always completely alone without need",
-        "Increase room temperature"
+        "Charge phones wirelessly by magic only",
+        "Increase room temperature",
+        "Replace antivirus always completely alone without need"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "A firewall helps to:"
+      "marks": 1
     },
     {
       "id": 38,
+      "question": "Software that harms a system intentionally is often called:",
       "options": [
+        "Spreadsheet",
         "Freeware always safe",
         "Malware",
-        "Compiler",
-        "Spreadsheet"
+        "Compiler"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "Software that harms a system intentionally is often called:"
+      "marks": 1
     },
     {
       "id": 39,
+      "question": "Backup means:",
       "options": [
         "Formatting without copy",
-        "Unplugging forever",
         "Deleting all files",
+        "Unplugging forever",
         "Keeping copies of important data"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "Backup means:"
+      "marks": 1
     },
     {
       "id": 40,
+      "question": "In binary, 10 represents decimal:",
       "options": [
-        "10",
         "3",
+        "10",
         "2",
         "1"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "In binary, 10 represents decimal:"
+      "marks": 1
     },
     {
       "id": 41,
+      "question": "The full form of IP in networking is commonly:",
       "options": [
+        "Input Password",
         "Internet Protocol",
         "Instant Processing only",
-        "Internal Printer",
-        "Input Password"
+        "Internal Printer"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "The full form of IP in networking is commonly:"
+      "marks": 1
     },
     {
       "id": 42,
+      "question": "URL stands for:",
       "options": [
-        "User Real Login",
         "Uniform Resource Locator",
         "Unique ROM Link",
-        "Universal Random List"
+        "Universal Random List",
+        "User Real Login"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "URL stands for:"
+      "marks": 1
     },
     {
       "id": 43,
+      "question": "A file extension .xlsx is commonly associated with:",
       "options": [
         "Excel workbook",
-        "Word only",
         "PowerPoint only",
+        "Word only",
         "Image only"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "A file extension .xlsx is commonly associated with:"
+      "marks": 1
     },
     {
       "id": 44,
+      "question": "Copy and paste shortcuts are commonly:",
       "options": [
-        "Shift+Delete only",
-        "Ctrl+C and Ctrl+V",
+        "Alt+F4 only",
         "Ctrl+Z and Ctrl+Y only",
-        "Alt+F4 only"
+        "Ctrl+C and Ctrl+V",
+        "Shift+Delete only"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "Copy and paste shortcuts are commonly:"
+      "marks": 1
     },
     {
       "id": 45,
+      "question": "In presentations, excessive animations can:",
       "options": [
         "Cool the CPU always",
-        "Distract the audience",
+        "Replace content quality always positively",
         "Increase RAM permanently",
-        "Replace content quality always positively"
+        "Distract the audience"
       ],
       "section": "Computers and Information Technology",
-      "marks": 1,
-      "question": "In presentations, excessive animations can:"
+      "marks": 1
     },
     {
       "id": 46,
+      "question": "Which arrangement is correct from typically fastest/smallest toward larger permanent store?",
       "options": [
-        "Printer → Scanner → CPU",
-        "HDD → Cache → RAM only reverse always wrong",
+        "Monitor → Keyboard → Mouse",
         "Cache → RAM → SSD/HDD",
-        "Monitor → Keyboard → Mouse"
+        "HDD → Cache → RAM only reverse always wrong",
+        "Printer → Scanner → CPU"
       ],
       "section": "Achievers Section",
-      "marks": 3,
-      "question": "Which arrangement is correct from typically fastest/smallest toward larger permanent store?"
+      "marks": 3
     },
     {
       "id": 47,
+      "question": "You receive an email asking for your school login password to ‘verify account’. You should:",
       "options": [
         "Change nothing and ignore security forever",
-        "Post password on social media",
         "Not share the password; verify via official channels",
-        "Reply with the password immediately"
+        "Reply with the password immediately",
+        "Post password on social media"
       ],
       "section": "Achievers Section",
-      "marks": 3,
-      "question": "You receive an email asking for your school login password to ‘verify account’. You should:"
+      "marks": 3
     },
     {
       "id": 48,
+      "question": "Convert decimal 13 to binary:",
       "options": [
-        "1011",
-        "1001",
         "1110",
-        "1101"
+        "1101",
+        "1001",
+        "1011"
       ],
       "section": "Achievers Section",
-      "marks": 3,
-      "question": "Convert decimal 13 to binary:"
+      "marks": 3
     },
     {
       "id": 49,
+      "question": "In a spreadsheet, cell A1 has 10, B1 has 20. Formula =A1+B1 in C1 shows:",
       "options": [
-        "30",
         "1020",
         "A1B1",
-        "Error always"
+        "Error always",
+        "30"
       ],
       "section": "Achievers Section",
-      "marks": 3,
-      "question": "In a spreadsheet, cell A1 has 10, B1 has 20. Formula =A1+B1 in C1 shows:"
+      "marks": 3
     },
     {
       "id": 50,
+      "question": "Why is a network password on home Wi-Fi important?",
       "options": [
-        "It replaces antivirus completely always",
         "It helps prevent unauthorised users from using the network",
+        "It replaces antivirus completely always",
         "It makes cables unnecessary for electricity",
         "It increases the room temperature"
       ],
       "section": "Achievers Section",
-      "marks": 3,
-      "question": "Why is a network password on home Wi-Fi important?"
+      "marks": 3
     }
-  ],
-  "durationMinutes": 30
+  ]
 }

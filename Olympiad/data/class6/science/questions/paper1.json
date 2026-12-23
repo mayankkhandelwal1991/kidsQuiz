@@ -1,20 +1,21 @@
 {
   "class": 6,
   "subject": "Science",
-  "paper": 1,
-  "title": "Class 6 Science — Paper 1",
   "durationMinutes": 30,
-  "totalMarks": 60,
   "patternNote": "Original practice paper aligned to SOF 2023–2025 pattern and Class 6 syllabus (not a copyrighted SOF paper).",
   "yearStyle": "2023-2025",
+  "paper": 1,
+  "title": "Class 6 Science — Paper 1",
+  "totalQuestions": 50,
+  "totalMarks": 60,
   "questions": [
     {
       "id": 1,
       "question": "Find the next: 5, 10, 20, 40, __.",
       "options": [
+        "80",
         "70",
         "50",
-        "80",
         "60"
       ],
       "section": "Logical Reasoning",
@@ -24,10 +25,10 @@
       "id": 2,
       "question": "Odd one out: Photosynthesis, Respiration, Digestion, Evaporation",
       "options": [
-        "Digestion",
-        "Respiration",
+        "Photosynthesis",
         "Evaporation",
-        "Photosynthesis"
+        "Digestion",
+        "Respiration"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -48,10 +49,10 @@
       "id": 4,
       "question": "If ‘Plant’ is related to ‘Chlorophyll’, then ‘Blood’ is related to:",
       "options": [
-        "Haemoglobin",
+        "Chloroplast",
         "Starch",
         "Cellulose",
-        "Chloroplast"
+        "Haemoglobin"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -60,9 +61,9 @@
       "id": 5,
       "question": "Which does not belong: Mercury, Venus, Mars, Moon",
       "options": [
+        "Moon",
         "Mercury",
         "Venus",
-        "Moon",
         "Mars"
       ],
       "section": "Logical Reasoning",
@@ -72,10 +73,10 @@
       "id": 6,
       "question": "Series: 2, 6, 12, 20, 30, __.",
       "options": [
-        "32",
         "36",
-        "40",
-        "42"
+        "42",
+        "32",
+        "40"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -84,10 +85,10 @@
       "id": 7,
       "question": "A is taller than B but shorter than C. D is shorter than B. Who is tallest?",
       "options": [
+        "A",
         "B",
-        "D",
         "C",
-        "A"
+        "D"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -96,10 +97,10 @@
       "id": 8,
       "question": "If all flowers are plants and some plants are green, which is true?",
       "options": [
-        "All green things are flowers",
         "Some flowers may be green",
-        "All plants are flowers",
-        "No flower is a plant"
+        "All green things are flowers",
+        "No flower is a plant",
+        "All plants are flowers"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -108,10 +109,10 @@
       "id": 9,
       "question": "Mirror image pattern: which letter looks the same in a vertical mirror?",
       "options": [
-        "B",
+        "F",
         "A",
         "C",
-        "F"
+        "B"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -121,9 +122,9 @@
       "question": "In a certain code, WATER is written as XBUFS. Then LIGHT is written as:",
       "options": [
         "KHGFS",
-        "MJHIU",
+        "MHHIU",
         "MJGIU",
-        "MHHIU"
+        "MJHIU"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -132,10 +133,10 @@
       "id": 11,
       "question": "The process by which green plants make food is called:",
       "options": [
-        "Germination",
-        "Photosynthesis",
         "Respiration",
-        "Transpiration"
+        "Transpiration",
+        "Photosynthesis",
+        "Germination"
       ],
       "section": "Science",
       "marks": 1
@@ -144,9 +145,9 @@
       "id": 12,
       "question": "The green pigment in leaves is:",
       "options": [
-        "Melanin",
         "Carotene only",
         "Chlorophyll",
+        "Melanin",
         "Haemoglobin"
       ],
       "section": "Science",
@@ -156,9 +157,9 @@
       "id": 13,
       "question": "Which gas is released by plants during photosynthesis?",
       "options": [
+        "Nitrogen",
         "Oxygen",
         "Carbon dioxide",
-        "Nitrogen",
         "Hydrogen"
       ],
       "section": "Science",
@@ -168,10 +169,10 @@
       "id": 14,
       "question": "Animals that eat only plants are called:",
       "options": [
-        "Parasites",
-        "Herbivores",
         "Omnivores",
-        "Carnivores"
+        "Carnivores",
+        "Herbivores",
+        "Parasites"
       ],
       "section": "Science",
       "marks": 1
@@ -180,10 +181,10 @@
       "id": 15,
       "question": "Vitamin C deficiency causes:",
       "options": [
-        "Scurvy",
-        "Rickets",
+        "Night blindness",
         "Anaemia only",
-        "Night blindness"
+        "Rickets",
+        "Scurvy"
       ],
       "section": "Science",
       "marks": 1
@@ -192,9 +193,9 @@
       "id": 16,
       "question": "Which nutrient mainly gives us energy?",
       "options": [
-        "Minerals only",
         "Vitamins",
         "Water",
+        "Minerals only",
         "Carbohydrates"
       ],
       "section": "Science",
@@ -204,10 +205,10 @@
       "id": 17,
       "question": "Roughage in our diet is important because it:",
       "options": [
-        "Is a vitamin",
-        "Replaces water",
         "Builds muscles only",
-        "Helps in bowel movement"
+        "Helps in bowel movement",
+        "Is a vitamin",
+        "Replaces water"
       ],
       "section": "Science",
       "marks": 1
@@ -217,9 +218,9 @@
       "question": "Cotton is obtained from:",
       "options": [
         "Cotton plant",
+        "Jute only as stem fibre for cotton",
         "Sheep",
-        "Silkworm",
-        "Jute only as stem fibre for cotton"
+        "Silkworm"
       ],
       "section": "Science",
       "marks": 1
@@ -228,10 +229,10 @@
       "id": 19,
       "question": "Silk is obtained from:",
       "options": [
+        "Cotton plant",
         "Sheep",
-        "Silkworm",
         "Flax",
-        "Cotton plant"
+        "Silkworm"
       ],
       "section": "Science",
       "marks": 1
@@ -242,8 +243,8 @@
       "options": [
         "Lustrous only",
         "Transparent",
-        "Translucent",
-        "Opaque"
+        "Opaque",
+        "Translucent"
       ],
       "section": "Science",
       "marks": 1
@@ -252,10 +253,10 @@
       "id": 21,
       "question": "Which of the following is soluble in water?",
       "options": [
-        "Salt",
-        "Sand",
+        "Sawdust",
         "Chalk powder",
-        "Sawdust"
+        "Salt",
+        "Sand"
       ],
       "section": "Science",
       "marks": 1
@@ -264,10 +265,10 @@
       "id": 22,
       "question": "The process of conversion of water vapour into liquid water is:",
       "options": [
+        "Sublimation",
         "Condensation",
         "Evaporation",
-        "Melting",
-        "Sublimation"
+        "Melting"
       ],
       "section": "Science",
       "marks": 1
@@ -276,10 +277,10 @@
       "id": 23,
       "question": "Separation of tea leaves from tea using a strainer is:",
       "options": [
-        "Filtration",
-        "Chromatography",
         "Distillation",
-        "Sedimentation"
+        "Sedimentation",
+        "Filtration",
+        "Chromatography"
       ],
       "section": "Science",
       "marks": 1
@@ -288,9 +289,9 @@
       "id": 24,
       "question": "A change that cannot be easily reversed is:",
       "options": [
-        "Burning of paper",
         "Stretching a rubber band",
         "Melting of ice",
+        "Burning of paper",
         "Folding paper"
       ],
       "section": "Science",
@@ -300,10 +301,10 @@
       "id": 25,
       "question": "Which is a chemical change?",
       "options": [
-        "Tearing of paper",
-        "Melting of wax",
+        "Dissolving sugar",
         "Rusting of iron",
-        "Dissolving sugar"
+        "Melting of wax",
+        "Tearing of paper"
       ],
       "section": "Science",
       "marks": 1
@@ -324,9 +325,9 @@
       "id": 27,
       "question": "The bone that protects the brain is the:",
       "options": [
-        "Rib cage",
         "Femur",
         "Pelvis",
+        "Rib cage",
         "Skull"
       ],
       "section": "Science",
@@ -336,10 +337,10 @@
       "id": 28,
       "question": "Earthworms move using:",
       "options": [
-        "Fins only",
         "Legs with joints like humans",
         "Muscles and bristles",
-        "Wings"
+        "Wings",
+        "Fins only"
       ],
       "section": "Science",
       "marks": 1
@@ -348,10 +349,10 @@
       "id": 29,
       "question": "The SI unit of length is:",
       "options": [
-        "Metre",
         "Centimetre",
-        "Inch",
-        "Kilometre"
+        "Kilometre",
+        "Metre",
+        "Inch"
       ],
       "section": "Science",
       "marks": 1
@@ -360,10 +361,10 @@
       "id": 30,
       "question": "A body is said to be in motion if it:",
       "options": [
+        "Has mass only",
         "Is heavy",
-        "Remains at rest",
         "Changes position with time",
-        "Has mass only"
+        "Remains at rest"
       ],
       "section": "Science",
       "marks": 1
@@ -372,9 +373,9 @@
       "id": 31,
       "question": "Shadows are formed because light:",
       "options": [
-        "Has no speed",
-        "Is a form of sound",
         "Travels in straight lines",
+        "Is a form of sound",
+        "Has no speed",
         "Bends around all objects always"
       ],
       "section": "Science",
@@ -384,10 +385,10 @@
       "id": 32,
       "question": "An opaque object forms a:",
       "options": [
-        "Dark shadow",
+        "Coloured rainbow always",
         "Transparent image only",
         "No shadow ever",
-        "Coloured rainbow always"
+        "Dark shadow"
       ],
       "section": "Science",
       "marks": 1
@@ -396,10 +397,10 @@
       "id": 33,
       "question": "A mirror that can form a real inverted image of the sun (burning paper) is a:",
       "options": [
-        "Plane mirror",
-        "Convex mirror",
         "Concave mirror",
-        "Rough metal sheet"
+        "Rough metal sheet",
+        "Convex mirror",
+        "Plane mirror"
       ],
       "section": "Science",
       "marks": 1
@@ -408,10 +409,10 @@
       "id": 34,
       "question": "Electric current is the flow of:",
       "options": [
-        "Charges",
-        "Only heat",
         "Only light",
-        "Only sound"
+        "Only heat",
+        "Only sound",
+        "Charges"
       ],
       "section": "Science",
       "marks": 1
@@ -420,8 +421,8 @@
       "id": 35,
       "question": "Which material is a good conductor of electricity?",
       "options": [
-        "Copper",
         "Rubber",
+        "Copper",
         "Dry wood",
         "Plastic"
       ],
@@ -432,10 +433,10 @@
       "id": 36,
       "question": "In an electric circuit, a switch is used to:",
       "options": [
+        "Open or close the circuit",
         "Measure temperature only",
-        "Produce food",
         "Increase mass of wire",
-        "Open or close the circuit"
+        "Produce food"
       ],
       "section": "Science",
       "marks": 1
@@ -445,9 +446,9 @@
       "question": "The layer of air around the Earth is called:",
       "options": [
         "Lithosphere",
-        "Biosphere only",
+        "Atmosphere",
         "Hydrosphere",
-        "Atmosphere"
+        "Biosphere only"
       ],
       "section": "Science",
       "marks": 1
@@ -456,9 +457,9 @@
       "id": 38,
       "question": "About how much of the Earth’s surface is covered with water?",
       "options": [
-        "About one-fourth",
-        "Almost none",
         "Exactly half",
+        "Almost none",
+        "About one-fourth",
         "About three-fourths"
       ],
       "section": "Science",
@@ -468,10 +469,10 @@
       "id": 39,
       "question": "Rainwater harvesting helps in:",
       "options": [
+        "Stopping photosynthesis",
         "Recharging groundwater",
-        "Increasing air pollution",
         "Destroying soil only",
-        "Stopping photosynthesis"
+        "Increasing air pollution"
       ],
       "section": "Science",
       "marks": 1
@@ -480,10 +481,10 @@
       "id": 40,
       "question": "Biodegradable waste includes:",
       "options": [
-        "Vegetable peels",
         "Metal cans",
-        "Glass jars",
-        "Plastic bottles"
+        "Plastic bottles",
+        "Vegetable peels",
+        "Glass jars"
       ],
       "section": "Science",
       "marks": 1
@@ -492,9 +493,9 @@
       "id": 41,
       "question": "Which of these is a non-biodegradable waste?",
       "options": [
-        "Leftover food",
-        "Plastic bag",
         "Paper (usually)",
+        "Plastic bag",
+        "Leftover food",
         "Fruit peels"
       ],
       "section": "Science",
@@ -505,9 +506,9 @@
       "question": "Stomata in leaves help mainly in:",
       "options": [
         "Exchange of gases",
-        "Absorbing minerals from soil",
+        "Transporting food to roots only",
         "Producing seeds",
-        "Transporting food to roots only"
+        "Absorbing minerals from soil"
       ],
       "section": "Science",
       "marks": 1
@@ -516,10 +517,10 @@
       "id": 43,
       "question": "The process of loss of water from aerial parts of a plant is:",
       "options": [
-        "Fertilisation",
-        "Transpiration",
         "Pollination",
-        "Photosynthesis"
+        "Photosynthesis",
+        "Transpiration",
+        "Fertilisation"
       ],
       "section": "Science",
       "marks": 1
@@ -528,10 +529,10 @@
       "id": 44,
       "question": "Which vitamin is produced in the skin in sunlight?",
       "options": [
-        "Vitamin B12 only",
-        "Vitamin K only",
         "Vitamin D",
-        "Vitamin C"
+        "Vitamin C",
+        "Vitamin B12 only",
+        "Vitamin K only"
       ],
       "section": "Science",
       "marks": 1
@@ -540,10 +541,10 @@
       "id": 45,
       "question": "A balanced diet should contain:",
       "options": [
-        "Only proteins and fats",
-        "Only carbohydrates",
+        "Only vitamins",
         "Carbohydrates, proteins, fats, vitamins, minerals, water and roughage",
-        "Only vitamins"
+        "Only carbohydrates",
+        "Only proteins and fats"
       ],
       "section": "Science",
       "marks": 1
@@ -552,10 +553,10 @@
       "id": 46,
       "question": "Two identical cups of hot water are left: one covered, one open. The open cup cools faster mainly due to:",
       "options": [
-        "Only sound energy",
         "Greater evaporation and heat loss",
+        "Magnetic field of Earth",
         "Photosynthesis",
-        "Magnetic field of Earth"
+        "Only sound energy"
       ],
       "section": "Achievers Section",
       "marks": 3
@@ -565,8 +566,8 @@
       "question": "In a simple circuit, bulb does not glow though cells are fresh. A possible reason is:",
       "options": [
         "Bulb glass is transparent",
-        "Copper is a conductor",
         "Air has oxygen",
+        "Copper is a conductor",
         "The circuit is open or a wire is broken / poor connection"
       ],
       "section": "Achievers Section",
@@ -576,10 +577,10 @@
       "id": 48,
       "question": "Why is a diet with only rice for many weeks unhealthy for a growing child?",
       "options": [
-        "It lacks adequate proteins, vitamins and minerals needed for growth",
-        "Rice has no carbohydrates",
         "Rice is non-biodegradable",
-        "Rice blocks sunlight"
+        "Rice blocks sunlight",
+        "It lacks adequate proteins, vitamins and minerals needed for growth",
+        "Rice has no carbohydrates"
       ],
       "section": "Achievers Section",
       "marks": 3
@@ -588,10 +589,10 @@
       "id": 49,
       "question": "Separating cream from milk by churning works because of difference in:",
       "options": [
-        "Boiling points only of metals",
-        "Density of components",
         "Colour only",
-        "Magnetic properties"
+        "Density of components",
+        "Magnetic properties",
+        "Boiling points only of metals"
       ],
       "section": "Achievers Section",
       "marks": 3
@@ -600,9 +601,9 @@
       "id": 50,
       "question": "A plant is kept in dark for 48 hours, then one leaf is tested for starch. The result is usually negative because:",
       "options": [
+        "Plants do not have starch ever",
         "Photosynthesis did not occur without light, so starch was not made (and stored starch may be used up)",
         "Chlorophyll becomes protein in dark",
-        "Plants do not have starch ever",
         "Roots stop absorbing water in dark always"
       ],
       "section": "Achievers Section",

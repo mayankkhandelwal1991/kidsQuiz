@@ -1,21 +1,22 @@
 {
   "class": 1,
   "subject": "English",
-  "paper": 2,
-  "title": "Class 1 English — Paper 2",
   "durationMinutes": 25,
-  "totalMarks": 25,
   "patternNote": "Olympiad-style practice for Class 1, built from NCERT-level content: 15 × 1 mark + 5 Achievers × 2 marks. Not an official exam paper.",
   "yearStyle": "2023-2025",
+  "paper": 2,
+  "title": "Class 1 English — Paper 2",
+  "totalQuestions": 20,
+  "totalMarks": 25,
   "questions": [
     {
       "id": 1,
       "question": "Opposite of ‘up’ is…",
       "options": [
-        "empty",
         "sad",
+        "down",
         "dry",
-        "down"
+        "empty"
       ],
       "section": "Word & Structure Knowledge",
       "marks": 1
@@ -60,56 +61,44 @@
       "id": 5,
       "question": "Which is a vegetable?",
       "options": [
-        "Carrot",
+        "Mango",
         "Banana",
         "Apple",
-        "Mango"
+        "Carrot"
       ],
       "section": "Word & Structure Knowledge",
       "marks": 1
     },
     {
       "id": 6,
-      "question": "Opposite of ‘big’ is…",
+      "question": "What color is the sun usually drawn as?",
       "options": [
-        "cold",
-        "small",
-        "out",
-        "sad"
+        "Purple",
+        "Yellow",
+        "Blue",
+        "Green"
       ],
       "section": "Word & Structure Knowledge",
       "marks": 1
     },
     {
       "id": 7,
-      "question": "What color is the sun usually drawn as?",
-      "options": [
-        "Blue",
-        "Green",
-        "Purple",
-        "Yellow"
-      ],
-      "section": "Word & Structure Knowledge",
-      "marks": 1
-    },
-    {
-      "id": 8,
       "question": "Spell: s-u-n",
       "options": [
+        "SUN",
         "FUN",
         "BUN",
-        "SUN",
         "RUN"
       ],
       "section": "Word & Structure Knowledge",
       "marks": 1
     },
     {
-      "id": 9,
+      "id": 8,
       "question": "Which word means the same as 'small'?",
       "options": [
-        "Wide",
         "Tall",
+        "Wide",
         "Little",
         "Big"
       ],
@@ -117,7 +106,7 @@
       "marks": 1
     },
     {
-      "id": 10,
+      "id": 9,
       "question": "Opposite of ‘tall’ is…",
       "options": [
         "dry",
@@ -129,43 +118,31 @@
       "marks": 1
     },
     {
-      "id": 11,
+      "id": 10,
       "question": "Fill in: I saw ___ apple.",
       "options": [
-        "two",
-        "a",
+        "an",
         "many",
-        "an"
+        "a",
+        "two"
+      ],
+      "section": "Word & Structure Knowledge",
+      "marks": 1
+    },
+    {
+      "id": 11,
+      "question": "What word do we add to the end of most nouns to make them plural?",
+      "options": [
+        "-ing",
+        "-er",
+        "-s",
+        "-ed"
       ],
       "section": "Word & Structure Knowledge",
       "marks": 1
     },
     {
       "id": 12,
-      "question": "What word do we add to the end of most nouns to make them plural?",
-      "options": [
-        "-ed",
-        "-s",
-        "-ing",
-        "-er"
-      ],
-      "section": "Word & Structure Knowledge",
-      "marks": 1
-    },
-    {
-      "id": 13,
-      "question": "Fill in: I saw ___ owl.",
-      "options": [
-        "two",
-        "an",
-        "a",
-        "many"
-      ],
-      "section": "Word & Structure Knowledge",
-      "marks": 1
-    },
-    {
-      "id": 14,
       "question": "Which of these is a vowel: E or T?",
       "options": [
         "E",
@@ -177,7 +154,7 @@
       "marks": 1
     },
     {
-      "id": 15,
+      "id": 13,
       "question": "Which is a fruit: banana or potato?",
       "options": [
         "Potato",
@@ -189,13 +166,37 @@
       "marks": 1
     },
     {
+      "id": 14,
+      "question": "How many letters in 'CAT'?",
+      "options": [
+        "4",
+        "5",
+        "2",
+        "3"
+      ],
+      "section": "Word & Structure Knowledge",
+      "marks": 1
+    },
+    {
+      "id": 15,
+      "question": "Animal that says 'moo'?",
+      "options": [
+        "Cat",
+        "Pig",
+        "Dog",
+        "Cow"
+      ],
+      "section": "Word & Structure Knowledge",
+      "marks": 1
+    },
+    {
       "id": 16,
       "question": "What is the short form (contraction) of 'will not'?",
       "options": [
-        "can't",
+        "won't",
         "isn't",
         "don't",
-        "won't"
+        "can't"
       ],
       "section": "Achievers Section",
       "marks": 2
@@ -204,8 +205,8 @@
       "id": 17,
       "question": "What color word starts with 'B'?",
       "options": [
-        "Yellow",
         "Blue",
+        "Yellow",
         "Red",
         "Green"
       ],
@@ -217,9 +218,9 @@
       "question": "A young horse is called?",
       "options": [
         "Cub",
-        "Foal",
         "Calf",
-        "Kid"
+        "Kid",
+        "Foal"
       ],
       "section": "Achievers Section",
       "marks": 2
@@ -228,10 +229,10 @@
       "id": 19,
       "question": "Which word rhymes with ‘cat’?",
       "options": [
-        "cake",
         "hat",
         "sun",
-        "boat"
+        "boat",
+        "cake"
       ],
       "section": "Achievers Section",
       "marks": 2
@@ -240,8 +241,8 @@
       "id": 20,
       "question": "A,E,I,O,_? Fill blank.",
       "options": [
-        "U",
         "X",
+        "U",
         "Y",
         "B"
       ],

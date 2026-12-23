@@ -1,12 +1,13 @@
 {
   "class": 4,
-  "subject": "Computer Science",
-  "paper": 2,
-  "title": "Class 4 Computer Science — Paper 2",
+  "subject": "Computer",
   "durationMinutes": 25,
-  "totalMarks": 25,
   "patternNote": "Olympiad-style practice for Class 4, built from NCERT-level content: 15 × 1 mark + 5 Achievers × 2 marks. Not an official exam paper.",
   "yearStyle": "2023-2025",
+  "paper": 2,
+  "title": "Class 4 Computer — Paper 2",
+  "totalQuestions": 20,
+  "totalMarks": 25,
   "questions": [
     {
       "id": 1,
@@ -14,8 +15,8 @@
       "options": [
         "Shake",
         "Close",
-        "Delete",
-        "Save"
+        "Save",
+        "Delete"
       ],
       "section": "Computers",
       "marks": 1
@@ -24,9 +25,9 @@
       "id": 2,
       "question": "Which of these is an input device?",
       "options": [
+        "Keyboard",
         "Speaker",
         "Monitor",
-        "Keyboard",
         "Printer"
       ],
       "section": "Computers",
@@ -36,10 +37,10 @@
       "id": 3,
       "question": "A computer program to watch videos and play songs is a…",
       "options": [
-        "Word processor",
-        "Media player",
         "Calculator",
-        "Paint"
+        "Word processor",
+        "Paint",
+        "Media player"
       ],
       "section": "Computers",
       "marks": 1
@@ -49,9 +50,9 @@
       "question": "Which program helps us do sums?",
       "options": [
         "Recycle Bin",
-        "Notepad",
+        "Paint",
         "Calculator",
-        "Paint"
+        "Notepad"
       ],
       "section": "Computers",
       "marks": 1
@@ -60,9 +61,9 @@
       "id": 5,
       "question": "A webcam is used to…",
       "options": [
+        "Take pictures and videos",
         "Play music",
         "Print",
-        "Take pictures and videos",
         "Type"
       ],
       "section": "Computers",
@@ -72,9 +73,9 @@
       "id": 6,
       "question": "A scanner is used to…",
       "options": [
-        "Make sound",
-        "Print",
         "Copy pictures from paper into the computer",
+        "Print",
+        "Make sound",
         "Type"
       ],
       "section": "Computers",
@@ -84,10 +85,10 @@
       "id": 7,
       "question": "Hardware means the parts of a computer we can…",
       "options": [
+        "Only hear",
         "Only dream",
-        "Touch",
         "Smell",
-        "Only hear"
+        "Touch"
       ],
       "section": "Computers",
       "marks": 1
@@ -96,9 +97,9 @@
       "id": 8,
       "question": "Ctrl + S is used to…",
       "options": [
-        "Search",
-        "Shut down",
         "Save",
+        "Shut down",
+        "Search",
         "Select all"
       ],
       "section": "Computers",
@@ -109,9 +110,9 @@
       "question": "Memory that stores our files for a long time is the…",
       "options": [
         "Keyboard",
+        "Hard disk",
         "Mouse pad",
-        "Speaker",
-        "Hard disk"
+        "Speaker"
       ],
       "section": "Computers",
       "marks": 1
@@ -120,10 +121,10 @@
       "id": 10,
       "question": "A file is stored inside a…",
       "options": [
-        "Monitor",
-        "Mouse",
         "Folder",
-        "Speaker"
+        "Speaker",
+        "Mouse",
+        "Monitor"
       ],
       "section": "Computers",
       "marks": 1
@@ -133,8 +134,8 @@
       "question": "Ctrl + Z is used to…",
       "options": [
         "Save",
-        "Undo",
         "Print",
+        "Undo",
         "Copy"
       ],
       "section": "Computers",
@@ -144,10 +145,10 @@
       "id": 12,
       "question": "To remove a file we don’t need, we ___ it.",
       "options": [
-        "Delete",
         "Print",
+        "Save",
         "Copy",
-        "Save"
+        "Delete"
       ],
       "section": "Computers",
       "marks": 1
@@ -156,9 +157,9 @@
       "id": 13,
       "question": "A microphone is used to…",
       "options": [
+        "Record sound",
         "Show pictures",
         "Draw",
-        "Record sound",
         "Print"
       ],
       "section": "Computers",
@@ -180,9 +181,9 @@
       "id": 15,
       "question": "A computer virus is a…",
       "options": [
+        "Mouse",
         "Harmful program",
         "Germ that makes us sick",
-        "Mouse",
         "Cable"
       ],
       "section": "Computers",
@@ -192,9 +193,9 @@
       "id": 16,
       "question": "1 kilobyte (KB) is about…",
       "options": [
-        "1000 bytes",
-        "10 bytes",
         "1 byte",
+        "10 bytes",
+        "1000 bytes",
         "100 bytes"
       ],
       "section": "Achievers Section",
@@ -204,8 +205,8 @@
       "id": 17,
       "question": "E-mail is used to…",
       "options": [
-        "Send messages over the Internet",
         "Store water",
+        "Send messages over the Internet",
         "Cook food",
         "Draw pictures"
       ],
@@ -216,8 +217,8 @@
       "id": 18,
       "question": "Wi-Fi lets devices connect to the Internet…",
       "options": [
-        "Without wires",
         "Only with long wires",
+        "Without wires",
         "Using water",
         "Using paper"
       ],
@@ -229,8 +230,8 @@
       "question": "A set of step-by-step instructions to do a task is an…",
       "options": [
         "Input",
-        "Image",
         "Algorithm",
+        "Image",
         "Icon"
       ],
       "section": "Achievers Section",
@@ -240,10 +241,10 @@
       "id": 20,
       "question": "Artificial Intelligence (AI) helps computers to…",
       "options": [
-        "Learn and make smart choices",
+        "Eat",
         "Grow taller",
         "Sleep",
-        "Eat"
+        "Learn and make smart choices"
       ],
       "section": "Achievers Section",
       "marks": 2

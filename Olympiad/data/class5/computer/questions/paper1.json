@@ -1,21 +1,22 @@
 {
   "class": 5,
-  "subject": "Computer Science",
-  "paper": 1,
-  "title": "Class 5 Computer Science — Paper 1",
+  "subject": "Computer",
   "durationMinutes": 25,
-  "totalMarks": 25,
   "patternNote": "Olympiad-style practice for Class 5, built from NCERT-level content: 15 × 1 mark + 5 Achievers × 2 marks. Not an official exam paper.",
   "yearStyle": "2023-2025",
+  "paper": 1,
+  "title": "Class 5 Computer — Paper 1",
+  "totalQuestions": 20,
+  "totalMarks": 25,
   "questions": [
     {
       "id": 1,
       "question": "Wi-Fi lets devices connect to the Internet…",
       "options": [
-        "Using paper",
-        "Using water",
         "Only with long wires",
-        "Without wires"
+        "Using water",
+        "Without wires",
+        "Using paper"
       ],
       "section": "Computers",
       "marks": 1
@@ -24,10 +25,10 @@
       "id": 2,
       "question": "Which of these is a search engine?",
       "options": [
+        "Google",
         "Excel",
         "Paint",
-        "Windows",
-        "Google"
+        "Windows"
       ],
       "section": "Computers",
       "marks": 1
@@ -37,9 +38,9 @@
       "question": "Which of these is an example of AI we use?",
       "options": [
         "A paper boat",
+        "A pencil",
         "A voice assistant answering questions",
-        "A spoon",
-        "A pencil"
+        "A spoon"
       ],
       "section": "Computers",
       "marks": 1
@@ -48,10 +49,10 @@
       "id": 4,
       "question": "A strong password has…",
       "options": [
-        "Letters, numbers and symbols",
-        "Only 123",
+        "Your birthday",
         "Only your name",
-        "Your birthday"
+        "Letters, numbers and symbols",
+        "Only 123"
       ],
       "section": "Computers",
       "marks": 1
@@ -61,9 +62,9 @@
       "question": "1 kilobyte (KB) is about…",
       "options": [
         "1000 bytes",
-        "10 bytes",
+        "1 byte",
         "100 bytes",
-        "1 byte"
+        "10 bytes"
       ],
       "section": "Computers",
       "marks": 1
@@ -72,10 +73,10 @@
       "id": 6,
       "question": "Which device turns the computer’s output into sound?",
       "options": [
-        "Webcam",
         "Keyboard",
         "Scanner",
-        "Speaker"
+        "Speaker",
+        "Webcam"
       ],
       "section": "Computers",
       "marks": 1
@@ -84,10 +85,10 @@
       "id": 7,
       "question": "Which is the most common way to protect a computer from viruses?",
       "options": [
+        "Typing faster",
         "Antivirus software",
-        "Using a bigger mouse",
         "Turning the screen upside down",
-        "Typing faster"
+        "Using a bigger mouse"
       ],
       "section": "Computers",
       "marks": 1
@@ -96,9 +97,9 @@
       "id": 8,
       "question": "Downloading means…",
       "options": [
+        "Copying a file from the Internet to our computer",
         "Printing a file",
         "Drawing a file",
-        "Copying a file from the Internet to our computer",
         "Deleting a file"
       ],
       "section": "Computers",
@@ -108,10 +109,10 @@
       "id": 9,
       "question": "A program for making tables and doing sums with rows and columns is a…",
       "options": [
+        "Spreadsheet (e.g. Excel)",
         "Media player",
-        "Browser",
         "Paint",
-        "Spreadsheet (e.g. Excel)"
+        "Browser"
       ],
       "section": "Computers",
       "marks": 1
@@ -120,8 +121,8 @@
       "id": 10,
       "question": "Windows is an example of an…",
       "options": [
-        "Web page",
         "Operating system",
+        "Web page",
         "Printer",
         "Input device"
       ],
@@ -134,8 +135,8 @@
       "options": [
         "Typed",
         "Deleted at shutdown",
-        "Permanent",
-        "Printed"
+        "Printed",
+        "Permanent"
       ],
       "section": "Computers",
       "marks": 1
@@ -144,10 +145,10 @@
       "id": 12,
       "question": "If someone online is rude or scary, you should…",
       "options": [
-        "Reply rudely",
+        "Keep it a secret",
         "Share your address",
-        "Tell a parent or teacher",
-        "Keep it a secret"
+        "Reply rudely",
+        "Tell a parent or teacher"
       ],
       "section": "Computers",
       "marks": 1
@@ -157,9 +158,9 @@
       "question": "Changing the style and size of text is called…",
       "options": [
         "Deleting",
-        "Formatting",
         "Printing",
-        "Scanning"
+        "Scanning",
+        "Formatting"
       ],
       "section": "Computers",
       "marks": 1
@@ -168,9 +169,9 @@
       "id": 14,
       "question": "Artificial Intelligence (AI) helps computers to…",
       "options": [
-        "Sleep",
         "Grow taller",
         "Eat",
+        "Sleep",
         "Learn and make smart choices"
       ],
       "section": "Computers",
@@ -180,9 +181,9 @@
       "id": 15,
       "question": "RAM is the computer’s…",
       "options": [
-        "Working (temporary) memory",
         "Speaker",
         "Mouse",
+        "Working (temporary) memory",
         "Printer"
       ],
       "section": "Computers",
@@ -192,10 +193,10 @@
       "id": 16,
       "question": "Bold, Italic and Underline are used to change the look of…",
       "options": [
-        "Keyboard",
-        "Mouse",
         "Speaker",
-        "Text"
+        "Keyboard",
+        "Text",
+        "Mouse"
       ],
       "section": "Achievers Section",
       "marks": 2
@@ -205,9 +206,9 @@
       "question": "An e-mail address always has the symbol…",
       "options": [
         "@",
-        "#",
+        "%",
         "&",
-        "%"
+        "#"
       ],
       "section": "Achievers Section",
       "marks": 2
@@ -216,10 +217,10 @@
       "id": 18,
       "question": "A set of step-by-step instructions to do a task is an…",
       "options": [
-        "Input",
         "Algorithm",
-        "Image",
-        "Icon"
+        "Icon",
+        "Input",
+        "Image"
       ],
       "section": "Achievers Section",
       "marks": 2
@@ -228,9 +229,9 @@
       "id": 19,
       "question": "In coding, repeating steps again and again is called a…",
       "options": [
+        "Bug",
         "Font",
         "Icon",
-        "Bug",
         "Loop"
       ],
       "section": "Achievers Section",
@@ -240,10 +241,10 @@
       "id": 20,
       "question": "Being kind and safe online is called good…",
       "options": [
-        "Painting",
+        "Digital citizenship",
         "Printing",
-        "Typing",
-        "Digital citizenship"
+        "Painting",
+        "Typing"
       ],
       "section": "Achievers Section",
       "marks": 2

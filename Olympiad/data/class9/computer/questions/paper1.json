@@ -1,11 +1,13 @@
 {
   "class": 9,
   "subject": "Computer",
-  "paper": 1,
-  "totalQuestions": 50,
-  "totalMarks": 60,
   "patternNote": "ICSO pattern: Logical Reasoning 10×1 + Computers and IT 35×1 + Achievers Section 5×3 = 50 questions, 60 marks (SOF 2023–2025 style, original practice).",
   "yearStyle": "2023-2025",
+  "durationMinutes": 30,
+  "paper": 1,
+  "title": "Class 9 Computer — Paper 1",
+  "totalQuestions": 50,
+  "totalMarks": 60,
   "questions": [
     {
       "id": 1,
@@ -13,8 +15,8 @@
       "options": [
         "SBN",
         "QZL",
-        "SBM",
-        "SBN "
+        "SBN ",
+        "SBM"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -23,10 +25,10 @@
       "id": 2,
       "question": "Which comes next: Input → Process → ?",
       "options": [
-        "Only virus",
-        "Only cable",
         "Output",
-        "Only delete"
+        "Only delete",
+        "Only virus",
+        "Only cable"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -35,9 +37,9 @@
       "id": 3,
       "question": "Find missing: 5, 10, 20, 40, ?",
       "options": [
+        "50",
         "80",
         "70",
-        "50",
         "60"
       ],
       "section": "Logical Reasoning",
@@ -47,10 +49,10 @@
       "id": 4,
       "question": "Analogy: Pen : Write :: Keyboard : ?",
       "options": [
-        "Scan only",
         "Type",
         "Print only always",
-        "Cool"
+        "Cool",
+        "Scan only"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -60,9 +62,9 @@
       "question": "How many 2-digit numbers use only digits 1 and 0?",
       "options": [
         "3",
-        "1",
         "4",
-        "2"
+        "2",
+        "1"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -71,8 +73,8 @@
       "id": 6,
       "question": "If all codes are programs and some programs are games, then:",
       "options": [
-        "Some codes may be games (uncertain)",
         "No program is a code",
+        "Some codes may be games (uncertain)",
         "All games are codes",
         "All codes are games"
       ],
@@ -83,10 +85,10 @@
       "id": 7,
       "question": "Binary pattern: 1, 10, 11, 100, ?",
       "options": [
-        "1000",
         "101",
         "110",
-        "111"
+        "111",
+        "1000"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -97,8 +99,8 @@
       "options": [
         "CPU (logic gates group)",
         "OR",
-        "AND",
-        "NOT"
+        "NOT",
+        "AND"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -108,9 +110,9 @@
       "question": "Directions: Facing north, turn right, then right. You face:",
       "options": [
         "East",
-        "South",
         "North",
-        "West"
+        "West",
+        "South"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -119,10 +121,10 @@
       "id": 10,
       "question": "Complete: www stands for:",
       "options": [
-        "Web World Wide",
         "Wide World Web",
         "World Web Wide",
-        "World Wide Web"
+        "World Wide Web",
+        "Web World Wide"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -131,10 +133,10 @@
       "id": 11,
       "question": "HTML is used to:",
       "options": [
-        "Only cool the CPU",
-        "Only edit videos",
         "Create web page structure",
-        "Replace electricity"
+        "Only cool the CPU",
+        "Replace electricity",
+        "Only edit videos"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -143,10 +145,10 @@
       "id": 12,
       "question": "CSS is mainly used for:",
       "options": [
-        "Only compiling C++",
-        "Only database queries",
+        "Styling web pages",
         "Power supply",
-        "Styling web pages"
+        "Only compiling C++",
+        "Only database queries"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -155,10 +157,10 @@
       "id": 13,
       "question": "HTTP is a:",
       "options": [
-        "Antivirus brand only",
-        "Protocol for web communication",
         "Type of printer",
-        "Hardware chip"
+        "Antivirus brand only",
+        "Hardware chip",
+        "Protocol for web communication"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -167,10 +169,10 @@
       "id": 14,
       "question": "Phishing is a type of:",
       "options": [
+        "Disk defragmentation",
         "Hardware upgrade",
-        "Cyber attack / social engineering",
         "Printer error",
-        "Disk defragmentation"
+        "Cyber attack / social engineering"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -179,10 +181,10 @@
       "id": 15,
       "question": "Cloud computing provides:",
       "options": [
-        "Only local floppy disks",
+        "Only CRT monitors",
         "On-demand computing resources over the internet",
         "Only typewriters",
-        "Only CRT monitors"
+        "Only local floppy disks"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -191,10 +193,10 @@
       "id": 16,
       "question": "In Excel, the formula to add A1 and B1 is:",
       "options": [
-        "Sum A1 and B1 text",
         "A1+B1 without =",
         "=A1+B1",
-        "ADD(A1B1)"
+        "ADD(A1B1)",
+        "Sum A1 and B1 text"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -204,9 +206,9 @@
       "question": "A primary key in a database:",
       "options": [
         "Stores images only",
-        "Can be duplicated freely",
+        "Is only a password",
         "Uniquely identifies each record",
-        "Is only a password"
+        "Can be duplicated freely"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -216,9 +218,9 @@
       "question": "An algorithm is:",
       "options": [
         "A type of virus only",
-        "A hardware port",
         "A monitor brand",
-        "A step-by-step problem-solving procedure"
+        "A step-by-step problem-solving procedure",
+        "A hardware port"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -227,10 +229,10 @@
       "id": 19,
       "question": "Binary number 1010 in decimal is:",
       "options": [
+        "8",
         "5",
-        "12",
         "10",
-        "8"
+        "12"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -239,10 +241,10 @@
       "id": 20,
       "question": "Which is system software?",
       "options": [
+        "Operating system",
         "Photoshop only as OS",
-        "MS Word only as system",
         "Tally only as OS",
-        "Operating system"
+        "MS Word only as system"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -251,8 +253,8 @@
       "id": 21,
       "question": "CC in email means:",
       "options": [
-        "Computer Copy",
         "Cyber Crime",
+        "Computer Copy",
         "Central Control",
         "Carbon Copy"
       ],
@@ -263,9 +265,9 @@
       "id": 22,
       "question": "IoT stands for:",
       "options": [
-        "Inline of Tools",
         "Input of Text",
         "Image of Table",
+        "Inline of Tools",
         "Internet of Things"
       ],
       "section": "Computers and IT",
@@ -275,8 +277,8 @@
       "id": 23,
       "question": "LAN covers a:",
       "options": [
-        "Only satellites exclusive",
         "Entire planet only",
+        "Only satellites exclusive",
         "Only undersea cables exclusive",
         "Local area (small geographic)"
       ],
@@ -287,10 +289,10 @@
       "id": 24,
       "question": "In PPT, a slide transition is:",
       "options": [
-        "A network cable",
         "A database key",
         "Effect when moving between slides",
-        "A virus"
+        "A virus",
+        "A network cable"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -299,10 +301,10 @@
       "id": 25,
       "question": "Malware is:",
       "options": [
-        "Malicious software",
-        "A coding language for babies only",
         "A printer paper size",
-        "A type of monitor"
+        "A coding language for babies only",
+        "A type of monitor",
+        "Malicious software"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -311,8 +313,8 @@
       "id": 26,
       "question": "A byte can represent how many distinct values?",
       "options": [
-        "2",
         "8",
+        "2",
         "256",
         "1024"
       ],
@@ -323,10 +325,10 @@
       "id": 27,
       "question": "SSD compared to HDD generally offers:",
       "options": [
-        "No storage",
-        "Faster access speeds",
+        "Only slower always",
         "Only optical discs",
-        "Only slower always"
+        "No storage",
+        "Faster access speeds"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -335,8 +337,8 @@
       "id": 28,
       "question": "Python is a:",
       "options": [
-        "Only a snake in hardware",
         "High-level programming language",
+        "Only a snake in hardware",
         "Type of RAM",
         "Printer model"
       ],
@@ -347,10 +349,10 @@
       "id": 29,
       "question": "HTTPS indicates:",
       "options": [
-        "Offline mode only",
-        "Secure HTTP connection",
         "Only FTP",
-        "Broken network only"
+        "Secure HTTP connection",
+        "Broken network only",
+        "Offline mode only"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -359,9 +361,9 @@
       "id": 30,
       "question": "Booting is the process of:",
       "options": [
-        "Starting the computer / loading OS",
         "Only uninstalling",
         "Shutting printer ink",
+        "Starting the computer / loading OS",
         "Only defragmenting forever"
       ],
       "section": "Computers and IT",
@@ -384,9 +386,9 @@
       "question": "RAM is a type of:",
       "options": [
         "Volatile memory",
-        "Input device only",
+        "Output device",
         "Permanent storage only",
-        "Output device"
+        "Input device only"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -396,8 +398,8 @@
       "question": "The brain of the computer is the:",
       "options": [
         "UPS",
-        "CPU",
         "Keyboard",
+        "CPU",
         "Monitor"
       ],
       "section": "Computers and IT",
@@ -407,10 +409,10 @@
       "id": 34,
       "question": "In HTML, <br> is used for:",
       "options": [
-        "Table only",
-        "Bold only",
         "Line break",
-        "Image only"
+        "Image only",
+        "Table only",
+        "Bold only"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -419,10 +421,10 @@
       "id": 35,
       "question": "IP address identifies a:",
       "options": [
-        "Device on a network",
-        "Only a printer ink colour",
         "Only a keyboard key",
-        "Only a font"
+        "Device on a network",
+        "Only a font",
+        "Only a printer ink colour"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -431,10 +433,10 @@
       "id": 36,
       "question": "A firewall is used for:",
       "options": [
-        "Network security",
-        "Increasing RAM magically",
         "Cooling the CPU",
-        "Printing faster"
+        "Printing faster",
+        "Network security",
+        "Increasing RAM magically"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -443,10 +445,10 @@
       "id": 37,
       "question": "Strong passwords should be:",
       "options": [
-        "Long and unique with mixed characters",
-        "password",
         "Your name only",
-        "12345"
+        "12345",
+        "Long and unique with mixed characters",
+        "password"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -455,10 +457,10 @@
       "id": 38,
       "question": "AI stands for:",
       "options": [
-        "Analog Input only",
         "Automatic Ink",
-        "Application Installer only",
-        "Artificial Intelligence"
+        "Artificial Intelligence",
+        "Analog Input only",
+        "Application Installer only"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -467,9 +469,9 @@
       "id": 39,
       "question": "Which Excel function finds the average?",
       "options": [
-        "CONCAT",
-        "MID",
         "AVERAGE",
+        "MID",
+        "CONCAT",
         "MEANONLY"
       ],
       "section": "Computers and IT",
@@ -479,10 +481,10 @@
       "id": 40,
       "question": "SQL is used to:",
       "options": [
-        "Query and manage databases",
         "Paint images only",
-        "Compile only assembly always",
-        "Design only CPU fans"
+        "Query and manage databases",
+        "Design only CPU fans",
+        "Compile only assembly always"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -491,10 +493,10 @@
       "id": 41,
       "question": "In programming, a loop is used to:",
       "options": [
-        "Delete the OS",
+        "Only print once never again",
         "Repeat a set of instructions",
-        "Shut down permanently",
-        "Only print once never again"
+        "Delete the OS",
+        "Shut down permanently"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -515,9 +517,9 @@
       "id": 43,
       "question": "URL stands for:",
       "options": [
+        "User Random Login",
         "Universal Record Link",
         "Uniform Resource Locator",
-        "User Random Login",
         "United Resource List"
       ],
       "section": "Computers and IT",
@@ -529,8 +531,8 @@
       "options": [
         "Copying data for recovery",
         "Overclocking CPU",
-        "Formatting only",
-        "Deleting all files"
+        "Deleting all files",
+        "Formatting only"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -539,10 +541,10 @@
       "id": 45,
       "question": "A compiler:",
       "options": [
-        "Translates high-level code to machine code",
-        "Only stores passwords",
         "Only displays web pages",
-        "Only connects printers"
+        "Only stores passwords",
+        "Only connects printers",
+        "Translates high-level code to machine code"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -551,10 +553,10 @@
       "id": 46,
       "question": "If each email attachment max is 25 MB and you have 3 files of 10 MB each, can you send in one mail as separate attachments under a 25 MB total limit?",
       "options": [
-        "Yes, always",
-        "Only if images",
         "Only on Sundays",
-        "No, total 30 MB exceeds 25 MB"
+        "Yes, always",
+        "No, total 30 MB exceeds 25 MB",
+        "Only if images"
       ],
       "section": "Achievers Section",
       "marks": 3
@@ -563,10 +565,10 @@
       "id": 47,
       "question": "In Excel, =SUM(A1:A5) adds:",
       "options": [
+        "Only A1 and A5",
         "Entire worksheet always",
         "Only text in A1",
-        "Values from A1 through A5",
-        "Only A1 and A5"
+        "Values from A1 through A5"
       ],
       "section": "Achievers Section",
       "marks": 3
@@ -587,10 +589,10 @@
       "id": 49,
       "question": "Output of logic: If A=1, B=0, A AND (NOT B) is:",
       "options": [
-        "1",
         "2",
+        "undefined always",
         "0",
-        "undefined always"
+        "1"
       ],
       "section": "Achievers Section",
       "marks": 3
@@ -600,13 +602,12 @@
       "question": "A 2 Mbps connection downloads at most about how many megabits in 10 seconds (ideal)?",
       "options": [
         "200 megabits",
-        "20 megabits",
         "2 megabits",
+        "20 megabits",
         "0.2 megabits"
       ],
       "section": "Achievers Section",
       "marks": 3
     }
-  ],
-  "durationMinutes": 30
+  ]
 }

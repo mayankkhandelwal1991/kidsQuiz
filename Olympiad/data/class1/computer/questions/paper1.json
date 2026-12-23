@@ -1,21 +1,22 @@
 {
   "class": 1,
-  "subject": "Computer Science",
-  "paper": 1,
-  "title": "Class 1 Computer Science — Paper 1",
+  "subject": "Computer",
   "durationMinutes": 25,
-  "totalMarks": 25,
   "patternNote": "Olympiad-style practice for Class 1, built from NCERT-level content: 15 × 1 mark + 5 Achievers × 2 marks. Not an official exam paper.",
   "yearStyle": "2023-2025",
+  "paper": 1,
+  "title": "Class 1 Computer — Paper 1",
+  "totalQuestions": 20,
+  "totalMarks": 25,
   "questions": [
     {
       "id": 1,
       "question": "We click with the…",
       "options": [
         "Monitor",
-        "Speaker",
         "Mouse",
-        "Printer"
+        "Printer",
+        "Speaker"
       ],
       "section": "Computers",
       "marks": 1
@@ -24,10 +25,10 @@
       "id": 2,
       "question": "A computer is a…",
       "options": [
-        "Animal",
-        "Fruit",
+        "Plant",
         "Machine",
-        "Plant"
+        "Animal",
+        "Fruit"
       ],
       "section": "Computers",
       "marks": 1
@@ -36,10 +37,10 @@
       "id": 3,
       "question": "We should sit ___ from the screen.",
       "options": [
-        "Very close",
         "On top of it",
-        "Under the table",
-        "At a safe distance"
+        "Very close",
+        "At a safe distance",
+        "Under the table"
       ],
       "section": "Computers",
       "marks": 1
@@ -48,10 +49,10 @@
       "id": 4,
       "question": "The small arrow we move on the screen is the…",
       "options": [
-        "Speaker",
         "Key",
-        "Monitor",
-        "Mouse pointer"
+        "Speaker",
+        "Mouse pointer",
+        "Monitor"
       ],
       "section": "Computers",
       "marks": 1
@@ -72,10 +73,10 @@
       "id": 6,
       "question": "The part that looks like a TV is the…",
       "options": [
+        "Monitor",
         "Speaker",
-        "Mouse",
         "Keyboard",
-        "Monitor"
+        "Mouse"
       ],
       "section": "Computers",
       "marks": 1
@@ -84,10 +85,10 @@
       "id": 7,
       "question": "Which of these is NOT a part of a computer?",
       "options": [
-        "Keyboard",
         "Mouse",
         "Monitor",
-        "Pillow"
+        "Pillow",
+        "Keyboard"
       ],
       "section": "Computers",
       "marks": 1
@@ -96,10 +97,10 @@
       "id": 8,
       "question": "A computer works with…",
       "options": [
-        "Electricity",
+        "Sand",
         "Water",
         "Petrol",
-        "Sand"
+        "Electricity"
       ],
       "section": "Computers",
       "marks": 1
@@ -109,9 +110,9 @@
       "question": "We should not eat or drink near the…",
       "options": [
         "Computer",
-        "Garden",
+        "Kitchen",
         "Dining table",
-        "Kitchen"
+        "Garden"
       ],
       "section": "Computers",
       "marks": 1
@@ -122,8 +123,8 @@
       "options": [
         "Paint",
         "Notepad",
-        "Clock",
-        "Calculator"
+        "Calculator",
+        "Clock"
       ],
       "section": "Computers",
       "marks": 1
@@ -132,9 +133,9 @@
       "id": 11,
       "question": "A laptop is a computer we can…",
       "options": [
+        "Plant",
         "Wear",
         "Eat",
-        "Plant",
         "Carry"
       ],
       "section": "Computers",
@@ -144,10 +145,10 @@
       "id": 12,
       "question": "Which is a computer we hold in our hand?",
       "options": [
-        "Mobile phone (smartphone)",
-        "Fridge",
         "Fan",
-        "Chair"
+        "Mobile phone (smartphone)",
+        "Chair",
+        "Fridge"
       ],
       "section": "Computers",
       "marks": 1
@@ -156,10 +157,10 @@
       "id": 13,
       "question": "Before leaving, we should ___ the computer.",
       "options": [
-        "Wash",
-        "Throw",
         "Switch off",
-        "Hit"
+        "Hit",
+        "Wash",
+        "Throw"
       ],
       "section": "Computers",
       "marks": 1
@@ -168,10 +169,10 @@
       "id": 14,
       "question": "We switch on the computer with the…",
       "options": [
-        "Power button",
-        "Speaker",
         "Mouse wheel",
-        "Space bar"
+        "Speaker",
+        "Space bar",
+        "Power button"
       ],
       "section": "Computers",
       "marks": 1
@@ -180,10 +181,10 @@
       "id": 15,
       "question": "We hear sounds through the…",
       "options": [
-        "Speakers",
         "Monitor",
         "Mouse",
-        "Keyboard"
+        "Keyboard",
+        "Speakers"
       ],
       "section": "Computers",
       "marks": 1
@@ -192,10 +193,10 @@
       "id": 16,
       "question": "A tablet works by touching its…",
       "options": [
-        "Screen",
-        "Back",
         "Charger",
-        "Cover"
+        "Cover",
+        "Screen",
+        "Back"
       ],
       "section": "Achievers Section",
       "marks": 2
@@ -204,10 +205,10 @@
       "id": 17,
       "question": "Which key removes a letter?",
       "options": [
-        "Backspace",
-        "Alt",
         "Shift",
-        "Enter"
+        "Backspace",
+        "Enter",
+        "Alt"
       ],
       "section": "Achievers Section",
       "marks": 2
@@ -228,10 +229,10 @@
       "id": 19,
       "question": "A computer can do sums very…",
       "options": [
-        "Lazily",
-        "Sleepily",
         "Fast",
-        "Slowly"
+        "Slowly",
+        "Sleepily",
+        "Lazily"
       ],
       "section": "Achievers Section",
       "marks": 2
@@ -240,10 +241,10 @@
       "id": 20,
       "question": "Which key starts a new line?",
       "options": [
-        "Shift",
+        "Enter",
         "Space bar",
-        "Tab",
-        "Enter"
+        "Shift",
+        "Tab"
       ],
       "section": "Achievers Section",
       "marks": 2

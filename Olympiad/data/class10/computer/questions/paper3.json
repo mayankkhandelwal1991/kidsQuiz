@@ -1,9 +1,6 @@
 {
   "class": 10,
-  "subject": "computer",
-  "paper": 3,
-  "totalQuestions": 50,
-  "totalMarks": 60,
+  "subject": "Computer",
   "yearStyle": "2023-2025",
   "patternNote": "Original practice paper aligned to SOF 2023–2025 pattern & syllabus. Not an official SOF paper. ICSO pattern: Logical Reasoning 10×1 + Computers and IT 35×1 + Achievers 5×3 = 50 questions / 60 marks",
   "sections": [
@@ -23,607 +20,611 @@
       "marksEach": 3
     }
   ],
+  "durationMinutes": 30,
+  "paper": 3,
+  "title": "Class 10 Computer — Paper 3",
+  "totalQuestions": 50,
+  "totalMarks": 60,
   "questions": [
     {
       "id": 1,
-      "section": "Logical Reasoning",
-      "options": [
-        "25",
-        "23",
-        "26",
-        "24"
-      ],
-      "marks": 1,
-      "question": "Next: 8, 12, 16, 20, __"
-    },
-    {
-      "id": 2,
-      "section": "Logical Reasoning",
-      "options": [
-        "Monitor",
-        "Wheat",
-        "Keyboard",
-        "Mouse"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: Odd one out: Keyboard, Mouse, Monitor, Wheat"
-    },
-    {
-      "id": 3,
-      "section": "Logical Reasoning",
-      "options": [
-        "Store fuel",
-        "Display",
-        "Type only",
-        "Print only"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: Analogy: CPU : Process :: Monitor : ?"
-    },
-    {
-      "id": 4,
-      "section": "Logical Reasoning",
-      "options": [
-        "26",
-        "24",
-        "30",
-        "20"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: If CAT = 24 (A=1 sum), DOG = ?"
-    },
-    {
-      "id": 5,
-      "section": "Logical Reasoning",
-      "options": [
-        "110",
-        "1000",
-        "101",
-        "111"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: Binary next: 1, 10, 11, 100, ?"
-    },
-    {
-      "id": 6,
-      "section": "Logical Reasoning",
-      "options": [
-        "North",
-        "West",
-        "East",
-        "South"
-      ],
-      "marks": 1,
-      "question": "Face West, turn left, then left. Face:"
-    },
-    {
-      "id": 7,
-      "section": "Logical Reasoning",
-      "options": [
-        "AND",
-        "OR",
-        "CPU",
-        "NOT"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: Odd one: AND, OR, NOT, CPU"
-    },
-    {
-      "id": 8,
-      "section": "Logical Reasoning",
-      "options": [
-        "80",
-        "70",
-        "50",
-        "60"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: Series: 5, 10, 20, 40, ?"
-    },
-    {
-      "id": 9,
-      "section": "Logical Reasoning",
-      "options": [
-        "published online",
-        "written on the door",
-        "kept secret",
-        "shared widely always"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: If passwords must be secret and X is a password, X must be:"
-    },
-    {
-      "id": 10,
-      "section": "Logical Reasoning",
-      "options": [
-        "4",
-        "3",
-        "1",
-        "2"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: 2-letter codes from A,B repetition allowed:"
-    },
-    {
-      "id": 11,
-      "section": "Computers and IT",
-      "options": [
-        "The entire planet only",
-        "Local area such as a building",
-        "Outer space only",
-        "Only undersea cables"
-      ],
-      "marks": 1,
-      "question": "A LAN typically covers a:"
-    },
-    {
-      "id": 12,
-      "section": "Computers and IT",
-      "options": [
-        "Long mixed letters numbers symbols",
-        "Your name only",
-        "12345",
-        "password"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: A strong password should be:"
-    },
-    {
-      "id": 13,
-      "section": "Computers and IT",
-      "options": [
-        "A single unformatted paragraph only",
-        "A type of virus",
-        "An organised collection of data",
-        "Only a power cable"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: A database is:"
-    },
-    {
-      "id": 14,
-      "section": "Computers and IT",
-      "options": [
-        "Only mechanical gears without data",
-        "Machines performing tasks needing human-like intelligence",
-        "Paper filing cabinets",
-        "Analog radio only"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: AI in simple terms:"
-    },
-    {
-      "id": 15,
-      "section": "Computers and IT",
-      "options": [
-        "Uniform Resource Locator",
-        "United Router Link",
-        "User Remote Login only",
-        "Universal Random List"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: URL stands for:"
-    },
-    {
-      "id": 16,
-      "section": "Computers and IT",
-      "options": [
-        "Styling web pages",
-        "CPU manufacturing",
-        "Antivirus definitions",
-        "Only database queries"
-      ],
-      "marks": 1,
-      "question": "CSS is mainly used for:"
-    },
-    {
-      "id": 17,
-      "section": "Computers and IT",
-      "options": [
-        "CSS class",
-        "firewall rule only",
-        "while loop",
-        "only a variable"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: A loop that continues while a condition is true is a:"
-    },
-    {
-      "id": 18,
-      "section": "Computers and IT",
-      "options": [
-        "Retrieve data",
-        "Send phishing mail",
-        "Format a disk always",
-        "Delete the operating system"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: SELECT in SQL is used to:"
-    },
-    {
-      "id": 19,
-      "section": "Computers and IT",
-      "options": [
-        "Learning patterns from data",
-        "Only hard-coded single IF forever without data",
-        "Ignoring all data",
-        "Randomly deleting files"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: Machine learning models improve by:"
-    },
-    {
-      "id": 20,
-      "section": "Computers and IT",
-      "options": [
-        "CPU clock only",
-        "Data transfer capacity of a link",
-        "Printer paper size only",
-        "Width of a monitor bezel only"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: Bandwidth commonly refers to:"
-    },
-    {
-      "id": 21,
-      "section": "Computers and IT",
-      "options": [
-        "Replace the CPU",
-        "Print documents automatically always",
-        "Store small data for session/preferences",
-        "Infect BIOS always"
-      ],
-      "marks": 1,
-      "question": "Cookie in a browser is often used to:"
-    },
-    {
-      "id": 22,
-      "section": "Computers and IT",
-      "options": [
-        "Only antivirus signatures as OS",
-        "Only frying food",
-        "Power supply design only",
-        "Version control"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: Git is commonly used for:"
-    },
-    {
-      "id": 23,
-      "section": "Computers and IT",
-      "options": [
-        "Programming language",
-        "Document format",
-        "Type of RAM",
-        "Network topology"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: A PDF is primarily a:"
-    },
-    {
-      "id": 24,
-      "section": "Computers and IT",
-      "options": [
-        "It deletes itself always",
-        "Everyone must read it in plain form",
-        "Only authorised parties can read it easily",
-        "It becomes larger images only"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: Encryption transforms data so that:"
-    },
-    {
-      "id": 25,
-      "section": "Computers and IT",
-      "options": [
-        "Only images to text",
-        "Domain names to IP addresses",
-        "RAM to ROM",
-        "Passwords to usernames"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: DNS translates:"
-    },
-    {
-      "id": 26,
-      "section": "Computers and IT",
-      "options": [
-        "JPEG",
-        "Linux",
-        "MS Word only",
-        "Google Chrome only as OS"
-      ],
-      "marks": 1,
-      "question": "An operating system example is:"
-    },
-    {
-      "id": 27,
-      "section": "Computers and IT",
-      "options": [
-        "Create web page structure",
-        "Replace electricity",
-        "Only edit offline videos",
-        "Compile only C++"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: HTML is used to:"
-    },
-    {
-      "id": 28,
-      "section": "Computers and IT",
+      "question": "Pick the right answer: Odd one out: Keyboard, Mouse, Monitor, Wheat",
       "options": [
         "Mouse",
-        "Microphone",
-        "Joystick",
-        "Router"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: Which device connects different networks?"
-    },
-    {
-      "id": 29,
-      "section": "Computers and IT",
-      "options": [
-        "@",
-        "=",
-        "#",
-        "&"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: In MS Excel, a formula usually begins with:"
-    },
-    {
-      "id": 30,
-      "section": "Computers and IT",
-      "options": [
-        "Always duplicated",
-        "Only images",
-        "Unique for each record",
-        "Always blank"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: Primary key should be:"
-    },
-    {
-      "id": 31,
-      "section": "Computers and IT",
-      "options": [
-        "UPS",
-        "Firewall",
-        "Ransomware",
-        "Antivirus update"
-      ],
-      "marks": 1,
-      "question": "Which is malware?"
-    },
-    {
-      "id": 32,
-      "section": "Computers and IT",
-      "options": [
-        "Device on a network",
-        "Font style",
-        "Only a printer ink type",
-        "Keyboard layout only"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: IP address identifies a:"
-    },
-    {
-      "id": 33,
-      "section": "Computers and IT",
-      "options": [
-        "Cool GPUs with code",
-        "Add interactivity to web pages",
-        "Manufacture RAM",
-        "Replace the operating system kernel only"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: JavaScript in browsers is commonly used to:"
-    },
-    {
-      "id": 34,
-      "section": "Computers and IT",
-      "options": [
-        "Boolean",
-        "Float only",
-        "String only",
-        "Integer only"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: Which data type stores True/False?"
-    },
-    {
-      "id": 35,
-      "section": "Computers and IT",
-      "options": [
-        "No login ever",
-        "Something extra beyond password (e.g. OTP)",
-        "Weaker passwords",
-        "Public password posts"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: Two-factor authentication improves security by requiring:"
-    },
-    {
-      "id": 36,
-      "section": "Computers and IT",
-      "options": [
-        "Never done",
-        "Only on the same failing disk",
-        "Shared publicly with passwords",
-        "Regular and preferably offsite/cloud too"
-      ],
-      "marks": 1,
-      "question": "Backup of important files should be:"
-    },
-    {
-      "id": 37,
-      "section": "Computers and IT",
-      "options": [
-        "SMTP",
-        "HTML only",
-        "PNG",
-        "CSS only"
-      ],
-      "marks": 1,
-      "question": "Pick the right answer: Which is an email protocol?"
-    },
-    {
-      "id": 38,
-      "section": "Computers and IT",
-      "options": [
-        "Speaker",
-        "Printer",
+        "Wheat",
         "Monitor",
         "Keyboard"
       ],
-      "marks": 1,
-      "question": "Pick the right answer: Which is NOT an output device?"
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 2,
+      "question": "Pick the right answer: Analogy: CPU : Process :: Monitor : ?",
+      "options": [
+        "Print only",
+        "Type only",
+        "Display",
+        "Store fuel"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 3,
+      "question": "Pick the right answer: If CAT = 24 (A=1 sum), DOG = ?",
+      "options": [
+        "24",
+        "20",
+        "26",
+        "30"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 4,
+      "question": "Pick the right answer: Binary next: 1, 10, 11, 100, ?",
+      "options": [
+        "101",
+        "111",
+        "110",
+        "1000"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 5,
+      "question": "Pick the right answer: Odd one: AND, OR, NOT, CPU",
+      "options": [
+        "NOT",
+        "OR",
+        "AND",
+        "CPU"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 6,
+      "question": "Pick the right answer: Series: 5, 10, 20, 40, ?",
+      "options": [
+        "60",
+        "70",
+        "50",
+        "80"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 7,
+      "question": "Pick the right answer: If passwords must be secret and X is a password, X must be:",
+      "options": [
+        "published online",
+        "written on the door",
+        "shared widely always",
+        "kept secret"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 8,
+      "question": "Pick the right answer: 2-letter codes from A,B repetition allowed:",
+      "options": [
+        "3",
+        "4",
+        "1",
+        "2"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 9,
+      "question": "Next: 9, 13, 17, 21, __",
+      "options": [
+        "24",
+        "27",
+        "25",
+        "26"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 10,
+      "question": "Select carefully: Odd one out: Keyboard, Mouse, Monitor, Wheat",
+      "options": [
+        "Monitor",
+        "Keyboard",
+        "Wheat",
+        "Mouse"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 11,
+      "question": "Pick the right answer: A loop that continues while a condition is true is a:",
+      "options": [
+        "only a variable",
+        "while loop",
+        "CSS class",
+        "firewall rule only"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 12,
+      "question": "Pick the right answer: SELECT in SQL is used to:",
+      "options": [
+        "Send phishing mail",
+        "Format a disk always",
+        "Delete the operating system",
+        "Retrieve data"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 13,
+      "question": "Pick the right answer: Machine learning models improve by:",
+      "options": [
+        "Only hard-coded single IF forever without data",
+        "Ignoring all data",
+        "Randomly deleting files",
+        "Learning patterns from data"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 14,
+      "question": "Pick the right answer: Bandwidth commonly refers to:",
+      "options": [
+        "Width of a monitor bezel only",
+        "CPU clock only",
+        "Printer paper size only",
+        "Data transfer capacity of a link"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 15,
+      "question": "Cookie in a browser is often used to:",
+      "options": [
+        "Store small data for session/preferences",
+        "Infect BIOS always",
+        "Print documents automatically always",
+        "Replace the CPU"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 16,
+      "question": "Pick the right answer: Git is commonly used for:",
+      "options": [
+        "Only antivirus signatures as OS",
+        "Power supply design only",
+        "Only frying food",
+        "Version control"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 17,
+      "question": "Pick the right answer: A PDF is primarily a:",
+      "options": [
+        "Document format",
+        "Network topology",
+        "Type of RAM",
+        "Programming language"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 18,
+      "question": "Pick the right answer: Encryption transforms data so that:",
+      "options": [
+        "It becomes larger images only",
+        "Everyone must read it in plain form",
+        "Only authorised parties can read it easily",
+        "It deletes itself always"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 19,
+      "question": "Pick the right answer: DNS translates:",
+      "options": [
+        "Only images to text",
+        "Passwords to usernames",
+        "RAM to ROM",
+        "Domain names to IP addresses"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 20,
+      "question": "Pick the right answer: HTML is used to:",
+      "options": [
+        "Replace electricity",
+        "Create web page structure",
+        "Only edit offline videos",
+        "Compile only C++"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 21,
+      "question": "Pick the right answer: Which device connects different networks?",
+      "options": [
+        "Mouse",
+        "Joystick",
+        "Router",
+        "Microphone"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 22,
+      "question": "Pick the right answer: In MS Excel, a formula usually begins with:",
+      "options": [
+        "#",
+        "&",
+        "=",
+        "@"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 23,
+      "question": "Pick the right answer: Primary key should be:",
+      "options": [
+        "Always blank",
+        "Always duplicated",
+        "Unique for each record",
+        "Only images"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 24,
+      "question": "Pick the right answer: IP address identifies a:",
+      "options": [
+        "Font style",
+        "Only a printer ink type",
+        "Device on a network",
+        "Keyboard layout only"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 25,
+      "question": "Pick the right answer: JavaScript in browsers is commonly used to:",
+      "options": [
+        "Add interactivity to web pages",
+        "Replace the operating system kernel only",
+        "Cool GPUs with code",
+        "Manufacture RAM"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 26,
+      "question": "Pick the right answer: Which data type stores True/False?",
+      "options": [
+        "Boolean",
+        "String only",
+        "Float only",
+        "Integer only"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 27,
+      "question": "Pick the right answer: Two-factor authentication improves security by requiring:",
+      "options": [
+        "Weaker passwords",
+        "Something extra beyond password (e.g. OTP)",
+        "Public password posts",
+        "No login ever"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 28,
+      "question": "Pick the right answer: Which is an email protocol?",
+      "options": [
+        "PNG",
+        "HTML only",
+        "CSS only",
+        "SMTP"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 29,
+      "question": "Pick the right answer: Which is NOT an output device?",
+      "options": [
+        "Monitor",
+        "Keyboard",
+        "Printer",
+        "Speaker"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 30,
+      "question": "Pick the right answer: In Excel, =SUM(A1:A5) calculates:",
+      "options": [
+        "Average of whole sheet always",
+        "Sum of A1 through A5",
+        "Product only",
+        "Maximum of column Z only"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 31,
+      "question": "Pick the right answer: Bluetooth is mainly for:",
+      "options": [
+        "Short-range wireless communication",
+        "Intercontinental fibre only",
+        "Satellite TV only",
+        "Undersea cables only"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 32,
+      "question": "Pick the right answer: CPU stands for:",
+      "options": [
+        "Central Print Unit",
+        "Control Program Upload",
+        "Computer Personal Utility",
+        "Central Processing Unit"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 33,
+      "question": "Pick the right answer: Which is an input device?",
+      "options": [
+        "Monitor",
+        "Speaker",
+        "Printer",
+        "Scanner"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 34,
+      "question": "Pick the right answer: Largest HTML heading tag pair:",
+      "options": [
+        "<h1>...</h1>",
+        "<head1>",
+        "<h6> as largest",
+        "<heading>"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 35,
+      "question": "Pick the right answer: Phishing attempts to:",
+      "options": [
+        "Speed up the CPU",
+        "Charge a battery",
+        "Clean dust",
+        "Steal sensitive information by deception"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 36,
+      "question": "Select carefully: Cloud computing allows:",
+      "options": [
+        "Removing all networks forever",
+        "Only offline typewriters",
+        "Burning CDs only",
+        "Accessing services over the internet"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 37,
+      "question": "Select carefully: URL stands for:",
+      "options": [
+        "Universal Random List",
+        "United Router Link",
+        "User Remote Login only",
+        "Uniform Resource Locator"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 38,
+      "question": "Select carefully: JavaScript in browsers is commonly used to:",
+      "options": [
+        "Manufacture RAM",
+        "Add interactivity to web pages",
+        "Cool GPUs with code",
+        "Replace the operating system kernel only"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
     },
     {
       "id": 39,
-      "section": "Computers and IT",
+      "question": "Select carefully: SQL is used to:",
       "options": [
-        "Product only",
-        "Maximum of column Z only",
-        "Sum of A1 through A5",
-        "Average of whole sheet always"
+        "Design only CPU circuits",
+        "Paint images only",
+        "Compose music only",
+        "Query and manage relational databases"
       ],
-      "marks": 1,
-      "question": "Pick the right answer: In Excel, =SUM(A1:A5) calculates:"
+      "section": "Computers and IT",
+      "marks": 1
     },
     {
       "id": 40,
-      "section": "Computers and IT",
+      "question": "Select carefully: Which is an email protocol?",
       "options": [
-        "Short-range wireless communication",
-        "Undersea cables only",
-        "Satellite TV only",
-        "Intercontinental fibre only"
+        "PNG",
+        "SMTP",
+        "CSS only",
+        "HTML only"
       ],
-      "marks": 1,
-      "question": "Pick the right answer: Bluetooth is mainly for:"
+      "section": "Computers and IT",
+      "marks": 1
     },
     {
       "id": 41,
-      "section": "Computers and IT",
+      "question": "Select carefully: Compiler translates:",
       "options": [
-        "Only a brand of mouse",
-        "A type of virus",
-        "A step-by-step procedure to solve a problem",
-        "A hardware fan"
+        "HTML to electricity",
+        "Only images to sound",
+        "Passwords to OTPs only",
+        "High-level code to machine code (typically)"
       ],
-      "marks": 1,
-      "question": "An algorithm is:"
+      "section": "Computers and IT",
+      "marks": 1
     },
     {
       "id": 42,
-      "section": "Computers and IT",
+      "question": "Select carefully: A PDF is primarily a:",
       "options": [
-        "Central Processing Unit",
-        "Central Print Unit",
-        "Control Program Upload",
-        "Computer Personal Utility"
+        "Document format",
+        "Type of RAM",
+        "Network topology",
+        "Programming language"
       ],
-      "marks": 1,
-      "question": "Pick the right answer: CPU stands for:"
+      "section": "Computers and IT",
+      "marks": 1
     },
     {
       "id": 43,
-      "section": "Computers and IT",
+      "question": "Select carefully: An algorithm is:",
       "options": [
-        "Printer",
-        "Monitor",
-        "Speaker",
-        "Scanner"
+        "A type of virus",
+        "Only a brand of mouse",
+        "A step-by-step procedure to solve a problem",
+        "A hardware fan"
       ],
-      "marks": 1,
-      "question": "Pick the right answer: Which is an input device?"
+      "section": "Computers and IT",
+      "marks": 1
     },
     {
       "id": 44,
-      "section": "Computers and IT",
+      "question": "Select carefully: HTML is used to:",
       "options": [
-        "<h6> as largest",
-        "<heading>",
-        "<head1>",
-        "<h1>...</h1>"
+        "Create web page structure",
+        "Only edit offline videos",
+        "Compile only C++",
+        "Replace electricity"
       ],
-      "marks": 1,
-      "question": "Pick the right answer: Largest HTML heading tag pair:"
+      "section": "Computers and IT",
+      "marks": 1
     },
     {
       "id": 45,
-      "section": "Computers and IT",
+      "question": "Select carefully: Which device connects different networks?",
       "options": [
-        "Steal sensitive information by deception",
-        "Clean dust",
-        "Charge a battery",
-        "Speed up the CPU"
+        "Joystick",
+        "Microphone",
+        "Router",
+        "Mouse"
       ],
-      "marks": 1,
-      "question": "Pick the right answer: Phishing attempts to:"
+      "section": "Computers and IT",
+      "marks": 1
     },
     {
       "id": 46,
-      "section": "Achievers Section",
-      "options": [
-        "1001",
-        "1100",
-        "1110",
-        "1111"
-      ],
-      "marks": 3,
-      "question": "In binary, 1101 + 1 = ?"
-    },
-    {
-      "id": 47,
-      "section": "Achievers Section",
-      "options": [
-        "Only physical layer",
-        "2NF",
-        "1NF only",
-        "CSS NF"
-      ],
-      "marks": 3,
-      "question": "Pick the right answer: Which normal form removes partial dependency on a composite key (basic idea)?"
-    },
-    {
-      "id": 48,
-      "section": "Achievers Section",
+      "question": "Pick the right answer: Time complexity of scanning n elements once is commonly:",
       "options": [
         "O(n²) only",
         "O(2^n) only",
         "O(1) always",
         "O(n)"
       ],
-      "marks": 3,
-      "question": "Pick the right answer: Time complexity of scanning n elements once is commonly:"
+      "section": "Achievers Section",
+      "marks": 3
+    },
+    {
+      "id": 47,
+      "question": "Pick the right answer: Public key cryptography uses:",
+      "options": [
+        "Only biometric without keys ever",
+        "Only one shared hidden sticky note always",
+        "A key pair (public and private)",
+        "No keys"
+      ],
+      "section": "Achievers Section",
+      "marks": 3
+    },
+    {
+      "id": 48,
+      "question": "Pick the right answer: Output of Python: print(2 ** 3 + 1)",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "6"
+      ],
+      "section": "Achievers Section",
+      "marks": 3
     },
     {
       "id": 49,
-      "section": "Achievers Section",
+      "question": "Select carefully: Which normal form removes partial dependency on a composite key (basic idea)?",
       "options": [
-        "Only one shared hidden sticky note always",
-        "A key pair (public and private)",
-        "Only biometric without keys ever",
-        "No keys"
+        "1NF only",
+        "CSS NF",
+        "Only physical layer",
+        "2NF"
       ],
-      "marks": 3,
-      "question": "Pick the right answer: Public key cryptography uses:"
+      "section": "Achievers Section",
+      "marks": 3
     },
     {
       "id": 50,
-      "section": "Achievers Section",
+      "question": "Select carefully: Time complexity of scanning n elements once is commonly:",
       "options": [
-        "6",
-        "7",
-        "8",
-        "9"
+        "O(n)",
+        "O(1) always",
+        "O(n²) only",
+        "O(2^n) only"
       ],
-      "marks": 3,
-      "question": "Pick the right answer: Output of Python: print(2 ** 3 + 1)"
+      "section": "Achievers Section",
+      "marks": 3
     }
-  ],
-  "durationMinutes": 30
+  ]
 }

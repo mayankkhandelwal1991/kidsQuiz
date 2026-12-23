@@ -1,21 +1,22 @@
 {
   "class": 2,
   "subject": "Science",
-  "paper": 4,
-  "title": "Class 2 Science — Paper 4",
   "durationMinutes": 25,
-  "totalMarks": 25,
   "patternNote": "Olympiad-style practice for Class 2, built from NCERT-level content: 15 × 1 mark + 5 Achievers × 2 marks. Not an official exam paper.",
   "yearStyle": "2023-2025",
+  "paper": 4,
+  "title": "Class 2 Science — Paper 4",
+  "totalQuestions": 20,
+  "totalMarks": 25,
   "questions": [
     {
       "id": 1,
       "question": "What is a fish's body covered with?",
       "options": [
-        "Fur",
         "Scales",
+        "Feathers",
         "Shell",
-        "Feathers"
+        "Fur"
       ],
       "section": "Science (EVS)",
       "marks": 1
@@ -24,10 +25,10 @@
       "id": 2,
       "question": "Tears come out of our…",
       "options": [
-        "Ears",
+        "Nose only",
         "Eyes",
-        "Mouth",
-        "Nose only"
+        "Ears",
+        "Mouth"
       ],
       "section": "Science (EVS)",
       "marks": 1
@@ -36,10 +37,10 @@
       "id": 3,
       "question": "We should sit and stand with our back…",
       "options": [
-        "Upside down",
-        "Twisted",
+        "Bent",
         "Straight",
-        "Bent"
+        "Upside down",
+        "Twisted"
       ],
       "section": "Science (EVS)",
       "marks": 1
@@ -48,10 +49,10 @@
       "id": 4,
       "question": "What do we call plants that grow in dry places, like cactus?",
       "options": [
-        "Mountain plants",
         "Desert plants",
-        "Aquatic plants",
-        "Wetland plants"
+        "Wetland plants",
+        "Mountain plants",
+        "Aquatic plants"
       ],
       "section": "Science (EVS)",
       "marks": 1
@@ -60,9 +61,9 @@
       "id": 5,
       "question": "What do we call small hair-like parts of the root that absorb water?",
       "options": [
+        "Root leaves",
         "Root tips",
         "Root veins",
-        "Root leaves",
         "Root hairs"
       ],
       "section": "Science (EVS)",
@@ -72,10 +73,10 @@
       "id": 6,
       "question": "What is a mother sheep called?",
       "options": [
-        "Lamb",
+        "Ram",
         "Ewe",
-        "Doe",
-        "Ram"
+        "Lamb",
+        "Doe"
       ],
       "section": "Science (EVS)",
       "marks": 1
@@ -85,8 +86,8 @@
       "question": "Part where food is made?",
       "options": [
         "Stem",
-        "Roots",
         "Flower",
+        "Roots",
         "Leaves"
       ],
       "section": "Science (EVS)",
@@ -96,9 +97,9 @@
       "id": 8,
       "question": "The Earth spins, and this gives us…",
       "options": [
+        "Snow",
         "Wind",
         "Rain",
-        "Snow",
         "Day and night"
       ],
       "section": "Science (EVS)",
@@ -108,10 +109,10 @@
       "id": 9,
       "question": "Which is a source of light?",
       "options": [
-        "Book",
         "Spoon",
-        "Chair",
-        "Bulb"
+        "Bulb",
+        "Book",
+        "Chair"
       ],
       "section": "Science (EVS)",
       "marks": 1
@@ -120,10 +121,10 @@
       "id": 10,
       "question": "What is a group of monkeys called?",
       "options": [
-        "Mob",
         "Troop",
-        "Pack",
-        "Herd"
+        "Mob",
+        "Herd",
+        "Pack"
       ],
       "section": "Science (EVS)",
       "marks": 1
@@ -144,10 +145,10 @@
       "id": 12,
       "question": "Our tongue tells us if food is sweet or…",
       "options": [
-        "Loud",
         "Salty",
-        "Bright",
-        "Heavy"
+        "Loud",
+        "Heavy",
+        "Bright"
       ],
       "section": "Science (EVS)",
       "marks": 1
@@ -156,10 +157,10 @@
       "id": 13,
       "question": "What sound does an elephant make?",
       "options": [
-        "Hiss",
-        "Roar",
         "Trumpet",
-        "Bark"
+        "Roar",
+        "Bark",
+        "Hiss"
       ],
       "section": "Science (EVS)",
       "marks": 1
@@ -169,9 +170,9 @@
       "question": "What are plants that live for many years called?",
       "options": [
         "Annual plants",
-        "Perennial plants",
         "Biennial plants",
-        "Seasonal plants"
+        "Seasonal plants",
+        "Perennial plants"
       ],
       "section": "Science (EVS)",
       "marks": 1
@@ -180,10 +181,10 @@
       "id": 15,
       "question": "The joint in the middle of the arm is the…",
       "options": [
-        "Knee",
         "Neck",
         "Ankle",
-        "Elbow"
+        "Elbow",
+        "Knee"
       ],
       "section": "Science (EVS)",
       "marks": 1
@@ -193,8 +194,8 @@
       "question": "Sweat comes out through our…",
       "options": [
         "Teeth",
-        "Skin",
         "Eyes",
+        "Skin",
         "Hair"
       ],
       "section": "Achievers Section",
@@ -204,10 +205,10 @@
       "id": 17,
       "question": "Which tree has hanging roots from its branches?",
       "options": [
-        "Pine",
         "Coconut",
-        "Banyan",
-        "Mango"
+        "Pine",
+        "Mango",
+        "Banyan"
       ],
       "section": "Achievers Section",
       "marks": 2
@@ -216,9 +217,9 @@
       "id": 18,
       "question": "Which of these is a non-living thing?",
       "options": [
-        "Butterfly",
         "Rock",
         "Dog",
+        "Butterfly",
         "Tree"
       ],
       "section": "Achievers Section",
@@ -228,10 +229,10 @@
       "id": 19,
       "question": "We should water plants…",
       "options": [
-        "Only with milk",
-        "Never",
         "Once a year",
-        "Regularly, but not too much"
+        "Never",
+        "Regularly, but not too much",
+        "Only with milk"
       ],
       "section": "Achievers Section",
       "marks": 2
@@ -240,10 +241,10 @@
       "id": 20,
       "question": "Our knees help us to…",
       "options": [
-        "Smell",
         "See",
-        "Hear",
-        "Bend our legs"
+        "Bend our legs",
+        "Smell",
+        "Hear"
       ],
       "section": "Achievers Section",
       "marks": 2

@@ -1,20 +1,21 @@
 {
   "class": 6,
   "subject": "Computer",
-  "paper": 1,
-  "title": "Class 6 Computer — Paper 1",
   "durationMinutes": 30,
-  "totalMarks": 60,
   "patternNote": "Original practice paper aligned to SOF 2023–2025 pattern and Class 6 syllabus (not a copyrighted SOF paper).",
   "yearStyle": "2023-2025",
+  "paper": 1,
+  "title": "Class 6 Computer — Paper 1",
+  "totalQuestions": 50,
+  "totalMarks": 60,
   "questions": [
     {
       "id": 1,
       "question": "Find the next: 1, 2, 4, 8, 16, __.",
       "options": [
-        "24",
         "20",
         "18",
+        "24",
         "32"
       ],
       "section": "Logical Reasoning",
@@ -24,10 +25,10 @@
       "id": 2,
       "question": "Odd one out: Keyboard, Mouse, Monitor, Chair",
       "options": [
+        "Monitor",
         "Mouse",
-        "Chair",
         "Keyboard",
-        "Monitor"
+        "Chair"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -36,10 +37,10 @@
       "id": 3,
       "question": "Analogy: Input : Keyboard :: Output : ?",
       "options": [
-        "Monitor",
-        "MIC always input",
         "CPU only as input",
-        "Scanner only"
+        "Monitor",
+        "Scanner only",
+        "MIC always input"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -48,10 +49,10 @@
       "id": 4,
       "question": "If CPU = 321 (reverse letter positions loosely), simpler: which comes next AB, BC, CD, __?",
       "options": [
+        "EF",
         "DE",
-        "DD",
         "FG",
-        "EF"
+        "DD"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -61,9 +62,9 @@
       "question": "A is used before B, B before C in a queue. Who is processed first?",
       "options": [
         "B",
-        "C",
+        "None",
         "A",
-        "None"
+        "C"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -72,10 +73,10 @@
       "id": 6,
       "question": "Number of bits in a byte:",
       "options": [
-        "4",
         "8",
-        "2",
-        "16"
+        "16",
+        "4",
+        "2"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -84,10 +85,10 @@
       "id": 7,
       "question": "Series: 3, 6, 11, 18, 27, __.",
       "options": [
-        "38",
-        "30",
+        "32",
         "36",
-        "32"
+        "38",
+        "30"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -108,10 +109,10 @@
       "id": 9,
       "question": "Mirror letter that looks similar: which of these?",
       "options": [
-        "H",
-        "L",
         "P",
-        "R"
+        "R",
+        "H",
+        "L"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -120,10 +121,10 @@
       "id": 10,
       "question": "Coding: if FILE is GJMF, then CODE is:",
       "options": [
-        "DPEE",
-        "DPEF",
         "BNCD",
-        "CPEF"
+        "CPEF",
+        "DPEE",
+        "DPEF"
       ],
       "section": "Logical Reasoning",
       "marks": 1
@@ -132,10 +133,10 @@
       "id": 11,
       "question": "CPU stands for:",
       "options": [
+        "Control Process User",
         "Computer Personal Unit",
-        "Central Program Utility",
         "Central Processing Unit",
-        "Control Process User"
+        "Central Program Utility"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -144,10 +145,10 @@
       "id": 12,
       "question": "Which is an input device?",
       "options": [
-        "Speaker",
-        "Monitor",
+        "Printer",
         "Keyboard",
-        "Printer"
+        "Speaker",
+        "Monitor"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -156,8 +157,8 @@
       "id": 13,
       "question": "Which is an output device?",
       "options": [
-        "Printer",
         "Scanner",
+        "Printer",
         "Microphone",
         "Mouse"
       ],
@@ -168,10 +169,10 @@
       "id": 14,
       "question": "RAM is a type of:",
       "options": [
-        "Permanent paper storage",
-        "Only output device",
         "Network cable",
-        "Volatile memory"
+        "Volatile memory",
+        "Permanent paper storage",
+        "Only output device"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -180,10 +181,10 @@
       "id": 15,
       "question": "ROM stands for:",
       "options": [
-        "Read Only Memory",
+        "Ready Output Machine",
         "Random Open Memory",
-        "Run On Module",
-        "Ready Output Machine"
+        "Read Only Memory",
+        "Run On Module"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -193,9 +194,9 @@
       "question": "The brain of the computer is the:",
       "options": [
         "CPU",
-        "Keyboard",
+        "UPS",
         "Monitor",
-        "UPS"
+        "Keyboard"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -204,10 +205,10 @@
       "id": 17,
       "question": "Software that manages hardware and provides user interface is:",
       "options": [
-        "Browser only",
-        "Antivirus only",
         "Operating system",
-        "Compiler only"
+        "Browser only",
+        "Compiler only",
+        "Antivirus only"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -216,10 +217,10 @@
       "id": 18,
       "question": "MS Word is mainly used for:",
       "options": [
-        "Word processing",
-        "Only calculations",
         "Only playing songs",
-        "Only drawing circuits"
+        "Word processing",
+        "Only drawing circuits",
+        "Only calculations"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -228,10 +229,10 @@
       "id": 19,
       "question": "MS Excel is mainly used for:",
       "options": [
-        "Only painting",
-        "Spreadsheets and calculations",
         "Only email",
-        "Only video editing"
+        "Only video editing",
+        "Spreadsheets and calculations",
+        "Only painting"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -240,10 +241,10 @@
       "id": 20,
       "question": "A collection of slides is typically created in:",
       "options": [
-        "Notepad only",
         "Calculator",
         "PowerPoint",
-        "Command Prompt only"
+        "Command Prompt only",
+        "Notepad only"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -253,9 +254,9 @@
       "question": "Which key combination commonly copies selected text in Windows?",
       "options": [
         "Ctrl + V",
-        "Ctrl + X",
+        "Ctrl + C",
         "Ctrl + Z",
-        "Ctrl + C"
+        "Ctrl + X"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -265,9 +266,9 @@
       "question": "Which key combination commonly pastes in Windows?",
       "options": [
         "Ctrl + V",
-        "Ctrl + S",
+        "Ctrl + C",
         "Alt + F4",
-        "Ctrl + C"
+        "Ctrl + S"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -276,9 +277,9 @@
       "id": 23,
       "question": "To undo the last action, we often use:",
       "options": [
-        "Ctrl + Y only always",
-        "Ctrl + P",
         "Ctrl + Z",
+        "Ctrl + P",
+        "Ctrl + Y only always",
         "Ctrl + N"
       ],
       "section": "Computers and IT",
@@ -288,10 +289,10 @@
       "id": 24,
       "question": "A URL is used to:",
       "options": [
+        "Print only",
         "Cool the CPU",
         "Locate a resource on the web",
-        "Charge the battery",
-        "Print only"
+        "Charge the battery"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -300,10 +301,10 @@
       "id": 25,
       "question": "HTTP is a protocol used mainly for:",
       "options": [
+        "Only printing",
         "Only sound recording",
-        "Cooling fans",
         "Web communication",
-        "Only printing"
+        "Cooling fans"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -312,9 +313,9 @@
       "id": 26,
       "question": "An email address must contain:",
       "options": [
-        "No letters",
-        "@ symbol",
         "Only spaces",
+        "@ symbol",
+        "No letters",
         "Only #"
       ],
       "section": "Computers and IT",
@@ -324,10 +325,10 @@
       "id": 27,
       "question": "Which is a strong password practice?",
       "options": [
-        "Long mix of letters, numbers and symbols",
         "12345",
         "Your name only",
-        "password"
+        "password",
+        "Long mix of letters, numbers and symbols"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -336,10 +337,10 @@
       "id": 28,
       "question": "Do not share your passwords because:",
       "options": [
-        "Teachers require public passwords",
         "Internet has no risks",
-        "It risks unauthorised access",
-        "Passwords never matter"
+        "Teachers require public passwords",
+        "Passwords never matter",
+        "It risks unauthorised access"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -349,9 +350,9 @@
       "question": "A computer network is:",
       "options": [
         "Only one printer",
+        "A single offline calculator",
         "A type of virus",
-        "A group of interconnected computers",
-        "A single offline calculator"
+        "A group of interconnected computers"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -360,10 +361,10 @@
       "id": 30,
       "question": "LAN usually covers a:",
       "options": [
-        "Only satellites",
-        "Only underwater cables exclusively",
         "Small local area like a building",
-        "The entire planet only"
+        "The entire planet only",
+        "Only underwater cables exclusively",
+        "Only satellites"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -372,10 +373,10 @@
       "id": 31,
       "question": "Which storage is typically largest in capacity among these for home PCs?",
       "options": [
-        "Hard disk / SSD",
-        "Cache only",
         "A single floppy historically small",
-        "CPU register"
+        "CPU register",
+        "Hard disk / SSD",
+        "Cache only"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -396,10 +397,10 @@
       "id": 33,
       "question": "Which is application software?",
       "options": [
-        "Web browser",
+        "Device driver only always",
         "BIOS only",
-        "Motherboard",
-        "Device driver only always"
+        "Web browser",
+        "Motherboard"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -410,8 +411,8 @@
       "options": [
         "Block-based coding / programming basics",
         "Only gardening",
-        "Car repair",
-        "Only cooking"
+        "Only cooking",
+        "Car repair"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -420,10 +421,10 @@
       "id": 35,
       "question": "In coding, a loop is used to:",
       "options": [
-        "Delete the OS",
+        "Repeat a set of instructions",
         "Stop electricity",
         "Only change wallpaper",
-        "Repeat a set of instructions"
+        "Delete the OS"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -432,10 +433,10 @@
       "id": 36,
       "question": "An algorithm is:",
       "options": [
+        "A hardware chip only",
         "A virus name only",
         "A step-by-step solution method",
-        "A type of mouse",
-        "A hardware chip only"
+        "A type of mouse"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -444,9 +445,9 @@
       "id": 37,
       "question": "Phishing emails try to:",
       "options": [
+        "Print documents",
         "Increase RAM automatically",
         "Cool the laptop",
-        "Print documents",
         "Trick users into revealing personal information"
       ],
       "section": "Computers and IT",
@@ -458,8 +459,8 @@
       "options": [
         "Water plants",
         "Control network traffic and improve security",
-        "Replace the monitor",
-        "Cook food"
+        "Cook food",
+        "Replace the monitor"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -468,10 +469,10 @@
       "id": 39,
       "question": "Which file extension is common for Word documents?",
       "options": [
-        ".mp3",
         ".docx",
-        ".exe only always",
-        ".jpg only"
+        ".jpg only",
+        ".mp3",
+        ".exe only always"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -480,10 +481,10 @@
       "id": 40,
       "question": "Which is an image file type?",
       "options": [
-        ".xlsx",
         ".docx",
-        ".txt only",
-        ".png"
+        ".png",
+        ".xlsx",
+        ".txt only"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -492,9 +493,9 @@
       "id": 41,
       "question": "Bluetooth is used for:",
       "options": [
+        "Only wired printing",
         "Long-distance fibre only",
         "Short-range wireless communication",
-        "Only wired printing",
         "Cooling CPU"
       ],
       "section": "Computers and IT",
@@ -505,9 +506,9 @@
       "question": "Wi-Fi allows devices to:",
       "options": [
         "Increase desk size",
+        "Remove viruses by magic",
         "Connect to a network wirelessly",
-        "Replace the battery forever",
-        "Remove viruses by magic"
+        "Replace the battery forever"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -516,10 +517,10 @@
       "id": 43,
       "question": "The full form of IP in IP address is:",
       "options": [
+        "Instant Print",
         "Input Process",
         "Internal Program",
-        "Internet Protocol",
-        "Instant Print"
+        "Internet Protocol"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -540,10 +541,10 @@
       "id": 45,
       "question": "Which device is used to digitise paper documents?",
       "options": [
+        "Scanner",
         "Projector only",
-        "Speaker",
         "Joystick only",
-        "Scanner"
+        "Speaker"
       ],
       "section": "Computers and IT",
       "marks": 1
@@ -552,8 +553,8 @@
       "id": 46,
       "question": "Which arrangement is correct from fastest/smallest storage typically toward larger permanent store?",
       "options": [
-        "Cache → RAM → SSD/HDD",
         "Printer → Scanner → CPU",
+        "Cache → RAM → SSD/HDD",
         "HDD → Cache → RAM only reverse always wrong",
         "Monitor → Keyboard → Mouse"
       ],
@@ -564,10 +565,10 @@
       "id": 47,
       "question": "You receive an email asking for your school login password to ‘verify account’. You should:",
       "options": [
-        "Not share the password; verify via official channels",
-        "Post password on social media",
         "Reply with the password immediately",
-        "Change nothing and ignore security forever"
+        "Change nothing and ignore security forever",
+        "Post password on social media",
+        "Not share the password; verify via official channels"
       ],
       "section": "Achievers Section",
       "marks": 3
@@ -576,10 +577,10 @@
       "id": 48,
       "question": "In Scratch, a sprite moves forward 10 steps ten times. This is best done using:",
       "options": [
-        "Only unplugging the mouse",
-        "A loop (repeat block)",
         "Deleting the project",
-        "Ten different operating systems"
+        "Only unplugging the mouse",
+        "Ten different operating systems",
+        "A loop (repeat block)"
       ],
       "section": "Achievers Section",
       "marks": 3
@@ -588,10 +589,10 @@
       "id": 49,
       "question": "Why is a network password on home Wi-Fi important?",
       "options": [
-        "It makes cables unnecessary for electricity",
+        "It increases the room temperature",
         "It replaces antivirus completely always",
         "It helps prevent unauthorised users from using the network",
-        "It increases the room temperature"
+        "It makes cables unnecessary for electricity"
       ],
       "section": "Achievers Section",
       "marks": 3
@@ -600,10 +601,10 @@
       "id": 50,
       "question": "A student saves a project only in RAM and switches off the PC without saving to disk. What happens to the project?",
       "options": [
-        "It is lost because RAM is volatile",
-        "It prints automatically",
         "It emails itself",
-        "It is permanently stored in ROM"
+        "It is lost because RAM is volatile",
+        "It is permanently stored in ROM",
+        "It prints automatically"
       ],
       "section": "Achievers Section",
       "marks": 3

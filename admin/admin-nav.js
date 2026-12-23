@@ -22,6 +22,7 @@
       ['users.html#ret', '📅', 'Retention'],
       ['users.html#coins', '🪙', 'Coins'],
       ['users.html#app', '📱', 'App settings'],
+      ['promo.html', '📣', 'Promotions'],
       ['users.html#tools', '🛠', 'Tools'],
       ['users.html#push', '🔔', 'Notifications']
     ]],

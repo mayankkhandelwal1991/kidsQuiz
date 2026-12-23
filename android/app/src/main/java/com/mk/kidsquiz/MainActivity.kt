@@ -568,6 +568,7 @@ class MainActivity : ComponentActivity() {
         applyAdRequestConfig(AppConfig.testDevices(AppConfig.load(this)))
         // Ad unit IDs from Games/ads.json (saved copy now, fresh copy in the background).
         if (!isTesting) AdIdConfig.start(this)
+        loadPromo()
         // AdMob test device ID of this phone: shown in Logcat (filter: KidsQuizAds)
         // and in the admin console (Ad networks -> Test devices).
         Log.i("KidsQuizAds", "AdMob test device ID: $testDeviceId  (add it in Admin -> App settings -> Ad networks -> Test devices)")
@@ -1260,11 +1261,22 @@ class MainActivity : ComponentActivity() {
     // ==================================================
     // EXIT CONFIRMATION DIALOG
     // ==================================================
-    private fun showExitDialog() {
+    // Promotions from the admin console (Promotions page -> Firebase config/promo): children's apps only.
+    @Volatile private var promoFeed: PromoFeed.Feed? = null
 
-        AlertDialog.Builder(this)
+    private fun loadPromo() {
+        promoFeed = PromoFeed.cached(this, packageName, kidsHost = true, builtIn = emptyList())
+        Thread { PromoFeed.load(this, packageName, kidsHost = true, builtIn = emptyList()).let { promoFeed = it } }.start()
+    }
+
+    private fun showExitDialog() {
+        val promo = promoFeed?.takeIf { it.places.exit }?.items?.randomOrNull()
+        val b = AlertDialog.Builder(this)
             .setTitle("Quit App")
-            .setMessage("Are you sure you want to close the app?")
+            .setMessage(
+                if (promo == null) "Are you sure you want to close the app?"
+                else "Are you sure you want to close the app?\n\nBefore you go, try our free game ${promo.emoji} ${promo.name}: ${promo.line} (advert)"
+            )
             .setCancelable(true)
             .setPositiveButton("Yes") { dialog, _ ->
                 dialog.dismiss()
@@ -1274,6 +1286,23 @@ class MainActivity : ComponentActivity() {
                 dialog.dismiss()
                 // do nothing, just close the dialog
             }
+        if (promo != null) b.setNeutralButton("${promo.emoji} Get it") { dialog, _ ->
+            dialog.dismiss()
+            parentGate { openUrl("https://play.google.com/store/apps/details?id=${promo.pkg}") }
+        }
+        b.show()
+    }
+
+    /** Families policy: links out of the app first ask a sum a young child cannot do. */
+    private fun parentGate(onPass: () -> Unit) {
+        val a = (6..9).random(); val c = (13..19).random()
+        val input = android.widget.EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; hint = "?" }
+        AlertDialog.Builder(this)
+            .setTitle("For grown-ups")
+            .setMessage("Please ask a parent: what is $a × $c?")
+            .setView(input)
+            .setPositiveButton("OK") { d, _ -> d.dismiss(); if (input.text.toString().trim() == (a * c).toString()) onPass() }
+            .setNegativeButton("Cancel") { d, _ -> d.dismiss() }
             .show()
     }
 

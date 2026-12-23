@@ -512,7 +512,110 @@ function rateApp() {
   kqOpenExternal(KQ_LINKS.rate);
 }
 
-function moreGames() { kqOpenExternal(KQ_LINKS.dev); }
+/* ============================================
+   PROMOTIONS: our other children's apps, as chosen in the admin console
+   (admin/promo.html -> Firebase config/promo, public read). Kids Quiz only
+   ever lists children's apps. "Apps" button (behind the parent gate) opens
+   the list; once a day, after a few minutes here, a small card. Every link
+   out goes through kqParentGate. Falls back to our Play developer page.
+   ============================================ */
+const KQ_PROMO_URL = 'https://kidsgames-3987c-default-rtdb.asia-southeast1.firebasedatabase.app/config/promo.json';
+let kqPromoCache = null;
+function kqPromo() {
+  if (kqPromoCache) return kqPromoCache;
+  kqPromoCache = fetch(KQ_PROMO_URL, { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null).then((o) => {
+    if (o) { try { localStorage.setItem('kq_promo', JSON.stringify(o)); } catch (e) {} }
+    else { try { o = JSON.parse(localStorage.getItem('kq_promo') || 'null'); } catch (e) {} }
+    if (!o || o.on === false) return null;
+    const self = 'com.mk.kidsquiz';
+    const all = (o.apps || []).filter((a) => a && a.pkg && a.name && a.live !== false);
+    const own = o.show && o.show[self.replace(/\./g, '_')];
+    const list = (own ? own.map((p) => all.find((a) => a.pkg === p)) : all).filter((a) => a && a.kids && a.pkg !== self);
+    return { list, places: Object.assign({ button: true, fill: true, exit: true, timer: true, timerMin: 3 }, o.places || {}) };
+  });
+  return kqPromoCache;
+}
+function kqPromoEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function kqPromoRow(a) {
+  return '<button type="button" data-pkg="' + kqPromoEsc(a.pkg) + '" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;cursor:pointer;font-family:inherit;background:#' + kqPromoEsc(a.color || '7c3aed') + '1f;border-radius:16px;padding:10px">' +
+    '<span style="width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none;background:#' + kqPromoEsc(a.color || '7c3aed') + '">' + kqPromoEsc(a.emoji || '🎮') + '</span>' +
+    '<span style="flex:1;min-width:0"><b style="display:block;font-size:16px;color:#1e1b4b">' + kqPromoEsc(a.name) + '</b><small style="color:#6b7280;font-size:13px">' + kqPromoEsc(a.line || '') + '</small></span>' +
+    '<span style="color:#4f46e5;font-weight:800;font-size:13px">Play ↗</span></button>';
+}
+function kqPromoBox(title, rows, close) {
+  const old = document.getElementById('kqPromoBox'); if (old) old.remove();
+  const w = document.createElement('div'); w.id = 'kqPromoBox'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+  w.style.cssText = 'position:fixed;inset:0;z-index:2147483645;background:rgba(15,10,40,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Baloo 2",system-ui,sans-serif';
+  w.innerHTML = '<div style="background:#fff;color:#1e1b4b;border-radius:24px;padding:16px;width:100%;max-width:380px;max-height:86vh;display:flex;flex-direction:column;gap:8px;box-shadow:0 24px 60px rgba(0,0,0,.35)">' +
+    '<h3 style="margin:0;font-size:21px;text-align:center">' + title + '</h3><small style="color:#6b7280;text-align:center">Advert · our other games on Google Play</small>' +
+    '<div style="overflow:auto;display:grid;gap:8px">' + rows + '</div>' +
+    '<button type="button" data-x="1" style="border:none;border-radius:14px;padding:12px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;background:#ede9fe;color:#4c1d95">' + (close || 'Close') + '</button></div>';
+  document.body.appendChild(w);
+  w.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pkg]');
+    if (b) { const pkg = b.dataset.pkg; w.remove(); kqParentGate(() => kqOpenExternal('https://play.google.com/store/apps/details?id=' + pkg)); return; }
+    if (e.target === w || e.target.closest('[data-x]')) w.remove();
+  });
+}
+/* "Try another game!" spotlight: the game's colours, its icon bobbing on a glowing halo, sparkles. */
+function kqPromoSpot(a) {
+  if (!document.getElementById('kqPromoCss')) {
+    const st = document.createElement('style'); st.id = 'kqPromoCss';
+    st.textContent = '@keyframes kqBob{0%,100%{transform:translateY(-7px) rotate(-6deg)}50%{transform:translateY(7px) rotate(6deg)}}' +
+      '@keyframes kqGlow{0%,100%{transform:scale(.86)}50%{transform:scale(1.08)}}@keyframes kqTw{0%,100%{opacity:.25}50%{opacity:1}}' +
+      '@keyframes kqPop{0%{transform:scale(.6)}70%{transform:scale(1.05)}100%{transform:scale(1)}}';
+    document.head.appendChild(st);
+  }
+  const c = '#' + kqPromoEsc(a.color || '7c3aed');
+  const old = document.getElementById('kqPromoBox'); if (old) old.remove();
+  const w = document.createElement('div'); w.id = 'kqPromoBox'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+  w.style.cssText = 'position:fixed;inset:0;z-index:2147483645;background:rgba(15,10,40,.6);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Baloo 2",system-ui,sans-serif';
+  w.innerHTML = '<div style="box-sizing:border-box;background:#fff;color:#2b2140;border-radius:32px;padding:18px;width:100%;max-width:360px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:kqPop .45s ease-out">' +
+    '<div style="font-size:24px;font-weight:800">🎁 Try another game!</div><div style="color:#8a82a0;font-size:13px;margin-bottom:10px">Free, from the makers of Kids Quiz</div>' +
+    '<button type="button" data-pkg="' + kqPromoEsc(a.pkg) + '" style="box-sizing:border-box;position:relative;display:block;width:100%;border:none;cursor:pointer;font-family:inherit;border-radius:28px;padding:18px 14px;color:#fff;background:linear-gradient(135deg,color-mix(in srgb,' + c + ' 55%,#fff),' + c + ',color-mix(in srgb,' + c + ' 70%,#000))">' +
+      '<span style="position:absolute;left:12px;top:8px;font-size:22px;animation:kqTw 1.4s infinite">✨</span><span style="position:absolute;right:16px;bottom:10px;font-size:18px;animation:kqTw 1.4s .7s infinite">✨</span>' +
+      '<span style="position:absolute;right:10px;top:10px;background:#ffd54f;color:#3c3c3c;font-size:11px;font-weight:800;border-radius:4px;padding:1px 6px">AD</span>' +
+      '<span style="position:relative;display:flex;align-items:center;justify-content:center;width:120px;height:120px;margin:0 auto">' +
+        '<span style="position:absolute;inset:4px;border-radius:50%;background:rgba(255,255,255,.28);animation:kqGlow 2.2s ease-in-out infinite"></span>' +
+        '<span style="position:relative;width:90px;height:90px;border-radius:26px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:54px;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:kqBob 1.8s ease-in-out infinite">' + kqPromoEsc(a.emoji || '🎮') + '</span></span>' +
+      '<b style="display:block;font-size:25px;text-shadow:0 3px 6px rgba(0,0,0,.25)">' + kqPromoEsc(a.name) + '</b>' +
+      '<span style="display:block;font-size:15px;font-weight:600;opacity:.92">' + kqPromoEsc(a.line || '') + '</span>' +
+      '<span style="display:inline-block;margin-top:8px;background:#fff;color:color-mix(in srgb,' + c + ' 65%,#000);font-size:12px;font-weight:800;border-radius:999px;padding:3px 12px">FREE on Google Play</span></button>' +
+    '<button type="button" data-pkg="' + kqPromoEsc(a.pkg) + '" style="box-sizing:border-box;display:block;width:100%;margin-top:12px;border:none;border-radius:20px;height:58px;font-size:21px;font-weight:800;font-family:inherit;color:#fff;cursor:pointer;background:' + c + ';box-shadow:0 6px 0 color-mix(in srgb,' + c + ' 70%,#000)">▶ Play free</button>' +
+    '<button type="button" data-x="1" style="margin-top:8px;border:none;background:none;color:#8a82a0;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;padding:6px">Not now</button></div>';
+  document.body.appendChild(w);
+  w.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pkg]');
+    if (b) { const pkg = b.dataset.pkg; w.remove(); kqParentGate(() => kqOpenExternal('https://play.google.com/store/apps/details?id=' + pkg)); return; }
+    if (e.target === w || e.target.closest('[data-x]')) w.remove();
+  });
+}
+function moreGames() {
+  kqPromo().then((p) => {
+    if (!p || !p.places.button || !p.list.length) { kqOpenExternal(KQ_LINKS.dev); return; }
+    kqPromoBox('🎮 More games', p.list.map(kqPromoRow).join(''));
+  });
+}
+/* Once a day, after the admin's number of minutes on our pages (counted across pages of this visit). */
+(function kqPromoTimer() {
+  if (typeof window === 'undefined' || !window.fetch) return;
+  let start = 0;
+  try { start = +sessionStorage.getItem('kq_promo_t0') || 0; if (!start) { start = Date.now(); sessionStorage.setItem('kq_promo_t0', String(start)); } } catch (e) { start = Date.now(); }
+  // A natural break only: the home page (never in the middle of a quiz or game).
+  if (!/(quiz-home\.html|\/kidsQuiz\/?)$/.test(location.pathname)) return;
+  kqPromo().then((p) => {
+    if (!p || !p.places.timer || !p.list.length) return;
+    const today = new Date().toISOString().slice(0, 10);
+    try { if (localStorage.getItem('kq_promo_day') === today) return; } catch (e) {}
+    const wait = Math.max(0, (+p.places.timerMin || 3) * 60000 - (Date.now() - start));
+    setTimeout(() => {
+      if (document.hidden || document.getElementById('kqPromoBox') || document.getElementById('kqGateBox')) return;
+      try { localStorage.setItem('kq_promo_day', today); } catch (e) {}
+      const a = p.list[Math.floor(Math.random() * p.list.length)];
+      kqPromoSpot(a);
+    }, wait);
+  });
+})();
 
 function openInstagram() { kqOpenExternal(KQ_LINKS.insta); }
 /* YouTube channel (call behind kqParentGate). follow-us.js also remembers it was opened. */

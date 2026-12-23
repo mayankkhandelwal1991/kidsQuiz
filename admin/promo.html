@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Promotions</title>
+<script src="admin-nav.js" defer></script>
+<!--
+  Promotions (admin only): which of our apps and games each app promotes, and where.
+  Firebase: config/promo  (public read so every app can download it, admin-only write: the "config" rule).
+  Read by: the 16 utility apps (AppKit), the kids games (gamekit), 4 Pic 1 Word, Balloon Pop, Piano and Kids Quiz,
+  each on every start, keeping the last copy for offline use. Changes need no app release.
+  Children's apps only ever show children's apps (also enforced inside the apps).
+-->
+<style>
+  :root { --bg: #f4f3ff; --card: #fff; --ink: #1e1b4b; --muted: #6b7280; --line: #e7e5f5; --brand: #4f46e5; --ok: #059669; --bad: #dc2626; --soft: #eef2ff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0f0e1a; --card: #1a1830; --ink: #eceaff; --muted: #a3a1c2; --line: #2c2948; --brand: #818cf8; --ok: #34d399; --bad: #f87171; --soft: #24214a; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); }
+  .bar { max-width: 1100px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 10px; }
+  .bar h1 { font-size: 18px; margin: 0; flex: 1; }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; min-width: 0; }
+  .card h2 { margin: 0 0 4px; font-size: 17px; }
+  .muted { color: var(--muted); } .small { font-size: 13px; } .center { text-align: center; }
+  .good { color: var(--ok); font-weight: 700; } .bad { color: var(--bad); font-weight: 700; }
+  button.b { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 8px 14px; font: inherit; font-weight: 700; cursor: pointer; }
+  button.p { background: var(--brand); color: #fff; border-color: var(--brand); }
+  button.s { padding: 3px 9px; font-size: 13px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  select, input[type=text], input[type=number] { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 8px 10px; font: inherit; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .list { display: grid; gap: 6px; margin-top: 8px; }
+  .it { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 7px 10px; background: var(--card); }
+  .it .e { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex: none; }
+  .it .t { flex: 1; min-width: 0; } .it .t b { display: block; } .it .t span { color: var(--muted); font-size: 13px; }
+  .it.off { opacity: .45; }
+  .tag { font-size: 11px; font-weight: 700; border-radius: 6px; padding: 1px 6px; background: var(--soft); }
+  .tag.k { background: #dcfce7; color: #166534; } .tag.u { background: #e0e7ff; color: #3730a3; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  td input[type=text] { width: 100%; padding: 5px 7px; }
+  .scroll { overflow-x: auto; }
+  .sticky { position: sticky; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding: 10px 16px; display: flex; gap: 10px; align-items: center; justify-content: flex-end; }
+</style>
+</head>
+<body>
+<header><div class="bar"><h1>📣 Promotions</h1></div></header>
+<main id="app"><div class="card center"><p class="muted">Loading…</p></div></main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function () {
+  'use strict';
+  firebase.initializeApp({
+    apiKey: "AIzaSyB0eMyeIUtCsuMVk-8LtRQs_iwOJV3ksv8",
+    authDomain: "kidsgames-3987c.firebaseapp.com",
+    databaseURL: "https://kidsgames-3987c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "kidsgames-3987c",
+    storageBucket: "kidsgames-3987c.appspot.com",
+    messagingSenderId: "851797718600",
+    appId: "1:851797718600:web:e990b3435751d209228a7d"
+  });
+  const auth = firebase.auth(), db = firebase.database(), $app = document.getElementById('app');
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const key = (pkg) => pkg.replace(/\./g, '_');
+  /* Every app and game on Google Play (23 Dec 2026). New apps: "Add an app" below. */
+  const CATALOG = [{"pkg": "com.mk.kidsquiz", "name": "Kids Quiz", "nameHi": "किड्स क्विज़", "emoji": "🧠", "line": "LKG to Class 10 quizzes", "lineHi": "LKG से कक्षा 10 तक क्विज़", "color": "5E35B1", "kids": true, "live": true}, {"pkg": "com.mk.fourpiconeword", "name": "4 Pics 1 Word", "nameHi": "4 चित्र 1 शब्द", "emoji": "🖼️", "line": "Guess the word", "lineHi": "शब्द पहचानें", "color": "00897B", "kids": true, "live": true}, {"pkg": "com.mk.piano", "name": "Piano", "nameHi": "पियानो", "emoji": "🎹", "line": "Play real songs", "lineHi": "गाने बजाएँ", "color": "3949AB", "kids": true, "live": true}, {"pkg": "com.mk.balloonCrush", "name": "Balloon Pop", "nameHi": "बलून पॉप", "emoji": "🎈", "line": "Pop the balloons", "lineHi": "गुब्बारे फोड़ें", "color": "E53935", "kids": true, "live": true}, {"pkg": "com.mayank.colorsortkids", "name": "Color Sort Kids", "nameHi": "कलर सॉर्ट", "emoji": "🎨", "line": "Sort the colourful balls", "lineHi": "रंगीन गेंदें छाँटें", "color": "7C4DFF", "kids": true, "live": true}, {"pkg": "com.mayank.happypetworld", "name": "Happy Pet World", "nameHi": "हैप्पी पेट", "emoji": "🐶", "line": "Feed, wash and play", "lineHi": "खिलाएँ, नहलाएँ, खेलें", "color": "FF8A65", "kids": true, "live": true}, {"pkg": "com.mayank.fruitmatchmania", "name": "Fruit Match Mania", "nameHi": "फ्रूट मैच", "emoji": "🍓", "line": "Match three fruits", "lineHi": "तीन फल मिलाएँ", "color": "EF5350", "kids": true, "live": true}, {"pkg": "com.mayank.brainykidsacademy", "name": "Brainy Kids", "nameHi": "ब्रेनी किड्स", "emoji": "🧮", "line": "Maths and memory games", "lineHi": "गणित और याददाश्त के खेल", "color": "26A69A", "kids": true, "live": false}, {"pkg": "com.mayank.littlecarracing", "name": "Little Car Racing", "nameHi": "लिटिल कार रेसिंग", "emoji": "🏎️", "line": "One-finger racing", "lineHi": "एक उँगली से रेस", "color": "42A5F5", "kids": true, "live": false}, {"pkg": "com.mayank.magicdrawingkids", "name": "Magic Drawing", "nameHi": "मैजिक ड्रॉइंग", "emoji": "✏️", "line": "Colour and draw", "lineHi": "रंग भरें, चित्र बनाएँ", "color": "EC407A", "kids": true, "live": true}, {"pkg": "com.mayank.animalrescuepuzzle", "name": "Animal Rescue", "nameHi": "एनिमल रेस्क्यू", "emoji": "🐰", "line": "Lead animals to safety", "lineHi": "जानवरों को बचाएँ", "color": "66BB6A", "kids": true, "live": true}, {"pkg": "com.mayank.bubblepopfriends", "name": "Bubble Pop Friends", "nameHi": "बबल पॉप", "emoji": "🔵", "line": "Aim and pop bubbles", "lineHi": "निशाना लगाएँ, बुलबुले फोड़ें", "color": "29B6F6", "kids": true, "live": false}, {"pkg": "com.mayank.sweetcandysort", "name": "Sweet Candy Sort", "nameHi": "कैंडी सॉर्ट", "emoji": "🍬", "line": "Candy jar puzzles", "lineHi": "कैंडी पज़ल", "color": "FF7043", "kids": true, "live": true}, {"pkg": "com.mayank.tinychefworld", "name": "Tiny Chef World", "nameHi": "टाइनी शेफ़", "emoji": "🍕", "line": "Cook pizzas and cakes", "lineHi": "पिज़्ज़ा और केक बनाएँ", "color": "FFA726", "kids": true, "live": true}, {"pkg": "com.mayank.jigsawpuzzlekids", "name": "Jigsaw Puzzle Kids", "nameHi": "जिगसॉ पज़ल", "emoji": "🧩", "line": "Put the picture together", "lineHi": "चित्र जोड़ें", "color": "5C6BC0", "kids": true, "live": true}, {"pkg": "com.mayank.babypianomusic", "name": "Baby Piano Music", "nameHi": "बेबी पियानो", "emoji": "🎵", "line": "Songs and sounds", "lineHi": "गाने और आवाज़ें", "color": "AB47BC", "kids": true, "live": true}, {"pkg": "com.mayank.abctracing", "name": "ABC Tracing", "nameHi": "ABC ट्रेसिंग", "emoji": "🔤", "line": "Learn to write letters", "lineHi": "अक्षर लिखना सीखें", "color": "26A69A", "kids": true, "live": true}, {"pkg": "com.mayank.dottodotpictures", "name": "Dot to Dot", "nameHi": "डॉट टू डॉट", "emoji": "🔵", "line": "Join the dots", "lineHi": "बिंदु जोड़ें", "color": "8D6E63", "kids": true, "live": true}, {"pkg": "com.mayank.hiddenobjectsfun", "name": "Hidden Objects", "nameHi": "छिपी चीज़ें", "emoji": "🔎", "line": "Find the hidden things", "lineHi": "छिपी चीज़ें खोजें", "color": "78909C", "kids": true, "live": true}, {"pkg": "com.mayank.billbuddy", "name": "BillBuddy", "nameHi": "बिलबडी", "emoji": "🧾", "line": "Bill & EMI reminders", "lineHi": "बिल और EMI रिमाइंडर", "color": "1E88E5", "kids": false, "live": true}, {"pkg": "com.mayank.docsafe", "name": "DocSafe", "nameHi": "डॉकसेफ़", "emoji": "📄", "line": "Document expiry reminders", "lineHi": "दस्तावेज़ एक्सपायरी रिमाइंडर", "color": "5D4037", "kids": false, "live": true}, {"pkg": "com.mayank.doodhhisaab", "name": "DoodhHisaab", "nameHi": "दूध हिसाब", "emoji": "🥛", "line": "Milk & maid monthly bill", "lineHi": "दूध और बाई का हिसाब", "color": "0288D1", "kids": false, "live": true}, {"pkg": "com.mayank.gaadicare", "name": "GaadiCare", "nameHi": "गाड़ीकेयर", "emoji": "🚗", "line": "Car & bike reminders", "lineHi": "कार और बाइक रिमाइंडर", "color": "F4511E", "kids": false, "live": true}, {"pkg": "com.mayank.gymdesk", "name": "GymDesk", "nameHi": "जिमडेस्क", "emoji": "🏋️", "line": "Gym members & fees", "lineHi": "जिम मेंबर और फ़ीस", "color": "D81B60", "kids": false, "live": true}, {"pkg": "com.mayank.kiraayabook", "name": "KiraayaBook", "nameHi": "किराया बुक", "emoji": "🏠", "line": "Rent tracker for landlords", "lineHi": "मकान-मालिकों का किराया हिसाब", "color": "6D4C41", "kids": false, "live": true}, {"pkg": "com.mayank.medremind", "name": "MedRemind", "nameHi": "मेडरिमाइंड", "emoji": "💊", "line": "Medicine reminders", "lineHi": "दवा रिमाइंडर", "color": "00897B", "kids": false, "live": true}, {"pkg": "com.mayank.padhaiplan", "name": "PadhaiPlan", "nameHi": "पढ़ाई प्लान", "emoji": "📚", "line": "Study planner & timer", "lineHi": "स्टडी प्लानर और टाइमर", "color": "3949AB", "kids": false, "live": true}, {"pkg": "com.mayank.paisatrack", "name": "PaisaTrack", "nameHi": "पैसाट्रैक", "emoji": "💰", "line": "Expenses & family budget", "lineHi": "ख़र्च और पारिवारिक बजट", "color": "2E7D32", "kids": false, "live": true}, {"pkg": "com.mayank.petcare", "name": "PetCare", "nameHi": "पेटकेयर", "emoji": "🐾", "line": "Pet vaccine reminders", "lineHi": "पालतू टीका रिमाइंडर", "color": "8E24AA", "kids": false, "live": true}, {"pkg": "com.mayank.salonbook", "name": "SalonBook", "nameHi": "सैलून बुक", "emoji": "💇", "line": "Salon bookings & billing", "lineHi": "सैलून बुकिंग और बिल", "color": "C2185B", "kids": false, "live": true}, {"pkg": "com.mayank.shaadiplanner", "name": "ShaadiPlanner", "nameHi": "शादी प्लानर", "emoji": "💍", "line": "Wedding guests & budget", "lineHi": "शादी के मेहमान और बजट", "color": "AD1457", "kids": false, "live": true}, {"pkg": "com.mayank.staffbook", "name": "StaffBook", "nameHi": "स्टाफ़बुक", "emoji": "👷", "line": "Staff attendance & salary", "lineHi": "स्टाफ़ हाज़िरी और तनख़्वाह", "color": "455A64", "kids": false, "live": true}, {"pkg": "com.mayank.tiffinbook", "name": "TiffinBook", "nameHi": "टिफ़िन बुक", "emoji": "🍱", "line": "Tiffin & mess billing", "lineHi": "टिफ़िन और मेस का बिल", "color": "EF6C00", "kids": false, "live": true}, {"pkg": "com.mayank.tuitionfees", "name": "TuitionFees", "nameHi": "ट्यूशन फ़ीस", "emoji": "🎓", "line": "Tuition fees & batches", "lineHi": "ट्यूशन फ़ीस और बैच", "color": "5E35B1", "kids": false, "live": true}, {"pkg": "com.mayank.udhaaros", "name": "UdhaarOS", "nameHi": "उधारOS", "emoji": "📒", "line": "Shop udhaar ledger", "lineHi": "दुकान का उधार खाता", "color": "00796B", "kids": false, "live": true}];
+  const PLACES = { button: true, fill: true, exit: true, timer: true, timerMin: 3 };
+  let P = null, host = 'com.mayank.billbuddy', dirty = false;
+
+  /* ---------- sign-in (the Firebase rules are the lock, like the other admin pages) ---------- */
+  auth.getRedirectResult().catch(() => {});
+  auth.onAuthStateChanged((u) => {
+    if (!u) {
+      $app.innerHTML = '<div class="card center"><div style="font-size:42px">🔐</div><h2>Admin sign-in</h2><p class="muted">Sign in with the admin Google account.</p><button class="b p" id="si">Sign in with Google</button></div>';
+      $('si').onclick = () => { const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); auth.signInWithPopup(p).catch((e) => { if (e && /popup-blocked|not-supported/.test(e.code)) auth.signInWithRedirect(p); }); };
+      return;
+    }
+    db.ref('admin/check').once('value').then(load, () => { $app.innerHTML = '<div class="card center"><div style="font-size:42px">⛔</div><h2>Not an admin</h2><p class="muted">' + esc(u.email) + '</p></div>'; });
+  });
+
+  async function load() {
+    const v = (await db.ref('config/promo').once('value')).val();
+    P = v || { on: true, apps: CATALOG.slice(), show: {}, places: Object.assign({}, PLACES) };
+    P.apps = P.apps || []; P.show = P.show || {}; P.places = Object.assign({}, PLACES, P.places || {});
+    // Apps added to the catalog since the last save show up too.
+    CATALOG.forEach((c) => { if (!P.apps.some((a) => a.pkg === c.pkg)) P.apps.push(c); });
+    dirty = !v;
+    render();
+  }
+
+  const app = (pkg) => P.apps.find((a) => a.pkg === pkg);
+  /* What [h] shows: its own list if one is saved, else every live app (children's apps only in a children's app). */
+  function shown(h) {
+    const kidsHost = (app(h) || {}).kids;
+    const ok = (a) => a && a.live !== false && a.pkg !== h && (!kidsHost || a.kids);
+    const own = P.show[key(h)];
+    return own ? own.map(app).filter(ok) : P.apps.filter(ok);
+  }
+
+  function itemHtml(a, extra) {
+    return '<div class="it' + (a.live === false ? ' off' : '') + '"><div class="e" style="background:#' + esc(a.color) + '33">' + esc(a.emoji) + '</div>' +
+      '<div class="t"><b>' + esc(a.name) + ' <span class="tag ' + (a.kids ? 'k">kids' : 'u">app') + '</span></b><span>' + esc(a.line) + '</span></div>' + (extra || '') + '</div>';
+  }
+
+  function render() {
+    const h = app(host) || P.apps[0]; host = h.pkg;
+    const list = shown(host), custom = !!P.show[key(host)];
+    const pool = P.apps.filter((a) => a.pkg !== host && a.live !== false && (!h.kids || a.kids) && !list.some((x) => x.pkg === a.pkg));
+    const pl = P.places;
+    const sw = (k, label) => '<button class="chip' + (pl[k] ? ' on' : '') + '" data-pl="' + k + '">' + label + '</button>';
+    $app.innerHTML =
+      '<div class="card"><h2>Promotions are ' + (P.on ? '<span class="good">ON</span>' : '<span class="bad">OFF</span>') + '</h2>' +
+      '<p class="muted small">Every app downloads this when it opens. A change reaches users the next time they open the app: no release needed.</p>' +
+      '<div class="row"><button class="b" id="onoff">' + (P.on ? 'Switch all promotions off' : 'Switch promotions on') + '</button></div>' +
+      '<div class="row"><b>Where:</b>' + sw('button', '🎮 More apps/games button') + sw('fill', '🪧 In the ad space when no ad loads') + sw('exit', '👋 On exit') + sw('timer', '⏱ Once after') +
+      '<input type="number" id="tmin" min="1" max="60" value="' + esc(pl.timerMin) + '" style="width:70px"> minutes</div>' +
+      '<p class="muted small">Children\'s apps show only children\'s apps, and every tap there first asks a grown-up (parent check).</p></div>' +
+
+      '<div class="card"><h2>What each app promotes</h2><div class="row"><label>App: <select id="host">' +
+      P.apps.map((a) => '<option value="' + esc(a.pkg) + '"' + (a.pkg === host ? ' selected' : '') + '>' + esc(a.emoji + ' ' + a.name) + (a.kids ? ' (kids)' : '') + '</option>').join('') +
+      '</select></label><span class="muted small">' + (custom ? 'Own list' : 'Default: all live ' + (h.kids ? 'children\'s apps' : 'apps and games')) + '</span></div>' +
+      '<div class="cols"><div><b>Shown in ' + esc(h.name) + ' (in this order)</b><div class="list" id="shown">' +
+      (list.length ? list.map((a, i) => itemHtml(a, '<button class="b s" data-up="' + i + '">↑</button><button class="b s" data-rm="' + esc(a.pkg) + '">✕</button>')).join('') : '<p class="muted">Nothing: no promotions in this app.</p>') +
+      '</div></div><div><b>Not shown</b><div class="list">' +
+      (pool.length ? pool.map((a) => itemHtml(a, '<button class="b s" data-add="' + esc(a.pkg) + '">＋ Add</button>')).join('') : '<p class="muted">All are shown.</p>') +
+      '</div></div></div>' +
+      '<div class="row"><button class="b" id="reset">Back to default (all)</button><button class="b" id="none">Show nothing</button>' +
+      '<button class="b" id="copyK">Copy this list to all ' + (h.kids ? 'children\'s apps' : 'utility apps') + '</button></div></div>' +
+
+      '<div class="card"><h2>All apps and games</h2><p class="muted small">Untick "Live" to hide an app everywhere (e.g. while it is not on Google Play). Name and line are what users see.</p>' +
+      '<div class="scroll"><table><tr><th>Live</th><th></th><th>Name</th><th>Line (English)</th><th>Line (Hindi)</th><th>Type</th><th>Package</th></tr>' +
+      P.apps.map((a, i) => '<tr><td><input type="checkbox" data-live="' + i + '"' + (a.live !== false ? ' checked' : '') + '></td><td>' + esc(a.emoji) + '</td>' +
+        '<td><input type="text" data-f="name" data-i="' + i + '" value="' + esc(a.name) + '"></td><td><input type="text" data-f="line" data-i="' + i + '" value="' + esc(a.line) + '"></td>' +
+        '<td><input type="text" data-f="lineHi" data-i="' + i + '" value="' + esc(a.lineHi) + '"></td><td>' + (a.kids ? 'kids' : 'app') + '</td><td class="small muted">' + esc(a.pkg) + '</td></tr>').join('') +
+      '</table></div><details style="margin-top:10px"><summary>Add an app</summary><div class="row">' +
+      '<input type="text" id="nPkg" placeholder="Package, e.g. com.mayank.newapp"><input type="text" id="nName" placeholder="Name"><input type="text" id="nEmoji" placeholder="Emoji" style="width:80px">' +
+      '<input type="text" id="nLine" placeholder="Line"><input type="text" id="nColor" placeholder="Colour e.g. 1E88E5" style="width:150px"><label><input type="checkbox" id="nKids"> for children</label><button class="b" id="nAdd">Add</button></div></details></div>' +
+      '<div class="sticky"><span id="msg" class="small">' + (dirty ? '<span class="bad">Not saved yet</span>' : 'Saved') + '</span><button class="b p" id="save">Save</button></div>';
+
+    const set = () => { dirty = true; render(); };
+    $('onoff').onclick = () => { P.on = !P.on; set(); };
+    document.querySelectorAll('[data-pl]').forEach((b) => b.onclick = () => { pl[b.dataset.pl] = !pl[b.dataset.pl]; set(); });
+    $('tmin').onchange = (e) => { pl.timerMin = Math.max(1, Math.min(60, +e.target.value || 3)); set(); };
+    $('host').onchange = (e) => { host = e.target.value; render(); };
+    const mine = () => (P.show[key(host)] = shown(host).map((a) => a.pkg));   // '-' = nothing (Firebase drops empty lists)
+    document.querySelectorAll('[data-add]').forEach((b) => b.onclick = () => { mine().push(b.dataset.add); set(); });
+    document.querySelectorAll('[data-rm]').forEach((b) => b.onclick = () => { const l = mine(); l.splice(l.indexOf(b.dataset.rm), 1); set(); });
+    document.querySelectorAll('[data-up]').forEach((b) => b.onclick = () => { const l = mine(), i = +b.dataset.up; if (i > 0) { [l[i - 1], l[i]] = [l[i], l[i - 1]]; } set(); });
+    $('reset').onclick = () => { delete P.show[key(host)]; set(); };
+    $('none').onclick = () => { P.show[key(host)] = ['-']; set(); };
+    $('copyK').onclick = () => {
+      const l = shown(host).map((a) => a.pkg);
+      P.apps.filter((a) => !!a.kids === !!h.kids && a.pkg !== host).forEach((a) => { P.show[key(a.pkg)] = l.filter((p) => p !== a.pkg); });
+      set();
+    };
+    document.querySelectorAll('[data-live]').forEach((c) => c.onchange = () => { P.apps[+c.dataset.live].live = c.checked; set(); });
+    document.querySelectorAll('[data-f]').forEach((t) => t.onchange = () => { P.apps[+t.dataset.i][t.dataset.f] = t.value.trim(); dirty = true; $('msg').innerHTML = '<span class="bad">Not saved yet</span>'; });
+    $('nAdd').onclick = () => {
+      const pkg = $('nPkg').value.trim(), name = $('nName').value.trim();
+      if (!/^[a-zA-Z][\w]*(\.[\w]+)+$/.test(pkg) || !name || app(pkg)) { alert('Enter a new package name and a name.'); return; }
+      P.apps.push({ pkg, name, nameHi: name, emoji: $('nEmoji').value.trim() || '📱', line: $('nLine').value.trim(), lineHi: $('nLine').value.trim(), color: ($('nColor').value.trim() || '546E7A').replace('#', ''), kids: $('nKids').checked, live: true });
+      set();
+    };
+    $('save').onclick = save;
+  }
+
+  async function save() {
+    const m = $('msg'); m.textContent = 'Saving…';
+    try {
+      const show = {};
+      Object.keys(P.show).forEach((k) => { const l = P.show[k].filter((x) => x !== '-'); show[k] = l.length ? l : ['-']; });
+      P.show = show;
+      await db.ref('config/promo').set({ on: !!P.on, apps: P.apps, show, places: P.places, at: firebase.database.ServerValue.TIMESTAMP });
+      dirty = false; m.innerHTML = '<span class="good">Saved ✅ Apps pick it up the next time they open.</span>';
+    } catch (e) { m.innerHTML = '<span class="bad">Not saved: ' + esc(e.message) + '</span>'; }
+  }
+  window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+})();
+</script>
+</body>
+</html>

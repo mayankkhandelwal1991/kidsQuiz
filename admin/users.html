@@ -264,8 +264,8 @@
 
   function load() {
     $app.innerHTML = '<div class="card center"><p class="muted">Loading players from Firebase…</p></div>';
-    Promise.all(['leaderboards', 'sessions', 'attempts', 'wallets', 'push/tokens', 'pushlog', 'push/auto/log'].map((n) => db.ref(n).once('value').then((s) => s.val() || {}, () => ({}))))
-      .then(([lb, ses, att, wal, tok, plog, alog]) => { RAW = { lb, ses, att, wal, tok, plog, alog }; build(lb, ses, dedupeAtt(att)); loaded = true; render(); })
+    Promise.all(['leaderboards', 'sessions', 'attempts', 'wallets', 'push/tokens', 'pushlog', 'push/auto/log', 'admin/timefix'].map((n) => db.ref(n).once('value').then((s) => s.val() || {}, () => ({}))))
+      .then(([lb, ses, att, wal, tok, plog, alog, fix]) => { RAW = { lb, ses, att, wal, tok, plog, alog, fix }; build(lb, ses, dedupeAtt(att)); loaded = true; render(); })
       .catch((e) => { $app.innerHTML = '<div class="card center"><p class="err">Could not load: ' + esc(e.message) + '</p><button id="rt">Retry</button></div>'; document.getElementById('rt').onclick = load; });
   }
   // one finish saved twice (new best + onGameComplete, before the Dec 2026 fix):
@@ -319,10 +319,14 @@
     Object.keys(ses).forEach((key) => {
       const p = player(key);
       Object.keys(ses[key] || {}).forEach((id) => {
-        const v = ses[key][id]; if (!v || typeof v !== 'object') return;
+        let v = ses[key][id]; if (!v || typeof v !== 'object') return;
+        /* ✏️ time fixed by the admin (admin/timefix/<player>/<visit> = seconds): kept apart from the
+           visit, which the phone keeps rewriting while that visit goes on */
+        const fx = ((RAW.fix || {})[key] || {})[id];
+        if (fx != null && v.dur) { const f = Math.min(1, fx / v.dur), t = {}; Object.keys(v.t || {}).forEach((k3) => { t[k3] = Math.round((+v.t[k3] || 0) * f); }); v = Object.assign({}, v, { dur: fx, t, fixed: true }); }
         const clock = Math.max(v.start || 0, v.last || 0) > FUT;
         if (clock) p.badClock = true;
-        p.sessions.push({ id, start: v.start || 0, last: v.last || v.start || 0, dur: v.dur || 0, play: playSecs(v), pages: v.pages || 0, app: v.app || '', dev: v.dev || '', clock });
+        p.sessions.push({ id, fixed: !!v.fixed, start: v.start || 0, last: v.last || v.start || 0, dur: v.dur || 0, play: playSecs(v), pages: v.pages || 0, app: v.app || '', dev: v.dev || '', clock });
         if (v.app && (v.last || v.start || 0) >= p.appAt) { p.app = String(v.app); p.dev = String(v.dev || ''); p.appAt = v.last || v.start || 0; }   // latest app version + device
         p.time += v.dur || 0; p.play += playSecs(v);
         if (v.po) String(v.po).split(',').forEach((x) => { if (x) p.po.add(x); });
@@ -1775,8 +1779,12 @@
       li(esc(CAT[b.cat] || b.cat) + ' · ' + esc(b.game.replace(/__/g, ' · ')), '<b>' + fmtNum(b.score) + '</b>' + (b.lower ? ' (low)' : '') + ' · ' + esc(ago(b.at)))).join('') + '</div>' : '<p class="muted">None</p>');
     h += '<h4>Recent plays (' + p.attempts.length + ')</h4>' + (p.attempts.length ? '<div class="list">' + p.attempts.slice(0, 50).map((a) =>
       li(esc(CAT[a.cat] || a.cat || '') + ' · ' + esc(a.title || String(a.game || '').replace(/__/g, ' · ')), (a.res ? { win: '✅ won', loss: '❌ lost', draw: '🤝 tie' }[a.res] || esc(a.res) : 'score ' + esc(fmtNum(a.score))) + (a.dur ? ' · ' + fmtDur(a.dur) : '') + ' · ' + esc(fmtDate(a.at)))).join('') + '</div>' : '<p class="muted">None</p>');
-    h += '<h4>Visits (' + p.sessions.length + ')</h4>' + (p.sessions.length ? '<div class="list">' + p.sessions.slice(0, 30).map((s) =>
-      li(esc(fmtDate(s.start)) + (s.clock ? ' <span class="muted" title="This phone\'s clock was set to a later date, so this date is wrong">⏰ phone clock wrong</span>' : ''), fmtDur(s.dur) + ' · ' + s.pages + ' page' + (s.pages === 1 ? '' : 's'))).join('') + '</div>' : '<p class="muted">None</p>');
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const todayS = p.sessions.filter((s) => !s.clock && s.start >= +t0), todaySecs = todayS.reduce((n, s) => n + (s.dur || 0), 0);
+    h += '<h4>Visits (' + p.sessions.length + ')' + (todayS.length ? ' <button id="fixToday" style="font-size:12px;margin-left:8px" title="Set today\'s total time played, when it is wrong (app left open)">✏️ Fix today\'s time (' + fmtDur(todaySecs) + ')</button>' : '') + '</h4>' +
+      (p.sessions.length ? '<div class="list">' + p.sessions.slice(0, 30).map((s) =>
+      li(esc(fmtDate(s.start)) + (s.clock ? ' <span class="muted" title="This phone\'s clock was set to a later date, so this date is wrong">⏰ phone clock wrong</span>' : ''), fmtDur(s.dur) + (s.fixed ? ' ✏️' : '') + ' · ' + s.pages + ' page' + (s.pages === 1 ? '' : 's') +
+        ' <button data-fixs="' + esc(s.id) + '" style="font-size:11px;padding:1px 6px" title="Change this visit\'s time">✏️</button>')).join('') + '</div>' : '<p class="muted">None</p>');
     h += '<h4>Coins</h4><div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">🪙 <b>' + (p.coins == null ? 'no wallet yet' : fmtNum(p.coins)) + '</b>' +
       (p.coins == null ? '' : ' · ' + p.badges + ' badges') + '</div>' +
       '<div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><input type="number" id="addCoins" placeholder="+50 or -20" style="width:110px;' + inpStyle + '">' +
@@ -1797,6 +1805,18 @@
     document.getElementById('cl').onclick = closeModal;
     document.getElementById('bell').onclick = () => notifyDialog(p);
     $modal.querySelectorAll('[data-sib]').forEach((d) => { if (d.dataset.sib !== p.key) d.onclick = () => detail(BYKEY.get(d.dataset.sib)); });
+    // ✏️ fix wrong time: spread the new total over the chosen visits in proportion; saved in admin/timefix
+    const fixTime = (list, label) => {
+      const cur = list.reduce((n, s) => n + (s.dur || 0), 0);
+      const ans = prompt(label + ' is ' + fmtDur(cur) + '. New time in minutes:', String(Math.round(cur / 60)));
+      if (ans == null) return;
+      const m = parseFloat(ans); if (!isFinite(m) || m < 0) { toast('Type a number of minutes'); return; }
+      let left = Math.round(m * 60); const up = {};
+      list.forEach((s, i) => { const v = i === list.length - 1 ? left : Math.min(left, Math.round(cur ? (s.dur || 0) / cur * m * 60 : 0)); left -= v; up['admin/timefix/' + p.key + '/' + s.id] = v; });
+      db.ref().update(up).then(() => { toast('Time changed to ' + fmtDur(m * 60)); closeModal(); load(); }).catch((e) => toast(/permission/i.test(e.message || '') ? 'Permission denied — check the admin rules in Firebase.' : e.message));
+    };
+    const ft = $modal.querySelector('#fixToday'); if (ft) ft.onclick = () => fixTime(todayS, 'Today\'s time for ' + p.name);
+    $modal.querySelectorAll('[data-fixs]').forEach((b) => { b.onclick = () => { const s = p.sessions.find((x) => x.id === b.dataset.fixs); if (s) fixTime([s], 'This visit'); }; });
     document.getElementById('del').onclick = () => confirmDelete([p]);
   }
 

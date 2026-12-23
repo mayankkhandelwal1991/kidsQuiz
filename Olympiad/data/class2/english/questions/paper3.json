@@ -11,18 +11,6 @@
   "questions": [
     {
       "id": 1,
-      "question": "Which word rhymes with ‘cake’?",
-      "options": [
-        "bee",
-        "lake",
-        "boat",
-        "king"
-      ],
-      "section": "Word & Structure Knowledge",
-      "marks": 1
-    },
-    {
-      "id": 2,
       "question": "Correct spelling?",
       "options": [
         "School",
@@ -34,7 +22,7 @@
       "marks": 1
     },
     {
-      "id": 3,
+      "id": 2,
       "question": "What is the plural of 'church'?",
       "options": [
         "churchs",
@@ -46,7 +34,7 @@
       "marks": 1
     },
     {
-      "id": 4,
+      "id": 3,
       "question": "What is the plural of 'leaf'?",
       "options": [
         "leaves'",
@@ -58,7 +46,7 @@
       "marks": 1
     },
     {
-      "id": 5,
+      "id": 4,
       "question": "Opposite of ‘happy’ is…",
       "options": [
         "down",
@@ -70,7 +58,7 @@
       "marks": 1
     },
     {
-      "id": 6,
+      "id": 5,
       "question": "What is the sound at the beginning of 'ship' and 'shoe' called?",
       "options": [
         "The 'ch' sound",
@@ -82,7 +70,7 @@
       "marks": 1
     },
     {
-      "id": 7,
+      "id": 6,
       "question": "Which is spelled correctly: 'again' or 'agian'?",
       "options": [
         "again",
@@ -94,19 +82,7 @@
       "marks": 1
     },
     {
-      "id": 8,
-      "question": "Fill in: I saw ___ umbrella.",
-      "options": [
-        "a",
-        "many",
-        "two",
-        "an"
-      ],
-      "section": "Word & Structure Knowledge",
-      "marks": 1
-    },
-    {
-      "id": 9,
+      "id": 7,
       "question": "Which is spelled correctly: 'beautiful' or 'beutiful'?",
       "options": [
         "beautifull",
@@ -118,7 +94,7 @@
       "marks": 1
     },
     {
-      "id": 10,
+      "id": 8,
       "question": "Which pronoun do we use for an object or animal without gender, like a ball or a cat sometimes?",
       "options": [
         "She",
@@ -130,7 +106,7 @@
       "marks": 1
     },
     {
-      "id": 11,
+      "id": 9,
       "question": "What do we call the person who reads a book?",
       "options": [
         "Editor",
@@ -142,7 +118,7 @@
       "marks": 1
     },
     {
-      "id": 12,
+      "id": 10,
       "question": "Plural of ‘box’ is…",
       "options": [
         "box",
@@ -154,7 +130,7 @@
       "marks": 1
     },
     {
-      "id": 13,
+      "id": 11,
       "question": "What is the short form (contraction) of 'cannot'?",
       "options": [
         "won't",
@@ -166,7 +142,7 @@
       "marks": 1
     },
     {
-      "id": 14,
+      "id": 12,
       "question": "What is the opposite of 'full'?",
       "options": [
         "empty",
@@ -178,7 +154,7 @@
       "marks": 1
     },
     {
-      "id": 15,
+      "id": 13,
       "question": "A young dog is called?",
       "options": [
         "Cub",
@@ -190,31 +166,31 @@
       "marks": 1
     },
     {
+      "id": 14,
+      "question": "A young bear is called?",
+      "options": [
+        "Cub",
+        "Calf",
+        "Foal",
+        "Kid"
+      ],
+      "section": "Word & Structure Knowledge",
+      "marks": 1
+    },
+    {
+      "id": 15,
+      "question": "Opposite of 'hot'?",
+      "options": [
+        "warm",
+        "cool",
+        "cold",
+        "mild"
+      ],
+      "section": "Word & Structure Knowledge",
+      "marks": 1
+    },
+    {
       "id": 16,
-      "question": "Fill in: I saw ___ elephant.",
-      "options": [
-        "two",
-        "an",
-        "many",
-        "a"
-      ],
-      "section": "Achievers Section",
-      "marks": 2
-    },
-    {
-      "id": 17,
-      "question": "Fill in: ___ apple a day keeps the doctor away.",
-      "options": [
-        "The",
-        "Two",
-        "An",
-        "A"
-      ],
-      "section": "Achievers Section",
-      "marks": 2
-    },
-    {
-      "id": 18,
       "question": "Which word rhymes with ‘sun’?",
       "options": [
         "Map",
@@ -226,25 +202,49 @@
       "marks": 2
     },
     {
-      "id": 19,
-      "question": "Opposite of ‘hot’ is…",
-      "options": [
-        "Cold",
-        "Dry",
-        "Warm",
-        "Wet"
-      ],
-      "section": "Achievers Section",
-      "marks": 2
-    },
-    {
-      "id": 20,
+      "id": 17,
       "question": "Opposite of ‘big’ is…",
       "options": [
         "down",
         "empty",
         "small",
         "dry"
+      ],
+      "section": "Achievers Section",
+      "marks": 2
+    },
+    {
+      "id": 18,
+      "question": "Choose the doing word (verb):",
+      "options": [
+        "Jump",
+        "Table",
+        "Soft",
+        "Blue"
+      ],
+      "section": "Achievers Section",
+      "marks": 2
+    },
+    {
+      "id": 19,
+      "question": "A baby cow is called a…",
+      "options": [
+        "Pup",
+        "Kid",
+        "Cub",
+        "Calf"
+      ],
+      "section": "Achievers Section",
+      "marks": 2
+    },
+    {
+      "id": 20,
+      "question": "Plural of ‘baby’ is…",
+      "options": [
+        "Baby",
+        "Babies",
+        "Babys",
+        "Babyes"
       ],
       "section": "Achievers Section",
       "marks": 2

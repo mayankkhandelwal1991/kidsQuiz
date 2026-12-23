@@ -198,6 +198,8 @@ function loadPapers() {
       $("paperGrid").innerHTML = `<div class="card"><h3>Unable to load papers</h3><div class="muted">Please try again.</div></div>`;
       return;
     }
+    const note = $("paperCountNote");
+    if (note) note.textContent = `Choose one of ${ok.length} paper${ok.length === 1 ? "" : "s"}. Previous attempts never disable a paper.`;
     $("paperGrid").innerHTML = ok
       .map(({ p, paper }) => {
         const details = paperDetails(paper);

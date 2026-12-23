@@ -24,9 +24,9 @@
     if (t && t !== 'classic' && /^[a-z]+$/.test(t)) {
       document.documentElement.setAttribute('data-kqtheme', t); document.documentElement.classList.add('thm');
       if (t === 'arcade' || t === 'ocean') document.documentElement.classList.add('thm-dark');
-      addHead('link', { rel: 'stylesheet', href: BASE + 'theme.css?v=cd8411e1' });
+      addHead('link', { rel: 'stylesheet', href: BASE + 'theme.css?v=7fd20caa' });
     }
-    if (!window.KQTheme) addHead('script', { src: BASE + 'theme.js?v=c5b81021' });
+    if (!window.KQTheme) addHead('script', { src: BASE + 'theme.js?v=e68f479c' });
   })();
   if (!window.KQI18n && !document.querySelector('script[src*="i18n.js"]')) addHead('script', { src: BASE + 'i18n.js?v=ef65dca3' });   // languages
 

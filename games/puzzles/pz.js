@@ -25,7 +25,7 @@
 (function () {
   'use strict';
   // 🎨 Sticker look (sticker.js loads sticker.css and the Fredoka font)
-  try { if (!window.Sticker && !document.querySelector('script[src*="sticker.js"]')) { var stk = document.createElement('script'); stk.src = (document.currentScript ? document.currentScript.src.replace(/games\/puzzles\/pz\.js[^/]*$/, '') : '../../') + 'sticker.js?v=b10a14df'; document.head.appendChild(stk); } } catch (e) {}
+  try { if (!window.Sticker && !document.querySelector('script[src*="sticker.js"]')) { var stk = document.createElement('script'); stk.src = (document.currentScript ? document.currentScript.src.replace(/games\/puzzles\/pz\.js[^/]*$/, '') : '../../') + 'sticker.js?v=0da94d2e'; document.head.appendChild(stk); } } catch (e) {}
   var CLASSES = ['LKG', 'UKG', 'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5'];
   var TYPE_FROM = 4;   // from Class 3 the answer is typed, not picked (Hint shows the choices)
   var MAX_TRIES = 3;   // wrong typed answers before the answer is shown

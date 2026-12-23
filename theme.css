@@ -248,3 +248,42 @@ html.thm-dark body .hm-gi button,
 html.thm-dark body .pl-top .t small,
 html.thm-dark body .hm-ask p,
 html.thm-dark body .hm-ask-who { color: var(--th-mute) !important; }
+
+/* Quiz page (quiz/play.html) has its own white cards: topic cards, play
+   cards, question bubble, answer options, keypad, tiles, review sheet. */
+html.thm-dark.stk body[data-theme] .kcard,
+html.thm-dark.stk body[data-theme] .pcard,
+html.thm-dark.stk body[data-theme] .bubble,
+html.thm-dark.stk body[data-theme] .opt:not(.ok):not(.no),
+html.thm-dark.stk body[data-theme] .ti:not(.found),
+html.thm-dark.stk body[data-theme] .mi:not(.sel):not(.done),
+html.thm-dark.stk body[data-theme] .kpad button,
+html.thm-dark.stk body[data-theme] .tile:not(.no),
+html.thm-dark.stk body[data-theme] .kdisp,
+html.thm-dark.stk body[data-theme] .sslot.on,
+html.thm-dark.stk body[data-theme] .show .cand,
+html.thm-dark.stk body[data-theme] .rv .sh { background: var(--th-panel) !important; border-color: var(--th-line) !important; }
+html.thm-dark.stk body[data-theme] .kcard,
+html.thm-dark.stk body[data-theme] .kcard .t,
+html.thm-dark.stk body[data-theme] .kcard .s,
+html.thm-dark.stk body[data-theme] .pcard,
+html.thm-dark.stk body[data-theme] .pcard .l,
+html.thm-dark.stk body[data-theme] .bubble,
+html.thm-dark.stk body[data-theme] .opt:not(.ok):not(.no):not(.bigtxt),
+html.thm-dark.stk body[data-theme] .mi:not(.sel):not(.done),
+html.thm-dark.stk body[data-theme] .kpad button,
+html.thm-dark.stk body[data-theme] .show .cand,
+html.thm-dark.stk body[data-theme] .rv .sh { color: var(--th-on) !important; }
+/* right / wrong / picked answers keep their light colour, so keep dark text */
+html.thm-dark.stk body[data-theme] .opt.ok,
+html.thm-dark.stk body[data-theme] .opt.no,
+html.thm-dark.stk body[data-theme] .ti.found,
+html.thm-dark.stk body[data-theme] .mi.sel,
+html.thm-dark.stk body[data-theme] .mi.done { color: #2b1d4f !important; }
+html.thm-dark.stk body[data-theme] .opt.bigtxt,
+html.thm-dark.stk body[data-theme] .tile,
+html.thm-dark.stk body[data-theme] .kdisp { color: var(--th-acc) !important; }
+/* first-run choices and puzzle letter slots */
+html.thm-dark.stk body .kqob-o:not(.on),
+html.thm-dark.stk body .kqob-pi,
+html.thm-dark.stk body .pz-slots span { background: var(--th-panel2) !important; color: var(--th-on) !important; }

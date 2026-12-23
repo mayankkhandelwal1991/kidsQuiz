@@ -1,0 +1,48 @@
+/* ============================================================
+   APP THEMES (theme.js adds html[data-kqtheme] + .thm, .thm-dark).
+   Classic = no file at all. The others re-colour the main pages;
+   white cards stay readable, text that sits on the page itself
+   turns light on the dark themes.
+   ============================================================ */
+html[data-kqtheme="arcade"] {
+  --th-bg: radial-gradient(1200px 600px at 10% -10%, #4c1d95 0, transparent 60%), radial-gradient(900px 500px at 100% 0, #0e7490 0, transparent 55%), #120b3a;
+  --th-panel: #1d1160; --th-panel2: #2a1a7a; --th-on: #ffffff; --th-mute: #c7c2ff; --th-acc: #ffd23f; --th-acc-ink: #1e1b4b; --th-acc-sh: #c99a00;
+  --th-line: rgba(255,255,255,.10); --th-hero: linear-gradient(135deg, #7c3aed, #ec4899 55%, #f59e0b);
+}
+html[data-kqtheme="ocean"] {
+  --th-bg: radial-gradient(1100px 600px at 0 -10%, #0e7490 0, transparent 60%), radial-gradient(900px 520px at 100% 10%, #1d4ed8 0, transparent 55%), #052233;
+  --th-panel: #0b3550; --th-panel2: #0f4566; --th-on: #ffffff; --th-mute: #a5e4f3; --th-acc: #2ee6c5; --th-acc-ink: #04293a; --th-acc-sh: #12a58b;
+  --th-line: rgba(255,255,255,.12); --th-hero: linear-gradient(135deg, #0ea5e9, #6366f1 55%, #14b8a6);
+}
+html[data-kqtheme="candy"] {
+  --th-bg: radial-gradient(900px 500px at 0 0, #ffd1ea 0, transparent 60%), radial-gradient(900px 500px at 100% 0, #e0d4ff 0, transparent 60%), #fff4fb;
+  --th-panel: #ffffff; --th-panel2: #fff0f8; --th-on: #3b1d5c; --th-mute: #7c5c99; --th-acc: #ff4fa3; --th-acc-ink: #ffffff; --th-acc-sh: #d6337f;
+  --th-line: rgba(59,29,92,.10); --th-hero: linear-gradient(135deg, #ff7ac6, #a78bfa 55%, #60a5fa);
+}
+
+/* page background on every main page */
+html.thm body, html.thm.stk body[class], html.thm.stk body.hub, html.thm.stk body.hub-multi { background: var(--th-bg) !important; background-attachment: fixed !important; }
+html.thm .stk-bg { display: none; }
+html.thm-dark body { color: var(--th-on); }
+html.thm .stk-sheet { background: var(--th-panel); color: var(--th-on); }
+html.thm-dark .stk-sheet-h b { color: var(--th-on); }
+
+/* text that sits on the page itself → light on the dark themes (found page by page) */
+html.thm-dark body .h-sec, html.thm-dark body .h-sec span, html.thm-dark body .h-sec .lb,
+html.thm-dark body .h-bar h1, html.thm-dark body .h-hello h2,
+html.thm-dark body .sk-hi b, html.thm-dark body .sk-hi small, html.thm-dark body .hm-name,
+html.thm-dark body .topbar .brand, html.thm-dark body .topbar .brand *, html.thm-dark body section.screen > h1, html.thm-dark body section.screen > p.muted,
+html.thm-dark body .bar h1, html.thm-dark body .t h1, html.thm-dark body .lb-sub, html.thm-dark body .lb-sub b,
+html.thm-dark body .pod .pname, html.thm-dark body .pod .pscore,
+html.thm-dark body .hello h2, html.thm-dark body .hello p { color: var(--th-on) !important; }
+html.thm-dark body section.screen > p.muted, html.thm-dark body .sk-hi small, html.thm-dark body .lb-sub { opacity: .85; }
+
+/* accent: the main "go" buttons take the theme colour, like the website's yellow buttons */
+html.thm body .h-all, html.thm body .h-sec .all { background: var(--th-acc) !important; color: var(--th-acc-ink) !important; }
+html.thm body .h-dice { background: var(--th-acc) !important; color: var(--th-acc-ink) !important; box-shadow: 0 5px 0 var(--th-acc-sh) !important; }
+html.thm body .h-exp { background: var(--th-hero) !important; }
+html.thm body .h-chip.on { background: var(--th-acc) !important; color: var(--th-acc-ink) !important; }
+html.thm-dark body .h-chip:not(.on), html.thm-dark body .h-btn:not(#hMute) { background: var(--th-panel2) !important; color: var(--th-on) !important; }
+html.thm body .h-btn#hMute { background: var(--th-acc) !important; }
+html.thm-dark.thm body[data-theme] .bar h1, html.thm-dark.thm body[data-theme] .hello h2, html.thm-dark.thm body[data-theme] .hello p, html.thm-dark.thm body[data-theme] .sub,
+html.thm-dark.thm body[data-theme] .counted, html.thm-dark.thm body[data-theme] .found-count, html.thm-dark body .pod .crown { color: var(--th-on) !important; }

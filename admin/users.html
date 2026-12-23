@@ -657,6 +657,40 @@
     [['cA', cActive], ['cP', cPlays], ['cH', cHour], ['cT', cTime]].forEach(([i, c]) => bindChart(i, c));
   }
 
+  /* ---------- 🎨 app theme (config/app/theme) ----------
+     theme.js / theme.css re-colour the main pages (home, quiz, games and friends,
+     stories, Olympiad, fun corner, leaderboard, activities); single games keep their look.
+     Phones and browsers check it on every page load, so it changes at run time. */
+  const THEMES = [
+    ['classic', 'Classic', 'Light sky look the app has today', 'linear-gradient(135deg,#E6F5FF,#ffffff)', '#23305C'],
+    ['arcade', 'Night Arcade', 'Dark purple game look, like the website home page', 'radial-gradient(circle at 15% 0,#4c1d95,transparent 60%),radial-gradient(circle at 100% 0,#0e7490,transparent 55%),#120b3a', '#ffffff'],
+    ['ocean', 'Deep Ocean', 'Dark blue and teal', 'radial-gradient(circle at 0 0,#0e7490,transparent 60%),radial-gradient(circle at 100% 10%,#1d4ed8,transparent 55%),#052233', '#ffffff'],
+    ['candy', 'Candy Pop', 'Soft pink and lilac, light', 'radial-gradient(circle at 0 0,#ffd1ea,transparent 60%),radial-gradient(circle at 100% 0,#e0d4ff,transparent 60%),#fff4fb', '#3b1d5c']
+  ];
+  function themeHtml(t) {
+    const cur = (t && t.name) || 'classic';
+    return '<div class="tool"><h3>🎨 Theme</h3><p>The look of the main screens for every child, in the app and on the website. Changes reach phones on their next screen — no app update needed. Single games keep their own look.</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px">' +
+      THEMES.map(([id, nm, d, bg, ink]) => '<label style="cursor:pointer;border-radius:16px;overflow:hidden;border:3px solid ' + (id === cur ? '#6366f1' : 'var(--line)') + '" data-thl="' + id + '">' +
+        '<div style="height:78px;background:' + bg + ';display:flex;gap:6px;align-items:flex-end;padding:8px">' +
+        ['#7C5CFC', '#FF6B57', '#22C55E'].map((c) => '<i style="flex:1;height:46px;border-radius:10px;background:linear-gradient(160deg,' + c + ',rgba(0,0,0,.25))"></i>').join('') + '</div>' +
+        '<div style="padding:8px 10px"><input type="radio" name="thm" value="' + id + '"' + (id === cur ? ' checked' : '') + '> <b>' + esc(nm) + '</b><br><span class="muted" style="font-size:12.5px">' + esc(d) + '</span><br>' +
+        '<a href="../quiz-home.html?kqtheme=' + id + '" target="_blank" rel="noopener" style="font-size:13px">👀 Preview</a></div></label>').join('') + '</div>' +
+      '<div class="actions" style="justify-content:flex-start;margin-top:10px"><button class="primary" id="saveTheme">💾 Save theme</button><span id="themeMsg" class="muted"></span></div>' +
+      '<p class="muted" style="font-size:12.5px;margin:6px 0 0">Preview opens in a new tab only for you (end it with ?kqtheme=off).</p></div>';
+  }
+  function bindTheme() {
+    $app.querySelectorAll('[data-thl]').forEach((l) => l.onclick = () => $app.querySelectorAll('[data-thl]').forEach((x) => { x.style.borderColor = x === l ? '#6366f1' : 'var(--line)'; }));
+    const btn = document.getElementById('saveTheme'); if (!btn) return;
+    btn.onclick = () => {
+      const el = $app.querySelector('input[name="thm"]:checked'), name = el ? el.value : 'classic';
+      btn.disabled = true;
+      db.ref('config/app/theme').set({ name: name, enabled: true, updatedAt: Date.now() }).then(() => {
+        btn.disabled = false; document.getElementById('themeMsg').textContent = 'Saved ✓ — ' + THEMES.find((x) => x[0] === name)[1] + ' is live.'; toast('Theme saved');
+      }, (e) => { btn.disabled = false; document.getElementById('themeMsg').innerHTML = '<span class="err">' + esc(/permission/i.test(e.message || '') ? 'Permission denied — check the "config" rule in Firebase.' : e.message) + '</span>'; });
+    };
+  }
+
   /* ---------- app settings (config/app) ----------
      Read by the Android app on every launch and by the web pages. */
   const CFG_DEFAULT = {
@@ -742,6 +776,7 @@
       const txt = (id, v, ph) => '<input id="' + id + '" value="' + esc(v) + '" placeholder="' + esc(ph) + '" maxlength="80" style="flex:1;min-width:220px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit">';
       let h = tabsHtml() + '<p class="muted" style="margin:0 0 12px">These control the Android app (and the website where it applies). Phones pick up changes the next time the app opens.' +
         (snap.val() && snap.val().updatedAt ? ' Last saved ' + esc(fmtDate(snap.val().updatedAt)) + '.' : ' Not saved yet — defaults shown.') + '</p>';
+      h += themeHtml(c.theme);
       h += '<div class="tool"><h3>🔔 Reminder notification</h3><p>A friendly nudge on the phone.</p>' +
         '<div class="row"><select id="rFreq">' + [['off', 'Off'], ['daily', 'Every day'], ['weekly', 'Once a week']].map(([v, l]) => '<option value="' + v + '"' + ((r.enabled ? r.frequency : 'off') === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>' +
         ' at <input type="time" id="rTime" value="' + esc(r.time) + '" style="padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit">' +
@@ -788,7 +823,7 @@
         '<div class="row" style="margin:8px 0 0 0">No full-screen ads for a new family\'s first ' + num('adGrace', a.graceHours, 0) + ' hours <span class="muted">(most uninstalls happen on day 1; the banner still shows)</span></div></div>';
       h += adNetworksHtml(a);
       h += '<div class="actions" style="justify-content:flex-start"><button class="primary" id="saveCfg">💾 Save settings</button><button id="resetCfg">Reset to defaults</button><span id="cfgMsg" class="muted"></span></div>';
-      $app.innerHTML = h; bindTabs(); bindAdNetworks();
+      $app.innerHTML = h; bindTabs(); bindAdNetworks(); bindTheme(c.theme);
       document.getElementById('rtTest').onclick = () => {
         const m = document.getElementById('rtTestMsg');
         if (!(window.Android && typeof Android.requestReview === 'function')) { m.textContent = 'Open this page in the Android app (1.0.12 or newer).'; return; }

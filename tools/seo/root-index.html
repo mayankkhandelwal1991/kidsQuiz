@@ -176,5 +176,28 @@
   $('qagain').onclick=start;start();
 })();
 </script>
+<script>
+/* 📱 Android phone browser (not the app): cards open the Kids Quiz app — the same game for a game card —
+   or Google Play when the app is missing (after installing, the app opens that game: kqc referrer).
+   Follows the admin switch "Friend challenge links open the Android app" (config/app/share/appLink),
+   because only app 1.0.22+ understands these links. Computers and other phones keep the web pages. */
+(function () {
+  if (!/Android/i.test(navigator.userAgent) || typeof Android !== 'undefined') return;
+  fetch('https://kidsgames-3987c-default-rtdb.asia-southeast1.firebasedatabase.app/config/app/share.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; }).then(function (sh) {
+      if (!sh || sh.appLink !== true) return;
+      function intent(qs, camp) {
+        var store = 'https://play.google.com/store/apps/details?id=com.mk.kidsquiz&referrer=' +
+          encodeURIComponent('utm_source=website&utm_medium=app_link&utm_campaign=' + camp + (qs ? '&kqc=' + encodeURIComponent(qs) : ''));
+        return 'intent://play/' + (qs ? '?' + qs : '') + '#Intent;scheme=kidsquiz;package=com.mk.kidsquiz;S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+      }
+      document.querySelectorAll('a.game').forEach(function (a) {
+        var m = /games\/([a-z0-9]{2,20}\/[a-z0-9_]{2,40})\.html$/.exec(a.getAttribute('href') || '');
+        if (m) a.href = intent('g=' + encodeURIComponent(m[1]), 'game');
+      });
+      document.querySelectorAll('.classes a, a.b1[href="#games"], .more a').forEach(function (a) { a.href = intent('', 'home'); });
+    }).catch(function () {});
+})();
+</script>
 </body>
 </html>

@@ -18,6 +18,16 @@
   if (!document.querySelector('link[href*="family=Fredoka"]')) addHead('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap' });
   if (!document.querySelector('link[href*="sticker.css"]')) addHead('link', { rel: 'stylesheet', href: BASE + 'sticker.css?v=ad1b7100' });
 
+  // 🎨 app theme (theme.js / theme.css, chosen in the admin): set the saved one right now so the page never flashes
+  (function () {
+    var t = null; try { t = sessionStorage.getItem('kq_theme_preview') || localStorage.getItem('kq_theme'); } catch (e) {}
+    if (t && t !== 'classic' && /^[a-z]+$/.test(t)) {
+      document.documentElement.setAttribute('data-kqtheme', t); document.documentElement.classList.add('thm');
+      if (t === 'arcade' || t === 'ocean') document.documentElement.classList.add('thm-dark');
+      addHead('link', { rel: 'stylesheet', href: BASE + 'theme.css?v=2569f035' });
+    }
+    if (!window.KQTheme) addHead('script', { src: BASE + 'theme.js?v=ad131f8b' });
+  })();
   if (!window.KQI18n && !document.querySelector('script[src*="i18n.js"]')) addHead('script', { src: BASE + 'i18n.js?v=ef65dca3' });   // languages
 
   function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }

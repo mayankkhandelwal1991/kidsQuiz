@@ -151,7 +151,9 @@
     let tab = (/[#&]tab=([^&]+)/.exec(location.hash || '') || [])[1] || 'all';
     if (tab !== 'all' && !(cfg.tabs || []).some((t) => t.id === tab)) tab = 'all';
     const tabColor = {}; (cfg.tabs || []).forEach((t, i) => { tabColor[t.id] = (t.color && t.color[0]) ? [t.color[0], t.color[1] || t.color[0]] : COLORS[i % COLORS.length]; });   // one flat sticker colour per kind
-    const colorOf = (g, i) => (cfg.colorByTab !== false && tabColor[g.tab]) || COLORS[cfg.games.indexOf(g) % COLORS.length];
+    // every card its own bright colour (mixed, like the website), fixed per game so it does not change between visits
+    const MIX = [['#7C5CFC', '#5A3FD1'], ['#FF6B57', '#D6432F'], ['#22C55E', '#158A3E'], ['#3B82F6', '#1D4ED8'], ['#FF4FA3', '#D6337F'], ['#F97316', '#C2410C'], ['#16C2C2', '#0E8F8F'], ['#A855F7', '#7E22CE'], ['#EF4444', '#B91C1C'], ['#EAB308', '#B45309']];
+    const colorOf = (g) => MIX[(cfg.games.indexOf(g) * 7 + 3) % MIX.length];
 
     // 🧭 explorer: which games this child already tried (same keys the play button writes)
     const triedMap = () => { try { return Object.assign({}, JSON.parse(localStorage.getItem('kq_plays_' + cfg.mode) || '{}'), Object.fromEntries(recent().map((x) => [x, 1]))); } catch (e) { return {}; } };

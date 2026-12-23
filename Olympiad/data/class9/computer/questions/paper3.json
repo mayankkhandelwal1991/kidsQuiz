@@ -1,0 +1,613 @@
+{
+  "class": 9,
+  "subject": "Computer",
+  "patternNote": "ICSO pattern: Logical Reasoning 10×1 + Computers and IT 35×1 + Achievers Section 5×3 = 50 questions, 60 marks (SOF 2023–2025 style, original practice).",
+  "yearStyle": "2023-2025",
+  "durationMinutes": 30,
+  "paper": 3,
+  "title": "Class 9 Computer — Paper 3",
+  "totalQuestions": 50,
+  "totalMarks": 60,
+  "questions": [
+    {
+      "id": 1,
+      "question": "How many straight lines can be drawn through 5 points, no three of which are on one line, joining every pair?",
+      "options": [
+        "14",
+        "10",
+        "16",
+        "8"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 2,
+      "question": "Which letter is the 17th from the right end of the English alphabet?",
+      "options": [
+        "J",
+        "K",
+        "I",
+        "Q"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 3,
+      "question": "Today is Thursday. What day will it be 45 days from today?",
+      "options": [
+        "Tuesday",
+        "Sunday",
+        "Monday",
+        "Saturday"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 4,
+      "question": "Which letter is the 5th from the right end of the English alphabet?",
+      "options": [
+        "E",
+        "V",
+        "W",
+        "U"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 5,
+      "question": "Find the missing number: 48, ?, 56, 60, 64, 68",
+      "options": [
+        "53",
+        "48",
+        "54",
+        "52"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 6,
+      "question": "Find the missing number: 43, ?, 51, 55, 59, 63",
+      "options": [
+        "51",
+        "48",
+        "46",
+        "47"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 7,
+      "question": "Find the next letter: H, K, N, Q, ?",
+      "options": [
+        "T",
+        "U",
+        "S",
+        "V"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 8,
+      "question": "In a code, STONE is written as UVQPG. How is EARTH written in that code?",
+      "options": [
+        "GCTVJ",
+        "FBSUI",
+        "JVTCG",
+        "HDUWK"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 9,
+      "question": "If A = 1, B = 2, C = 3 and so on, then GOLD = 38. What is DIG?",
+      "options": [
+        "20",
+        "18",
+        "26",
+        "23"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 10,
+      "question": "Riya faces South. She turns left, then turns left, then turns left. Which direction is she facing now?",
+      "options": [
+        "North",
+        "South",
+        "West",
+        "East"
+      ],
+      "section": "Logical Reasoning",
+      "marks": 1
+    },
+    {
+      "id": 11,
+      "question": "In Python, 'elif' is short for…",
+      "options": [
+        "elementary if",
+        "else if",
+        "else finish",
+        "end if"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 12,
+      "question": "In Python, a dictionary stores data as…",
+      "options": [
+        "Key–value pairs",
+        "Pixels",
+        "Only numbers",
+        "Rows and columns only"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 13,
+      "question": "In Python, which function converts '25' into the number 25?",
+      "options": [
+        "float only",
+        "str()",
+        "num()",
+        "int()"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 14,
+      "question": "An error caused by wrong grammar of code is a…",
+      "options": [
+        "Hardware error",
+        "Runtime error",
+        "Syntax error",
+        "Logical error"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 15,
+      "question": "A program runs but gives a wrong answer. This is a…",
+      "options": [
+        "Virus",
+        "Logical error",
+        "Syntax error",
+        "Typing error in hardware"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 16,
+      "question": "In SQL, which command adds a new row to a table?",
+      "options": [
+        "DROP",
+        "ALTER",
+        "INSERT",
+        "SELECT"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 17,
+      "question": "In SQL, the WHERE clause is used to…",
+      "options": [
+        "Create a database",
+        "Filter rows by a condition",
+        "Sort columns",
+        "Delete the table"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 18,
+      "question": "In SQL, ORDER BY is used to…",
+      "options": [
+        "Join tables",
+        "Remove duplicates only",
+        "Count rows only",
+        "Sort the result"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 19,
+      "question": "A foreign key in a table…",
+      "options": [
+        "Links to the primary key of another table",
+        "Cannot repeat",
+        "Encrypts the table",
+        "Is always a number"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 20,
+      "question": "Data that is repeated unnecessarily in a database is called…",
+      "options": [
+        "Cache",
+        "Redundant data",
+        "Encrypted data",
+        "Metadata"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 21,
+      "question": "The IP address 192.168.1.1 is written in the…",
+      "options": [
+        "MAC format",
+        "IPv4 format",
+        "IPv6 format",
+        "URL format"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 22,
+      "question": "A MAC address identifies a…",
+      "options": [
+        "Folder",
+        "Network card (device hardware)",
+        "Email user",
+        "Website"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 23,
+      "question": "DNS converts…",
+      "options": [
+        "Domain names into IP addresses",
+        "Sound into text",
+        "Photos into PDFs",
+        "Binary into text"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 24,
+      "question": "Which protocol is used to send email?",
+      "options": [
+        "SMTP",
+        "FTP",
+        "DHCP",
+        "HTTP"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 25,
+      "question": "Which protocol gives devices an IP address automatically?",
+      "options": [
+        "FTP",
+        "DHCP",
+        "SMTP",
+        "POP3"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 26,
+      "question": "Bandwidth of a connection is measured in…",
+      "options": [
+        "Pixels",
+        "Bits per second",
+        "Bytes on disk",
+        "Hertz only"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 27,
+      "question": "A network switch sends data…",
+      "options": [
+        "Only to printers",
+        "To every device always",
+        "Only to the device it is meant for",
+        "Through satellites"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 28,
+      "question": "VPN stands for…",
+      "options": [
+        "Very Public Network",
+        "Virtual Private Network",
+        "Verified Personal Number",
+        "Visual Protocol Node"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 29,
+      "question": "A DoS attack tries to…",
+      "options": [
+        "Fix bugs",
+        "Back up data",
+        "Overload a website so others cannot use it",
+        "Speed up the internet"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 30,
+      "question": "Changing your password regularly and not reusing it helps against…",
+      "options": [
+        "Screen glare",
+        "Battery drain",
+        "Account hacking",
+        "Slow typing"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 31,
+      "question": "Hacking done with permission to find security holes is called…",
+      "options": [
+        "Spamming",
+        "Phishing",
+        "Piracy",
+        "Ethical hacking"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 32,
+      "question": "The Information Technology Act of India was first passed in…",
+      "options": [
+        "2016",
+        "1990",
+        "2010",
+        "2000"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 33,
+      "question": "Copyright protects…",
+      "options": [
+        "Only machines",
+        "Only company names",
+        "Only computer parts",
+        "The creator's original work"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 34,
+      "question": "Creative Commons licences let creators…",
+      "options": [
+        "Block all copying forever",
+        "Sell hardware",
+        "Share work with chosen permissions",
+        "Delete websites"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 35,
+      "question": "Training a computer to learn from data is called…",
+      "options": [
+        "Data entry",
+        "Machine learning",
+        "Formatting",
+        "Debugging"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 36,
+      "question": "Face unlock on phones is an example of…",
+      "options": [
+        "Computer vision",
+        "Email filtering only",
+        "Spreadsheet formula",
+        "Speech synthesis"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 37,
+      "question": "An AI system that makes unfair decisions because its data was unfair shows…",
+      "options": [
+        "Compression",
+        "Bias",
+        "Backup",
+        "Encryption"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 38,
+      "question": "Compressing a file into a .zip mainly…",
+      "options": [
+        "Reduces its size",
+        "Deletes it",
+        "Prints it",
+        "Encrypts it always"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 39,
+      "question": "A .png image keeps…",
+      "options": [
+        "Only text",
+        "Sharp edges and supports transparency",
+        "Animation and sound together",
+        "Only sound"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 40,
+      "question": "Resolution of an image is the number of…",
+      "options": [
+        "Files",
+        "Pixels",
+        "Layers",
+        "Colours only"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 41,
+      "question": "In a spreadsheet, VLOOKUP is used to…",
+      "options": [
+        "Draw a chart",
+        "Count words",
+        "Find a value in a table by looking down a column",
+        "Change font"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 42,
+      "question": "Conditional formatting in Excel…",
+      "options": [
+        "Changes cell look when a rule is met",
+        "Adds new sheets",
+        "Prints pages",
+        "Deletes rows"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 43,
+      "question": "A pivot table is used to…",
+      "options": [
+        "Summarise large data quickly",
+        "Write letters",
+        "Draw shapes",
+        "Send emails"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 44,
+      "question": "Blockchain records are hard to change because each block…",
+      "options": [
+        "Has no data",
+        "Is deleted daily",
+        "Is stored on paper",
+        "Is linked to the previous one with a code"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 45,
+      "question": "Augmented reality (AR)…",
+      "options": [
+        "Is only for printers",
+        "Adds digital objects to the real world view",
+        "Replaces the world fully",
+        "Means faster Wi-Fi"
+      ],
+      "section": "Computers and IT",
+      "marks": 1
+    },
+    {
+      "id": 46,
+      "question": "In Python: for i in range(2, 10, 3): print(i, end=' '). Output?",
+      "options": [
+        "3 6 9",
+        "2 3 4",
+        "2 5 8",
+        "2 5 8 11"
+      ],
+      "section": "Achievers Section",
+      "marks": 3
+    },
+    {
+      "id": 47,
+      "question": "A = 1, B = 1. Output of (A XOR B) OR (NOT A)?",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "Cannot say"
+      ],
+      "section": "Achievers Section",
+      "marks": 3
+    },
+    {
+      "id": 48,
+      "question": "A file is 6 MB. The internet speed is 8 Mbps. About how long will it take to download?",
+      "options": [
+        "0.75 seconds",
+        "1 second",
+        "6 seconds",
+        "48 seconds"
+      ],
+      "section": "Achievers Section",
+      "marks": 3
+    },
+    {
+      "id": 49,
+      "question": "SQL: SELECT Name FROM Students WHERE Marks > 80 ORDER BY Marks DESC; This shows…",
+      "options": [
+        "All students sorted by name",
+        "Names of students above 80, highest marks first",
+        "Students below 80",
+        "Marks only"
+      ],
+      "section": "Achievers Section",
+      "marks": 3
+    },
+    {
+      "id": 50,
+      "question": "In Python: x = '5' + '5'; print(x). Output?",
+      "options": [
+        "10",
+        "Error",
+        "5 5",
+        "55"
+      ],
+      "section": "Achievers Section",
+      "marks": 3
+    }
+  ]
+}

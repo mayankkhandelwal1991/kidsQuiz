@@ -40,4 +40,8 @@ registerQuiz("space", 7, [
   { question: "The Hubble Space Telescope was launched in?", answer: "1990", options: ["1990", "1969", "2010", "2021"] },
   { question: "The first person to walk in space (1965) was?", answer: "Alexei Leonov", options: ["Alexei Leonov", "Neil Armstrong", "Yuri Gagarin", "Rakesh Sharma"] },
   { question: "Shubhanshu Shukla flew to the International Space Station in 2025 on?", answer: "Axiom Mission 4", options: ["Axiom Mission 4", "Gaganyaan-1", "Apollo 11", "Soyuz T-11"] },
+  { question: "The Moon takes about how long to go around the Earth?", answer: "27 days", options: ["27 days", "7 days", "365 days", "1 day"] },
+  { question: "A group of billions of stars held together by gravity is a?", answer: "Galaxy", options: ["Galaxy", "Constellation", "Comet", "Planet"] },
+  { question: "Which planet is known as the 'Morning Star' or 'Evening Star'?", answer: "Venus", options: ["Venus", "Mars", "Jupiter", "Saturn"] },
+  { question: "Shooting stars are actually?", answer: "Meteors", options: ["Meteors", "Real stars", "Planets", "Satellites"] },
 ]);

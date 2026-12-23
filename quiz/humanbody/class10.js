@@ -43,4 +43,5 @@ registerQuiz("humanbody", 10, [
   { question: "Changes at puberty in girls are controlled by?", answer: "Oestrogen", options: ["Oestrogen", "Testosterone", "Adrenaline", "Growth hormone only"] },
   { question: "The baby develops inside the mother's?", answer: "Uterus", options: ["Uterus", "Ovary", "Stomach", "Kidney"] },
   { question: "Which infection spreads through unsafe sex and infected blood?", answer: "HIV-AIDS", options: ["HIV-AIDS", "Common cold", "Malaria", "Typhoid"] },
+  { question: "The hormone that prepares the body for 'fight or flight' is?", answer: "Adrenaline", options: ["Adrenaline", "Insulin", "Thyroxine", "Oestrogen"] },
 ]);

@@ -41,4 +41,7 @@ registerQuiz("capitals", 7, [
   { question: "Capital of Eswatini?", answer: "Mbabane", options: ["Mbabane", "Maseru", "Gaborone", "Harare"] },
   { question: "Capital of Lesotho?", answer: "Maseru", options: ["Maseru", "Mbabane", "Windhoek", "Lusaka"] },
   { question: "The Hague is the seat of government of which country?", answer: "Netherlands", options: ["Netherlands", "Belgium", "Denmark", "Germany"] },
+  { question: "Which capital city stands on the river Tagus?", answer: "Lisbon", options: ["Lisbon", "Madrid", "Rome", "Athens"] },
+  { question: "Which capital city stands on the river Dnieper?", answer: "Kyiv", options: ["Kyiv", "Moscow", "Minsk", "Warsaw"] },
+  { question: "Which capital city stands on the Río de la Plata?", answer: "Buenos Aires", options: ["Buenos Aires", "Lima", "Santiago", "Quito"] },
 ]);

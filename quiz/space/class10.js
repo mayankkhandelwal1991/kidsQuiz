@@ -40,4 +40,8 @@ registerQuiz("space", 10, [
   { question: "The ISS orbits about how high above Earth?", answer: "About 400 km", options: ["About 400 km", "About 36,000 km", "About 4,000 km", "About 40 km"] },
   { question: "A satellite in a polar orbit passes over?", answer: "Both poles, seeing the whole Earth over time", options: ["Both poles, seeing the whole Earth over time", "Only the equator", "Only India", "A fixed spot all day"] },
   { question: "Why are rockets often launched eastward from near the equator?", answer: "To use the speed of Earth's rotation", options: ["To use the speed of Earth's rotation", "To avoid the Moon", "Because air is thinner there", "To face the Sun"] },
+  { question: "Gaganyaan's astronauts are called?", answer: "Gaganyatris", options: ["Gaganyatris", "Cosmonauts", "Taikonauts", "Vyomanauts"] },
+  { question: "Which Indian astronaut flew to the International Space Station in 2025?", answer: "Shubhanshu Shukla", options: ["Shubhanshu Shukla", "Rakesh Sharma", "Kalpana Chawla", "Sunita Williams"] },
+  { question: "A black hole is so dense that even ___ cannot escape it.", answer: "Light", options: ["Light", "Sound", "Rockets", "Dust only"] },
+  { question: "The Sun will end its life as a?", answer: "White dwarf", options: ["White dwarf", "Black hole", "Neutron star", "Planet"] },
 ]);

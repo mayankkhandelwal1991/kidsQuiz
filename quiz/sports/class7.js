@@ -40,4 +40,8 @@ registerQuiz("sports", 7, [
   { question: "BWF is the world governing body for?", answer: "Badminton", options: ["Badminton", "Boxing", "Basketball", "Bowling"] },
   { question: "A badminton match is usually won by winning the best of how many games?", answer: "3", options: ["3", "5", "2", "7"] },
   { question: "In badminton, a fast downward attacking shot is called a?", answer: "Smash", options: ["Smash", "Drop", "Lob", "Let"] },
+  { question: "The Thomas Cup and Uber Cup are team trophies in?", answer: "Badminton", options: ["Badminton", "Tennis", "Squash", "Table tennis"] },
+  { question: "Which Indian boxer won an Olympic bronze medal in 2008?", answer: "Vijender Singh", options: ["Vijender Singh", "Mary Kom", "Lovlina Borgohain", "Amit Panghal"] },
+  { question: "Which sport uses the terms 'serve', 'let' and 'rally'?", answer: "Table tennis", options: ["Table tennis", "Football", "Cricket", "Kabaddi"] },
+  { question: "Karnam Malleswari won her Olympic bronze medal in?", answer: "Weightlifting", options: ["Weightlifting", "Wrestling", "Boxing", "Shooting"] },
 ]);

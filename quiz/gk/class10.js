@@ -40,4 +40,8 @@ registerQuiz("gk", 10, [
   { question: "Which article of the Constitution protects the right to life and personal liberty?", answer: "Article 21", options: ["Article 21", "Article 17", "Article 14", "Article 51A"] },
   { question: "The Planning Commission of India was set up in?", answer: "1950", options: ["1950", "1947", "1965", "1991"] },
   { question: "The National Human Rights Commission was set up in?", answer: "1993", options: ["1993", "1950", "1975", "2005"] },
+  { question: "The Indian Constitution came into force on?", answer: "26 January 1950", options: ["26 January 1950", "15 August 1947", "26 November 1949", "2 October 1950"] },
+  { question: "Who was the chairman of the Drafting Committee of the Indian Constitution?", answer: "Dr B. R. Ambedkar", options: ["Dr B. R. Ambedkar", "Jawaharlal Nehru", "Rajendra Prasad", "Sardar Patel"] },
+  { question: "The GST in India was launched in?", answer: "2017", options: ["2017", "2010", "2014", "2020"] },
+  { question: "The Planning Commission of India was replaced in 2015 by?", answer: "NITI Aayog", options: ["NITI Aayog", "Finance Commission", "Election Commission", "RBI"] },
 ]);

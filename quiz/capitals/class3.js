@@ -37,4 +37,12 @@ registerQuiz("capitals", 3, [
   { question: "Which state is called the ‘Heart of India’?", answer: "Madhya Pradesh", options: ["Madhya Pradesh", "Bihar", "Goa", "Kerala"] },
   { question: "Dispur is a part of which big city?", answer: "Guwahati", options: ["Guwahati", "Shillong", "Imphal", "Kohima"] },
   { question: "Gandhinagar is close to which big city?", answer: "Ahmedabad", options: ["Ahmedabad", "Surat", "Rajkot", "Mumbai"] },
+  { question: "Which capital city is called the ‘Pink City’?", answer: "Jaipur", options: ["Jaipur", "Bhopal", "Patna", "Shimla"] },
+  { question: "The Charminar is in which state capital?", answer: "Hyderabad", options: ["Hyderabad", "Chennai", "Lucknow", "Raipur"] },
+  { question: "The Victoria Memorial is in which capital city?", answer: "Kolkata", options: ["Kolkata", "Mumbai", "Patna", "Ranchi"] },
+  { question: "Which capital city is famous for Dal Lake?", answer: "Srinagar", options: ["Srinagar", "Shimla", "Dehradun", "Gangtok"] },
+  { question: "India Gate stands in?", answer: "New Delhi", options: ["New Delhi", "Mumbai", "Kolkata", "Jaipur"] },
+  { question: "Which state capital is called the ‘City of Lakes’?", answer: "Bhopal", options: ["Bhopal", "Jaipur", "Raipur", "Patna"] },
+  { question: "Gangtok is the capital of?", answer: "Sikkim", options: ["Sikkim", "Assam", "Nagaland", "Tripura"] },
+  { question: "Which capital city has the Gol Ghar, a huge old granary?", answer: "Patna", options: ["Patna", "Ranchi", "Lucknow", "Bhopal"] },
 ]);

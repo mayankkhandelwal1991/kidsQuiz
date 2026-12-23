@@ -42,4 +42,7 @@ registerQuiz("capitals", 5, [
   { question: "Capital of Morocco?", answer: "Rabat", options: ["Rabat", "Casablanca", "Algiers", "Tunis"] },
   { question: "Capital of Algeria?", answer: "Algiers", options: ["Algiers", "Rabat", "Tunis", "Cairo"] },
   { question: "Capital of Tunisia?", answer: "Tunis", options: ["Tunis", "Algiers", "Rabat", "Tripoli"] },
+  { question: "The Grand Palace and Wat Phra Kaew are in which capital?", answer: "Bangkok", options: ["Bangkok", "Hanoi", "Manila", "Jakarta"] },
+  { question: "The Little Mermaid statue is a symbol of which capital?", answer: "Copenhagen", options: ["Copenhagen", "Oslo", "Stockholm", "Helsinki"] },
+  { question: "St Basil's Cathedral, with its colourful domes, is in?", answer: "Moscow", options: ["Moscow", "Kyiv", "Warsaw", "Prague"] },
 ]);

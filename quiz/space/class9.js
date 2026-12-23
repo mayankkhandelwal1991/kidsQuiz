@@ -36,4 +36,12 @@ registerQuiz("space", 9, [
   { question: "Which mission put India in orbit around Mars in 2014?", answer: "Mangalyaan (MOM)", options: ["Mangalyaan (MOM)", "Chandrayaan-1", "Aditya-L1", "Gaganyaan"] },
   { question: "Aditya-L1 watches the Sun from a point in space called?", answer: "Lagrange point L1", options: ["Lagrange point L1", "The Moon's surface", "Low Earth orbit", "Mars orbit"] },
   { question: "Escape velocity from the Moon is lower than from Earth because the Moon has?", answer: "Less mass and weaker gravity", options: ["Less mass and weaker gravity", "No air", "More water", "A faster spin"] },
+  { question: "The first human in space was?", answer: "Yuri Gagarin", options: ["Yuri Gagarin", "Neil Armstrong", "Alan Shepard", "Rakesh Sharma"] },
+  { question: "What is a 'light year' used to measure?", answer: "Distance", options: ["Distance", "Time", "Brightness", "Weight"] },
+  { question: "The Big Bang theory explains the?", answer: "Beginning of the universe", options: ["Beginning of the universe", "Formation of mountains", "Ocean tides", "Seasons"] },
+  { question: "The solar wind is a stream of?", answer: "Charged particles from the Sun", options: ["Charged particles from the Sun", "Water vapour", "Dust from Mars", "Sound waves"] },
+  { question: "Which layer of the Sun do we see as its surface?", answer: "Photosphere", options: ["Photosphere", "Corona", "Core", "Chromosphere"] },
+  { question: "Tides on Earth are caused mainly by the pull of the?", answer: "Moon", options: ["Moon", "Sun only", "Mars", "Wind"] },
+  { question: "The Moon shines at night because it?", answer: "Reflects sunlight", options: ["Reflects sunlight", "Makes its own light", "Burns gas", "Is very hot"] },
+  { question: "The 'asteroid belt' lies between the orbits of?", answer: "Mars and Jupiter", options: ["Mars and Jupiter", "Earth and Mars", "Jupiter and Saturn", "Venus and Earth"] },
 ]);

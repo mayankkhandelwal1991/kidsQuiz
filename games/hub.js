@@ -58,20 +58,23 @@
   @keyframes hdice { to { transform:rotate(360deg); } }
   .h-sec .lb { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .h-sec .all { margin-left:auto; white-space:nowrap; flex:0 0 auto; border:none; background:#fff; color:#38B6FF; font:800 14px 'Baloo 2',sans-serif; border-radius:99px; padding:4px 12px; box-shadow:0 3px 0 rgba(0,0,0,.08); }
-  .h-card .ok { position:absolute; right:8px; top:72px; z-index:2; width:24px; height:24px; border-radius:50%; background:#3DD47C; color:#fff; font-size:14px; font-weight:900; display:grid; place-items:center; box-shadow:0 2px 0 rgba(0,0,0,.15); }
-  .h-card.pick .top::before { content:''; position:absolute; inset:6px; border:3px dashed rgba(255,255,255,.7); border-radius:18px; }
   .h-grid { display:grid; gap:14px; grid-template-columns:repeat(2,1fr); }
-  .h-card { position:relative; border:none; padding:0; border-radius:24px; background:#fff; box-shadow:0 7px 0 rgba(0,0,0,.1),0 12px 22px rgba(0,0,0,.08); overflow:hidden; text-align:center; color:var(--ink); animation:hpop .4s cubic-bezier(.34,1.56,.64,1) both; }
-  .h-card:active { transform:translateY(4px); box-shadow:0 3px 0 rgba(0,0,0,.1); }
+  .h-card { position:relative; border:none; padding:14px 8px 12px; border-radius:22px; background:linear-gradient(160deg,var(--c1),var(--c2)); box-shadow:0 6px 0 rgba(0,0,0,.22),0 10px 18px rgba(0,0,0,.1); overflow:hidden; text-align:center; color:#fff; display:flex; flex-direction:column; align-items:center; gap:3px; animation:hpop .4s cubic-bezier(.34,1.56,.64,1) both; font-family:inherit; }
+  .h-card::after { content:''; position:absolute; width:110px; height:110px; right:-44px; top:-54px; border-radius:50%; background:rgba(255,255,255,.18); pointer-events:none; }
+  .h-card:active { transform:translateY(4px); box-shadow:0 2px 0 rgba(0,0,0,.22); }
   @keyframes hpop { from { transform:scale(.7); opacity:0; } to { transform:none; opacity:1; } }
-  .h-card .top { height:98px; display:grid; place-items:center; position:relative; }
-  .h-card .top::after { content:''; position:absolute; width:110px; height:110px; right:-40px; top:-50px; border-radius:50%; background:rgba(255,255,255,.2); }
-  .h-card .pic { animation:hwig 3.2s ease-in-out infinite; position:relative; z-index:1; filter:drop-shadow(0 4px 2px rgba(0,0,0,.15)); }
+  .h-card .top { height:70px; display:grid; place-items:center; position:relative; margin-top:4px; }
+  .h-card .pic { animation:hwig 3.2s ease-in-out infinite; position:relative; z-index:1; filter:drop-shadow(0 5px 3px rgba(0,0,0,.25)); }
   .h-card:nth-child(3n) .pic { animation-delay:.6s; } .h-card:nth-child(3n+1) .pic { animation-delay:1.2s; }
   @keyframes hwig { 0%,80%,100% { transform:rotate(0) scale(1); } 86% { transform:rotate(-10deg) scale(1.08); } 92% { transform:rotate(8deg) scale(1.08); } }
-  .h-card .nm { display:block; padding:8px 8px 10px; font-size:15px; font-weight:800; line-height:1.1; }
-  .h-card .bdg { position:absolute; top:8px; left:8px; z-index:2; background:#fff; color:#e11d48; font-size:11px; font-weight:800; border-radius:999px; padding:2px 8px; box-shadow:0 2px 0 rgba(0,0,0,.1); }
+  .h-card .nm { display:block; font-size:16px; font-weight:800; line-height:1.12; text-shadow:0 2px 0 rgba(0,0,0,.15); }
+  .h-card .hw { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:12px; font-weight:600; line-height:1.25; opacity:.92; }
+  .h-row .h-card .hw { display:none; }
+  .h-card .bdg { position:absolute; top:8px; left:8px; z-index:2; background:#FFD23F; color:#1e1b4b; font-size:11px; font-weight:900; border-radius:999px; padding:2px 8px; box-shadow:0 2px 0 rgba(0,0,0,.15); }
   .h-card .pl { position:absolute; top:8px; right:8px; z-index:2; background:rgba(0,0,0,.25); color:#fff; font-size:11px; font-weight:800; border-radius:999px; padding:2px 8px; }
+  .h-card .ok { position:absolute; right:8px; top:8px; z-index:2; width:22px; height:22px; border-radius:50%; background:#fff; color:#16a34a; font-size:13px; font-weight:900; display:grid; place-items:center; box-shadow:0 2px 0 rgba(0,0,0,.15); }
+  .h-card .pl ~ .ok { top:34px; }
+  .h-card.pick::before { content:''; position:absolute; inset:5px; border:3px dashed rgba(255,255,255,.65); border-radius:18px; pointer-events:none; }
   .h-sheet-bg { position:fixed; inset:0; z-index:40; background:rgba(20,10,50,.5); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); opacity:0; pointer-events:none; transition:opacity .25s; }
   .h-sheet-bg.on { opacity:1; pointer-events:auto; }
   .h-sheet { position:fixed; left:50%; bottom:0; z-index:41; width:100%; max-width:520px; max-height:92dvh; overflow-y:auto; transform:translate(-50%,110%); transition:transform .4s cubic-bezier(.34,1.3,.64,1); background:#fff; border-radius:32px 32px 0 0; text-align:center; box-shadow:0 -10px 40px rgba(0,0,0,.3); scrollbar-width:none; }
@@ -116,7 +119,7 @@
   .h-empty { text-align:center; color:var(--muted); font-weight:800; padding:30px; }
   @media (max-width:420px) { .h-bar { gap:6px !important; } .h-bar .h-btn { width:40px; height:40px; font-size:19px; border-radius:14px; } .h-bar h1 { font-size:21px !important; min-width:0; } }
   @media (min-width:640px) { .h-grid { grid-template-columns:repeat(3,1fr); } }
-  @media (min-width:900px) { .h-grid { grid-template-columns:repeat(5,1fr); } .h-card .top { height:110px; } .h-owl { width:110px; height:110px; } .h-bar h1 { font-size:32px; } }
+  @media (min-width:900px) { .h-grid { grid-template-columns:repeat(5,1fr); } .h-card .top { height:84px; } .h-owl { width:110px; height:110px; } .h-bar h1 { font-size:32px; } }
   @media (prefers-reduced-motion: reduce) { .hub *, .hub *::before, .hub *::after { animation:none !important; transition:none !important; } }
   `;
   // Sticker look: flat bright colours (sticker.css)
@@ -147,7 +150,7 @@
     // a link can open one section: games/index.html#tab=maths
     let tab = (/[#&]tab=([^&]+)/.exec(location.hash || '') || [])[1] || 'all';
     if (tab !== 'all' && !(cfg.tabs || []).some((t) => t.id === tab)) tab = 'all';
-    const tabColor = {}; (cfg.tabs || []).forEach((t, i) => { tabColor[t.id] = COLORS[i % COLORS.length]; });   // one flat sticker colour per kind
+    const tabColor = {}; (cfg.tabs || []).forEach((t, i) => { tabColor[t.id] = (t.color && t.color[0]) ? [t.color[0], t.color[1] || t.color[0]] : COLORS[i % COLORS.length]; });   // one flat sticker colour per kind
     const colorOf = (g, i) => (cfg.colorByTab !== false && tabColor[g.tab]) || COLORS[cfg.games.indexOf(g) % COLORS.length];
 
     // 🧭 explorer: which games this child already tried (same keys the play button writes)
@@ -168,12 +171,13 @@
       btn.classList.add('spin'); let n = 0;
       const t = setInterval(() => { snd.tap(); if (d) d.innerHTML = img(cfg.games[Math.floor(Math.random() * cfg.games.length)].icon, 30); if (++n > 7) { clearInterval(t); btn.classList.remove('spin'); snd.correct(); open(g.id); setTimeout(() => { if (d) d.textContent = '🎲'; }, 400); } }, 110);
     }
+    function hint(t) { t = (String(t).match(/^[^.!?]*[.!?]?/) || [''])[0]; return t.length > 60 ? t.slice(0, 58).replace(/\s\S*$/, '') + '…' : t; }
     function card(g, i) {
       const c = colorOf(g, i);
-      return '<button class="h-card" data-id="' + esc(g.id) + '" data-kq-cost="' + (cfg.mode === 'multi' ? 'multi' : 'single') + '/' + esc(g.id) + '" style="animation-delay:' + Math.min(i, 20) * 30 + 'ms">' +
+      return '<button class="h-card" data-id="' + esc(g.id) + '" data-kq-cost="' + (cfg.mode === 'multi' ? 'multi' : 'single') + '/' + esc(g.id) + '" style="--c1:' + c[0] + ';--c2:' + c[1] + ';animation-delay:' + Math.min(i, 20) * 30 + 'ms">' +
         (g.badge ? '<span class="bdg">' + esc(g.badge) + '</span>' : '') + (g.players ? '<span class="pl">👥 ' + esc(g.players) + '</span>' : '') + (tried(g.id) ? '<span class="ok" title="Played">✓</span>' : '') +
-        '<span class="top" style="background:linear-gradient(135deg,' + c[0] + ',' + c[1] + ')"><span class="pic">' + img(g.icon, 60) + '</span></span>' +
-        '<span class="nm">' + esc(g.title) + '</span></button>';
+        '<span class="top"><span class="pic">' + img(g.icon, 58) + '</span></span>' +
+        '<span class="nm">' + esc(g.title) + '</span>' + (g.how ? '<span class="hw">' + esc(hint(g.how)) + '</span>' : '') + '</button>';
     }
     function draw() {
       const list = cfg.games.filter((g) => tab === 'all' || g.tab === tab);

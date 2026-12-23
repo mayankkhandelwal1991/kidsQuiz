@@ -285,7 +285,7 @@
   }
   function player(key) {
     let p = BYKEY.get(key);
-    if (!p) { p = { key, name: '', photo: '', guest: /^g_/.test(key), boards: [], attempts: [], sessions: [], points: 0, time: 0, play: 0, last: 0, first: 0, cc: '', ccAt: -1, app: '', dev: '', appAt: -1, po: new Set(), rv: {} }; BYKEY.set(key, p); }
+    if (!p) { p = { key, name: '', photo: '', guest: /^g_/.test(key), boards: [], attempts: [], sessions: [], points: 0, time: 0, play: 0, secT: {}, last: 0, first: 0, cc: '', ccAt: -1, app: '', dev: '', appAt: -1, po: new Set(), rv: {} }; BYKEY.set(key, p); }
     return p;
   }
   function seen(p, t, name, photo, guest, cc) {
@@ -298,7 +298,22 @@
   }
   // "Playing only" of one visit: seconds in the quiz, games, friends and Olympiad sections
   // (kq-leaderboard.js section()); stories, activities, home and the rest are saved as "home"
-  function playSecs(v) { const t = v.t || {}; return Math.min(v.dur || 0, ['quiz', 'single', 'multi', 'olympiad'].reduce((s, k) => s + (+t[k] || 0), 0)); }
+  /* Two times for every player:
+     • Time in app = the app open and being used (dur of each visit);
+     • Doing activities = the part of it in a section where the child does something (below).
+     The rest is "Home and menus". My School, activities, stories and Fun corner have their own
+     section from 24 Dec 2026; before that they were saved as home. */
+  const DO = [['quiz', '🎯 Quiz'], ['single', '🎮 Games'], ['multi', '👥 Friends games'], ['olympiad', '🏅 Olympiad'], ['school', '🎒 My School'], ['act', '🧩 Activities'], ['story', '📖 Stories'], ['fun', '🎁 Fun corner']];
+  const DO_KEYS = DO.map((x) => x[0]);
+  function playSecs(v) { const t = v.t || {}; return Math.min(v.dur || 0, DO_KEYS.reduce((s, k) => s + (+t[k] || 0), 0)); }
+  function addT(into, t) { DO_KEYS.forEach((k) => { if (t && t[k]) into[k] = (into[k] || 0) + (+t[k] || 0); }); return into; }
+  // "Quiz 12m · My School 5m · Home and menus 3m"
+  function secRows(secT, total, doing) {
+    const rows = DO.filter(([k]) => secT[k]).map(([k, l]) => [l, secT[k]]).sort((a, b) => b[1] - a[1]);
+    if (total - doing > 0) rows.push(['🏠 Home and menus', total - doing]);
+    return rows;
+  }
+  const secLine = (secT, total, doing) => secRows(secT, total, doing).map(([l, v]) => l + ' ' + fmtDur(v)).join(' · ');
   function build(lb, ses, att) {
     BYKEY = new Map();
     Object.keys(lb).forEach((cat) => {
@@ -326,9 +341,9 @@
         if (fx != null && v.dur) { const f = Math.min(1, fx / v.dur), t = {}; Object.keys(v.t || {}).forEach((k3) => { t[k3] = Math.round((+v.t[k3] || 0) * f); }); v = Object.assign({}, v, { dur: fx, t, fixed: true }); }
         const clock = Math.max(v.start || 0, v.last || 0) > FUT;
         if (clock) p.badClock = true;
-        p.sessions.push({ id, fixed: !!v.fixed, start: v.start || 0, last: v.last || v.start || 0, dur: v.dur || 0, play: playSecs(v), pages: v.pages || 0, app: v.app || '', dev: v.dev || '', clock });
+        p.sessions.push({ id, fixed: !!v.fixed, start: v.start || 0, last: v.last || v.start || 0, dur: v.dur || 0, play: playSecs(v), secT: v.t || {}, pages: v.pages || 0, app: v.app || '', dev: v.dev || '', clock });
         if (v.app && (v.last || v.start || 0) >= p.appAt) { p.app = String(v.app); p.dev = String(v.dev || ''); p.appAt = v.last || v.start || 0; }   // latest app version + device
-        p.time += v.dur || 0; p.play += playSecs(v);
+        p.time += v.dur || 0; p.play += playSecs(v); addT(p.secT, v.t);
         if (v.po) String(v.po).split(',').forEach((x) => { if (x) p.po.add(x); });
         if (v.rv) ['a', 's', 'r'].forEach((x) => { p.rv[x] = Math.max(p.rv[x] || 0, +v.rv[x] || 0); });
         seen(p, clock ? 0 : v.last || v.start, v.name, '', v.guest, v.cc);
@@ -385,13 +400,13 @@
     return c;
   }
   function rStats(p) {
-    if (!rangeOn()) return p._all || (p._all = Object.assign({ secs: p.time, play: p.play, plays: p.attempts.length, pts: p.points }, tally(p.attempts)));
+    if (!rangeOn()) return p._all || (p._all = Object.assign({ secs: p.time, play: p.play, secT: p.secT, plays: p.attempts.length, pts: p.points }, tally(p.attempts)));
     const a = dayMs(S.dFrom) || 0, b = dayMs(S.dTo, true) || Infinity, ok = (t) => t >= a && t <= b;
     if (p._rs && p._rs.a === a && p._rs.b === b) return p._rs;
-    let secs = 0, play = 0, plays = 0, pts = 0;
-    p.sessions.forEach((x) => { if (!x.clock && ok(x.start)) { secs += x.dur || 0; play += x.play; } });
+    let secs = 0, play = 0, plays = 0, pts = 0; const secT = {};
+    p.sessions.forEach((x) => { if (!x.clock && ok(x.start)) { secs += x.dur || 0; play += x.play; addT(secT, x.secT); } });
     p.attempts.forEach((x) => { if (ok(x.at)) { plays++; pts += CUP_PTS[x.cat] || 0; } });
-    return (p._rs = Object.assign({ a, b, secs, play, plays, pts }, tally(p.attempts.filter((x) => ok(x.at)))));
+    return (p._rs = Object.assign({ a, b, secs, play, secT, plays, pts }, tally(p.attempts.filter((x) => ok(x.at)))));
   }
   // a header you can click to sort (again = the other way round)
   function sortTh(key, label, cls, cur, dir, attr, title) {
@@ -467,7 +482,7 @@
     const n = S.range, today0 = new Date(); today0.setHours(0, 0, 0, 0);
     const start = today0.getTime() - (n - 1 + S.back) * DAY, end = start + n * DAY, pStart = start - n * DAY, byHour = n === 1;
     const days = [], idx = {};
-    const mk = (t) => ({ t, active: new Set(), fresh: new Set(), plays: { quiz: 0, single: 0, multi: 0, olympiad: 0, school: 0 }, secs: 0 });
+    const mk = (t) => ({ t, active: new Set(), fresh: new Set(), plays: { quiz: 0, single: 0, multi: 0, olympiad: 0, school: 0 }, secs: 0, play: 0 });
     if (byHour) for (let i = 0; i < 24; i++) days.push(mk(start + i * 3600000));
     else for (let i = 0; i < n; i++) { const t = start + i * DAY; idx[dayKey(t)] = i; days.push(mk(t)); }
     const at = (t) => (t >= start && t < end ? (byHour ? new Date(t).getHours() : idx[dayKey(t)]) : undefined);
@@ -475,8 +490,8 @@
     // the same numbers for the period just before (for ▲ / ▼)
     const prev = { active: new Set(), fresh: 0, plays: 0, secs: 0 };
     const inPrev = (t) => t >= pStart && t < start;
-    let plays = 0, secs = 0, fresh = 0;
-    const perP = new Map(), pp = (p) => perP.get(p.key) || perP.set(p.key, { p, secs: 0, plays: 0, school: 0, last: 0 }).get(p.key);   // each player in the range
+    let plays = 0, secs = 0, fresh = 0, doing = 0; const secT = {};
+    const perP = new Map(), pp = (p) => perP.get(p.key) || perP.set(p.key, { p, secs: 0, play: 0, secT: {}, plays: 0, school: 0, last: 0 }).get(p.key);   // each player in the range
     PLAYERS.forEach((p) => {
       if (p.first >= start && p.first < end) fresh++; else if (inPrev(p.first)) prev.fresh++;
       const fi = p.first ? at(p.first) : undefined;
@@ -486,7 +501,8 @@
         if (inPrev(x.start)) { prev.active.add(p.key); prev.secs += x.dur || 0; return; }
         const i = at(x.start); if (i == null) return;
         mark(i); days[i].secs += x.dur || 0; secs += x.dur || 0; hours[new Date(x.start).getHours()]++;
-        const r = pp(p); r.secs += x.dur || 0; r.last = Math.max(r.last, x.last || x.start);
+        days[i].play += x.play; doing += x.play; addT(secT, x.secT);
+        const r = pp(p); r.secs += x.dur || 0; r.play += x.play; addT(r.secT, x.secT); r.last = Math.max(r.last, x.last || x.start);
       });
       p.attempts.forEach((a) => {
         if (inPrev(a.at)) { prev.active.add(p.key); prev.plays++; return; }
@@ -504,7 +520,7 @@
       const ds = days.map((d, i) => d.active.has(key) ? i : -1).filter((i) => i >= 0);
       if (!byHour && ds[0] < n - 1) { backOf++; if (ds.length > 1) back++; }
     });
-    return { perP, byHour, days, hours, plays, secs, fresh, activeAll, start, prev, sections, back, backOf, top: [...games.values()].sort((a, b) => b.n - a.n).slice(0, 8) };
+    return { perP, byHour, days, hours, plays, secs, doing, secT, fresh, activeAll, start, prev, sections, back, backOf, top: [...games.values()].sort((a, b) => b.n - a.n).slice(0, 8) };
   }
 
   const tip = (() => { let el = null; return {
@@ -584,7 +600,8 @@
         k(fmtNum(act), 'Active players', chg(act, D.prev.active.size), (n > 1 && !S.back ? fmtNum(today.active.size) + ' today · ' : '') + fmtNum(Math.max(0, returning)) + ' came before') +
         k(fmtNum(D.fresh), 'New players', chg(D.fresh, D.prev.fresh), fmtNum(PLAYERS.length) + ' players in all (' + google + ' Google)') +
         k(fmtNum(D.plays), 'Plays finished', chg(D.plays, D.prev.plays), act ? (D.plays / act).toFixed(1) + ' per player' : '') +
-        k(avg ? fmtDur(avg) : '—', 'Time per player', chg(Math.round(avg), Math.round(pAvg), fmtDur), fmtDur(D.secs) + ' in all') +
+        k(avg ? fmtDur(avg) : '—', 'Time in app per player', chg(Math.round(avg), Math.round(pAvg), fmtDur), fmtDur(D.secs) + ' in all') +
+        k(act && D.doing ? fmtDur(D.doing / act) : '—', 'Doing activities per player', '', fmtDur(D.doing) + ' in all · ' + (D.secs ? Math.round(D.doing / D.secs * 100) : 0) + '% of time in app') +
         (D.byHour ? '' : k(D.backOf ? Math.round(D.back / D.backOf * 100) + '%' : '—', 'Came back', '', D.backOf ? D.back + ' of ' + D.backOf + ' played again on a later day' : '')) +
       '</div>';
 
@@ -602,14 +619,14 @@
     h += '<div class="chart" style="margin-bottom:14px"><h3>In short</h3><ul class="say">' + say.map((x) => '<li>' + x + '</li>').join('') + '</ul></div>';
 
     // 👥 who played in this period: name, time played, plays, coins, app version (click a header to sort)
-    const DS = { name: (a, b) => a.p.name.localeCompare(b.p.name), time: (a, b) => b.secs - a.secs || b.plays - a.plays, plays: (a, b) => b.plays - a.plays || b.secs - a.secs, school: (a, b) => b.school - a.school || b.secs - a.secs,
+    const DS = { name: (a, b) => a.p.name.localeCompare(b.p.name), time: (a, b) => b.secs - a.secs || b.plays - a.plays, play: (a, b) => b.play - a.play || b.secs - a.secs, plays: (a, b) => b.plays - a.plays || b.secs - a.secs, school: (a, b) => b.school - a.school || b.secs - a.secs,
       coins: (a, b) => (b.p.coins || 0) - (a.p.coins || 0), app: (a, b) => appSort(appKey(a.p), appKey(b.p)) || b.secs - a.secs, last: (a, b) => b.last - a.last, country: (a, b) => ccName(a.p.cc).localeCompare(ccName(b.p.cc)) || b.secs - a.secs };
     const who = [...D.perP.values()].sort((a, b) => (DS[S.dSort] || DS.time)(a, b) * S.dDir);
     const TD = (key, label, cls) => sortTh(key, label, cls, S.dSort, S.dDir, 'dsort');
-    h += '<div class="chart" style="margin-bottom:14px"><h3>Players ' + esc(rangeTxt) + ' (' + fmtNum(who.length) + ')</h3><div class="sub">Time played and plays ' + esc(rangeTxt) + ' · coins now · app version they used last · click a heading to sort</div>' +
-      (who.length ? '<div style="overflow:auto"><table><thead><tr>' + TD('name', 'Player') + TD('country', 'Country', 'hide-sm') + TD('time', 'Time played', 'num') + TD('plays', 'Plays', 'num') + TD('school', 'My School', 'num') + TD('coins', '🪙 Coins', 'num') + TD('app', 'App version') + TD('last', 'Last seen', 'num hide-sm') + '</tr></thead><tbody>' +
+    h += '<div class="chart" style="margin-bottom:14px"><h3>Players ' + esc(rangeTxt) + ' (' + fmtNum(who.length) + ')</h3><div class="sub">Time in app, time doing activities (point at it for each section) and plays ' + esc(rangeTxt) + ' · coins now · app version they used last · click a heading to sort</div>' +
+      (who.length ? '<div style="overflow:auto"><table><thead><tr>' + TD('name', 'Player') + TD('country', 'Country', 'hide-sm') + TD('time', 'Time in app', 'num') + TD('play', 'Doing activities', 'num') + TD('plays', 'Plays', 'num') + TD('school', 'My School', 'num') + TD('coins', '🪙 Coins', 'num') + TD('app', 'App version') + TD('last', 'Last seen', 'num hide-sm') + '</tr></thead><tbody>' +
         who.slice(0, S.dShow).map((r) => '<tr class="row" data-key="' + esc(r.p.key) + '"><td><div class="nm">' + avatar(r.p) + '<div style="min-width:0"><b>' + esc(r.p.name) + '</b><div class="key">' + (r.p.guest ? 'Guest' : 'Google') + '</div></div></div></td>' +
-          '<td class="hide-sm">' + flag(r.p.cc) + '</td><td class="num"><b>' + fmtDur(r.secs) + '</b></td><td class="num">' + r.plays + '</td><td class="num">' + r.school + '</td><td class="num">' + (r.p.coins == null ? '—' : fmtNum(r.p.coins)) + '</td>' +
+          '<td class="hide-sm">' + flag(r.p.cc) + '</td><td class="num"><b>' + fmtDur(r.secs) + '</b></td><td class="num" title="' + esc(secLine(r.secT, r.secs, r.play)) + '">' + fmtDur(r.play) + '</td><td class="num">' + r.plays + '</td><td class="num">' + r.school + '</td><td class="num">' + (r.p.coins == null ? '—' : fmtNum(r.p.coins)) + '</td>' +
           '<td>' + esc(r.p.app ? appKey(r.p) : '—') + '</td><td class="num hide-sm">' + ago(r.last) + '</td></tr>').join('') + '</tbody></table></div>' +
         (who.length > S.dShow ? '<button id="dMoreP" style="margin-top:8px">Show ' + Math.min(100, who.length - S.dShow) + ' more (' + (who.length - S.dShow) + ' left)</button>' : '')
         : '<p class="muted">No one played ' + esc(rangeTxt) + ' yet.</p>') + '</div>';
@@ -622,10 +639,14 @@
     const cHour = { title: 'When kids play', sub: 'Visits by hour of day (your time), ' + rangeTxt, xName: 'Hour',
       labels: D.hours.map((_, i) => (i % 12 || 12) + (i < 12 ? 'a' : 'p')), full: D.hours.map((_, i) => String(i).padStart(2, '0') + ':00–' + String(i).padStart(2, '0') + ':59'),
       series: [{ name: 'Visits', color: '--s-one', values: D.hours }] };
-    const cTime = { xName, title: 'Time played ' + per, sub: 'Active minutes in the app / website', labels: lab, full, fmt: (v) => fmtDur(v), series: [{ name: 'Time played', color: '--s-one', values: D.days.map((d) => d.secs) }] };
+    const cTime = { xName, title: 'Time in app ' + per, sub: 'Doing activities + home and menus = time in app', labels: lab, full, fmt: (v) => fmtDur(v),
+      series: [{ name: 'Doing activities', color: '--s-multi', values: D.days.map((d) => Math.min(d.play, d.secs)) }, { name: 'Home and menus', color: '--s-quiz', values: D.days.map((d) => Math.max(0, d.secs - d.play)) }] };
+    const secRowsD = secRows(D.secT, D.secs, D.doing);
+    const timeCard = '<div class="chart"><h3>Time by section</h3><div class="sub">Time in app ' + esc(rangeTxt) + ': ' + fmtDur(D.secs) + ' · doing activities ' + fmtDur(D.doing) + '</div>' +
+      (secRowsD.length ? hbars(secRowsD.map(([l, v]) => ({ label: esc(l), v, vt: fmtDur(v) })), Math.max(1, ...secRowsD.map((r) => r[1])), '--s-multi') : '<p class="muted">No time in this range yet.</p>') + '</div>';
 
     const hbars = (rows, max, color) => rows.map((r) => '<div class="hbar" title="' + esc(r.tip || '') + '"><span class="lab">' + r.label + '</span>' +
-      '<span><span class="tr" style="display:block;width:' + Math.max(1, r.v / max * 100) + '%;background:var(' + (r.color || color || '--s-one') + ')"></span></span><span class="v">' + r.v + '</span></div>').join('');
+      '<span><span class="tr" style="display:block;width:' + Math.max(1, r.v / max * 100) + '%;background:var(' + (r.color || color || '--s-one') + ')"></span></span><span class="v">' + (r.vt || r.v) + '</span></div>').join('');
     const catName = Object.fromEntries(SEC);
     const topCard = '<div class="chart' + (D.byHour ? ' wide' : '') + '"><h3>Most played</h3><div class="sub">Top ' + D.top.length + ', ' + rangeTxt + '</div>' +
       '<div class="legend">' + SEC.map(([c, nme]) => '<span><i style="background:var(--s-' + c + ')"></i>' + nme + '</span>').join('') + '</div>' +
@@ -633,7 +654,7 @@
       '<details><summary>Show table</summary><table><thead><tr><th>Game / quiz</th><th>Section</th><th class="num">Plays</th><th class="num">Players</th></tr></thead><tbody>' +
       D.top.map((g) => '<tr><td>' + esc(g.name) + '</td><td>' + esc(catName[g.cat] || g.cat) + '</td><td class="num">' + g.n + '</td><td class="num">' + g.players.size + '</td></tr>').join('') + '</tbody></table></details></div>';
 
-    h += '<div class="charts">' + barChart('cA', cActive) + barChart('cP', cPlays) + topCard + (D.byHour ? '' : barChart('cH', cHour)) + '</div>';
+    h += '<div class="charts">' + barChart('cA', cActive) + barChart('cP', cPlays) + topCard + timeCard + barChart('cT', cTime) + (D.byHour ? '' : barChart('cH', cHour)) + '</div>';
 
     // less often needed: folded away
     const byCc = new Map(); PLAYERS.forEach((p) => { const o = byCc.get(p.cc || '') || { all: 0, act: 0 }; o.all++; if (D.activeAll.has(p.key)) o.act++; byCc.set(p.cc || '', o); });
@@ -645,8 +666,7 @@
     const vRows = cntBy(appKey).sort((a, b) => appSort(a[0], b[0])).slice(0, 8);
     const bRows = cntBy((p) => devBrand(p.dev)).sort((a, b) => b[1] - a[1]).slice(0, 8);
     const box = (title, sub, rows) => '<div class="chart"><h3>' + title + '</h3><div class="sub">' + sub + '</div>' + (rows.length ? hbars(rows, Math.max(1, ...rows.map((r) => r.v))) : '<p class="muted">No data in this range yet.</p>') + '</div>';
-    h += '<details class="more" id="dMore"' + (S.dashMore ? ' open' : '') + '><summary>More details: time played, countries, app versions, phones</summary><div class="charts" style="margin-top:12px">' +
-      barChart('cT', cTime) +
+    h += '<details class="more" id="dMore"' + (S.dashMore ? ' open' : '') + '><summary>More details: countries, app versions, phones</summary><div class="charts" style="margin-top:12px">' +
       box('Countries', 'Active players, ' + rangeTxt, ccRows.map((r) => ({ label: ccLabel(r), v: r.act, tip: r.act + ' active, ' + r.all + ' all time' }))) +
       box('App version', 'Active players by the version they used last', vRows.map((r) => ({ label: esc(r[0]), v: r[1] }))) +
       box('Phones', 'Active players by phone brand', bRows.map((r) => ({ label: esc(r[0]), v: r[1] }))) +
@@ -1682,7 +1702,7 @@
         '<select id="cPre" aria-label="Coin balance">' + COIN_PRE.map((x) => '<option value="' + x[0] + '"' + sel(pre && pre[0] === x[0]) + '>' + (x[0] ? '🪙 ' + x[1] : '🪙 Any coins') + '</option>').join('') + '</select>' +
         '<span class="drange"><select id="dBy" aria-label="Date of">' + [['last', '📅 Played'], ['first', '🆕 Joined']].map(([v, l]) => '<option value="' + v + '"' + sel(S.dBy === v) + '>' + l + '</option>').join('') + '</select>' +
           '<input type="date" id="dFrom" aria-label="From" value="' + esc(S.dFrom) + '"><span class="muted">to</span><input type="date" id="dTo" aria-label="To" value="' + esc(S.dTo) + '"></span>' +
-        '<select id="sort" aria-label="Sort">' + [['time', 'Time played'], ['play', 'Playing only'], ['last', 'Last active'], ['points', 'Points'], ['coins', 'Coins'], ['name', 'Name'], ['first', 'Newest'], ['games', 'Games'], ['quizzes', 'Quizzes'], ['won', 'Won'], ['lost', 'Lost'], ['plays', 'Games + quizzes'], ['type', 'Type'], ['app', 'App version'], ['country', 'Country'], ['nsent', '🔔 Notifications sent'], ['nopen', '🔔 Notifications opened'], ['nrate', '🔔 Open rate']].map(([v, l]) => '<option value="' + v + '"' + sel(S.sort === v) + '>Sort: ' + l + '</option>').join('') + '</select>' +
+        '<select id="sort" aria-label="Sort">' + [['time', 'Time in app'], ['play', 'Doing activities'], ['last', 'Last active'], ['points', 'Points'], ['coins', 'Coins'], ['name', 'Name'], ['first', 'Newest'], ['games', 'Games'], ['quizzes', 'Quizzes'], ['won', 'Won'], ['lost', 'Lost'], ['plays', 'Games + quizzes'], ['type', 'Type'], ['app', 'App version'], ['country', 'Country'], ['nsent', '🔔 Notifications sent'], ['nopen', '🔔 Notifications opened'], ['nrate', '🔔 Open rate']].map(([v, l]) => '<option value="' + v + '"' + sel(S.sort === v) + '>Sort: ' + l + '</option>').join('') + '</select>' +
         '<label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="cols"' + (S.cols ? ' checked' : '') + '> More columns</label>' +
         '<label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="famT"' + (S.fam ? ' checked' : '') + '> Group families</label>' +
         '<button id="csv">⬇ CSV</button><button id="clr">Clear filters</button></div></div>';
@@ -1690,15 +1710,15 @@
     if (S.pick) h += '<div class="tools"><button id="notifysel"' + (S.sel.size ? '' : ' disabled') + '>🔔 Notify (' + S.sel.size + ')</button>' +
       '<button id="coinsel"' + (S.sel.size ? '' : ' disabled') + '>🪙 Coins (' + S.sel.size + ')</button>' +
       '<button class="danger" id="delsel"' + (S.sel.size ? '' : ' disabled') + '>🗑 Delete (' + S.sel.size + ')</button></div>';
-    h += '<p style="margin:4px 0 10px"><b>' + fmtNum(list.length) + ' player' + (list.length === 1 ? '' : 's') + '</b> <span class="muted">· ' + (q0 ? 'found in all players · numbers: ' : '') + esc(dayName) + ' · ' + fmtDur(sum((r) => r.secs)) + ' in the app, ' + fmtDur(sum((r) => r.play)) + ' playing · ' + fmtNum(sum((r) => r.games)) + ' games, ' + fmtNum(sum((r) => r.quizzes)) + ' quizzes and ' + fmtNum(sum((r) => r.school)) + ' My School finished · friends games: ' + fmtNum(sum((r) => r.won)) + ' won, ' + fmtNum(sum((r) => r.lost)) + ' lost</span></p>';
+    h += '<p style="margin:4px 0 10px"><b>' + fmtNum(list.length) + ' player' + (list.length === 1 ? '' : 's') + '</b> <span class="muted">· ' + (q0 ? 'found in all players · numbers: ' : '') + esc(dayName) + ' · ' + fmtDur(sum((r) => r.secs)) + ' in the app, ' + fmtDur(sum((r) => r.play)) + ' doing activities · ' + fmtNum(sum((r) => r.games)) + ' games, ' + fmtNum(sum((r) => r.quizzes)) + ' quizzes and ' + fmtNum(sum((r) => r.school)) + ' My School finished · friends games: ' + fmtNum(sum((r) => r.won)) + ' won, ' + fmtNum(sum((r) => r.lost)) + ' lost</span></p>';
     const N = 12 + (S.pick ? 1 : 0) + (S.cols ? 3 : 0);
     if (!list.length) h += '<div class="card empty">' + (q0 ? 'No player has this name or ID.' : S.day === '0' ? 'Nobody has played today yet.' : 'No players match.') + '</div>';
     else {
       const allSel = list.every((p) => S.sel.has(p.key)), T = (key, label, cls, title) => sortTh(key, label, cls, S.sort, S.dir || 1, 'sort', title);
       h += '<div style="overflow-x:auto"><table class="pl"><thead><tr>' + (S.pick ? '<th style="width:34px"><input type="checkbox" id="selall"' + (allSel ? ' checked' : '') + ' aria-label="Select all shown"></th>' : '') +
         T('name', 'Name') + T('points', 'Points', 'num', 'Points for the games finished in these dates, the same as in the app: game 5, friends 8, quiz 10, Olympiad 20') +
-        T('time', 'Time played', 'num', 'Time the app was open on the screen in these dates: games, quizzes, stories, home and menus. Not counted: app in the background or screen off') +
-        T('play', 'Playing only', 'num', 'Part of Time played spent in games, friends games, quizzes and Olympiad, with their menu pages. Not counted: home, stories, activities and other pages') +
+        T('time', 'Time in app', 'num', 'Time the app was open and being used in these dates, everything counted: activities, home and menus. Not counted: app in the background, screen off, or left open with no touch for 5 minutes (from 23 Dec 2026)') +
+        T('play', 'Doing activities', 'num', 'Part of Time in app spent doing something: quiz, games, friends games, Olympiad, My School, activities, stories, Fun corner. Not counted: home page, menus, leaderboard, settings. Point at a number to see each section. (My School, activities, stories and Fun corner from 24 Dec 2026)') +
         T('games', 'Games', 'num', 'Games finished in these dates: single-player and friends games') +
         T('quizzes', 'Quizzes', 'num', 'Quizzes and Olympiad papers finished in these dates') +
         T('school', 'My School', 'num', 'My School exercises and lesson games finished in these dates (saved from 24 Dec 2026)') +
@@ -1718,7 +1738,7 @@
       const r = rStats(p), c = S.cols ? pushCounts(p) : null;
       return '<tr class="row" data-key="' + esc(p.key) + '">' + (S.pick ? '<td><input type="checkbox" class="sel" data-key="' + esc(p.key) + '"' + (S.sel.has(p.key) ? ' checked' : '') + ' aria-label="Select"></td>' : '') +
         '<td><div class="nm">' + avatar(p) + '<div><b>' + esc(p.name) + '</b>' + (q0 || S.cols ? '<div class="key">' + esc(p.key) + '</div>' : '') + '</div></div></td>' +
-        '<td class="num">' + fmtNum(r.pts) + '</td><td class="num"><b>' + fmtDur(r.secs) + '</b></td><td class="num">' + fmtDur(r.play) + '</td><td class="num">' + r.games + '</td><td class="num">' + r.quizzes + '</td><td class="num">' + r.school + '</td>' +
+        '<td class="num">' + fmtNum(r.pts) + '</td><td class="num"><b>' + fmtDur(r.secs) + '</b></td><td class="num" title="' + esc(secLine(r.secT || {}, r.secs, r.play)) + '">' + fmtDur(r.play) + '</td><td class="num">' + r.games + '</td><td class="num">' + r.quizzes + '</td><td class="num">' + r.school + '</td>' +
         '<td class="num"' + (r.draw ? ' title="' + r.draw + ' tied"' : '') + '>' + r.won + '</td><td class="num">' + r.lost + '</td><td class="num">' + (p.coins == null ? '—' : fmtNum(p.coins)) + '</td>' +
         '<td class="num" style="white-space:nowrap" title="' + esc(fmtDate(p.last)) + '">' + ago(p.last) + '</td>' +
         '<td style="white-space:nowrap"' + (p.dev ? ' title="' + esc(p.dev) + '"' : '') + '>' + esc(p.app ? appKey(p) : '—') + (S.cols && p.dev ? '<div class="key">' + esc(p.dev) + '</div>' : '') + '</td>' +
@@ -1753,7 +1773,7 @@
   function csv(list) {
     const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
     const R = rangeOn();
-    const rows = [['id', 'family', 'name', 'type', 'country', 'app_version', 'device', 'points', 'coins', 'best_scores', 'plays', 'games', 'quizzes', 'my_school', 'friends_won', 'friends_lost', 'friends_tied', 'sessions', 'time_seconds', 'playing_only_seconds'].concat(R ? ['plays_in_range', 'games_in_range', 'quizzes_in_range', 'my_school_in_range', 'friends_won_in_range', 'friends_lost_in_range', 'friends_tied_in_range', 'time_seconds_in_range', 'playing_only_seconds_in_range'] : []).concat(['first_seen', 'last_active'])]
+    const rows = [['id', 'family', 'name', 'type', 'country', 'app_version', 'device', 'points', 'coins', 'best_scores', 'plays', 'games', 'quizzes', 'my_school', 'friends_won', 'friends_lost', 'friends_tied', 'sessions', 'time_in_app_seconds', 'doing_activities_seconds'].concat(R ? ['plays_in_range', 'games_in_range', 'quizzes_in_range', 'my_school_in_range', 'friends_won_in_range', 'friends_lost_in_range', 'friends_tied_in_range', 'time_seconds_in_range', 'playing_only_seconds_in_range'] : []).concat(['first_seen', 'last_active'])]
       .concat(list.map((p) => { const A = tally(p.attempts), V = (x) => [x.games, x.quizzes, x.school, x.won, x.lost, x.draw], r = rStats(p); return [p.key, FAMS.has(p.fam) ? p.fam : '', p.name, p.guest ? 'guest' : 'google', p.cc || '', p.app ? appKey(p) : '', p.dev, p.points, p.coins == null ? '' : p.coins, p.boards.length, p.attempts.length, ...V(A), p.sessions.length, p.time, p.play]
         .concat(R ? [r.plays, ...V(r), r.secs, r.play] : []).concat([p.first ? new Date(p.first).toISOString() : '', p.last ? new Date(p.last).toISOString() : '']); }));
     const blob = new Blob([rows.map((r) => r.map(q).join(',')).join('\n')], { type: 'text/csv' });
@@ -1771,7 +1791,9 @@
       '<div class="key">' + esc(p.key) + '</div></div></div>' +
       '<p class="muted" style="margin:10px 0 0">' + flag(p.cc) + ' ' + esc(ccName(p.cc)) + ' · First seen ' + esc(fmtDate(p.first)) + ' · Last active ' + esc(fmtDate(p.last)) + '<br>' +
       '📱 App version: <b>' + esc(p.app ? appKey(p) : 'not known yet') + '</b>' + (p.dev ? ' · ' + esc(p.dev) : '') + '<br>' +
-      fmtNum(p.points) + ' points · ' + p.boards.length + ' best scores · ' + ((c) => c.games + ' games · ' + c.quizzes + ' quizzes · ' + c.school + ' My School · friends games: ' + c.won + ' won, ' + c.lost + ' lost' + (c.draw ? ', ' + c.draw + ' tied' : ''))(tally(p.attempts)) + ' · ' + p.sessions.length + ' visits · ' + fmtDur(p.time) + ' played</p>';
+      fmtNum(p.points) + ' points · ' + p.boards.length + ' best scores · ' + ((c) => c.games + ' games · ' + c.quizzes + ' quizzes · ' + c.school + ' My School · friends games: ' + c.won + ' won, ' + c.lost + ' lost' + (c.draw ? ', ' + c.draw + ' tied' : ''))(tally(p.attempts)) + ' · ' + p.sessions.length + ' visits</p>' +
+      '<h4>⏱️ Time (all time)</h4><div class="list">' + li('<b>Time in app</b>', '<b>' + fmtDur(p.time) + '</b>') + li('<b>Doing activities</b>', '<b>' + fmtDur(p.play) + '</b>') +
+        secRows(p.secT, p.time, p.play).map(([l, v]) => li('&nbsp;&nbsp;' + l, fmtDur(v))).join('') + '</div>';
     if (FAMS.has(p.fam)) h += '<h4>👨‍👩‍👧 ' + esc(famLabel(p.fam)) + '</h4><p class="muted" style="margin:0 0 4px">Same Google account; each child has their own scores and coins.</p><div class="list">' +
       FAMS.get(p.fam).map((x) => '<div class="li" data-sib="' + esc(x.key) + '" style="cursor:' + (x === p ? 'default' : 'pointer') + '"><span>' + (x === p ? '▶ ' : '') + '<b>' + esc(x.name) + '</b> <span class="key">' + esc(x.key) + '</span></span><small>' +
         fmtNum(x.points) + ' pts · ' + x.attempts.length + ' plays · ' + esc(ago(x.last)) + '</small></div>').join('') + '</div>';

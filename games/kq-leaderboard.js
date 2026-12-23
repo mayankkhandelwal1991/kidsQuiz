@@ -548,15 +548,25 @@
 
   /* ---- sessions: one per visit (a new one after 30 min idle) ----------
      sessions/<player>/<id> = { start, last, dur (active seconds), pages,
-       t: { quiz, single, multi, olympiad, home } seconds per section, name, guest }
+       t: { quiz, single, multi, olympiad, school, act, story, fun, home } seconds per section, name, guest }
      Only visible (foreground) time is counted. */
   var SES_GAP = 30 * 60 * 1000, SES_TICK = 15000, sesPushed = 0;
+  /* Section of this page, for "time doing activities" (admin -> Players / Dashboard).
+     Everything except "home" is doing something: quiz, games, friends games, Olympiad,
+     My School, activities, stories, Fun corner. "home" = home page, menus (the games and
+     activities lists), leaderboard, settings and the rest. */
   function section() {
     var p = (location.pathname || "").toLowerCase();
     if (/\/olympiad\//.test(p)) return "olympiad";
     if (/\/multiplayer\//.test(p)) return "multi";
+    if (/\/games\/(index\.html)?$/.test(p)) return "home";        // games list = a menu
     if (/\/games\//.test(p)) return "single";
     if (/\/quiz\/|quiz2\.html/.test(p)) return "quiz";
+    if (/\/syllabus\//.test(p)) return "school";
+    if (/\/activities\/(index\.html)?$/.test(p)) return "home";   // activities list = a menu
+    if (/\/activities\//.test(p)) return "act";
+    if (/\/stories\//.test(p)) return "story";
+    if (/\/fun\.html$/.test(p)) return "fun";
     return "home";
   }
   function sesLoad() { try { return JSON.parse(localStorage.getItem("kq_session") || "null"); } catch (e) { return null; } }

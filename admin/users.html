@@ -106,9 +106,9 @@
   .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-weight: 600; display: none; z-index: 30; max-width: calc(100% - 32px); }
   .err { color: var(--danger); font-weight: 600; }
   /* charts: validated categorical slots 1-4 (sections), light + dark steps */
-  :root { --s-quiz: #2a78d6; --s-single: #eb6834; --s-multi: #1baf7a; --s-olympiad: #eda100; --s-one: #2a78d6; --grid: #ecebf5; --axis: #6b7280; }
+  :root { --s-quiz: #2a78d6; --s-single: #eb6834; --s-multi: #1baf7a; --s-olympiad: #eda100; --s-school: #8b5cf6; --s-one: #2a78d6; --grid: #ecebf5; --axis: #6b7280; }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --s-quiz: #3987e5; --s-single: #d95926; --s-multi: #199e70; --s-olympiad: #c98500; --s-one: #3987e5; --grid: #2c2948; --axis: #a3a1c2; }
+    :root:not([data-theme="light"]) { --s-quiz: #3987e5; --s-single: #d95926; --s-multi: #199e70; --s-olympiad: #c98500; --s-school: #9d74f7; --s-one: #3987e5; --grid: #2c2948; --axis: #a3a1c2; }
   }
   .tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
   .tabs button { border-radius: 999px; }
@@ -196,7 +196,7 @@
   let regionNames = null; try { regionNames = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {}
   const ccName = (cc) => { if (!cc) return 'Unknown'; try { return (regionNames && regionNames.of(cc)) || cc; } catch (e) { return cc; } };
   const flag = (cc) => !cc ? '<span class="muted">—</span>' : (NO_FLAG_EMOJI ? '<b class="ccb">' + esc(cc) + '</b>' : String.fromCodePoint(...[...cc].map((c) => 0x1F1E6 + c.charCodeAt(0) - 65)));
-  const CAT = { quiz: '🎯 Quiz', single: '🎮 Game', multi: '👥 Multiplayer', olympiad: '🏅 Olympiad', travel: '🌍 Travel' };
+  const CAT = { quiz: '🎯 Quiz', single: '🎮 Game', multi: '👥 Multiplayer', olympiad: '🏅 Olympiad', travel: '🌍 Travel', school: '🎒 My School' };
   function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(() => { t.style.display = 'none'; }, 3500); }
   function avatar(p) { return '<span class="av">' + (p.photo ? '<img src="' + esc(p.photo) + '" referrerpolicy="no-referrer" alt="">' : esc(initials(p.name))) + '</span>'; }
   const G_ICON = '<svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
@@ -376,8 +376,8 @@
   /* games = single-player + friends games, quizzes = quiz papers + Olympiad. Only friends games
      save who won (result: win / loss / draw); the others save a score, so they are in neither count. */
   function tally(list) {
-    const c = { games: 0, quizzes: 0, won: 0, lost: 0, draw: 0 };
-    list.forEach((x) => { if (x.cat === 'quiz' || x.cat === 'olympiad') c.quizzes++; else c.games++; if (x.res === 'win') c.won++; else if (x.res === 'loss') c.lost++; else if (x.res === 'draw') c.draw++; });
+    const c = { games: 0, quizzes: 0, school: 0, won: 0, lost: 0, draw: 0 };
+    list.forEach((x) => { if (x.cat === 'quiz' || x.cat === 'olympiad') c.quizzes++; else if (x.cat === 'school') c.school++; else c.games++; if (x.res === 'win') c.won++; else if (x.res === 'loss') c.lost++; else if (x.res === 'draw') c.draw++; });
     return c;
   }
   function rStats(p) {
@@ -405,7 +405,7 @@
     // a search looks through every player: no date, App / Website or other filter hides the one you look for
     let list = q ? ALLP.filter((p) => p.name.toLowerCase().includes(q) || p.key.toLowerCase().includes(q)) : PLAYERS.filter((p) => (S.type === 'all' || (S.type === 'guest') === p.guest) && (S.cc === 'all' || (p.cc || '') === S.cc) && (S.app === 'all' || appKey(p) === S.app) && inRange(p) && coinOk(p));
     const by = { last: (a, b) => b.last - a.last, points: (a, b) => rStats(b).pts - rStats(a).pts || b.last - a.last, plays: (a, b) => rStats(b).plays - rStats(a).plays,
-      games: (a, b) => rStats(b).games - rStats(a).games || b.last - a.last, quizzes: (a, b) => rStats(b).quizzes - rStats(a).quizzes || b.last - a.last,
+      games: (a, b) => rStats(b).games - rStats(a).games || b.last - a.last, quizzes: (a, b) => rStats(b).quizzes - rStats(a).quizzes || b.last - a.last, school: (a, b) => rStats(b).school - rStats(a).school || b.last - a.last,
       won: (a, b) => rStats(b).won - rStats(a).won || b.last - a.last, lost: (a, b) => rStats(b).lost - rStats(a).lost || b.last - a.last,
       time: (a, b) => rStats(b).secs - rStats(a).secs || b.last - a.last, play: (a, b) => rStats(b).play - rStats(a).play || b.last - a.last, type: (a, b) => (a.guest - b.guest) || b.last - a.last, app: (a, b) => appSort(appKey(a), appKey(b)) || b.last - a.last, name: (a, b) => a.name.localeCompare(b.name), first: (a, b) => b.first - a.first,
       country: (a, b) => ccName(a.cc).localeCompare(ccName(b.cc)) || b.last - a.last,
@@ -453,7 +453,7 @@
 
   /* ---------- dashboard ---------- */
   const DAY = 86400000;
-  const SEC = [['quiz', 'Quiz'], ['single', 'Games'], ['multi', 'Multiplayer'], ['olympiad', 'Olympiad']];
+  const SEC = [['quiz', 'Quiz'], ['single', 'Games'], ['multi', 'Multiplayer'], ['olympiad', 'Olympiad'], ['school', 'My School']];
   const dayKey = (t) => { const d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
   const dayLabel = (t) => new Date(t).toLocaleDateString([], { day: 'numeric', month: 'short' });
   const prettyGame = (id) => String(id || '').replace(/__p(\d+)$/, ' · paper $1').replace(/__/g, ' · ').replace(/_/g, ' ');
@@ -463,16 +463,16 @@
     const n = S.range, today0 = new Date(); today0.setHours(0, 0, 0, 0);
     const start = today0.getTime() - (n - 1 + S.back) * DAY, end = start + n * DAY, pStart = start - n * DAY, byHour = n === 1;
     const days = [], idx = {};
-    const mk = (t) => ({ t, active: new Set(), fresh: new Set(), plays: { quiz: 0, single: 0, multi: 0, olympiad: 0 }, secs: 0 });
+    const mk = (t) => ({ t, active: new Set(), fresh: new Set(), plays: { quiz: 0, single: 0, multi: 0, olympiad: 0, school: 0 }, secs: 0 });
     if (byHour) for (let i = 0; i < 24; i++) days.push(mk(start + i * 3600000));
     else for (let i = 0; i < n; i++) { const t = start + i * DAY; idx[dayKey(t)] = i; days.push(mk(t)); }
     const at = (t) => (t >= start && t < end ? (byHour ? new Date(t).getHours() : idx[dayKey(t)]) : undefined);
-    const hours = new Array(24).fill(0), games = new Map(), activeAll = new Set(), sections = { quiz: 0, single: 0, multi: 0, olympiad: 0 };
+    const hours = new Array(24).fill(0), games = new Map(), activeAll = new Set(), sections = { quiz: 0, single: 0, multi: 0, olympiad: 0, school: 0 };
     // the same numbers for the period just before (for ▲ / ▼)
     const prev = { active: new Set(), fresh: 0, plays: 0, secs: 0 };
     const inPrev = (t) => t >= pStart && t < start;
     let plays = 0, secs = 0, fresh = 0;
-    const perP = new Map(), pp = (p) => perP.get(p.key) || perP.set(p.key, { p, secs: 0, plays: 0, last: 0 }).get(p.key);   // each player in the range
+    const perP = new Map(), pp = (p) => perP.get(p.key) || perP.set(p.key, { p, secs: 0, plays: 0, school: 0, last: 0 }).get(p.key);   // each player in the range
     PLAYERS.forEach((p) => {
       if (p.first >= start && p.first < end) fresh++; else if (inPrev(p.first)) prev.fresh++;
       const fi = p.first ? at(p.first) : undefined;
@@ -488,7 +488,7 @@
         if (inPrev(a.at)) { prev.active.add(p.key); prev.plays++; return; }
         const i = at(a.at); if (i == null) return;
         mark(i); plays++;
-        { const r = pp(p); r.plays++; r.last = Math.max(r.last, a.at); }
+        { const r = pp(p); r.plays++; if (a.cat === 'school') r.school++; r.last = Math.max(r.last, a.at); }
         if (days[i].plays[a.cat] != null) { days[i].plays[a.cat]++; sections[a.cat]++; }
         const k = a.cat + '/' + a.game, g = games.get(k) || { cat: a.cat, name: a.title || prettyGame(a.game), n: 0, players: new Set() };
         g.n++; g.players.add(p.key); games.set(k, g);
@@ -598,14 +598,14 @@
     h += '<div class="chart" style="margin-bottom:14px"><h3>In short</h3><ul class="say">' + say.map((x) => '<li>' + x + '</li>').join('') + '</ul></div>';
 
     // 👥 who played in this period: name, time played, plays, coins, app version (click a header to sort)
-    const DS = { name: (a, b) => a.p.name.localeCompare(b.p.name), time: (a, b) => b.secs - a.secs || b.plays - a.plays, plays: (a, b) => b.plays - a.plays || b.secs - a.secs,
+    const DS = { name: (a, b) => a.p.name.localeCompare(b.p.name), time: (a, b) => b.secs - a.secs || b.plays - a.plays, plays: (a, b) => b.plays - a.plays || b.secs - a.secs, school: (a, b) => b.school - a.school || b.secs - a.secs,
       coins: (a, b) => (b.p.coins || 0) - (a.p.coins || 0), app: (a, b) => appSort(appKey(a.p), appKey(b.p)) || b.secs - a.secs, last: (a, b) => b.last - a.last, country: (a, b) => ccName(a.p.cc).localeCompare(ccName(b.p.cc)) || b.secs - a.secs };
     const who = [...D.perP.values()].sort((a, b) => (DS[S.dSort] || DS.time)(a, b) * S.dDir);
     const TD = (key, label, cls) => sortTh(key, label, cls, S.dSort, S.dDir, 'dsort');
     h += '<div class="chart" style="margin-bottom:14px"><h3>Players ' + esc(rangeTxt) + ' (' + fmtNum(who.length) + ')</h3><div class="sub">Time played and plays ' + esc(rangeTxt) + ' · coins now · app version they used last · click a heading to sort</div>' +
-      (who.length ? '<div style="overflow:auto"><table><thead><tr>' + TD('name', 'Player') + TD('country', 'Country', 'hide-sm') + TD('time', 'Time played', 'num') + TD('plays', 'Plays', 'num') + TD('coins', '🪙 Coins', 'num') + TD('app', 'App version') + TD('last', 'Last seen', 'num hide-sm') + '</tr></thead><tbody>' +
+      (who.length ? '<div style="overflow:auto"><table><thead><tr>' + TD('name', 'Player') + TD('country', 'Country', 'hide-sm') + TD('time', 'Time played', 'num') + TD('plays', 'Plays', 'num') + TD('school', 'My School', 'num') + TD('coins', '🪙 Coins', 'num') + TD('app', 'App version') + TD('last', 'Last seen', 'num hide-sm') + '</tr></thead><tbody>' +
         who.slice(0, S.dShow).map((r) => '<tr class="row" data-key="' + esc(r.p.key) + '"><td><div class="nm">' + avatar(r.p) + '<div style="min-width:0"><b>' + esc(r.p.name) + '</b><div class="key">' + (r.p.guest ? 'Guest' : 'Google') + '</div></div></div></td>' +
-          '<td class="hide-sm">' + flag(r.p.cc) + '</td><td class="num"><b>' + fmtDur(r.secs) + '</b></td><td class="num">' + r.plays + '</td><td class="num">' + (r.p.coins == null ? '—' : fmtNum(r.p.coins)) + '</td>' +
+          '<td class="hide-sm">' + flag(r.p.cc) + '</td><td class="num"><b>' + fmtDur(r.secs) + '</b></td><td class="num">' + r.plays + '</td><td class="num">' + r.school + '</td><td class="num">' + (r.p.coins == null ? '—' : fmtNum(r.p.coins)) + '</td>' +
           '<td>' + esc(r.p.app ? appKey(r.p) : '—') + '</td><td class="num hide-sm">' + ago(r.last) + '</td></tr>').join('') + '</tbody></table></div>' +
         (who.length > S.dShow ? '<button id="dMoreP" style="margin-top:8px">Show ' + Math.min(100, who.length - S.dShow) + ' more (' + (who.length - S.dShow) + ' left)</button>' : '')
         : '<p class="muted">No one played ' + esc(rangeTxt) + ' yet.</p>') + '</div>';
@@ -1686,8 +1686,8 @@
     if (S.pick) h += '<div class="tools"><button id="notifysel"' + (S.sel.size ? '' : ' disabled') + '>🔔 Notify (' + S.sel.size + ')</button>' +
       '<button id="coinsel"' + (S.sel.size ? '' : ' disabled') + '>🪙 Coins (' + S.sel.size + ')</button>' +
       '<button class="danger" id="delsel"' + (S.sel.size ? '' : ' disabled') + '>🗑 Delete (' + S.sel.size + ')</button></div>';
-    h += '<p style="margin:4px 0 10px"><b>' + fmtNum(list.length) + ' player' + (list.length === 1 ? '' : 's') + '</b> <span class="muted">· ' + (q0 ? 'found in all players · numbers: ' : '') + esc(dayName) + ' · ' + fmtDur(sum((r) => r.secs)) + ' in the app, ' + fmtDur(sum((r) => r.play)) + ' playing · ' + fmtNum(sum((r) => r.games)) + ' games and ' + fmtNum(sum((r) => r.quizzes)) + ' quizzes finished · friends games: ' + fmtNum(sum((r) => r.won)) + ' won, ' + fmtNum(sum((r) => r.lost)) + ' lost</span></p>';
-    const N = 10 + (S.pick ? 1 : 0) + (S.cols ? 4 : 0);
+    h += '<p style="margin:4px 0 10px"><b>' + fmtNum(list.length) + ' player' + (list.length === 1 ? '' : 's') + '</b> <span class="muted">· ' + (q0 ? 'found in all players · numbers: ' : '') + esc(dayName) + ' · ' + fmtDur(sum((r) => r.secs)) + ' in the app, ' + fmtDur(sum((r) => r.play)) + ' playing · ' + fmtNum(sum((r) => r.games)) + ' games, ' + fmtNum(sum((r) => r.quizzes)) + ' quizzes and ' + fmtNum(sum((r) => r.school)) + ' My School finished · friends games: ' + fmtNum(sum((r) => r.won)) + ' won, ' + fmtNum(sum((r) => r.lost)) + ' lost</span></p>';
+    const N = 12 + (S.pick ? 1 : 0) + (S.cols ? 3 : 0);
     if (!list.length) h += '<div class="card empty">' + (q0 ? 'No player has this name or ID.' : S.day === '0' ? 'Nobody has played today yet.' : 'No players match.') + '</div>';
     else {
       const allSel = list.every((p) => S.sel.has(p.key)), T = (key, label, cls, title) => sortTh(key, label, cls, S.sort, S.dir || 1, 'sort', title);
@@ -1697,10 +1697,11 @@
         T('play', 'Playing only', 'num', 'Part of Time played spent in games, friends games, quizzes and Olympiad, with their menu pages. Not counted: home, stories, activities and other pages') +
         T('games', 'Games', 'num', 'Games finished in these dates: single-player and friends games') +
         T('quizzes', 'Quizzes', 'num', 'Quizzes and Olympiad papers finished in these dates') +
+        T('school', 'My School', 'num', 'My School exercises and lesson games finished in these dates (saved from 24 Dec 2026)') +
         T('won', 'Won', 'num', 'Friends games won in these dates. Single-player games and quizzes save a score, not a win or a loss') +
         T('lost', 'Lost', 'num', 'Friends games lost in these dates. Ties are in neither column') +
-        T('coins', 'Coins', 'num', 'Coins now') + T('last', 'Last active', 'num') +
-        (S.cols ? T('type', 'Type') + T('country', 'Country') + T('app', 'App · Device') + T('nopen', '🔔 Opened/Sent', 'num') : '') + '</tr></thead><tbody>';
+        T('coins', 'Coins', 'num', 'Coins now') + T('last', 'Last active', 'num') + T('app', 'App version', '', 'App version (and device) of the last visit') +
+        (S.cols ? T('type', 'Type') + T('country', 'Country') + T('nopen', '🔔 Opened/Sent', 'num') : '') + '</tr></thead><tbody>';
       let prev = null;
       list.slice(0, 500).forEach((p) => {
         const inFam = S.fam && FAMS.has(p.fam);
@@ -1713,10 +1714,11 @@
       const r = rStats(p), c = S.cols ? pushCounts(p) : null;
       return '<tr class="row" data-key="' + esc(p.key) + '">' + (S.pick ? '<td><input type="checkbox" class="sel" data-key="' + esc(p.key) + '"' + (S.sel.has(p.key) ? ' checked' : '') + ' aria-label="Select"></td>' : '') +
         '<td><div class="nm">' + avatar(p) + '<div><b>' + esc(p.name) + '</b>' + (q0 || S.cols ? '<div class="key">' + esc(p.key) + '</div>' : '') + '</div></div></td>' +
-        '<td class="num">' + fmtNum(r.pts) + '</td><td class="num"><b>' + fmtDur(r.secs) + '</b></td><td class="num">' + fmtDur(r.play) + '</td><td class="num">' + r.games + '</td><td class="num">' + r.quizzes + '</td>' +
+        '<td class="num">' + fmtNum(r.pts) + '</td><td class="num"><b>' + fmtDur(r.secs) + '</b></td><td class="num">' + fmtDur(r.play) + '</td><td class="num">' + r.games + '</td><td class="num">' + r.quizzes + '</td><td class="num">' + r.school + '</td>' +
         '<td class="num"' + (r.draw ? ' title="' + r.draw + ' tied"' : '') + '>' + r.won + '</td><td class="num">' + r.lost + '</td><td class="num">' + (p.coins == null ? '—' : fmtNum(p.coins)) + '</td>' +
         '<td class="num" style="white-space:nowrap" title="' + esc(fmtDate(p.last)) + '">' + ago(p.last) + '</td>' +
-        (S.cols ? '<td><span class="tag ' + (p.guest ? 'u">Guest' : 'g">Google') + '</span></td><td>' + flag(p.cc) + ' ' + esc(p.cc ? ccName(p.cc) : '') + '</td><td>' + esc(p.app ? appKey(p) : '—') + (p.dev ? '<div class="key">' + esc(p.dev) + '</div>' : '') + '</td><td class="num">' + c.opened + ' / ' + c.sent + '</td>' : '') + '</tr>';
+        '<td style="white-space:nowrap"' + (p.dev ? ' title="' + esc(p.dev) + '"' : '') + '>' + esc(p.app ? appKey(p) : '—') + (S.cols && p.dev ? '<div class="key">' + esc(p.dev) + '</div>' : '') + '</td>' +
+        (S.cols ? '<td><span class="tag ' + (p.guest ? 'u">Guest' : 'g">Google') + '</span></td><td>' + flag(p.cc) + ' ' + esc(p.cc ? ccName(p.cc) : '') + '</td><td class="num">' + c.opened + ' / ' + c.sent + '</td>' : '') + '</tr>';
     }
     $app.innerHTML = tabsHtml() + h; bindTabs();
     const on = (id, ev, fn) => { const e = document.getElementById(id); if (e) e[ev] = fn; };
@@ -1747,8 +1749,8 @@
   function csv(list) {
     const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
     const R = rangeOn();
-    const rows = [['id', 'family', 'name', 'type', 'country', 'app_version', 'device', 'points', 'coins', 'best_scores', 'plays', 'games', 'quizzes', 'friends_won', 'friends_lost', 'friends_tied', 'sessions', 'time_seconds', 'playing_only_seconds'].concat(R ? ['plays_in_range', 'games_in_range', 'quizzes_in_range', 'friends_won_in_range', 'friends_lost_in_range', 'friends_tied_in_range', 'time_seconds_in_range', 'playing_only_seconds_in_range'] : []).concat(['first_seen', 'last_active'])]
-      .concat(list.map((p) => { const A = tally(p.attempts), V = (x) => [x.games, x.quizzes, x.won, x.lost, x.draw], r = rStats(p); return [p.key, FAMS.has(p.fam) ? p.fam : '', p.name, p.guest ? 'guest' : 'google', p.cc || '', p.app ? appKey(p) : '', p.dev, p.points, p.coins == null ? '' : p.coins, p.boards.length, p.attempts.length, ...V(A), p.sessions.length, p.time, p.play]
+    const rows = [['id', 'family', 'name', 'type', 'country', 'app_version', 'device', 'points', 'coins', 'best_scores', 'plays', 'games', 'quizzes', 'my_school', 'friends_won', 'friends_lost', 'friends_tied', 'sessions', 'time_seconds', 'playing_only_seconds'].concat(R ? ['plays_in_range', 'games_in_range', 'quizzes_in_range', 'my_school_in_range', 'friends_won_in_range', 'friends_lost_in_range', 'friends_tied_in_range', 'time_seconds_in_range', 'playing_only_seconds_in_range'] : []).concat(['first_seen', 'last_active'])]
+      .concat(list.map((p) => { const A = tally(p.attempts), V = (x) => [x.games, x.quizzes, x.school, x.won, x.lost, x.draw], r = rStats(p); return [p.key, FAMS.has(p.fam) ? p.fam : '', p.name, p.guest ? 'guest' : 'google', p.cc || '', p.app ? appKey(p) : '', p.dev, p.points, p.coins == null ? '' : p.coins, p.boards.length, p.attempts.length, ...V(A), p.sessions.length, p.time, p.play]
         .concat(R ? [r.plays, ...V(r), r.secs, r.play] : []).concat([p.first ? new Date(p.first).toISOString() : '', p.last ? new Date(p.last).toISOString() : '']); }));
     const blob = new Blob([rows.map((r) => r.map(q).join(',')).join('\n')], { type: 'text/csv' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'kidsquiz-players.csv'; a.click();
@@ -1764,8 +1766,8 @@
     let h = '<div class="nm" style="gap:12px">' + avatar(p) + '<div><h3>' + esc(p.name) + ' <span class="tag ' + (p.guest ? 'u">Guest' : 'g">Google') + '</span></h3>' +
       '<div class="key">' + esc(p.key) + '</div></div></div>' +
       '<p class="muted" style="margin:10px 0 0">' + flag(p.cc) + ' ' + esc(ccName(p.cc)) + ' · First seen ' + esc(fmtDate(p.first)) + ' · Last active ' + esc(fmtDate(p.last)) + '<br>' +
-      (p.app ? '📱 ' + esc(appKey(p)) + (p.dev ? ' · ' + esc(p.dev) : '') + '<br>' : '') +
-      fmtNum(p.points) + ' points · ' + p.boards.length + ' best scores · ' + ((c) => c.games + ' games · ' + c.quizzes + ' quizzes · friends games: ' + c.won + ' won, ' + c.lost + ' lost' + (c.draw ? ', ' + c.draw + ' tied' : ''))(tally(p.attempts)) + ' · ' + p.sessions.length + ' visits · ' + fmtDur(p.time) + ' played</p>';
+      '📱 App version: <b>' + esc(p.app ? appKey(p) : 'not known yet') + '</b>' + (p.dev ? ' · ' + esc(p.dev) : '') + '<br>' +
+      fmtNum(p.points) + ' points · ' + p.boards.length + ' best scores · ' + ((c) => c.games + ' games · ' + c.quizzes + ' quizzes · ' + c.school + ' My School · friends games: ' + c.won + ' won, ' + c.lost + ' lost' + (c.draw ? ', ' + c.draw + ' tied' : ''))(tally(p.attempts)) + ' · ' + p.sessions.length + ' visits · ' + fmtDur(p.time) + ' played</p>';
     if (FAMS.has(p.fam)) h += '<h4>👨‍👩‍👧 ' + esc(famLabel(p.fam)) + '</h4><p class="muted" style="margin:0 0 4px">Same Google account; each child has their own scores and coins.</p><div class="list">' +
       FAMS.get(p.fam).map((x) => '<div class="li" data-sib="' + esc(x.key) + '" style="cursor:' + (x === p ? 'default' : 'pointer') + '"><span>' + (x === p ? '▶ ' : '') + '<b>' + esc(x.name) + '</b> <span class="key">' + esc(x.key) + '</span></span><small>' +
         fmtNum(x.points) + ' pts · ' + x.attempts.length + ' plays · ' + esc(ago(x.last)) + '</small></div>').join('') + '</div>';

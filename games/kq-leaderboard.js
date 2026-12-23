@@ -562,11 +562,30 @@
   function sesLoad() { try { return JSON.parse(localStorage.getItem("kq_session") || "null"); } catch (e) { return null; } }
   function sesSave(s) { try { localStorage.setItem("kq_session", JSON.stringify(s)); } catch (e) {} }
   var lastTick = Date.now();
+  /* Only time someone is really using the app counts:
+     • idle: no touch, tap, key or scroll for 5 min stops the clock (an app or browser window
+       left open on a table, or behind other windows on a computer, still counts as "visible");
+     • two pages open at once (two windows, a game in a frame) share one session: s.cnt is the
+       last moment already counted, so the same minutes are not added twice. */
+  var IDLE_MS = 5 * 60 * 1000, lastInput = Date.now();
+  function noteInput() {
+    var n = Date.now(); if (n - lastInput < 5000) return; lastInput = n;
+    try { localStorage.setItem("kq_input", String(n)); } catch (e) {}
+  }
+  ["pointerdown", "touchstart", "keydown", "wheel", "scroll"].forEach(function (ev) {
+    try { window.addEventListener(ev, noteInput, { capture: true, passive: true }); } catch (e) {}
+  });
+  noteInput();
+  function inputAgo(now) {
+    var t = lastInput; try { t = Math.max(t, +localStorage.getItem("kq_input") || 0); } catch (e) {}
+    return now - t;
+  }
   function sesTick(push) {
     var now = Date.now(), s = sesLoad();
     if (!s || now - s.last > SES_GAP) { s = { id: now.toString(36) + Math.random().toString(36).slice(2, 6), start: now, last: now, act: 0, pages: 0, t: {} }; }
-    if (!document.hidden) {
-      var d = Math.min(SES_TICK * 2, Math.max(0, now - lastTick));
+    if (!document.hidden && inputAgo(now) < IDLE_MS) {
+      var d = Math.min(SES_TICK * 2, Math.max(0, now - Math.max(lastTick, s.cnt || 0)));
+      s.cnt = now;
       s.act += d; var sec = section(); s.t[sec] = (s.t[sec] || 0) + d;
       try {   // today's total play time on this device (home page goal bar)
         var day = new Date().toDateString(), td = JSON.parse(localStorage.getItem("kq_today") || "null");
@@ -1465,6 +1484,11 @@
       if (name) { try { localStorage.setItem("kq_nick", name); } catch (e) {} notifyAuth(); }
     },
     submit: submit,
+    /* a finished piece with no leaderboard (My School exercise / lesson game): history only */
+    logDone: function (cat, gameId, score, extra) {
+      try { if (localStorage.getItem('kq_role') === 'teacher') return; } catch (e) {}
+      ready.then(function () { var x = extra || {}, t = x.title; delete x.title; if (t) x.title = String(t).slice(0, 80); logAttempt(cat, gameId, score, x); });
+    },
     addWin: addWin,
     addResult: addResult,
     fetchBoard: fetchBoard,

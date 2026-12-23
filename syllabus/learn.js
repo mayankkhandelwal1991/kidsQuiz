@@ -675,7 +675,7 @@
         '<button class="kqa-btn o" id="again">' + T('↻ Play again', '↻ फिर से खेलो') + '</button><button class="kqa-btn l" id="back">‹ ' + esc(ctx.ch.t) + '</button></div>';
       A.bind(ctx.$app, ctx.up);
       if (st) A.confetti(st * 15);
-      A.sfx.win(); SYL.finish(st);
+      A.sfx.win(); SYL.finish(st, { id: id, title: ctx.ch.t + ' · ' + G.t, right: right, of: N });
       say(st === 3 ? T('Excellent!', 'बहुत बढ़िया!') : st ? T('Well done!', 'शाबाश!') : T('Good try!', 'अच्छी कोशिश!'));
       document.getElementById('again').onclick = function () { game(ctx, gi); };
       document.getElementById('back').onclick = ctx.up;
@@ -686,8 +686,10 @@
   /* A finished game / exercise / test: the same rule as every other quiz and game in the app
      (KQ.adBreak in games/kq-leaderboard.js: admin -> App settings -> Ads, by default a full-screen
      ad after every 2nd finish, at most one a minute; never in the middle of a lesson). */
-  SYL.finish = function (stars) {
+  SYL.finish = function (stars, info) {
     try { if (window.KQEvents) KQEvents.log('activity_done', 'syllabus'); } catch (e) {}
+    // saved in the player's history (attempts/, cat "school") so admin Players and the dashboard see it
+    try { if (info && window.KQ && KQ.logDone) KQ.logDone('school', info.id, info.right, { title: info.title, of: info.of, stars: stars || 0 }); } catch (e) {}
     try { if (window.KQ && KQ.adBreak) { KQ.adBreak('complete', stars == null ? undefined : stars >= 2); return; } } catch (e) {}
     A.finished('syllabus');
   };

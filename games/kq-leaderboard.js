@@ -590,8 +590,13 @@
     var t = lastInput; try { t = Math.max(t, +localStorage.getItem("kq_input") || 0); } catch (e) {}
     return now - t;
   }
+  /* The visit is kept per device (kq_session), so it must start again when the player changes:
+     adding or switching a child (or signing in / out) carried the running visit, with its start
+     time and minutes, over to the new child. s.who = the player the visit belongs to. */
+  var sesAuthKnown = false;
   function sesTick(push) {
     var now = Date.now(), s = sesLoad();
+    if (s && s.who && sesAuthKnown) { try { if (currentUser().key !== s.who) s = null; } catch (e) {} }
     if (!s || now - s.last > SES_GAP) { s = { id: now.toString(36) + Math.random().toString(36).slice(2, 6), start: now, last: now, act: 0, pages: 0, t: {} }; }
     if (!document.hidden && inputAgo(now) < IDLE_MS) {
       var d = Math.min(SES_TICK * 2, Math.max(0, now - Math.max(lastTick, s.cnt || 0)));
@@ -658,6 +663,8 @@
       if (u.isGuest && !guestNick() && (s.act || 0) < 30000) return;
       Object.keys(s.t || {}).forEach(function (k) { t[k] = Math.round(s.t[k] / 1000); });
       sesPushed = Date.now();
+      if (!s.who) { s.who = u.key; sesSave(s); }
+      if (s.who !== u.key) return;   // belongs to the player before a switch: the next tick starts a new visit
       // full session detail: admin only (Firebase rules)
       db.ref("sessions/" + u.key + "/" + s.id).set({
         start: s.start + SRV_OFF, last: s.last + SRV_OFF, dur: Math.round(s.act / 1000), pages: s.pages || 1, t: t,
@@ -679,7 +686,7 @@
       setInterval(function () { sesTick(false); }, SES_TICK);
       document.addEventListener("visibilitychange", function () { if (document.hidden) sesTick(true); else lastTick = Date.now(); });
       window.addEventListener("pagehide", function () { sesTick(true); });
-      ready.then(function () { sesTick(true); });
+      ready.then(function () { sesAuthKnown = true; sesTick(true); });
     })();
   }
 

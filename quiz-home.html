@@ -402,11 +402,14 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
 
       <div class="hm-grid" id="hmGrid">
         <!-- Festival season (events.js): shown only while a festival is on; opens its 5 special games -->
-        <button type="button" class="hm-tile t-fest" id="hmFestT" style="display:none" onclick="hmOpenFest()">
-          <span class="hm-art stk-wig"><img id="hmFestI" src="images/emoji/2744.svg" alt=""></span><span class="hm-tt" id="hmFestN">Festival</span>
+        <button type="button" class="hm-tile t-school" onclick="skSchool()" style="--c:#3DD47C">
+          <span class="hm-art stk-wig"><img src="images/emoji/1f392.svg" alt=""></span><span class="hm-tt">My School</span>
         </button>
         <button type="button" class="hm-tile t-quiz" onclick="openQuizFlow()" style="--c:#38B6FF">
           <span class="hm-art stk-wig"><img src="images/emoji/1f3af.svg" alt=""></span><span class="hm-tt">Quiz</span>
+        </button>
+        <button type="button" class="hm-tile t-fest" id="hmFestT" style="display:none" onclick="hmOpenFest()">
+          <span class="hm-art stk-wig"><img id="hmFestI" src="images/emoji/2744.svg" alt=""></span><span class="hm-tt" id="hmFestN">Festival</span>
         </button>
         <!-- Class 1 and above only (renderOlyTile): there are no Olympiad papers for LKG / UKG -->
         <button type="button" class="hm-tile t-olym" id="hmOly" onclick="location.href='Olympiad/index.html'" style="--c:#5B6CFF">
@@ -417,9 +420,6 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
         </button>
         <button type="button" class="hm-tile t-story" onclick="location.href='stories/index.html'" style="--c:#FF9A2E">
           <span class="hm-art stk-wig"><img src="images/emoji/1f4d6.svg" alt=""></span><span class="hm-tt">Stories</span>
-        </button>
-        <button type="button" class="hm-tile t-school" onclick="skSchool()" style="--c:#3DD47C">
-          <span class="hm-art stk-wig"><img src="images/emoji/1f392.svg" alt=""></span><span class="hm-tt">My School</span>
         </button>
         <button type="button" class="hm-tile t-multi" onclick="openMultiplayer()" style="--c:#9B6BFF">
           <span class="hm-art stk-wig"><img src="images/emoji/1f465.svg" alt=""></span><span class="hm-tt">Friends</span>

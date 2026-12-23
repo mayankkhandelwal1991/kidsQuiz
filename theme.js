@@ -13,11 +13,14 @@
 (function () {
   'use strict';
   if (window.KQTheme) return;
+  // font: Google Fonts families for this theme (body font + title font); color: phone status bar
   var THEMES = {
     classic: { name: 'Classic', dark: false },
-    arcade: { name: 'Night Arcade', dark: true },
-    ocean: { name: 'Deep Ocean', dark: true },
-    candy: { name: 'Candy Pop', dark: false }
+    arcade: { name: 'Night Arcade', dark: true, color: '#120b3a', font: 'family=Baloo+2:wght@500;600;700&family=Bungee' },
+    ocean: { name: 'Deep Ocean', dark: true, color: '#062a3a', font: 'family=Quicksand:wght@500;600;700&family=Comfortaa:wght@700' },
+    candy: { name: 'Candy Pop', dark: false, color: '#ffd6ec', font: 'family=Nunito:wght@600;700;800&family=Chewy' },
+    jungle: { name: 'Jungle', dark: false, color: '#2e7d32', font: 'family=Baloo+2:wght@500;600;700&family=Luckiest+Guy' },
+    comic: { name: 'Comic Pop', dark: false, color: '#ffd400', font: 'family=Comic+Neue:wght@400;700&family=Bangers' }
   };
   var URL_CFG = 'https://kidsgames-3987c-default-rtdb.asia-southeast1.firebasedatabase.app/config/app/theme.json';
   var BASE = (function () { try { return document.currentScript.src.replace(/theme\.js[^/]*$/, ''); } catch (e) { return ''; } })();
@@ -33,10 +36,19 @@
     h.classList.toggle('thm', t !== 'classic');
     h.classList.toggle('thm-dark', THEMES[t].dark);
     if (t !== 'classic' && !document.querySelector('link[href*="theme.css"]')) {
-      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + 'theme.css?v=2569f035'; document.head.appendChild(l);
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + 'theme.css?v=cd8411e1'; document.head.appendChild(l);
+    }
+    var f = document.getElementById('kqThemeFont');
+    if (THEMES[t].font) {
+      var href = 'https://fonts.googleapis.com/css2?' + THEMES[t].font + '&display=swap';
+      if (!f) { f = document.createElement('link'); f.id = 'kqThemeFont'; f.rel = 'stylesheet'; document.head.appendChild(f); }
+      if (f.getAttribute('href') !== href) f.setAttribute('href', href);
     }
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', t === 'arcade' ? '#120b3a' : t === 'ocean' ? '#062a3a' : t === 'candy' ? '#ffd6ec' : m.getAttribute('data-kq-orig') || m.getAttribute('content'));
+    if (m) {
+      if (!m.hasAttribute('data-kq-orig')) m.setAttribute('data-kq-orig', m.getAttribute('content') || '');
+      m.setAttribute('content', THEMES[t].color || m.getAttribute('data-kq-orig'));
+    }
   }
   // preview from the address (admin "Preview" buttons)
   try {

@@ -663,9 +663,11 @@
      Phones and browsers check it on every page load, so it changes at run time. */
   const THEMES = [
     ['classic', 'Classic', 'Light sky look the app has today', 'linear-gradient(135deg,#E6F5FF,#ffffff)', '#23305C'],
-    ['arcade', 'Night Arcade', 'Dark purple game look, like the website home page', 'radial-gradient(circle at 15% 0,#4c1d95,transparent 60%),radial-gradient(circle at 100% 0,#0e7490,transparent 55%),#120b3a', '#ffffff'],
-    ['ocean', 'Deep Ocean', 'Dark blue and teal', 'radial-gradient(circle at 0 0,#0e7490,transparent 60%),radial-gradient(circle at 100% 10%,#1d4ed8,transparent 55%),#052233', '#ffffff'],
-    ['candy', 'Candy Pop', 'Soft pink and lilac, light', 'radial-gradient(circle at 0 0,#ffd1ea,transparent 60%),radial-gradient(circle at 100% 0,#e0d4ff,transparent 60%),#fff4fb', '#3b1d5c']
+    ['arcade', 'Night Arcade', 'Dark purple with neon cards, light text; Bungee titles, Baloo 2 text', 'radial-gradient(circle at 15% 0,#4c1d95,transparent 60%),radial-gradient(circle at 100% 0,#0e7490,transparent 55%),#120b3a', '#ffffff'],
+    ['ocean', 'Deep Ocean', 'Dark blue and teal, deep sea cards; Comfortaa titles, Quicksand text', 'radial-gradient(circle at 0 0,#0e7490,transparent 60%),radial-gradient(circle at 100% 10%,#1d4ed8,transparent 55%),#052233', '#ffffff'],
+    ['candy', 'Candy Pop', 'Soft pink and lilac, sweet bright cards; Chewy titles, Nunito text', 'radial-gradient(circle at 0 0,#ffd1ea,transparent 60%),radial-gradient(circle at 100% 0,#e0d4ff,transparent 60%),#fff4fb', '#3b1d5c'],
+    ['jungle', 'Jungle', 'Leafy green and sunny yellow, leaf-shaped cards; Luckiest Guy titles, Baloo 2 text', 'radial-gradient(circle at 0 0,#c6f6c1,transparent 60%),radial-gradient(circle at 100% 0,#fff1a8,transparent 60%),#eefbe6', '#1f3b1a'],
+    ['comic', 'Comic Pop', 'Comic book: thick black outlines, bold colours, dotted page; Bangers titles, Comic Neue text', 'radial-gradient(rgba(0,0,0,.08) 1.4px,transparent 1.6px) 0 0/12px 12px,#fff6d6', '#111111']
   ];
   function themeHtml(t) {
     const cur = (t && t.name) || 'classic';

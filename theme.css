@@ -1,48 +1,250 @@
 /* ============================================================
    APP THEMES (theme.js adds html[data-kqtheme] + .thm, .thm-dark).
-   Classic = no file at all. The others re-colour the main pages;
-   white cards stay readable, text that sits on the page itself
-   turns light on the dark themes.
+   Classic = no file at all. Each other theme changes the WHOLE look of
+   the main pages, not just the background:
+   • the sticker colours (sticker.css variables) → cards, tiles, buttons,
+     chips, answer options, badges and sheets all take the theme palette;
+   • text colour, outlines and shadows;
+   • fonts: --stk-font for all text, --th-head for page titles
+     (theme.js loads the Google font of the chosen theme);
+   • the coloured card grids (home tiles, game cards) are re-coloured
+     from the theme palette, mixed card by card.
+   Dark themes (thm-dark): light text, deep card colours, and every white
+   surface becomes a dark panel (generated list near the end).
    ============================================================ */
+
+/* ---------- 🌙 Night Arcade (dark) ---------- */
 html[data-kqtheme="arcade"] {
   --th-bg: radial-gradient(1200px 600px at 10% -10%, #4c1d95 0, transparent 60%), radial-gradient(900px 500px at 100% 0, #0e7490 0, transparent 55%), #120b3a;
-  --th-panel: #1d1160; --th-panel2: #2a1a7a; --th-on: #ffffff; --th-mute: #c7c2ff; --th-acc: #ffd23f; --th-acc-ink: #1e1b4b; --th-acc-sh: #c99a00;
+  --th-panel: #22145e; --th-panel2: #2e1c80; --th-on: #ffffff; --th-mute: #c7c2ff; --th-acc: #ffd23f; --th-acc-ink: #1e1b4b; --th-acc-sh: #c99a00;
   --th-line: rgba(255,255,255,.10); --th-hero: linear-gradient(135deg, #7c3aed, #ec4899 55%, #f59e0b);
+  --th-head: 'Bungee';
+  --stk-ink: #f5f3ff; --stk-butter: #22145e;
+  --stk-sky: #2563eb; --stk-coral: #e11d48; --stk-sun: #d97706; --stk-leaf: #059669; --stk-grape: #7c3aed; --stk-gum: #db2777; --stk-orange: #ea580c; --stk-teal: #0891b2;
+  --stk-mint: #120b3a; --stk-ice: #120b3a; --stk-pink: #120b3a; --stk-lilac: #120b3a;
+  --stk-line: 2px solid rgba(255,255,255,.10); --stk-line-s: 0 solid transparent; --stk-line-d: 2px dashed rgba(255,255,255,.25);
+  --stk-shadow: 0 6px 0 rgba(0,0,0,.35), 0 12px 24px -8px rgba(124,58,237,.55);
+  --stk-shadow-s: 0 4px 0 rgba(0,0,0,.32), 0 8px 16px -8px rgba(124,58,237,.5);
+  --stk-shadow-p: 0 1px 0 rgba(0,0,0,.35);
+  --stk-font: 'Baloo 2', 'Fredoka', system-ui, sans-serif;
 }
+/* ---------- 🌊 Deep Ocean (dark) ---------- */
 html[data-kqtheme="ocean"] {
   --th-bg: radial-gradient(1100px 600px at 0 -10%, #0e7490 0, transparent 60%), radial-gradient(900px 520px at 100% 10%, #1d4ed8 0, transparent 55%), #052233;
   --th-panel: #0b3550; --th-panel2: #0f4566; --th-on: #ffffff; --th-mute: #a5e4f3; --th-acc: #2ee6c5; --th-acc-ink: #04293a; --th-acc-sh: #12a58b;
   --th-line: rgba(255,255,255,.12); --th-hero: linear-gradient(135deg, #0ea5e9, #6366f1 55%, #14b8a6);
+  --th-head: 'Comfortaa';
+  --stk-ink: #eafcff; --stk-butter: #0b3550;
+  --stk-sky: #0284c7; --stk-coral: #e11d48; --stk-sun: #b7791f; --stk-leaf: #059669; --stk-grape: #6d28d9; --stk-gum: #be185d; --stk-orange: #c2410c; --stk-teal: #0d9488;
+  --stk-mint: #052233; --stk-ice: #052233; --stk-pink: #052233; --stk-lilac: #052233;
+  --stk-line: 2px solid rgba(165,228,243,.14); --stk-line-s: 0 solid transparent; --stk-line-d: 2px dashed rgba(165,228,243,.3);
+  --stk-shadow: 0 6px 0 rgba(0,0,0,.35), 0 12px 24px -8px rgba(14,165,233,.45);
+  --stk-shadow-s: 0 4px 0 rgba(0,0,0,.3), 0 8px 16px -8px rgba(14,165,233,.4);
+  --stk-shadow-p: 0 1px 0 rgba(0,0,0,.35);
+  --stk-font: 'Quicksand', 'Fredoka', system-ui, sans-serif;
 }
+/* ---------- 🍬 Candy Pop (light) ---------- */
 html[data-kqtheme="candy"] {
   --th-bg: radial-gradient(900px 500px at 0 0, #ffd1ea 0, transparent 60%), radial-gradient(900px 500px at 100% 0, #e0d4ff 0, transparent 60%), #fff4fb;
   --th-panel: #ffffff; --th-panel2: #fff0f8; --th-on: #3b1d5c; --th-mute: #7c5c99; --th-acc: #ff4fa3; --th-acc-ink: #ffffff; --th-acc-sh: #d6337f;
   --th-line: rgba(59,29,92,.10); --th-hero: linear-gradient(135deg, #ff7ac6, #a78bfa 55%, #60a5fa);
+  --th-head: 'Chewy';
+  --stk-ink: #3b1d5c; --stk-butter: #fff4fb;
+  --stk-sky: #6c9cff; --stk-coral: #ff5c8a; --stk-sun: #ffb52e; --stk-leaf: #2fcf8f; --stk-grape: #b06bff; --stk-gum: #ff5cc0; --stk-orange: #ff8c42; --stk-teal: #22c3c9;
+  --stk-mint: #fff4fb; --stk-ice: #fff4fb; --stk-pink: #fff4fb; --stk-lilac: #fff4fb;
+  --stk-shadow: 0 6px 0 rgba(214,51,127,.14), 0 12px 22px -8px rgba(176,107,255,.45);
+  --stk-shadow-s: 0 4px 0 rgba(214,51,127,.12), 0 8px 16px -8px rgba(176,107,255,.4);
+  --stk-shadow-p: 0 1px 0 rgba(214,51,127,.14);
+  --stk-font: 'Nunito', 'Fredoka', system-ui, sans-serif;
+}
+/* ---------- 🌴 Jungle (light) ---------- */
+html[data-kqtheme="jungle"] {
+  --th-bg: radial-gradient(900px 520px at 0 0, #c6f6c1 0, transparent 60%), radial-gradient(900px 520px at 100% 0, #fff1a8 0, transparent 60%), #eefbe6;
+  --th-panel: #ffffff; --th-panel2: #f1fbe9; --th-on: #1f3b1a; --th-mute: #4d6b45; --th-acc: #f4b400; --th-acc-ink: #1f3b1a; --th-acc-sh: #b98700;
+  --th-line: rgba(31,59,26,.12); --th-hero: linear-gradient(135deg, #2e7d32, #43a047 50%, #f4b400);
+  --th-head: 'Luckiest Guy';
+  --stk-ink: #1f3b1a; --stk-butter: #f4fcef;
+  --stk-sky: #1e9fb0; --stk-coral: #e8553e; --stk-sun: #f4b400; --stk-leaf: #43a047; --stk-grape: #8e6cc7; --stk-gum: #e2609b; --stk-orange: #ef8a17; --stk-teal: #16a085;
+  --stk-mint: #eefbe6; --stk-ice: #eefbe6; --stk-pink: #eefbe6; --stk-lilac: #eefbe6;
+  --stk-line: 0 solid transparent; --stk-line-s: 0 solid transparent; --stk-line-d: 2px dashed #a9d79b;
+  --stk-shadow: 0 6px 0 rgba(46,125,50,.18), 0 12px 22px -8px rgba(31,59,26,.35);
+  --stk-shadow-s: 0 4px 0 rgba(46,125,50,.16), 0 8px 16px -8px rgba(31,59,26,.3);
+  --stk-shadow-p: 0 1px 0 rgba(46,125,50,.18);
+  --stk-font: 'Baloo 2', 'Fredoka', system-ui, sans-serif;
+}
+/* ---------- 💥 Comic Pop (light, thick black outlines) ---------- */
+html[data-kqtheme="comic"] {
+  --th-bg: radial-gradient(rgba(0,0,0,.07) 1.4px, transparent 1.6px) 0 0 / 18px 18px, #fff6d6;
+  --th-panel: #ffffff; --th-panel2: #fffbea; --th-on: #111111; --th-mute: #444444; --th-acc: #ffd400; --th-acc-ink: #111111; --th-acc-sh: #111111;
+  --th-line: #111111; --th-hero: linear-gradient(135deg, #ff3b3b, #ff8a00 50%, #ffd400);
+  --th-head: 'Bangers';
+  --stk-ink: #111111; --stk-butter: #fffbea;
+  --stk-sky: #2f80ff; --stk-coral: #ff3b3b; --stk-sun: #ffd400; --stk-leaf: #22c55e; --stk-grape: #9b51e0; --stk-gum: #ff4fa3; --stk-orange: #ff8a00; --stk-teal: #00bfa6;
+  --stk-mint: #fff6d6; --stk-ice: #fff6d6; --stk-pink: #fff6d6; --stk-lilac: #fff6d6;
+  --stk-line: 3px solid #111; --stk-line-s: 2px solid #111; --stk-line-d: 3px dashed #111;
+  --stk-shadow: 5px 5px 0 #111; --stk-shadow-s: 3px 3px 0 #111; --stk-shadow-p: 1px 1px 0 #111;
+  --stk-font: 'Comic Neue', 'Fredoka', system-ui, sans-serif;
 }
 
-/* page background on every main page */
-html.thm body, html.thm.stk body[class], html.thm.stk body.hub, html.thm.stk body.hub-multi { background: var(--th-bg) !important; background-attachment: fixed !important; }
+/* ---------- page background on every main page ---------- */
+html.thm body, html.thm.stk body[class], html.thm.stk body.hub, html.thm.stk body.hub-multi, html.thm.stk body[data-theme] { background: var(--th-bg) !important; background-attachment: fixed !important; }
+html.thm.stk body:has(.kqa), html.thm.stk body:has(#pz) { background: var(--th-bg) !important; background-attachment: fixed !important; }   /* own rule: old WebViews without :has() skip only this line */
 html.thm .stk-bg { display: none; }
-html.thm-dark body { color: var(--th-on); }
+html.thm body { color: var(--th-on); }
 html.thm .stk-sheet { background: var(--th-panel); color: var(--th-on); }
-html.thm-dark .stk-sheet-h b { color: var(--th-on); }
 
-/* text that sits on the page itself → light on the dark themes (found page by page) */
+/* ---------- fonts: page titles in the theme's title font ---------- */
+html.thm.stk body h1, html.thm.stk body h2, html.thm.stk body .stk-sheet-h b, html.thm.stk body .sk-hi b, html.thm.stk body .hm-ah b,
+html.thm.stk body .hm-ask > b, html.thm.stk body .hm-name, html.thm.stk body .pz-tt { font-family: var(--th-head), var(--stk-font) !important; font-weight: 400 !important; letter-spacing: .4px; }
+html[data-kqtheme="ocean"].stk body h1, html[data-kqtheme="ocean"].stk body h2, html[data-kqtheme="ocean"].stk body .stk-sheet-h b, html[data-kqtheme="ocean"].stk body .sk-hi b { font-weight: 700 !important; letter-spacing: 0; }
+
+/* ---------- coloured card grids take the theme palette, mixed ---------- */
+html.thm body .hm-grid > .hm-tile:nth-child(6n+1) { --c: var(--stk-sky) !important; }
+html.thm body .hm-grid > .hm-tile:nth-child(6n+2) { --c: var(--stk-grape) !important; }
+html.thm body .hm-grid > .hm-tile:nth-child(6n+3) { --c: var(--stk-coral) !important; }
+html.thm body .hm-grid > .hm-tile:nth-child(6n+4) { --c: var(--stk-leaf) !important; }
+html.thm body .hm-grid > .hm-tile:nth-child(6n+5) { --c: var(--stk-orange) !important; }
+html.thm body .hm-grid > .hm-tile:nth-child(6n) { --c: var(--stk-gum) !important; }
+html.thm body .h-grid > .h-card:nth-child(6n+1) { --c1: var(--stk-coral) !important; --c2: var(--stk-coral) !important; }
+html.thm body .h-grid > .h-card:nth-child(6n+2) { --c1: var(--stk-grape) !important; --c2: var(--stk-grape) !important; }
+html.thm body .h-grid > .h-card:nth-child(6n+3) { --c1: var(--stk-leaf) !important; --c2: var(--stk-leaf) !important; }
+html.thm body .h-grid > .h-card:nth-child(6n+4) { --c1: var(--stk-sky) !important; --c2: var(--stk-sky) !important; }
+html.thm body .h-grid > .h-card:nth-child(6n+5) { --c1: var(--stk-orange) !important; --c2: var(--stk-orange) !important; }
+html.thm body .h-grid > .h-card:nth-child(6n) { --c1: var(--stk-gum) !important; --c2: var(--stk-gum) !important; }
+html.thm body .h-card { box-shadow: var(--stk-shadow) !important; }
+
+/* ---------- accent: the main "go" buttons take the theme colour ---------- */
+html.thm.stk.thm body .h-all, html.thm.stk.thm body .h-sec .all { background: var(--th-acc) !important; color: var(--th-acc-ink) !important; }
+html.thm.stk.thm body .h-dice { background: var(--th-acc) !important; color: var(--th-acc-ink) !important; box-shadow: 0 5px 0 var(--th-acc-sh) !important; }
+html.thm.stk.thm body .h-exp { background: var(--th-hero) !important; }
+html.thm.stk.thm body .h-chip.on, html.thm.stk.thm body .kqa-cls button.on, html.thm.stk.thm body .tab.on, html.thm.stk body.pg-fun .tabs button.on { background: var(--th-acc) !important; color: var(--th-acc-ink) !important; }
+html.thm.stk.thm body .h-btn#hMute, html.thm.stk.thm body .sk-coins { background: var(--th-acc) !important; color: var(--th-acc-ink) !important; }
+html.thm.stk.thm body .sk-nav button.on { background: var(--th-acc) !important; color: var(--th-acc-ink) !important; }
+html.thm.stk.thm body .sk-nav button.on b { color: var(--th-acc-ink) !important; }
+html.thm-dark.stk.thm body .sk-nav button:not(.on) b { color: var(--th-on) !important; }
+html.thm-dark.stk.thm body .h-chip:not(.on), html.thm-dark.stk.thm body .h-btn:not(#hMute) { background: var(--th-panel2) !important; color: var(--th-on) !important; }
+
+/* ---------- dark themes: text on the page and in forms turns light ---------- */
 html.thm-dark body .h-sec, html.thm-dark body .h-sec span, html.thm-dark body .h-sec .lb,
 html.thm-dark body .h-bar h1, html.thm-dark body .h-hello h2,
 html.thm-dark body .sk-hi b, html.thm-dark body .sk-hi small, html.thm-dark body .hm-name,
 html.thm-dark body .topbar .brand, html.thm-dark body .topbar .brand *, html.thm-dark body section.screen > h1, html.thm-dark body section.screen > p.muted,
 html.thm-dark body .bar h1, html.thm-dark body .t h1, html.thm-dark body .lb-sub, html.thm-dark body .lb-sub b,
-html.thm-dark body .pod .pname, html.thm-dark body .pod .pscore,
-html.thm-dark body .hello h2, html.thm-dark body .hello p { color: var(--th-on) !important; }
-html.thm-dark body section.screen > p.muted, html.thm-dark body .sk-hi small, html.thm-dark body .lb-sub { opacity: .85; }
+html.thm-dark body .pod .pname, html.thm-dark body .pod .pscore, html.thm-dark body .pod .crown,
+html.thm-dark body .hello h2, html.thm-dark body .hello p, html.thm-dark body .sub, html.thm-dark body .counted, html.thm-dark body .found-count,
+html.thm-dark body h3.grp, html.thm-dark body .kqa-note, html.thm-dark body .muted { color: var(--th-on) !important; }
+html.thm-dark body section.screen > p.muted, html.thm-dark body .sk-hi small, html.thm-dark body .lb-sub, html.thm-dark body .muted { opacity: .85; }
+html.thm-dark body input, html.thm-dark body textarea, html.thm-dark body select { background: var(--th-panel2) !important; color: var(--th-on) !important; border-color: var(--th-line) !important; }
+html.thm-dark body input::placeholder, html.thm-dark body textarea::placeholder { color: var(--th-mute); }
+html.thm-dark .stk-sheetbg, html.thm-dark #menuScreen.hm-dim::before { background: rgba(0,0,0,.6); }
 
-/* accent: the main "go" buttons take the theme colour, like the website's yellow buttons */
-html.thm body .h-all, html.thm body .h-sec .all { background: var(--th-acc) !important; color: var(--th-acc-ink) !important; }
-html.thm body .h-dice { background: var(--th-acc) !important; color: var(--th-acc-ink) !important; box-shadow: 0 5px 0 var(--th-acc-sh) !important; }
-html.thm body .h-exp { background: var(--th-hero) !important; }
-html.thm body .h-chip.on { background: var(--th-acc) !important; color: var(--th-acc-ink) !important; }
-html.thm-dark body .h-chip:not(.on), html.thm-dark body .h-btn:not(#hMute) { background: var(--th-panel2) !important; color: var(--th-on) !important; }
-html.thm body .h-btn#hMute { background: var(--th-acc) !important; }
-html.thm-dark.thm body[data-theme] .bar h1, html.thm-dark.thm body[data-theme] .hello h2, html.thm-dark.thm body[data-theme] .hello p, html.thm-dark.thm body[data-theme] .sub,
-html.thm-dark.thm body[data-theme] .counted, html.thm-dark.thm body[data-theme] .found-count, html.thm-dark body .pod .crown { color: var(--th-on) !important; }
+/* ---------- Comic Pop: black ink outlines on the candy cards too ---------- */
+html[data-kqtheme="comic"] body .hm-tile, html[data-kqtheme="comic"] body .stk-choice, html[data-kqtheme="comic"] body .kqa-tile,
+html[data-kqtheme="comic"] body .h-card, html[data-kqtheme="comic"] body.pg-oly .grid > .selection-card { border: 3px solid #111 !important; box-shadow: 5px 5px 0 #111 !important; }
+html[data-kqtheme="comic"] body .hm-tile:active, html[data-kqtheme="comic"] body .stk-choice:active, html[data-kqtheme="comic"] body .kqa-tile:active,
+html[data-kqtheme="comic"] body .h-card:active { box-shadow: 1px 1px 0 #111 !important; transform: translate(4px, 4px) !important; }
+html[data-kqtheme="comic"] body .hm-tile .hm-tt, html[data-kqtheme="comic"] body .stk-choice, html[data-kqtheme="comic"] body .h-card .nm { text-shadow: 2px 2px 0 #111 !important; color: #fff !important; }
+html[data-kqtheme="comic"] body .hm-tile .hm-art { border: 3px solid #111 !important; }
+html[data-kqtheme="comic"] body .sk-nav { border: 3px solid #111 !important; box-shadow: 4px 4px 0 #111 !important; }
+html[data-kqtheme="comic"] body .hm-tile .hm-art::after { border-color: rgba(0,0,0,.35); }
+/* Jungle: leafy rounded cards */
+html[data-kqtheme="jungle"] body .hm-tile, html[data-kqtheme="jungle"] body .h-card, html[data-kqtheme="jungle"] body .kqa-tile { border-radius: 30px 30px 30px 10px !important; }
+
+/* generated: every white surface of the shared look becomes a dark panel (dark themes only) */
+html.thm-dark body .stk-btn.white,
+html.thm-dark body .stk-round,
+html.thm-dark body .stk-row,
+html.thm-dark.stk body .h-btn,
+html.thm-dark.stk body .h-chip,
+html.thm-dark.stk body .h-card .pl,
+html.thm-dark.stk body .h-x,
+html.thm-dark.stk body .h-meta span,
+html.thm-dark.stk body .h-steps,
+html.thm-dark.stk body .h-alt,
+html.thm-dark.stk body .kqa-rb,
+html.thm-dark.stk body .kqa-cls button,
+html.thm-dark.stk body .kqa-btn.l,
+html.thm-dark.stk body .kqa-tile .st,
+html.thm-dark.stk body .kqa-opt,
+html.thm-dark.stk body .kqa-pbar,
+html.thm-dark.stk body.pg-stories .tag.me,
+html.thm-dark.stk body.pg-stories .dots i,
+html.thm-dark.stk body.pg-stories .cb.prev,
+html.thm-dark.stk body.pg-stories .opts.pics .op,
+html.thm-dark.stk body.pg-stories .big.skip,
+html.thm-dark.stk body[data-theme] .round-btn,
+html.thm-dark.stk body[data-theme] .chg-cls,
+html.thm-dark.stk body[data-theme] .ccard .lastTag,
+html.thm-dark.stk body[data-theme] .dot,
+html.thm-dark.stk body[data-theme] .show,
+html.thm-dark.stk body[data-theme] .mat,
+html.thm-dark.stk body[data-theme] .result,
+html.thm-dark.stk body[data-theme] .tintro,
+html.thm-dark.stk body[data-theme] .modal .box,
+html.thm-dark.stk body[data-theme] .qmeta .qscore,
+html.thm-dark.stk body[data-theme] .qmeta .qtimer,
+html.thm-dark.stk body[data-theme] .tintro .facts span,
+html.thm-dark.stk body[data-theme] .btn.alt,
+html.thm-dark.stk body[data-theme] .rv .it,
+html.thm-dark.stk body.pg-fun .tabs button,
+html.thm-dark.stk body.pg-fun .btn.l,
+html.thm-dark.stk body.pg-fun .pbar,
+html.thm-dark.stk body.pg-fun .kinds button,
+html.thm-dark.stk body.pg-fun .hats button,
+html.thm-dark.stk body .pz-chip,
+html.thm-dark.stk body .pz-lv.locked,
+html.thm-dark.stk body .pz-dots i,
+html.thm-dark.stk body .pz-btn.ghost,
+html.thm-dark.stk body.pg-oly .topbar #historyBtn,
+html.thm-dark.stk body.pg-oly .card:not(.selection-card),
+html.thm-dark.stk body.pg-oly .question-card,
+html.thm-dark.stk body.pg-oly .result-card,
+html.thm-dark.stk body.pg-oly .pause-card,
+html.thm-dark.stk body.pg-oly .quit-dialog,
+html.thm-dark.stk body.pg-oly .review-item,
+html.thm-dark.stk body.pg-oly .history-row,
+html.thm-dark.stk body.pg-oly .option,
+html.thm-dark.stk body.pg-oly .progressbar,
+html.thm-dark.stk body.pg-oly main button.secondary,
+html.thm-dark.stk body.pg-oly .quit-actions button.secondary,
+html.thm-dark.stk body.pg-oly main button.pause-btn,
+html.thm-dark.stk body .modal-close-x,
+html.thm-dark.stk body .lbhub-sel,
+html.thm-dark.stk body .lbhub-lv,
+html.thm-dark.stk body .kqob-dots i,
+html.thm-dark.stk body.pg-oly .paper-grid > *,
+html.thm-dark.stk body .stk-sheet,
+html.thm-dark body .hm-menu-btn[aria-expanded="true"],
+html.thm-dark body .hm-actions,
+html.thm-dark body .hm-level .lv,
+html.thm-dark body .hm-bubble,
+html.thm-dark body .hm-stats .pf-stat,
+html.thm-dark body .hm-morebtn,
+html.thm-dark body .hm-mx,
+html.thm-dark body .hm-cont,
+html.thm-dark body .hm-me,
+html.thm-dark body .hm-bar .hm-menu-btn,
+html.thm-dark body .hm-grown,
+html.thm-dark body .hm-plan,
+html.thm-dark body .pl-step .go,
+html.thm-dark body .sk-search,
+html.thm-dark body .sk-coins,
+html.thm-dark body .sk-nav,
+html.thm-dark body .hm-actions.open > button,
+html.thm-dark body .hm-ax,
+html.thm-dark body .h-btn,
+html.thm-dark body .h-sheet { background: var(--th-panel) !important; color: var(--th-on) !important; }
+/* generated: grey helper text turns light (dark themes only) */
+html.thm-dark.stk body.pg-fun .note,
+html.thm-dark.stk body .pz-how,
+html.thm-dark.stk body.pg-oly .muted,
+html.thm-dark.stk body .kqob p,
+html.thm-dark body .hm-actions .kqc-chip::after,
+html.thm-dark body .hm-stats .pf-stat span,
+html.thm-dark body .hm-morebtn small,
+html.thm-dark body .hm-sk small,
+html.thm-dark body .hm-gp small,
+html.thm-dark body .hm-gi button,
+html.thm-dark body .pl-top .t small,
+html.thm-dark body .hm-ask p,
+html.thm-dark body .hm-ask-who { color: var(--th-mute) !important; }

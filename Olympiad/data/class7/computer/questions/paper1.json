@@ -10,9 +10,9 @@
     {
       "id": 1,
       "options": [
-        "64",
-        "48",
         "40",
+        "48",
+        "64",
         "36"
       ],
       "section": "Logical Reasoning",
@@ -22,10 +22,10 @@
     {
       "id": 2,
       "options": [
-        "Compiler",
+        "Monitor",
         "Keyboard",
         "Mouse",
-        "Monitor"
+        "Compiler"
       ],
       "section": "Logical Reasoning",
       "marks": 1,
@@ -34,10 +34,10 @@
     {
       "id": 3,
       "options": [
-        "Display",
-        "Printing only",
         "Cooling only",
-        "Storing OS only"
+        "Storing OS only",
+        "Display",
+        "Printing only"
       ],
       "section": "Logical Reasoning",
       "marks": 1,
@@ -46,10 +46,10 @@
     {
       "id": 4,
       "options": [
-        "Printer",
         "Mouse only as input",
-        "Scanner only as input",
-        "Microphone only as input"
+        "Microphone only as input",
+        "Printer",
+        "Scanner only as input"
       ],
       "section": "Logical Reasoning",
       "marks": 1,
@@ -58,9 +58,9 @@
     {
       "id": 5,
       "options": [
-        "CPU fan dust",
         "AND",
         "OR",
+        "CPU fan dust",
         "NOT"
       ],
       "section": "Logical Reasoning",
@@ -70,10 +70,10 @@
     {
       "id": 6,
       "options": [
-        "80",
         "60",
+        "45",
         "50",
-        "45"
+        "80"
       ],
       "section": "Logical Reasoning",
       "marks": 1,
@@ -82,10 +82,10 @@
     {
       "id": 7,
       "options": [
-        "D",
+        "C",
         "A",
-        "B",
-        "C"
+        "D",
+        "B"
       ],
       "section": "Logical Reasoning",
       "marks": 1,
@@ -94,10 +94,10 @@
     {
       "id": 8,
       "options": [
-        "7",
         "6",
         "9",
-        "8"
+        "8",
+        "7"
       ],
       "section": "Logical Reasoning",
       "marks": 1,
@@ -107,9 +107,9 @@
       "id": 9,
       "options": [
         "Wheat",
-        "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "HTML"
       ],
       "section": "Logical Reasoning",
       "marks": 1,
@@ -118,10 +118,10 @@
     {
       "id": 10,
       "options": [
-        "6 5 4",
         "4 5 6",
-        "5 6 4",
-        "6 4 5"
+        "6 5 4",
+        "6 4 5",
+        "5 6 4"
       ],
       "section": "Logical Reasoning",
       "marks": 1,
@@ -131,9 +131,9 @@
       "id": 11,
       "options": [
         "A to F only",
-        "1 to 7 only",
         "0 to 9",
-        "0 and 1"
+        "0 and 1",
+        "1 to 7 only"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -142,10 +142,10 @@
     {
       "id": 12,
       "options": [
-        "101",
         "110",
-        "111",
-        "100"
+        "100",
+        "101",
+        "111"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -154,10 +154,10 @@
     {
       "id": 13,
       "options": [
-        "4 bits",
         "2 bits",
-        "8 bits",
-        "16 bits always only"
+        "16 bits always only",
+        "4 bits",
+        "8 bits"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -166,10 +166,10 @@
     {
       "id": 14,
       "options": [
+        "Speaker",
         "Keyboard",
-        "CPU",
         "Monitor",
-        "Speaker"
+        "CPU"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -178,10 +178,10 @@
     {
       "id": 15,
       "options": [
-        "Output device only",
-        "Volatile memory",
         "Permanent ink",
-        "Network cable"
+        "Network cable",
+        "Volatile memory",
+        "Output device only"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -190,10 +190,10 @@
     {
       "id": 16,
       "options": [
-        "Only videos you edit today",
         "Only printer paper",
-        "Only temporary user documents always",
-        "Firmware/boot instructions"
+        "Only videos you edit today",
+        "Firmware/boot instructions",
+        "Only temporary user documents always"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -202,10 +202,10 @@
     {
       "id": 17,
       "options": [
+        "A hardware chip only",
         "System software that manages hardware and software",
         "A type of virus",
-        "A printer brand only",
-        "A hardware chip only"
+        "A printer brand only"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -214,10 +214,10 @@
     {
       "id": 18,
       "options": [
-        "Intel CPU",
         "MS Word",
+        "Chrome browser only",
         "Linux",
-        "Chrome browser only"
+        "Intel CPU"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -226,10 +226,10 @@
     {
       "id": 19,
       "options": [
-        "Insert a table only",
         "Bold text",
-        "Save as PDF only",
-        "Turn off the PC"
+        "Turn off the PC",
+        "Insert a table only",
+        "Save as PDF only"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -239,8 +239,8 @@
       "id": 20,
       "options": [
         "Router",
-        "Cell",
         "Workbench",
+        "Cell",
         "Pixel printer"
       ],
       "section": "Computers and Information Technology",
@@ -250,9 +250,9 @@
     {
       "id": 21,
       "options": [
+        "#",
         "@",
         "& only",
-        "#",
         "="
       ],
       "section": "Computers and Information Technology",
@@ -262,8 +262,8 @@
     {
       "id": 22,
       "options": [
-        "Present information visually",
         "Generate electricity",
+        "Present information visually",
         "Replace the OS kernel",
         "Cool the CPU"
       ],
@@ -274,10 +274,10 @@
     {
       "id": 23,
       "options": [
-        "A type of printer",
         "A single home PC only",
+        "Only a keyboard",
         "A global network of networks",
-        "Only a keyboard"
+        "A type of printer"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -286,10 +286,10 @@
     {
       "id": 24,
       "options": [
-        "Cook food",
         "Access websites",
-        "Print only without computer",
-        "Replace the CPU fan"
+        "Cook food",
+        "Replace the CPU fan",
+        "Print only without computer"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -310,10 +310,10 @@
     {
       "id": 26,
       "options": [
-        "Downloading any attachment blindly",
         "Using the same weak password everywhere",
+        "Not sharing passwords and being careful with links",
         "Sharing OTP with strangers",
-        "Not sharing passwords and being careful with links"
+        "Downloading any attachment blindly"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -323,8 +323,8 @@
       "id": 27,
       "options": [
         "Long and hard to guess, mixing character types",
-        "blank",
         "12345 only",
+        "blank",
         "Your name only"
       ],
       "section": "Computers and Information Technology",
@@ -346,10 +346,10 @@
     {
       "id": 29,
       "options": [
-        "Replace electricity",
-        "Structure content on web pages",
         "Cool laptops",
-        "Grow plants"
+        "Replace electricity",
+        "Grow plants",
+        "Structure content on web pages"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -358,9 +358,9 @@
     {
       "id": 30,
       "options": [
-        "<br> only for images",
         "<table> only for sound",
         "<img> only",
+        "<br> only for images",
         "<p>"
       ],
       "section": "Computers and Information Technology",
@@ -370,10 +370,10 @@
     {
       "id": 31,
       "options": [
-        "Repeat a set of instructions",
         "Print only once never again",
-        "Stop all input forever",
-        "Delete the OS"
+        "Repeat a set of instructions",
+        "Delete the OS",
+        "Stop all input forever"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -383,9 +383,9 @@
       "id": 32,
       "options": [
         "A step-by-step method to solve a problem",
-        "A monitor brand",
+        "A hardware port",
         "A virus type only",
-        "A hardware port"
+        "A monitor brand"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -395,8 +395,8 @@
       "id": 33,
       "options": [
         "Projector",
-        "Speaker",
         "Scanner",
+        "Speaker",
         "Monitor"
       ],
       "section": "Computers and Information Technology",
@@ -419,8 +419,8 @@
       "id": 35,
       "options": [
         "No storage",
-        "Only paper output",
         "Only slower access always",
+        "Only paper output",
         "Faster data access"
       ],
       "section": "Computers and Information Technology",
@@ -430,10 +430,10 @@
     {
       "id": 36,
       "options": [
-        "Storing data on remote servers accessed via internet",
+        "Storing data only on paper clouds",
         "Printing to sky",
-        "Deleting all backups",
-        "Storing data only on paper clouds"
+        "Storing data on remote servers accessed via internet",
+        "Deleting all backups"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -443,9 +443,9 @@
       "id": 37,
       "options": [
         "Charge phones wirelessly by magic only",
-        "Increase room temperature",
         "Filter network traffic for security",
-        "Replace antivirus always completely alone without need"
+        "Replace antivirus always completely alone without need",
+        "Increase room temperature"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -454,10 +454,10 @@
     {
       "id": 38,
       "options": [
-        "Spreadsheet",
         "Freeware always safe",
         "Malware",
-        "Compiler"
+        "Compiler",
+        "Spreadsheet"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -467,9 +467,9 @@
       "id": 39,
       "options": [
         "Formatting without copy",
-        "Keeping copies of important data",
+        "Unplugging forever",
         "Deleting all files",
-        "Unplugging forever"
+        "Keeping copies of important data"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -478,10 +478,10 @@
     {
       "id": 40,
       "options": [
-        "3",
-        "1",
         "10",
-        "2"
+        "3",
+        "2",
+        "1"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -492,8 +492,8 @@
       "options": [
         "Internet Protocol",
         "Instant Processing only",
-        "Input Password",
-        "Internal Printer"
+        "Internal Printer",
+        "Input Password"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -502,10 +502,10 @@
     {
       "id": 42,
       "options": [
-        "Unique ROM Link",
-        "Universal Random List",
+        "User Real Login",
         "Uniform Resource Locator",
-        "User Real Login"
+        "Unique ROM Link",
+        "Universal Random List"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -514,10 +514,10 @@
     {
       "id": 43,
       "options": [
-        "Image only",
-        "Word only",
         "Excel workbook",
-        "PowerPoint only"
+        "Word only",
+        "PowerPoint only",
+        "Image only"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -526,10 +526,10 @@
     {
       "id": 44,
       "options": [
-        "Alt+F4 only",
+        "Shift+Delete only",
         "Ctrl+C and Ctrl+V",
         "Ctrl+Z and Ctrl+Y only",
-        "Shift+Delete only"
+        "Alt+F4 only"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -538,10 +538,10 @@
     {
       "id": 45,
       "options": [
-        "Replace content quality always positively",
-        "Increase RAM permanently",
         "Cool the CPU always",
-        "Distract the audience"
+        "Distract the audience",
+        "Increase RAM permanently",
+        "Replace content quality always positively"
       ],
       "section": "Computers and Information Technology",
       "marks": 1,
@@ -551,8 +551,8 @@
       "id": 46,
       "options": [
         "Printer → Scanner → CPU",
-        "Cache → RAM → SSD/HDD",
         "HDD → Cache → RAM only reverse always wrong",
+        "Cache → RAM → SSD/HDD",
         "Monitor → Keyboard → Mouse"
       ],
       "section": "Achievers Section",
@@ -562,10 +562,10 @@
     {
       "id": 47,
       "options": [
+        "Change nothing and ignore security forever",
         "Post password on social media",
         "Not share the password; verify via official channels",
-        "Reply with the password immediately",
-        "Change nothing and ignore security forever"
+        "Reply with the password immediately"
       ],
       "section": "Achievers Section",
       "marks": 3,
@@ -574,9 +574,9 @@
     {
       "id": 48,
       "options": [
-        "1110",
-        "1001",
         "1011",
+        "1001",
+        "1110",
         "1101"
       ],
       "section": "Achievers Section",
@@ -587,9 +587,9 @@
       "id": 49,
       "options": [
         "30",
-        "Error always",
+        "1020",
         "A1B1",
-        "1020"
+        "Error always"
       ],
       "section": "Achievers Section",
       "marks": 3,
@@ -598,10 +598,10 @@
     {
       "id": 50,
       "options": [
-        "It makes cables unnecessary for electricity",
-        "It increases the room temperature",
+        "It replaces antivirus completely always",
         "It helps prevent unauthorised users from using the network",
-        "It replaces antivirus completely always"
+        "It makes cables unnecessary for electricity",
+        "It increases the room temperature"
       ],
       "section": "Achievers Section",
       "marks": 3,

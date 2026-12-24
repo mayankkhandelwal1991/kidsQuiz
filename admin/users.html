@@ -624,9 +624,9 @@
     const who = [...D.perP.values()].sort((a, b) => (DS[S.dSort] || DS.time)(a, b) * S.dDir);
     const TD = (key, label, cls) => sortTh(key, label, cls, S.dSort, S.dDir, 'dsort');
     h += '<div class="chart" style="margin-bottom:14px"><h3>Players ' + esc(rangeTxt) + ' (' + fmtNum(who.length) + ')</h3><div class="sub">Time in app, time doing activities (point at it for each section) and plays ' + esc(rangeTxt) + ' · coins now · app version they used last · click a heading to sort</div>' +
-      (who.length ? '<div style="overflow:auto"><table><thead><tr>' + TD('name', 'Player') + TD('country', 'Country', 'hide-sm') + TD('time', 'Time in app', 'num') + TD('play', 'Doing activities', 'num') + TD('plays', 'Plays', 'num') + TD('school', 'My School', 'num') + TD('coins', '🪙 Coins', 'num') + TD('app', 'App version') + TD('last', 'Last seen', 'num hide-sm') + '</tr></thead><tbody>' +
+      (who.length ? '<div style="overflow:auto"><table><thead><tr>' + TD('name', 'Player') + TD('country', 'Country') + TD('time', 'Time in app', 'num') + TD('play', 'Doing activities', 'num') + TD('plays', 'Plays', 'num') + TD('school', 'My School', 'num') + TD('coins', '🪙 Coins', 'num') + TD('app', 'App version') + TD('last', 'Last seen', 'num hide-sm') + '</tr></thead><tbody>' +
         who.slice(0, S.dShow).map((r) => '<tr class="row" data-key="' + esc(r.p.key) + '"><td><div class="nm">' + avatar(r.p) + '<div style="min-width:0"><b>' + esc(r.p.name) + '</b><div class="key">' + (r.p.guest ? 'Guest' : 'Google') + '</div></div></div></td>' +
-          '<td class="hide-sm">' + flag(r.p.cc) + '</td><td class="num"><b>' + fmtDur(r.secs) + '</b></td><td class="num" title="' + esc(secLine(r.secT, r.secs, r.play)) + '">' + fmtDur(r.play) + '</td><td class="num">' + r.plays + '</td><td class="num">' + r.school + '</td><td class="num">' + (r.p.coins == null ? '—' : fmtNum(r.p.coins)) + '</td>' +
+          '<td' + (r.p.cc ? ' title="' + esc(ccName(r.p.cc)) + '"' : '') + '>' + flag(r.p.cc) + '</td><td class="num"><b>' + fmtDur(r.secs) + '</b></td><td class="num" title="' + esc(secLine(r.secT, r.secs, r.play)) + '">' + fmtDur(r.play) + '</td><td class="num">' + r.plays + '</td><td class="num">' + r.school + '</td><td class="num">' + (r.p.coins == null ? '—' : fmtNum(r.p.coins)) + '</td>' +
           '<td>' + esc(r.p.app ? appKey(r.p) : '—') + '</td><td class="num hide-sm">' + ago(r.last) + '</td></tr>').join('') + '</tbody></table></div>' +
         (who.length > S.dShow ? '<button id="dMoreP" style="margin-top:8px">Show ' + Math.min(100, who.length - S.dShow) + ' more (' + (who.length - S.dShow) + ' left)</button>' : '')
         : '<p class="muted">No one played ' + esc(rangeTxt) + ' yet.</p>') + '</div>';
@@ -1711,12 +1711,12 @@
       '<button id="coinsel"' + (S.sel.size ? '' : ' disabled') + '>🪙 Coins (' + S.sel.size + ')</button>' +
       '<button class="danger" id="delsel"' + (S.sel.size ? '' : ' disabled') + '>🗑 Delete (' + S.sel.size + ')</button></div>';
     h += '<p style="margin:4px 0 10px"><b>' + fmtNum(list.length) + ' player' + (list.length === 1 ? '' : 's') + '</b> <span class="muted">· ' + (q0 ? 'found in all players · numbers: ' : '') + esc(dayName) + ' · ' + fmtDur(sum((r) => r.secs)) + ' in the app, ' + fmtDur(sum((r) => r.play)) + ' doing activities · ' + fmtNum(sum((r) => r.games)) + ' games, ' + fmtNum(sum((r) => r.quizzes)) + ' quizzes and ' + fmtNum(sum((r) => r.school)) + ' My School finished · friends games: ' + fmtNum(sum((r) => r.won)) + ' won, ' + fmtNum(sum((r) => r.lost)) + ' lost</span></p>';
-    const N = 12 + (S.pick ? 1 : 0) + (S.cols ? 3 : 0);
+    const N = 13 + (S.pick ? 1 : 0) + (S.cols ? 2 : 0);
     if (!list.length) h += '<div class="card empty">' + (q0 ? 'No player has this name or ID.' : S.day === '0' ? 'Nobody has played today yet.' : 'No players match.') + '</div>';
     else {
       const allSel = list.every((p) => S.sel.has(p.key)), T = (key, label, cls, title) => sortTh(key, label, cls, S.sort, S.dir || 1, 'sort', title);
       h += '<div style="overflow-x:auto"><table class="pl"><thead><tr>' + (S.pick ? '<th style="width:34px"><input type="checkbox" id="selall"' + (allSel ? ' checked' : '') + ' aria-label="Select all shown"></th>' : '') +
-        T('name', 'Name') + T('points', 'Points', 'num', 'Points for the games finished in these dates, the same as in the app: game 5, friends 8, quiz 10, Olympiad 20') +
+        T('name', 'Name') + T('country', 'Country', '', 'Country found on the player\'s phone or computer (SIM, network or time zone)') + T('points', 'Points', 'num', 'Points for the games finished in these dates, the same as in the app: game 5, friends 8, quiz 10, Olympiad 20') +
         T('time', 'Time in app', 'num', 'Time the app was open and being used in these dates, everything counted: activities, home and menus. Not counted: app in the background, screen off, or left open with no touch for 5 minutes (from 23 Dec 2026)') +
         T('play', 'Doing activities', 'num', 'Part of Time in app spent doing something: quiz, games, friends games, Olympiad, My School, activities, stories, Fun corner. Not counted: home page, menus, leaderboard, settings. Point at a number to see each section. (My School, activities, stories and Fun corner from 24 Dec 2026)') +
         T('games', 'Games', 'num', 'Games finished in these dates: single-player and friends games') +
@@ -1725,7 +1725,7 @@
         T('won', 'Won', 'num', 'Friends games won in these dates. Single-player games and quizzes save a score, not a win or a loss') +
         T('lost', 'Lost', 'num', 'Friends games lost in these dates. Ties are in neither column') +
         T('coins', 'Coins', 'num', 'Coins now') + T('last', 'Last active', 'num') + T('app', 'App version', '', 'App version (and device) of the last visit') +
-        (S.cols ? T('type', 'Type') + T('country', 'Country') + T('nopen', '🔔 Opened/Sent', 'num') : '') + '</tr></thead><tbody>';
+        (S.cols ? T('type', 'Type') + T('nopen', '🔔 Opened/Sent', 'num') : '') + '</tr></thead><tbody>';
       let prev = null;
       list.slice(0, 500).forEach((p) => {
         const inFam = S.fam && FAMS.has(p.fam);
@@ -1738,11 +1738,12 @@
       const r = rStats(p), c = S.cols ? pushCounts(p) : null;
       return '<tr class="row" data-key="' + esc(p.key) + '">' + (S.pick ? '<td><input type="checkbox" class="sel" data-key="' + esc(p.key) + '"' + (S.sel.has(p.key) ? ' checked' : '') + ' aria-label="Select"></td>' : '') +
         '<td><div class="nm">' + avatar(p) + '<div><b>' + esc(p.name) + '</b>' + (q0 || S.cols ? '<div class="key">' + esc(p.key) + '</div>' : '') + '</div></div></td>' +
+        '<td style="white-space:nowrap"' + (p.cc ? ' title="' + esc(ccName(p.cc)) + '"' : '') + '>' + flag(p.cc) + (S.cols && p.cc ? ' ' + esc(ccName(p.cc)) : '') + '</td>' +
         '<td class="num">' + fmtNum(r.pts) + '</td><td class="num"><b>' + fmtDur(r.secs) + '</b></td><td class="num" title="' + esc(secLine(r.secT || {}, r.secs, r.play)) + '">' + fmtDur(r.play) + '</td><td class="num">' + r.games + '</td><td class="num">' + r.quizzes + '</td><td class="num">' + r.school + '</td>' +
         '<td class="num"' + (r.draw ? ' title="' + r.draw + ' tied"' : '') + '>' + r.won + '</td><td class="num">' + r.lost + '</td><td class="num">' + (p.coins == null ? '—' : fmtNum(p.coins)) + '</td>' +
         '<td class="num" style="white-space:nowrap" title="' + esc(fmtDate(p.last)) + '">' + ago(p.last) + '</td>' +
         '<td style="white-space:nowrap"' + (p.dev ? ' title="' + esc(p.dev) + '"' : '') + '>' + esc(p.app ? appKey(p) : '—') + (S.cols && p.dev ? '<div class="key">' + esc(p.dev) + '</div>' : '') + '</td>' +
-        (S.cols ? '<td><span class="tag ' + (p.guest ? 'u">Guest' : 'g">Google') + '</span></td><td>' + flag(p.cc) + ' ' + esc(p.cc ? ccName(p.cc) : '') + '</td><td class="num">' + c.opened + ' / ' + c.sent + '</td>' : '') + '</tr>';
+        (S.cols ? '<td><span class="tag ' + (p.guest ? 'u">Guest' : 'g">Google') + '</span></td><td class="num">' + c.opened + ' / ' + c.sent + '</td>' : '') + '</tr>';
     }
     $app.innerHTML = tabsHtml() + h; bindTabs();
     const on = (id, ev, fn) => { const e = document.getElementById(id); if (e) e[ev] = fn; };

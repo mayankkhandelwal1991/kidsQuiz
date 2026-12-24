@@ -37,20 +37,24 @@
     ],
     1: [
       { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Joyful Mathematics · 13 chapters', f: 'data/c1-maths.js?v=69e2910a' },
-      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Mridang · 4 units + grammar', f: 'data/c1-english.js?v=c8e81d70' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Mridang · 4 units', f: 'data/c1-english.js?v=bbd25a89' },
+      { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Naming, action and describing words · sentences', f: 'data/c1-grammar.js?v=604d9eac' },
       { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'General syllabus · CBSE Class 1 topics', f: 'data/c1-evs.js?v=0773386c' },
       { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'General syllabus · Class 1 science topics', f: 'data/c1-science.js?v=e664c746' },
       { id: 'social', t: 'Social Studies', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'General syllabus · family, places, work, our country', f: 'data/c1-social.js?v=7a598ce8' },
-      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT सारंगी · 5 इकाइयाँ + वर्ण और व्याकरण', lang: 'hi-IN', f: 'data/c1-hindi.js?v=337b753d' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT सारंगी · 5 इकाइयाँ', lang: 'hi-IN', f: 'data/c1-hindi.js?v=610818d2' },
+      { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'वर्णमाला, मात्राएँ, शब्द और गिनती', lang: 'hi-IN', f: 'data/c1-vyakaran.js?v=3b89f42c' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer basics', f: 'data/c1-computer.js?v=c58def84' }
     ],
     2: [
       { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Joyful Mathematics · 11 chapters', f: 'data/c2-maths.js?v=9f27be5c' },
-      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Mridang · 5 units + grammar', f: 'data/c2-english.js?v=9c4657b6' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Mridang · 5 units', f: 'data/c2-english.js?v=7919547c' },
+      { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Nouns to tenses · punctuation · writing', f: 'data/c2-grammar.js?v=a9d45876' },
       { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'General syllabus · CBSE Class 2 topics', f: 'data/c2-evs.js?v=c0a9471b' },
       { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'General syllabus · Class 2 science topics', f: 'data/c2-science.js?v=515a26a2' },
       { id: 'social', t: 'Social Studies', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'General syllabus · places, maps, India and long ago', f: 'data/c2-social.js?v=8c2009db' },
-      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT सारंगी · 5 इकाइयाँ + व्याकरण', lang: 'hi-IN', f: 'data/c2-hindi.js?v=aa77f1cb' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT सारंगी · 5 इकाइयाँ', lang: 'hi-IN', f: 'data/c2-hindi.js?v=90c82a69' },
+      { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'संज्ञा, लिंग, वचन, शब्द और वाक्य', lang: 'hi-IN', f: 'data/c2-vyakaran.js?v=b7b3ee4c' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer basics', f: 'data/c2-computer.js?v=201045a0' }
     ],
     3: [
@@ -66,28 +70,34 @@
     ],
     4: [
       { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Maths Mela · 14 chapters', f: 'data/c4-maths.js?v=4e9163b5' },
-      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Santoor · 4 units + grammar', f: 'data/c4-english.js?v=82e1edd5' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Santoor · 4 units', f: 'data/c4-english.js?v=414991f3' },
+      { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Parts of speech · sentences · writing', f: 'data/c4-grammar.js?v=1b921fb0' },
       { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'NCERT Our Wondrous World · 10 chapters', f: 'data/c4-evs.js?v=d8652ec1' },
       { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'General syllabus · Class 4 science topics', f: 'data/c4-science.js?v=4ce9a3fc' },
       { id: 'social', t: 'Social Studies', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'General syllabus · India, its people and government', f: 'data/c4-social.js?v=da2b86e3' },
-      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT वीणा · 13 पाठ + व्याकरण', lang: 'hi-IN', f: 'data/c4-hindi.js?v=5b1170f6' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT वीणा · 13 पाठ', lang: 'hi-IN', f: 'data/c4-hindi.js?v=7304239d' },
+      { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'संज्ञा से काल तक · शब्द-भंडार · लेखन', lang: 'hi-IN', f: 'data/c4-vyakaran.js?v=05bf7bb4' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer skills', f: 'data/c4-computer.js?v=17ca3f13' }
     ],
     5: [
       { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Maths Mela · 15 chapters', f: 'data/c5-maths.js?v=890246c2' },
-      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Santoor · 5 units + grammar', f: 'data/c5-english.js?v=d1a416c5' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Santoor · 5 units', f: 'data/c5-english.js?v=2d22a204' },
+      { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Parts of speech · voice and speech · writing', f: 'data/c5-grammar.js?v=29b110ad' },
       { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'NCERT Our Wondrous World · 10 chapters', f: 'data/c5-evs.js?v=af30c018' },
       { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'General syllabus · Class 5 science topics', f: 'data/c5-science.js?v=6502d381' },
       { id: 'social', t: 'Social Studies', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'General syllabus · the world, history and government', f: 'data/c5-social.js?v=485733f4' },
-      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT वीणा · 12 पाठ + व्याकरण', lang: 'hi-IN', f: 'data/c5-hindi.js?v=abc00ff9' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT वीणा · 12 पाठ', lang: 'hi-IN', f: 'data/c5-hindi.js?v=8f6964ae' },
+      { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'संज्ञा से समास तक · शब्द-भंडार · लेखन', lang: 'hi-IN', f: 'data/c5-vyakaran.js?v=0aeff3cd' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer skills', f: 'data/c5-computer.js?v=a1d3952d' }
     ],
     6: [
       { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Ganita Prakash topics', f: 'data/c6-maths.js?v=3eb0097f' },
       { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'NCERT Curiosity topics', f: 'data/c6-science.js?v=04162edc' },
       { id: 'social', t: 'Social Science', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'NCERT Exploring Society: India and Beyond topics', f: 'data/c6-social.js?v=35491ca7' },
-      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'Grammar and writing · Poorvi themes', f: 'data/c6-english.js?v=b4574044' },
-      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'मल्हार के पाठ · व्याकरण और लेखन', lang: 'hi-IN', f: 'data/c6-hindi.js?v=b1d7a33b' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Poorvi · 5 units', f: 'data/c6-english.js?v=1f0f1c09' },
+      { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Nouns to reported speech · word power · writing', f: 'data/c6-grammar.js?v=507f7f28' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT मल्हार के पाठ', lang: 'hi-IN', f: 'data/c6-hindi.js?v=8eeeac28' },
+      { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'वर्ण से कारक तक · संधि, समास · लेखन', lang: 'hi-IN', f: 'data/c6-vyakaran.js?v=8f037cbe' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer skills', f: 'data/c6-computer.js?v=c3fd3a24' }
     ]
 ,
@@ -95,8 +105,10 @@
       { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Ganita Prakash topics (Parts 1 and 2)', f: 'data/c7-maths.js?v=967ea603' },
       { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'NCERT Curiosity topics', f: 'data/c7-science.js?v=310e2ac8' },
       { id: 'social', t: 'Social Science', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'NCERT Exploring Society: India and Beyond topics (Parts 1 and 2)', f: 'data/c7-social.js?v=942a3a06' },
-      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'Grammar and writing · Poorvi themes', f: 'data/c7-english.js?v=868c6612' },
-      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'मल्हार के पाठ · व्याकरण और लेखन', lang: 'hi-IN', f: 'data/c7-hindi.js?v=ec1cb619' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Poorvi · 5 units', f: 'data/c7-english.js?v=20bb61ac' },
+      { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Sentences to punctuation · word power · writing', f: 'data/c7-grammar.js?v=b85a0503' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT मल्हार के पाठ', lang: 'hi-IN', f: 'data/c7-hindi.js?v=aea92611' },
+      { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'संज्ञा से अव्यय तक · संधि, समास · लेखन', lang: 'hi-IN', f: 'data/c7-vyakaran.js?v=da2daff2' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer skills', f: 'data/c7-computer.js?v=602444a0' }
     ]
 ,
@@ -104,27 +116,49 @@
       { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Ganita Prakash topics (Parts 1 and 2)', f: 'data/c8-maths.js?v=229cd62a' },
       { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'NCERT Curiosity topics', f: 'data/c8-science.js?v=3cbee892' },
       { id: 'social', t: 'Social Science', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'NCERT Exploring Society: India and Beyond topics (Parts 1 and 2)', f: 'data/c8-social.js?v=79645afc' },
-      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'Grammar and writing · Poorvi themes', f: 'data/c8-english.js?v=aa9da76f' },
-      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'मल्हार के पाठ · व्याकरण और लेखन', lang: 'hi-IN', f: 'data/c8-hindi.js?v=d5ee0575' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Poorvi · 5 units', f: 'data/c8-english.js?v=ad90261d' },
+      { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Clauses to figures of speech · word power · writing', f: 'data/c8-grammar.js?v=e3664894' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT मल्हार के पाठ', lang: 'hi-IN', f: 'data/c8-hindi.js?v=d8f00ef4' },
+      { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'संधि, समास, वाच्य, अलंकार · लेखन', lang: 'hi-IN', f: 'data/c8-vyakaran.js?v=7d77a62f' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer skills', f: 'data/c8-computer.js?v=39d674ba' }
     ],
     9: [
-      { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Ganita Manjari topics (Parts 1 and 2)', f: 'data/c9-maths.js' },
-      { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'NCERT Exploration topics', f: 'data/c9-science.js' },
-      { id: 'social', t: 'Social Science', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'NCERT Understanding Society: India and Beyond topics (Parts 1 and 2)', f: 'data/c9-social.js' },
-      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'Grammar and writing · Kaveri themes', f: 'data/c9-english.js' },
-      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'गंगा के पाठ · व्याकरण और लेखन', lang: 'hi-IN', f: 'data/c9-hindi.js' },
-      { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · IT, Python and AI', f: 'data/c9-computer.js' }
+      { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Ganita Manjari topics (Parts 1 and 2)', f: 'data/c9-maths.js?v=d277e16d' },
+      { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'NCERT Exploration topics', f: 'data/c9-science.js?v=46f37549' },
+      { id: 'social', t: 'Social Science', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'NCERT Understanding Society: India and Beyond topics (Parts 1 and 2)', f: 'data/c9-social.js?v=0fb1b0b0' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Kaveri · units 1–8', f: 'data/c9-english.js?v=44de934e' },
+      { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Tenses to clauses · editing · vocabulary · writing', f: 'data/c9-grammar.js?v=ff32d484' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT गंगा · 12 पाठ + साथ-साथ पढ़ें', lang: 'hi-IN', f: 'data/c9-hindi.js?v=48846593' },
+      { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'मानक हिंदी व्याकरण एवं रचना (IX) · अपठित, व्याकरण, लेखन', lang: 'hi-IN', f: 'data/c9-vyakaran.js?v=13496173' },
+      { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · IT, Python and AI', f: 'data/c9-computer.js?v=4373793b' }
     ],
     10: [
-      { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Mathematics topics', f: 'data/c10-maths.js' },
-      { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'NCERT Science topics', f: 'data/c10-science.js' },
-      { id: 'social', t: 'Social Science', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'NCERT History, Geography, Political Science and Economics topics', f: 'data/c10-social.js' },
-      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'First Flight · Footprints without Feet · grammar', f: 'data/c10-english.js' },
-      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'क्षितिज · कृतिका · व्याकरण और लेखन', lang: 'hi-IN', f: 'data/c10-hindi.js' },
-      { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · IT, Python and AI', f: 'data/c10-computer.js' }
+      { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Mathematics topics', f: 'data/c10-maths.js?v=242aeab5' },
+      { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'NCERT Science topics', f: 'data/c10-science.js?v=4761cf7a' },
+      { id: 'social', t: 'Social Science', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'NCERT History, Geography, Political Science and Economics topics', f: 'data/c10-social.js?v=e74d5a2e' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'First Flight · Footprints without Feet · grammar', f: 'data/c10-english.js?v=91dbb8f1' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT क्षितिज · कृतिका', lang: 'hi-IN', f: 'data/c10-hindi.js?v=521fb5f9' },
+      { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'मानक हिंदी व्याकरण एवं रचना (X) · अपठित, व्याकरण, लेखन', lang: 'hi-IN', f: 'data/c10-vyakaran.js?v=79cd2b87' },
+      { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · IT, Python and AI', f: 'data/c10-computer.js?v=7324ad01' }
     ]
   };
+  /* 24 Dec 2026: Hindi grammar (हिंदी व्याकरण) and English Grammar became their own subjects, so some chapters moved.
+     Stars already earned there are moved to the new place once (per child: kq_ keys are swapped by profiles.js). */
+  var MOVED = {"1/hindi/6":"1/vyakaran/1","1/hindi/7":"1/vyakaran/2","1/hindi/8":"1/vyakaran/3","1/hindi/9":"1/vyakaran/4","1/hindi/10":"1/vyakaran/5","1/hindi/11":"1/vyakaran/6","1/hindi/12":"1/vyakaran/7","1/hindi/13":"1/vyakaran/8","1/english/5":"1/grammar/1","1/english/6":"1/grammar/2","1/english/7":"1/grammar/3","1/english/8":"1/grammar/4","1/english/9":"1/grammar/5","1/english/10":"1/grammar/6","2/hindi/6":"2/vyakaran/1","2/hindi/7":"2/vyakaran/2","2/hindi/8":"2/vyakaran/3","2/hindi/9":"2/vyakaran/4","2/hindi/10":"2/vyakaran/5","2/hindi/11":"2/vyakaran/6","2/hindi/12":"2/vyakaran/7","2/english/6":"2/grammar/1","2/english/7":"2/grammar/2","2/english/8":"2/grammar/3","2/english/9":"2/grammar/4","2/english/10":"2/grammar/5","2/english/11":"2/grammar/6","4/hindi/7":"4/vyakaran/1","4/hindi/8":"4/vyakaran/2","4/hindi/9":"4/vyakaran/3","4/hindi/10":"4/vyakaran/4","4/hindi/11":"4/vyakaran/5","4/hindi/12":"4/vyakaran/6","4/hindi/13":"4/vyakaran/7","4/hindi/14":"4/vyakaran/8","4/english/5":"4/grammar/1","4/english/6":"4/grammar/2","4/english/7":"4/grammar/3","4/english/8":"4/grammar/4","4/english/9":"4/grammar/5","4/english/10":"4/grammar/6","4/english/11":"4/grammar/7","5/hindi/7":"5/vyakaran/1","5/hindi/8":"5/vyakaran/2","5/hindi/9":"5/vyakaran/3","5/hindi/10":"5/vyakaran/4","5/hindi/11":"5/vyakaran/5","5/hindi/12":"5/vyakaran/6","5/hindi/13":"5/vyakaran/7","5/english/6":"5/grammar/1","5/english/7":"5/grammar/2","5/english/8":"5/grammar/3","5/english/9":"5/grammar/4","5/english/10":"5/grammar/5","5/english/11":"5/grammar/6","5/english/12":"5/grammar/7","6/hindi/6":"6/vyakaran/1","6/hindi/7":"6/vyakaran/2","6/hindi/8":"6/vyakaran/3","6/hindi/9":"6/vyakaran/4","6/hindi/10":"6/vyakaran/5","6/hindi/11":"6/vyakaran/6","6/hindi/12":"6/vyakaran/7","6/hindi/13":"6/vyakaran/8","6/hindi/14":"6/vyakaran/9","6/hindi/15":"6/vyakaran/10","6/hindi/16":"6/vyakaran/11","6/hindi/17":"6/vyakaran/12","6/hindi/18":"6/vyakaran/13","6/english/6":"6/grammar/1","6/english/7":"6/grammar/2","6/english/8":"6/grammar/3","6/english/9":"6/grammar/4","6/english/10":"6/grammar/5","6/english/11":"6/grammar/6","6/english/12":"6/grammar/7","6/english/13":"6/grammar/8","6/english/14":"6/grammar/9","6/english/15":"6/grammar/10","6/english/16":"6/grammar/11","6/english/17":"6/grammar/12","7/hindi/5":"7/vyakaran/1","7/hindi/6":"7/vyakaran/2","7/hindi/7":"7/vyakaran/3","7/hindi/8":"7/vyakaran/4","7/hindi/9":"7/vyakaran/5","7/hindi/10":"7/vyakaran/6","7/hindi/11":"7/vyakaran/7","7/hindi/12":"7/vyakaran/8","7/hindi/13":"7/vyakaran/9","7/hindi/14":"7/vyakaran/10","7/hindi/15":"7/vyakaran/11","7/english/6":"7/grammar/1","7/english/7":"7/grammar/2","7/english/8":"7/grammar/3","7/english/9":"7/grammar/4","7/english/10":"7/grammar/5","7/english/11":"7/grammar/6","7/english/12":"7/grammar/7","7/english/13":"7/grammar/8","7/english/14":"7/grammar/9","7/english/15":"7/grammar/10","7/english/16":"7/grammar/11","8/hindi/5":"8/vyakaran/1","8/hindi/6":"8/vyakaran/2","8/hindi/7":"8/vyakaran/3","8/hindi/8":"8/vyakaran/4","8/hindi/9":"8/vyakaran/5","8/hindi/10":"8/vyakaran/6","8/hindi/11":"8/vyakaran/7","8/hindi/12":"8/vyakaran/8","8/hindi/13":"8/vyakaran/9","8/hindi/14":"8/vyakaran/10","8/hindi/15":"8/vyakaran/11","8/english/6":"8/grammar/1","8/english/7":"8/grammar/2","8/english/8":"8/grammar/3","8/english/9":"8/grammar/4","8/english/10":"8/grammar/5","8/english/11":"8/grammar/6","8/english/12":"8/grammar/7","8/english/13":"8/grammar/8","8/english/14":"8/grammar/9","8/english/15":"8/grammar/10","8/english/16":"8/grammar/11","9/english/5":"9/grammar/1","9/english/6":"9/grammar/2","9/english/7":"9/grammar/3","9/english/8":"9/grammar/4","9/english/9":"9/grammar/5","9/english/10":"9/grammar/6","9/english/11":"9/grammar/7","9/english/12":"9/grammar/8","9/english/14":"9/grammar/9","9/english/15":"9/grammar/10","9/hindi/5":"9/vyakaran/14","9/hindi/7":"9/vyakaran/15","9/hindi/10":"9/vyakaran/16","9/hindi/11":"9/vyakaran/17","9/hindi/12":"9/vyakaran/18","10/hindi/11":"10/vyakaran/15","10/hindi/12":"10/vyakaran/16"};
+  (function () {
+    try {
+      if (localStorage.getItem('kq_sylmv') === '1') return;
+      var all = JSON.parse(localStorage.getItem('kq_syl') || '{}'), ch = 0;
+      Object.keys(all).forEach(function (k) {
+        var p = k.split('/'), to = MOVED[p.slice(0, 3).join('/')];
+        if (to) { var nk = to + (p.length > 3 ? '/' + p.slice(3).join('/') : ''); if (!(all[nk] >= all[k])) all[nk] = all[k]; }
+        // the old key now points at a different chapter (Class 9 Hindi was rebuilt lesson by lesson): drop it
+        if (to || k.indexOf('9/hindi/') === 0) { delete all[k]; ch = 1; }
+      });
+      if (ch) localStorage.setItem('kq_syl', JSON.stringify(all));
+      localStorage.setItem('kq_sylmv', '1');
+    } catch (e) {}
+  })();
   var books = {};
   function key(c, s) { return c + '/' + s; }
   function subjects(c) { return SUBJECTS[c] || []; }

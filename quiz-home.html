@@ -411,9 +411,12 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
         <button type="button" class="hm-tile t-fest" id="hmFestT" style="display:none" onclick="hmOpenFest()">
           <span class="hm-art stk-wig"><img id="hmFestI" src="images/emoji/2744.svg" alt=""></span><span class="hm-tt" id="hmFestN">Festival</span>
         </button>
-        <!-- Class 1 and above only (renderOlyTile): there are no Olympiad papers for LKG / UKG -->
+        <!-- Every class: LKG / UKG open the Olympiad class list (papers start at Class 1) -->
         <button type="button" class="hm-tile t-olym" id="hmOly" onclick="location.href='Olympiad/index.html'" style="--c:#5B6CFF">
           <span class="hm-art stk-wig"><img src="images/emoji/1f3c5.svg" alt=""></span><span class="hm-tt">Olympiad</span>
+        </button>
+        <button type="button" class="hm-tile t-mlab" id="hmMlab" onclick="location.href='activities/maths.html'" style="--c:#38B6FF">
+          <span class="hm-art stk-wig"><img src="images/emoji/1f9ee.svg" alt=""></span><span class="hm-tt">Maths Lab</span>
         </button>
         <button type="button" class="hm-tile t-games" onclick="skGames()" style="--c:#FF5D73">
           <span class="hm-art stk-wig"><img src="images/emoji/1f3ae.svg" alt=""></span><span class="hm-tt">Games</span>
@@ -571,7 +574,7 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
 <script src="explore.js?v=6a1f669d" charset="utf-8"></script>
 <script src="fun.js?v=b5aabe7c" charset="utf-8"></script>
 <script src="daily-goal.js?v=e447939f" charset="utf-8"></script>
-<script src="app-tour.js?v=09ae4e4c" charset="utf-8"></script>
+<script src="app-tour.js?v=3be78897" charset="utf-8"></script>
 <script src="skills.js?v=389b8c93" charset="utf-8"></script>
 <script src="parent-report.js?v=2c477626" charset="utf-8"></script>
 <script src="referral.js?v=f995c2ca" charset="utf-8"></script>
@@ -1089,11 +1092,11 @@ function renderSylTile() {
     : l === 5 ? 'Cubes, √ roots, HCF/LCM, % · 97 × 94 tricks' : 'Tables, squares, √ roots, speed tricks · for your class';
 }
 document.addEventListener('DOMContentLoaded', renderSylTile);
-/* 🏅 Olympiad card: hidden for LKG / UKG, the same rule as in My School (skSchool) */
+/* 🏅 Olympiad card: shown for every class, the same as in My School (skSchool) */
 function renderOlyTile() {
   const t = document.getElementById('hmOly'); if (!t) return;
   let l = null; try { l = parseInt(localStorage.getItem('kq_last_class'), 10); } catch (e) {}
-  t.style.display = l === 0 || l === -1 ? 'none' : '';
+  t.style.display = '';   // shown for every class (LKG / UKG pick a class inside)
   hmGridOdd();
 }
 document.addEventListener('DOMContentLoaded', renderOlyTile);
@@ -1822,7 +1825,7 @@ function skSchool() {
   const items = [];
   if (typeof SYL_CLASSES !== 'undefined' && SYL_CLASSES.indexOf(l) >= 0) items.push({ t: 'My school books', s: 'Every chapter', ic: SK_E('1f4da'), c: '#FFB020', go: 'syllabus/index.html' });
   items.push({ t: 'Maths Lab', s: 'Tables & tricks', ic: SK_E('1f9ee'), c: '#38B6FF', go: 'activities/maths.html' });
-  if (l !== 0 && l !== -1) items.push({ t: 'Olympiad', s: 'Test papers', ic: SK_E('1f3c5'), c: '#3DD47C', go: 'Olympiad/index.html' });
+  items.push({ t: 'Olympiad', s: 'Test papers', ic: SK_E('1f3c5'), c: '#3DD47C', go: 'Olympiad/index.html' });
   Sticker.sheet({ title: 'My School', items, rows: [{ t: 'Join my teacher’s class', ic: SK_E('1f3eb'), fn: () => KQClass.openJoin(renderTeacherTasks) }] });
 }
 function skFun() {

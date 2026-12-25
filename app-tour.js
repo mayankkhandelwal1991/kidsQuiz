@@ -28,6 +28,7 @@
     { sel: '#kqD10 .kqd-fr', ic: '2694', t: 'Challenge a friend', s: 'After a quiz or game, challenge a friend to beat your score. Or play a friend online right now!' },
     { sel: '.hm-tile.t-quiz', ic: '1f3af', t: 'Quiz', s: 'Questions for your class in 20 subjects. Wrong answers go to Fix my mistakes, so you can try again.' },
     { sel: '.hm-tile.t-olym', ic: '1f3c5', t: 'Olympiad', s: 'Olympiad practice papers for your class. Finish a paper and see your marks.' },
+    { sel: '.hm-tile.t-mlab', ic: '1f9ee', t: 'Maths Lab', s: 'Tables, squares and quick maths tricks for your class: learn, then practise.' },
     { sel: '.hm-tile.t-games', ic: '1f3ae', t: 'Games', s: 'Maths games, brain puzzles, word games and skills. Learn while you play!' },
     { sel: '.hm-tile.t-story', ic: '1f4d6', t: 'Stories & Rhymes', s: 'Picture stories that are read out loud, and rhymes to sing along.' },
     { sel: '.hm-tile.t-school', ic: '1f392', t: 'My School', s: 'Your school books, the Maths Lab and Olympiad practice papers for your class.' },

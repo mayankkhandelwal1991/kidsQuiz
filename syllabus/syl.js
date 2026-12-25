@@ -126,7 +126,7 @@
       { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Ganita Manjari topics (Parts 1 and 2)', f: 'data/c9-maths.js?v=d277e16d' },
       { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'NCERT Exploration topics', f: 'data/c9-science.js?v=46f37549' },
       { id: 'social', t: 'Social Science', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'NCERT Understanding Society: India and Beyond topics (Parts 1 and 2)', f: 'data/c9-social.js?v=0fb1b0b0' },
-      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Kaveri · units 1–8', f: 'data/c9-english.js?v=44de934e' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Kaveri · 8 units, 16 lessons', f: 'data/c9-english.js?v=c486c19c' },
       { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Tenses to clauses · editing · vocabulary · writing', f: 'data/c9-grammar.js?v=ff32d484' },
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT गंगा · 12 पाठ + साथ-साथ पढ़ें', lang: 'hi-IN', f: 'data/c9-hindi.js?v=48846593' },
       { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'मानक हिंदी व्याकरण एवं रचना (IX) · अपठित, व्याकरण, लेखन', lang: 'hi-IN', f: 'data/c9-vyakaran.js?v=13496173' },
@@ -147,16 +147,26 @@
   var MOVED = {"1/hindi/6":"1/vyakaran/1","1/hindi/7":"1/vyakaran/2","1/hindi/8":"1/vyakaran/3","1/hindi/9":"1/vyakaran/4","1/hindi/10":"1/vyakaran/5","1/hindi/11":"1/vyakaran/6","1/hindi/12":"1/vyakaran/7","1/hindi/13":"1/vyakaran/8","1/english/5":"1/grammar/1","1/english/6":"1/grammar/2","1/english/7":"1/grammar/3","1/english/8":"1/grammar/4","1/english/9":"1/grammar/5","1/english/10":"1/grammar/6","2/hindi/6":"2/vyakaran/1","2/hindi/7":"2/vyakaran/2","2/hindi/8":"2/vyakaran/3","2/hindi/9":"2/vyakaran/4","2/hindi/10":"2/vyakaran/5","2/hindi/11":"2/vyakaran/6","2/hindi/12":"2/vyakaran/7","2/english/6":"2/grammar/1","2/english/7":"2/grammar/2","2/english/8":"2/grammar/3","2/english/9":"2/grammar/4","2/english/10":"2/grammar/5","2/english/11":"2/grammar/6","4/hindi/7":"4/vyakaran/1","4/hindi/8":"4/vyakaran/2","4/hindi/9":"4/vyakaran/3","4/hindi/10":"4/vyakaran/4","4/hindi/11":"4/vyakaran/5","4/hindi/12":"4/vyakaran/6","4/hindi/13":"4/vyakaran/7","4/hindi/14":"4/vyakaran/8","4/english/5":"4/grammar/1","4/english/6":"4/grammar/2","4/english/7":"4/grammar/3","4/english/8":"4/grammar/4","4/english/9":"4/grammar/5","4/english/10":"4/grammar/6","4/english/11":"4/grammar/7","5/hindi/7":"5/vyakaran/1","5/hindi/8":"5/vyakaran/2","5/hindi/9":"5/vyakaran/3","5/hindi/10":"5/vyakaran/4","5/hindi/11":"5/vyakaran/5","5/hindi/12":"5/vyakaran/6","5/hindi/13":"5/vyakaran/7","5/english/6":"5/grammar/1","5/english/7":"5/grammar/2","5/english/8":"5/grammar/3","5/english/9":"5/grammar/4","5/english/10":"5/grammar/5","5/english/11":"5/grammar/6","5/english/12":"5/grammar/7","6/hindi/6":"6/vyakaran/1","6/hindi/7":"6/vyakaran/2","6/hindi/8":"6/vyakaran/3","6/hindi/9":"6/vyakaran/4","6/hindi/10":"6/vyakaran/5","6/hindi/11":"6/vyakaran/6","6/hindi/12":"6/vyakaran/7","6/hindi/13":"6/vyakaran/8","6/hindi/14":"6/vyakaran/9","6/hindi/15":"6/vyakaran/10","6/hindi/16":"6/vyakaran/11","6/hindi/17":"6/vyakaran/12","6/hindi/18":"6/vyakaran/13","6/english/6":"6/grammar/1","6/english/7":"6/grammar/2","6/english/8":"6/grammar/3","6/english/9":"6/grammar/4","6/english/10":"6/grammar/5","6/english/11":"6/grammar/6","6/english/12":"6/grammar/7","6/english/13":"6/grammar/8","6/english/14":"6/grammar/9","6/english/15":"6/grammar/10","6/english/16":"6/grammar/11","6/english/17":"6/grammar/12","7/hindi/5":"7/vyakaran/1","7/hindi/6":"7/vyakaran/2","7/hindi/7":"7/vyakaran/3","7/hindi/8":"7/vyakaran/4","7/hindi/9":"7/vyakaran/5","7/hindi/10":"7/vyakaran/6","7/hindi/11":"7/vyakaran/7","7/hindi/12":"7/vyakaran/8","7/hindi/13":"7/vyakaran/9","7/hindi/14":"7/vyakaran/10","7/hindi/15":"7/vyakaran/11","7/english/6":"7/grammar/1","7/english/7":"7/grammar/2","7/english/8":"7/grammar/3","7/english/9":"7/grammar/4","7/english/10":"7/grammar/5","7/english/11":"7/grammar/6","7/english/12":"7/grammar/7","7/english/13":"7/grammar/8","7/english/14":"7/grammar/9","7/english/15":"7/grammar/10","7/english/16":"7/grammar/11","8/hindi/5":"8/vyakaran/1","8/hindi/6":"8/vyakaran/2","8/hindi/7":"8/vyakaran/3","8/hindi/8":"8/vyakaran/4","8/hindi/9":"8/vyakaran/5","8/hindi/10":"8/vyakaran/6","8/hindi/11":"8/vyakaran/7","8/hindi/12":"8/vyakaran/8","8/hindi/13":"8/vyakaran/9","8/hindi/14":"8/vyakaran/10","8/hindi/15":"8/vyakaran/11","8/english/6":"8/grammar/1","8/english/7":"8/grammar/2","8/english/8":"8/grammar/3","8/english/9":"8/grammar/4","8/english/10":"8/grammar/5","8/english/11":"8/grammar/6","8/english/12":"8/grammar/7","8/english/13":"8/grammar/8","8/english/14":"8/grammar/9","8/english/15":"8/grammar/10","8/english/16":"8/grammar/11","9/english/5":"9/grammar/1","9/english/6":"9/grammar/2","9/english/7":"9/grammar/3","9/english/8":"9/grammar/4","9/english/9":"9/grammar/5","9/english/10":"9/grammar/6","9/english/11":"9/grammar/7","9/english/12":"9/grammar/8","9/english/14":"9/grammar/9","9/english/15":"9/grammar/10","9/hindi/5":"9/vyakaran/14","9/hindi/7":"9/vyakaran/15","9/hindi/10":"9/vyakaran/16","9/hindi/11":"9/vyakaran/17","9/hindi/12":"9/vyakaran/18","10/hindi/11":"10/vyakaran/15","10/hindi/12":"10/vyakaran/16"};
   (function () {
     try {
-      if (localStorage.getItem('kq_sylmv') === '1') return;
+      var v = +(localStorage.getItem('kq_sylmv') || 0);
+      if (v >= 2) return;
       var all = JSON.parse(localStorage.getItem('kq_syl') || '{}'), ch = 0;
-      Object.keys(all).forEach(function (k) {
+      // step 1 (24 Dec 2026): grammar split out of Hindi / English; Class 9 Hindi rebuilt lesson by lesson
+      if (v < 1) Object.keys(all).forEach(function (k) {
         var p = k.split('/'), to = MOVED[p.slice(0, 3).join('/')];
         if (to) { var nk = to + (p.length > 3 ? '/' + p.slice(3).join('/') : ''); if (!(all[nk] >= all[k])) all[nk] = all[k]; }
         // the old key now points at a different chapter (Class 9 Hindi was rebuilt lesson by lesson): drop it
         if (to || k.indexOf('9/hindi/') === 0) { delete all[k]; ch = 1; }
       });
+      // step 2 (25 Dec 2026): Class 9 English rebuilt lesson by lesson (Kaveri, 16 lessons);
+      // Poetic Devices 13 -> 17, the old grouped chapters 1-4 are dropped
+      Object.keys(all).forEach(function (k) {
+        var p = k.split('/');
+        if (p[0] !== '9' || p[1] !== 'english') return;
+        if (p[2] === '13') { var nk = '9/english/17' + (p.length > 3 ? '/' + p.slice(3).join('/') : ''); if (!(all[nk] >= all[k])) all[nk] = all[k]; }
+        if (['1', '2', '3', '4', '13'].indexOf(p[2]) >= 0) { delete all[k]; ch = 1; }
+      });
       if (ch) localStorage.setItem('kq_syl', JSON.stringify(all));
-      localStorage.setItem('kq_sylmv', '1');
+      localStorage.setItem('kq_sylmv', '2');
     } catch (e) {}
   })();
   var books = {};

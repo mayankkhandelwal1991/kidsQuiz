@@ -136,7 +136,7 @@
       { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Mathematics topics', f: 'data/c10-maths.js?v=242aeab5' },
       { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'NCERT Science topics', f: 'data/c10-science.js?v=4761cf7a' },
       { id: 'social', t: 'Social Science', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'NCERT History, Geography, Political Science and Economics topics', f: 'data/c10-social.js?v=e74d5a2e' },
-      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'First Flight · Footprints without Feet · grammar', f: 'data/c10-english.js?v=91dbb8f1' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT First Flight (9 lessons, 10 poems) · Footprints without Feet (9) · grammar', f: 'data/c10-english.js?v=ebbf0577' },
       { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT क्षितिज भाग 2 · कृतिका भाग 2 · 15 पाठ', lang: 'hi-IN', f: 'data/c10-hindi.js?v=ffbe6fec' },
       { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'मानक हिंदी व्याकरण एवं रचना (X) · अपठित, व्याकरण, लेखन', lang: 'hi-IN', f: 'data/c10-vyakaran.js?v=79cd2b87' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · IT, Python and AI', f: 'data/c10-computer.js?v=7324ad01' }
@@ -148,7 +148,7 @@
   (function () {
     try {
       var v = +(localStorage.getItem('kq_sylmv') || 0);
-      if (v >= 3) return;
+      if (v >= 4) return;
       var all = JSON.parse(localStorage.getItem('kq_syl') || '{}'), ch = 0;
       // step 1 (24 Dec 2026): grammar split out of Hindi / English; Class 9 Hindi rebuilt lesson by lesson
       if (v < 1) Object.keys(all).forEach(function (k) {
@@ -167,14 +167,22 @@
       });
       // step 3 (25 Dec 2026): Class 10 Hindi rebuilt lesson by lesson (क्षितिज 12 + कृतिका 3);
       // स्पर्श-संचयन 10 -> 16, the old grouped chapters 1-9 are dropped
-      Object.keys(all).forEach(function (k) {
+      if (v < 3) Object.keys(all).forEach(function (k) {
         var p = k.split('/');
         if (p[0] !== '10' || p[1] !== 'hindi') return;
         if (p[2] === '10') { var nk = '10/hindi/16' + (p.length > 3 ? '/' + p.slice(3).join('/') : ''); if (!(all[nk] >= all[k])) all[nk] = all[k]; }
         if (+p[2] >= 1 && +p[2] <= 10) { delete all[k]; ch = 1; }
       });
+      // step 4 (25 Dec 2026): Class 10 English rebuilt lesson by lesson (First Flight 19 + Footprints 9);
+      // Grammar and Writing 16 -> 29, the old grouped chapters 1-15 are dropped
+      Object.keys(all).forEach(function (k) {
+        var p = k.split('/');
+        if (p[0] !== '10' || p[1] !== 'english') return;
+        if (p[2] === '16') { var nk = '10/english/29' + (p.length > 3 ? '/' + p.slice(3).join('/') : ''); if (!(all[nk] >= all[k])) all[nk] = all[k]; }
+        if (+p[2] >= 1 && +p[2] <= 16) { delete all[k]; ch = 1; }
+      });
       if (ch) localStorage.setItem('kq_syl', JSON.stringify(all));
-      localStorage.setItem('kq_sylmv', '3');
+      localStorage.setItem('kq_sylmv', '4');
     } catch (e) {}
   })();
   var books = {};

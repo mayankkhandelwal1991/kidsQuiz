@@ -116,9 +116,9 @@
       { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Ganita Prakash topics (Parts 1 and 2)', f: 'data/c8-maths.js?v=229cd62a' },
       { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'NCERT Curiosity topics', f: 'data/c8-science.js?v=3cbee892' },
       { id: 'social', t: 'Social Science', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'NCERT Exploring Society: India and Beyond topics (Parts 1 and 2)', f: 'data/c8-social.js?v=79645afc' },
-      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Poorvi · 5 units', f: 'data/c8-english.js?v=ad90261d' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Poorvi · 15 lessons in 5 units', f: 'data/c8-english.js?v=cce48329' },
       { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Clauses to figures of speech · word power · writing', f: 'data/c8-grammar.js?v=e3664894' },
-      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT मल्हार के पाठ', lang: 'hi-IN', f: 'data/c8-hindi.js?v=d8f00ef4' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT मल्हार · 10 पाठ', lang: 'hi-IN', f: 'data/c8-hindi.js?v=7ffc296d' },
       { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'संधि, समास, वाच्य, अलंकार · लेखन', lang: 'hi-IN', f: 'data/c8-vyakaran.js?v=7d77a62f' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer skills', f: 'data/c8-computer.js?v=39d674ba' }
     ],
@@ -148,7 +148,10 @@
   (function () {
     try {
       var v = +(localStorage.getItem('kq_sylmv') || 0);
-      if (v >= 4) return;
+      // REBUILT: [step, class, subject, last old chapter] — a grouped book rebuilt lesson by lesson; its old chapter numbers now
+      // hold different lessons, so stars on chapters 1..last are dropped once (step 5 on, 25 Dec 2026)
+      var REBUILT = [[5, '8', 'english', 5], [5, '8', 'hindi', 4]], MV = 5;
+      if (v >= MV) return;
       var all = JSON.parse(localStorage.getItem('kq_syl') || '{}'), ch = 0;
       // step 1 (24 Dec 2026): grammar split out of Hindi / English; Class 9 Hindi rebuilt lesson by lesson
       if (v < 1) Object.keys(all).forEach(function (k) {
@@ -175,14 +178,22 @@
       });
       // step 4 (25 Dec 2026): Class 10 English rebuilt lesson by lesson (First Flight 19 + Footprints 9);
       // Grammar and Writing 16 -> 29, the old grouped chapters 1-15 are dropped
-      Object.keys(all).forEach(function (k) {
+      if (v < 4) Object.keys(all).forEach(function (k) {
         var p = k.split('/');
         if (p[0] !== '10' || p[1] !== 'english') return;
         if (p[2] === '16') { var nk = '10/english/29' + (p.length > 3 ? '/' + p.slice(3).join('/') : ''); if (!(all[nk] >= all[k])) all[nk] = all[k]; }
         if (+p[2] >= 1 && +p[2] <= 16) { delete all[k]; ch = 1; }
       });
+      // step 5 on: the REBUILT table
+      REBUILT.forEach(function (r) {
+        if (v >= r[0]) return;
+        Object.keys(all).forEach(function (k) {
+          var p = k.split('/');
+          if (p[0] === r[1] && p[1] === r[2] && +p[2] >= 1 && +p[2] <= r[3]) { delete all[k]; ch = 1; }
+        });
+      });
       if (ch) localStorage.setItem('kq_syl', JSON.stringify(all));
-      localStorage.setItem('kq_sylmv', '4');
+      localStorage.setItem('kq_sylmv', String(MV));
     } catch (e) {}
   })();
   var books = {};

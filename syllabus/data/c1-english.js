@@ -1,29 +1,35 @@
-/* Class 1 English — general CBSE topics (reading, poems, grammar), in our own words. Format: SYL.course in syllabus/learn.js. */
+/* Class 1 English — NCERT Mridang, all 9 lessons in 4 units, one chapter per lesson. Explanations and questions in our own words. Format: SYL.course in syllabus/learn.js. */
 SYL.course({ cls: 1, id: 'english', ch: [
  {
   "n": 1,
-  "title": "Unit 1 My Family and Me: Two Little Hands · Greetings",
-  "unit": "Mridang (lessons)",
+  "lbl": "1",
+  "unit": "Unit 1 · My Family and Me",
+  "title": "Two Little Hands",
   "c": [
    [
-    "Two Little Hands (song)",
-    "Two little **hands** go **clap, clap, clap**. Two little **legs** go **tap, tap, tap**.",
-    "👏 🦵"
+    "Hands and legs",
+    "**Two little hands** go **clap, clap, clap**. **Two little legs** go **tap, tap, tap**.",
+    "👏"
+   ],
+   [
+    "Eyes and head",
+    "**Two eyes** open wide to **look around**. **One head** goes side to side.",
+    "👀"
+   ],
+   [
+    "Ears, nose, mouth",
+    "**Two ears** to **hear**, **one nose** to **smell and breathe**, **one mouth** to **eat and talk**.",
+    "👂"
    ],
    [
     "My body",
-    "**Eyes** to see, **ears** to hear, **nose** to smell, **mouth** to eat and talk. I have a little body that belongs to me!",
-    "👀 👂 👃"
+    "Hands clap, legs walk, eyes see — **my little body belongs to me**.",
+    "🧒"
    ],
    [
-    "Greetings",
-    "When I meet someone, I say **“Namaste”**. Morning — **“Good morning”**. Afternoon — **“Good afternoon”**.",
-    "🙏 🌅"
-   ],
-   [
-    "Evening and night",
-    "Evening — **“Good evening”**. At bedtime — **“Good night”**.",
-    "🌆 🌙"
+    "Head, shoulders…",
+    "Sing and touch: **head, shoulders, knees and toes**, eyes and ears and mouth and nose!",
+    "🎵"
    ]
   ],
   "f": [
@@ -31,48 +37,56 @@ SYL.course({ cls: 1, id: 'english', ch: [
     "Two little hands go clap, clap, ____.",
     "clap",
     "tap",
-    "run",
-    "jump"
+    "jump",
+    "run"
    ],
    [
-    "I see with my ____.",
-    "eyes",
-    "ears",
+    "Two little legs go tap, tap, ____.",
+    "tap",
+    "clap",
+    "hop",
+    "sing"
+   ],
+   [
+    "One little ____ to smell and breathe.",
     "nose",
-    "hands"
+    "ear",
+    "hand",
+    "leg"
    ],
    [
-    "I hear with my ____.",
-    "ears",
-    "eyes",
-    "legs",
-    "mouth"
+    "Two little ears to hear any ____.",
+    "sound",
+    "food",
+    "colour",
+    "book"
    ],
    [
-    "At bedtime I say “Good ____”.",
-    "night",
-    "morning",
-    "afternoon",
-    "evening"
+    "One little ____ that likes to eat.",
+    "mouth",
+    "eye",
+    "knee",
+    "toe"
    ]
   ],
   "t": [
    [
-    "We smell with our nose.",
+    "We see with our eyes.",
     1
    ],
    [
-    "We say “Good morning” at night.",
+    "We hear with our nose.",
     0,
-    "At night we say “Good night”."
+    "We hear with our ears."
    ],
    [
-    "“Namaste” is a greeting.",
+    "We have two hands.",
     1
    ],
    [
-    "We have one little head.",
-    1
+    "We have three eyes.",
+    0,
+    "We have two eyes."
    ]
   ],
   "m": [
@@ -91,6 +105,10 @@ SYL.course({ cls: 1, id: 'english', ch: [
    [
     "legs",
     "walk"
+   ],
+   [
+    "hands",
+    "clap"
    ]
   ],
   "d": [
@@ -99,33 +117,19 @@ SYL.course({ cls: 1, id: 'english', ch: [
     "hit hands together"
    ],
    [
-    "greet",
-    "say hello"
+    "tap",
+    "hit lightly"
    ],
    [
     "breathe",
     "take in air"
    ],
    [
-    "belongs",
-    "is my own"
+    "wide",
+    "fully open"
    ]
   ],
   "q": [
-   [
-    "What do two little legs do in the song?",
-    "Tap, tap, tap",
-    "Clap, clap, clap",
-    "Side to side",
-    "Look around"
-   ],
-   [
-    "What do we say in the afternoon?",
-    "Good afternoon",
-    "Good night",
-    "Good morning",
-    "Goodbye only"
-   ],
    [
     "How many noses do we have?",
     "One",
@@ -134,126 +138,555 @@ SYL.course({ cls: 1, id: 'english', ch: [
     "Four"
    ],
    [
-    "What do we use to talk?",
-    "Mouth",
-    "Ears",
-    "Eyes",
-    "Hands"
+    "I walk with my ____.",
+    "legs",
+    "ears",
+    "eyes",
+    "nose"
    ],
    [
-    "How do we greet with folded hands?",
-    "Namaste",
-    "Good night",
-    "Thank you",
-    "Sorry"
+    "I look with my ____.",
+    "eyes",
+    "hands",
+    "mouth",
+    "toes"
+   ],
+   [
+    "What goes side to side in the poem?",
+    "Head",
+    "Nose",
+    "Mouth",
+    "Legs"
+   ],
+   [
+    "Which part is NOT in “head, shoulders, knees and toes”?",
+    "elbow",
+    "knees",
+    "toes",
+    "nose"
    ]
   ],
-  "s": {
-   "q": "Which lesson?",
-   "bins": [
-    "Two Little Hands",
-    "Greetings"
-   ],
-   "items": [
-    [
-     "clap, clap, clap",
-     0
-    ],
-    [
-     "tap, tap, tap",
-     0
-    ],
-    [
-     "side to side",
-     0
-    ],
-    [
-     "Namaste",
-     1
-    ],
-    [
-     "Good evening",
-     1
-    ],
-    [
-     "Good night",
-     1
+  "x": [
+   {
+    "t": "Let us Speak",
+    "s": "Answers",
+    "q": [
+     {
+      "q": "I clap with my ____.",
+      "a": "hands",
+      "w": [
+       "legs",
+       "eyes",
+       "ears"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "I tap with my ____.",
+      "a": "feet",
+      "w": [
+       "nose",
+       "ears",
+       "eyes"
+      ],
+      "tip": ""
+     }
     ]
-   ]
-  },
+   }
+  ],
   "h": [
    [
-    "Greet your family",
-    "🙏",
-    "Use greetings all day.",
+    "Body song",
+    "🎶",
+    "Sing “Head, shoulders, knees and toes” with family.",
     [
-     "Say “Good morning” when you wake up.",
-     "Say “Namaste” to a guest.",
-     "Say “Good night” at bedtime.",
-     "Learn a greeting in another language."
+     "Touch each part as you sing.",
+     "Sing faster each time.",
+     "Say what each body part does."
     ]
    ]
-  ]
+  ],
+  "kind": "Unit 1 · My Family and Me · Poem"
  },
  {
   "n": 2,
-  "title": "Unit 2 Life Around Us: Picture Time · The Cap-seller and the Monkeys · A Farm",
-  "unit": "Mridang (lessons)",
+  "lbl": "2",
+  "unit": "Unit 1 · My Family and Me",
+  "title": "Greetings",
   "c": [
    [
-    "Picture Time",
-    "Look at the picture: name the **animals**, **birds** and **snakes**. What is the **monkey** doing?",
-    "🐒 🐍 🐦"
+    "Namaste",
+    "When I meet someone, I say **Namaste**!",
+    "🙏"
    ],
    [
-    "Fun with Numbers",
-    "**One, two, three, four, five** — once I caught a fish alive. **Six, seven, eight, nine, ten** — then I let it go again!",
-    "🐟 🔢"
+    "Morning and afternoon",
+    "In the **morning**: **Good morning**. In the **afternoon**: **Good afternoon**.",
+    "🌞"
    ],
    [
-    "The Cap-seller",
-    "A **cap-seller** sleeps under a tree. **Monkeys** take all his caps! He shakes his fist — the monkeys copy him.",
-    "🧢 🐒"
+    "Evening and night",
+    "In the **evening**: **Good evening**. When I go to bed: **Good night**.",
+    "🌙"
    ],
    [
-    "A clever idea",
-    "He **throws his cap** into the basket. The monkeys **copy** him and throw theirs down too! He gets all his caps back.",
-    "💡 🧺"
+    "Many languages",
+    "We greet in many ways — **Namaskar, Vanakkam, Sat Sri Akal, Salaam**.",
+    "🗣️"
    ],
    [
-    "A Farm (song)",
-    "My dear **grandpa had a farm**, E-I-E-I-O. A **cow** says **moo-moo**, a **hen** says **cluck-cluck**!",
-    "🐄 🐔"
+    "Letter sounds",
+    "**f** fox, fish · **g** goat, girl · **h** house, hand · **i** ink, iron · **j** jug, jacket.",
+    "🔤"
    ]
   ],
   "f": [
    [
-    "Once I caught a ____ alive.",
+    "In the morning, I say Good ____.",
+    "morning",
+    "night",
+    "evening",
+    "afternoon"
+   ],
+   [
+    "When I go to bed, I say Good ____.",
+    "night",
+    "morning",
+    "afternoon",
+    "day"
+   ],
+   [
+    "In the afternoon, I say Good ____.",
+    "afternoon",
+    "night",
+    "morning",
+    "evening"
+   ],
+   [
+    "When I meet someone, I say ____.",
+    "Namaste",
+    "Goodbye",
+    "Sorry",
+    "Go away"
+   ],
+   [
+    "In the evening, I say Good ____.",
+    "evening",
+    "morning",
+    "night",
+    "noon"
+   ]
+  ],
+  "t": [
+   [
+    "We say Good night before sleeping.",
+    1
+   ],
+   [
+    "We say Good morning at night.",
+    0,
+    "We say Good morning in the morning."
+   ],
+   [
+    "Vanakkam is a greeting.",
+    1
+   ],
+   [
+    "“Goat” begins with the letter h.",
+    0,
+    "Goat begins with g."
+   ]
+  ],
+  "m": [
+   [
+    "morning",
+    "Good morning"
+   ],
+   [
+    "afternoon",
+    "Good afternoon"
+   ],
+   [
+    "evening",
+    "Good evening"
+   ],
+   [
+    "bedtime",
+    "Good night"
+   ]
+  ],
+  "d": [
+   [
+    "greet",
+    "say hello"
+   ],
+   [
+    "morning",
+    "early part of the day"
+   ],
+   [
+    "evening",
+    "when the sun sets"
+   ],
+   [
+    "comb",
+    "tidy hair"
+   ]
+  ],
+  "q": [
+   [
+    "You meet your teacher at 9 a.m. You say:",
+    "Good morning",
+    "Good night",
+    "Good evening",
+    "Goodbye"
+   ],
+   [
+    "Which word begins with f?",
+    "fish",
+    "goat",
+    "hand",
+    "jug"
+   ],
+   [
+    "Which word begins with j?",
+    "jackfruit",
+    "ice",
+    "hut",
+    "gate"
+   ],
+   [
+    "I comb my ____.",
+    "hair",
+    "food",
+    "bell",
+    "shoes"
+   ],
+   [
+    "I hear the ____ ring.",
+    "bell",
+    "teacher",
+    "food",
+    "hair"
+   ]
+  ],
+  "x": [
+   {
+    "t": "Let us Write",
+    "s": "Match",
+    "q": [
+     {
+      "q": "I eat my ____.",
+      "a": "food",
+      "w": [
+       "hair",
+       "bell",
+       "school"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "I walk to ____.",
+      "a": "school",
+      "w": [
+       "food",
+       "hair",
+       "bell"
+      ],
+      "tip": ""
+     }
+    ]
+   }
+  ],
+  "h": [
+   [
+    "Greeting day",
+    "🙏",
+    "Greet everyone at home the right way today.",
+    [
+     "Say Good morning when you wake up.",
+     "Say Good night at bedtime.",
+     "Learn one greeting in another Indian language."
+    ]
+   ]
+  ],
+  "kind": "Unit 1 · My Family and Me · Lesson"
+ },
+ {
+  "n": 3,
+  "lbl": "3",
+  "unit": "Unit 2 · Life Around Us",
+  "title": "Picture Time",
+  "c": [
+   [
+    "Picture time",
+    "Look at a forest picture: name the **animals**, the **birds**, count the **snakes** and see what the **monkey** does.",
+    "🖼️"
+   ],
+   [
+    "Fun with numbers",
+    "**One, two, three, four, five** — once I caught a **fish alive**!",
+    "🐟"
+   ],
+   [
+    "Let it go",
+    "**Six, seven, eight, nine, ten** — then I **let it go again**.",
+    "🔢"
+   ],
+   [
+    "Five little monkeys",
+    "**Five little monkeys** jumping on a tree; **one fell down** and **bumped his knee**!",
+    "🐒"
+   ],
+   [
+    "No more",
+    "Five, four, three, two, one… now **no more monkeys** jump — each holds his knee!",
+    "🤕"
+   ]
+  ],
+  "f": [
+   [
+    "One, two, three, four, five, once I caught a ____ alive.",
     "fish",
     "cat",
     "bird",
     "frog"
    ],
    [
-    "The monkeys took away all the ____.",
+    "Six, seven, eight, nine, ____.",
+    "ten",
+    "two",
+    "five",
+    "one"
+   ],
+   [
+    "Then I let it ____ again.",
+    "go",
+    "eat",
+    "sleep",
+    "cry"
+   ],
+   [
+    "Five little monkeys jumping on a ____.",
+    "tree",
+    "bed",
+    "bus",
+    "wall"
+   ],
+   [
+    "One fell down and bumped his ____.",
+    "knee",
+    "nose",
+    "cap",
+    "tail"
+   ]
+  ],
+  "t": [
+   [
+    "The child let the fish go.",
+    1
+   ],
+   [
+    "The monkeys jumped on a bed.",
+    0,
+    "They jumped on a tree."
+   ],
+   [
+    "One monkey fell down each time.",
+    1
+   ],
+   [
+    "At the end, ten monkeys are jumping.",
+    0,
+    "At the end no monkeys are jumping."
+   ]
+  ],
+  "m": [
+   [
+    "1",
+    "one"
+   ],
+   [
+    "2",
+    "two"
+   ],
+   [
+    "3",
+    "three"
+   ],
+   [
+    "4",
+    "four"
+   ],
+   [
+    "5",
+    "five"
+   ]
+  ],
+  "d": [
+   [
+    "alive",
+    "living"
+   ],
+   [
+    "bumped",
+    "hit by falling"
+   ],
+   [
+    "knee",
+    "middle joint of the leg"
+   ],
+   [
+    "holding",
+    "keeping in the hand"
+   ]
+  ],
+  "q": [
+   [
+    "What comes after five?",
+    "six",
+    "four",
+    "ten",
+    "one"
+   ],
+   [
+    "What comes before ten?",
+    "nine",
+    "eight",
+    "six",
+    "two"
+   ],
+   [
+    "Five monkeys, one falls. How many are left?",
+    "four",
+    "five",
+    "three",
+    "six"
+   ],
+   [
+    "Why did the monkeys hurt their knees?",
+    "They jumped and fell",
+    "They ran on a road",
+    "They slept",
+    "They swam"
+   ],
+   [
+    "Which letter comes after A?",
+    "B",
+    "C",
+    "Z",
+    "D"
+   ]
+  ],
+  "x": [
+   {
+    "t": "Let us Do",
+    "s": "Answers",
+    "q": [
+     {
+      "q": "Count: 🐒🐒🐒",
+      "a": "three",
+      "w": [
+       "two",
+       "four",
+       "five"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "Where does a fish live?",
+      "a": "in water",
+      "w": [
+       "on a tree",
+       "in a nest",
+       "in the sky"
+      ],
+      "tip": ""
+     }
+    ]
+   }
+  ],
+  "h": [
+   [
+    "Monkey count",
+    "🐒",
+    "Act out “Five little monkeys”.",
+    [
+     "Five people jump; one sits down each verse.",
+     "Count aloud each time.",
+     "Draw five monkeys and number them."
+    ]
+   ]
+  ],
+  "kind": "Unit 2 · Life Around Us · Songs"
+ },
+ {
+  "n": 4,
+  "lbl": "4",
+  "unit": "Unit 2 · Life Around Us",
+  "title": "The Cap-seller and the Monkeys",
+  "c": [
+   [
+    "A cap-seller",
+    "A man **sold caps**. He carried many caps in a **basket on his head**.",
+    "🧢"
+   ],
+   [
+    "A nap",
+    "One day he **slept under a tree**. **Monkeys** came down and **took all the caps**!",
+    "🌳"
+   ],
+   [
+    "Copy-cats",
+    "He woke — the basket was **empty**. The monkeys wore his caps. He **shook his fists**; they did the same. He **scratched his head**; they did the same.",
+    "🐒"
+   ],
+   [
+    "An idea",
+    "He had an idea! He **took off his cap** and **threw it** into the basket.",
+    "💡"
+   ],
+   [
+    "Caps back",
+    "The monkeys **did the same**! He got **all his caps back** and went away happily.",
+    "😊"
+   ]
+  ],
+  "f": [
+   [
+    "The man sold ____.",
     "caps",
     "shoes",
     "bags",
-    "bananas"
+    "fruits"
    ],
    [
-    "The cow says ____.",
-    "moo",
-    "cluck",
-    "quack",
-    "bark"
+    "He carried caps in a ____ on his head.",
+    "basket",
+    "box",
+    "bag",
+    "pot"
    ],
    [
-    "The hen says ____.",
-    "cluck",
-    "moo",
-    "baa",
-    "oink"
+    "He slept under a ____.",
+    "tree",
+    "roof",
+    "bridge",
+    "bed"
+   ],
+   [
+    "The ____ took away all the caps.",
+    "monkeys",
+    "birds",
+    "children",
+    "dogs"
+   ],
+   [
+    "He threw his cap into the empty ____.",
+    "basket",
+    "river",
+    "tree",
+    "road"
    ]
   ],
   "t": [
@@ -262,502 +695,1161 @@ SYL.course({ cls: 1, id: 'english', ch: [
     1
    ],
    [
-    "The cap-seller slept under a bus.",
+    "The cap-seller lost all his caps forever.",
     0,
-    "He slept under a tree."
+    "He got all his caps back."
    ],
    [
-    "The cap-seller got his caps back.",
+    "The basket was empty when he woke up.",
     1
    ],
    [
-    "On grandpa’s farm there is a cow.",
+    "The cap-seller hit the monkeys with a stick.",
+    0,
+    "He used a clever idea."
+   ]
+  ],
+  "m": [
+   [
+    "cap-seller",
+    "sold caps"
+   ],
+   [
+    "monkeys",
+    "copied him"
+   ],
+   [
+    "basket",
+    "held the caps"
+   ],
+   [
+    "tree",
+    "where he slept"
+   ]
+  ],
+  "d": [
+   [
+    "seller",
+    "one who sells"
+   ],
+   [
+    "empty",
+    "with nothing inside"
+   ],
+   [
+    "scratched",
+    "rubbed with nails"
+   ],
+   [
+    "idea",
+    "a clever plan"
+   ]
+  ],
+  "q": [
+   [
+    "Why did the monkeys throw the caps?",
+    "They copied the cap-seller",
+    "They were angry",
+    "Caps were heavy",
+    "It rained"
+   ],
+   [
+    "What was the cap-seller’s idea?",
+    "Throw his own cap so the monkeys copy",
+    "Climb the tree",
+    "Cry loudly",
+    "Buy new caps"
+   ],
+   [
+    "How did the cap-seller feel at the end?",
+    "Happy",
+    "Sad",
+    "Angry",
+    "Sleepy"
+   ],
+   [
+    "What did he do first after waking?",
+    "Looked around and saw the monkeys",
+    "Ate food",
+    "Went home",
+    "Slept again"
+   ],
+   [
+    "What does the story teach?",
+    "Think calmly to solve a problem",
+    "Never sleep",
+    "Monkeys are bad",
+    "Do not sell caps"
+   ]
+  ],
+  "x": [
+   {
+    "t": "Let us Speak",
+    "s": "Answers",
+    "q": [
+     {
+      "q": "Why did the monkeys take the caps?",
+      "a": "They liked them / they were curious",
+      "w": [
+       "To sell them",
+       "To cook",
+       "To read"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "Copy game: if you clap, a copy-cat will ____.",
+      "a": "clap too",
+      "w": [
+       "sleep",
+       "run away",
+       "cry"
+      ],
+      "tip": ""
+     }
+    ]
+   }
+  ],
+  "h": [
+   [
+    "Copy-cat game",
+    "🧢",
+    "Play “do as I do” with friends.",
+    [
+     "One person is the cap-seller; others are monkeys.",
+     "Monkeys copy every action.",
+     "Act out the story with paper caps."
+    ]
+   ]
+  ],
+  "kind": "Unit 2 · Life Around Us · Story"
+ },
+ {
+  "n": 5,
+  "lbl": "5",
+  "unit": "Unit 2 · Life Around Us",
+  "title": "A Farm",
+  "c": [
+   [
+    "Grandpa’s farm",
+    "**My dear grandpa had a farm, E-I-E-I-O!** On that farm he had a **cow** — **moo-moo** here, moo-moo there.",
+    "🐄"
+   ],
+   [
+    "A hen",
+    "He had a **hen** — **cluck-cluck** here, cluck-cluck there! Add more animals and their sounds.",
+    "🐔"
+   ],
+   [
+    "Jaggu",
+    "**Jaggu** lives in **Nagpur**. A **dog** lives near his gate; **cats** jump in the verandah; a **cow eats grass**.",
+    "🐕"
+   ],
+   [
+    "Rat, monkeys, snakes",
+    "A small **rat** — the cat chases it. **Monkeys** swing in trees. A few **snakes** live in the field — walk carefully!",
+    "🐍"
+   ],
+   [
+    "Birds",
+    "A **black crow**, a **grey pigeon**, a **small sparrow**, a **green parrot with a red beak**, and a **colourful peacock**.",
+    "🦚"
+   ]
+  ],
+  "f": [
+   [
+    "My dear grandpa had a ____.",
+    "farm",
+    "car",
+    "shop",
+    "boat"
+   ],
+   [
+    "The cow says ____.",
+    "moo-moo",
+    "cluck-cluck",
+    "meow",
+    "quack"
+   ],
+   [
+    "The hen says ____.",
+    "cluck-cluck",
+    "moo-moo",
+    "bow-wow",
+    "baa"
+   ],
+   [
+    "Jaggu lives in ____.",
+    "Nagpur",
+    "Delhi",
+    "Shimla",
+    "Goa"
+   ],
+   [
+    "The parrot is green and has a ____ beak.",
+    "red",
+    "blue",
+    "black",
+    "white"
+   ]
+  ],
+  "t": [
+   [
+    "The cat chases the rat.",
     1
+   ],
+   [
+    "The crow is grey.",
+    0,
+    "The crow is black; the pigeon is grey."
+   ],
+   [
+    "The cow eats grass.",
+    1
+   ],
+   [
+    "The sparrow is a very big bird.",
+    0,
+    "The sparrow is a small bird."
    ]
   ],
   "m": [
    [
     "cow",
-    "moo-moo"
+    "moo"
    ],
    [
     "hen",
-    "cluck-cluck"
+    "cluck"
+   ],
+   [
+    "cat",
+    "meow"
    ],
    [
     "dog",
     "bow-wow"
    ],
    [
-    "cat",
-    "miaow"
+    "goat",
+    "baa/mein"
    ]
   ],
   "d": [
    [
-    "cap-seller",
-    "a man who sells caps"
-   ],
-   [
-    "basket",
-    "a box made of cane to carry things"
-   ],
-   [
     "farm",
-    "land where crops grow and animals live"
+    "land where crops and animals are kept"
    ],
    [
-    "copy",
-    "do the same thing"
+    "verandah",
+    "open space at the front of a house"
+   ],
+   [
+    "beak",
+    "a bird’s mouth"
+   ],
+   [
+    "chases",
+    "runs after"
    ]
   ],
   "q": [
    [
-    "Where did the monkeys sit?",
-    "On the tree",
-    "On the roof",
-    "In the river",
-    "On a car"
+    "Where does the dog live?",
+    "Near the gate",
+    "In the tree",
+    "In the field",
+    "In the river"
    ],
    [
-    "What did the cap-seller throw into the basket?",
-    "His own cap",
-    "A banana",
-    "A stone",
-    "His shoe"
+    "What do monkeys do in the trees?",
+    "Swing and jump",
+    "Swim",
+    "Sleep only",
+    "Cook"
    ],
    [
-    "Why did the monkeys throw their caps down?",
-    "They copied the cap-seller",
-    "They were angry",
-    "The caps were wet",
-    "They were tired"
+    "Why walk carefully in the field?",
+    "There are snakes",
+    "It is wet",
+    "It is dark",
+    "There are cars"
    ],
    [
-    "After catching the fish, what did the child do?",
-    "Let it go again",
-    "Ate it",
-    "Kept it in a jar",
-    "Gave it away"
+    "Which bird has many colours?",
+    "Peacock",
+    "Crow",
+    "Pigeon",
+    "Sparrow"
    ],
    [
-    "Who had a farm in the song?",
-    "Grandpa",
-    "The teacher",
-    "The monkey",
-    "The cap-seller"
+    "Which animal is on a farm?",
+    "Goat",
+    "Lion",
+    "Tiger",
+    "Whale"
    ]
   ],
-  "s": {
-   "q": "Which lesson?",
-   "bins": [
-    "Picture Time",
-    "Cap-seller",
-    "A Farm"
-   ],
-   "items": [
-    [
-     "caught a fish alive",
-     0
-    ],
-    [
-     "name the snakes",
-     0
-    ],
-    [
-     "basket of caps",
-     1
-    ],
-    [
-     "shook his fist",
-     1
-    ],
-    [
-     "E-I-E-I-O",
-     2
-    ],
-    [
-     "moo-moo here",
-     2
+  "x": [
+   {
+    "t": "Let us Do",
+    "s": "Help box",
+    "q": [
+     {
+      "q": "Which is a bird?",
+      "a": "Sparrow",
+      "w": [
+       "Pig",
+       "Cow",
+       "Goat"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "A pig is ____.",
+      "a": "a farm animal",
+      "w": [
+       "a bird",
+       "a fish",
+       "an insect"
+      ],
+      "tip": ""
+     }
     ]
-   ]
-  },
+   }
+  ],
   "h": [
    [
-    "Copy-cat game",
-    "🐒",
-    "Play the monkey game.",
+    "Sound game",
+    "🐮",
+    "Sing “Grandpa had a farm” with new animals.",
     [
-     "One person does actions: clap, jump, touch your nose.",
-     "Others copy like the monkeys.",
-     "Take turns.",
-     "Make animal sounds from your language."
+     "Use the animal sounds of your own language too.",
+     "Draw a farm and name the animals.",
+     "Count the birds you see near home."
     ]
    ]
-  ]
+  ],
+  "kind": "Unit 2 · Life Around Us · Song and Story"
  },
  {
-  "n": 3,
-  "title": "Unit 3 Food: Fun with Pictures · The Food We Eat",
-  "unit": "Mridang (lessons)",
+  "n": 6,
+  "lbl": "6",
+  "unit": "Unit 3 · Food",
+  "title": "Fun with Pictures · Fruits for All",
   "c": [
    [
-    "Fun with Pictures",
-    "Name the **fruits** and **vegetables**: apple, banana, mango, tomato, carrot, spinach. Which are **red**? Which are **green**?",
-    "🍎 🍌 🥕"
+    "Fruits and vegetables",
+    "Look at a market picture: name the **fruits** and **vegetables**, the **red fruits** and the **green vegetables**.",
+    "🍎"
    ],
    [
-    "Why fruits and vegetables?",
+    "Five mangoes",
+    "**Five yellow mangoes** hang on a tree — one for the **traveller** who rests under it…",
+    "🥭"
+   ],
+   [
+    "Sharing",
+    "…one for the **bird** who nests on it, one for the **squirrel** who runs up it, one for the **rabbit** who lives under it…",
+    "🐿️"
+   ],
+   [
+    "With me",
+    "…and **one for you to share with me**!",
+    "🤝"
+   ],
+   [
+    "Why eat them",
     "Fruits and vegetables keep us **healthy and strong**.",
-    "💪 🥦"
-   ],
-   [
-    "The Food We Eat",
-    "Children bring different food: **poori with aloo sabzi**, **roti**, **idli with chutney**, **gobhi paratha**, **chilla** and **godok**.",
-    "🫓 🍲"
-   ],
-   [
-    "Share and thank",
-    "We **share** food with friends and say **thank you** to the people who give us food. We **never waste** food.",
-    "🤝 🙏"
+    "💪"
    ]
   ],
   "f": [
    [
-    "An apple is ____.",
-    "red",
+    "Five ____ mangoes hanging on the tree.",
+    "yellow",
     "blue",
     "black",
-    "purple"
-   ],
-   [
-    "Spinach is a ____ vegetable.",
-    "green",
-    "red",
-    "yellow",
     "white"
    ],
    [
-    "Idli is eaten with ____.",
-    "chutney",
-    "jam",
-    "milk",
-    "ice"
+    "One for the ____ who rests under the tree.",
+    "traveller",
+    "teacher",
+    "king",
+    "driver"
    ],
    [
-    "We should never ____ food.",
-    "waste",
+    "One for the bird who ____ on the tree.",
+    "nests",
+    "swims",
+    "cooks",
+    "reads"
+   ],
+   [
+    "One for the squirrel who ____ up the tree.",
+    "runs",
+    "flies",
+    "swims",
+    "drives"
+   ],
+   [
+    "One for you to ____ with me.",
     "share",
-    "eat",
-    "cook"
+    "hide",
+    "throw",
+    "sell"
    ]
   ],
   "t": [
    [
-    "A banana is a fruit.",
+    "The tree shares its fruits with many.",
     1
    ],
    [
-    "A carrot is a fruit.",
+    "The rabbit lives on top of the tree.",
     0,
-    "A carrot is a vegetable."
+    "The rabbit lives under the tree."
    ],
    [
-    "Sharing food is good.",
+    "The song also has red apples.",
     1
    ],
    [
-    "We should thank people who give us food.",
-    1
+    "The mangoes are blue.",
+    0,
+    "They are yellow."
    ]
   ],
-  "s": {
-   "q": "Fruit or vegetable?",
-   "bins": [
-    "Fruit",
-    "Vegetable"
+  "m": [
+   [
+    "traveller",
+    "rests under the tree"
    ],
-   "items": [
-    [
-     "mango",
-     0
-    ],
-    [
-     "apple",
-     0
-    ],
-    [
-     "banana",
-     0
-    ],
-    [
-     "grapes",
-     0
-    ],
-    [
-     "carrot",
-     1
-    ],
-    [
-     "potato",
-     1
-    ],
-    [
-     "spinach",
-     1
-    ],
-    [
-     "onion",
-     1
-    ]
+   [
+    "bird",
+    "nests on the tree"
+   ],
+   [
+    "squirrel",
+    "runs up the tree"
+   ],
+   [
+    "rabbit",
+    "lives under the tree"
    ]
-  },
+  ],
   "d": [
    [
-    "fruit",
-    "sweet food that grows on plants, like a mango"
+    "traveller",
+    "one who goes on a journey"
    ],
    [
-    "vegetable",
-    "a plant part we cook or eat, like a carrot"
+    "nest",
+    "a bird’s home"
    ],
    [
     "share",
-    "give some to others"
+    "give a part to others"
    ],
    [
-    "healthy",
-    "well and strong"
+    "vegetable",
+    "a plant we eat, like a carrot"
    ]
   ],
   "q": [
    [
-    "Which is a red fruit?",
+    "Which fruit is red?",
     "Apple",
     "Banana",
-    "Spinach",
-    "Potato"
-   ],
-   [
-    "Which food is eaten with aloo sabzi?",
-    "Poori",
-    "Idli",
-    "Ice cream",
-    "Cake"
-   ],
-   [
-    "Why do we eat vegetables?",
-    "To stay healthy",
-    "To play",
-    "To sleep",
-    "To run late"
-   ],
-   [
-    "What should we do with our lunch?",
-    "Share and not waste it",
-    "Throw it",
-    "Hide it",
-    "Waste it"
+    "Grapes (green)",
+    "Lemon"
    ],
    [
     "Which is a green vegetable?",
     "Spinach",
+    "Carrot",
     "Tomato",
-    "Mango",
-    "Apple"
+    "Potato"
+   ],
+   [
+    "With whom does the tree share its fruits?",
+    "Traveller, bird, squirrel, rabbit and us",
+    "Only kings",
+    "Nobody",
+    "Only birds"
+   ],
+   [
+    "How many mangoes are in the song?",
+    "Five",
+    "Ten",
+    "Two",
+    "One"
+   ],
+   [
+    "Why should we eat fruits?",
+    "To stay healthy",
+    "To feel sleepy",
+    "To get sick",
+    "For no reason"
    ]
+  ],
+  "x": [
+   {
+    "t": "Let us Speak",
+    "s": "Answers",
+    "q": [
+     {
+      "q": "What do you share with your brother or sister?",
+      "a": "Toys, food, books",
+      "w": [
+       "Nothing ever",
+       "Only fights",
+       "Shoes only"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "Five mangoes, you eat one. How many left?",
+      "a": "four",
+      "w": [
+       "five",
+       "six",
+       "three"
+      ],
+      "tip": ""
+     }
+    ]
+   }
   ],
   "h": [
    [
     "Fruit basket",
     "🧺",
-    "Make a fruit chart.",
+    "Make a fruit chart at home.",
     [
-     "Draw 5 fruits and 5 vegetables.",
-     "Colour them.",
-     "Write their names in English.",
-     "Eat one fruit today!"
+     "Draw five fruits you like.",
+     "Colour them the right colour.",
+     "Share a fruit with someone today."
     ]
    ]
-  ]
+  ],
+  "kind": "Unit 3 · Food · Song"
  },
  {
-  "n": 4,
-  "title": "Unit 4 Seasons: The Four Seasons · Anandi’s Rainbow",
-  "unit": "Mridang (lessons)",
+  "n": 7,
+  "lbl": "7",
+  "unit": "Unit 3 · Food",
+  "title": "The Food We Eat",
   "c": [
    [
-    "The Four Seasons (song)",
-    "**Spring** — flowers bloom and children play. **Summer** — it is hot; a dip in the pool keeps us cool.",
-    "🌸 ☀️"
+    "Lunch boxes",
+    "Children open their **lunch boxes** — **gobhi paratha**, **roti-sabzi**, **poori-aloo**, **idli-chutney**, **fruits**, **Godok**, **chilla**.",
+    "🍱"
    ],
    [
-    "Monsoon and winter",
-    "**Monsoon** clouds are full of **rain**. **Winter** is **cold**; on sunny days people enjoy the sun.",
-    "🌧️ ❄️"
+    "Sharing",
+    "One child has **no lunch** — “My mother is sick.” Friends say, “Take my **paratha**! Take my **chilla**!” — “**Thank you!**”",
+    "🤝"
    ],
    [
-    "Anandi’s Rainbow",
-    "After the rain **Anandi** sees a big, bright **rainbow**. She runs to the garden with her cat **Milli** to paint flowers.",
-    "🌈 🐱"
+    "Farmers",
+    "**Farmers grow** the rice and wheat we eat. Some keep **bees** for **honey**, some keep **cows** for **milk**.",
+    "🌾"
    ],
    [
-    "Rainbow colours",
-    "She paints flowers **violet, indigo, blue, green, orange** and **red** — but leaves **yellow** for the **Sun**!",
-    "🎨 🌻"
+    "From milk",
+    "We make **curd and butter** from milk.",
+    "🧈"
+   ],
+   [
+    "Thank you",
+    "Say **thank you** to farmers and cooks, and **do not waste food**.",
+    "🙏"
    ]
   ],
   "f": [
    [
-    "In ____ flowers bloom every day.",
-    "spring",
-    "winter",
-    "summer",
-    "night"
+    "I have ____ with sabzi.",
+    "roti",
+    "cake",
+    "pizza",
+    "chips"
+   ],
+   [
+    "I have idli with ____.",
+    "chutney",
+    "jam",
+    "tea",
+    "milk"
+   ],
+   [
+    "We get honey from ____.",
+    "bees",
+    "cows",
+    "hens",
+    "goats"
+   ],
+   [
+    "We get milk from ____.",
+    "cows",
+    "bees",
+    "fish",
+    "birds"
+   ],
+   [
+    "We make curd and ____ from milk.",
+    "butter",
+    "bread",
+    "rice",
+    "jam"
+   ]
+  ],
+  "t": [
+   [
+    "The friends shared their food.",
+    1
+   ],
+   [
+    "Farmers grow the food we eat.",
+    1
+   ],
+   [
+    "We get honey from cows.",
+    0,
+    "We get honey from bees."
+   ],
+   [
+    "It is fine to waste food.",
+    0,
+    "We should not waste food."
+   ]
+  ],
+  "m": [
+   [
+    "idli",
+    "chutney"
+   ],
+   [
+    "poori",
+    "aloo"
+   ],
+   [
+    "bees",
+    "honey"
+   ],
+   [
+    "cows",
+    "milk"
+   ],
+   [
+    "milk",
+    "curd"
+   ]
+  ],
+  "d": [
+   [
+    "lunch",
+    "meal in the afternoon"
+   ],
+   [
+    "share",
+    "give some of yours"
+   ],
+   [
+    "sick",
+    "not well"
+   ],
+   [
+    "waste",
+    "throw away good things"
+   ]
+  ],
+  "q": [
+   [
+    "Why did one child have no lunch?",
+    "Her mother was sick",
+    "She forgot",
+    "She ate it",
+    "She lost it"
+   ],
+   [
+    "What did the child say after getting food?",
+    "Thank you",
+    "Go away",
+    "Nothing",
+    "Sorry"
+   ],
+   [
+    "Who grows rice and wheat?",
+    "Farmers",
+    "Doctors",
+    "Drivers",
+    "Tailors"
+   ],
+   [
+    "Idli is popular in ____ India.",
+    "South",
+    "only North",
+    "no part of",
+    "only the sea"
+   ],
+   [
+    "What should we do with leftover food?",
+    "Not waste it — take only what we need",
+    "Throw it",
+    "Hide it",
+    "Feed it to the drain"
+   ]
+  ],
+  "x": [
+   {
+    "t": "Answer the questions",
+    "s": "",
+    "q": [
+     {
+      "q": "How can you share food with friends?",
+      "a": "Give them some from my box",
+      "w": [
+       "Hide my box",
+       "Eat alone",
+       "Throw it"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "Someone shares food with you. You say ____.",
+      "a": "Thank you",
+      "w": [
+       "Bye",
+       "No",
+       "Sorry"
+      ],
+      "tip": ""
+     }
+    ]
+   }
+  ],
+  "h": [
+   [
+    "Thank-you note",
+    "🌾",
+    "Thank the people who give you food.",
+    [
+     "Say thank you to the cook at home today.",
+     "Draw a farmer in a field.",
+     "Make a list of foods from milk."
+    ]
+   ]
+  ],
+  "kind": "Unit 3 · Food · Lesson"
+ },
+ {
+  "n": 8,
+  "lbl": "8",
+  "unit": "Unit 4 · Seasons",
+  "title": "The Four Seasons",
+  "c": [
+   [
+    "Spring",
+    "**Spring** — children **play** and **flowers bloom** every day.",
+    "🌸"
+   ],
+   [
+    "Summer",
+    "**Summer is hot** — everyone wants a **dip in the pool** to stay cool.",
+    "☀️"
+   ],
+   [
+    "Monsoon",
+    "**Monsoon** clouds are **filled with rain** and make you feel **cool** again.",
+    "🌧️"
+   ],
+   [
+    "Winter",
+    "**Winter is cold** — on sunny days people **enjoy the sun’s rays**.",
+    "❄️"
+   ],
+   [
+    "What we wear",
+    "**Brinda** in hot **Hyderabad** wears a **cotton frock**. **Prithvi** in cold **Shimla** wears **warm clothes**. In monsoon we carry an **umbrella**.",
+    "🧥"
+   ]
+  ],
+  "f": [
+   [
+    "Spring is a time when children ____.",
+    "play",
+    "sleep",
+    "cry",
+    "shiver"
    ],
    [
     "Summer is ____.",
     "hot",
     "cold",
-    "rainy",
+    "snowy",
     "dark"
+   ],
+   [
+    "Monsoon clouds are filled with ____.",
+    "rain",
+    "snow",
+    "sand",
+    "smoke"
    ],
    [
     "Winter is ____.",
     "cold",
     "hot",
     "wet",
-    "windy only"
+    "dry and hot"
    ],
    [
-    "Anandi’s cat is named ____.",
-    "Milli",
-    "Tara",
-    "Moti",
-    "Kitty"
+    "Brinda is wearing a cotton ____.",
+    "frock",
+    "sweater",
+    "jacket",
+    "coat"
    ]
   ],
   "t": [
    [
-    "Monsoon clouds are full of rain.",
+    "Flowers bloom in spring.",
     1
    ],
    [
-    "We wear woollen clothes in summer.",
+    "It is cold in Hyderabad in summer.",
     0,
-    "We wear them in winter."
+    "It is hot in Hyderabad."
    ],
    [
-    "Anandi saw a rainbow.",
+    "People enjoy the sun on winter days.",
     1
    ],
    [
-    "Anandi used yellow on the flowers.",
+    "Shimla is hot.",
     0,
-    "She left yellow for the Sun."
+    "It is cold in Shimla."
    ]
   ],
-  "s": {
-   "q": "Which season?",
-   "bins": [
-    "Summer",
-    "Monsoon",
-    "Winter"
-   ],
-   "items": [
-    [
-     "ice cream",
-     0
-    ],
-    [
-     "fan and cotton clothes",
-     0
-    ],
-    [
-     "umbrella",
-     1
-    ],
-    [
-     "raincoat",
-     1
-    ],
-    [
-     "sweater",
-     2
-    ],
-    [
-     "blanket",
-     2
-    ]
-   ]
-  },
-  "d": [
+  "m": [
    [
-    "season",
-    "a part of the year with its own weather"
+    "spring",
+    "flowers"
    ],
    [
-    "bloom",
-    "open into a flower"
-   ],
-   [
-    "rainbow",
-    "colours in the sky after rain"
+    "summer",
+    "pool"
    ],
    [
     "monsoon",
-    "the rainy season"
+    "rain"
+   ],
+   [
+    "winter",
+    "sweater"
+   ]
+  ],
+  "d": [
+   [
+    "season",
+    "a part of the year"
+   ],
+   [
+    "bloom",
+    "open as a flower"
+   ],
+   [
+    "dip",
+    "a quick swim"
+   ],
+   [
+    "rays",
+    "lines of light"
    ]
   ],
   "q": [
    [
-    "In which season do we want a dip in the pool?",
+    "What do you wear in winter?",
+    "Sweater and cap",
+    "Cotton frock only",
+    "Swimsuit",
+    "Nothing warm"
+   ],
+   [
+    "What do you carry in monsoon?",
+    "Umbrella",
+    "Sunglasses only",
+    "Kite",
+    "Sweater"
+   ],
+   [
+    "Which season is hot?",
     "Summer",
     "Winter",
     "Monsoon",
-    "Spring"
+    "Spring is coldest"
    ],
    [
-    "What do we use in the rain?",
-    "An umbrella",
-    "A sweater",
-    "Sunglasses",
-    "A fan"
+    "Which is a dress?",
+    "Sari",
+    "Puddle",
+    "Boat",
+    "Mat"
    ],
    [
-    "When did Anandi see the rainbow?",
-    "After the rain",
-    "At night",
-    "In winter",
-    "In a dream only"
-   ],
-   [
-    "Which colour did Anandi leave for the Sun?",
-    "Yellow",
-    "Red",
-    "Blue",
-    "Green"
-   ],
-   [
-    "Which season do you wear a sweater in?",
-    "Winter",
-    "Summer",
-    "Spring",
-    "Monsoon"
+    "How many seasons are in the poem?",
+    "Four",
+    "Two",
+    "Six",
+    "One"
    ]
+  ],
+  "x": [
+   {
+    "t": "Let us Do",
+    "s": "Answers",
+    "q": [
+     {
+      "q": "What can you make from folded paper?",
+      "a": "A paper hat",
+      "w": [
+       "A cake",
+       "A sweater",
+       "A shoe"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "A puddle is made of ____.",
+      "a": "rain water",
+      "w": [
+       "sand",
+       "milk",
+       "snow"
+      ],
+      "tip": ""
+     }
+    ]
+   }
   ],
   "h": [
    [
-    "Season chart",
-    "🌦️",
-    "Draw the four seasons.",
+    "Paper hat",
+    "🎩",
+    "Fold a paper hat with a grown-up.",
     [
-     "Fold a paper into four parts.",
-     "Draw spring, summer, monsoon and winter.",
-     "Draw what you wear in each.",
-     "Paint a rainbow like Anandi."
+     "Fold a sheet in half and fold the corners down.",
+     "Fold up the bottom strips.",
+     "Wear it and name your favourite season."
     ]
    ]
-  ]
+  ],
+  "kind": "Unit 4 · Seasons · Poem and Lesson"
+ },
+ {
+  "n": 9,
+  "lbl": "9",
+  "unit": "Unit 4 · Seasons",
+  "title": "Anandi’s Rainbow",
+  "c": [
+   [
+    "Rainy dream",
+    "It was **raining**. **Anandi** was asleep, **dreaming of rainbows**.",
+    "😴"
+   ],
+   [
+    "A real rainbow",
+    "She woke and saw a **huge, bright rainbow** in a clear blue sky.",
+    "🌈"
+   ],
+   [
+    "Milli and paints",
+    "She ran to the garden with **Milli**, her cat. Anandi **loved to paint**.",
+    "🐱"
+   ],
+   [
+    "Painting flowers",
+    "She painted flowers **violet, indigo, blue, orange, red**, and the leaves **green**.",
+    "🌺"
+   ],
+   [
+    "Yellow for the Sun",
+    "She **left the yellow** so the **Sun** could shine bright. After giving its colours away, the **rainbow was gone**.",
+    "☀️"
+   ]
+  ],
+  "f": [
+   [
+    "Anandi was dreaming of ____.",
+    "rainbows",
+    "cats",
+    "cakes",
+    "trains"
+   ],
+   [
+    "Milli is Anandi’s ____.",
+    "cat",
+    "dog",
+    "sister",
+    "doll"
+   ],
+   [
+    "Anandi loved to ____.",
+    "paint",
+    "cook",
+    "swim",
+    "drive"
+   ],
+   [
+    "She coloured the leaves ____.",
+    "green",
+    "red",
+    "violet",
+    "orange"
+   ],
+   [
+    "She left the ____ for the Sun.",
+    "yellow",
+    "blue",
+    "red",
+    "green"
+   ]
+  ],
+  "t": [
+   [
+    "It was raining in the story.",
+    1
+   ],
+   [
+    "Anandi used the yellow for the flowers.",
+    0,
+    "She left yellow for the Sun."
+   ],
+   [
+    "The rainbow went away at the end.",
+    1
+   ],
+   [
+    "Milli is a dog.",
+    0,
+    "Milli is a cat."
+   ]
+  ],
+  "m": [
+   [
+    "flowers",
+    "violet, indigo, blue, orange, red"
+   ],
+   [
+    "leaves",
+    "green"
+   ],
+   [
+    "Sun",
+    "yellow"
+   ],
+   [
+    "sky",
+    "blue"
+   ]
+  ],
+  "d": [
+   [
+    "rainbow",
+    "a bow of seven colours in the sky"
+   ],
+   [
+    "huge",
+    "very big"
+   ],
+   [
+    "indigo",
+    "dark blue-violet"
+   ],
+   [
+    "glory",
+    "great shine"
+   ]
+  ],
+  "q": [
+   [
+    "When do we see a rainbow?",
+    "When sun shines during or after rain",
+    "At midnight",
+    "In a dark room",
+    "Never"
+   ],
+   [
+    "How many colours does a rainbow have?",
+    "Seven",
+    "Three",
+    "Two",
+    "Ten"
+   ],
+   [
+    "Why did Anandi leave the yellow?",
+    "So the Sun could shine bright",
+    "She did not like it",
+    "It was lost",
+    "Milli ate it"
+   ],
+   [
+    "What colour is the sky at sunset?",
+    "Orange and red",
+    "Green",
+    "White only",
+    "Black at noon"
+   ],
+   [
+    "Where did the rainbow go?",
+    "It gave its colours away and was gone",
+    "Into a box",
+    "To school",
+    "Under the bed"
+   ]
+  ],
+  "x": [
+   {
+    "t": "Let us Write",
+    "s": "About me",
+    "q": [
+     {
+      "q": "My name is ____.",
+      "a": "my own name",
+      "w": [
+       "Milli",
+       "Rainbow",
+       "Sun"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "Which is a rainbow colour?",
+      "a": "violet",
+      "w": [
+       "pink",
+       "brown",
+       "black"
+      ],
+      "tip": ""
+     }
+    ]
+   }
+  ],
+  "h": [
+   [
+    "Rainbow garden",
+    "🌈",
+    "Paint a rainbow garden like Anandi.",
+    [
+     "Draw seven flowers.",
+     "Colour each in one rainbow colour.",
+     "Watch the sky at sunrise and sunset and tell the class."
+    ]
+   ]
+  ],
+  "kind": "Unit 4 · Seasons · Story"
  }
 ] });

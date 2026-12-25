@@ -70,12 +70,12 @@
     ],
     4: [
       { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Maths Mela · 14 chapters', f: 'data/c4-maths.js?v=4e9163b5' },
-      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Santoor · 4 units', f: 'data/c4-english.js?v=414991f3' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Santoor · 12 lessons in 4 units', f: 'data/c4-english.js?v=e3799a1a' },
       { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Parts of speech · sentences · writing', f: 'data/c4-grammar.js?v=1b921fb0' },
       { id: 'evs', t: 'EVS', ic: '🌍', a: '#22c55e', b: '#0d9488', book: 'NCERT Our Wondrous World · 10 chapters', f: 'data/c4-evs.js?v=d8652ec1' },
       { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'General syllabus · Class 4 science topics', f: 'data/c4-science.js?v=4ce9a3fc' },
       { id: 'social', t: 'Social Studies', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'General syllabus · India, its people and government', f: 'data/c4-social.js?v=da2b86e3' },
-      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT वीणा · 13 पाठ', lang: 'hi-IN', f: 'data/c4-hindi.js?v=7304239d' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT वीणा · 13 पाठ', lang: 'hi-IN', f: 'data/c4-hindi.js?v=6f42cfe9' },
       { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'संज्ञा से काल तक · शब्द-भंडार · लेखन', lang: 'hi-IN', f: 'data/c4-vyakaran.js?v=05bf7bb4' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer skills', f: 'data/c4-computer.js?v=17ca3f13' }
     ],
@@ -150,7 +150,7 @@
       var v = +(localStorage.getItem('kq_sylmv') || 0);
       // REBUILT: [step, class, subject, last old chapter] — a grouped book rebuilt lesson by lesson; its old chapter numbers now
       // hold different lessons, so stars on chapters 1..last are dropped once (step 5 on, 25 Dec 2026)
-      var REBUILT = [[5, '8', 'english', 5], [5, '8', 'hindi', 4], [6, '7', 'english', 5], [6, '7', 'hindi', 4], [7, '6', 'english', 5], [7, '6', 'hindi', 5], [8, '5', 'english', 5], [8, '5', 'hindi', 6]], MV = 8;
+      var REBUILT = [[5, '8', 'english', 5], [5, '8', 'hindi', 4], [6, '7', 'english', 5], [6, '7', 'hindi', 4], [7, '6', 'english', 5], [7, '6', 'hindi', 5], [8, '5', 'english', 5], [8, '5', 'hindi', 6], [9, '4', 'english', 4], [9, '4', 'hindi', 6]], MV = 9;
       if (v >= MV) return;
       var all = JSON.parse(localStorage.getItem('kq_syl') || '{}'), ch = 0;
       // step 1 (24 Dec 2026): grammar split out of Hindi / English; Class 9 Hindi rebuilt lesson by lesson

@@ -84,6 +84,8 @@
   tr.row.kid td:nth-child(2) .nm::before { content: '↳'; color: var(--muted); margin-right: 2px; }
   .tag.f { color: #7c3aed; background: color-mix(in srgb, #7c3aed 14%, transparent); }
   .nm { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .newb { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 17px; vertical-align: 1px; background: #fde68a; color: #7c4a03; white-space: nowrap; }
+  tr.isnew > td:first-child { box-shadow: inset 3px 0 0 #f59e0b; }
   .av { width: 30px; height: 30px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 700; font-size: 13px; color: #fff; background: var(--brand); overflow: hidden; }
   .av img { width: 100%; height: 100%; object-fit: cover; }
   .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
@@ -389,6 +391,13 @@
     if (S.dBy === 'last') { const r = rStats(p); if (r.secs || r.plays) return true; }
     return !!v && (a == null || v >= a) && (b == null || v <= b);
   }
+  // ⭐ New: joined (first seen) inside the dates picked on Players; no dates (All time) = no star
+  function isNewP(p) {
+    const a = dayMs(S.dFrom), b = dayMs(S.dTo, true);
+    if (a == null && b == null) return false;
+    return !!p.first && (a == null || p.first >= a) && (b == null || p.first <= b);
+  }
+  const newBadge = (on, when) => on ? '<span class="newb" title="New player: joined ' + esc(when) + '">⭐ New</span>' : '';
   /* Time played and plays inside the date range (Players: when "Active" dates are set),
      otherwise all time. Visits with a wrong phone clock have no usable date: all-time only. */
   function rangeOn() { return S.dBy === 'last' && !!(S.dFrom || S.dTo); }
@@ -491,7 +500,7 @@
     const prev = { active: new Set(), fresh: 0, plays: 0, secs: 0 };
     const inPrev = (t) => t >= pStart && t < start;
     let plays = 0, secs = 0, fresh = 0, doing = 0; const secT = {};
-    const perP = new Map(), pp = (p) => perP.get(p.key) || perP.set(p.key, { p, secs: 0, play: 0, secT: {}, plays: 0, school: 0, last: 0 }).get(p.key);   // each player in the range
+    const perP = new Map(), pp = (p) => perP.get(p.key) || perP.set(p.key, { p, secs: 0, play: 0, secT: {}, plays: 0, school: 0, last: 0, isNew: !!p.first && p.first >= start && p.first < end }).get(p.key);   // each player in the range
     PLAYERS.forEach((p) => {
       if (p.first >= start && p.first < end) fresh++; else if (inPrev(p.first)) prev.fresh++;
       const fi = p.first ? at(p.first) : undefined;
@@ -623,9 +632,9 @@
       coins: (a, b) => (b.p.coins || 0) - (a.p.coins || 0), app: (a, b) => appSort(appKey(a.p), appKey(b.p)) || b.secs - a.secs, last: (a, b) => b.last - a.last, country: (a, b) => ccName(a.p.cc).localeCompare(ccName(b.p.cc)) || b.secs - a.secs };
     const who = [...D.perP.values()].sort((a, b) => (DS[S.dSort] || DS.time)(a, b) * S.dDir);
     const TD = (key, label, cls) => sortTh(key, label, cls, S.dSort, S.dDir, 'dsort');
-    h += '<div class="chart" style="margin-bottom:14px"><h3>Players ' + esc(rangeTxt) + ' (' + fmtNum(who.length) + ')</h3><div class="sub">Time in app, time doing activities (point at it for each section) and plays ' + esc(rangeTxt) + ' · coins now · app version they used last · click a heading to sort</div>' +
+    h += '<div class="chart" style="margin-bottom:14px"><h3>Players ' + esc(rangeTxt) + ' (' + fmtNum(who.length) + ')' + (who.some((r) => r.isNew) ? ' <span class="newb">⭐ ' + who.filter((r) => r.isNew).length + ' new</span>' : '') + '</h3><div class="sub">⭐ New = joined ' + esc(rangeTxt) + ' · Time in app, time doing activities (point at it for each section) and plays ' + esc(rangeTxt) + ' · coins now · app version they used last · click a heading to sort</div>' +
       (who.length ? '<div style="overflow:auto"><table><thead><tr>' + TD('name', 'Player') + TD('country', 'Country') + TD('time', 'Time in app', 'num') + TD('play', 'Doing activities', 'num') + TD('plays', 'Plays', 'num') + TD('school', 'My School', 'num') + TD('coins', '🪙 Coins', 'num') + TD('app', 'App version') + TD('last', 'Last seen', 'num hide-sm') + '</tr></thead><tbody>' +
-        who.slice(0, S.dShow).map((r) => '<tr class="row" data-key="' + esc(r.p.key) + '"><td><div class="nm">' + avatar(r.p) + '<div style="min-width:0"><b>' + esc(r.p.name) + '</b><div class="key">' + (r.p.guest ? 'Guest' : 'Google') + '</div></div></div></td>' +
+        who.slice(0, S.dShow).map((r) => '<tr class="row' + (r.isNew ? ' isnew' : '') + '" data-key="' + esc(r.p.key) + '"><td><div class="nm">' + avatar(r.p) + '<div style="min-width:0"><b>' + esc(r.p.name) + '</b>' + newBadge(r.isNew, fmtDate(r.p.first)) + '<div class="key">' + (r.p.guest ? 'Guest' : 'Google') + '</div></div></div></td>' +
           '<td' + (r.p.cc ? ' title="' + esc(ccName(r.p.cc)) + '"' : '') + '>' + flag(r.p.cc) + '</td><td class="num"><b>' + fmtDur(r.secs) + '</b></td><td class="num" title="' + esc(secLine(r.secT, r.secs, r.play)) + '">' + fmtDur(r.play) + '</td><td class="num">' + r.plays + '</td><td class="num">' + r.school + '</td><td class="num">' + (r.p.coins == null ? '—' : fmtNum(r.p.coins)) + '</td>' +
           '<td>' + esc(r.p.app ? appKey(r.p) : '—') + '</td><td class="num hide-sm">' + ago(r.last) + '</td></tr>').join('') + '</tbody></table></div>' +
         (who.length > S.dShow ? '<button id="dMoreP" style="margin-top:8px">Show ' + Math.min(100, who.length - S.dShow) + ' more (' + (who.length - S.dShow) + ' left)</button>' : '')
@@ -1710,7 +1719,7 @@
     if (S.pick) h += '<div class="tools"><button id="notifysel"' + (S.sel.size ? '' : ' disabled') + '>🔔 Notify (' + S.sel.size + ')</button>' +
       '<button id="coinsel"' + (S.sel.size ? '' : ' disabled') + '>🪙 Coins (' + S.sel.size + ')</button>' +
       '<button class="danger" id="delsel"' + (S.sel.size ? '' : ' disabled') + '>🗑 Delete (' + S.sel.size + ')</button></div>';
-    h += '<p style="margin:4px 0 10px"><b>' + fmtNum(list.length) + ' player' + (list.length === 1 ? '' : 's') + '</b> <span class="muted">· ' + (q0 ? 'found in all players · numbers: ' : '') + esc(dayName) + ' · ' + fmtDur(sum((r) => r.secs)) + ' in the app, ' + fmtDur(sum((r) => r.play)) + ' doing activities · ' + fmtNum(sum((r) => r.games)) + ' games, ' + fmtNum(sum((r) => r.quizzes)) + ' quizzes and ' + fmtNum(sum((r) => r.school)) + ' My School finished · friends games: ' + fmtNum(sum((r) => r.won)) + ' won, ' + fmtNum(sum((r) => r.lost)) + ' lost</span></p>';
+    h += '<p style="margin:4px 0 10px"><b>' + fmtNum(list.length) + ' player' + (list.length === 1 ? '' : 's') + '</b> <span class="muted">· ' + (q0 ? 'found in all players · numbers: ' : '') + esc(dayName) + ' · ' + fmtDur(sum((r) => r.secs)) + ' in the app, ' + fmtDur(sum((r) => r.play)) + ' doing activities · ' + fmtNum(sum((r) => r.games)) + ' games, ' + fmtNum(sum((r) => r.quizzes)) + ' quizzes and ' + fmtNum(sum((r) => r.school)) + ' My School finished · friends games: ' + fmtNum(sum((r) => r.won)) + ' won, ' + fmtNum(sum((r) => r.lost)) + ' lost' + (list.some(isNewP) ? ' · <span class="newb" style="margin:0">⭐ ' + list.filter(isNewP).length + ' new</span> joined in these dates' : '') + '</span></p>';
     const N = 13 + (S.pick ? 1 : 0) + (S.cols ? 2 : 0);
     if (!list.length) h += '<div class="card empty">' + (q0 ? 'No player has this name or ID.' : S.day === '0' ? 'Nobody has played today yet.' : 'No players match.') + '</div>';
     else {
@@ -1736,8 +1745,9 @@
     }
     function rowHtml(p) {
       const r = rStats(p), c = S.cols ? pushCounts(p) : null;
-      return '<tr class="row" data-key="' + esc(p.key) + '">' + (S.pick ? '<td><input type="checkbox" class="sel" data-key="' + esc(p.key) + '"' + (S.sel.has(p.key) ? ' checked' : '') + ' aria-label="Select"></td>' : '') +
-        '<td><div class="nm">' + avatar(p) + '<div><b>' + esc(p.name) + '</b>' + (q0 || S.cols ? '<div class="key">' + esc(p.key) + '</div>' : '') + '</div></div></td>' +
+      const nw = isNewP(p);
+      return '<tr class="row' + (nw ? ' isnew' : '') + '" data-key="' + esc(p.key) + '">' + (S.pick ? '<td><input type="checkbox" class="sel" data-key="' + esc(p.key) + '"' + (S.sel.has(p.key) ? ' checked' : '') + ' aria-label="Select"></td>' : '') +
+        '<td><div class="nm">' + avatar(p) + '<div><b>' + esc(p.name) + '</b>' + newBadge(nw, fmtDate(p.first)) + (q0 || S.cols ? '<div class="key">' + esc(p.key) + '</div>' : '') + '</div></div></td>' +
         '<td style="white-space:nowrap"' + (p.cc ? ' title="' + esc(ccName(p.cc)) + '"' : '') + '>' + flag(p.cc) + (S.cols && p.cc ? ' ' + esc(ccName(p.cc)) : '') + '</td>' +
         '<td class="num">' + fmtNum(r.pts) + '</td><td class="num"><b>' + fmtDur(r.secs) + '</b></td><td class="num" title="' + esc(secLine(r.secT || {}, r.secs, r.play)) + '">' + fmtDur(r.play) + '</td><td class="num">' + r.games + '</td><td class="num">' + r.quizzes + '</td><td class="num">' + r.school + '</td>' +
         '<td class="num"' + (r.draw ? ' title="' + r.draw + ' tied"' : '') + '>' + r.won + '</td><td class="num">' + r.lost + '</td><td class="num">' + (p.coins == null ? '—' : fmtNum(p.coins)) + '</td>' +

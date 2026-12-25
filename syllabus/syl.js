@@ -105,9 +105,9 @@
       { id: 'maths', t: 'Maths', ic: '🧮', a: '#f59e0b', b: '#ef4444', book: 'NCERT Ganita Prakash topics (Parts 1 and 2)', f: 'data/c7-maths.js?v=967ea603' },
       { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'NCERT Curiosity topics', f: 'data/c7-science.js?v=310e2ac8' },
       { id: 'social', t: 'Social Science', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'NCERT Exploring Society: India and Beyond topics (Parts 1 and 2)', f: 'data/c7-social.js?v=942a3a06' },
-      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Poorvi · 5 units', f: 'data/c7-english.js?v=20bb61ac' },
+      { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'NCERT Poorvi · 15 lessons in 5 units', f: 'data/c7-english.js?v=f4112a45' },
       { id: 'grammar', t: 'English Grammar', ic: '✍️', a: '#0ea5e9', b: '#6366f1', book: 'Sentences to punctuation · word power · writing', f: 'data/c7-grammar.js?v=b85a0503' },
-      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT मल्हार के पाठ', lang: 'hi-IN', f: 'data/c7-hindi.js?v=aea92611' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT मल्हार · 10 पाठ', lang: 'hi-IN', f: 'data/c7-hindi.js?v=21f5cb50' },
       { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'संज्ञा से अव्यय तक · संधि, समास · लेखन', lang: 'hi-IN', f: 'data/c7-vyakaran.js?v=da2daff2' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · computer skills', f: 'data/c7-computer.js?v=602444a0' }
     ]
@@ -150,7 +150,7 @@
       var v = +(localStorage.getItem('kq_sylmv') || 0);
       // REBUILT: [step, class, subject, last old chapter] — a grouped book rebuilt lesson by lesson; its old chapter numbers now
       // hold different lessons, so stars on chapters 1..last are dropped once (step 5 on, 25 Dec 2026)
-      var REBUILT = [[5, '8', 'english', 5], [5, '8', 'hindi', 4]], MV = 5;
+      var REBUILT = [[5, '8', 'english', 5], [5, '8', 'hindi', 4], [6, '7', 'english', 5], [6, '7', 'hindi', 4]], MV = 6;
       if (v >= MV) return;
       var all = JSON.parse(localStorage.getItem('kq_syl') || '{}'), ch = 0;
       // step 1 (24 Dec 2026): grammar split out of Hindi / English; Class 9 Hindi rebuilt lesson by lesson

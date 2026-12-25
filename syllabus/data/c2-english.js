@@ -1,64 +1,77 @@
-/* Class 2 English — general CBSE topics (reading, poems, grammar), in our own words. Format: SYL.course in syllabus/learn.js. */
+/* Class 2 English — NCERT Mridang, all 13 lessons in 5 units, one chapter per lesson. Explanations and questions in our own words. Format: SYL.course in syllabus/learn.js. */
 SYL.course({ cls: 2, id: 'english', ch: [
  {
   "n": 1,
-  "title": "Unit 1 Fun with Friends: My Bicycle · Picture Reading (Out! Out!)",
-  "unit": "Mridang (lessons)",
+  "lbl": "1",
+  "unit": "Unit 1 · Fun with Friends",
+  "title": "My Bicycle",
   "c": [
    [
-    "My Bicycle (poem)",
-    "I have a **red bicycle**. I pedal and ride. **Trin… trin…** goes the bell, and my friends move aside.",
-    "🚲 🔔"
+    "A red bicycle",
+    "The child has a **red bicycle**. They **pedal** and ride, and ring the bell — **trin, trin**! — so friends move **aside**.",
+    "🚲"
    ],
    [
-    "Colours of the bicycle",
-    "The **seat is blue**. The **tyres and pedals are black**. I wear my little **helmet** and go everywhere.",
-    "🔵 ⚫ ⛑️"
+    "Colours",
+    "The **seat is blue**; the **tyres and pedals are black**.",
+    "🎨"
    ],
    [
-    "Out! Out!",
-    "On a holiday **Jeet** and **Babli** skip, play hide and seek, then **bat and ball**. The ball goes into **Mohit’s garden** — and the house is **locked**!",
-    "🏏 🏡"
+    "Fast or slow",
+    "Sometimes **fast**, sometimes **slow**, but the bicycle always stays **on track**.",
+    "💨"
    ],
    [
-    "A new ball",
-    "Babli makes a ball from **rags, paper and wool**, tied with **string**. The game starts again!",
-    "🧶 ⚾"
+    "Air and helmet",
+    "All it needs is some **air** in the tyres. The child puts on a little **helmet** and rides happily everywhere.",
+    "⛑️"
+   ],
+   [
+    "Sound “a”",
+    "Words like **ant, axe, apple** take **an**; words like **rat, cat, mat, pan, man, cap** have the short **a** sound.",
+    "🐜"
    ]
   ],
   "f": [
    [
-    "My bicycle is ____.",
+    "The bicycle is ____ in colour.",
     "red",
-    "blue",
     "green",
-    "black"
+    "blue",
+    "yellow"
    ],
    [
-    "The bell goes trin… ____",
-    "trin",
-    "ding",
-    "pop",
-    "buzz"
+    "The seat is ____.",
+    "blue",
+    "red",
+    "black",
+    "white"
    ],
    [
-    "The ball went into Mohit’s ____.",
-    "garden",
-    "school",
-    "river",
-    "car"
+    "The tyres and pedals are ____.",
+    "black",
+    "blue",
+    "pink",
+    "red"
    ],
    [
-    "Babli made a ball with rags, paper and ____.",
-    "wool",
-    "stone",
-    "glass",
-    "sand"
+    "To keep it moving, all I need is some ____.",
+    "air",
+    "water",
+    "oil",
+    "milk"
+   ],
+   [
+    "I put on my little ____.",
+    "helmet",
+    "cap",
+    "shoe",
+    "coat"
    ]
   ],
   "t": [
    [
-    "The seat of the bicycle is blue.",
+    "The bicycle bell goes trin, trin.",
     1
    ],
    [
@@ -67,182 +80,601 @@ SYL.course({ cls: 2, id: 'english', ch: [
     "The child puts on a little helmet."
    ],
    [
-    "Mohit’s house was locked.",
+    "The bicycle is sometimes fast and sometimes slow.",
     1
    ],
    [
-    "Jeet made the new ball.",
+    "The tyres are blue.",
     0,
-    "Babli made the new ball."
+    "The tyres are black; the seat is blue."
    ]
   ],
   "m": [
    [
-    "bicycle",
-    "pedal and ride"
+    "seat",
+    "blue"
+   ],
+   [
+    "tyres",
+    "black"
+   ],
+   [
+    "bell",
+    "trin, trin"
    ],
    [
     "helmet",
-    "keeps your head safe"
+    "keeps the head safe"
    ],
    [
-    "bat",
-    "hits the ball"
-   ],
-   [
-    "rope",
-    "for skipping"
+    "pedal",
+    "push with the feet"
    ]
   ],
   "d": [
    [
     "pedal",
-    "the part you push with your feet"
+    "push with your feet to move"
    ],
    [
     "aside",
     "to one side"
    ],
    [
-    "rags",
-    "old pieces of cloth"
+    "track",
+    "path"
    ],
    [
-    "courtyard",
-    "an open space inside a house"
+    "helmet",
+    "a hard cap that keeps the head safe"
+   ],
+   [
+    "everywhere",
+    "in all places"
    ]
   ],
   "q": [
    [
-    "What colour are the tyres?",
-    "Black",
-    "Red",
-    "Blue",
-    "White"
+    "Why does the child ring the bell?",
+    "So friends move aside",
+    "To sing",
+    "To wake up",
+    "To stop"
    ],
    [
     "What does the bicycle need to keep moving?",
     "Air in the tyres",
-    "Water",
     "Petrol",
-    "Milk"
+    "Water",
+    "A key"
    ],
    [
-    "Why did the game stop?",
-    "The ball went into a locked garden",
-    "It rained",
-    "Jeet was hungry",
-    "The bat broke"
+    "Who uses a wheelchair?",
+    "People who cannot walk easily",
+    "Only babies",
+    "Cooks",
+    "Drivers"
    ],
    [
-    "Who knew how to make a ball?",
-    "Babli",
-    "Jeet",
-    "Mohit",
-    "Mother"
+    "Which word takes “an”?",
+    "apple",
+    "cat",
+    "pan",
+    "mat"
    ],
    [
-    "What do we wear on our head when we ride?",
-    "A helmet",
-    "A cap",
-    "A crown",
-    "Glasses"
+    "How many wheels does a tricycle have?",
+    "Three",
+    "Two",
+    "One",
+    "Four"
    ]
   ],
-  "s": {
-   "q": "Which lesson?",
-   "bins": [
-    "My Bicycle",
-    "Out! Out!"
-   ],
-   "items": [
-    [
-     "trin… trin…",
-     0
-    ],
-    [
-     "helmet",
-     0
-    ],
-    [
-     "blue seat",
-     0
-    ],
-    [
-     "Jeet and Babli",
-     1
-    ],
-    [
-     "Mohit’s garden",
-     1
-    ],
-    [
-     "a ball of rags",
-     1
+  "x": [
+   {
+    "t": "Let us Write",
+    "s": "Answers",
+    "q": [
+     {
+      "q": "Name a part of a bicycle.",
+      "a": "pedal",
+      "w": [
+       "window",
+       "roof",
+       "tail"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "Fill in: ___ axe",
+      "a": "an",
+      "w": [
+       "a",
+       "the",
+       "two"
+      ],
+      "tip": ""
+     }
     ]
-   ]
-  },
+   }
+  ],
   "h": [
    [
-    "Make a ball",
-    "🧶",
-    "Make Babli’s ball.",
+    "Safe rider",
+    "⛑️",
+    "Look at a bicycle at home or in the street.",
     [
-     "Collect old rags and paper.",
-     "Roll them into a tight ball.",
-     "Tie it with string or wool.",
-     "Play catch with a friend!"
+     "Point to the seat, bell, tyres and pedals.",
+     "Talk about why a helmet is important.",
+     "Draw your dream bicycle and colour it."
     ]
    ]
-  ]
+  ],
+  "kind": "Unit 1 · Fun with Friends · Poem"
  },
  {
   "n": 2,
-  "title": "Unit 2 Welcome to My World: It is Fun · Seeing without Seeing",
-  "unit": "Mridang (lessons)",
+  "lbl": "2",
+  "unit": "Unit 1 · Fun with Friends",
+  "title": "Picture Reading · Out! Out!",
   "c": [
    [
-    "It is Fun (poem)",
-    "It’s fun to **leap like a lamb**, **climb like a cat**, **hop like a frog**, **swim like a fish**, **trot like a horse** and **fly like a bird**!",
-    "🐑 🐈 🐸"
+    "A holiday",
+    "It was a **holiday**. **Jeet and Babli** played many games — they **skipped the rope** and played **hide and seek**.",
+    "🪢"
    ],
    [
-    "I can act",
-    "I can act **just like them all** — it’s fun to be this, it’s fun to be that!",
-    "🤸 😄"
+    "Bat and ball",
+    "They played **bat and ball**. Jeet threw, Babli hit — the ball went into **Mohit’s garden**. The house was **locked**, so the game stopped.",
+    "🏏"
    ],
    [
-    "Seeing without Seeing",
-    "**Onshangla** tells **Ava** (mother) about a **new boy** in class. He **cannot see** and wears **black glasses**. How will he do things?",
-    "👦 🕶️"
+    "A new ball",
+    "Babli knew how to **make a ball**. She rolled **rags, paper and wool** and tied it with a **string**.",
+    "🧶"
    ],
    [
-    "A new game",
-    "Ava ties a scarf on Onshangla’s eyes. She knows a **rose** by **touch and smell**, and a **bell** by its **sound**. We can know things in many ways!",
-    "🌹 🔔 👃"
+    "The ball opens!",
+    "Now Babli threw and Jeet **hit hard**. The ball **opened up** and pieces **scattered** in the air!",
+    "💥"
+   ],
+   [
+    "Out! Out!",
+    "Babli jumped, **caught a piece of rag** and shouted, **“OUT! OUT!”**",
+    "🙌"
    ]
   ],
   "f": [
    [
-    "Leap like a ____.",
+    "It was a ____.",
+    "holiday",
+    "school day",
+    "rainy night",
+    "test day"
+   ],
+   [
+    "The ball went into ____’s garden.",
+    "Mohit",
+    "Jeet",
+    "Babli",
+    "Ravi"
+   ],
+   [
+    "Babli tied the ball with a ____.",
+    "string",
+    "chain",
+    "ribbon of gold",
+    "rope of iron"
+   ],
+   [
+    "Jeet hit the ball ____.",
+    "hard",
+    "softly",
+    "never",
+    "slowly"
+   ],
+   [
+    "Babli caught a piece of ____.",
+    "rag",
+    "glass",
+    "bread",
+    "stone"
+   ]
+  ],
+  "t": [
+   [
+    "Jeet and Babli skipped the rope.",
+    1
+   ],
+   [
+    "They got the ball back from Mohit’s house.",
+    0,
+    "The house was locked, so they could not."
+   ],
+   [
+    "Babli made a ball from rags, paper and wool.",
+    1
+   ],
+   [
+    "The new ball never broke.",
+    0,
+    "It opened up and scattered."
+   ]
+  ],
+  "m": [
+   [
+    "Jeet",
+    "hit the new ball hard"
+   ],
+   [
+    "Babli",
+    "made a new ball"
+   ],
+   [
+    "Mohit",
+    "his house was locked"
+   ],
+   [
+    "rope",
+    "skipping"
+   ],
+   [
+    "rags",
+    "old pieces of cloth"
+   ]
+  ],
+  "d": [
+   [
+    "skipped",
+    "jumped over a turning rope"
+   ],
+   [
+    "threw",
+    "sent through the air by hand"
+   ],
+   [
+    "rags",
+    "old torn cloth"
+   ],
+   [
+    "scattered",
+    "spread all around"
+   ],
+   [
+    "locked",
+    "shut with a lock"
+   ]
+  ],
+  "q": [
+   [
+    "Why did the first game stop?",
+    "The ball went into a locked house’s garden",
+    "It rained",
+    "They were tired",
+    "The bat broke"
+   ],
+   [
+    "What did Babli use to make the ball?",
+    "Rags, paper, wool and string",
+    "Plastic",
+    "Leather",
+    "Rubber"
+   ],
+   [
+    "What happened when Jeet hit the new ball?",
+    "It opened up and scattered",
+    "It went to the moon",
+    "It became bigger",
+    "Nothing"
+   ],
+   [
+    "Why did Babli shout “Out!”?",
+    "She caught a piece of the ball",
+    "Jeet left",
+    "It was night",
+    "She was angry"
+   ],
+   [
+    "Put in order: A) Jeet threw the ball B) Babli hit it C) It went into Mohit’s garden",
+    "A, B, C",
+    "C, B, A",
+    "B, A, C",
+    "C, A, B"
+   ]
+  ],
+  "x": [
+   {
+    "t": "Let us Speak",
+    "s": "Answers",
+    "q": [
+     {
+      "q": "Which game needs a bat and a ball?",
+      "a": "Cricket",
+      "w": [
+       "Hide and seek",
+       "Skipping",
+       "Kho-kho"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "What does Babli’s idea show?",
+      "a": "We can make toys from things at home",
+      "w": [
+       "Balls are bad",
+       "Games are boring",
+       "Never play"
+      ],
+      "tip": ""
+     }
+    ]
+   }
+  ],
+  "h": [
+   [
+    "Make a ball",
+    "🧶",
+    "With a grown-up, make a soft ball like Babli.",
+    [
+     "Roll old cloth and paper into a ball.",
+     "Tie it tightly with string.",
+     "Play catch in a safe place."
+    ]
+   ]
+  ],
+  "kind": "Unit 1 · Fun with Friends · Story"
+ },
+ {
+  "n": 3,
+  "lbl": "3",
+  "unit": "Unit 2 · Welcome to My World",
+  "title": "It is Fun",
+  "c": [
+   [
+    "Fun to be",
+    "The child says it is **fun to be this** and **fun to be that** — to act like animals!",
+    "😄"
+   ],
+   [
+    "Lamb and cat",
+    "To **leap** like a **lamb**, to **climb** like a **cat**.",
+    "🐑"
+   ],
+   [
+    "Frog and fish",
+    "To **hop** like a **frog**, to **swim** like a **fish**.",
+    "🐸"
+   ],
+   [
+    "Horse and bird",
+    "To **trot** like a **horse**, to **fly** like a **bird**.",
+    "🐎"
+   ],
+   [
+    "I can act",
+    "The child can **act just like them all** — what fun!",
+    "🎭"
+   ]
+  ],
+  "f": [
+   [
+    "To leap like a ____.",
     "lamb",
     "fish",
+    "snail",
+    "cow"
+   ],
+   [
+    "To climb like a ____.",
+    "cat",
+    "fish",
+    "horse",
+    "frog"
+   ],
+   [
+    "To hop like a ____.",
     "frog",
+    "horse",
+    "bird",
     "cat"
    ],
    [
-    "Swim like a ____.",
+    "To swim like a ____.",
     "fish",
     "cat",
-    "horse",
-    "bird"
+    "lamb",
+    "horse"
    ],
    [
-    "Onshangla smelled a ____.",
-    "rose",
-    "mango",
-    "bell",
-    "book"
+    "To trot like a ____.",
+    "horse",
+    "fish",
+    "frog",
+    "bird"
+   ]
+  ],
+  "t": [
+   [
+    "The fish swims in the poem.",
+    1
+   ],
+   [
+    "The frog trots in the poem.",
+    0,
+    "The frog hops; the horse trots."
+   ],
+   [
+    "The child likes to act like animals.",
+    1
+   ],
+   [
+    "The poem says it is boring to be a cat.",
+    0,
+    "It says it is fun."
+   ]
+  ],
+  "m": [
+   [
+    "lamb",
+    "leap"
+   ],
+   [
+    "cat",
+    "climb"
+   ],
+   [
+    "frog",
+    "hop"
+   ],
+   [
+    "fish",
+    "swim"
+   ],
+   [
+    "horse",
+    "trot"
+   ]
+  ],
+  "d": [
+   [
+    "leap",
+    "jump high"
+   ],
+   [
+    "climb",
+    "go up"
+   ],
+   [
+    "hop",
+    "small jumps"
+   ],
+   [
+    "trot",
+    "run with short steps (a horse)"
+   ],
+   [
+    "act",
+    "do like someone else"
+   ]
+  ],
+  "q": [
+   [
+    "What does a bird do in the poem?",
+    "Fly",
+    "Swim",
+    "Trot",
+    "Hop"
+   ],
+   [
+    "If you were a cat, what might you say?",
+    "Meow",
+    "Moo",
+    "Quack",
+    "Roar"
+   ],
+   [
+    "Which animal can swim, other than a fish?",
+    "Duck",
+    "Cat",
+    "Goat",
+    "Horse"
+   ],
+   [
+    "Which animal lives on trees?",
+    "Monkey",
+    "Fish",
+    "Cow",
+    "Frog"
+   ],
+   [
+    "Make a sentence with “climb”:",
+    "Monkeys climb trees.",
+    "Fish climb water.",
+    "Climb is a fruit.",
+    "I climb a song."
+   ]
+  ],
+  "x": [
+   {
+    "t": "Let us Write",
+    "s": "Answers",
+    "q": [
+     {
+      "q": "I can hop like a ____.",
+      "a": "frog",
+      "w": [
+       "fish",
+       "tree",
+       "cloud"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "Sound of a duck?",
+      "a": "quack",
+      "w": [
+       "bleat",
+       "croak",
+       "neigh"
+      ],
+      "tip": ""
+     }
+    ]
+   }
+  ],
+  "h": [
+   [
+    "Animal actions",
+    "🐾",
+    "Play “act like an animal” with family.",
+    [
+     "One person calls out an animal.",
+     "Everyone acts like it — leap, hop, trot, fly!",
+     "Say the poem with actions."
+    ]
+   ]
+  ],
+  "kind": "Unit 2 · Welcome to My World · Poem"
+ },
+ {
+  "n": 4,
+  "lbl": "4",
+  "unit": "Unit 2 · Welcome to My World",
+  "title": "Seeing without Seeing",
+  "c": [
+   [
+    "A quiet girl",
+    "**Onshangla** came home from school very **quiet**. Her mother — she calls her **Ava** — asked what happened.",
+    "👧"
+   ],
+   [
+    "A new boy",
+    "A **new boy** had come to class. He wears **black glasses** and **cannot see**. “How will he do things?” Onshangla wondered.",
+    "🕶️"
+   ],
+   [
+    "A new game",
+    "Ava tied a **scarf** over Onshangla’s eyes. Onshangla **touched** something soft and **smelled** it — **a rose**!",
+    "🌹"
+   ],
+   [
+    "Hear and taste",
+    "She **heard** trin-trin — **a bell**! She touched a glass and **tasted** — not water but **orange juice**!",
+    "🔔"
+   ],
+   [
+    "Other ways",
+    "Ava said: if a child **cannot see**, there are **other ways** to find out things — touch, smell, hearing, taste. “Be **friends** with the new boy.”",
+    "🤝"
+   ]
+  ],
+  "f": [
+   [
+    "Onshangla calls her mother ____.",
+    "Ava",
+    "Amma",
+    "Mummy",
+    "Aai"
    ],
    [
     "The new boy wears black ____.",
@@ -250,395 +682,1504 @@ SYL.course({ cls: 2, id: 'english', ch: [
     "shoes",
     "gloves",
     "socks"
+   ],
+   [
+    "Ava tied a ____ over Onshangla’s eyes.",
+    "scarf",
+    "rope",
+    "ribbon",
+    "belt"
+   ],
+   [
+    "Onshangla smelled the flower — it was a ____.",
+    "rose",
+    "lily",
+    "lotus",
+    "sunflower"
+   ],
+   [
+    "The drink was orange ____.",
+    "juice",
+    "milk",
+    "tea",
+    "water"
    ]
   ],
   "t": [
    [
-    "A horse trots.",
+    "The new boy cannot see.",
     1
    ],
    [
-    "A cat swims in the poem.",
+    "Onshangla found the rose by tasting it.",
     0,
-    "The cat climbs."
+    "She touched and smelled it."
    ],
    [
     "Onshangla knew the bell by its sound.",
     1
    ],
    [
-    "The new boy could see well.",
+    "Ava told her to stay away from the new boy.",
     0,
-    "He could not see."
+    "Ava hoped all would be friends with him."
    ]
   ],
   "m": [
    [
-    "lamb",
-    "leaps"
+    "rose",
+    "touch and smell"
    ],
    [
-    "cat",
-    "climbs"
+    "bell",
+    "hearing"
    ],
    [
-    "frog",
-    "hops"
+    "juice",
+    "taste"
    ],
    [
-    "horse",
-    "trots"
+    "scarf",
+    "covered the eyes"
    ],
    [
-    "bird",
-    "flies"
+    "Ava",
+    "mother"
    ]
   ],
   "d": [
    [
-    "trot",
-    "run with short steps, like a horse"
-   ],
-   [
-    "leap",
-    "jump high"
-   ],
-   [
-    "quietly",
-    "without noise"
+    "quiet",
+    "making no noise"
    ],
    [
     "sniff",
-    "smell with the nose"
+    "smell with short breaths"
+   ],
+   [
+    "remove",
+    "take off"
+   ],
+   [
+    "blink",
+    "shut and open the eyes quickly"
+   ],
+   [
+    "difficulties",
+    "problems"
    ]
   ],
   "q": [
    [
-    "How does a frog move in the poem?",
-    "It hops",
-    "It swims",
-    "It flies",
-    "It trots"
+    "Why was Onshangla quiet?",
+    "She was thinking about the new boy who cannot see",
+    "She was ill",
+    "She lost her bag",
+    "She was sleepy"
    ],
    [
-    "Who is Ava?",
-    "Onshangla’s mother",
-    "Her teacher",
-    "Her friend",
-    "The new boy"
+    "Why did Ava play the game?",
+    "To show there are other ways of knowing things",
+    "To win a prize",
+    "To hide the rose",
+    "To make her sleep"
    ],
    [
-    "How did Onshangla know it was a flower?",
-    "It felt soft",
+    "Which senses did Onshangla use?",
+    "Touch, smell, hearing, taste",
+    "Only sight",
+    "Only touch",
+    "None"
+   ],
+   [
+    "How did she know it was juice, not water?",
+    "She tasted it",
     "She saw it",
-    "It rang",
-    "It was hot"
+    "She heard it",
+    "Ava told her"
    ],
    [
-    "How did she know the bell?",
-    "By its sound",
-    "By its smell",
-    "By its colour",
-    "By its taste"
-   ],
-   [
-    "How can we help a classmate who cannot see?",
-    "Guide them kindly and be their friend",
-    "Laugh at them",
-    "Hide their things",
-    "Ignore them"
+    "What did Onshangla see when the scarf came off?",
+    "Her mother, Ava",
+    "The new boy",
+    "A dog",
+    "Her teacher"
    ]
   ],
-  "s": {
-   "q": "Which lesson?",
-   "bins": [
-    "It is Fun",
-    "Seeing without Seeing"
-   ],
-   "items": [
-    [
-     "leap like a lamb",
-     0
-    ],
-    [
-     "trot like a horse",
-     0
-    ],
-    [
-     "fly like a bird",
-     0
-    ],
-    [
-     "Onshangla",
-     1
-    ],
-    [
-     "scarf on the eyes",
-     1
-    ],
-    [
-     "smell the rose",
-     1
+  "x": [
+   {
+    "t": "Let us Speak",
+    "s": "Answers",
+    "q": [
+     {
+      "q": "With eyes closed, how can you tell sugar?",
+      "a": "By tasting it",
+      "w": [
+       "By looking",
+       "By hearing it",
+       "You cannot"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "How can we help a classmate who cannot see?",
+      "a": "Be a kind friend and help when asked",
+      "w": [
+       "Laugh at them",
+       "Ignore them",
+       "Move their things"
+      ],
+      "tip": ""
+     }
     ]
-   ]
-  },
+   }
+  ],
   "h": [
    [
-    "Touch and guess",
+    "Guess with eyes closed",
     "🙈",
-    "Play Ava’s game.",
+    "Play Ava’s game at home with a grown-up.",
     [
-     "Close your eyes (or tie a soft scarf).",
-     "Ask someone to give you 5 safe things.",
-     "Guess them by touch, smell or sound.",
-     "Swap turns."
+     "Cover your eyes with a soft cloth.",
+     "Guess things by touch, smell, sound and taste (only safe foods).",
+     "Find where a clap is coming from."
     ]
    ]
-  ]
+  ],
+  "kind": "Unit 2 · Welcome to My World · Story"
  },
  {
-  "n": 3,
-  "title": "Unit 3 Going Places: Come Back Soon · Between Home and School · This is My Town",
-  "unit": "Mridang (lessons)",
+  "n": 5,
+  "lbl": "5",
+  "unit": "Unit 3 · Going Places",
+  "title": "Come Back Soon",
   "c": [
    [
-    "Come Back Soon (poem)",
-    "Take a **bus**, a **train**, a **boat**, a **plane**, a **taxi** or a **car** — near or far. Take a **rocket to the moon**, but **come back soon**!",
-    "🚌 🚂 🚀"
+    "Many ways to go",
+    "Take a **bus** or a **train**, a **boat** or a **plane**!",
+    "🚌"
    ],
    [
-    "Between Home and School",
-    "**Ravi** (Class 2) walks to school past **paddy fields** and a **mango grove**. He jumps over **canals** and watches **garden lizards** — yet reaches **on time**!",
-    "🌾 🥭 🦎"
+    "Near or far",
+    "Take a **taxi**, take a **car** — maybe **near**, maybe **far**.",
+    "🚕"
    ],
    [
-    "This is My Town",
-    "Town → **street** → **house** → **room** → **bed** → **basket** → **flowers**. Each thing is **in** or **on** the next.",
-    "🏘️ 🧺 🌸"
+    "To the moon",
+    "You can even take a **rocket** to the **moon**…",
+    "🚀"
    ],
    [
-    "In and on",
-    "Flowers are **in** the basket. The basket is **on** the bed. The bed is **in** the room.",
-    "📦"
+    "Come back",
+    "…but be sure to **come back soon**!",
+    "🏠"
+   ],
+   [
+    "Land, air, water",
+    "Vehicles move on **land** (bus, car), in the **air** (plane, helicopter) or on **water** (boat, ship).",
+    "🌍"
    ]
   ],
   "f": [
    [
+    "Take a bus or take a ____.",
+    "train",
+    "cow",
+    "tree",
+    "house"
+   ],
+   [
+    "Take a boat or take a ____.",
+    "plane",
+    "cake",
+    "book",
+    "shoe"
+   ],
+   [
+    "Maybe near or maybe ____.",
+    "far",
+    "car",
+    "star",
+    "jar"
+   ],
+   [
     "Take a rocket to the ____.",
     "moon",
     "sea",
-    "school",
-    "shop"
+    "shop",
+    "school"
    ],
    [
-    "Ravi walks past the ____ fields.",
-    "paddy",
-    "cotton",
-    "tea",
-    "ice"
-   ],
-   [
-    "The basket is ____ the bed.",
-    "on",
-    "in",
-    "under",
-    "behind"
-   ],
-   [
-    "There are flowers ____ the basket.",
-    "in",
-    "on",
-    "under",
-    "over"
+    "Be sure to come back ____.",
+    "soon",
+    "never",
+    "late",
+    "slow"
    ]
   ],
   "t": [
+   [
+    "The poem names a rocket.",
+    1
+   ],
+   [
+    "A ship moves on land.",
+    0,
+    "A ship moves on water."
+   ],
    [
     "The poem asks us to come back soon.",
     1
    ],
    [
-    "Ravi goes to school by bus.",
+    "A helicopter moves on water.",
     0,
-    "He goes on foot."
+    "It moves in the air."
+   ]
+  ],
+  "m": [
+   [
+    "bus",
+    "land"
    ],
    [
-    "Ravi reaches school on time.",
+    "plane",
+    "air"
+   ],
+   [
+    "boat",
+    "water"
+   ],
+   [
+    "rocket",
+    "space"
+   ],
+   [
+    "moon",
+    "soon"
+   ]
+  ],
+  "d": [
+   [
+    "travel",
+    "go from one place to another"
+   ],
+   [
+    "near",
+    "close by"
+   ],
+   [
+    "far",
+    "a long way away"
+   ],
+   [
+    "rocket",
+    "a vehicle that goes to space"
+   ],
+   [
+    "soon",
+    "in a short time"
+   ]
+  ],
+  "q": [
+   [
+    "Where does the rocket go?",
+    "To the moon",
+    "To the shop",
+    "To school",
+    "To the sea"
+   ],
+   [
+    "Which moves on water?",
+    "Yacht",
+    "Truck",
+    "Jeep",
+    "Tractor"
+   ],
+   [
+    "Which moves in the air?",
+    "Aeroplane",
+    "Cart",
+    "Raft",
+    "Taxi"
+   ],
+   [
+    "Which rhymes with “moon”?",
+    "soon",
+    "car",
+    "train",
+    "boat"
+   ],
+   [
+    "Which word has the short “u” sound?",
+    "bus",
+    "cake",
+    "bike",
+    "boat"
+   ]
+  ],
+  "x": [
+   {
+    "t": "Let us Write",
+    "s": "Make a List",
+    "q": [
+     {
+      "q": "Tractor moves on ____.",
+      "a": "land",
+      "w": [
+       "air",
+       "water",
+       "space"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "Raft moves on ____.",
+      "a": "water",
+      "w": [
+       "land",
+       "air",
+       "rails"
+      ],
+      "tip": ""
+     }
+    ]
+   }
+  ],
+  "h": [
+   [
+    "Vehicle sort",
+    "🚗",
+    "Cut out or draw vehicles.",
+    [
+     "Make three columns: Land, Air, Water.",
+     "Put each vehicle in the right column.",
+     "Draw your own dream vehicle — wheels or wings!"
+    ]
+   ]
+  ],
+  "kind": "Unit 3 · Going Places · Poem"
+ },
+ {
+  "n": 6,
+  "lbl": "6",
+  "unit": "Unit 3 · Going Places",
+  "title": "Between Home and School",
+  "c": [
+   [
+    "Ravi",
+    "Hello! I am **Ravi**, in **Class 2**. My friend and I go to school **on foot**.",
+    "🚶"
+   ],
+   [
+    "The route",
+    "We pass the **paddy fields**, the **mango grove**, and then reach the **main road** — the **shortest route**.",
+    "🌾"
+   ],
+   [
+    "Fun on the way",
+    "We **jump over canals**, **climb trees**, **swing from branches** and watch **garden lizards**!",
+    "🦎"
+   ],
+   [
+    "On time",
+    "Yet we always **reach school on time**.",
+    "⏰"
+   ],
+   [
+    "Sound “ch”",
+    "**ch** words: **chart, chalk, chair, lunch, chips, teacher**.",
+    "🪑"
+   ]
+  ],
+  "f": [
+   [
+    "Ravi studies in Class ____.",
+    "2",
+    "5",
+    "1",
+    "4"
+   ],
+   [
+    "They go to school on ____.",
+    "foot",
+    "bus",
+    "boat",
+    "horse"
+   ],
+   [
+    "They pass the paddy fields and the mango ____.",
+    "grove",
+    "shop",
+    "river",
+    "hill"
+   ],
+   [
+    "They jump over the ____.",
+    "canals",
+    "cars",
+    "walls",
+    "houses"
+   ],
+   [
+    "They watch garden ____.",
+    "lizards",
+    "lions",
+    "fish",
+    "cows"
+   ]
+  ],
+  "t": [
+   [
+    "Ravi goes to school by car.",
+    0,
+    "He walks with his friend."
+   ],
+   [
+    "They take the shortest route.",
     1
    ],
    [
-    "The house is in the street.",
+    "They are late every day.",
+    0,
+    "They reach school on time."
+   ],
+   [
+    "They swing from branches.",
     1
    ]
   ],
   "m": [
    [
-    "boat",
-    "on water"
+    "paddy",
+    "rice plant"
    ],
    [
-    "plane",
-    "in the sky"
+    "grove",
+    "group of trees"
    ],
    [
-    "train",
-    "on tracks"
+    "canal",
+    "small water channel"
    ],
    [
-    "rocket",
-    "to the moon"
+    "route",
+    "way"
+   ],
+   [
+    "lizard",
+    "small crawling animal"
    ]
   ],
   "d": [
    [
-    "grove",
-    "a group of trees"
+    "paddy",
+    "rice in the field"
    ],
    [
-    "canal",
-    "a narrow waterway"
+    "grove",
+    "a small group of trees"
    ],
    [
     "route",
-    "the way you take"
+    "the way you go"
    ],
    [
-    "paddy",
-    "rice growing in a field"
+    "canal",
+    "a man-made water channel"
+   ],
+   [
+    "branches",
+    "arms of a tree"
    ]
   ],
   "q": [
    [
-    "Which goes on water?",
-    "A boat",
-    "A train",
-    "A taxi",
-    "A car"
+    "Which things does Ravi see on the way?",
+    "Paddy fields, mango grove, canals, lizards",
+    "Hospital and train",
+    "Water park",
+    "Cars only"
    ],
    [
-    "How does Ravi go to school?",
-    "On foot",
-    "By car",
-    "By plane",
-    "By boat"
+    "Why do they take this way?",
+    "It is the shortest route",
+    "It is the longest",
+    "It has shops",
+    "Their bus goes there"
    ],
    [
-    "What does Ravi watch on the way?",
-    "Garden lizards",
-    "Ships",
-    "Rockets",
-    "Camels"
+    "Fill in: Today I have brought upma for lun__.",
+    "ch",
+    "sh",
+    "th",
+    "ph"
    ],
    [
-    "Where are the flowers in “This is My Town”?",
-    "In the basket",
-    "On the street",
-    "Under the bed",
-    "In the town hall"
+    "Unscramble “ohme”:",
+    "home",
+    "mohe",
+    "hemo",
+    "ehom"
    ],
    [
-    "Which is the biggest place in the poem?",
-    "Town",
-    "Room",
-    "Basket",
-    "Bed"
+    "What is Ravi’s way to school like?",
+    "Fun and full of nature",
+    "Boring",
+    "Dark",
+    "Noisy with traffic only"
    ]
   ],
-  "s": {
-   "q": "Which lesson?",
-   "bins": [
-    "Come Back Soon",
-    "Home and School",
-    "My Town"
-   ],
-   "items": [
-    [
-     "rocket",
-     0
-    ],
-    [
-     "taxi",
-     0
-    ],
-    [
-     "mango grove",
-     1
-    ],
-    [
-     "canals",
-     1
-    ],
-    [
-     "street",
-     2
-    ],
-    [
-     "basket on the bed",
-     2
+  "x": [
+   {
+    "t": "Let us Write",
+    "s": "Answers",
+    "q": [
+     {
+      "q": "Unscramble “nalac”:",
+      "a": "canal",
+      "w": [
+       "lacan",
+       "nacla",
+       "alcan"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "Our Tea__er put up a new __art.",
+      "a": "ch, ch",
+      "w": [
+       "sh, sh",
+       "th, th",
+       "ph, ph"
+      ],
+      "tip": ""
+     }
     ]
-   ]
-  },
+   }
+  ],
   "h": [
    [
-    "My way to school",
+    "My route",
     "🗺️",
-    "Draw your route.",
+    "Draw your way from home to school.",
     [
-     "Draw your home and your school.",
-     "Draw 3 things you pass on the way.",
-     "Write how you travel.",
-     "Write your street and town name."
+     "Mark your home and your school.",
+     "Draw three things you pass on the way.",
+     "Ask a grown-up about their longest journey."
     ]
    ]
-  ]
+  ],
+  "kind": "Unit 3 · Going Places · Story"
  },
  {
-  "n": 4,
-  "title": "Unit 4 Life Around Us: A Show of Clouds · My Name · The Crow · The Smart Monkey",
-  "unit": "Mridang (lessons)",
+  "n": 7,
+  "lbl": "7",
+  "unit": "Unit 3 · Going Places",
+  "title": "This is My Town",
   "c": [
    [
-    "A Show of Clouds (poem)",
-    "Lying on my back, I see clouds like a **big white bear**, a **ship** on a white sea, and an **elephant** waving its trunk!",
-    "☁️ 🐻 🐘"
+    "My town",
+    "In my **town** there are **streets**.",
+    "🏙️"
    ],
    [
-    "My Name",
-    "A little **fly** forgets its name. It asks the **ant**, **tree**, **cow**, **grass** and a **leaf**. When the wind makes the leaf **fly**, it remembers: “**My name is Fly!**”",
-    "🪰 🍃"
+    "Street and house",
+    "In my street there are **houses**; in my house there are **rooms**.",
+    "🏠"
    ],
    [
-    "The Crow (poem)",
-    "A crow sticks **peacock feathers** on itself to look beautiful. The other crows laugh: “You are **beautiful in black**. We love you for **what you are**.”",
-    "🐦‍⬛ 🦚"
+    "Room and bed",
+    "In my room there is a **bed**; on the bed there is a **basket**.",
+    "🛏️"
    ],
    [
-    "The Smart Monkey",
-    "**Anju** and **Farida** throw their packet and bottle down. A **monkey** puts its **banana peel** in the **dustbin**! The girls feel **ashamed** and pick up their litter.",
-    "🐒 🗑️"
+    "Flowers",
+    "In the basket there are some **flowers**.",
+    "💐"
+   ],
+   [
+    "Back again",
+    "Then it goes back: flowers in a basket, basket on the bed, bed in the room, room in the house, house in the street, **street in the town**.",
+    "🔁"
    ]
   ],
   "f": [
    [
-    "In the clouds I see a big white ____.",
-    "bear",
-    "cat",
-    "car",
+    "In my town, there are ____.",
+    "streets",
+    "oceans",
+    "deserts",
+    "forests"
+   ],
+   [
+    "In my street, there are ____.",
+    "houses",
+    "ships",
+    "trains",
+    "lakes"
+   ],
+   [
+    "In my room, there is a ____.",
+    "bed",
+    "boat",
+    "cow",
     "tree"
    ],
    [
-    "The fly asked the ant, the tree and the ____.",
-    "cow",
+    "On the bed, there is a ____.",
+    "basket",
+    "car",
     "cat",
-    "fish",
-    "lion"
+    "pond"
    ],
    [
-    "The crow stuck ____ feathers on himself.",
+    "In the basket, there are some ____.",
+    "flowers",
+    "fish",
+    "stones",
+    "shoes"
+   ]
+  ],
+  "t": [
+   [
+    "The basket is on the bed.",
+    1
+   ],
+   [
+    "The flowers are in the street.",
+    0,
+    "The flowers are in the basket."
+   ],
+   [
+    "The house is in the street.",
+    1
+   ],
+   [
+    "The town is in the room.",
+    0,
+    "The room is in the house, in the street, in the town."
+   ]
+  ],
+  "m": [
+   [
+    "flowers",
+    "in the basket"
+   ],
+   [
+    "basket",
+    "on the bed"
+   ],
+   [
+    "bed",
+    "in the room"
+   ],
+   [
+    "room",
+    "in the house"
+   ],
+   [
+    "street",
+    "in the town"
+   ]
+  ],
+  "d": [
+   [
+    "town",
+    "a place bigger than a village"
+   ],
+   [
+    "street",
+    "a road with houses"
+   ],
+   [
+    "basket",
+    "a box made of woven strips"
+   ],
+   [
+    "address",
+    "where you live"
+   ],
+   [
+    "room",
+    "a part of a house"
+   ]
+  ],
+  "q": [
+   [
+    "What is the smallest thing in the poem?",
+    "Flowers",
+    "Town",
+    "Street",
+    "House"
+   ],
+   [
+    "What is the biggest place in the poem?",
+    "Town",
+    "Room",
+    "Bed",
+    "Basket"
+   ],
+   [
+    "Make a word: b-e-d",
+    "bed",
+    "deb",
+    "ebd",
+    "dbe"
+   ],
+   [
+    "Make a word: r-o-o-m",
+    "room",
+    "moor",
+    "orom",
+    "mroo"
+   ],
+   [
+    "What comes in an address?",
+    "House number, street, town, state, country",
+    "Favourite food",
+    "Shoe size",
+    "Teacher’s name"
+   ]
+  ],
+  "x": [
+   {
+    "t": "Let us Write",
+    "s": "My address",
+    "q": [
+     {
+      "q": "Which comes last in an address?",
+      "a": "Country",
+      "w": [
+       "House No.",
+       "Street",
+       "Name"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "Make a word: t-o-w-n",
+      "a": "town",
+      "w": [
+       "wont",
+       "nwot",
+       "otwn"
+      ],
+      "tip": ""
+     }
+    ]
+   }
+  ],
+  "h": [
+   [
+    "My address card",
+    "📮",
+    "Write your home address on a card.",
+    [
+     "House number and street.",
+     "Area, town, state and country.",
+     "Learn it by heart and say it to a grown-up."
+    ]
+   ]
+  ],
+  "kind": "Unit 3 · Going Places · Poem"
+ },
+ {
+  "n": 8,
+  "lbl": "8",
+  "unit": "Unit 4 · Life Around Us",
+  "title": "A Show of Clouds",
+  "c": [
+   [
+    "Looking up",
+    "The child **lies on their back**, looking up at the **sky**.",
+    "☁️"
+   ],
+   [
+    "A white bear",
+    "They see a **big white bear** looking down at them.",
+    "🐻‍❄️"
+   ],
+   [
+    "A ship",
+    "They see a **ship sailing** on a **white sea**.",
+    "⛵"
+   ],
+   [
+    "An elephant",
+    "They see an **elephant waving its trunk**!",
+    "🐘"
+   ],
+   [
+    "See what you want",
+    "It is **fun** to see **whatever you want to see** in the clouds.",
+    "😊"
+   ]
+  ],
+  "f": [
+   [
+    "As I lie on my ____.",
+    "back",
+    "bed",
+    "head",
+    "feet"
+   ],
+   [
+    "I see a big white ____.",
+    "bear",
+    "cat",
+    "car",
+    "cake"
+   ],
+   [
+    "I see a ship ____.",
+    "sailing",
+    "flying",
+    "running",
+    "sleeping"
+   ],
+   [
+    "An elephant waving its ____.",
+    "trunk",
+    "tail",
+    "ear",
+    "leg"
+   ],
+   [
+    "To see whatever I want to ____.",
+    "see",
+    "eat",
+    "buy",
+    "sing"
+   ]
+  ],
+  "t": [
+   [
+    "The child sees shapes in the clouds.",
+    1
+   ],
+   [
+    "The bear in the sky is black.",
+    0,
+    "It is a big white bear."
+   ],
+   [
+    "The ship sails on a white sea.",
+    1
+   ],
+   [
+    "The child is standing on a roof.",
+    0,
+    "The child is lying on their back."
+   ]
+  ],
+  "m": [
+   [
+    "bear",
+    "white"
+   ],
+   [
+    "ship",
+    "sailing"
+   ],
+   [
+    "elephant",
+    "trunk"
+   ],
+   [
+    "sky",
+    "up"
+   ],
+   [
+    "ground",
+    "down"
+   ]
+  ],
+  "d": [
+   [
+    "lie",
+    "rest flat"
+   ],
+   [
+    "sailing",
+    "moving on water"
+   ],
+   [
+    "waving",
+    "moving from side to side"
+   ],
+   [
+    "sky",
+    "the space above us"
+   ],
+   [
+    "cloud",
+    "white or grey shape in the sky"
+   ]
+  ],
+  "q": [
+   [
+    "Which animals did the child see in the clouds?",
+    "A bear and an elephant",
+    "A lion and a tiger",
+    "A dog and a cat",
+    "A fish and a frog"
+   ],
+   [
+    "What colours can clouds be?",
+    "White, grey, black (red at sunset)",
+    "Green",
+    "Blue and green",
+    "Purple only"
+   ],
+   [
+    "What do you see in the sky at night?",
+    "Moon and stars",
+    "Sun",
+    "Rainbow",
+    "Clouds of fire"
+   ],
+   [
+    "What do you see in the sky during the day?",
+    "Sun, clouds, birds",
+    "Stars only",
+    "Moon only",
+    "Nothing"
+   ],
+   [
+    "How does the child feel?",
+    "Happy — it is fun",
+    "Scared",
+    "Angry",
+    "Bored"
+   ]
+  ],
+  "x": [
+   {
+    "t": "Let us Speak",
+    "s": "Answers",
+    "q": [
+     {
+      "q": "When I look down, I see ____.",
+      "a": "the ground",
+      "w": [
+       "the sky",
+       "the clouds",
+       "the moon"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "Which word rhymes with “sky”?",
+      "a": "my",
+      "w": [
+       "sea",
+       "back",
+       "bear"
+      ],
+      "tip": ""
+     }
+    ]
+   }
+  ],
+  "h": [
+   [
+    "Cloud watching",
+    "🌥️",
+    "Watch clouds with a grown-up.",
+    [
+     "Lie on a mat in a safe open place.",
+     "Find three shapes in the clouds.",
+     "Draw them and tell the class tomorrow."
+    ]
+   ]
+  ],
+  "kind": "Unit 4 · Life Around Us · Poem"
+ },
+ {
+  "n": 9,
+  "lbl": "9",
+  "unit": "Unit 4 · Life Around Us",
+  "title": "My Name",
+  "c": [
+   [
+    "A forgetful fly",
+    "A **little fly** forgot his **name**! He tried and tried to remember, but could not.",
+    "🪰"
+   ],
+   [
+    "Ant and tree",
+    "He asked an **ant** — “Ask the **tree** I climb.” The tree said, “Ask the **cow** in my **shade**.”",
+    "🐜"
+   ],
+   [
+    "Cow and grass",
+    "The cow said, “Ask the **grass** I eat.” The grass said, “Ask the **leaves** fallen on me.”",
+    "🐄"
+   ],
+   [
+    "The wind blows",
+    "Just as a **leaf** was about to answer, the **wind blew** and the leaf began to **fly**.",
+    "🍃"
+   ],
+   [
+    "I am Fly!",
+    "Seeing it, the fly remembered: **“My name is Fly!”** He was so happy.",
+    "😃"
+   ]
+  ],
+  "f": [
+   [
+    "A little ____ forgot his name.",
+    "fly",
+    "bee",
+    "ant",
+    "bird"
+   ],
+   [
+    "The ant said, “Ask the ____ I climb.”",
+    "tree",
+    "wall",
+    "hill",
+    "cow"
+   ],
+   [
+    "The cow was sleeping in the tree’s ____.",
+    "shade",
+    "house",
+    "pond",
+    "nest"
+   ],
+   [
+    "The cow said, “Ask the ____ I eat.”",
+    "grass",
+    "leaf",
+    "fruit",
+    "bread"
+   ],
+   [
+    "The ____ blew and the leaf began to fly.",
+    "wind",
+    "cow",
+    "rain",
+    "sun"
+   ]
+  ],
+  "t": [
+   [
+    "The fly asked the ant first.",
+    1
+   ],
+   [
+    "The leaf told the fly his name.",
+    0,
+    "The wind blew; seeing the leaf fly, he remembered."
+   ],
+   [
+    "The cow eats grass.",
+    1
+   ],
+   [
+    "The fly’s name was Bee.",
+    0,
+    "His name was Fly."
+   ]
+  ],
+  "m": [
+   [
+    "ant",
+    "climbs the tree"
+   ],
+   [
+    "tree",
+    "gives shade to the cow"
+   ],
+   [
+    "cow",
+    "eats grass"
+   ],
+   [
+    "grass",
+    "leaves fall on it"
+   ],
+   [
+    "wind",
+    "made the leaf fly"
+   ]
+  ],
+  "d": [
+   [
+    "remember",
+    "bring back to mind"
+   ],
+   [
+    "forgot",
+    "could not remember"
+   ],
+   [
+    "shade",
+    "cool dark place under a tree"
+   ],
+   [
+    "dear",
+    "a kind way to call someone"
+   ],
+   [
+    "wind",
+    "moving air"
+   ]
+  ],
+  "q": [
+   [
+    "Put in order: grass, ant, cow, tree",
+    "ant, tree, cow, grass",
+    "grass, cow, tree, ant",
+    "tree, ant, grass, cow",
+    "cow, ant, grass, tree"
+   ],
+   [
+    "How did the fly find his name?",
+    "He saw the leaf fly in the wind",
+    "The ant told him",
+    "He read it",
+    "His mother told him"
+   ],
+   [
+    "Sound of a bee?",
+    "buzz",
+    "caw",
+    "roar",
+    "quack"
+   ],
+   [
+    "Sound of a crow?",
+    "caw",
+    "chirp",
+    "meow",
+    "buzz"
+   ],
+   [
+    "If you forget your name, whom would you ask?",
+    "Parents or teacher",
+    "A tree",
+    "A stone",
+    "Nobody"
+   ]
+  ],
+  "x": [
+   {
+    "t": "Let us Listen",
+    "s": "Answers",
+    "q": [
+     {
+      "q": "A sparrow can ____.",
+      "a": "chirp",
+      "w": [
+       "roar",
+       "moo",
+       "bark"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "A lion can ____.",
+      "a": "roar",
+      "w": [
+       "quack",
+       "chirp",
+       "buzz"
+      ],
+      "tip": ""
+     }
+    ]
+   }
+  ],
+  "h": [
+   [
+    "Name story",
+    "📛",
+    "Ask your family why they chose your name.",
+    [
+     "Find out what your name means.",
+     "Write your name in big letters and decorate it.",
+     "Clap once for each part of your name."
+    ]
+   ]
+  ],
+  "kind": "Unit 4 · Life Around Us · Story"
+ },
+ {
+  "n": 10,
+  "lbl": "10",
+  "unit": "Unit 4 · Life Around Us",
+  "title": "The Crow",
+  "c": [
+   [
+    "A black crow",
+    "A **crow** was **black**. He wanted to be **beautiful** and grow **colourful feathers**.",
+    "🐦‍⬛"
+   ],
+   [
+    "Peacock feathers",
+    "He found a **peacock feather** and stuck it in his **tail**, then picked up **all the others**.",
+    "🦚"
+   ],
+   [
+    "Dressed up",
+    "He stuck them on his **wings** and one on his **head**, and **danced**: “I am beautiful now!”",
+    "💃"
+   ],
+   [
+    "Friends laugh",
+    "The other crows laughed: “What a **fool** you are!”",
+    "😂"
+   ],
+   [
+    "Be yourself",
+    "“You are **beautiful in black**. We **love you for what you are**.” Real beauty is in **who you are**.",
+    "❤️"
+   ]
+  ],
+  "f": [
+   [
+    "The crow was ____.",
+    "black",
+    "white",
+    "green",
+    "red"
+   ],
+   [
+    "He found one ____ feather.",
     "peacock",
     "parrot",
     "hen",
     "duck"
+   ],
+   [
+    "He stuck it in his ____.",
+    "tail",
+    "nest",
+    "tree",
+    "beak"
+   ],
+   [
+    "The other crows ____ at him.",
+    "laughed",
+    "cried",
+    "shouted",
+    "slept"
+   ],
+   [
+    "You are beautiful in ____.",
+    "black",
+    "blue",
+    "gold",
+    "pink"
+   ]
+  ],
+  "t": [
+   [
+    "The crow wanted colourful feathers.",
+    1
+   ],
+   [
+    "The other crows loved the peacock feathers.",
+    0,
+    "They laughed and said he was beautiful in black."
+   ],
+   [
+    "The crow danced after dressing up.",
+    1
+   ],
+   [
+    "The crow found the feathers in a shop.",
+    0,
+    "He found them on the ground."
+   ]
+  ],
+  "m": [
+   [
+    "crow",
+    "black"
+   ],
+   [
+    "peacock",
+    "colourful feathers"
+   ],
+   [
+    "wings",
+    "feathers stuck on them"
+   ],
+   [
+    "friends",
+    "love him as he is"
+   ],
+   [
+    "fool",
+    "silly person"
+   ]
+  ],
+  "d": [
+   [
+    "beautiful",
+    "very nice to look at"
+   ],
+   [
+    "colourful",
+    "with many colours"
+   ],
+   [
+    "feather",
+    "what covers a bird’s body"
+   ],
+   [
+    "fool",
+    "a silly person"
+   ],
+   [
+    "another",
+    "one more"
+   ]
+  ],
+  "q": [
+   [
+    "What did the crow want?",
+    "To be beautiful with colourful feathers",
+    "Food",
+    "A new nest",
+    "To sing"
+   ],
+   [
+    "What did the other crows say?",
+    "You are beautiful in black",
+    "You look great",
+    "Go away",
+    "Find more feathers"
+   ],
+   [
+    "What does the poem teach?",
+    "Love yourself as you are",
+    "Copy others",
+    "Colour is everything",
+    "Hide your feathers"
+   ],
+   [
+    "Clap the syllables: pea-cock",
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   [
+    "Clap the syllables: beau-ti-ful",
+    "3",
+    "2",
+    "1",
+    "4"
+   ]
+  ],
+  "x": [
+   {
+    "t": "Let us Speak",
+    "s": "Answers",
+    "q": [
+     {
+      "q": "One good thing about crows:",
+      "a": "They are clever and clean up",
+      "w": [
+       "They are lazy",
+       "They cannot fly",
+       "They are pink"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "Rhyme: crow / ____",
+      "a": "know",
+      "w": [
+       "bird",
+       "black",
+       "feather"
+      ],
+      "tip": ""
+     }
+    ]
+   }
+  ],
+  "h": [
+   [
+    "Kind words",
+    "💬",
+    "Say one good thing about each friend or family member.",
+    [
+     "Talk about their kindness, not their looks.",
+     "Draw your favourite bird.",
+     "Write its name below."
+    ]
+   ]
+  ],
+  "kind": "Unit 4 · Life Around Us · Poem"
+ },
+ {
+  "n": 11,
+  "lbl": "11",
+  "unit": "Unit 4 · Life Around Us",
+  "title": "The Smart Monkey",
+  "c": [
+   [
+    "Shopping",
+    "**Anju** bought a **bag** and **Farida** a **water bottle**. Then they bought **groundnuts** and **juice**.",
+    "🛍️"
+   ],
+   [
+    "Under a tree",
+    "Tired, they sat on a **bench under a tree**. A **monkey** sat on a branch above — they did not see it.",
+    "🌳"
+   ],
+   [
+    "Litter",
+    "They ate the groundnuts and **threw the packet down**; drank the juice and **threw the bottle down**.",
+    "🗑️"
+   ],
+   [
+    "The monkey",
+    "The monkey ate a **banana**, climbed down and threw the **peel into the dustbin**!",
+    "🐒"
+   ],
+   [
+    "Ashamed",
+    "The girls felt **ashamed**, picked up the packet and bottle and put them in the **dustbin**.",
+    "😳"
+   ]
+  ],
+  "f": [
+   [
+    "Anju bought a ____.",
+    "bag",
+    "bottle",
+    "banana",
+    "book"
+   ],
+   [
+    "Farida bought a water ____.",
+    "bottle",
+    "bag",
+    "jug",
+    "cup"
+   ],
+   [
+    "They sat on a ____ under a tree.",
+    "bench",
+    "rock",
+    "chair",
+    "swing"
+   ],
+   [
+    "The monkey had a ____.",
+    "banana",
+    "mango",
+    "nut",
+    "apple"
    ],
    [
     "The monkey threw the peel into the ____.",
@@ -650,245 +2191,256 @@ SYL.course({ cls: 2, id: 'english', ch: [
   ],
   "t": [
    [
-    "The fly remembered its name when the leaf flew.",
+    "Anju and Farida went to their school.",
+    0,
+    "They went to the market."
+   ],
+   [
+    "The monkey had a banana.",
     1
    ],
    [
-    "The crows said black is ugly.",
-    0,
-    "They said he is beautiful in black."
-   ],
-   [
-    "Anju and Farida threw litter at first.",
+    "The girls threw litter on the ground.",
     1
    ],
    [
     "The monkey threw the peel on the road.",
     0,
-    "It put the peel in the dustbin."
+    "He threw it into the dustbin."
    ]
   ],
   "m": [
    [
-    "fly",
-    "forgot its name"
+    "Anju",
+    "bag"
    ],
    [
-    "crow",
-    "wore peacock feathers"
+    "Farida",
+    "water bottle"
    ],
    [
     "monkey",
-    "used the dustbin"
+    "banana"
    ],
    [
-    "cloud",
-    "looked like a ship"
+    "peel",
+    "dustbin"
+   ],
+   [
+    "groundnuts",
+    "peanuts"
    ]
   ],
   "d": [
    [
-    "shade",
-    "a cool dark place under a tree"
-   ],
-   [
-    "feather",
-    "what covers a bird"
+    "groundnuts",
+    "peanuts"
    ],
    [
     "peel",
-    "the skin of a fruit"
+    "outer skin of a fruit"
+   ],
+   [
+    "dustbin",
+    "a box for rubbish"
    ],
    [
     "ashamed",
-    "feeling bad about what you did"
+    "feeling sorry for a wrong"
+   ],
+   [
+    "empty",
+    "with nothing inside"
    ]
   ],
   "q": [
    [
-    "How did the fly remember its name?",
-    "It saw the leaf fly in the wind",
-    "The cow told it",
-    "It read a book",
-    "The ant told it"
+    "Why did the girls feel ashamed?",
+    "The monkey used the dustbin but they littered",
+    "They lost money",
+    "They were late",
+    "The monkey took their food"
    ],
    [
-    "What did the crow want?",
-    "To be beautiful with colourful feathers",
-    "To sing",
-    "To swim",
-    "To fly far"
+    "Why is the monkey “smart”?",
+    "He threw his peel in the dustbin",
+    "He stole juice",
+    "He jumped high",
+    "He talked"
    ],
    [
-    "What did the other crows teach him?",
-    "Be happy with who you are",
-    "Wear more feathers",
-    "Fly away",
-    "Become a peacock"
+    "What should we do with a biscuit wrapper?",
+    "Put it in a dustbin",
+    "Throw it on the road",
+    "Hide it in the grass",
+    "Drop it in a river"
    ],
    [
-    "What did the girls do after seeing the monkey?",
-    "Picked up their litter and used the dustbin",
-    "Ran away",
-    "Threw more litter",
-    "Fed the monkey"
+    "Clap the syllables: dust-bin",
+    "2",
+    "1",
+    "3",
+    "4"
    ],
    [
-    "What can you see in the clouds?",
-    "Shapes like animals and ships",
-    "Fish",
-    "Houses only",
-    "Nothing"
+    "Another name for groundnuts?",
+    "Peanuts",
+    "Walnuts",
+    "Coconuts",
+    "Almonds"
    ]
   ],
-  "s": {
-   "q": "Which lesson?",
-   "bins": [
-    "Show of Clouds",
-    "My Name",
-    "The Crow",
-    "Smart Monkey"
-   ],
-   "items": [
-    [
-     "white bear",
-     0
-    ],
-    [
-     "ship on a white sea",
-     0
-    ],
-    [
-     "ant and cow",
-     1
-    ],
-    [
-     "the leaf flies",
-     1
-    ],
-    [
-     "peacock feathers",
-     2
-    ],
-    [
-     "beautiful in black",
-     2
-    ],
-    [
-     "banana peel",
-     3
-    ],
-    [
-     "Anju and Farida",
-     3
+  "x": [
+   {
+    "t": "Let us Write",
+    "s": "Tick or cross",
+    "q": [
+     {
+      "q": "“There was a bird on the branch.” Correct?",
+      "a": "No — it was a monkey",
+      "w": [
+       "Yes",
+       "It was a cat",
+       "It was a dog"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "What did the girls finally do?",
+      "a": "Put the litter in the dustbin",
+      "w": [
+       "Ran away",
+       "Threw more",
+       "Cried"
+      ],
+      "tip": ""
+     }
     ]
-   ]
-  },
+   }
+  ],
   "h": [
    [
-    "Cloud watching",
-    "☁️",
-    "See shapes in clouds.",
+    "Clean-up helper",
+    "🧹",
+    "Be a clean-up helper for one day.",
     [
-     "Lie down safely and look at the sky.",
-     "Find 3 shapes in the clouds.",
-     "Draw them.",
-     "Keep a small bin bag when you go out!"
+     "Find the dustbins at home and school.",
+     "Put every wrapper in a dustbin.",
+     "Draw three things you use to clean the house."
     ]
    ]
-  ]
+  ],
+  "kind": "Unit 4 · Life Around Us · Story"
  },
  {
-  "n": 5,
-  "title": "Unit 5 Harmony: Little Drops of Water · We are all Indians",
-  "unit": "Mridang (lessons)",
+  "n": 12,
+  "lbl": "12",
+  "unit": "Unit 5 · Harmony",
+  "title": "Little Drops of Water",
   "c": [
    [
-    "Little Drops of Water (song)",
-    "**Little drops of water**, **little grains of sand** make the **mighty ocean** and the **pleasant land**.",
-    "💧 🏖️ 🌊"
+    "Small things",
+    "**Little drops of water** and **little grains of sand** make the **mighty ocean** and the **pleasant land**.",
+    "💧"
    ],
    [
-    "Little acts of kindness",
-    "**Little words of love** and **little acts of kindness** spread **smiles and happiness**.",
-    "❤️ 😊"
+    "Small kindness",
+    "**Little words of love** and **little acts of kindness**…",
+    "💞"
    ],
    [
-    "We are all Indians",
-    "**Meenakshi** (Tamil Nadu) speaks Tamil and loves **Pongal**. **Ramu** (Gujarat) dances **Garba**. **Gulabo** (Rajasthan) travels by **camel**. **Badal** (Bengal) studies at **Santiniketan**.",
-    "🇮🇳 💃 🐪"
+    "Smiles",
+    "…and **little deeds of warmth** spread **smiles and happiness**.",
+    "😊"
    ],
    [
-    "Many but one",
-    "We speak different **languages**, eat different **food** and wear different **clothes** — but **we are all Indians**.",
-    "🤝"
+    "Drops of",
+    "We say **drops of** for liquids: juice, water, milk, oil.",
+    "🥛"
+   ],
+   [
+    "A ___ of",
+    "A **cup** of milk, a **slice** of bread, a **tube** of toothpaste, a **box** of pencils, a **bag** of clothes.",
+    "🍞"
    ]
   ],
   "f": [
    [
-    "Little drops of ____ make the mighty ocean.",
+    "Little drops of ____.",
     "water",
+    "bread",
+    "salt",
+    "rice"
+   ],
+   [
+    "Little grains of ____.",
+    "sand",
+    "love",
     "milk",
-    "oil",
-    "juice"
+    "water"
    ],
    [
-    "Meenakshi’s favourite festival is ____.",
-    "Pongal",
-    "Holi",
-    "Diwali",
-    "Eid"
+    "Make the mighty ____.",
+    "ocean",
+    "hill",
+    "house",
+    "tree"
    ],
    [
-    "Ramu likes to dance the ____.",
-    "Garba",
-    "Bhangra",
-    "Bihu",
-    "Kathak"
+    "Little acts of ____.",
+    "kindness",
+    "anger",
+    "noise",
+    "sleep"
    ],
    [
-    "Gulabo travels by ____.",
-    "camel",
-    "boat",
-    "plane",
-    "bus"
+    "Spread smiles and ____.",
+    "happiness",
+    "sadness",
+    "dust",
+    "rain"
    ]
   ],
   "t": [
+   [
+    "Small drops of water make the ocean.",
+    1
+   ],
+   [
+    "We say “drops of bread”.",
+    0,
+    "Drops of is used for liquids; we say a slice of bread."
+   ],
    [
     "Little acts of kindness spread happiness.",
     1
    ],
    [
-    "Meenakshi speaks Gujarati.",
+    "The poem says small things do not matter.",
     0,
-    "She speaks Tamil."
-   ],
-   [
-    "Badal studies at Santiniketan.",
-    1
-   ],
-   [
-    "People from different states are all Indians.",
-    1
+    "It says small things make big things."
    ]
   ],
   "m": [
    [
-    "Meenakshi",
-    "Tamil Nadu"
+    "grains of",
+    "sand"
    ],
    [
-    "Ramu",
-    "Gujarat"
+    "drops of",
+    "water"
    ],
    [
-    "Gulabo",
-    "Rajasthan"
+    "deeds of",
+    "kindness"
    ],
    [
-    "Badal",
-    "Bengal"
+    "words of",
+    "love"
+   ],
+   [
+    "a slice of",
+    "bread"
    ]
   ],
   "d": [
@@ -898,99 +2450,310 @@ SYL.course({ cls: 2, id: 'english', ch: [
    ],
    [
     "pleasant",
-    "nice and happy"
+    "nice"
    ],
    [
     "kindness",
-    "being good to others"
+    "being kind"
    ],
    [
-    "puppet",
-    "a doll moved by strings"
+    "ocean",
+    "a very big sea"
+   ],
+   [
+    "grain",
+    "a tiny piece"
    ]
   ],
   "q": [
    [
-    "What makes the mighty ocean?",
-    "Little drops of water",
-    "Big rocks",
-    "Clouds only",
-    "Rivers of milk"
+    "What do grains of sand make?",
+    "The pleasant land",
+    "The ocean",
+    "Clouds",
+    "Trees"
    ],
    [
-    "Which language does Badal speak?",
-    "Bengali",
-    "Tamil",
-    "Gujarati",
-    "Marathi"
+    "Which can we use “drops of” with?",
+    "oil",
+    "carrot",
+    "cotton",
+    "bread"
    ],
    [
-    "What does Gulabo enjoy seeing?",
-    "Puppet shows",
-    "Cricket",
-    "Boat races",
-    "Snow"
+    "A ____ of toothpaste",
+    "tube",
+    "slice",
+    "cup",
+    "bag"
    ],
    [
-    "What spreads smiles?",
-    "Little acts of kindness",
-    "Shouting",
-    "Fighting",
-    "Littering"
+    "Rearrange: “Raghav book took his”",
+    "Raghav took his book.",
+    "Book took Raghav his.",
+    "His Raghav book took.",
+    "Took book his Raghav."
    ],
    [
-    "What is the message of “We are all Indians”?",
-    "We are different but one",
-    "Everyone is the same",
-    "Only one language matters",
-    "Stay in your state"
+    "What is the poem’s message?",
+    "Small good acts make the world happy",
+    "Water is bad",
+    "Sand is useless",
+    "Be rude"
    ]
   ],
-  "s": {
-   "q": "Which lesson?",
-   "bins": [
-    "Little Drops",
-    "We are all Indians"
-   ],
-   "items": [
-    [
-     "grains of sand",
-     0
-    ],
-    [
-     "acts of kindness",
-     0
-    ],
-    [
-     "mighty ocean",
-     0
-    ],
-    [
-     "Pongal",
-     1
-    ],
-    [
-     "Garba",
-     1
-    ],
-    [
-     "Santiniketan",
-     1
+  "x": [
+   {
+    "t": "Let us Write",
+    "s": "Fill in",
+    "q": [
+     {
+      "q": "A ____ of pencils",
+      "a": "box",
+      "w": [
+       "slice",
+       "drop",
+       "tube"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "Rearrange: “went Ramona school to”",
+      "a": "Ramona went to school.",
+      "w": [
+       "School went Ramona to.",
+       "To Ramona went school.",
+       "Went to Ramona school."
+      ],
+      "tip": ""
+     }
     ]
-   ]
-  },
+   }
+  ],
   "h": [
    [
-    "Kindness week",
-    "💝",
-    "Do one small kind act each day.",
+    "Kindness jar",
+    "🫙",
+    "Keep a kindness jar at home.",
     [
-     "Write 5 small kind acts.",
-     "Do one each day.",
-     "Learn “hello” in two Indian languages.",
-     "Tell your family what you did."
+     "Each time you do a kind act, add a paper slip.",
+     "Save water — turn off the tap while brushing.",
+     "Count your slips at the end of the week."
     ]
    ]
-  ]
+  ],
+  "kind": "Unit 5 · Harmony · Poem"
+ },
+ {
+  "n": 13,
+  "lbl": "13",
+  "unit": "Unit 5 · Harmony",
+  "title": "We are all Indians",
+  "c": [
+   [
+    "Children of India",
+    "Children from many states tell us their **language**, **festival**, food or favourite thing.",
+    "🇮🇳"
+   ],
+   [
+    "South",
+    "**Meenakshi** (Tamil Nadu, Tamil, **Pongal**); **Kamala** (Karnataka, Kannada, plays the **mridang**); **Unni** (Kerala, Malayalam, loves the **coconut tree**); **Bharti** (Andhra Pradesh, Telugu).",
+    "🥥"
+   ],
+   [
+    "West",
+    "**Ramu** (Gujarat, Gujarati, dances **Garba**); **Gulabo** (Rajasthan, **puppet shows**, travels by **camel**); **Vibha** (Maharashtra, Marathi, saw **Ajanta and Ellora**).",
+    "🐪"
+   ],
+   [
+    "North and East",
+    "**Surinder** (Punjab, Punjabi, **Bhangra**); **Neerja** (UP, saw the **Taj Mahal**); **Badal** (Bengal, Bengali, studies at **Santiniketan**); **Nonglik** (Manipur, Manipuri); two sisters from **Odisha** (Odia).",
+    "🕌"
+   ],
+   [
+    "One country",
+    "We are different, but **we are all Indians**. **Each of us is unique** — like our **fingerprints**.",
+    "🫶"
+   ]
+  ],
+  "f": [
+   [
+    "Meenakshi’s favourite festival is ____.",
+    "Pongal",
+    "Holi",
+    "Onam",
+    "Bihu"
+   ],
+   [
+    "Ramu likes to dance the ____.",
+    "Garba",
+    "Bhangra",
+    "Kathak",
+    "Bihu"
+   ],
+   [
+    "Gulabo travels by ____.",
+    "camel",
+    "boat",
+    "train",
+    "plane"
+   ],
+   [
+    "Kamala plays the ____.",
+    "mridang",
+    "flute",
+    "violin",
+    "drum set"
+   ],
+   [
+    "Unni’s favourite tree is the ____ tree.",
+    "coconut",
+    "mango",
+    "neem",
+    "banyan"
+   ]
+  ],
+  "t": [
+   [
+    "Badal studies at Santiniketan.",
+    1
+   ],
+   [
+    "Neerja comes from Punjab.",
+    0,
+    "Neerja is from Uttar Pradesh; Surinder is from Punjab."
+   ],
+   [
+    "Nonglik speaks Manipuri.",
+    1
+   ],
+   [
+    "All the children speak the same language.",
+    0,
+    "They speak many languages but are all Indians."
+   ]
+  ],
+  "m": [
+   [
+    "Tamil Nadu",
+    "Tamil"
+   ],
+   [
+    "Gujarat",
+    "Gujarati"
+   ],
+   [
+    "Bengal",
+    "Bengali"
+   ],
+   [
+    "Kerala",
+    "Malayalam"
+   ],
+   [
+    "Odisha",
+    "Odia"
+   ]
+  ],
+  "d": [
+   [
+    "festival",
+    "a special day of celebration"
+   ],
+   [
+    "puppet",
+    "a doll moved by strings or hands"
+   ],
+   [
+    "neighbour",
+    "someone who lives next to you"
+   ],
+   [
+    "unique",
+    "one of a kind"
+   ],
+   [
+    "monument",
+    "a famous old building"
+   ]
+  ],
+  "q": [
+   [
+    "Which state is Vibha from?",
+    "Maharashtra",
+    "Kerala",
+    "Punjab",
+    "Manipur"
+   ],
+   [
+    "Which language is spoken in Karnataka?",
+    "Kannada",
+    "Tamil",
+    "Odia",
+    "Bengali"
+   ],
+   [
+    "Which monument did Neerja see?",
+    "Taj Mahal",
+    "Red Fort",
+    "Charminar",
+    "Qutub Minar"
+   ],
+   [
+    "What makes each of us unique?",
+    "Our own fingerprints and ways",
+    "Our shoes",
+    "Our school bag",
+    "Nothing"
+   ],
+   [
+    "What is the lesson’s message?",
+    "India has many languages and ways, but we are one",
+    "Only one state matters",
+    "Everyone is the same",
+    "Do not travel"
+   ]
+  ],
+  "x": [
+   {
+    "t": "Let us Speak",
+    "s": "Answers",
+    "q": [
+     {
+      "q": "Bhangra is a dance of ____.",
+      "a": "Punjab",
+      "w": [
+       "Kerala",
+       "Gujarat",
+       "Odisha"
+      ],
+      "tip": ""
+     },
+     {
+      "q": "Bharti visits friends in ____ during holidays.",
+      "a": "Kashmir",
+      "w": [
+       "Goa",
+       "Delhi",
+       "Assam"
+      ],
+      "tip": ""
+     }
+    ]
+   }
+  ],
+  "h": [
+   [
+    "My page",
+    "🖐️",
+    "Make an “All about me” page.",
+    [
+     "Write your state, language and favourite festival.",
+     "Press your thumb on an ink pad and print it — see your unique fingerprint!",
+     "Learn “hello” in two Indian languages."
+    ]
+   ]
+  ],
+  "kind": "Unit 5 · Harmony · Lesson"
  }
 ] });

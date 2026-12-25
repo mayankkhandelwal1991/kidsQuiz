@@ -36,7 +36,7 @@
     h.classList.toggle('thm', t !== 'classic');
     h.classList.toggle('thm-dark', THEMES[t].dark);
     if (t !== 'classic' && !document.querySelector('link[href*="theme.css"]')) {
-      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + 'theme.css?v=b55445f1'; document.head.appendChild(l);
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + 'theme.css?v=2e262f3f'; document.head.appendChild(l);
     }
     var f = document.getElementById('kqThemeFont');
     if (THEMES[t].font) {

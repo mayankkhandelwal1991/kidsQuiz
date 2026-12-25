@@ -234,6 +234,15 @@ html.thm-dark body .hm-actions.open > button,
 html.thm-dark body .hm-ax,
 html.thm-dark body .h-btn,
 html.thm-dark body .h-sheet { background: var(--th-panel) !important; color: var(--th-on) !important; }
+/* hand-written (keep after the generated panel list): the chosen Olympiad answer must stand out on dark themes */
+html.thm-dark.stk body.pg-oly .question-card .option.selected,
+html.thm-dark.stk body.pg-oly .question-card .option.chosen { background: var(--stk-sky) !important; color: #fff !important; border-color: #fff !important; box-shadow: 0 0 0 3px var(--stk-sun) !important; }
+/* same for the other picked/active chips that the panel list above paints dark */
+html.thm-dark.stk body.pg-fun .kinds button.on,
+html.thm-dark.stk body.pg-fun .hats button.on,
+html.thm-dark.stk body .kqob-dots i.on { background: var(--stk-sun) !important; color: #1b1b1b !important; }
+html.thm-dark.stk body .pz-chip.on,
+html.thm-dark.stk body .lbhub-lv.active { background: var(--stk-sky) !important; color: #fff !important; }
 /* generated: grey helper text turns light (dark themes only) */
 html.thm-dark.stk body.pg-fun .note,
 html.thm-dark.stk body .pz-how,

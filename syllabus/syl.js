@@ -137,7 +137,7 @@
       { id: 'science', t: 'Science', ic: '🔬', a: '#06b6d4', b: '#2563eb', book: 'NCERT Science topics', f: 'data/c10-science.js?v=4761cf7a' },
       { id: 'social', t: 'Social Science', ic: '🏛️', a: '#d97706', b: '#b45309', book: 'NCERT History, Geography, Political Science and Economics topics', f: 'data/c10-social.js?v=e74d5a2e' },
       { id: 'english', t: 'English', ic: '📖', a: '#ec4899', b: '#8b5cf6', book: 'First Flight · Footprints without Feet · grammar', f: 'data/c10-english.js?v=91dbb8f1' },
-      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT क्षितिज · कृतिका', lang: 'hi-IN', f: 'data/c10-hindi.js?v=521fb5f9' },
+      { id: 'hindi', t: 'हिंदी', ic: '🌸', a: '#f97316', b: '#db2777', book: 'NCERT क्षितिज भाग 2 · कृतिका भाग 2 · 15 पाठ', lang: 'hi-IN', f: 'data/c10-hindi.js?v=ffbe6fec' },
       { id: 'vyakaran', t: 'हिंदी व्याकरण', ic: '📝', a: '#a855f7', b: '#e11d48', book: 'मानक हिंदी व्याकरण एवं रचना (X) · अपठित, व्याकरण, लेखन', lang: 'hi-IN', f: 'data/c10-vyakaran.js?v=79cd2b87' },
       { id: 'computer', t: 'Computer', ic: '💻', a: '#64748b', b: '#4f46e5', book: 'General syllabus · IT, Python and AI', f: 'data/c10-computer.js?v=7324ad01' }
     ]
@@ -148,7 +148,7 @@
   (function () {
     try {
       var v = +(localStorage.getItem('kq_sylmv') || 0);
-      if (v >= 2) return;
+      if (v >= 3) return;
       var all = JSON.parse(localStorage.getItem('kq_syl') || '{}'), ch = 0;
       // step 1 (24 Dec 2026): grammar split out of Hindi / English; Class 9 Hindi rebuilt lesson by lesson
       if (v < 1) Object.keys(all).forEach(function (k) {
@@ -159,14 +159,22 @@
       });
       // step 2 (25 Dec 2026): Class 9 English rebuilt lesson by lesson (Kaveri, 16 lessons);
       // Poetic Devices 13 -> 17, the old grouped chapters 1-4 are dropped
-      Object.keys(all).forEach(function (k) {
+      if (v < 2) Object.keys(all).forEach(function (k) {
         var p = k.split('/');
         if (p[0] !== '9' || p[1] !== 'english') return;
         if (p[2] === '13') { var nk = '9/english/17' + (p.length > 3 ? '/' + p.slice(3).join('/') : ''); if (!(all[nk] >= all[k])) all[nk] = all[k]; }
         if (['1', '2', '3', '4', '13'].indexOf(p[2]) >= 0) { delete all[k]; ch = 1; }
       });
+      // step 3 (25 Dec 2026): Class 10 Hindi rebuilt lesson by lesson (क्षितिज 12 + कृतिका 3);
+      // स्पर्श-संचयन 10 -> 16, the old grouped chapters 1-9 are dropped
+      Object.keys(all).forEach(function (k) {
+        var p = k.split('/');
+        if (p[0] !== '10' || p[1] !== 'hindi') return;
+        if (p[2] === '10') { var nk = '10/hindi/16' + (p.length > 3 ? '/' + p.slice(3).join('/') : ''); if (!(all[nk] >= all[k])) all[nk] = all[k]; }
+        if (+p[2] >= 1 && +p[2] <= 10) { delete all[k]; ch = 1; }
+      });
       if (ch) localStorage.setItem('kq_syl', JSON.stringify(all));
-      localStorage.setItem('kq_sylmv', '2');
+      localStorage.setItem('kq_sylmv', '3');
     } catch (e) {}
   })();
   var books = {};

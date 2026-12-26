@@ -42,7 +42,7 @@ registerQuiz("computers", 8, [
   { question: "ASCII code is used to store?", answer: "Letters and symbols as numbers", options: ["Letters and symbols as numbers", "Pictures", "Videos", "Sounds"] },
   { question: "Traditionally, 1 KB equals?", answer: "1024 bytes", options: ["1024 bytes", "1000 bits", "100 bytes", "8 bytes"] },
   { question: "DNS converts a website name like example.com into an?", answer: "IP address", options: ["IP address", "Email", "Password", "Image"] },
-  { question: "Which protocol is used to send emails?", answer: "SMTP", options: ["SMTP", "HTTP", "FTP", "HTML"] },
+  { question: "What does URL stand for?", answer: "Uniform Resource Locator", options: ["Uniform Resource Locator", "Universal Read Link", "United Resource Line", "User Request Locator"] },
   { question: "Encryption turns data into code so that?", answer: "Only the right person can read it", options: ["Only the right person can read it", "It is deleted", "It is printed", "It becomes larger"] },
   { question: "Your posts, likes and searches online form your?", answer: "Digital footprint", options: ["Digital footprint", "Password", "IP address", "Hardware"] },
   { question: "Polite and responsible behaviour online is called?", answer: "Netiquette", options: ["Netiquette", "Phishing", "Hacking", "Spamming"] },

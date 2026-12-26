@@ -35,7 +35,7 @@ registerQuiz("geography", 9, [
   { question: "Sand dunes are formed by?", answer: "Wind", options: ["Wind", "Glaciers", "Sea waves", "Earthquakes"] },
   { question: "Which layer of the atmosphere contains the ozone layer?", answer: "Stratosphere", options: ["Stratosphere", "Troposphere", "Mesosphere", "Exosphere"] },
   { question: "The Western Ghats receive heavy rain mainly on their?", answer: "Windward (western) slopes", options: ["Windward (western) slopes", "Leeward (eastern) slopes", "Peaks only", "Northern side only"] },
-  { question: "Black soil is best suited for growing?", answer: "Cotton", options: ["Cotton", "Tea", "Rice", "Apples"] },
+  { question: "Which is the longest river of peninsular India?", answer: "Godavari", options: ["Godavari", "Krishna", "Narmada", "Kaveri"] },
   { question: "Which Indian state has the largest area under mangroves (Sundarbans)?", answer: "West Bengal", options: ["West Bengal", "Kerala", "Goa", "Punjab"] },
   { question: "The Northern Plains of India were formed mainly by?", answer: "Silt deposited by the Indus, Ganga and Brahmaputra", options: ["Silt deposited by the Indus, Ganga and Brahmaputra", "Volcanic lava", "Glaciers only", "Wind-blown sand"] },
   { question: "Why is the Peninsular Plateau called the oldest landmass of India?", answer: "It is made of very old, hard rocks", options: ["It is made of very old, hard rocks", "It is newly formed", "It has the highest peaks", "It is under the sea"] },

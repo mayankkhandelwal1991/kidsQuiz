@@ -29,7 +29,7 @@ registerQuiz("humanbody", 9, [
   { question: "The tissue at root and shoot tips that keeps dividing is?", answer: "Meristematic tissue", options: ["Meristematic tissue", "Permanent tissue", "Cork", "Xylem"] },
   { question: "Areolar tissue, which fills spaces between organs, is a type of?", answer: "Connective tissue", options: ["Connective tissue", "Muscle tissue", "Nervous tissue", "Epithelial tissue"] },
   { question: "Muscles of the arms and legs that we move at will are?", answer: "Striated (voluntary) muscles", options: ["Striated (voluntary) muscles", "Smooth muscles", "Cardiac muscles", "Involuntary muscles"] },
-  { question: "The long fibre of a neuron that carries messages away from the cell body is the?", answer: "Axon", options: ["Axon", "Dendrite", "Nucleus", "Synapse"] },
+  { question: "The short branched fibres of a neuron that receive messages are the?", answer: "Dendrites", options: ["Dendrites", "Axon", "Myelin sheath", "Synapse"] },
   { question: "Diseases spread by bacteria and viruses are called?", answer: "Infectious diseases", options: ["Infectious diseases", "Genetic diseases", "Deficiency diseases", "Allergies"] },
   { question: "Why do antibiotics not cure the common cold?", answer: "Colds are caused by viruses", options: ["Colds are caused by viruses", "Colds are caused by bacteria", "Antibiotics are too weak", "Colds have no cause"] },
   { question: "Which is the best way to prevent water-borne diseases?", answer: "Drinking clean, boiled water", options: ["Drinking clean, boiled water", "Eating more sugar", "Sleeping late", "Skipping meals"] },

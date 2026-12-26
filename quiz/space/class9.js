@@ -34,7 +34,7 @@ registerQuiz("space", 9, [
   { question: "On which date did Chandrayaan-3 land on the Moon?", answer: "23 August 2023", options: ["23 August 2023", "15 August 2023", "14 July 2023", "2 October 2023"] },
   { question: "The largest planet in our Solar System is?", answer: "Jupiter", options: ["Jupiter", "Saturn", "Earth", "Neptune"] },
   { question: "Which mission put India in orbit around Mars in 2014?", answer: "Mangalyaan (MOM)", options: ["Mangalyaan (MOM)", "Chandrayaan-1", "Aditya-L1", "Gaganyaan"] },
-  { question: "Aditya-L1 watches the Sun from a point in space called?", answer: "Lagrange point L1", options: ["Lagrange point L1", "The Moon's surface", "Low Earth orbit", "Mars orbit"] },
+  { question: "Gaganyaan is India's mission to send?", answer: "Astronauts into space", options: ["Astronauts into space", "A rover to Mars", "A probe to the Sun", "A lander to the Moon"] },
   { question: "Escape velocity from the Moon is lower than from Earth because the Moon has?", answer: "Less mass and weaker gravity", options: ["Less mass and weaker gravity", "No air", "More water", "A faster spin"] },
   { question: "The first human in space was?", answer: "Yuri Gagarin", options: ["Yuri Gagarin", "Neil Armstrong", "Alan Shepard", "Rakesh Sharma"] },
   { question: "What is a 'light year' used to measure?", answer: "Distance", options: ["Distance", "Time", "Brightness", "Weight"] },

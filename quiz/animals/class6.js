@@ -42,6 +42,6 @@ registerQuiz("animals", 6, [
   { question: "Which animal uses its trunk to drink water and pick up food?", answer: "Elephant", options: ["Elephant", "Rhino", "Hippo", "Giraffe"] },
   { question: "Which animal carries its baby in a pouch?", answer: "Kangaroo", options: ["Kangaroo", "Monkey", "Bear", "Squirrel"] },
   { question: "Bees live in a group called a?", answer: "Colony", options: ["Colony", "Herd", "Pride", "Pack"] },
-  { question: "Which animal has black and white stripes?", answer: "Zebra", options: ["Zebra", "Tiger", "Panda", "Leopard"] },
+  { question: "Which animal is the tallest in the world?", answer: "Giraffe", options: ["Giraffe", "Elephant", "Camel", "Ostrich"] },
   { question: "Which animal is known for building dams in rivers?", answer: "Beaver", options: ["Beaver", "Otter", "Frog", "Duck"] },
 ]);

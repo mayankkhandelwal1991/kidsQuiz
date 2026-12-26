@@ -38,7 +38,7 @@ registerQuiz("english", 9, [
   { question: "Who wrote \"How I Taught My Grandmother to Read\"?", answer: "Sudha Murty", options: ["Sudha Murty", "Ruskin Bond", "R. K. Narayan", "Premchand"] },
   { question: "Deepa Malik, interviewed in Kaveri, is famous for?", answer: "Winning a Paralympic medal in shot put", options: ["Winning a Paralympic medal in shot put", "Climbing Mount Everest", "Writing poems", "Playing cricket"] },
   { question: "What is the name of the new NCERT Class 9 English book?", answer: "Kaveri", options: ["Kaveri", "Poorvi", "Beehive", "Honeydew"] },
-  { question: "Choose the correct collocation:", answer: "heavy rain", options: ["heavy rain", "strong rain", "big rain", "fat rain"] },
+  { question: "Choose the correct collocation:", answer: "make a mistake", options: ["make a mistake", "do a mistake", "take a mistake", "give a mistake"] },
   { question: "The idiom \"burn the midnight oil\" means?", answer: "Work late into the night", options: ["Work late into the night", "Waste fuel", "Cook dinner late", "Sleep early"] },
   { question: "One word for \"a place where bees are kept\":", answer: "Apiary", options: ["Apiary", "Aviary", "Aquarium", "Granary"] },
   { question: "Correct the error: He is senior than me.", answer: "He is senior to me.", options: ["He is senior to me.", "He is more senior than me.", "He is senior from me.", "He is senior then me."] },

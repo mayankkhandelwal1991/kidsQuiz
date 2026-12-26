@@ -25,7 +25,7 @@ registerQuiz("capitals", 10, [
   { question: "Which capital city lies closest to the equator, high in the Andes?", answer: "Quito", options: ["Quito", "Bogotá", "Lima", "Caracas"] },
   { question: "Which is the coldest national capital on average?", answer: "Ulaanbaatar", options: ["Ulaanbaatar", "Moscow", "Helsinki", "Ottawa"] },
   { question: "Which is the southernmost national capital of a sovereign country?", answer: "Wellington", options: ["Wellington", "Canberra", "Buenos Aires", "Santiago"] },
-  { question: "Which European capital is the highest above sea level?", answer: "Madrid", options: ["Madrid", "Bern", "Andorra la Vella", "Vienna"] },
+  { question: "Which European capital is the highest above sea level?", answer: "Andorra la Vella", options: ["Andorra la Vella", "Madrid", "Bern", "Vienna"] },
   { question: "Vatican City, the world's smallest country, lies inside which capital?", answer: "Rome", options: ["Rome", "Milan", "Paris", "Madrid"] },
   { question: "Which country's capital moved from Rio de Janeiro to a planned city in 1960?", answer: "Brazil", options: ["Brazil", "Argentina", "Chile", "Portugal"] },
   { question: "Which Indian city was the summer capital of British India?", answer: "Shimla", options: ["Shimla", "Darjeeling", "Ooty", "Nainital"] },

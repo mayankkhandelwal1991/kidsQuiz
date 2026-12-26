@@ -46,9 +46,9 @@ registerQuiz("gk", 9, [
   { question: "National Science Day (28 February) marks the discovery of?", answer: "The Raman effect", options: ["The Raman effect", "Penicillin", "Gravity", "DNA"] },
   { question: "Which office releases India's official GDP figures?", answer: "National Statistics Office (NSO)", options: ["National Statistics Office (NSO)", "ISRO", "Election Commission", "Supreme Court"] },
   { question: "The famous Khajuraho temples are in?", answer: "Madhya Pradesh", options: ["Madhya Pradesh", "Odisha", "Karnataka", "Bihar"] },
-  { question: "India's first Paralympic gold in shot put... Which Indian woman first won a Paralympic medal?", answer: "Deepa Malik", options: ["Deepa Malik", "Avani Lekhara", "P. V. Sindhu", "Mary Kom"] },
+  { question: "Who was the first Indian woman to win a Paralympic medal?", answer: "Deepa Malik", options: ["Deepa Malik", "Avani Lekhara", "P. V. Sindhu", "Mary Kom"] },
   { question: "Who was the first Governor-General of independent India?", answer: "Lord Mountbatten", options: ["Lord Mountbatten", "C. Rajagopalachari", "Lord Curzon", "Lord Irwin"] },
   { question: "Who was India's first President?", answer: "Dr Rajendra Prasad", options: ["Dr Rajendra Prasad", "Dr S. Radhakrishnan", "Zakir Husain", "V. V. Giri"] },
   { question: "Teachers' Day in India (5 September) honours?", answer: "Dr S. Radhakrishnan", options: ["Dr S. Radhakrishnan", "A. P. J. Abdul Kalam", "Mahatma Gandhi", "Savitribai Phule"] },
-  { question: "In which year was Startup India launched?", answer: "2016", options: ["2016", "2006", "2020", "1991"] },
+  { question: "Which Indian city is called the 'Silicon Valley of India'?", answer: "Bengaluru", options: ["Bengaluru", "Hyderabad", "Pune", "Chennai"] },
 ]);

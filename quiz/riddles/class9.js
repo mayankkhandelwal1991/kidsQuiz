@@ -32,7 +32,7 @@ registerQuiz("riddles", 9, [
   { question: "At 6:30, what is the angle between the clock hands?", answer: "15°", options: ["15°", "0°", "30°", "45°"] },
   { question: "The sum of three consecutive numbers is 72. The largest is?", answer: "25", options: ["25", "24", "23", "26"] },
   { question: "If RED is coded as 27 (R=18, E=5, D=4), what is BAD?", answer: "7", options: ["7", "6", "8", "10"] },
-  { question: "A 200 m long train passes a pole in 10 seconds. Its speed?", answer: "20 m/s", options: ["20 m/s", "10 m/s", "2 m/s", "200 m/s"] },
+  { question: "A 150 m long train crosses a 250 m bridge at 20 m/s. How long does it take?", answer: "20 seconds", options: ["20 seconds", "12.5 seconds", "7.5 seconds", "10 seconds"] },
   { question: "Ravi is 5th from the left and 8th from the right in a row. How many children are in the row?", answer: "12", options: ["12", "13", "11", "14"] },
   { question: "A man pushes his car to a hotel and loses all his money. Why?", answer: "He is playing Monopoly", options: ["He is playing Monopoly", "He was robbed", "The car broke", "He paid for parking"] },
   { question: "What is so fragile that saying its name breaks it?", answer: "Silence", options: ["Silence", "Glass", "A promise", "An egg"] },

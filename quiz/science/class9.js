@@ -10,7 +10,7 @@ registerQuiz("science", 9, [
   { question: "Newton's first law is also called?", answer: "Law of inertia", options: ["Law of energy", "Law of gravity", "Law of inertia", "Law of reflection"] },
   { question: "Diseases that spread are called?", answer: "Infectious (communicable)", options: ["Infectious (communicable)", "Deficiency diseases", "Genetic diseases", "Imaginary diseases"] },
   { question: "Antibiotics are effective against many?", answer: "Bacteria", options: ["Bacteria", "All diseases", "Broken bones", "Viruses"] },
-  { question: "In a democracy, final power is with?", answer: "The people", options: ["The army", "Companies", "One king", "The people"] },
+  { question: "The SI unit of pressure is?", answer: "Pascal", options: ["Pascal", "Newton", "Joule", "Watt"] },
   { question: "Which is a natural resource?", answer: "Water", options: ["Water", "Car", "Plastic bottle", "Computer"] },
   { question: "Soil erosion can be reduced by?", answer: "Planting trees", options: ["More grazing", "Planting trees", "Cutting all plants", "Removing roots"] },
   { question: "Which organelle contains chlorophyll?", answer: "Chloroplast", options: ["Chloroplast", "Nucleus", "Ribosome", "Lysosome"] },

@@ -35,7 +35,7 @@ registerQuiz("riddles", 6, [
   { question: "Which number is the odd one out: 2, 3, 5, 9, 11?", answer: "9", options: ["9", "2", "5", "11"] },
   { question: "Which word is the odd one out: Triangle, Square, Circle, Pentagon?", answer: "Circle", options: ["Circle", "Triangle", "Square", "Pentagon"] },
   { question: "If CAT is written as DBU, how is DOG written?", answer: "EPH", options: ["EPH", "DPH", "EOG", "FQI"] },
-  { question: "If 1 = 5, 2 = 10, 3 = 15, then 5 = ?", answer: "25", options: ["25", "20", "30", "1"] },
+  { question: "If 1 = 5, 2 = 10, 3 = 15, then 5 = ?", answer: "25", options: ["25", "20", "30", "35"] },
   { question: "A is taller than B. B is taller than C. Who is the shortest?", answer: "C", options: ["C", "A", "B", "Cannot say"] },
   { question: "Rohan is 7th from the front and 7th from the back of a line. How many children are in the line?", answer: "13", options: ["13", "14", "7", "15"] },
   { question: "If yesterday was Friday, what day will the day after tomorrow be?", answer: "Monday", options: ["Monday", "Sunday", "Saturday", "Tuesday"] },

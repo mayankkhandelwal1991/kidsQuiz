@@ -47,7 +47,7 @@ registerQuiz("history", 9, [
   { question: "Which battle in 1565 led to the decline of the Vijayanagara Empire?", answer: "Battle of Talikota", options: ["Battle of Talikota", "Battle of Panipat", "Battle of Plassey", "Battle of Haldighati"] },
   { question: "Lachit Borphukan defeated the Mughals at the Battle of Saraighat as a general of the?", answer: "Ahoms", options: ["Ahoms", "Marathas", "Rajputs", "Cholas"] },
   { question: "Shivaji built sea forts like Sindhudurg to protect the?", answer: "Konkan coast", options: ["Konkan coast", "Bengal coast", "Himalayan passes", "Thar desert"] },
-  { question: "Which Sikh Guru founded the Khalsa in 1699?", answer: "Guru Gobind Singh", options: ["Guru Gobind Singh", "Guru Nanak", "Guru Arjan Dev", "Guru Tegh Bahadur"] },
+  { question: "Who built the Red Fort in Delhi?", answer: "Shah Jahan", options: ["Shah Jahan", "Akbar", "Aurangzeb", "Humayun"] },
   { question: "In India, who conducts elections to Parliament and state assemblies?", answer: "The Election Commission", options: ["The Election Commission", "The Supreme Court", "The Prime Minister", "The Army"] },
   { question: "Which is the lower house of Parliament?", answer: "Lok Sabha", options: ["Lok Sabha", "Rajya Sabha", "Vidhan Parishad", "Gram Sabha"] },
   { question: "Universal adult franchise means every adult citizen can?", answer: "Vote, without any discrimination", options: ["Vote, without any discrimination", "Only pay taxes", "Join the army", "Become President"] },

@@ -19,7 +19,7 @@ registerQuiz("brainteasers", 7, [
   { question: "Ravi is twice as old as Sita. Sita is 7. How old will Ravi be in 5 years?", answer: "19", options: ["19", "14", "17", "24"] },
   { question: "In a row of 6 children, Asha is 2nd from the left. What is her place from the right?", answer: "5th", options: ["5th", "4th", "2nd", "6th"] },
   { question: "In a class of 40, Rohan is 15th from the top. What is his rank from the bottom?", answer: "26th", options: ["26th", "25th", "24th", "27th"] },
-  { question: "If 1 = 5, 2 = 10, 3 = 15 and 4 = 20, then 5 = ?", answer: "1", options: ["1", "25", "30", "15"] },
+  { question: "Trick question! If 1 = 5, 2 = 10, 3 = 15 and 4 = 20, then 5 = ? (Look at the first clue again.)", answer: "1", options: ["1", "25", "30", "15"] },
   { question: "Find the missing number: 2, 5, 10, 17, ?, 37", answer: "26", options: ["26", "24", "27", "25"] },
   { question: "Next number: 1, 8, 27, 64, ?", answer: "125", options: ["125", "100", "81", "216"] },
   { question: "What is 15% of 200?", answer: "30", options: ["30", "15", "20", "300"] },

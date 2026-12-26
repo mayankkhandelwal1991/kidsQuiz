@@ -50,7 +50,7 @@ registerQuiz("humanbody", 6, [
   { question: "The large sheet of muscle below the lungs that helps us breathe is the…", answer: "Diaphragm", options: ["Diaphragm", "Liver", "Heart", "Rib"] },
   { question: "The brain is the main organ of the?", answer: "Nervous system", options: ["Nervous system", "Digestive system", "Excretory system", "Skeletal system"] },
   { question: "Blood carries oxygen and food to all parts of the body and also?", answer: "Carries away wastes", options: ["Carries away wastes", "Makes bones", "Digests food", "Stores air"] },
-  { question: "Muscles work in pairs. When one muscle of the pair contracts, the other?", answer: "Relaxes", options: ["Relaxes", "Also contracts", "Breaks", "Turns into bone"] },
+  { question: "Which is the largest organ of the human body?", answer: "Skin", options: ["Skin", "Liver", "Heart", "Brain"] },
   { question: "Kidneys filter the blood and remove wastes as?", answer: "Urine", options: ["Urine", "Sweat only", "Saliva", "Bile"] },
   { question: "The liver does many jobs. One of them is making?", answer: "Bile", options: ["Bile", "Saliva", "Urine", "Tears"] },
   { question: "Joints are places where?", answer: "Two bones meet and allow movement", options: ["Two bones meet and allow movement", "Bones melt", "Blood stops", "Muscles end"] },

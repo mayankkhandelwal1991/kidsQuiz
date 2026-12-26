@@ -150,9 +150,9 @@
    "question": "Statements: All books are pens. Some pens are pencils. Conclusions: (I) Some books are pencils. (II) All pens are books. Which follows?",
    "options": [
     "Neither I nor II",
-    "Only II",
-    "Only I",
-    "Both"
+    "I follows",
+    "II follows",
+    "Both follow"
    ],
    "answer": "Neither I nor II"
   },
@@ -294,8 +294,8 @@
    "question": "The point (4, 0) lies on the:",
    "options": [
     "y-axis",
-    "line x = y only always",
-    "origin only",
+    "line x = y",
+    "origin",
     "x-axis"
    ],
    "answer": "x-axis"
@@ -367,7 +367,7 @@
    "options": [
     "Zero",
     "Equal",
-    "Supplementary always and unequal",
+    "Supplementary and unequal",
     "Complementary"
    ],
    "answer": "Equal"
@@ -392,7 +392,7 @@
     "Obtuse-angled",
     "Equilateral",
     "Right-angled",
-    "Isosceles only non-right"
+    "Isosceles non-right"
    ],
    "answer": "Right-angled"
   },
@@ -557,10 +557,10 @@
    "marks": 1,
    "question": "The point (5, 0) lies on the:",
    "options": [
-    "origin only",
+    "origin",
     "x-axis",
     "y-axis",
-    "line x = y only always"
+    "line x = y"
    ],
    "answer": "x-axis"
   },
@@ -703,8 +703,8 @@
    "options": [
     "y-axis",
     "x-axis",
-    "line x = y only always",
-    "origin only"
+    "line x = y",
+    "origin"
    ],
    "answer": "x-axis"
   },
@@ -845,8 +845,8 @@
    "marks": 1,
    "question": "The point (7, 0) lies on the:",
    "options": [
-    "origin only",
-    "line x = y only always",
+    "origin",
+    "line x = y",
     "x-axis",
     "y-axis"
    ],
@@ -978,9 +978,9 @@
    "question": "The point (8, 0) lies on the:",
    "options": [
     "x-axis",
-    "line x = y only always",
+    "line x = y",
     "y-axis",
-    "origin only"
+    "origin"
    ],
    "answer": "x-axis"
   },
@@ -1770,7 +1770,7 @@
    "question": "How many solutions does a linear equation in two variables, like x + y = 5, have?",
    "options": [
     "Infinitely many",
-    "Only one",
+    "One",
     "Two",
     "None"
    ],
@@ -1832,7 +1832,7 @@
     "equal",
     "supplementary",
     "complementary",
-    "always 90°"
+    "90°"
    ],
    "answer": "equal"
   },
@@ -1842,7 +1842,7 @@
    "question": "The diagonals of a rhombus…",
    "options": [
     "bisect each other at right angles",
-    "are always equal",
+    "are equal",
     "never meet",
     "are parallel"
    ],
@@ -1878,7 +1878,7 @@
    "question": "Equal chords of a circle are…",
    "options": [
     "equidistant from the centre",
-    "always diameters",
+    "diameters",
     "parallel",
     "perpendicular"
    ],
@@ -1892,7 +1892,7 @@
     "equal",
     "supplementary",
     "complementary",
-    "always 90°"
+    "90°"
    ],
    "answer": "equal"
   },
@@ -1988,7 +1988,7 @@
     "without gaps between them",
     "with equal gaps",
     "as circles",
-    "only horizontally"
+    "horizontally"
    ],
    "answer": "without gaps between them"
   },

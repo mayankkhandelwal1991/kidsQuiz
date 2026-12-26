@@ -55,8 +55,8 @@
    "options": [
     "Display",
     "Store fuel",
-    "Print only",
-    "Type only"
+    "Print",
+    "Type"
    ],
    "answer": "Display"
   },
@@ -126,7 +126,7 @@
    "question": "If all passwords must be secret and X is a password, then X must be:",
    "options": [
     "published online",
-    "shared widely always",
+    "shared widely",
     "written on the door",
     "kept secret"
    ],
@@ -173,7 +173,7 @@
    "marks": 1,
    "question": "The correct pair of HTML tags for the largest heading is:",
    "options": [
-    "<h6> only largest",
+    "<h6>...</h6>",
     "<h1>...</h1>",
     "<head1>",
     "<heading>"
@@ -209,10 +209,10 @@
    "marks": 1,
    "question": "Primary key in a table should be:",
    "options": [
-    "Always duplicated",
-    "Always blank",
+    "Duplicated",
+    "Blank",
     "Unique for each record",
-    "Only images"
+    "Images"
    ],
    "answer": "Unique for each record"
   },
@@ -245,9 +245,9 @@
    "marks": 1,
    "question": "An IP address identifies a:",
    "options": [
-    "Type of keyboard key only",
+    "Type of keyboard key",
     "Device on a network",
-    "Printer ink colour only",
+    "Printer ink colour",
     "Font style"
    ],
    "answer": "Device on a network"
@@ -257,7 +257,7 @@
    "marks": 1,
    "question": "Boolean values are typically:",
    "options": [
-    "Only integers from 5 to 9",
+    "Integers from 5 to 9",
     "Colours",
     "True and False",
     "Fonts"
@@ -284,7 +284,7 @@
     "No security",
     "An extra verification step beyond password",
     "Automatic malware install",
-    "Only a longer username"
+    "A longer username"
    ],
    "answer": "An extra verification step beyond password"
   },
@@ -295,7 +295,7 @@
    "options": [
     "Monitor",
     "CPU",
-    "Cabinet metal only",
+    "Cabinet metal",
     "Speaker"
    ],
    "answer": "CPU"
@@ -305,9 +305,9 @@
    "marks": 1,
    "question": "In HTML, <a> tag is used for:",
    "options": [
-    "Images only",
-    "Tables only",
-    "Styles only",
+    "Images",
+    "Tables",
+    "Styles",
     "Hyperlinks"
    ],
    "answer": "Hyperlinks"
@@ -318,8 +318,8 @@
    "question": "BIOS/UEFI is firmware that:",
    "options": [
     "Helps start the computer",
-    "Only edits videos",
-    "Only prints photos",
+    "Edits videos",
+    "Prints photos",
     "Is a type of mouse"
    ],
    "answer": "Helps start the computer"
@@ -330,9 +330,9 @@
    "question": "JPEG is a common format for:",
    "options": [
     "Images",
-    "Only spreadsheets exclusive",
-    "Only sound exclusive",
-    "Executable OS kernels only"
+    "Spreadsheets",
+    "Sound",
+    "Executable programs"
    ],
    "answer": "Images"
   },
@@ -341,9 +341,9 @@
    "marks": 1,
    "question": "Bluetooth is used for:",
    "options": [
-    "Only satellite deep space exclusive",
-    "Only long undersea cables",
-    "Only wired LAN exclusive",
+    "Deep-space satellite links",
+    "Undersea cables",
+    "Wired LAN",
     "Short-range wireless communication"
    ],
    "answer": "Short-range wireless communication"
@@ -353,7 +353,7 @@
    "marks": 1,
    "question": "CC in email means:",
    "options": [
-    "Circuit Current only",
+    "Circuit Current",
     "Central CPU",
     "Carbon Copy",
     "Computer Crash"
@@ -365,10 +365,10 @@
    "marks": 1,
    "question": "A QR code can store:",
    "options": [
-    "Only heat",
+    "Heat",
     "Data readable by cameras/scanners",
-    "Only radioactivity",
-    "Only smell"
+    "Radioactivity",
+    "Smell"
    ],
    "answer": "Data readable by cameras/scanners"
   },
@@ -377,10 +377,10 @@
    "marks": 1,
    "question": "In Excel, SUM function is used to:",
    "options": [
-    "Only delete sheets always",
+    "Delete sheets",
     "Add numbers",
-    "Only sort text colours",
-    "Only draw charts without data"
+    "Sort text colours",
+    "Draw charts without data"
    ],
    "answer": "Add numbers"
   },
@@ -389,10 +389,10 @@
    "marks": 1,
    "question": "A cookie in browsers may store:",
    "options": [
-    "Only BIOS batteries",
+    "BIOS batteries",
     "Small data for sites (e.g., preferences)",
-    "Only RAM chips physically",
-    "Only CPU registers"
+    "RAM chips physically",
+    "CPU registers"
    ],
    "answer": "Small data for sites (e.g., preferences)"
   },
@@ -401,10 +401,10 @@
    "marks": 1,
    "question": "Booting is the process of:",
    "options": [
-    "Only printing",
-    "Only scanning viruses after power-off exclusive",
+    "Printing",
+    "Scanning viruses after power-off",
     "Starting the computer and loading OS",
-    "Only stopping the fan"
+    "Stopping the fan"
    ],
    "answer": "Starting the computer and loading OS"
   },
@@ -414,8 +414,8 @@
    "question": "Debugging means:",
    "options": [
     "Finding and fixing errors in programs",
-    "Only buying RAM",
-    "Only painting UI",
+    "Buying RAM",
+    "Painting UI",
     "Adding viruses"
    ],
    "answer": "Finding and fixing errors in programs"
@@ -425,10 +425,10 @@
    "marks": 1,
    "question": "Digital footprint refers to:",
    "options": [
-    "Only offline handwriting",
-    "Only carbon of printers exclusive",
+    "Offline handwriting",
+    "Carbon of printers",
     "Traces of your online activity",
-    "Only shoe size"
+    "Shoe size"
    ],
    "answer": "Traces of your online activity"
   },
@@ -437,8 +437,8 @@
    "marks": 1,
    "question": "An operating system example is:",
    "options": [
-    "MS Word only",
-    "Google Chrome only as OS",
+    "MS Word",
+    "Google Chrome",
     "JPEG",
     "Linux"
    ],
@@ -451,8 +451,8 @@
    "options": [
     "Create web page structure",
     "Replace electricity",
-    "Only edit offline videos",
-    "Compile only C++"
+    "Edit offline videos",
+    "Compile C++"
    ],
    "answer": "Create web page structure"
   },
@@ -462,9 +462,9 @@
    "question": "A LAN typically covers a:",
    "options": [
     "Local area such as a building",
-    "Outer space only",
-    "Only undersea cables",
-    "The entire planet only"
+    "Outer space",
+    "A whole country",
+    "The entire planet"
    ],
    "answer": "Local area such as a building"
   },
@@ -474,7 +474,7 @@
    "question": "A strong password should be:",
    "options": [
     "Long and mixed with letters, numbers, symbols",
-    "Your name only",
+    "Your name",
     "password",
     "12345"
    ],
@@ -486,9 +486,9 @@
    "question": "A database is best described as:",
    "options": [
     "An organised collection of data",
-    "Only a power cable",
+    "A power cable",
     "A type of virus",
-    "A single unformatted paragraph only"
+    "A single unformatted paragraph"
    ],
    "answer": "An organised collection of data"
   },
@@ -498,8 +498,8 @@
    "question": "AI in simple terms refers to:",
    "options": [
     "Paper filing cabinets",
-    "Only mechanical gears without data",
-    "Analog radio only",
+    "Mechanical gears without data",
+    "Analog radio",
     "Machines performing tasks that need human-like intelligence"
    ],
    "answer": "Machines performing tasks that need human-like intelligence"
@@ -523,7 +523,7 @@
    "options": [
     "Soldering circuits",
     "Styling web pages",
-    "Only database queries",
+    "Database queries",
     "CPU cooling"
    ],
    "answer": "Styling web pages"
@@ -533,7 +533,7 @@
    "marks": 1,
    "question": "In coding logic, a loop is used to:",
    "options": [
-    "Only declare one variable never again",
+    "Declare one variable",
     "Stop the power supply",
     "Repeat a set of instructions",
     "Draw hardware circuits"
@@ -557,10 +557,10 @@
    "marks": 1,
    "question": "Which is an open-source OS?",
    "options": [
-    "A brand of mouse pad only",
+    "A brand of mouse pad",
     "Linux",
     "A printer paper size",
-    "Only a closed firmware chip name"
+    "A closed firmware chip name"
    ],
    "answer": "Linux"
   },
@@ -607,7 +607,7 @@
    "options": [
     "Disable lock screen forever",
     "Share session with strangers",
-    "Save all passwords in browser always",
+    "Save all passwords in browser",
     "Log out and never save passwords"
    ],
    "answer": "Log out and never save passwords"
@@ -618,9 +618,9 @@
    "question": "In a flowchart, a diamond generally represents a:",
    "options": [
     "Decision",
-    "Connector only never decision",
-    "Manual input only",
-    "Start only"
+    "Connector",
+    "Manual input",
+    "Start"
    ],
    "answer": "Decision"
   },
@@ -641,10 +641,10 @@
    "marks": 1,
    "question": "Ctrl + C is commonly used to:",
    "options": [
-    "Print landscape",
-    "Shut down only",
+    "Print",
+    "Shut down",
     "Copy",
-    "Cut permanently without paste"
+    "Cut"
    ],
    "answer": "Copy"
   },
@@ -677,10 +677,10 @@
    "marks": 1,
    "question": "SSD compared to HDD generally offers:",
    "options": [
-    "Always slower access",
-    "No electricity use ever",
+    "Slower access",
+    "No electricity use",
     "Faster access without spinning disks",
-    "Only paper storage"
+    "Paper storage"
    ],
    "answer": "Faster access without spinning disks"
   },
@@ -690,9 +690,9 @@
    "question": "GPS helps in:",
    "options": [
     "Location/navigation",
-    "Only cooling CPU",
-    "Only compiling C",
-    "Only antivirus definitions"
+    "Cooling CPU",
+    "Compiling C",
+    "Antivirus definitions"
    ],
    "answer": "Location/navigation"
   },
@@ -702,9 +702,9 @@
    "question": "Open source software allows:",
    "options": [
     "Access to source code under its license",
-    "No sharing ever",
+    "No sharing",
     "Hardware melting",
-    "Only paid binary without license idea"
+    "Paid use without the code"
    ],
    "answer": "Access to source code under its license"
   },
@@ -713,10 +713,10 @@
    "marks": 1,
    "question": "Which is application software?",
    "options": [
-    "Only copper traces",
+    "Copper traces",
     "Spreadsheet program",
-    "Only the physical motherboard",
-    "Only the power SMPS"
+    "The physical motherboard",
+    "The power SMPS"
    ],
    "answer": "Spreadsheet program"
   },
@@ -725,10 +725,10 @@
    "marks": 1,
    "question": "A topology like star network uses a:",
    "options": [
-    "Only ring of Saturn",
+    "A ring with no centre",
     "Central hub/switch",
-    "Only bus of wheat",
-    "Only infinite mesh without centre always exclusive"
+    "A single bus cable",
+    "Satellite links"
    ],
    "answer": "Central hub/switch"
   },
@@ -739,7 +739,7 @@
    "options": [
     "Type of printer",
     "Protocol for transferring web pages",
-    "Database only",
+    "Database",
     "Hardware chip"
    ],
    "answer": "Protocol for transferring web pages"
@@ -749,9 +749,9 @@
    "marks": 1,
    "question": "Firewall is used to:",
    "options": [
-    "Cool the CPU with water always",
+    "Cool the CPU with water",
     "Filter network traffic for security",
-    "Scan paper documents only",
+    "Scan paper documents",
     "Increase font size"
    ],
    "answer": "Filter network traffic for security"
@@ -773,10 +773,10 @@
    "marks": 1,
    "question": "FTP is used for:",
    "options": [
-    "Only voice calls",
+    "Voice calls",
     "File transfer",
-    "Only printing",
-    "Only cooling fans"
+    "Printing",
+    "Cooling fans"
    ],
    "answer": "File transfer"
   },
@@ -788,7 +788,7 @@
     "Code blocks",
     "Network speed",
     "Printer DPI",
-    "Only comments colour"
+    "Comments colour"
    ],
    "answer": "Code blocks"
   },
@@ -797,9 +797,9 @@
    "marks": 1,
    "question": "A pixel is the:",
    "options": [
-    "Network cable only",
+    "Network cable",
     "Smallest unit of a digital image display",
-    "Type of virus only",
+    "Type of virus",
     "Largest hard disk"
    ],
    "answer": "Smallest unit of a digital image display"
@@ -810,9 +810,9 @@
    "question": "IoT refers to:",
    "options": [
     "Internet of Things — connected devices",
-    "Only offline books",
-    "Only abacus",
-    "Only one printer cable"
+    "Offline books",
+    "Abacus",
+    "One printer cable"
    ],
    "answer": "Internet of Things — connected devices"
   },
@@ -821,10 +821,10 @@
    "marks": 1,
    "question": "HTTPS indicates:",
    "options": [
-    "Only broken links",
-    "Only local files exclusive",
+    "Broken links",
+    "Local files",
     "Secure HTTP with encryption",
-    "Only FTP always"
+    "FTP"
    ],
    "answer": "Secure HTTP with encryption"
   },
@@ -834,9 +834,9 @@
    "question": "An array in programming stores:",
    "options": [
     "Multiple values in a structured way",
-    "Only heat",
-    "Only network cables",
-    "Only one bit forever exclusive"
+    "Heat",
+    "Network cables",
+    "One bit"
    ],
    "answer": "Multiple values in a structured way"
   },
@@ -847,7 +847,7 @@
    "options": [
     "Volatile memory",
     "Permanent paper storage",
-    "Output device only",
+    "Output device",
     "Network cable"
    ],
    "answer": "Volatile memory"
@@ -881,10 +881,10 @@
    "marks": 1,
    "question": "Which storage is usually non-volatile?",
    "options": [
-    "Only CPU registers always volatile exclusive",
-    "Cache only as permanent archive",
+    "CPU registers",
+    "Cache",
     "ROM / secondary storage like HDD",
-    "RAM only forever non-volatile"
+    "RAM"
    ],
    "answer": "ROM / secondary storage like HDD"
   },
@@ -893,7 +893,7 @@
    "marks": 1,
    "question": "Cyber ethics include:",
    "options": [
-    "Using pirated software freely always",
+    "Using pirated software freely",
     "Spreading rumors online",
     "Hacking friends for fun",
     "Respecting privacy and not misusing data"
@@ -917,10 +917,10 @@
    "marks": 1,
    "question": "Ergonomics in computing concerns:",
    "options": [
-    "Only deleting files",
-    "Only overclocking damage",
+    "Deleting files",
+    "Overclocking damage",
     "Comfortable and safe use of equipment",
-    "Only spam"
+    "Spam"
    ],
    "answer": "Comfortable and safe use of equipment"
   },
@@ -929,10 +929,10 @@
    "marks": 1,
    "question": "In spreadsheets, the intersection of a row and a column is a:",
    "options": [
-    "Macro virus",
-    "Pivot without data",
+    "Macro",
+    "Formula bar",
     "Cell",
-    "Workbook only"
+    "Workbook"
    ],
    "answer": "Cell"
   },
@@ -941,9 +941,9 @@
    "marks": 1,
    "question": "An if-else structure is used for:",
    "options": [
-    "Only drawing circles in hardware",
-    "Only infinite power supply",
-    "Deleting OS only",
+    "Drawing circles in hardware",
+    "Infinite power supply",
+    "Deleting OS",
     "Decision making in programs"
    ],
    "answer": "Decision making in programs"
@@ -954,8 +954,8 @@
    "question": "Shortcut Ctrl + V usually:",
    "options": [
     "Force restarts",
-    "Ejects CD only",
-    "Saves as PDF only",
+    "Ejects CD",
+    "Saves as PDF",
     "Pastes"
    ],
    "answer": "Pastes"
@@ -977,7 +977,7 @@
    "marks": 1,
    "question": "Algorithm is a:",
    "options": [
-    "Only a finished website",
+    "A finished website",
     "Hardware fan",
     "Type of mouse",
     "Step-by-step solution method"
@@ -990,9 +990,9 @@
    "question": "In databases, SQL is used to:",
    "options": [
     "Query and manage data",
-    "Only design chair legs",
-    "Only solder boards",
-    "Only draw freehand"
+    "Design chair legs",
+    "Solder boards",
+    "Draw freehand"
    ],
    "answer": "Query and manage data"
   },
@@ -1050,9 +1050,9 @@
    "question": "Machine learning is a subset of:",
    "options": [
     "Artificial Intelligence",
-    "Only plumbing",
-    "Only metallurgy",
-    "Only carpentry"
+    "Plumbing",
+    "Metallurgy",
+    "Carpentry"
    ],
    "answer": "Artificial Intelligence"
   },
@@ -1062,9 +1062,9 @@
    "question": "Cache memory is:",
    "options": [
     "Very fast memory close to CPU",
-    "Slowest tape always",
+    "Slowest tape",
     "A type of printer ink",
-    "Only cloud rain"
+    "Cloud storage"
    ],
    "answer": "Very fast memory close to CPU"
   },
@@ -1494,9 +1494,9 @@
    "question": "In HTML, the <table> tag's rows are made with…",
    "options": [
     "<tr>",
-    "<td> only",
+    "<td>",
     "<row>",
-    "<th> only"
+    "<th>"
    ],
    "answer": "<tr>"
   },
@@ -1639,7 +1639,7 @@
    "options": [
     "Square brackets [ ]",
     "Round brackets ( )",
-    "Curly brackets { } only",
+    "Curly brackets { }",
     "Angle brackets < >"
    ],
    "answer": "Square brackets [ ]"
@@ -1664,7 +1664,7 @@
     "Python",
     "Machine code",
     "Binary",
-    "Assembly opcodes only"
+    "Assembly opcodes"
    ],
    "answer": "Python"
   },
@@ -1782,7 +1782,7 @@
    "question": "A worm is malware that…",
    "options": [
     "Copies itself and spreads over networks",
-    "Only shows ads",
+    "Shows ads",
     "Speeds up the computer",
     "Fixes bugs"
    ],
@@ -1867,7 +1867,7 @@
    "options": [
     "Layer by layer",
     "By cutting stone",
-    "With paint only",
+    "With paint",
     "By scanning paper"
    ],
    "answer": "Layer by layer"
@@ -2587,7 +2587,7 @@
    "options": [
     "<ul>",
     "<ol>",
-    "<li> only",
+    "<li>",
     "<list>"
    ],
    "answer": "<ul>"
@@ -2732,7 +2732,7 @@
     "indentation",
     "curly braces",
     "semicolons",
-    "brackets only"
+    "brackets"
    ],
    "answer": "indentation"
   },
@@ -2791,8 +2791,8 @@
    "options": [
     "using storage and software over the internet",
     "using a computer in the rain",
-    "using only floppy disks",
-    "working offline only"
+    "using floppy disks",
+    "working offline"
    ],
    "answer": "using storage and software over the internet"
   },
@@ -2826,7 +2826,7 @@
    "question": "HTTPS is safer than HTTP because it…",
    "options": [
     "encrypts the data",
-    "is faster always",
+    "is faster",
     "has no address",
     "uses no internet"
    ],
@@ -2875,7 +2875,7 @@
    "options": [
     "pretends to be useful software",
     "is a real horse",
-    "only cleans files",
+    "cleans files",
     "makes backups"
    ],
    "answer": "pretends to be useful software"
@@ -2887,7 +2887,7 @@
    "options": [
     "fix security weaknesses",
     "delete all files",
-    "slow the computer always",
+    "slow the computer",
     "remove the keyboard"
    ],
    "answer": "fix security weaknesses"
@@ -2922,7 +2922,7 @@
    "question": "A compiler…",
    "options": [
     "translates the whole program into machine code at once",
-    "translates one line at a time only",
+    "translates one line at a time",
     "is a type of mouse",
     "stores files"
    ],
@@ -2936,7 +2936,7 @@
     "translates and runs a program line by line",
     "prints programs",
     "stores pictures",
-    "is hardware only"
+    "is hardware"
    ],
    "answer": "translates and runs a program line by line"
   },
@@ -2946,7 +2946,7 @@
    "question": "Computer vision is the field of AI that helps computers to…",
    "options": [
     "understand images and videos",
-    "hear sounds only",
+    "hear sounds",
     "smell",
     "cook"
    ],
@@ -2959,7 +2959,7 @@
    "options": [
     "understand human language",
     "see colours",
-    "move robots only",
+    "move robots",
     "cool the CPU"
    ],
    "answer": "understand human language"
@@ -2984,7 +2984,7 @@
     "flash memory chips",
     "spinning magnetic disks",
     "paper tape",
-    "light only"
+    "light"
    ],
    "answer": "flash memory chips"
   },

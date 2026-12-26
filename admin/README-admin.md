@@ -219,6 +219,24 @@ visitors come from the store-performance report if Play puts it in the bucket fo
 app; if not, type them in. GitHub pauses scheduled jobs after 60 days with no commits in
 the repo — any push (or Run workflow) starts it again.
 
+### All Apps Stats (every app on the Play account)
+
+`admin/appstats.html` (menu → Growth → 📲 All Apps Stats) shows installs, uninstalls, net
+new and active devices of **every** app and game on the Play account: totals, a daily chart
+(all apps, one group, or one app — click its row) and a sortable table, for 7 / 30 / 90 days
+or everything. Groups: kids games, utility apps, older apps.
+
+The same daily job fills it: after the Kids Quiz numbers it reads every
+`stats/installs/installs_<package>_<YYYYMM>_overview.csv` in the bucket for the last
+`APPS_DAYS` days (default 100) and writes `growth/apps/<package with . as _>` =
+`{ p: package, d: { <date>: [device installs, device uninstalls, active devices, user installs,
+user uninstalls] } }` plus `growth/meta/appsImport`. No new setup and no new rule: the key
+already has account-wide report access, and `growth` is admin-only. Installs and uninstalls
+on the page are the *user* columns (Google stopped filling device uninstalls), like the
+Growth page. A new app appears on the page a few days after it goes live. Names and groups
+of the apps are in `NAMES` / `UTIL` at the top of the page's script; an unknown app shows
+with its package name.
+
 
 ## Privacy: sessions are admin-only, play time is public as daily totals
 

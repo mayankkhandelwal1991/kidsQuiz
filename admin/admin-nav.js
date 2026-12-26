@@ -6,6 +6,7 @@
    Sections:
      users.html#dash|players|ads|ret|coins|app|tools   (Admin console sections)
      growth.html                               (Growth tracker)
+     appstats.html                             (All Apps Stats: installs of every app on Play)
      plan.html                                 (Growth plan checklist)
      index.html                                (Instagram Studio)
      social.html                               (Daily auto-post: Instagram + YouTube at 4 PM)
@@ -28,6 +29,7 @@
     ]],
     ['Growth', [
       ['growth.html', '📈', 'Growth'],
+      ['appstats.html', '📲', 'All Apps Stats'],
       ['plan.html', '✅', 'Growth plan']
     ]],
     ['Content', [

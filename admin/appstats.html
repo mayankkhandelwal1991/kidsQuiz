@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>All Apps Stats</title>
+<script src="admin-nav.js" defer></script>
+<!--
+  All Apps Stats (admin only): installs, uninstalls and active devices of every
+  app and game on the Google Play account, per day.
+  Data: Firebase growth/apps, written every day by the GitHub workflow
+  "Play Console stats -> Firebase" (tools/play-stats/import_play_stats.py) from
+  the Play Console bulk reports. Only the admin can read growth/* (Firebase rules).
+  Google publishes each day's numbers about 2-3 days later.
+-->
+<style>
+  :root { --bg: #f4f3ff; --card: #fff; --ink: #1e1b4b; --muted: #6b7280; --line: #e7e5f5; --brand: #4f46e5; --ok: #138a5e; --bad: #c2410c;
+          --s-a: #2a78d6; --s-b: #eb6834; --s-c: #1baf7a; --grid: #ecebf5; --axis: #6b7280; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f0e1a; --card: #1a1830; --ink: #eceaff; --muted: #a3a1c2; --line: #2c2948; --brand: #818cf8; --ok: #34d399; --bad: #fb923c;
+          --s-a: #3987e5; --s-b: #d95926; --s-c: #199e70; --grid: #2c2948; --axis: #a3a1c2; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { background: var(--card); border-bottom: 1px solid var(--line); }
+  .bar { max-width: 1100px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .bar h1 { font-size: 18px; margin: 0; flex: 1; min-width: 160px; }
+  button.b, .seg button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 7px 12px; font: inherit; font-weight: 600; cursor: pointer; }
+  button.p, .seg button.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; min-width: 0; }
+  .card h2 { margin: 0 0 4px; font-size: 16px; }
+  .muted { color: var(--muted); } .small { font-size: 13px; }
+  .center { max-width: 420px; margin: 50px auto; text-align: center; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .kpi b { display: block; font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kpi span { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .kpi i { display: block; font-style: normal; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--muted); margin: 4px 0 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .card svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .card svg text { fill: var(--axis); font: 11px system-ui, sans-serif; }
+  .gl { stroke: var(--grid); stroke-width: 1; }
+  .hit { fill: transparent; cursor: crosshair; } .hit:hover { fill: color-mix(in srgb, var(--ink) 7%, transparent); }
+  .vtip { position: fixed; pointer-events: none; z-index: 40; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 8px 24px rgba(0,0,0,.18); display: none; min-width: 150px; }
+  .vtip b { display: block; margin-bottom: 4px; } .vtip .r { display: flex; justify-content: space-between; gap: 12px; } .vtip .r i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; cursor: pointer; user-select: none; }
+  th.on { color: var(--ink); }
+  tbody tr { cursor: pointer; } tbody tr:hover { background: color-mix(in srgb, var(--brand) 6%, transparent); }
+  tbody tr.sel { background: color-mix(in srgb, var(--brand) 13%, transparent); }
+  td .g { display: inline-block; font-size: 11px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; margin-left: 6px; }
+  .good { color: var(--ok); font-weight: 700; } .bad { color: var(--bad); font-weight: 700; }
+  .tip { background: var(--bg); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+  select { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 7px 10px; font: inherit; font-weight: 600; max-width: 100%; }
+</style>
+</head>
+<body>
+<header><div class="bar"><h1>📲 All Apps Stats</h1>
+  <div class="seg" id="range"><button data-r="7">7 days</button><button data-r="30" class="on">30 days</button><button data-r="90">90 days</button><button data-r="0">All</button></div>
+  <button class="b" id="out" hidden>Sign out</button>
+</div></header>
+<main id="app"><div class="card center"><p class="muted">Loading…</p></div></main>
+<div class="vtip" id="vtip"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function () {
+  'use strict';
+  firebase.initializeApp({
+    apiKey: "AIzaSyB0eMyeIUtCsuMVk-8LtRQs_iwOJV3ksv8",
+    authDomain: "kidsgames-3987c.firebaseapp.com",
+    databaseURL: "https://kidsgames-3987c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "kidsgames-3987c",
+    storageBucket: "kidsgames-3987c.appspot.com",
+    messagingSenderId: "851797718600",
+    appId: "1:851797718600:web:e990b3435751d209228a7d"
+  });
+  const auth = firebase.auth(), db = firebase.database(), $app = document.getElementById('app');
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const num = (n) => (n == null || isNaN(n)) ? '—' : Math.round(n).toLocaleString();
+  const label = (d) => new Date(d + 'T00:00:00').toLocaleDateString([], { day: 'numeric', month: 'short' });
+  const addDays = (d, n) => { const x = new Date(d + 'T00:00:00'); x.setDate(x.getDate() + n); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+
+  /* Names and groups of our apps (unknown packages still show, with the package name). */
+  const NAMES = {
+    'com.mk.kidsquiz': 'Kids Quiz', 'com.mk.fourpiconeword': '4 Pics 1 Word', 'com.mk.balloonCrush': 'Balloon Pop', 'com.mk.piano': 'Piano Play',
+    'com.mk.bgame': 'com.mk.bgame (old)', 'com.mayank.picword': 'Pic Word (old)',
+    'com.mayank.colorsortkids': 'Color Sort Kids', 'com.mayank.happypetworld': 'Happy Pet World', 'com.mayank.fruitmatchmania': 'Fruit Match Mania',
+    'com.mayank.brainykidsacademy': 'Brainy Kids', 'com.mayank.littlecarracing': 'Little Car Racing', 'com.mayank.magicdrawingkids': 'Magic Drawing Kids',
+    'com.mayank.animalrescuepuzzle': 'Animal Rescue', 'com.mayank.bubblepopfriends': 'Bubble Pop Friends', 'com.mayank.sweetcandysort': 'Sweet Candy Sort',
+    'com.mayank.tinychefworld': 'Tiny Chef World', 'com.mayank.jigsawpuzzlekids': 'Jigsaw Puzzle Kids', 'com.mayank.babypianomusic': 'Baby Piano Music',
+    'com.mayank.abctracing': 'ABC Tracing', 'com.mayank.dottodotpictures': 'Dot to Dot Pictures', 'com.mayank.hiddenobjectsfun': 'Hidden Objects Fun',
+    'com.mayank.kidsfungames': 'Kids Fun Games', 'com.mayank.kidsclassquiz': 'Kids Class Quiz',
+    'com.mayank.billbuddy': 'BillBuddy', 'com.mayank.docsafe': 'DocSafe', 'com.mayank.doodhhisaab': 'DoodhHisaab', 'com.mayank.gaadicare': 'GaadiCare',
+    'com.mayank.gymdesk': 'GymDesk', 'com.mayank.kiraayabook': 'KiraayaBook', 'com.mayank.medremind': 'MedRemind', 'com.mayank.padhaiplan': 'PadhaiPlan',
+    'com.mayank.paisatrack': 'PaisaTrack', 'com.mayank.petcare': 'PetCare', 'com.mayank.salonbook': 'SalonBook', 'com.mayank.shaadiplanner': 'ShaadiPlanner',
+    'com.mayank.staffbook': 'StaffBook', 'com.mayank.tiffinbook': 'TiffinBook', 'com.mayank.tuitionfees': 'TuitionFees', 'com.mayank.udhaaros': 'UdhaarOS'
+  };
+  const UTIL = ['billbuddy', 'docsafe', 'doodhhisaab', 'gaadicare', 'gymdesk', 'kiraayabook', 'medremind', 'padhaiplan', 'paisatrack', 'petcare', 'salonbook', 'shaadiplanner', 'staffbook', 'tiffinbook', 'tuitionfees', 'udhaaros'];
+  const group = (p) => p.startsWith('com.mk.') || p === 'com.mayank.picword' ? 'Old' : UTIL.includes(p.split('.').pop()) ? 'Utility' : 'Kids';
+  const nameOf = (p) => NAMES[p] || p;
+
+  /* day row from the importer: [device installs, device uninstalls, active devices, user installs, user uninstalls].
+     Google no longer fills device uninstalls, so installs/uninstalls use the user columns (same as the Growth page). */
+  const INS = 3, UNI = 4, ACT = 2;
+
+  let APPS = {}, META = {}, RANGE = 30, GROUP = 'All', SEL = null, SORT = 'ins', DESC = true;
+
+  /* ---------- auth (same pattern as growth.html: the Firebase rules are the lock) ---------- */
+  auth.getRedirectResult().catch(() => {});
+  auth.onAuthStateChanged((u) => {
+    document.getElementById('out').hidden = !u;
+    if (!u) {
+      $app.innerHTML = '<div class="card center"><div style="font-size:42px">🔐</div><h2>Admin sign-in</h2><p class="muted">Sign in with the admin Google account.</p><button class="b p" id="si">Sign in with Google</button></div>';
+      document.getElementById('si').onclick = () => { const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); auth.signInWithPopup(p).catch((e) => { if (e && /popup-blocked|not-supported/.test(e.code)) auth.signInWithRedirect(p); }); };
+      return;
+    }
+    db.ref('admin/check').once('value').then(load, () => { $app.innerHTML = '<div class="card center"><div style="font-size:42px">⛔</div><h2>Not an admin</h2><p class="muted">' + esc(u.email) + '</p></div>'; });
+  });
+  document.getElementById('out').onclick = () => auth.signOut();
+  document.getElementById('range').onclick = (e) => { const b = e.target.closest('[data-r]'); if (!b) return; RANGE = +b.dataset.r; document.querySelectorAll('#range button').forEach((x) => x.classList.toggle('on', x === b)); render(); };
+
+  function load() {
+    $app.innerHTML = '<div class="card center"><p class="muted">Loading stats…</p></div>';
+    Promise.all([
+      db.ref('growth/apps').once('value').then((s) => s.val() || {}),
+      db.ref('growth/meta/appsImport').once('value').then((s) => s.val() || {}, () => ({}))
+    ]).then(([apps, meta]) => {
+      APPS = {}; META = meta;
+      Object.values(apps).forEach((a) => { if (a && a.p && a.d) APPS[a.p] = a.d; });
+      render();
+    }, (e) => { $app.innerHTML = '<div class="card"><h2>⚠️ Could not read the stats</h2><p class="muted">' + esc(e && e.message) + '</p></div>'; });
+  }
+
+  /* ---------- numbers ---------- */
+  function lastDay() { let m = ''; Object.values(APPS).forEach((d) => Object.keys(d).forEach((k) => { if (k > m) m = k; })); return m; }
+  function firstDay() { let m = '9'; Object.values(APPS).forEach((d) => Object.keys(d).forEach((k) => { if (k < m) m = k; })); return m; }
+  function days(from, to) { const out = []; for (let d = from; d <= to; d = addDays(d, 1)) out.push(d); return out; }
+  const v = (row, i) => (row && +row[i]) || 0;
+
+  function perApp(from, to) {
+    return Object.keys(APPS).filter((p) => GROUP === 'All' || group(p) === GROUP).map((p) => {
+      const d = APPS[p]; let ins = 0, uni = 0, pins = 0;
+      Object.keys(d).forEach((k) => { if (k >= from && k <= to) { ins += v(d[k], INS); uni += v(d[k], UNI); } });
+      const span = days(from, to).length, pf = addDays(from, -span), pt = addDays(from, -1);
+      Object.keys(d).forEach((k) => { if (k >= pf && k <= pt) pins += v(d[k], INS); });
+      const ks = Object.keys(d).filter((k) => k <= to).sort(), act = ks.length ? v(d[ks[ks.length - 1]], ACT) : 0;
+      return { p, name: nameOf(p), g: group(p), ins, uni, net: ins - uni, act, pins };
+    });
+  }
+
+  function render() {
+    const to = lastDay();
+    if (!to) {
+      $app.innerHTML = '<div class="card"><h2>No stats yet</h2><p>The daily GitHub job <b>Play Console stats → Firebase</b> fills this page. Open the kidsQuiz repo on GitHub → <b>Actions</b> → <b>Play Console stats → Firebase</b> → <b>Run workflow</b> to import now. Steps: <code>admin/README-admin.md</code> → "All Apps Stats".</p></div>';
+      return;
+    }
+    const from = RANGE ? addDays(to, -(RANGE - 1)) : firstDay();
+    const list = perApp(from, to);
+    const T = list.reduce((a, r) => ({ ins: a.ins + r.ins, uni: a.uni + r.uni, act: a.act + r.act, pins: a.pins + r.pins }), { ins: 0, uni: 0, act: 0, pins: 0 });
+    const chg = RANGE && T.pins ? Math.round((T.ins - T.pins) / T.pins * 100) : null;
+    const groups = ['All', 'Kids', 'Utility', 'Old'];
+    const at = META.at ? new Date(META.at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
+
+    $app.innerHTML =
+      '<div class="seg" id="grp">' + groups.map((g) => '<button data-g="' + g + '"' + (g === GROUP ? ' class="on"' : '') + '>' + ({ All: '🌍 All apps', Kids: '🧸 Kids games', Utility: '🧰 Utility apps', Old: '⭐ Older apps' })[g] + '</button>').join('') + '</div>' +
+      '<div class="kpis">' +
+        kpi('Installs', num(T.ins), chg == null ? label(from) + ' – ' + label(to) : (chg >= 0 ? '▲ ' : '▼ ') + Math.abs(chg) + '% vs the ' + RANGE + ' days before') +
+        kpi('Uninstalls', num(T.uni), T.ins ? Math.round(T.uni / T.ins * 100) + '% of installs' : '') +
+        kpi('Net new', num(T.ins - T.uni), 'installs − uninstalls') +
+        kpi('Active devices', num(T.act), 'phones with the app on ' + label(to)) +
+        kpi('Apps', String(list.length), list.filter((r) => r.ins > 0).length + ' got installs') +
+      '</div>' +
+      '<div class="card"><h2 id="ctitle"></h2><div class="legend"><span><i style="background:var(--s-a)"></i>Installs</span><span><i style="background:var(--s-b)"></i>Uninstalls</span><span><i style="background:var(--s-c)"></i>Active devices (right axis)</span></div><div id="chart"></div>' +
+        (SEL ? '<p class="small muted" style="margin:6px 0 0">Showing one app. <a href="#" id="all">Show all apps</a></p>' : '<p class="small muted" style="margin:6px 0 0">Click an app in the table to see only that app.</p>') + '</div>' +
+      '<div class="card"><h2>Per app</h2><div class="scroll"><table><thead><tr>' +
+        th('name', 'App') + th('ins', 'Installs') + th('uni', 'Uninstalls') + th('net', 'Net') + th('rate', 'Uninstall %') + th('act', 'Active devices') +
+      '</tr></thead><tbody>' + rows(list) + '</tbody></table></div></div>' +
+      '<div class="tip">Source: Google Play Console bulk reports, copied into Firebase every day at 11:00 IST by the GitHub job <b>Play Console stats → Firebase</b> (last import: ' + esc(at) + '). Google publishes each day about 2–3 days late, so the newest days are missing. Latest day here: <b>' + label(to) + '</b>.</div>';
+
+    document.getElementById('grp').onclick = (e) => { const b = e.target.closest('[data-g]'); if (!b) return; GROUP = b.dataset.g; if (SEL && GROUP !== 'All' && group(SEL) !== GROUP) SEL = null; render(); };
+    document.querySelectorAll('th[data-s]').forEach((h) => h.onclick = () => { const s = h.dataset.s; if (SORT === s) DESC = !DESC; else { SORT = s; DESC = s !== 'name'; } render(); });
+    document.querySelectorAll('tbody tr').forEach((tr) => tr.onclick = () => { SEL = SEL === tr.dataset.p ? null : tr.dataset.p; render(); });
+    const all = document.getElementById('all'); if (all) all.onclick = (e) => { e.preventDefault(); SEL = null; render(); };
+
+    const pk = SEL ? [SEL] : list.map((r) => r.p);
+    document.getElementById('ctitle').textContent = 'Daily installs — ' + (SEL ? nameOf(SEL) : (GROUP === 'All' ? 'all apps' : ({ Kids: 'kids games', Utility: 'utility apps', Old: 'older apps' })[GROUP]));
+    chart(days(from, to).map((d) => {
+      let i = 0, u = 0, a = 0;
+      pk.forEach((p) => { const r = APPS[p] && APPS[p][d]; i += v(r, INS); u += v(r, UNI); a += v(r, ACT); });
+      return { d, i, u, a };
+    }));
+  }
+
+  function kpi(t, b, i) { return '<div class="kpi"><span>' + t + '</span><b>' + b + '</b><i>' + esc(i) + '</i></div>'; }
+  function th(s, t) { return '<th data-s="' + s + '"' + (SORT === s ? ' class="on"' : '') + '>' + t + (SORT === s ? (DESC ? ' ▾' : ' ▴') : '') + '</th>'; }
+  function rows(list) {
+    const val = (r) => SORT === 'rate' ? (r.ins ? r.uni / r.ins : -1) : r[SORT];
+    list.sort((a, b) => { const x = val(a), y = val(b); const c = typeof x === 'string' ? x.localeCompare(y) : x - y; return (DESC ? -c : c) || b.act - a.act; });
+    return list.map((r) => '<tr data-p="' + esc(r.p) + '"' + (r.p === SEL ? ' class="sel"' : '') + '><td>' + esc(r.name) + '<span class="g">' + r.g + '</span></td><td>' + num(r.ins) + '</td><td>' + num(r.uni) + '</td><td class="' + (r.net > 0 ? 'good' : r.net < 0 ? 'bad' : '') + '">' + (r.net > 0 ? '+' : '') + num(r.net) + '</td><td>' + (r.ins ? Math.round(r.uni / r.ins * 100) + '%' : '—') + '</td><td>' + num(r.act) + '</td></tr>').join('') ||
+      '<tr><td colspan="6" class="muted">No apps in this group yet.</td></tr>';
+  }
+
+  /* ---------- chart: bars = installs / uninstalls, line = active devices ---------- */
+  function chart(data) {
+    const W = 1000, H = 260, L = 34, R = 40, T = 10, B = 26, n = data.length || 1;
+    const maxB = Math.max(1, ...data.map((x) => Math.max(x.i, x.u))), maxA = Math.max(1, ...data.map((x) => x.a));
+    const nice = (m) => { const s = Math.pow(10, Math.floor(Math.log10(m))); return Math.ceil(m / s) * s; };
+    const yB = nice(maxB), yA = nice(maxA), cw = (W - L - R) / n, bw = Math.max(1, Math.min(18, cw * 0.38));
+    const y = (val, top) => T + (H - T - B) * (1 - val / top);
+    let s = '';
+    for (let k = 0; k <= 4; k++) { const yy = T + (H - T - B) * k / 4; s += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '"/><text x="' + (L - 6) + '" y="' + (yy + 4) + '" text-anchor="end">' + Math.round(yB * (1 - k / 4)) + '</text><text x="' + (W - R + 6) + '" y="' + (yy + 4) + '">' + Math.round(yA * (1 - k / 4)) + '</text>'; }
+    const step = Math.max(1, Math.ceil(n / 10));
+    data.forEach((x, k) => {
+      const cx = L + cw * k + cw / 2;
+      if (x.i) s += '<rect x="' + (cx - bw) + '" y="' + y(x.i, yB) + '" width="' + bw + '" height="' + (H - B - y(x.i, yB)) + '" rx="2" fill="var(--s-a)"/>';
+      if (x.u) s += '<rect x="' + cx + '" y="' + y(x.u, yB) + '" width="' + bw + '" height="' + (H - B - y(x.u, yB)) + '" rx="2" fill="var(--s-b)"/>';
+      if (k % step === 0) s += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle">' + label(x.d) + '</text>';
+    });
+    s += '<polyline fill="none" stroke="var(--s-c)" stroke-width="2.5" stroke-linejoin="round" points="' + data.map((x, k) => (L + cw * k + cw / 2) + ',' + y(x.a, yA)).join(' ') + '"/>';
+    data.forEach((x, k) => { s += '<rect class="hit" data-k="' + k + '" x="' + (L + cw * k) + '" y="' + T + '" width="' + cw + '" height="' + (H - T - B) + '"/>'; });
+    const box = document.getElementById('chart');
+    box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Daily installs chart">' + s + '</svg>';
+    const tip = document.getElementById('vtip');
+    box.querySelectorAll('.hit').forEach((h) => {
+      h.onmousemove = (e) => { const x = data[+h.dataset.k];
+        tip.innerHTML = '<b>' + label(x.d) + '</b><div class="r"><span><i style="background:var(--s-a)"></i>Installs</span><span>' + x.i + '</span></div><div class="r"><span><i style="background:var(--s-b)"></i>Uninstalls</span><span>' + x.u + '</span></div><div class="r"><span><i style="background:var(--s-c)"></i>Active</span><span>' + x.a + '</span></div>';
+        tip.style.display = 'block'; tip.style.left = Math.min(e.clientX + 14, innerWidth - 180) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; };
+      h.onmouseleave = () => { tip.style.display = 'none'; };
+    });
+  }
+})();
+</script>
+</body>
+</html>

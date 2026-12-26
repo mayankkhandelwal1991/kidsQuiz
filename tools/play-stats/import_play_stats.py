@@ -17,6 +17,12 @@ files for the last DAYS days and writes, per day:
         app version / device model / Android version, on the latest day of
         the report (admin -> Growth -> "Installed on").
 
+    growth/apps/<pkg with . as _> = { p: package, d: { <YYYY-MM-DD>: [device installs,
+        device uninstalls, active devices, user installs, user uninstalls] } }
+                                            every app on the Play account
+                                            (admin -> All Apps Stats), last APPS_DAYS days
+    growth/meta/appsImport = { at, apps, days, files }
+
 Only those fields are updated (PATCH), so ad spend / paid installs / notes
 typed on the Growth page are kept.
 
@@ -30,6 +36,7 @@ Environment (GitHub Actions secrets, see admin/README-admin.md):
   FIREBASE_DB_URL   optional, defaults to the Kids Quiz database
   PLAY_PACKAGE      optional, defaults to com.mk.kidsquiz
   DAYS              optional, how many days back to import (default 35)
+  APPS_DAYS         optional, days back for All Apps Stats (default 100)
 
   python3 import_play_stats.py            # import
   python3 import_play_stats.py --dry-run  # read and print, write nothing
@@ -39,6 +46,7 @@ import csv, io, json, os, re, sys, time, datetime as dt
 PACKAGE = os.environ.get("PLAY_PACKAGE", "com.mk.kidsquiz")
 DB_URL = os.environ.get("FIREBASE_DB_URL", "https://kidsgames-3987c-default-rtdb.asia-southeast1.firebasedatabase.app").rstrip("/")
 DAYS = int(os.environ.get("DAYS", "35"))
+APPS_DAYS = int(os.environ.get("APPS_DAYS", "100"))
 
 
 # ---------------------------------------------------------------- parsing
@@ -227,6 +235,53 @@ NO PERMISSION YET: {sa} cannot read the Play Console reports.
     return data, files, dims
 
 
+# ---------------------------------------------------------------- all apps (admin -> All Apps Stats)
+APP_COLS = (("daily device installs",), ("daily device uninstalls",), ("active device installs",),
+            ("daily user installs",), ("daily user uninstalls",))
+
+
+def parse_app_overview(text: str) -> dict:
+    """installs_<any pkg>_<YYYYMM>_overview.csv -> {date: [5 numbers in APP_COLS order]}"""
+    r = rows(text)
+    if not r:
+        return {}
+    h = list(r[0].keys())
+    c_date = col(h, "date")
+    cols = [col(h, *w) for w in APP_COLS]
+    out = {}
+    for x in r:
+        d = (x.get(c_date) or "").strip()
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", d):
+            out[d] = [int(round(num(x.get(c)))) if c else 0 for c in cols]
+    return out
+
+
+def read_all_apps(months):
+    """Every app's installs overview for the given months -> ({package: {date: [...]}}, files)."""
+    from google.cloud import storage
+    from google.api_core import exceptions as gex
+    bucket_name = re.sub(r"^gs://", "", os.environ["PLAY_BUCKET"]).strip("/").split("/")[0]
+    cred = credentials("PLAY_SA_JSON", ["https://www.googleapis.com/auth/devstorage.read_only"])
+    client = storage.Client(credentials=cred, project=cred.project_id)
+    apps, files = {}, []
+    try:
+        blobs = list(client.list_blobs(bucket_name, prefix="stats/installs/"))
+    except (gex.Forbidden, gex.NotFound) as e:
+        print(f"  all apps: cannot list the reports ({type(e).__name__}); skipped")
+        return apps, files
+    for b in sorted(blobs, key=lambda b: b.name):
+        m = re.search(r"installs_(.+)_(\d{6})_overview\.csv$", b.name)
+        if not m or m.group(2) not in months:
+            continue
+        try:
+            days = parse_app_overview(decode(b.download_as_bytes()))
+        except (gex.Forbidden, gex.NotFound):
+            continue
+        apps.setdefault(m.group(1), {}).update(days)
+        files.append(b.name)
+    return apps, files
+
+
 def firebase_patch(path, body, token):
     import requests
     r = requests.patch(f"{DB_URL}/{path}.json", params={"access_token": token}, data=json.dumps(body), timeout=30)
@@ -258,6 +313,18 @@ def main():
         print("No report files found. Check PLAY_BUCKET and that the service account was invited in Play Console "
               "(it can take up to 24 hours after inviting before the reports can be read).", file=sys.stderr)
         sys.exit(1)
+    a_first = today - dt.timedelta(days=APPS_DAYS)
+    a_months, d = set(), a_first.replace(day=1)
+    while d <= today:
+        a_months.add(d.strftime("%Y%m"))
+        d = (d + dt.timedelta(days=32)).replace(day=1)
+    apps, app_files = read_all_apps(a_months)
+    apps = {p: {k: v for k, v in days.items() if a_first.isoformat() <= k <= today.isoformat()} for p, days in apps.items()}
+    apps = {p: days for p, days in apps.items() if days}
+    print(f"all apps: {len(apps)} app(s) from {len(app_files)} file(s)")
+    for p in sorted(apps):
+        last = max(apps[p])
+        print(f"  {p}: {len(apps[p])} day(s), installs {sum(v[0] for v in apps[p].values())}, active on {last}: {apps[p][last][2]}")
     if dry:
         print("dry run: nothing written")
         return
@@ -271,6 +338,13 @@ def main():
     for dim, body in play.items():
         firebase_put(f"growth/play/{dim}", body, cred.token)
     firebase_patch("growth/meta/playImport", {"at": now, "days": len(data), "files": files}, cred.token)
+    for p, days in apps.items():   # one request per app; days already there are overwritten, older ones kept
+        k = p.replace(".", "_")
+        firebase_patch(f"growth/apps/{k}", {"p": p}, cred.token)
+        firebase_patch(f"growth/apps/{k}/d", days, cred.token)
+    if apps:
+        firebase_patch("growth/meta/appsImport", {"at": now, "apps": len(apps), "days": APPS_DAYS, "files": len(app_files)}, cred.token)
+        print(f"wrote {len(apps)} app(s) to Firebase growth/apps")
     print(f"wrote {len(data)} day(s) to Firebase growth/manual")
 
 

@@ -2005,6 +2005,7 @@ class MainActivity : ComponentActivity() {
     // REWARDED
     // ==================================================
     private fun loadRewardedAd() {
+        if (isTv) return   // no ads on TV - belt and braces, same as loadInterstitialAd
 
         RewardedAd.load(
             this,
@@ -2043,6 +2044,7 @@ class MainActivity : ComponentActivity() {
         val token = (id ?: "").replace(Regex("[^A-Za-z0-9_-]"), "").take(40)
         var earned = false
         fun report(status: String) = sendToPage("window.onRewardResult && window.onRewardResult('$token','$status')")
+        if (isTv) { report("none"); return }   // no ads on TV - this bridge call skipped the showAd() gate
         fun reload() {
             if (rewardedAd == null) loadRewardedAd()
             if (rewardedInterstitialAd == null) loadRewardedInterstitialAd()
@@ -2111,6 +2113,7 @@ class MainActivity : ComponentActivity() {
     // REWARDED INTERSTITIAL
     // ==================================================
     private fun loadRewardedInterstitialAd() {
+        if (isTv) return   // no ads on TV - belt and braces, same as loadInterstitialAd
 
         RewardedInterstitialAd.load(
             this,

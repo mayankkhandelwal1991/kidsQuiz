@@ -241,10 +241,13 @@
 
   /* ---------- data ---------- */
   let PLAYERS = [], ALLP = [], BYKEY = new Map();
-  // 📱 App / 🌐 Web / All: one switch over the Dashboard, Players and Coins (remembered on this computer).
+  // 📱 App / 🌐 Web / 📺 TV / All: one switch over the Dashboard, Players and Coins (remembered on this computer).
   // A player counts as App when any visit came from the Android app (sessions keep the app version).
   // Visits from before the app version was recorded (about Nov 2026) are 'old' (not known).
-  const platOf = (p) => (p.sessions.some((x) => x.app && x.app !== 'web') || (p.app && p.app !== 'web') ? 'app' : p.sessions.some((x) => x.app === 'web') || p.app === 'web' ? 'web' : 'old');
+  // TV: any visit's device string says "TV" (appDev() in kq-leaderboard.js) - takes priority over App,
+  // so App and TV are separate buckets (a player who only ever played on TV isn't double-counted as App).
+  const isTvP = (p) => p.sessions.some((x) => / · TV\b/.test(x.dev || '')) || / · TV\b/.test(p.dev || '');
+  const platOf = (p) => (isTvP(p) ? 'tv' : (p.sessions.some((x) => x.app && x.app !== 'web') || (p.app && p.app !== 'web') ? 'app' : p.sessions.some((x) => x.app === 'web') || p.app === 'web' ? 'web' : 'old'));
   let PLAT = (() => { try { return localStorage.getItem('kq_admin_plat') || 'all'; } catch (e) { return 'all'; } })();
   if (PLAT === 'old') PLAT = 'all';   // "Older, not known" was removed (those players were deleted on 2026-12-08)
   function applyPlat() { PLAYERS = PLAT === 'all' ? ALLP : ALLP.filter((p) => p.plat === PLAT); }
@@ -457,7 +460,7 @@
     if (['dash', 'players', 'ads', 'ret'].indexOf(S.tab) < 0) return '';
     const n = (v) => ALLP.filter((p) => p.plat === v).length;
     return '<div class="tools" style="margin-bottom:8px"><span class="muted" style="font-size:13px">Show data of</span><div class="seg">' +
-      [['all', '🌍 All (' + ALLP.length + ')'], ['app', '📱 App (' + n('app') + ')'], ['web', '🌐 Website (' + n('web') + ')']].map(([v, l]) =>
+      [['all', '🌍 All (' + ALLP.length + ')'], ['app', '📱 App (' + n('app') + ')'], ['web', '🌐 Website (' + n('web') + ')'], ['tv', '📺 TV (' + n('tv') + ')']].map(([v, l]) =>
         '<button data-plat="' + v + '" class="' + (PLAT === v ? 'on' : '') + '">' + l + '</button>').join('') + '</div></div>';
   }
   function oldTabsHtml() {
@@ -1103,6 +1106,9 @@
     if (S.rSrc === 'devices') {
       if (GROWTH) Object.values(GROWTH).forEach((v) => {
         if (!v || !v.f || !/^\d{8}$/.test(v.f)) return;
+        // TV is its own bucket (not counted under App), same as the Players switch above.
+        // Devices seen before this field existed just never match 'tv' (honestly: not known).
+        if (PLAT === 'tv') { if (!v.tv) return; } else if (PLAT !== 'all' && v.tv) return;
         if (PLAT === 'app' && v.s !== 'app') return; if (PLAT === 'web' && v.s === 'app') return;
         units.push({ first: dnumK(v.f), used: new Set(Object.keys(v.days || {}).filter((k) => /^\d{8}$/.test(k)).map(dnumK)) });
       });

@@ -627,6 +627,9 @@
         if (j.vn) app = j.vn + " (" + j.vc + ")";
         if (j.model) dev = ((j.maker && j.model.toLowerCase().indexOf(j.maker.toLowerCase()) !== 0) ? j.maker + " " : "") + j.model + (j.os ? " · Android " + j.os : "");
         tv = !!j.tv;
+        // Same fallback as the remote-nav check below (games/kq-leaderboard.js KQTV): some TV
+        // boxes report the wrong UI mode here, so also treat "no pointer device at all" as TV.
+        if (!tv) { try { tv = matchMedia("(any-pointer: none)").matches; } catch (e2) {} }
       } else if (A || /; wv\)/.test(ua)) {
         app = has("consumeLaunchAction") ? "1.0.15 (17)" : has("speakEx") ? "1.0.14 (16)" : has("getAdNetworks") ? "1.0.13 (15)" :
           has("getCountry") ? "1.0.12 (14)" : has("getAppConfig") ? "1.0.12 (13)" : has("isGoogleSignInReady") ? "1.0.11 (12)" : A ? "1.0.10 or older" : "app (unknown)";
@@ -638,7 +641,7 @@
       else dev = /iPad/.test(ua) ? "iPad" : /iPhone/.test(ua) ? "iPhone" : /CrOS/.test(ua) ? "Chromebook" : /Windows/.test(ua) ? "Windows PC" : /Macintosh/.test(ua) ? "Mac" : /Linux/.test(ua) ? "Linux PC" : "Other";
     }
     if (tv) dev += " · TV";
-    appDevCache = { app: app.slice(0, 40), dev: dev.slice(0, 80) };
+    appDevCache = { app: app.slice(0, 40), dev: dev.slice(0, 80), tv: tv };
     return appDevCache;
   }
   /* With each visit (admin only): notifications this child opened (kq_po) and the rating
@@ -697,6 +700,7 @@
        growth/d/<device>/f    first day "YYYYMMDD" (written once)
        growth/d/<device>/t    first time (ms)      (written once)
        growth/d/<device>/s    "app" | "web"        (written once)
+       growth/d/<device>/tv   true (TV, only written when true)  (written once)
        growth/d/<device>/days/<YYYYMMDD> = true */
   function growthTick() {
     try {
@@ -707,9 +711,11 @@
       if (!id || !/^[a-z0-9]{12,24}$/.test(id)) { id = (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)).slice(0, 16); localStorage.setItem("kq_dev", id); }
       var ref = db.ref("growth/d/" + id), first = localStorage.getItem("kq_dev_first");
       var inApp = false; try { inApp = typeof Android !== "undefined" && !!Android; } catch (e) {}
+      var isTvDev = false; try { isTvDev = inApp && !!appDev().tv; } catch (e) {}
       var w = first ? Promise.resolve() : Promise.all([
         ref.child("f").set(day), ref.child("t").set(Date.now()), ref.child("s").set(inApp ? "app" : "web")
-      ]).then(function () { localStorage.setItem("kq_dev_first", day); }, function () { localStorage.setItem("kq_dev_first", day); });
+      ].concat(isTvDev ? [ref.child("tv").set(true)] : []))
+        .then(function () { localStorage.setItem("kq_dev_first", day); }, function () { localStorage.setItem("kq_dev_first", day); });
       w.then(function () { return ref.child("days/" + day).set(true); })
         .then(function () { localStorage.setItem("kq_dev_day", day); }).catch(function () {});
     } catch (e) {}

@@ -339,8 +339,12 @@
     st.textContent =
       '.kqc-chip{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 12px;border:0;border-radius:14px;background:rgba(255,255,255,.92);color:#92400e;font:800 15px "Baloo 2",system-ui,sans-serif;box-shadow:0 4px 0 rgba(146,64,14,.22);cursor:pointer}' +
       '.kqc-chip:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(146,64,14,.22)}' +
-      '.kqc-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483640;background:#fff7d6;color:#7c2d12;border:2px solid #fcd34d;border-radius:999px;padding:8px 16px;font:800 15px "Baloo 2",system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18);animation:kqcin .35s ease-out;pointer-events:none;max-width:calc(100% - 24px);text-align:center}' +
-      '.kqc-toast.big{font-size:17px;padding:10px 20px}@keyframes kqcin{from{transform:translate(-50%,-30px);opacity:0}}' +
+      /* own class, not .kqc-toast: class.js (My Class) also defines a global .kqc-toast rule whose base
+         state is opacity:0 (it fades in via a later ".in" class) — on a page that loads both, that
+         opacity:0 "won" here too (we never add ".in"), so this toast — welcome bonus, achievements,
+         spend/earn coins — rendered fully invisible, in every theme, not just a text-colour problem */
+      '.kqc-ctoast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483640;background:#fff7d6;color:#7c2d12;border:2px solid #fcd34d;border-radius:999px;padding:8px 16px;font:800 15px "Baloo 2",system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18);animation:kqcin .35s ease-out;pointer-events:none;max-width:calc(100% - 24px);text-align:center}' +
+      '.kqc-ctoast.big{font-size:17px;padding:10px 20px}@keyframes kqcin{from{transform:translate(-50%,-30px);opacity:0}}' +
       '.kqc-ov{position:fixed;inset:0;z-index:2147483641;background:rgba(15,10,40,.6);display:flex;align-items:center;justify-content:center;padding:16px}' +
       '.kqc-card{background:#fff;color:#1e1b4b;border-radius:26px;padding:22px 18px;width:100%;max-width:360px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);font-family:"Baloo 2",system-ui,sans-serif;max-height:90vh;overflow:auto}' +
       '.kqc-card h3{margin:6px 0 4px;font-size:22px}.kqc-card p{margin:0 0 14px;color:#6b7280;font-weight:700}.kqc-big{font-size:46px;line-height:1}' +
@@ -392,7 +396,7 @@
   }
   function toast(text, big) {
     if (!document.body) return; css();
-    var t = document.createElement('div'); t.className = 'kqc-toast' + (big ? ' big' : ''); t.textContent = text;
+    var t = document.createElement('div'); t.className = 'kqc-ctoast' + (big ? ' big' : ''); t.textContent = text;
     document.body.appendChild(t); setTimeout(function () { t.style.transition = 'opacity .4s'; t.style.opacity = '0'; }, big ? 2600 : 1400);
     setTimeout(function () { t.remove(); }, big ? 3100 : 1900);
   }

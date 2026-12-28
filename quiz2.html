@@ -18,7 +18,10 @@
 
   #splashScreen {
     position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;  /* not just `inset: 0` — some TV WebViews (old Chromium) don't support the shorthand, and then this full-screen overlay shrinks to its content size and sits top-left/top-center */
     inset: 0;
+    width: 100%;
+    height: 100%;
     z-index: 9999;
     overflow: hidden;
     background: #1f9bf1;               /* sky blue matching the poster; fills any gaps */
@@ -31,6 +34,7 @@
      tagline) intact; on very tall screens only the floating side icons crop. */
   #splashImg {
     position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
     inset: 0;
     width: 100%;
     height: 100%;

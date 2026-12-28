@@ -32,6 +32,7 @@
     '.kqr-ask .c{background:#fff;border-radius:26px;padding:20px 16px;max-width:420px;width:100%;text-align:center;font-family:"Baloo 2",system-ui,sans-serif;color:#1e1b4b}' +
     '.kqr-ask h2{margin:0 0 4px;font-size:23px}.kqr-ask p{margin:0 0 12px;color:#6b7280;font-weight:700}' +
     '.kqr-ask .o{display:flex;align-items:center;gap:12px;width:100%;border:3px solid #ede9fe;border-radius:20px;background:#faf5ff;padding:12px;margin-top:10px;cursor:pointer;text-align:left;font-family:inherit;color:#1e1b4b}' +
+    '.kqr-ask .o:focus{outline:4px solid #facc15;outline-offset:2px;border-color:#facc15}' +
     '.kqr-ask .o img{width:52px;height:52px;flex:0 0 auto}.kqr-ask .o b{display:block;font-size:19px}.kqr-ask .o small{color:#6b7280;font-weight:700;font-size:14px}' +
     '.kqr-pv{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));z-index:99990;display:flex;gap:6px;align-items:center;background:#1e1b4b;color:#fff;border-radius:999px;padding:6px 6px 6px 14px;font:800 14px "Baloo 2",system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100% - 20px);white-space:nowrap}' +
     '.kqr-pv button{border:none;border-radius:999px;padding:7px 12px;font:800 14px "Baloo 2",system-ui,sans-serif;cursor:pointer;background:#22c55e;color:#fff}.kqr-pv button.h{background:#4c1d95}';
@@ -61,6 +62,19 @@
       document.body.appendChild(w);
       w.querySelector('[data-r=student]').onclick = function () { setRole('student'); w.remove(); res('student'); };
       w.querySelector('[data-r=teacher]').onclick = function () { w.remove(); gate(function () { setRole('teacher'); location.href = BASE + 'teacher.html'; }); res('teacher'); };
+      // TV remote: own D-pad focus for just these 2 buttons, in case the page-wide
+      // remote-highlight system (games/kq-leaderboard.js KQTV) isn't on for this
+      // device (it reads Android.getAppInfo().tv, which some TV boxes get wrong) —
+      // without this, the remote's arrows had nothing to move and OK did nothing,
+      // so the popup couldn't be dismissed at all. The remote's OK sends a plain
+      // "Enter" keydown, which a focused <button> already answers natively.
+      var btns = Array.prototype.slice.call(w.querySelectorAll('.o')), idx = 0;
+      function focusBtn(i) { idx = (i + btns.length) % btns.length; btns[idx].focus(); }
+      focusBtn(0);
+      w.addEventListener('keydown', function (e) {
+        if (/^(ArrowDown|ArrowRight|Down|Right)$/.test(e.key)) { e.preventDefault(); focusBtn(idx + 1); }
+        else if (/^(ArrowUp|ArrowLeft|Up|Left)$/.test(e.key)) { e.preventDefault(); focusBtn(idx - 1); }
+      });
     });
   }
 

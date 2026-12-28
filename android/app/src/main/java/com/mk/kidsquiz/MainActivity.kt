@@ -1827,7 +1827,6 @@ class MainActivity : ComponentActivity() {
                 if (Build.VERSION.SDK_INT >= 30) packageManager.getInstallSourceInfo(packageName).installingPackageName
                 else @Suppress("DEPRECATION") packageManager.getInstallerPackageName(packageName)
             } catch (e: Exception) { null }
-            val ui = getSystemService(android.content.Context.UI_MODE_SERVICE) as? android.app.UiModeManager
             JSONObject()
                 .put("vn", pi.versionName ?: "")
                 .put("vc", installedVersionCode())
@@ -1835,7 +1834,11 @@ class MainActivity : ComponentActivity() {
                 .put("model", Build.MODEL ?: "")
                 .put("os", Build.VERSION.RELEASE ?: "")
                 .put("sdk", Build.VERSION.SDK_INT)
-                .put("tv", ui?.currentModeType == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION)
+                // Same check as isTv (ads): UiModeManager alone can report the wrong mode on some TV
+                // boxes/launchers, which left this "tv" flag false there and so turned off the
+                // remote-control UX below (games/kq-leaderboard.js KQTV) even though isTv correctly
+                // turned ads off for the same device — the remote then couldn't reach anything.
+                .put("tv", isTv)
                 .put("store", store ?: "")
                 .toString()
         } catch (e: Exception) { "{}" }

@@ -63,7 +63,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}\
 body{font-family:"Baloo 2",system-ui,sans-serif;background:#0f172a;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}\
 .k3e{vertical-align:middle;pointer-events:none;-webkit-user-drag:none}\
 #k3{position:fixed;inset:0;overflow:hidden;background:var(--k3a)}\
-#k3scene{position:absolute;inset:0}#k3scene canvas{display:block;width:100%!important;height:100%!important;touch-action:none}\
+#k3scene{position:absolute;inset:0;transform:translateZ(0)}#k3scene canvas{display:block;width:100%!important;height:100%!important;touch-action:none;transform:translateZ(0);backface-visibility:hidden}\
 .k3hud{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 10px 10px;pointer-events:none}\
 .k3hud>*{pointer-events:auto}\
 .k3b{width:44px;height:44px;flex:0 0 auto;border:none;border-radius:15px;background:rgba(255,255,255,.92);color:#1e1b4b;font:800 20px "Baloo 2",sans-serif;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.18);cursor:pointer}\

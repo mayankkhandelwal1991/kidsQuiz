@@ -1651,7 +1651,17 @@
   var on = false;
   try {
     var A = (typeof Android !== 'undefined' && Android) ? Android : null;
-    if (A && typeof A.getAppInfo === 'function') { on = !!JSON.parse(A.getAppInfo() || '{}').tv; localStorage.setItem('kq_tv', on ? '1' : '0'); }
+    if (A && typeof A.getAppInfo === 'function') {
+      on = !!JSON.parse(A.getAppInfo() || '{}').tv;
+      // Some TV boxes/launchers report the wrong UI mode to the app here (ads still
+      // turn off correctly for them — that is a separate, more reliable check) — this
+      // left the whole remote-highlight system below off, so the remote's arrows had
+      // nothing to move between and OK did nothing (menus, game tiles, everything).
+      // A device with this app bridge and literally no pointer device at all (no
+      // touch, no mouse) is as good as certain to be a TV too, fixed app build or not.
+      if (!on) { try { on = matchMedia('(any-pointer: none)').matches; } catch (e2) {} }
+      localStorage.setItem('kq_tv', on ? '1' : '0');
+    }
     var m = /[?&]kqtv=([01])/.exec(location.search); if (m) localStorage.setItem('kq_tv', m[1]);
     on = localStorage.getItem('kq_tv') === '1';
   } catch (e) {}

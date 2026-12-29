@@ -52,6 +52,37 @@
         }
       }
     },
+    "growth": {
+      ".read": "auth != null && auth.token.email == 'ADMIN_EMAIL' && auth.token.email_verified == true",
+      ".write": "auth != null && auth.token.email == 'ADMIN_EMAIL' && auth.token.email_verified == true",
+      "d": {
+        "$device": {
+          ".validate": "$device.matches(/^[a-z0-9]{12,24}$/)",
+          "f": {
+            ".write": "!data.exists() && newData.exists()",
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{8}$/)"
+          },
+          "t": {
+            ".write": "!data.exists() && newData.exists()",
+            ".validate": "newData.isNumber()"
+          },
+          "s": {
+            ".write": "!data.exists() && newData.exists()",
+            ".validate": "newData.val() === 'app' || newData.val() === 'web'"
+          },
+          "tv": {
+            ".write": "!data.exists() && newData.exists()",
+            ".validate": "newData.val() === true"
+          },
+          "days": {
+            "$day": {
+              ".write": "newData.exists()",
+              ".validate": "$day.matches(/^[0-9]{8}$/) && newData.val() === true"
+            }
+          }
+        }
+      }
+    },
     "travel": {
       "users": {
         "$uid": {

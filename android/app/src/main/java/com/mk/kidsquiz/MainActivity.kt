@@ -1270,7 +1270,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun showExitDialog() {
-        val promo = promoFeed?.takeIf { it.places.exit }?.items?.randomOrNull()
+        // Not on TV: no adverts there, and the parent sum is hard to type with a remote.
+        val promo = if (isTv) null else promoFeed?.takeIf { it.places.exit }?.items?.randomOrNull()
         val b = AlertDialog.Builder(this)
             .setTitle("Quit App")
             .setMessage(

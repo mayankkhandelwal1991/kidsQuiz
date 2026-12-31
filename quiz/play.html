@@ -439,8 +439,17 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
   function loadPool(cat, level) {
     const src = poolFile(cat, level);
     if (loaded[src]) return loaded[src];
-    loaded[src] = new Promise((res) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = res; document.head.appendChild(s); });
+    loaded[src] = new Promise((res) => { const s = document.createElement('script'); s.src = src; s.onload = () => res(true); s.onerror = () => { delete loaded[src]; s.remove(); res(false); }; document.head.appendChild(s); });   // false = no internet: the next call fetches it again
     return loaded[src];
+  }
+  // The question file did not arrive: say so (not "no questions") and let the child try again.
+  function loadFailed(level, again) {
+    $app.innerHTML = '<div class="loading"><span style="font-size:52px">📡</span><br>Could not connect<div class="btns" style="max-width:320px;margin:18px auto 0">' +
+      '<button type="button" class="btn" id="againBtn">Try again</button><button type="button" class="btn alt" data-back="#/c/' + level + '">Back</button></div></div>';
+    bindCommon();
+    const b = document.getElementById('againBtn');
+    b.onclick = () => { KidSound.tap(); again(); };
+    b.focus();   // one press of OK on a TV
   }
   function getPool(cat, level) { return (QUIZ_REGISTRY[cat] && QUIZ_REGISTRY[cat][level]) || []; }
   function catKind(cat) { return KidsQuiz.isKidsCat(cat) ? 'kids' : (MATH_CATS.indexOf(cat) !== -1 ? 'math' : 'pool'); }
@@ -741,8 +750,9 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     setLevelTheme(level);
     const info = getCatInfo(cat) || { icon: '❓', title: cat };
     $app.innerHTML = '<div class="loading">' + img(info.icon, 48) + '<br>Getting papers ready…</div>';
-    const ready = catKind(cat) === 'pool' ? loadPool(cat, level) : Promise.resolve();
-    ready.then(() => {
+    const ready = catKind(cat) === 'pool' ? loadPool(cat, level) : Promise.resolve(true);
+    ready.then((ok) => {
+      if (!ok) { loadFailed(level, () => showPapers(level, cat)); return; }
       const n = paperCount(cat, level);
       const b = bests();
       let next = 0;
@@ -793,8 +803,9 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     level = +level;
     setLevelTheme(level);
     $app.innerHTML = '<div class="loading">' + owl('happy') + '<br>Ready… set… go!</div>';
-    const ready = catKind(cat) === 'pool' ? loadPool(cat, level) : Promise.resolve();
-    ready.then(() => {
+    const ready = catKind(cat) === 'pool' ? loadPool(cat, level) : Promise.resolve(true);
+    ready.then((ok) => {
+      if (!ok) { loadFailed(level, () => startPaperNow(level, cat, paper)); return; }   // not startPaper: coins are already paid
       const qs = buildPaper(cat, level, paper);
       if (!qs.length) { $app.innerHTML = '<div class="loading">No questions here yet.</div>'; return; }
       playing = { level, cat, paper, qs, i: 0, results: [], picked: [], busy: false, hash: location.hash };
@@ -1170,8 +1181,9 @@ window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, 
     if (!t || (t.type !== 'quiz' && t.type !== 'custom')) { go('#/'); return; }
     const lv = +t.lv || 0; setLevelTheme(lv);
     $app.innerHTML = '<div class="loading">' + owl('happy') + '<br>Getting your test…</div>';
-    const ready = t.type === 'quiz' && catKind(t.ref) === 'pool' ? loadPool(t.ref, lv) : Promise.resolve();
-    ready.then(() => {
+    const ready = t.type === 'quiz' && catKind(t.ref) === 'pool' ? loadPool(t.ref, lv) : Promise.resolve(true);
+    ready.then((ok) => {
+      if (!ok) { loadFailed(lv, showTask); return; }
       const qs = taskQuestions(t);
       if (!qs.length) { $app.innerHTML = '<div class="loading">This test has no questions.</div>'; return; }
       const due = dueText(t.due);

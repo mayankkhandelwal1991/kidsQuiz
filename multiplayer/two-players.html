@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../images/favicon/favicon.ico" sizes="any"><link rel="icon" href="../images/favicon/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../images/favicon/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Play Together</title>
+<meta name="description" content="Two players on one screen: Four in a Row, Memory Match and Dots and Boxes. Take turns with one phone or one TV remote.">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap");
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+body { font-family: "Baloo 2", system-ui, sans-serif; background: #e0e7ff; color: #1e1b4b; min-height: 100dvh; user-select: none; -webkit-user-select: none; }
+button { font-family: inherit; cursor: pointer; border: none; color: inherit; }
+#app { max-width: 980px; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) 14px 16px; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; }
+.bar { width: 100%; display: flex; align-items: center; gap: 10px; }
+.bar h1 { font-size: 22px; line-height: 1.1; flex: 1; }
+.rb { width: 46px; height: 46px; border-radius: 15px; background: #fff; font-size: 21px; font-weight: 800; box-shadow: 0 4px 0 rgba(30, 27, 75, .15); }
+.pick { flex: 1; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: center; align-content: center; width: 100%; }
+.gc { width: 240px; max-width: 100%; padding: 18px 14px; border-radius: 26px; background: #fff; box-shadow: 0 6px 0 rgba(30, 27, 75, .14); text-align: center; }
+.gc .i { font-size: 60px; line-height: 1.1; display: block; } .gc b { font-size: 21px; display: block; } .gc small { font-size: 15px; font-weight: 700; color: #4b5563; }
+.ps { display: flex; gap: 14px; align-items: center; margin: 10px 0 6px; }
+.p { display: flex; align-items: center; gap: 8px; min-width: 128px; justify-content: center; background: #fff; border: 4px solid transparent; border-radius: 20px; padding: 4px 14px; font-weight: 800; font-size: 17px; opacity: .6; }
+.p b { font-size: 25px; } .p .d { width: 24px; height: 24px; border-radius: 50%; }
+.p.on { opacity: 1; } .p1.on { border-color: #dc2626; } .p2.on { border-color: #2563eb; }
+.p1 .d { background: #dc2626; } .p2 .d { background: #2563eb; }
+.msg { font-size: 21px; font-weight: 800; min-height: 32px; text-align: center; } .msg.c1 { color: #b91c1c; } .msg.c2 { color: #1d4ed8; }
+.acts { display: flex; gap: 12px; margin-top: 12px; min-height: 52px; }
+.big { padding: 11px 24px; border-radius: 18px; font-size: 19px; font-weight: 800; color: #fff; background: #15803d; box-shadow: 0 5px 0 #14532d; } .big.alt { background: #fff; color: #1e1b4b; box-shadow: 0 5px 0 rgba(30, 27, 75, .15); }
+/* Four in a Row: one button for each column */
+.c4 { display: grid; grid-template-columns: repeat(7, var(--s)); background: #1e1b4b; border-radius: 20px; padding: 8px; }
+.c4 button { background: none; padding: 0; display: grid; border-radius: 14px; }
+.c4 i { width: var(--s); height: var(--s); display: block; padding: 8%; } .c4 i::after { content: ""; display: block; width: 100%; height: 100%; border-radius: 50%; background: #c7d2fe; }
+.c4 i.v1::after { background: #dc2626; } .c4 i.v2::after { background: #3b82f6; } .c4 i.w::after { box-shadow: 0 0 0 5px #fde047; }
+.c4 i.last::after { animation: drop .3s ease-in; } @keyframes drop { from { transform: translateY(-160%); } }
+/* Memory Match */
+.mm { display: grid; grid-template-columns: repeat(var(--n), var(--s)); gap: 8px; }
+.mm button { width: var(--s); height: var(--s); border-radius: 18px; background: #6d28d9; box-shadow: 0 4px 0 #4c1d95; display: grid; place-items: center; color: #fff; font-size: calc(var(--s) * .4); font-weight: 800; }
+.mm button.up { background: #fff; box-shadow: 0 4px 0 rgba(30, 27, 75, .14); } .mm button.g1 { background: #fecaca; } .mm button.g2 { background: #bfdbfe; }
+.mm img { width: 70%; height: 70%; pointer-events: none; }
+/* Dots and Boxes */
+.db { display: grid; --d: calc(var(--s) * .26); grid-template-columns: repeat(4, var(--d) var(--s)) var(--d); grid-template-rows: repeat(3, var(--d) var(--s)) var(--d); }
+.db u { background: #1e1b4b; border-radius: 50%; margin: 12%; } .db button { background: #fff; border-radius: 8px; padding: 0; } .db button.h { margin: 14% 2px; } .db button.v { margin: 2px 14%; }
+.db button.l1 { background: #dc2626; } .db button.l2 { background: #2563eb; }
+.db span { border-radius: 10px; margin: 3px; } .db span.b1 { background: #fca5a5; } .db span.b2 { background: #93c5fd; }
+@media (prefers-reduced-motion: reduce) { .c4 i.last::after { animation: none; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.KQ_NO_WIDGET = true; window.KQ_CONTEXT = { category: 'multi', gameId: 'two-players', title: 'Play Together' };</script>
+<script src="../games/kq-leaderboard.js?v=62a95a51"></script>
+<script>
+/* Play Together: two players, ONE screen, taking turns (one phone, or one TV remote).
+   No internet room and no strangers. Every square is a real button that stays in the page while
+   it is played (only its class changes), so the TV remote's highlight never jumps away. */
+(function () {
+  'use strict';
+  var app = document.getElementById('app'), G = null, wins = [0, 0], first = 1, timer = 0, fromMenu = false;
+  var GAMES = {
+    four: { ic: '🔴', nm: 'Four in a Row', how: 'Get 4 of your colour in a line', make: four },
+    memory: { ic: '🃏', nm: 'Memory Match', how: 'Find the most pairs', make: memory },
+    boxes: { ic: '🔲', nm: 'Dots & Boxes', how: 'Close the most boxes', make: boxes }
+  };
+  function sfx(n) { try { if (window.KQFX && !KQFX.isMuted()) KQFX.play(n); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function size(cols, rows) { return Math.floor(Math.max(34, Math.min(104, (Math.min(innerWidth, 980) * 0.95 - 44) / cols, (innerHeight - 258) / rows))); }
+
+  function menu() {
+    clearTimeout(timer); G = null; wins = [0, 0]; first = 1;
+    app.innerHTML = '<div class="bar"><button class="rb" id="back" aria-label="Back">‹</button><h1>Play Together</h1></div>' +
+      '<div class="pick">' + Object.keys(GAMES).map(function (k) { var g = GAMES[k]; return '<button class="gc" data-g="' + k + '"><span class="i">' + g.ic + '</span><b>' + g.nm + '</b><small>' + g.how + '</small></button>'; }).join('') + '</div>';
+    $('back').onclick = function () { location.href = 'index.html'; };
+    app.querySelectorAll('[data-g]').forEach(function (b) { b.onclick = function () { sfx('pop'); fromMenu = true; location.hash = b.dataset.g; }; });
+  }
+  // back to the choice of games: a step back when we came from it, so the remote's Back does not go round in circles
+  function toMenu() { if (fromMenu) history.back(); else location.replace('#'); }
+  function play(k) {
+    clearTimeout(timer);
+    var g = GAMES[k];
+    G = { k: k, turn: first, over: false, wait: false, pts: [0, 0] };
+    try { if (window.KQ && KQ.markStart) KQ.markStart(); } catch (e) {}
+    app.innerHTML = '<div class="bar"><button class="rb" id="back" aria-label="Back">‹</button><h1>' + g.nm + '</h1></div>' +
+      '<div class="ps"><div class="p p1" id="p1"><span class="d"></span><span>Player 1</span><b></b></div><div class="p p2" id="p2"><span class="d"></span><span>Player 2</span><b></b></div></div>' +
+      '<div class="msg" id="msg" aria-live="polite"></div><div id="bd"></div><div class="acts" id="acts"></div>';
+    $('back').onclick = toMenu;
+    g.make($('bd')); show();
+  }
+  function show(msg) {
+    [1, 2].forEach(function (n) { var e = $('p' + n); e.classList.toggle('on', !G.over && G.turn === n); e.querySelector('b').textContent = G.k === 'four' ? wins[n - 1] : G.pts[n - 1]; });
+    var m = $('msg'), who = G.over ? G.won : G.turn;
+    m.className = 'msg' + (who ? ' c' + who : ''); m.textContent = msg || 'Player ' + G.turn + ': your turn!';
+  }
+  function swap() { G.turn = 3 - G.turn; }
+  function over(won) {
+    G.over = true; G.won = won; if (won) wins[won - 1]++;
+    show(won ? '🏆 Player ' + won + ' wins!' : 'It is a tie!'); sfx(won ? 'win' : 'draw');
+    first = 3 - first;   // the other player starts the next one
+    var mine = G;
+    // The same finish rule as every other game (coins, stickers, ad every 2nd game). No leaderboard: nobody knows who held the remote.
+    try { if (window.KQCoins) KQCoins.earn('multi', 'two-players'); } catch (e) {}
+    try { if (window.KQ && KQ.adBreak) KQ.adBreak('complete'); } catch (e) {}
+    timer = setTimeout(function () {   // a moment later, so a quick extra OK does not skip the result
+      if (G !== mine) return;
+      $('acts').innerHTML = '<button class="big" id="again">Play again</button><button class="big alt" id="other">Other games</button>';
+      $('again').onclick = function () { sfx('pop'); play(mine.k); }; $('other').onclick = toMenu;
+    }, 900);
+  }
+
+  function four(el) {
+    var R = 6, C = 7, b = [], cell = [], wrap = document.createElement('div');
+    wrap.className = 'c4'; wrap.style.setProperty('--s', size(C, R) + 'px');
+    for (var c = 0; c < C; c++) (function (c) {
+      var t = document.createElement('button'); t.type = 'button'; t.setAttribute('aria-label', 'Column ' + (c + 1));
+      b[c] = []; cell[c] = [];
+      for (var r = 0; r < R; r++) { cell[c][r] = document.createElement('i'); t.appendChild(cell[c][r]); b[c][r] = 0; }
+      t.onclick = function () { drop(c); }; wrap.appendChild(t);
+    })(c);
+    el.appendChild(wrap);
+    function line(c, r) {
+      var v = b[c][r], dirs = [[1, 0], [0, 1], [1, 1], [1, -1]];
+      for (var i = 0; i < 4; i++) {
+        var got = [[c, r]];
+        [1, -1].forEach(function (s) { for (var k = 1; k < 7; k++) { var x = c + dirs[i][0] * k * s, y = r + dirs[i][1] * k * s; if (!b[x] || b[x][y] !== v) break; got.push([x, y]); } });
+        if (got.length >= 4) return got;
+      }
+      return null;
+    }
+    function drop(c) {
+      if (G.over) return;
+      var r = b[c].lastIndexOf(0); if (r < 0) { show('This column is full. Pick another!'); return; }
+      b[c][r] = G.turn; wrap.querySelectorAll('.last').forEach(function (e) { e.classList.remove('last'); });
+      cell[c][r].className = 'v' + G.turn + ' last'; sfx('pop');
+      var w = line(c, r);
+      if (w) { w.forEach(function (p) { cell[p[0]][p[1]].classList.add('w'); }); over(G.turn); return; }
+      if (b.every(function (x) { return x[0]; })) { over(0); return; }
+      swap(); show();
+    }
+  }
+
+  function memory(el) {
+    var PICS = ['1f436', '1f431', '1f981', '1f438', '1f435', '1f984', '1f418', '1f427', '1f42f', '1f43c'], wide = innerWidth > innerHeight;
+    var n = wide ? 6 : 4, rows = wide ? 3 : 5, pairs = n * rows / 2, open = [], left = pairs;
+    var mix = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+    var use = mix(PICS.slice()).slice(0, pairs), deck = mix(use.concat(use));
+    var wrap = document.createElement('div'); wrap.className = 'mm'; wrap.style.setProperty('--n', n); wrap.style.setProperty('--s', (size(n, rows) - 8) + 'px');
+    deck.forEach(function (pic, i) {
+      var t = document.createElement('button'); t.type = 'button'; t.textContent = '?'; t.setAttribute('aria-label', 'Card ' + (i + 1));
+      t.onclick = function () {
+        if (G.over || G.wait || t.classList.contains('up')) return;
+        t.classList.add('up'); t.innerHTML = '<img src="../images/emoji/' + pic + '.svg" alt="">'; open.push([t, pic]); sfx('tap');
+        if (open.length < 2) return;
+        var a = open[0], z = open[1]; open = [];
+        if (a[1] === z[1]) {
+          a[0].classList.add('g' + G.turn); z[0].classList.add('g' + G.turn); G.pts[G.turn - 1]++; left--; sfx('coin');
+          if (!left) over(G.pts[0] === G.pts[1] ? 0 : G.pts[0] > G.pts[1] ? 1 : 2); else show('A pair! Player ' + G.turn + ', go again!');
+          return;
+        }
+        var mine = G; G.wait = true;
+        timer = setTimeout(function () {
+          if (G !== mine) return;
+          [a[0], z[0]].forEach(function (x) { x.classList.remove('up'); x.textContent = '?'; }); G.wait = false; swap(); show();
+        }, 1300);
+      };
+      wrap.appendChild(t);
+    });
+    el.appendChild(wrap);
+  }
+
+  function boxes(el) {
+    var W = 4, H = 3, lines = {}, box = {}, left = W * H, wrap = document.createElement('div');
+    wrap.className = 'db'; wrap.style.setProperty('--s', Math.min(110, size(W * 1.26 + .3, H * 1.26 + .3)) + 'px');
+    // grid of (2W+1) x (2H+1): even/even = dot, odd/odd = box, the others = lines
+    for (var y = 0; y <= 2 * H; y++) for (var x = 0; x <= 2 * W; x++) (function (x, y) {
+      var e;
+      if (x % 2 && y % 2) { e = document.createElement('span'); box[x + ',' + y] = e; }
+      else if (!(x % 2) && !(y % 2)) e = document.createElement('u');
+      else {
+        e = document.createElement('button'); e.type = 'button'; e.className = x % 2 ? 'h' : 'v'; e.setAttribute('aria-label', 'Line');
+        e.onclick = function () { draw(x, y, e); };
+      }
+      wrap.appendChild(e);
+    })(x, y);
+    el.appendChild(wrap);
+    function draw(x, y, e) {
+      if (G.over || lines[x + ',' + y]) return;
+      lines[x + ',' + y] = 1; e.classList.add('l' + G.turn);
+      var got = 0;
+      (x % 2 ? [[x, y - 1], [x, y + 1]] : [[x - 1, y], [x + 1, y]]).forEach(function (c) {
+        var s = box[c[0] + ',' + c[1]];
+        if (s && lines[c[0] + ',' + (c[1] - 1)] && lines[c[0] + ',' + (c[1] + 1)] && lines[(c[0] - 1) + ',' + c[1]] && lines[(c[0] + 1) + ',' + c[1]]) { s.className = 'b' + G.turn; got++; }
+      });
+      if (!got) { sfx('tap'); swap(); show(); return; }
+      G.pts[G.turn - 1] += got; left -= got; sfx('coin');
+      if (!left) over(G.pts[0] === G.pts[1] ? 0 : G.pts[0] > G.pts[1] ? 1 : 2); else show('A box! Player ' + G.turn + ', go again!');
+    }
+  }
+
+  function route() { var k = location.hash.replace('#', ''); if (GAMES[k]) play(k); else menu(); }
+  window.addEventListener('hashchange', function () { wins = [0, 0]; first = 1; route(); });
+  route();
+})();
+</script>
+<script src="../web-ads.js?v=844fc204"></script>
+</body>
+</html>

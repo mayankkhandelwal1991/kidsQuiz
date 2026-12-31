@@ -13,7 +13,7 @@
 <p style="text-align:center;font-family:sans-serif;padding:40px">Loading games…</p>
 <script src="../emoji-images.js?v=8e6ed8cc"></script>
 <script src="../quiz/kids-sound.js?v=ee334608"></script>
-<script src="../games/hub.js?v=4e6e31e3"></script>
+<script src="../games/hub.js?v=bcccb5fd"></script>
 <script>
 /* Multiplayer Game Zone — online games with friends. Layout lives in games/hub.js.
    Add a game: one entry below + its folder. */
@@ -22,6 +22,7 @@ window.KQ_NO_WIDGET = true;
 window.KQFX = window.KQFX || { play: function () {}, celebrate: function () {}, isMuted: function () { try { return localStorage.getItem('kq_muted') === '1'; } catch (e) { return false; } } };
 const GAMES=[
  {f:'block-island/index.html',id:'block-island',ic:'🏝️',nm:'Block Island Race',how:'Enter your name, pick your class and tap Play. You and a friend (or the Computer) land on the same blocky island: dig gem rocks, open quiz boxes and build. Most gems in 3 minutes wins!',isNew:true},
+ {f:'two-players.html',id:'two-players',ic:'👨‍👩‍👧',nm:'Play Together',how:'Two players, one screen: no internet friend needed. Pick Four in a Row, Memory Match or Dots & Boxes. Take turns and pass the phone or the TV remote!',isNew:true,local:true},
  {f:'tic-tack-toe/index.html',id:'tic-tac-toe',ic:'❌⭕',nm:'Tic Tac Toe',how:'Enter your name and tap Play. You\'ll be matched with whoever\'s waiting, or the Computer after 10 seconds. First to get 3 in a row wins!'},
  {f:'connect-four/index.html',id:'connect-four',ic:'🔴',nm:'Four in a Row',how:'Enter your name and tap Play to get matched instantly. Drop discs into columns — first to connect 4 in a row (any direction) wins!'},
  {f:'rock-paper-scissors/index.html',id:'rps',ic:'✊',nm:'Rock Paper Scissors',how:'Enter your name and tap Play. Pick rock, paper, or scissors each round — first to win 3 rounds takes the duel!'},
@@ -74,7 +75,7 @@ KQHub.render({
   tabs: [{ id: 'two', label: '2 Players', icon: '👥' }, { id: 'maths', label: 'Maths', icon: '➕' }, { id: 'party', label: 'Party (2–8)', icon: '🎉' }],
   games: GAMES.map(function (g) {
     return { id: g.id, file: g.f, icon: g.ic, title: g.nm, how: g.how, tab: g.maths ? 'maths' : g.multi ? 'party' : 'two', boardId: g.id,
-             badge: g.isNew ? '⭐ NEW' : '', players: g.playerRange || (g.multi ? '2-4' : '2') };
+             badge: g.isNew ? '⭐ NEW' : '', local: g.local, players: g.playerRange || (g.multi ? '2-4' : '2') };
   })
 });
 
@@ -106,7 +107,7 @@ KQHub.render({
   };
 })();
 </script>
-<script src="../games/kq-leaderboard.js?v=56288357"></script>
+<script src="../games/kq-leaderboard.js?v=62a95a51"></script>
 <script src="../web-ads.js?v=844fc204"></script>
 </body>
 </html>

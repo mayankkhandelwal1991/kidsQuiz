@@ -1601,7 +1601,7 @@
     function parentOf(p) {
       if (p === '' || p === 'index.html' || p === 'quiz2.html' || p === 'quiz-home.html' || (p === 'teacher.html' && role === 'teacher')) return null;   // home: exit
       if (/^games\/[^/]+\/[^/]+\.html$/.test(p)) return 'games/index.html';
-      if (/^multiplayer\/[^/]+\/./.test(p)) return 'multiplayer/index.html';
+      if (/^multiplayer\/./.test(p) && p !== 'multiplayer/index.html') return 'multiplayer/index.html';
       if (/^activities\/./.test(p) && p !== 'activities/index.html') return 'activities/index.html';
       if (/^Olympiad\/./.test(p) && p !== 'Olympiad/index.html') return 'Olympiad/index.html';
       return role === 'teacher' ? 'teacher.html' : 'quiz-home.html';

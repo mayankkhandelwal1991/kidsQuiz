@@ -249,19 +249,19 @@
           '<button class="h-x" id="hClose" aria-label="Close">✕</button>' +
           '<div class="bub">' + img(g.icon, 84) + '</div></div>' +
         '<div class="h-body"><h2>' + esc(g.title) + '</h2>' +
-          '<div class="h-meta">' + (g.players ? '<span class="net">👥 ' + esc(g.players) + ' players • online</span>' : '<span>🧒 1 player</span>') +
+          '<div class="h-meta">' + (g.players ? '<span class="net">👥 ' + esc(g.players) + (g.local ? ' players • one screen</span>' : ' players • online</span>') : '<span>🧒 1 player</span>') +
           (n ? '<span class="on">🎮 Played ' + n + (n === 1 ? ' time' : ' times') + '</span>' : '<span class="on">🌟 New for you!</span>') + '</div>' +
           '<div class="h-steps"><h3>' + img('📖', 20) + ' How to play</h3><ul style="list-style:none;margin:0;padding:0">' +
             steps(g.how).map((s, k) => '<li><i style="background:' + STEP_COL[k % STEP_COL.length] + '">' + (k + 1) + '</i><span>' + esc(s) + '</span></li>').join('') + '</ul></div>' +
           '<button class="h-play" id="hPlay">' + img('▶️', 30) + ' Play now!</button>' +
-          '<div class="h-row2"><button class="h-alt" id="hLb">' + img('🏆', 22) + ' Top players</button><button class="h-alt" id="hRand">' + img('🎲', 22) + ' Surprise me</button></div>' +
+          '<div class="h-row2">' + (g.local ? '' : '<button class="h-alt" id="hLb">' + img('🏆', 22) + ' Top players</button>') + '<button class="h-alt" id="hRand">' + img('🎲', 22) + ' Surprise me</button></div>' +
           (like.length ? '<div class="h-like"><h3>' + img('💡', 20) + ' You may also like</h3><div class="lr">' +
             like.map((x) => { const cc = colorOf(x, cfg.games.indexOf(x)); return '<button class="h-mini" data-id="' + esc(x.id) + '" style="background:linear-gradient(135deg,' + cc[0] + ',' + cc[1] + ')">' + img(x.icon, 34) + '<span>' + esc(x.title) + '</span></button>'; }).join('') + '</div></div>' : '') +
         '</div>';
       sheet.scrollTop = 0;
       sheet.classList.add('on'); bg.classList.add('on'); try { if (window.KQFX) KQFX.play('whoosh'); } catch (e) {}
       document.getElementById('hClose').onclick = () => { snd.tap(); close(); };
-      document.getElementById('hLb').onclick = () => { if (window.KQ && KQ.open) KQ.open(cfg.boardCat, g.boardId || g.id, g.title); else location.href = base + 'leaderboard.html?cat=' + cfg.boardCat; };
+      if (!g.local) document.getElementById('hLb').onclick = () => { if (window.KQ && KQ.open) KQ.open(cfg.boardCat, g.boardId || g.id, g.title); else location.href = base + 'leaderboard.html?cat=' + cfg.boardCat; };
       document.getElementById('hRand').onclick = () => { snd.tap(); const o = cfg.games.filter((x) => x.id !== g.id); open(o[Math.floor(Math.random() * o.length)].id); };
       sheet.querySelectorAll('.h-mini').forEach((b) => b.onclick = () => { snd.tap(); open(b.dataset.id); });
       document.getElementById('hPlay').onclick = () => {

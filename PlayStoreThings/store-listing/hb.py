@@ -1,9 +1,11 @@
 import subprocess,json,time,urllib.request,websocket,shutil,tempfile,sys,os,base64
 SP=os.path.dirname(os.path.abspath(__file__))
+# The live Firebase can't be reached at all: Network.setBlockedURLs does not stop its WebSocket, so pictures used to add visitors to it
+NOFB='--host-resolver-rules=MAP *.firebasedatabase.app ~NOTFOUND, MAP *.firebaseio.com ~NOTFOUND'
 class B:
   def __init__(s):
     s.prof=tempfile.mkdtemp(prefix='chrome-prof-',dir=SP)
-    s.p=subprocess.Popen(['google-chrome','--headless=new','--remote-debugging-port=9333','--user-data-dir='+s.prof,'--disk-cache-size=1','--no-first-run','--window-size=412,915','--autoplay-policy=no-user-gesture-required'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    s.p=subprocess.Popen(['google-chrome','--headless=new','--remote-debugging-port=9333','--user-data-dir='+s.prof,'--disk-cache-size=1','--no-first-run','--hide-scrollbars','--ignore-gpu-blocklist','--use-angle=gl-egl',NOFB,'--window-size=412,915','--autoplay-policy=no-user-gesture-required'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     try: s._init()
     except Exception: s.close(); raise
   def _init(s):

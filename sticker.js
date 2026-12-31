@@ -28,7 +28,7 @@
     }
     if (!window.KQTheme) addHead('script', { src: BASE + 'theme.js?v=48aead30' });
   })();
-  if (!window.KQI18n && !document.querySelector('script[src*="i18n.js"]')) addHead('script', { src: BASE + 'i18n.js?v=ef65dca3' });   // languages
+  if (!window.KQI18n && !document.querySelector('script[src*="i18n.js"]')) addHead('script', { src: BASE + 'i18n.js?v=06ad2c82' });   // languages
 
   function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
   document.documentElement.classList.add('stk');   // on <html>: some pages set body.className themselves (games/hub.js)

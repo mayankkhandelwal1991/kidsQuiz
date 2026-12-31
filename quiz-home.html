@@ -7,7 +7,7 @@
 <title>Kids Quiz - Home</title>
 <link rel="stylesheet" href="quiz-theme.css?v=453b5092">
 <link rel="stylesheet" href="sticker.css?v=ad1b7100">
-<script src="sticker.js?v=c2aaee95"></script>
+<script src="sticker.js?v=cc6d0511"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <script>window.KQFX_NO_MUTE = true;   /* the header has its own sound button (no floating one over the buttons) */</script>
@@ -256,7 +256,7 @@ body.pg-home:has(#menuScreen:not(.hidden)) .container { border: 0 !important; bo
   @media (max-width: 380px) { .pl-step { gap: 7px; padding: 8px; } .pl-step .ic { width: 32px; height: 32px; } .pl-step .go { padding: 2px 9px; font-size: 13px; } }
   @media (min-width: 760px) { .hm-skills { flex-wrap: wrap; overflow: visible; margin: 0; padding: 2px 0 10px; } }
 </style>
-<script src="role.js?v=18748a5e" charset="utf-8"></script>
+<script src="role.js?v=89e3335f" charset="utf-8"></script>
 <script>try { if (KQRole.isTeacher()) location.replace('teacher.html'); } catch (e) {}</script>
 <style id="skHomeCss">
 /* ===== 🎨 Sticker home (overrides the older home styles above) ===== */
@@ -573,7 +573,7 @@ html.hm-lock, html.hm-lock body { overflow: hidden; }
 <script src="events.js?v=8b9740e2" charset="utf-8"></script>
 <script src="explore.js?v=6a1f669d" charset="utf-8"></script>
 <script src="fun.js?v=b5aabe7c" charset="utf-8"></script>
-<script src="daily-goal.js?v=e447939f" charset="utf-8"></script>
+<script src="daily-goal.js?v=777234f7" charset="utf-8"></script>
 <script src="app-tour.js?v=3be78897" charset="utf-8"></script>
 <script src="skills.js?v=389b8c93" charset="utf-8"></script>
 <script src="parent-report.js?v=2c477626" charset="utf-8"></script>
@@ -1735,7 +1735,7 @@ function hmStartFlow() {
 if (window.KQRole && KQRole.needAsk()) setTimeout(function () { KQRole.ask().then(function (r) { if (r === 'student') hmStartFlow(); }); }, 300);
 else hmStartFlow();
 </script>
-<script src="games/kq-leaderboard.js?v=c48ad2bf"></script>
+<script src="games/kq-leaderboard.js?v=56288357"></script>
 <script>try { KQFollow.maybe(); } catch (e) {}</script>
 <script src="web-ads.js?v=844fc204"></script>
 <script>try { KQWebAds.rails(); } catch (e) {}</script>

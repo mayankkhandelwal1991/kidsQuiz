@@ -16,10 +16,10 @@
   var KEY = 'kq_dev_lang';
   // code: [own name, speech code, file]
   var L = {
-    en: ['English', 'en-US', 'i18n/en.js?v=fb94857d'], hi: ['हिंदी', 'hi-IN', 'i18n/hi.js?v=d1bb45d1'], mr: ['मराठी', 'mr-IN', 'i18n/mr.js?v=96c472a6'], bn: ['বাংলা', 'bn-IN', 'i18n/bn.js?v=ce15d1e3'],
-    ta: ['தமிழ்', 'ta-IN', 'i18n/ta.js?v=b1cd3994'], te: ['తెలుగు', 'te-IN', 'i18n/te.js?v=ef4d03ae'], gu: ['ગુજરાતી', 'gu-IN', 'i18n/gu.js?v=e8b2abdd'], kn: ['ಕನ್ನಡ', 'kn-IN', 'i18n/kn.js?v=c75c7074'],
-    es: ['Español', 'es-MX', 'i18n/es.js?v=8f3a2065'], pt: ['Português', 'pt-BR', 'i18n/pt.js?v=b8b8662c'], id: ['Bahasa Indonesia', 'id-ID', 'i18n/id.js?v=ecb128e6'], fil: ['Filipino', 'fil-PH', 'i18n/fil.js?v=6c58eda9'],
-    ru: ['Русский', 'ru-RU', 'i18n/ru.js?v=3eef46ea'], tr: ['Türkçe', 'tr-TR', 'i18n/tr.js?v=184f270e'], vi: ['Tiếng Việt', 'vi-VN', 'i18n/vi.js?v=d61eee94']
+    en: ['English', 'en-US', 'i18n/en.js?v=fb94857d'], hi: ['हिंदी', 'hi-IN', 'i18n/hi.js?v=d16f6d39'], mr: ['मराठी', 'mr-IN', 'i18n/mr.js?v=2702549a'], bn: ['বাংলা', 'bn-IN', 'i18n/bn.js?v=dc7b5e6f'],
+    ta: ['தமிழ்', 'ta-IN', 'i18n/ta.js?v=5adac165'], te: ['తెలుగు', 'te-IN', 'i18n/te.js?v=4a6ac28c'], gu: ['ગુજરાતી', 'gu-IN', 'i18n/gu.js?v=8b052a46'], kn: ['ಕನ್ನಡ', 'kn-IN', 'i18n/kn.js?v=d695d0fd'],
+    es: ['Español', 'es-MX', 'i18n/es.js?v=801eba5a'], pt: ['Português', 'pt-BR', 'i18n/pt.js?v=e598a264'], id: ['Bahasa Indonesia', 'id-ID', 'i18n/id.js?v=ffccf5ff'], fil: ['Filipino', 'fil-PH', 'i18n/fil.js?v=fdb1a788'],
+    ru: ['Русский', 'ru-RU', 'i18n/ru.js?v=2437be97'], tr: ['Türkçe', 'tr-TR', 'i18n/tr.js?v=b71fea3a'], vi: ['Tiếng Việt', 'vi-VN', 'i18n/vi.js?v=8edc568d']
   };
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function keep(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }

@@ -16,6 +16,10 @@
    page that opens only after the grown-up question) and an optional last day.
    The child can close it; it comes back only when the admin saves a new one.
 
+   📺 TV card — in the same place when the admin has no promo running: tells phone families that
+   the app is on Android TV too, with 3 steps on a sheet (no link out). Not on a TV, not for
+   teachers, not on a family's first day; ✕ or reading the steps removes it for good.
+
      KQDaily.mount(promoEl, dailyEl)   draw both (again) — home calls it on load and on pageshow
    ============================================================ */
 (function () {
@@ -119,17 +123,42 @@
     return '';
   }
   function promoId(p) { return String(p.id || p.updatedAt || p.title || ''); }
+  /* ---- 📺 "Play on your TV too!" ---- */
+  var tvClosed = false;   // a promo was just closed: don't put another card in its place at once
+  function tvCard(el) {
+    var first = +ls('kq_first_seen') || Date.now();
+    if (tvClosed || ls('kq_tvtip_x') === '1' || teacher() || (window.KQTV && KQTV.on) || ls('kq_tv') === '1' || Date.now() - first < 864e5) { el.innerHTML = ''; return; }
+    el.innerHTML = '<div class="kqd-p" id="kqTvCard" role="button" tabindex="0" style="--a:#7c3aed;--b:#0ea5e9">' + emo('📺', 44) +
+      '<span><b>' + t('Play on your TV too!') + '</b><small>' + t('Big screen, same games. See how') + '</small></span>' +
+      '<button type="button" class="kqd-px" aria-label="Close">✕</button></div>';
+    var box = document.getElementById('kqTvCard');
+    function log(k) { try { if (window.KQEvents) KQEvents.log('tv_tip', k); } catch (x) {} }
+    function gone() { set('kq_tvtip_x', '1'); el.innerHTML = ''; }
+    box.querySelector('.kqd-px').onclick = function (e) { e.stopPropagation(); log('close'); gone(); };
+    box.onclick = function () { log('open'); gone(); tvSteps(); };
+  }
+  function tvSteps() {
+    var ov = document.createElement('div'); ov.className = 'kqd-ov';
+    ov.innerHTML = '<div class="kqd-sh" role="dialog" aria-label="Play on your TV"><h3>' + emo('📺', 30) + '<span>' + t('Play on your TV') + '</span></h3><ol>' +
+      '<li>' + t('On your Android TV or Google TV, open the Play Store.') + '</li>' +
+      '<li>' + t('Search for “Kids Game Quiz” and install it.') + '</li>' +
+      '<li>' + t('Use the remote: arrows to move, OK to choose.') + '</li></ol>' +
+      '<div class="r"><button type="button" data-x>OK</button></div></div>';
+    ov.onclick = function (e) { if (e.target === ov || (e.target.closest && e.target.closest('[data-x]'))) ov.remove(); };
+    document.body.appendChild(ov);
+  }
+
   function promo(el) {
     if (!el) return;
     var p = cfg().promo || {};
     var ends = p.until ? new Date(p.until + 'T23:59:59').getTime() : 0;
-    if (p.enabled !== true || !(p.title || p.text) || (ends && Date.now() > ends) || ls('kq_promo_x') === promoId(p) || teacher()) { el.innerHTML = ''; return; }
+    if (p.enabled !== true || !(p.title || p.text) || (ends && Date.now() > ends) || ls('kq_promo_x') === promoId(p) || teacher()) { tvCard(el); return; }
     var link = safeLink(p.link), a = /^#[0-9a-f]{6}$/i.test(p.c1 || '') ? p.c1 : '#f59e0b', b = /^#[0-9a-f]{6}$/i.test(p.c2 || '') ? p.c2 : '#ec4899';
     el.innerHTML = '<div class="kqd-p" id="kqPromo" role="' + (link ? 'button' : 'note') + '" tabindex="0" style="--a:' + a + ';--b:' + b + (link ? '' : ';cursor:default') + '">' +
       emo(p.emoji || '🎉', 44) + '<span>' + (p.title ? '<b>' + esc(p.title) + '</b>' : '') + (p.text ? '<small>' + esc(p.text) + '</small>' : '') + '</span>' +
       '<button type="button" class="kqd-px" aria-label="Close">✕</button></div>';
     var box = document.getElementById('kqPromo');
-    box.querySelector('.kqd-px').onclick = function (e) { e.stopPropagation(); set('kq_promo_x', promoId(p)); el.innerHTML = ''; };
+    box.querySelector('.kqd-px').onclick = function (e) { e.stopPropagation(); set('kq_promo_x', promoId(p)); el.innerHTML = ''; tvClosed = true; };
     if (link) box.onclick = function () {
       try { if (window.KQEvents) KQEvents.log('promo_tap', promoId(p).slice(0, 40)); } catch (x) {}
       if (!/^https:/i.test(link)) { location.href = BASE + link; return; }
@@ -149,8 +178,11 @@
     promo(pEl); daily(dEl);
   }
   function redraw() { if (els) { promo(els[0]); daily(els[1]); } }
-  var hooked = false;
-  function hook() { try { if (!hooked && window.KQ && KQ.onConfig) { hooked = true; KQ.onConfig(function () { if (els) promo(els[0]); }); } } catch (e) {} }
+  var hooked = false, langed = false;
+  function hook() {
+    // the language file loads after the first drawing: draw again in that language
+    try { if (!langed && window.KQI18n && KQI18n.ready) { langed = true; if (KQI18n.lang !== 'en') KQI18n.ready(redraw); } } catch (e) {}
+    try { if (!hooked && window.KQ && KQ.onConfig) { hooked = true; KQ.onConfig(function () { if (els) promo(els[0]); }); } } catch (e) {} }
   hook();
   // KQ / KQCoins load after this file: draw again when they are there
   var tries = 0, iv = setInterval(function () {

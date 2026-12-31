@@ -109,7 +109,7 @@
   }
 
   // Languages (sticker.js loads it first on most pages)
-  if (!window.KQI18n && !document.querySelector('script[src*="i18n.js"]')) { loadScript(SELF_BASE + "../i18n.js?v=ef65dca3").catch(function () {}); }
+  if (!window.KQI18n && !document.querySelector('script[src*="i18n.js"]')) { loadScript(SELF_BASE + "../i18n.js?v=06ad2c82").catch(function () {}); }
   // Load the shared sounds + animations module (sits next to this file).
   if (!window.KQFX) { loadScript(SELF_BASE + "kq-fx.js?v=b8f4adcc").catch(function () {}); }
   // End-of-game animations (win / game over / lose) — on every page, even ones with their own sounds.
@@ -117,7 +117,7 @@
   // ⚔️ Challenge a friend + sharing
   if (!window.KQShare) { loadScript(SELF_BASE + "kq-share.js?v=45178ffd").catch(function () {}); }
   // Coins + achievements (switched on/off in the admin console)
-  if (!window.KQCoins) { loadScript(SELF_BASE + "kq-coins.js?v=ad401c28").catch(function () {}); }
+  if (!window.KQCoins) { loadScript(SELF_BASE + "kq-coins.js?v=71521b0f").catch(function () {}); }
   // Fun zone: owl shop, daily gift, question of the day, learning path, leagues, weekly report
   if (!window.KQPlay) { loadScript(SELF_BASE + "kq-play.js?v=6daf9be2").catch(function () {}); }
   // Explorer passport: the first visit to each place in the app collects a stamp (explore.js)

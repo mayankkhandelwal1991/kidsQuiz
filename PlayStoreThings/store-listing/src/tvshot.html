@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>TV screenshot</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
+<!-- One Android TV store picture, 1920x1080: a headline over the real screen, in a TV.
+     Filled and photographed by ../make-listing.py tv (window.show). -->
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; font-family: "Baloo 2", system-ui, sans-serif; }
+  body { background: linear-gradient(120deg, #7c3aed 0%, #db2777 60%, #f97316 100%); color: #fff; text-align: center; }
+  h1 { margin: 0; height: 142px; line-height: 150px; font-size: 76px; font-weight: 800; text-shadow: 0 4px 0 rgba(0,0,0,.18); white-space: nowrap; }
+  img { display: block; margin: 0 auto; width: 1600px; height: 900px; box-sizing: border-box; border: 12px solid #14121f; border-radius: 22px; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+</style></head>
+<body><h1></h1><img alt="">
+<script>
+  window.show = function (title, src) {
+    document.querySelector('h1').textContent = title;
+    var i = document.querySelector('img'); i.src = src;
+    return Promise.all([i.decode(), document.fonts.ready]).then(function () { return document.querySelector('h1').scrollWidth <= 1920; });
+  };
+</script>
+</body></html>

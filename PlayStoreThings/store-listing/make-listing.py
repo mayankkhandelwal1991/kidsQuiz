@@ -15,7 +15,7 @@ in a phone frame). Needs the local web server and google-chrome:
   PlayStoreThings/Tablet/    10-inch tablet screenshots 1920x1080 (tab)
 Firebase is blocked while rendering, so nothing is written to the real app data.
 Chrome runs with its own profile folder and is closed properly (hb.py)."""
-import base64, json, os, sys
+import base64, json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from hb import B
@@ -96,34 +96,62 @@ def shot(b, url, w, h, path, wait):
     print(os.path.relpath(path, os.path.dirname(HERE)))
 
 
-# TV screenshots (1920x1080): real pages in TV mode (?kqtv=1), the remote's highlight moved with arrow keys
-TV_SHOTS = [("01-games", "games/index.html", ["ArrowDown"] * 3 + ["ArrowRight"]),
-            ("02-quiz-subjects", "quiz/play.html#/c/2", ["ArrowDown", "ArrowRight", "ArrowDown"]),
-            ("03-stories", "stories/index.html", ["ArrowDown"] * 4),
-            ("04-activity-zone", "activities/index.html", ["ArrowDown"] * 3 + ["ArrowRight"]),
-            ("05-olympiad", "Olympiad/index.html", ["ArrowDown", "ArrowDown", "ArrowLeft", "ArrowLeft"])]
+# TV screenshots (1920x1080): real pages in TV mode (?kqtv=1) under a short headline (src/tvshot.html).
+# keys: pressed one by one like the remote; a number waits that many seconds,
+# "wait:<css>" waits for that on the page (reloads it once if it does not come). The first ones are games being played.
+TV_SHOTS = [("01-car-race", "Play on your big screen", "games/threed/car_race_3d.html", ["Enter", 6]),
+            ("02-jungle-runner", "Exciting 3D games", "games/threed/endless_runner_3d.html", ["Enter", 4]),
+            ("03-cricket", "Super Over Cricket", "games/action/cricket_superover.html", ["Enter", 7]),
+            ("04-quiz", "Fun quizzes for every class", "quiz/play.html#/play/2/animals/1", ["wait:.opts .opt", 2, "ArrowDown", "ArrowDown", "ArrowDown"]),
+            ("05-stories", "Stories that read aloud", "stories/index.html", ["ArrowDown", "ArrowDown", "ArrowDown", "ArrowDown", 5]),
+            ("06-bubble-shooter", "Puzzles for clever minds", "games/puzzle/bubble_shooter.html", ["Enter", 3]),
+            ("07-games", "50+ games for your remote", "games/index.html", ["ArrowDown", "ArrowDown", "ArrowDown", "ArrowRight"]),
+            ("08-my-school", "Learn your school subjects", "syllabus/index.html", ["ArrowDown", "ArrowDown"])]
 KC = {"ArrowDown": 40, "ArrowUp": 38, "ArrowLeft": 37, "ArrowRight": 39, "Enter": 13}
 
 
-def tv_screens(b, out):
+def wait_js(b, test, sec=60):
+    """until the page says so: a fixed wait is too short on a busy computer"""
+    end = time.time() + sec
+    while time.time() < end:
+        if b.ev_js(test) is True: return
+        b.drain(0.5)
+    sys.exit("the page did not get ready: " + test)
+
+
+def tv_screens(b, out, only=None):
     os.makedirs(out, exist_ok=True)
     app = BASE.replace("PlayStoreThings/store-listing/src/", "")
     b.c("Emulation.setDeviceMetricsOverride", width=960, height=540, deviceScaleFactor=2, mobile=False)
-    b.c("Page.navigate", url=app + "quiz2.html?kqtv=1"); b.drain(2)
-    b.ev_js("localStorage.setItem('kq_guest_session','1');localStorage.setItem('kq_nick','Aarav');localStorage.setItem('kq_last_class','2');"
-            "localStorage.setItem('kq_tour_done','1');localStorage.setItem('kq_prefs',JSON.stringify({likes:['maths'],lv:2}))")
-    for name, page, keys in TV_SHOTS:
-        b.c("Page.navigate", url=app + page); b.drain(5)
+    b.c("Page.navigate", url=app + "privacy_policy.html"); b.drain(2)
+    b.ev_js("localStorage.setItem('kq_tv','1');localStorage.setItem('kq_champ_seen','1');localStorage.setItem('kq_guest_session','1');localStorage.setItem('kq_nick','Aarav');localStorage.setItem('kq_last_class','2');"
+            "localStorage.setItem('kq_tour_done','1');localStorage.setItem('kq_playbar_off',String(Date.now()+864e5));localStorage.setItem('kq_prefs',JSON.stringify({likes:['maths'],lv:2,cls:2}))")
+    for name, title, page, keys in TV_SHOTS:
+        if only and name not in only: continue
+        b.c("Emulation.setDeviceMetricsOverride", width=960, height=540, deviceScaleFactor=2, mobile=False)
+        b.c("Page.navigate", url="about:blank"); b.c("Page.navigate", url=app + page)
+        wait_js(b, "location.href!=='about:blank'&&document.readyState==='complete'&&document.documentElement.classList.contains('kq-tv')"); b.drain(5)
         for k in keys:
-            for t in ("rawKeyDown", "keyUp"):
-                b.c("Input.dispatchKeyEvent", type=t, key=k, code=k, windowsVirtualKeyCode=KC[k])
+            if not isinstance(k, str): b.drain(k); continue
+            if k.startswith("wait:"):
+                t = "!!document.querySelector(" + json.dumps(k[5:]) + ")"
+                for _ in range(15):
+                    if b.ev_js(t): break
+                    b.drain(1)
+                else: b.c("Page.reload"); b.drain(3); wait_js(b, t)
+                continue
+            b.c("Input.dispatchKeyEvent", type="keyDown", key=k, code=k, windowsVirtualKeyCode=KC[k], **({"text": "\r"} if k == "Enter" else {}))
+            b.c("Input.dispatchKeyEvent", type="keyUp", key=k, code=k, windowsVirtualKeyCode=KC[k])
             b.drain(0.5)
         b.drain(1)
+        screen = b.c("Page.captureScreenshot", format="png")["data"]
+        b.c("Emulation.setDeviceMetricsOverride", width=1920, height=1080, deviceScaleFactor=1, mobile=False)
+        b.c("Page.navigate", url=BASE + "tvshot.html"); wait_js(b, "typeof window.show==='function'&&document.readyState==='complete'")
+        if b.ev_js("show(" + json.dumps(title) + ",'data:image/png;base64," + screen + "')") is not True: sys.exit(f"{name}: the headline does not fit, or the picture did not load")
+        b.drain(0.5)
         path = os.path.join(out, name + ".png")
         open(path, "wb").write(base64.b64decode(b.c("Page.captureScreenshot", format="png")["data"]))
-        print(os.path.relpath(path, os.path.dirname(HERE)))
-    try: b.ev_js("localStorage.removeItem('kq_tv')")
-    except Exception: pass
+        print(os.path.relpath(path, os.path.dirname(HERE)), flush=True)
 
 
 # 10-inch tablet screenshots (1920x1080, landscape): real app pages at a tablet width

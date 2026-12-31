@@ -21,7 +21,8 @@ import java.net.URL
  *   "offline":  { "enabled": false },          // allow playing without internet
  *   "share":    { "enabled": true },           // "Share score" picture button
  *   "app":      { "hideLeaderboardFab": true },// hide floating 🏆 inside the app
- *   "ads":      { "banner": true, "everyN": 2, "minGapSec": 60, "quit": true },
+ *   "ads":      { "banner": true, "everyN": 2, "minGapSec": 60, "quit": true,
+ *                 "tv": { "mode": "off"|"test"|"live", "tag": "https://…" } },   // Android TV, see TvAds.kt
  *   "rating":   { "enabled": true, "afterN": 3, "repeatDays": 30 },  // (used by the page)
  *   "update":   { "mandatory": false, "minVersionCode": 0, "message": "..." }
  * }
@@ -108,6 +109,12 @@ object AppConfig {
 
     fun bannerOn(cfg: JSONObject): Boolean =
         cfg.optJSONObject("ads")?.optBoolean("banner", true) ?: true
+
+    /** Android TV video ads: mode (off / test / live) and the Ad Manager tag. Off unless switched on. */
+    fun tvAds(cfg: JSONObject): Pair<String, String> {
+        val t = cfg.optJSONObject("ads")?.optJSONObject("tv") ?: return "off" to ""
+        return t.optString("mode", "off") to t.optString("tag", "")
+    }
 
     /** AdMob test device IDs (admin console -> App settings -> Ad networks). */
     fun testDevices(cfg: JSONObject): List<String> {

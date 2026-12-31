@@ -204,11 +204,47 @@ class MainActivity : ComponentActivity() {
         if (result.resultCode != RESULT_OK) checkMandatoryUpdate(AppConfig.load(this))
     }
 
-    // Android TV / Google TV: remote + controller, no ads (AdMob does not serve TV apps)
+    // Android TV / Google TV: remote + controller. No AdMob there (it does not support TV):
+    // TV has its own video ads (TvAds.kt), switched on in the admin console.
     private val isTv: Boolean by lazy {
         val ui = getSystemService(Context.UI_MODE_SERVICE) as? android.app.UiModeManager
         ui?.currentModeType == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION ||
             packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
+    }
+
+    // ==================================================
+    // TV ADS (Google IMA video, see TvAds.kt). Null on phones and tablets.
+    // ==================================================
+    private var tvAds: TvAds? = null
+
+    private fun tvAdTag(): String? {
+        val cfg = AppConfig.load(this)
+        val (mode, tag) = AppConfig.tvAds(cfg)
+        val debug = 0 != (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE)
+        return TvAdTag.pick(mode, tag, debug, testDeviceId in AppConfig.testDevices(cfg), System.currentTimeMillis())
+    }
+
+    private fun startTvAds() {
+        if (!isTv || tvAds != null) return
+        tvAds = TvAds(
+            activity = this,
+            tag = ::tvAdTag,
+            note = { adLoadStatus["tv"] = System.currentTimeMillis().toString() + "|" + it; Log.d("KidsQuizAds", "tv: $it") },
+            onOpen = {
+                adOnScreen = true
+                tts?.stop()
+                if (::webView.isInitialized) webView.onPause()   // the game waits below, as under a phone ad
+            },
+            onClosed = {
+                adOnScreen = false
+                if (::webView.isInitialized) {
+                    // Left the app (Home) during the ad: the page stays paused until onResume
+                    if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) webView.onResume()
+                    webView.requestFocus()
+                    webView.evaluateJavascript("window.onAdClosed && window.onAdClosed('interstitial')", null)
+                }
+            }
+        )
     }
 
     // ==================================================
@@ -227,17 +263,27 @@ class MainActivity : ComponentActivity() {
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val to = mapPadKey(event.keyCode)
-        if (to != event.keyCode) {
-            return super.dispatchKeyEvent(KeyEvent(event.downTime, event.eventTime, event.action, to, event.repeatCount, event.metaState,
-                event.deviceId, event.scanCode, event.flags, event.source))
-        }
-        return super.dispatchKeyEvent(event)
+        val e = if (to == event.keyCode) event else
+            KeyEvent(event.downTime, event.eventTime, event.action, to, event.repeatCount, event.metaState,
+                event.deviceId, event.scanCode, event.flags, event.source)
+        if (tvAds?.onKey(e) == true) return true   // a TV ad is up: the remote works the ad, not the game
+        return super.dispatchKeyEvent(e)
+    }
+
+    // A TV ad never takes a child out of the app: its links ("Learn more", the ad-choices icon) open nothing.
+    // Every startActivity of this activity comes through here, also the ad SDK's.
+    @Deprecated("Deprecated in Java")
+    override fun startActivityForResult(intent: Intent, requestCode: Int, options: Bundle?) {
+        if (tvAds?.showing == true) { Log.d("KidsQuizAds", "tv: link in the ad not opened"); return }
+        @Suppress("DEPRECATION")
+        super.startActivityForResult(intent, requestCode, options)
     }
 
     private var stickDir = 0   // KeyEvent code of the arrow the stick / hat is held at, 0 = centre
     override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
         val joy = (event.source and InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK ||
             (event.source and InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD
+        if (joy && tvAds?.showing == true) return true
         if (joy && event.action == MotionEvent.ACTION_MOVE && ::webView.isInitialized) {
             var x = event.getAxisValue(MotionEvent.AXIS_HAT_X); var y = event.getAxisValue(MotionEvent.AXIS_HAT_Y)
             if (kotlin.math.abs(x) < 0.5f && kotlin.math.abs(y) < 0.5f) { x = event.getAxisValue(MotionEvent.AXIS_X); y = event.getAxisValue(MotionEvent.AXIS_Y) }
@@ -322,7 +368,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (::webView.isInitialized) webView.onResume()   // the page sees "visible" again
+        if (tvAds?.showing == true) tvAds?.resume()   // the page stays paused until the ad is closed
+        else if (::webView.isInitialized) webView.onResume()   // the page sees "visible" again
         checkMandatoryUpdate(AppConfig.load(this))   // came back from the Play Store / Google's update screen
     }
 
@@ -330,6 +377,7 @@ class MainActivity : ComponentActivity() {
     // page it is hidden, so rhyme music, stories and games pause (they listen for visibilitychange).
     override fun onPause() {
         tts?.stop()
+        tvAds?.pause()
         if (::webView.isInitialized) webView.onPause()
         super.onPause()
     }
@@ -339,6 +387,7 @@ class MainActivity : ComponentActivity() {
         bannerOn = AppConfig.bannerOn(cfg)
         if (fromNetwork) applyAdRequestConfig(AppConfig.testDevices(cfg))
         if (fromNetwork) checkMandatoryUpdate(cfg)
+        if (fromNetwork) tvAds?.load()   // TV ads may just have been switched on
         Reminders.schedule(this)
         if (fromNetwork) sendToPage("window.onAppConfig && window.onAppConfig(" + cfg.toString() + ")")
         maybeAskNotificationPermission(cfg)
@@ -604,7 +653,7 @@ class MainActivity : ComponentActivity() {
             })
         }
 
-        if (!isTv) loadInterstitialAd()
+        if (!isTv) loadInterstitialAd() else { startTvAds(); tvAds?.load() }
         // Rewarded ads are no longer preloaded: Google Play Families policy does not
         // allow rewarded / opt-in ads that block play for children, and the web
         // pages no longer ask for them (they load on demand only if ever called).
@@ -1030,6 +1079,7 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() {
         tts?.stop()
         tts?.shutdown()
+        tvAds?.destroy()
         super.onDestroy()
     }
 
@@ -1559,7 +1609,14 @@ class MainActivity : ComponentActivity() {
         // counts an ad break that happened (no ad ready = try again next time).
         @JavascriptInterface
         fun showAd(type: String): Boolean {
-            if (isTv) return false   // no ads on TV
+            if (isTv) {
+                // Video ads by IMA. Rewarded ads stay phone-only.
+                val ads = tvAds ?: return false
+                if (type.lowercase().trim() != "interstitial") return false
+                val ready = ads.isReady()
+                runOnUiThread { if (ready) ads.show() else ads.load() }   // none yet: the next break may have one
+                return ready
+            }
 
             val t = type.lowercase().trim()
             val ready = when (t) {

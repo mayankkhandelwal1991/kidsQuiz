@@ -8,7 +8,7 @@ The **same app** (same package, same listing) now also runs on Android TV / Goog
 |---|---|
 | TV support declared, touchscreen optional, TV home-screen entry, 320×180 banner | `android/app/src/main/AndroidManifest.xml`, `res/mipmap-*/tv_banner.png` (made by `tools/make-android-icon.py`) |
 | Remote: D-pad = arrow keys, OK = Enter. Controller: A/Start = OK, X = Space, B = Back, D-pad / hat / left stick = arrows | `MainActivity.kt` (`dispatchKeyEvent`, `dispatchGenericMotionEvent`) |
-| No ads on TV (AdMob doesn't serve TV apps) | `MainActivity.kt` (`isTv`) |
+| Video ads after finished games (Google IMA; AdMob doesn't serve TV apps). **Off** until switched on in Admin → App settings → Ads on Android TV | `TvAds.kt`, `MainActivity.kt` (`isTv`) |
 | Back = the screen this one belongs to (game → games list → Home → exit) | `games/kq-leaderboard.js` (`kqBack`) |
 | Yellow highlight moved by the arrows on every menu, quiz, story and activity; OK presses it | `games/kq-leaderboard.js` (Android TV block) |
 | Keyboard games: arrows go to the game while playing, OK = Space (jump/shoot) | same |
@@ -22,7 +22,7 @@ Try TV mode in any browser: open a page with `?kqtv=1`. Arrows and Enter work li
 2. **Test and release → Advanced settings → Form factors → + Add form factor → Android TV.** Opt in.
 3. **Grow users → Store presence → Main store listing → Android TV** section:
    - TV banner: `tv-banner-1280x720.png`
-   - TV screenshots (1920 × 1080): `screenshots/01 … 05`
+   - TV screenshots (1920 × 1080): `screenshots/01 … 08`
 4. Submit. Google reviews the TV version separately and checks that everything works with the D-pad and that no touch is needed. This usually takes a few days. If they reject it, send me the email.
 
 ## Test before submitting (no TV needed)
@@ -33,6 +33,6 @@ Android Studio → **Device Manager → Create device → TV → "Television (10
 - a quiz and a story can be played with only the arrows and OK
 - Egg Jump: OK jumps while playing
 - Balloon Pop: the hand pops balloons
-- no banner or full-screen ad appears
+- no banner appears. A debug build shows Google's sample video ad after the 2nd finished game (a new install has none for its first 24 hours, set in Admin → App settings → Ads): the arrows and OK don't reach the game below, and after 5 seconds OK or Back closes it
 
 Remake the TV images: `python3 PlayStoreThings/store-listing/make-listing.py tv`

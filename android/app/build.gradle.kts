@@ -15,8 +15,8 @@ android {
         applicationId = "com.mk.kidsquiz"
         minSdk = 24
         targetSdk = 36
-        versionCode = 26
-        versionName = "1.0.24"
+        versionCode = 27
+        versionName = "1.0.25"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -39,6 +39,8 @@ android {
         }
     }
     compileOptions {
+        // Needed by the IMA SDK (TV ads) from 3.37.0
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
@@ -62,6 +64,11 @@ dependencies {
     implementation(libs.androidx.material3)
 
     implementation("com.google.android.gms:play-services-ads:25.5.0")
+
+    // Android TV video ads (TvAds.kt): AdMob does not support TV. On Google Play's list of
+    // self-certified ad SDKs for children's apps (3.25.1 or later).
+    implementation("com.google.ads.interactivemedia.v3:interactivemedia:3.40.0")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 
     // No AdMob mediation adapters (removed in 1.0.22, Dec 2026). Google Play rejected
     // the app under the Families policy for ad content above the app's rating. Our
